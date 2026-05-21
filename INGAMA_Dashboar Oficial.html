@@ -5554,14 +5554,31 @@ function renderModulos(){
   var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">Catálogo</div><div class="h2 serif" style="font-size:22px;font-weight:700">Módulos Operativos del SGIA</div><div class="muted" style="font-size:13px;margin-top:4px">Cada módulo está mapeado a una o más cláusulas FSSC 22000 v6</div></div></div>';
   h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">';
   [{id:"haccp",l:"Plan HACCP",d:"PCC, oPRP, peligros y diagrama de flujo",c:"Cl. 8.5",icon:"🛡️"},{id:"ncs",l:"No Conformidades",d:"NC, causa raíz y acciones correctivas",c:"Cl. 10.1",icon:"⚠️"},{id:"auditorias",l:"Auditorías",d:"Internas, externas, proveedores, no anunciadas",c:"Cl. 9.2",icon:"📋"},{id:"capacitacion",l:"Capacitación",d:"Plan anual, competencia y registro",c:"Cl. 7.2",icon:"📚"},{id:"proveedores",l:"Proveedores",d:"Evaluación y reevaluación de proveedores",c:"Cl. 7.1.6",icon:"🚚"},{id:"calibracion",l:"Calibración",d:"Equipos críticos y plan de calibración",c:"Cl. 8.7",icon:"🎯"},{id:"trazabilidad",l:"Trazabilidad",d:"Lotes, recall y simulacros",c:"Cl. 8.3",icon:"🔍"},{id:"limpieza",l:"Limpieza / SSOP",d:"Plan maestro y verificación",c:"PPR 8",icon:"🧹"},{id:"plagas",l:"Control de Plagas",d:"MIP, estaciones, bitácora",c:"PPR 9",icon:"🐛"},{id:"foodDefense",l:"Food Defense",d:"TACCP — defensa frente a adulteración",c:"FSSC 2.5.3",icon:"🔒"},{id:"foodFraud",l:"Food Fraud",d:"VACCP — mitigación de fraude",c:"FSSC 2.5.4",icon:"👁️"},{id:"documentos",l:"Gestión Documental",d:"Documentos vigentes + sync Drive",c:"Cl. 7.5",icon:"📄"},{id:"kpis",l:"KPIs y Rendimiento",d:"Indicadores del SGIA",c:"Cl. 9.1",icon:"📊"},{id:"cultura2",l:"Cultura de Inocuidad",d:"Score, pilares e iniciativas",c:"FSSC 2.5.8",icon:"✨"},{id:"revision",l:"Revisión por la Dirección",d:"Inputs y outputs · 9.3",c:"Cl. 9.3",icon:"📋"}].forEach(function(m){
-    h+='<div class="card elev" style="cursor:pointer" onclick="(function(){if(\\''+m.id+'\\'===\\'haccp\\')setView(\\'haccp\\');else if(\\''+m.id+'\\'===\\'ncs\\')setView(\\'ncs\\');else if(\\''+m.id+'\\'===\\'kpis\\')setView(\\'sgia\\');else if(\\''+m.id+'\\'===\\'documentos\\')setView(\\'clausulas\\');else if(\\''+m.id+'\\'===\\'cultura2\\')setView(\\'cultura\\');else if(\\''+m.id+'\\'===\\'trazabilidad\\')setView(\\'calidad\\');else{}})()"><div style="display:flex;gap:12px"><div style="width:36px;height:36px;border-radius:8px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;font-size:16px">'+m.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:14px">'+m.l+'</div><span class="tag">'+m.c+'</span></div><div class="muted" style="font-size:12px;margin-top:4px">'+m.d+'</div></div></div></div>';
+    var v=m.id;if(v==='kpis')v='sgia';else if(v==='documentos')v='clausulas';else if(v==='cultura2')v='cultura';else if(v==='trazabilidad')v='calidad';
+    h+='<div class="card elev" style="cursor:pointer" onclick="setView(\''+v+'\')"><div style="display:flex;gap:12px"><div style="width:36px;height:36px;border-radius:8px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;font-size:16px">'+m.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:14px">'+m.l+'</div><span class="tag">'+m.c+'</span></div><div class="muted" style="font-size:12px;margin-top:4px">'+m.d+'</div></div></div></div>';
   });
   h+='</div>';c.innerHTML=h;
 }
 
-function init(){
+async function init(){
   var saved=null;try{saved=localStorage.getItem('ingama-theme');}catch(e){}
   if(saved==='dark'||saved==='light'){document.documentElement.setAttribute('data-theme', saved);document.getElementById('themeLight').classList.toggle('active',saved==='light');document.getElementById('themeDark').classList.toggle('active',saved==='dark');}
+  
+  // -- CONEXION AL BACKEND (Datos en Tiempo Real) --
+  try {
+    const response = await fetch('http://127.0.0.1:8000/api/data/produccion');
+    if (response.ok) {
+      const data = await response.json();
+      if (!data.error) {
+         window.AGGREGATES_BY_TAB_GENERATED = data;
+         console.log("Datos reales de Producción inyectados desde Backend SQLite:", data);
+      }
+    }
+  } catch(e) {
+    console.warn("No se pudo conectar al Backend local. Se usarán datos estáticos por defecto.", e);
+  }
+  // ------------------------------------------------
+  
   if(!window.SHEETS){ setTimeout(init,300); return; }
   if(!window.Chart){
     document.getElementById('loader').innerHTML='<div style="font-family:var(--mono);color:var(--warn)">⏳ Cargando Chart.js (necesita internet)...</div>';

@@ -38,3 +38,6 @@ PPRo/err.txt
 
 # Machine-specific copies
 *-DESKTOP-*
+
+# Bases de datos
+*.db
