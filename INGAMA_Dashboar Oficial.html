@@ -563,6 +563,36 @@ body{min-height:100vh}
 
   <div class="sb-div"></div>
 
+  <div class="sb-sec">
+    <div class="sb-sec-lbl">FSSC 22000 v6</div>
+    <button class="sb-btn" id="sb-sgia" onclick="setView('sgia')">
+      <span>📊</span> Dashboard SGIA
+    </button>
+    <button class="sb-btn" id="sb-clausulas" onclick="setView('clausulas')">
+      <span>📖</span> Cláusulas ISO 22000
+    </button>
+    <button class="sb-btn" id="sb-ncs" onclick="setView('ncs')">
+      <span>⚠️</span> No Conformidades
+    </button>
+    <button class="sb-btn" id="sb-haccp" onclick="setView('haccp')">
+      <span>🛡️</span> Plan HACCP / PCCs
+    </button>
+    <button class="sb-btn" id="sb-validaciones" onclick="setView('validaciones')">
+      <span>✅</span> Validaciones HACCP
+    </button>
+    <button class="sb-btn" id="sb-reqs" onclick="setView('reqs')">
+      <span>📋</span> Requisitos FSSC v6
+    </button>
+    <button class="sb-btn" id="sb-cultura" onclick="setView('cultura')">
+      <span>✨</span> Cultura de Inocuidad
+    </button>
+    <button class="sb-btn" id="sb-modulos" onclick="setView('modulos')">
+      <span>🔧</span> Módulos Operativos
+    </button>
+  </div>
+
+  <div class="sb-div"></div>
+
   <div id="sbLotesSection">
     <div class="sb-lbl">Lote activo</div>
     <div id="sbLotes"></div>
@@ -878,6 +908,38 @@ body{min-height:100vh}
       </div>
 
     </div><!-- end view-ppr -->
+
+    <div class="view" id="view-clausulas">
+      <div id="clauseContent"></div>
+    </div>
+
+    <div class="view" id="view-ncs">
+      <div id="ncsContent"></div>
+    </div>
+
+    <div class="view" id="view-haccp">
+      <div id="haccpContent"></div>
+    </div>
+
+    <div class="view" id="view-sgia">
+      <div id="sgiaContent"></div>
+    </div>
+
+    <div class="view" id="view-validaciones">
+      <div id="validacionesContent"></div>
+    </div>
+
+    <div class="view" id="view-reqs">
+      <div id="reqsContent"></div>
+    </div>
+
+    <div class="view" id="view-cultura">
+      <div id="culturaContent"></div>
+    </div>
+
+    <div class="view" id="view-modulos">
+      <div id="modulosContent"></div>
+    </div>
 
   </div><!-- content -->
 </div><!-- main-area -->
@@ -4353,18 +4415,26 @@ window._redrawCharts = function(){
 function setView(v){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
-  ['calidad','produccion','ppr'].forEach(n=>{
+  ['calidad','produccion','ppr','clausulas','ncs','haccp','sgia','validaciones','reqs','cultura','modulos'].forEach(n=>{
     const btn=document.getElementById('sb-'+n);
-    if(btn) btn.className='sb-btn'+(n===v?' a'+(n==='calidad'?'c':n==='produccion'?'g':'p'):'');
+    if(btn) btn.className='sb-btn'+(n===v?' a'+(n==='calidad'?'c':n==='produccion'?'g':n==='ppr'?'p':'c'):'');
   });
-  document.getElementById('sbLotesSection').style.display=v==='calidad'?'block':'none';
-  const T={'calidad':'Control Room — Calidad','produccion':'Control Room — Producción','ppr':'Control Room — PPR / FSSC 22000'};
-  const S={'calidad':'14 Registros RC.CC · INGAMA Beneficiadora · Riberalta','produccion':'14 Registros RC.PD · Flujo de producción','ppr':'11 Cláusulas PPR · Cláusula 8.2.4 ISO/TS 22002-1'};
+  document.getElementById('sbLotesSection').style.display=(v==='calidad'||v==='produccion')?'block':'none';
+  const T={'calidad':'Control Room — Calidad','produccion':'Control Room — Producción','ppr':'Control Room — PPR / FSSC 22000','clausulas':'Cláusulas ISO 22000:2018','ncs':'No Conformidades y Acciones Correctivas','haccp':'Plan HACCP — PCCs y PPR-Operativos','sgia':'Dashboard SGIA — Visión Consolidada','validaciones':'Validaciones del Plan HACCP','reqs':'Requisitos Adicionales FSSC v6','cultura':'Cultura de Inocuidad Alimentaria','modulos':'Módulos Operativos del SGIA'};
+  const S={'calidad':'14 Registros RC.CC · INGAMA Beneficiadora · Riberalta','produccion':'14 Registros RC.PD · Flujo de producción','ppr':'11 Cláusulas PPR · Cláusula 8.2.4 ISO/TS 22002-1','clausulas':'7 Cláusulas · ISO 22000:2018 + 17 requisitos FSSC v6','ncs':'Registro de no conformidades · FSSC 22000 v6','haccp':'2 PCC + 1 PPR-Op · Control de peligros','sgia':'KPIs consolidados · Certificaciones · Progreso','validaciones':'DT.HC.01 · DT.HC.02 · DT.HC.03','reqs':'17 requisitos FSSC v6 · Sección 11.1-11.17','cultura':'Score 68/100 · 6 pilares · Meta 2026','modulos':'15 módulos · Mapeo a cláusulas FSSC'};
   document.getElementById('tbTitle').textContent=T[v];
   document.getElementById('tbSub').textContent=S[v];
   if(v==='calidad') renderCalidad();
   if(v==='produccion') renderProduccion();
   if(v==='ppr') renderPPR();
+  if(v==='clausulas') renderClausulas();
+  if(v==='ncs') renderNCs();
+  if(v==='haccp') renderHACCP();
+  if(v==='sgia') renderSGIA();
+  if(v==='validaciones') renderValidaciones();
+  if(v==='reqs') renderReqFSSC();
+  if(v==='cultura') renderCultura();
+  if(v==='modulos') renderModulos();
   var ps=document.getElementById('sbPPRSection');if(ps)ps.style.display=(v==='ppr'?'block':'none');if(v==='ppr')renderSBPPR();
 }
 function setTab(t){
@@ -5340,6 +5410,154 @@ async function generarInformePDF(){
 function toggleChat(){var p=document.getElementById('chatPanel');p.style.display=p.style.display==='none'?'flex':'none';}
 function sendChat(msg){if(!msg||!msg.trim())return;var body=document.getElementById('chatBody');var input=document.getElementById('chatInput');if(input)input.value='';body.innerHTML+='<div class="chat-msg user">'+msg.replace(/</g,'&lt;')+'</div>';setTimeout(function(){var resp=generateChatResponse(msg);body.innerHTML+='<div class="chat-msg bot">'+resp+'</div>';body.scrollTop=body.scrollHeight;},600);}
 function generateChatResponse(msg){msg=msg.toLowerCase();if(msg.includes('no conformidad')||msg.includes('fuera')){var sheets=window.SHEETS||[];var nc=[];sheets.forEach(function(s){if(s.controles&&s.controles.some(function(c){return typeof c.valor==='number'&&((c.op==='max'&&c.valor>c.limite)||(c.op==='min'&&c.valor<c.limite));}))nc.push(s.codigo+' ('+s.nombre+')');});return nc.length?'Registros con no conformidades: '+nc.join(', ')+'.':'No se detectan no conformidades activas en los registros actuales.';}if(msg.includes('resumen')||msg.includes('lote')){return 'Lote activo: <b>'+selectedTab+'</b>. Datos cargados de '+Object.keys(window.AGGREGATES_BY_TAB_GENERATED||{}).length+' pestañas. '+Object.keys(window.RC_CC_SHEETS||window.SHEETS||{}).length+' registros RC.CC monitoreados.';}if(msg.includes('tendencia')){return 'Las tendencias se visualizan en los gráficos de línea del módulo Calidad. Cada registro RC.CC muestra su histórico con líneas de límite superior/inferior. Use el selector de lote para cambiar entre lotes.';}if(msg.includes('cláusula')||msg.includes('fssc')){return 'FSSC 22000 v6 aplica las siguientes cláusulas a PPR:<br>• 8.2.4 a)-k) — Programas de prerrequisitos<br>• 8.5 — Sistema HACCP<br>• 8.9 — Control de no conformidades<br>• 9.2 — Auditorías internas<br>Consulte el módulo PPR para más detalle.';}return 'Puedo ayudarte con: no conformidades, resumen del lote, tendencias, cláusulas FSSC 22000, o cualquier consulta sobre los registros RC.CC y RC.PD.';}
+
+// ═══════════════════════════════════════════════════
+// FSSC 22000 v6 — CLAUSULAS, NCs, HACCP
+// ═══════════════════════════════════════════════════
+var FSSC_CLAUSULAS=[
+  {n:"4",titulo:"Contexto de la organización",progreso:90,reqs:["4.1 Comprensión de la organización y su contexto","4.2 Comprensión de las necesidades y expectativas de las partes interesadas","4.3 Determinación del alcance del SGIA","4.4 Sistema de gestión de inocuidad alimentaria"]},
+  {n:"5",titulo:"Liderazgo",progreso:85,reqs:["5.1 Liderazgo y compromiso","5.2 Política de inocuidad alimentaria","5.3 Roles, responsabilidades y autoridades"]},
+  {n:"6",titulo:"Planificación",progreso:88,reqs:["6.1 Acciones para abordar riesgos y oportunidades","6.2 Objetivos del SGIA y planificación","6.3 Planificación de los cambios"]},
+  {n:"7",titulo:"Apoyo",progreso:82,reqs:["7.1 Recursos (personas, infraestructura, ambiente, medición, conocimientos)","7.2 Competencia","7.3 Toma de conciencia","7.4 Comunicación","7.5 Información documentada"]},
+  {n:"8",titulo:"Operación",progreso:92,reqs:["8.1 Planificación y control operacional","8.2 PPR (Programas de Prerrequisitos)","8.3 Trazabilidad","8.4 Preparación ante emergencias","8.5 Control de peligros (HACCP/oPRP)","8.6 Actualización PPR y plan control","8.7 Control del seguimiento y medición","8.8 Verificación PPR y plan control","8.9 Control de no conformidades del producto"]},
+  {n:"9",titulo:"Evaluación del desempeño",progreso:78,reqs:["9.1 Seguimiento, medición, análisis y evaluación","9.2 Auditoría interna","9.3 Revisión por la dirección"]},
+  {n:"10",titulo:"Mejora",progreso:75,reqs:["10.1 No conformidad y acciones correctivas","10.2 Mejora continua","10.3 Actualización del SGIA"]}
+];
+var FSSC_REQS_ADICIONALES=[
+  {n:"11.1",nombre:"Gestión de servicios y materiales comprados"},
+  {n:"11.2",nombre:"Etiquetado"},
+  {n:"11.3",nombre:"Defensa alimentaria (Food Defense)"},
+  {n:"11.4",nombre:"Fraude alimentario (Food Fraud)"},
+  {n:"11.5",nombre:"Uso del logotipo"},
+  {n:"11.6",nombre:"Gestión de alérgenos"},
+  {n:"11.7",nombre:"Monitoreo ambiental"},
+  {n:"11.8",nombre:"Cultura de inocuidad alimentaria"},
+  {n:"11.9",nombre:"Control de calidad / operacional"},
+  {n:"11.10",nombre:"Transporte, almacenamiento y depósito"},
+  {n:"11.11",nombre:"Control de peligros / contaminación cruzada"},
+  {n:"11.12",nombre:"Verificación de PPRs"},
+  {n:"11.13",nombre:"Desarrollo del producto"},
+  {n:"11.14",nombre:"Supervisión del estado de salud"},
+  {n:"11.15",nombre:"Gestión de equipo"},
+  {n:"11.16",nombre:"Pérdida y desperdicio de alimentos"},
+  {n:"11.17",nombre:"Comunicación (vinculado a 7.4)"}
+];
+var FSSC_NCS=[
+  {id:"NC-2026-014",titulo:"Humedad lote 26-042 fuera de especificación",clausula:"8.7",estado:"Abierta",gravedad:"Mayor",fecha:"2026-04-15",resp:"Calidad",detalle:"Humedad 5.6% > límite 5.0% en lote 26-042 durante secado PD.09"},
+  {id:"NC-2026-010",titulo:"Proveedor de cartones sin certificación vigente",clausula:"7.1.6",estado:"Abierta",gravedad:"Mayor",fecha:"2026-03-28",resp:"Almacén",detalle:"Cartonera del Norte presentó certificado vencido desde feb 2026"},
+  {id:"NC-2026-008",titulo:"Registro RC.CC.07 incompleto",clausula:"7.5",estado:"Abierta",gravedad:"Menor",fecha:"2026-04-02",resp:"Calidad",detalle:"Detector de metales sin registro 3 turnos (12-14 abril)"},
+  {id:"NC-2026-005",titulo:"Temperatura autoclave fluctuación ±4°C",clausula:"8.5",estado:"Cerrada",gravedad:"Menor",fecha:"2026-03-20",resp:"Mantenimiento",detalle:"Válvula de vapor con desgaste. Reemplazada 24 mar."}
+];
+
+function renderClausulas(){
+  var c=document.getElementById('clauseContent');if(!c)return;
+  var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">ISO 22000:2018</div><div class="h2 serif" style="font-size:22px;font-weight:700">Cláusulas del SGIA</div><div class="muted" style="font-size:13px;margin-top:4px">Progreso de implementación por cláusula · FSSC 22000 v6</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:280px 1fr;gap:20px"><div id="clauseListC" style="display:flex;flex-direction:column;gap:4px"></div><div id="clauseDetailC" style="flex:1"></div></div>';
+  c.innerHTML=h;
+  var cl=document.getElementById('clauseListC'),cd=document.getElementById('clauseDetailC');
+  FSSC_CLAUSULAS.forEach(function(clause,i){
+    var item=document.createElement('div');
+    item.style.cssText='padding:10px 12px;border-radius:6px;cursor:pointer;border:1px solid transparent;display:flex;align-items:flex-start;gap:10px;'+(i===0?'background:var(--green-50, #f0fdf4);border-color:var(--green-100, #bbf0c9)':'');
+    item.innerHTML='<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green-700, #166534);min-width:28px">'+clause.n+'.</span><div><div style="font-size:13px;font-weight:600">'+clause.titulo+'</div><div class="muted" style="font-size:11px;margin-top:2px">'+clause.progreso+'% · '+clause.reqs.length+' requisitos</div></div>';
+    item.onclick=function(){
+      document.querySelectorAll('#clauseListC > div').forEach(function(x){x.style.background='';x.style.borderColor='transparent';});
+      item.style.background='var(--green-50, #f0fdf4)';item.style.borderColor='var(--green-100, #bbf0c9)';
+      var d='<div style="background:var(--bg-elevated, #fff);border:1px solid var(--border, #E5DDC8);border-radius:10px;padding:18px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div style="font-family:var(--font-serif);font-size:20px;font-weight:600">Cláusula '+clause.n+'. '+clause.titulo+'</div><span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:'+(clause.progreso>=90?'var(--green-100)':'var(--amber-100)')+';color:'+(clause.progreso>=90?'var(--green-800)':'var(--amber-700)')+'">'+clause.progreso+'%</span></div>';
+      d+='<div style="height:6px;background:var(--bg-strong, #E2D9BD);border-radius:999px;overflow:hidden;margin-bottom:18px"><span style="display:block;height:100%;width:'+clause.progreso+'%;background:var(--green-600, #15803d);transition:width 0.4s"></span></div>';
+      d+='<div style="display:flex;flex-direction:column;gap:8px">';
+      clause.reqs.forEach(function(r){d+='<div style="border-left:3px solid var(--green-600);background:var(--green-50);padding:12px 16px;border-radius:0 6px 6px 0;font-size:13px;color:var(--green-900)">'+r+'</div>';});
+      d+='</div></div>';cd.innerHTML=d;
+    };cl.appendChild(item);
+  });
+  cl.firstChild.click();
+}
+
+function renderNCs(){
+  var c=document.getElementById('ncsContent');if(!c)return;
+  var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">Cláusula 10.1</div><div class="h2 serif" style="font-size:22px;font-weight:700">No Conformidades y Acciones Correctivas</div><div class="muted" style="font-size:13px;margin-top:4px">Registro de NCs del SGIA · FSSC 22000 v6</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">';
+  FSSC_NCS.forEach(function(nc){
+    var gcolor=nc.gravedad==='Mayor'?'#B91C1C':'#D97706',gbg=nc.gravedad==='Mayor'?'#FEE2E2':'#FEF3C7';
+    h+='<div style="background:var(--bg-elevated, #fff);border:1px solid var(--border);border-radius:10px;padding:16px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div><span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:'+gbg+';color:'+gcolor+'">'+nc.gravedad+'</span><span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--bg-strong);color:var(--ink-700);margin-left:6px">'+nc.estado+'</span></div><span class="mono muted" style="font-size:11px">'+nc.fecha+'</span></div><div style="font-weight:600;font-size:14px;margin-bottom:6px">'+nc.titulo+'</div><div class="muted" style="font-size:12px;line-height:1.5;margin-bottom:8px">'+nc.detalle+'</div><div style="display:flex;justify-content:space-between;font-size:11px"><span class="tag" style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:4px;font-size:10.5px;font-weight:600;background:var(--bg-strong);color:var(--ink-500);font-family:var(--mono)">'+nc.id+'</span><span class="muted">Cl. '+nc.clausula+' · '+nc.resp+'</span></div></div>';
+  });
+  h+='</div>';c.innerHTML=h;
+}
+
+function renderHACCP(){
+  var c=document.getElementById('haccpContent');if(!c)return;
+  var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">Cláusula 8.5</div><div class="h2 serif" style="font-size:22px;font-weight:700">Plan HACCP · INGAMA Beneficiadora</div><div class="muted" style="font-size:13px;margin-top:4px">2 PCC + 1 PPR-Operativo · FSSC 22000 v6</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="font-weight:700;font-size:16px;color:var(--red-700);margin-bottom:4px">PCC-01 · Cocción / Autoclavado</div><div class="muted" style="font-size:12px;margin-bottom:12px">Control de muerte microbiana (Salmonella, E.coli)</div><div style="font-size:13px;line-height:1.6"><b>Límite crítico:</b> T° ≥ 100°C / 12 min<br><b>Validación:</b> DT.HC.01 — Reducción ≥ 5 log<br><b>Monitoreo:</b> Termógrafo continuo + verificación visual cada lote<br><b>Acción correctiva:</b> Si T° &lt; 100°C → retener lote, re-procesar, registrar NC<br><b>Responsable:</b> Operador de autoclave + Inspector de calidad</div></div>';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="font-weight:700;font-size:16px;color:var(--red-700);margin-bottom:4px">PCC-02 · Detector de Metales</div><div class="muted" style="font-size:12px;margin-bottom:12px">Control de peligros físicos (partículas metálicas)</div><div style="font-size:13px;line-height:1.6"><b>Límite crítico:</b> Fe 1.5 / NoFe 2.5 / SS 3.0 mm<br><b>Validación:</b> DT.HC.02<br><b>Monitoreo:</b> Test con tarjetas patrón cada 2 horas<br><b>Acción correctiva:</b> Si falla test → retener producto desde último test OK, recalibrar, registrar NC<br><b>Responsable:</b> Operador de línea + Inspector de calidad</div></div>';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px;grid-column:1/-1"><div style="font-weight:700;font-size:16px;color:var(--amber-700);margin-bottom:4px">PPR-Operativo · Control de Aflatoxinas</div><div class="muted" style="font-size:12px;margin-bottom:12px">Mesa de luz UV + clasificación manual · Peligro dominante</div><div style="font-size:13px;line-height:1.6"><b>Criterios de acción:</b> Resultado lote ≤ 3 µg/kg (alerta interna) / ≤ 4 µg/kg (límite UE)<br><b>Validación:</b> DT.HC.03<br><b>Monitoreo:</b> Inspección UV 100% del flujo + 1 muestra/lote a laboratorio externo (HPLC-FLD)<br><b>Acción correctiva:</b> Si > 3 µg/kg → cuarentena, re-pasar por mesa UV, análisis confirmatorio. Si > 4 µg/kg → rechazo y NC.<br><b>Responsable:</b> Operador de clasificación + Inspector de calidad (Renata Cuéllar)</div></div>';
+  h+='</div>';c.innerHTML=h;
+}
+
+function renderSGIA(){
+  var c=document.getElementById('sgiaContent');if(!c)return;
+  var ncsAbiertas=FSSC_NCS.filter(function(n){return n.estado!=='Cerrada';});
+  var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">Dirección General</div><div class="h2 serif" style="font-size:22px;font-weight:700">Estado del SGIA</div><div class="muted" style="font-size:13px;margin-top:4px">Visión consolidada · Próxima recertificación FSSC 22000 v6: 12 agosto 2026</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px">';
+  h+='<div class="stat"><div class="stat-label">Conformidad global</div><div class="stat-value" style="color:var(--ok)">86%</div><div class="stat-foot">Promedio 10 cláusulas</div></div>';
+  h+='<div class="stat"><div class="stat-label">NCs abiertas</div><div class="stat-value" style="color:'+(ncsAbiertas.length>3?'var(--danger)':'var(--ok)')+'">'+ncsAbiertas.length+'</div><div class="stat-foot"><span class="delta-up">1 mayor</span> · 2 menores</div></div>';
+  h+='<div class="stat"><div class="stat-label">Aflatoxinas (µg/kg)</div><div class="stat-value" style="color:var(--ok)">1.8<span style="font-size:14px;color:var(--ink-400)">/4.0</span></div><div class="stat-foot">Promedio mes · Límite UE</div></div>';
+  h+='<div class="stat"><div class="stat-label">Cultura de inocuidad</div><div class="stat-value" style="color:var(--warn)">68<span style="font-size:14px;color:var(--ink-400)">/100</span></div><div class="stat-foot"><span class="delta-up">+4</span> · Meta 75</div></div>';
+  h+='</div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="font-weight:700;font-size:15px;margin-bottom:12px">Progreso por Cláusula</div><div style="display:flex;flex-direction:column;gap:10px">';
+  FSSC_CLAUSULAS.forEach(function(c){h+='<div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span><b>'+c.n+'.</b> '+c.titulo+'</span><span class="muted mono">'+c.progreso+'%</span></div><div style="height:6px;background:var(--bg-strong);border-radius:999px;overflow:hidden"><span style="display:block;height:100%;width:'+c.progreso+'%;background:var(--green-600);border-radius:999px"></span></div></div>';});
+  h+='</div></div>';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="font-weight:700;font-size:15px;margin-bottom:12px">Certificaciones Vigentes</div><div style="display:flex;flex-direction:column;gap:10px">';
+  [{nombre:"FSSC 22000 v6",cert:"FODA",estado:"Vigente",vence:"12 ago 2026",id:"CLBO_000210"},{nombre:"USDA/EU Orgánico",cert:"Bolicert",estado:"Vigente",vence:"31 dic 2026",id:"BO-BIO-154"},{nombre:"Halal",cert:"IHHO",estado:"Vigente",vence:"15 mar 2027",id:"IHHO-2024-089"},{nombre:"Fair Trade",cert:"FLOCERT",estado:"En proceso",vence:"—",id:"Pendiente"}].forEach(function(ce){
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-soft)"><div><div style="font-weight:600;font-size:13px">'+ce.nombre+'</div><div class="muted" style="font-size:11px">'+ce.cert+' · '+ce.id+'</div></div><div style="text-align:right"><span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;background:'+(ce.estado==='Vigente'?'var(--green-100)':'var(--amber-100)')+';color:'+(ce.estado==='Vigente'?'var(--green-800)':'var(--amber-700)')+'">'+ce.estado+'</span><div class="muted" style="font-size:10.5px;margin-top:2px">Vence '+ce.vence+'</div></div></div>';
+  });
+  h+='</div></div></div>';c.innerHTML=h;
+}
+
+function renderReqFSSC(){
+  var c=document.getElementById('reqsContent');if(!c)return;
+  var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">FSSC 22000 v6</div><div class="h2 serif" style="font-size:22px;font-weight:700">Requisitos Adicionales</div><div class="muted" style="font-size:13px;margin-top:4px">17 requisitos específicos · Sección 11.1 a 11.17 del esquema FSSC v6</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
+  FSSC_REQS_ADICIONALES.forEach(function(r){
+    h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;align-items:flex-start;gap:10px"><span class="mono" style="font-size:12px;font-weight:700;color:var(--navy-700);min-width:36px">'+r.n+'</span><div style="font-size:13px;font-weight:600">'+r.nombre+'</div></div>';
+  });
+  h+='</div>';c.innerHTML=h;
+}
+
+function renderValidaciones(){
+  var c=document.getElementById('validacionesContent');if(!c)return;
+  var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">Cláusula 8.5 · Validación</div><div class="h2 serif" style="font-size:22px;font-weight:700">Validaciones del Plan HACCP</div><div class="muted" style="font-size:13px;margin-top:4px">Documentos Técnicos que validan cada medida de control · FSSC 22000 v6</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy-700);margin-bottom:6px">📎 DT.HC.01</div><div style="font-weight:700;font-size:15px;margin-bottom:8px">Validación PCC 01 — Muerte Microbiana</div><div style="font-size:13px;line-height:1.6;color:var(--ink-700)">Valida que el proceso de cocción/autoclavado (T° ≥ 100°C / 12 min) logra una reducción ≥ 5 log de Salmonella y E.coli en castaña amazónica. Basado en estudios de letalidad térmica y perfil de penetración de calor del producto.</div><div style="margin-top:10px;font-size:11px;color:var(--ink-400)">Archivo: DT.HC.01_Validacion_PCC_01_Muerte_Microbiana.docx</div></div>';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy-700);margin-bottom:6px">📎 DT.HC.02</div><div style="font-weight:700;font-size:15px;margin-bottom:8px">Validación PCC 02 — Control de Metales</div><div style="font-size:13px;line-height:1.6;color:var(--ink-700)">Valida que el detector de metales (Fe 1.5 / NoFe 2.5 / SS 3.0 mm) detecta consistentemente partículas metálicas en el flujo de producto terminado. Incluye estudio de probabilidad de detección y sensibilidad según tipo de partícula.</div><div style="margin-top:10px;font-size:11px;color:var(--ink-400)">Archivo: DT.HC.02_Validacion_PCC_02_Control_de_Metales.docx</div></div>';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px;grid-column:1/-1"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy-700);margin-bottom:6px">📎 DT.HC.03</div><div style="font-weight:700;font-size:15px;margin-bottom:8px">Validación PPR Operativo — Aflatoxina</div><div style="font-size:13px;line-height:1.6;color:var(--ink-700)">Valida que el proceso combinado de mesa de luz UV + clasificación manual reduce efectivamente la concentración de aflatoxinas (B1, B2, G1, G2) a niveles inferiores al límite UE de 4 µg/kg. Incluye estudio estadístico con 142 lotes muestreados y análisis de factores de riesgo por comunidad de origen y tiempo de acopio.</div><div style="margin-top:10px;font-size:11px;color:var(--ink-400)">Archivo: DT.HC.03_Validacion_PPR_Operativo_Aflatoxina.docx</div></div>';
+  h+='</div>';c.innerHTML=h;
+}
+
+function renderCultura(){
+  var c=document.getElementById('culturaContent');if(!c)return;
+  var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">FSSC 22000 v6 · Requisito 11.8</div><div class="h2 serif" style="font-size:22px;font-weight:700">Cultura de Inocuidad Alimentaria</div><div class="muted" style="font-size:13px;margin-top:4px">Score actual: 68/100 · Meta 2026: 75 · Mejora +4 puntos vs trimestre anterior</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px">';
+  h+='<div class="stat"><div class="stat-label">Score global</div><div class="stat-value" style="color:var(--warn)">68<span style="font-size:18px;color:var(--ink-400)">/100</span></div><div class="progress warn" style="margin-top:6px"><span style="width:68%"></span></div></div>';
+  h+='<div class="stat"><div class="stat-label">Empleados evaluados</div><div class="stat-value" style="color:var(--navy-700)">38<span style="font-size:14px;color:var(--ink-400)">/42</span></div><div class="stat-foot">90% de cobertura</div></div>';
+  h+='<div class="stat"><div class="stat-label">Próxima evaluación</div><div class="stat-value" style="font-size:20px;color:var(--ink-700)">Jun 2026</div><div class="stat-foot">Trimestral</div></div>';
+  h+='</div>';
+  h+='<div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:18px"><div style="font-weight:700;font-size:15px;margin-bottom:14px">Pilares de Cultura de Inocuidad</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
+  [{pilar:"Compromiso de la dirección",score:75,accion:"Comité de inocuidad mensual con acta firmada"},{pilar:"Comunicación abierta",score:62,accion:"Buzón anónimo + reuniones pre-turno de 5 min"},{pilar:"Formación y competencia",score:71,accion:"Plan de capacitación 2026 con 12 módulos FSSC"},{pilar:"Empoderamiento del personal",score:58,accion:"Programa 'Yo Reporto' — incentivo por reporte de desviación"},{pilar:"Trabajo en equipo",score:70,accion:"Equipo HACCP multidisciplinario activo (7 miembros)"},{pilar:"Mejora continua",score:72,accion:"Ciclo PDCA documentado con 4 NCs resueltas en Q1 2026"}].forEach(function(p){
+    h+='<div style="border:1px solid var(--border-soft);border-radius:8px;padding:12px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><div style="font-weight:600;font-size:13px">'+p.pilar+'</div><span class="mono" style="font-size:12px;font-weight:700;color:'+(p.score>=75?'var(--ok)':p.score>=65?'var(--warn)':'var(--danger)')+'">'+p.score+'</span></div><div class="progress '+(p.score>=75?'':p.score>=65?'warn':'danger')+'" style="margin-bottom:6px"><span style="width:'+p.score+'%"></span></div><div class="muted" style="font-size:11px">'+p.accion+'</div></div>';
+  });
+  h+='</div></div>';c.innerHTML=h;
+}
+
+function renderModulos(){
+  var c=document.getElementById('modulosContent');if(!c)return;
+  var h='<div class="section-head"><div><div class="eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-500)">Catálogo</div><div class="h2 serif" style="font-size:22px;font-weight:700">Módulos Operativos del SGIA</div><div class="muted" style="font-size:13px;margin-top:4px">Cada módulo está mapeado a una o más cláusulas FSSC 22000 v6</div></div></div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">';
+  [{id:"haccp",l:"Plan HACCP",d:"PCC, oPRP, peligros y diagrama de flujo",c:"Cl. 8.5",icon:"🛡️"},{id:"ncs",l:"No Conformidades",d:"NC, causa raíz y acciones correctivas",c:"Cl. 10.1",icon:"⚠️"},{id:"auditorias",l:"Auditorías",d:"Internas, externas, proveedores, no anunciadas",c:"Cl. 9.2",icon:"📋"},{id:"capacitacion",l:"Capacitación",d:"Plan anual, competencia y registro",c:"Cl. 7.2",icon:"📚"},{id:"proveedores",l:"Proveedores",d:"Evaluación y reevaluación de proveedores",c:"Cl. 7.1.6",icon:"🚚"},{id:"calibracion",l:"Calibración",d:"Equipos críticos y plan de calibración",c:"Cl. 8.7",icon:"🎯"},{id:"trazabilidad",l:"Trazabilidad",d:"Lotes, recall y simulacros",c:"Cl. 8.3",icon:"🔍"},{id:"limpieza",l:"Limpieza / SSOP",d:"Plan maestro y verificación",c:"PPR 8",icon:"🧹"},{id:"plagas",l:"Control de Plagas",d:"MIP, estaciones, bitácora",c:"PPR 9",icon:"🐛"},{id:"foodDefense",l:"Food Defense",d:"TACCP — defensa frente a adulteración",c:"FSSC 2.5.3",icon:"🔒"},{id:"foodFraud",l:"Food Fraud",d:"VACCP — mitigación de fraude",c:"FSSC 2.5.4",icon:"👁️"},{id:"documentos",l:"Gestión Documental",d:"Documentos vigentes + sync Drive",c:"Cl. 7.5",icon:"📄"},{id:"kpis",l:"KPIs y Rendimiento",d:"Indicadores del SGIA",c:"Cl. 9.1",icon:"📊"},{id:"cultura2",l:"Cultura de Inocuidad",d:"Score, pilares e iniciativas",c:"FSSC 2.5.8",icon:"✨"},{id:"revision",l:"Revisión por la Dirección",d:"Inputs y outputs · 9.3",c:"Cl. 9.3",icon:"📋"}].forEach(function(m){
+    h+='<div class="card elev" style="cursor:pointer" onclick="(function(){if(\\''+m.id+'\\'===\\'haccp\\')setView(\\'haccp\\');else if(\\''+m.id+'\\'===\\'ncs\\')setView(\\'ncs\\');else if(\\''+m.id+'\\'===\\'kpis\\')setView(\\'sgia\\');else if(\\''+m.id+'\\'===\\'documentos\\')setView(\\'clausulas\\');else if(\\''+m.id+'\\'===\\'cultura2\\')setView(\\'cultura\\');else if(\\''+m.id+'\\'===\\'trazabilidad\\')setView(\\'calidad\\');else{}})()"><div style="display:flex;gap:12px"><div style="width:36px;height:36px;border-radius:8px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;font-size:16px">'+m.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:14px">'+m.l+'</div><span class="tag">'+m.c+'</span></div><div class="muted" style="font-size:12px;margin-top:4px">'+m.d+'</div></div></div></div>';
+  });
+  h+='</div>';c.innerHTML=h;
+}
 
 function init(){
   var saved=null;try{saved=localStorage.getItem('ingama-theme');}catch(e){}
