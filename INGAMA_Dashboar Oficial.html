@@ -608,10 +608,11 @@ body{min-height:100vh}
     <div id="sbPPRList"></div>
   </div>
   <div class="sb-foot">
-    Actualizado: 31/03/2026<br>
+    <span id="sbSyncDate">Actualizado: —</span><br>
     FSSC 22000 v6 · ISO/TS 22002-1
     <div class="theme-switch"><button id="themeLight" class="active" onclick="setTheme('light')">☀️ Claro</button><button id="themeDark" onclick="setTheme('dark')">🌙 Oscuro</button></div>
     <button class="sb-theme-btn" onclick="openPDFModal()" style="margin-top:6px">📄 Exportar PDF (APA)</button>
+    <button class="sb-theme-btn" onclick="fetch('/api/sync/all',{method:'POST'}).then(function(){var el=document.getElementById('sbSyncDate');if(el){el.textContent='⏳ Sincronizando...';el.style.color='var(--sb-cyan)'}}).catch(function(){})" style="margin-top:4px">🔄 Sincronizar datos</button>
   </div>
 </div>
 
@@ -5565,17 +5566,60 @@ async function init(){
   if(saved==='dark'||saved==='light'){document.documentElement.setAttribute('data-theme', saved);document.getElementById('themeLight').classList.toggle('active',saved==='light');document.getElementById('themeDark').classList.toggle('active',saved==='dark');}
   
   // -- CONEXION AL BACKEND (Datos en Tiempo Real) --
-  try {
-    const response = await fetch('http://127.0.0.1:8000/api/data/produccion');
-    if (response.ok) {
-      const data = await response.json();
-      if (!data.error) {
-         window.AGGREGATES_BY_TAB_GENERATED = data;
-         console.log("Datos reales de Producción inyectados desde Backend SQLite:", data);
+  var backendOk = false;
+  var retries = 0;
+  var maxRetries = 5;
+  
+  while (!backendOk && retries < maxRetries) {
+    try {
+      var [resCalidad, resProd] = await Promise.all([
+        fetch('/api/data/calidad').catch(function(e){ return null; }),
+        fetch('/api/data/produccion').catch(function(e){ return null; })
+      ]);
+      
+      if (resCalidad && resCalidad.ok) {
+        var calData = await resCalidad.json();
+        if (!calData.error && calData.aggregates) {
+           window.AGGREGATES_BY_TAB_GENERATED = calData.aggregates;
+           if (calData.meta) window.DASHBOARD_META_GENERATED = calData.meta;
+           backendOk = true;
+           console.log("✅ Datos reales de Calidad (RC.CC) inyectados desde Backend SQLite");
+        }
       }
+      
+      if (resProd && resProd.ok) {
+        var prodData = await resProd.json();
+        if (!prodData.error) {
+           window.PRODUCCION_AGGREGATES_GENERATED = prodData;
+           console.log("✅ Datos reales de Producción inyectados desde Backend SQLite");
+        }
+      }
+      
+      if (!backendOk) {
+        retries++;
+        if (retries < maxRetries) {
+          console.log("⏳ Backend sincronizando... reintento " + retries + "/" + maxRetries);
+          await new Promise(function(r){ setTimeout(r, 3000); });
+        }
+      }
+    } catch(e) {
+      retries++;
+      if (retries < maxRetries) await new Promise(function(r){ setTimeout(r, 2000); });
     }
-  } catch(e) {
-    console.warn("No se pudo conectar al Backend local. Se usarán datos estáticos por defecto.", e);
+  }
+  
+  // Actualizar indicador de conexión en el topbar
+  var statusEl = document.querySelector('.status-live');
+  if (statusEl) {
+    if (backendOk) {
+      statusEl.textContent = 'DATOS EN VIVO';
+      statusEl.title = 'Conectado al Backend SQLite — datos reales de Google Sheets';
+    } else {
+      statusEl.textContent = 'MODO ESTÁTICO';
+      statusEl.style.color = 'var(--warn)';
+      statusEl.title = 'No se pudo conectar al backend. Usando datos embebidos.';
+      console.warn("No se pudo conectar al Backend. Se usarán datos estáticos por defecto.");
+    }
   }
   // ------------------------------------------------
   

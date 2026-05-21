@@ -845,7 +845,7 @@ def collect_dashboard_metadata(codes):
     }
 
 
-def build_dashboard_files():
+def build_all():
     aggregate_codes = [
         'RC.CC.01',
         'RC.CC.1.1',
@@ -863,21 +863,37 @@ def build_dashboard_files():
     ]
     aggregate_payload = summarize_all(aggregate_codes)
     metadata_payload = collect_dashboard_metadata(list(SHEETS.keys()))
+    return {
+        "aggregates": aggregate_payload,
+        "meta": metadata_payload
+    }
+
+
+def write_files(data):
+    aggregate_payload = data["aggregates"]
+    metadata_payload = data["meta"]
 
     aggregate_json = json.dumps(aggregate_payload, ensure_ascii=False, indent=2)
     metadata_json = json.dumps(metadata_payload, ensure_ascii=False, indent=2)
 
-    Path('aggregates_by_tab_generated.json').write_text(aggregate_json, encoding='utf-8')
+    out_dir = Path(__file__).parent
+    (out_dir / 'aggregates_by_tab_generated.json').write_text(aggregate_json, encoding='utf-8')
     aggregates_js = 'window.AGGREGATES_BY_TAB_GENERATED = ' + aggregate_json + ';\nwindow.AGGREGATES_BY_TAB = window.AGGREGATES_BY_TAB_GENERATED;'
-    Path('aggregates_by_tab_generated.js').write_text(aggregates_js, encoding='utf-8')
-    Path('dashboard_meta_generated.json').write_text(metadata_json, encoding='utf-8')
+    (out_dir / 'aggregates_by_tab_generated.js').write_text(aggregates_js, encoding='utf-8')
+    (out_dir / 'dashboard_meta_generated.json').write_text(metadata_json, encoding='utf-8')
     meta_js = 'window.DASHBOARD_META_GENERATED = ' + metadata_json + ';\nwindow.DASHBOARD_META = window.DASHBOARD_META_GENERATED;'
-    Path('dashboard_meta_generated.js').write_text(meta_js, encoding='utf-8')
+    (out_dir / 'dashboard_meta_generated.js').write_text(meta_js, encoding='utf-8')
+    
     return {
         'aggregatesTabs': len(aggregate_payload),
         'metadataLots': len(metadata_payload['lotAudit']),
         'metadataRecords': len(metadata_payload['latestRecords']),
     }
+
+
+def build_dashboard_files():
+    data = build_all()
+    return write_files(data)
 
 
 def summarize(code):
