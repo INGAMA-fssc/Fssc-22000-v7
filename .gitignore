@@ -41,3 +41,7 @@ PPRo/err.txt
 
 # Bases de datos
 *.db
+ingama.db
+
+# Backend (Oculto del repo)
+backend/
