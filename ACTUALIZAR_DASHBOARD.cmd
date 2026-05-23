@@ -33,7 +33,14 @@ if errorlevel 1 (
 )
 popd
 
+echo [4/4] Sincronizando base de datos SQLite (ingama.db)...
+"%ROOT%backend\.venv\Scripts\python.exe" "sync_sqlite.py"
+if errorlevel 1 (
+  echo ERROR: fallo al actualizar base de datos SQLite.
+  exit /b 1
+)
+
 echo.
-echo OK: dashboard actualizado (calidad + produccion + PPR).
+echo OK: dashboard actualizado (calidad + produccion + PPR + SQLite).
 echo Refresca el navegador con Ctrl+F5.
 exit /b 0

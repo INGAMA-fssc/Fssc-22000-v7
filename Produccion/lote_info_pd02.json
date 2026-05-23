@@ -63,12 +63,18 @@
     "lote_proveedor": "RE 01-CV",
     "lote_trazabilidad": "CONV.08",
     "recepcion_mp": 58550.5,
-    "exportado": 99.0
+    "exportado": 117.0
   },
-  "FV 02-CV": {
-    "lote_proveedor": "FV 02-CV",
-    "lote_trazabilidad": "ORG. 05",
-    "recepcion_mp": 57.3,
+  "BSI 02-26": {
+    "lote_proveedor": "BSI 02-26",
+    "lote_trazabilidad": "ORG.05",
+    "recepcion_mp": 58.545,
     "exportado": "300 MED - 500 MID"
+  },
+  "BSI 03-26": {
+    "lote_proveedor": "BSI 03-26",
+    "lote_trazabilidad": "ORG.06",
+    "recepcion_mp": 57.852,
+    "exportado": "475 MED - 400 MID"
   }
 }

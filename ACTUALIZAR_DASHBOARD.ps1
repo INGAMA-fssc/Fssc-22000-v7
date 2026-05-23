@@ -29,5 +29,11 @@ if ($LASTEXITCODE -ne 0) {
 }
 Pop-Location
 
-Write-Host "OK: dashboard actualizado (calidad + produccion + PPR)." -ForegroundColor Green
+Write-Host "[4/4] Sincronizando base de datos SQLite (ingama.db)..." -ForegroundColor Cyan
+& $python "sync_sqlite.py"
+if ($LASTEXITCODE -ne 0) {
+    throw "Fallo al actualizar base de datos SQLite"
+}
+
+Write-Host "OK: dashboard actualizado (calidad + produccion + PPR + SQLite)." -ForegroundColor Green
 Write-Host "Refresca el navegador con Ctrl+F5." -ForegroundColor Yellow
