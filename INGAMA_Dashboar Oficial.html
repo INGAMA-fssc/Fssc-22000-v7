@@ -300,6 +300,7 @@ body{min-height:100vh}
 .hero-cell.primary .hl{color:rgba(255,255,255,0.7);font-weight:600}
 .hero-cell.primary .hs{color:rgba(255,255,255,0.8)}
 .hero-cell.primary .hv{color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.hero-cell.primary .hv em{color:inherit}
 .hl{font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3);margin-bottom:12px}
 .hv{font-family:var(--serif);font-size:42px;font-weight:600;line-height:1;letter-spacing:-0.02em;color:var(--ink)}
 .hv em{font-style:italic;font-weight:400;font-size:0.7em;color:var(--ink3)}
@@ -967,10 +968,10 @@ html[data-theme="light"] .login-error {
     </button>
     <div class="sb-submenu" id="submenu-control">
       <button class="sb-sub-btn" id="sb-calidad" onclick="setView('calidad')">
-        <span>📊</span> Monitoreo PCC/PPRO (RC.CC)
+        <span>📊</span> Monitoreo PCC/PPRO
       </button>
       <button class="sb-sub-btn" id="sb-produccion" onclick="setView('produccion')">
-        <span>🏭</span> Trazabilidad y Flujos (RC.PD)
+        <span>🏭</span> Trazabilidad y Flujos
       </button>
       <button class="sb-sub-btn" id="sb-ncs" onclick="setView('ncs')">
         <span>⚠️</span> Salidas No Conformes
@@ -1033,7 +1034,7 @@ html[data-theme="light"] .login-error {
         <span>📋</span> Auditorías e Inspecciones
       </button>
       <button class="sb-sub-btn" id="sb-mejora-desempeno" onclick="selectFSSCModule('desempeno', 'sb-mejora-desempeno')">
-        <span>📊</span> Desempeño del SGIA
+        <span>📊</span> Revisión por la Dirección
       </button>
       <button class="sb-sub-btn" id="sb-clausulas" onclick="setView('clausulas')">
         <span>📖</span> Cláusulas ISO 22000
@@ -1088,7 +1089,6 @@ html[data-theme="light"] .login-error {
     </div>
     <div class="tb-right">
       <span class="status-live">SISTEMA ACTIVO</span>
-      <button class="print-btn" onclick="window.print()">↓ PDF</button>
     </div>
   </div>
 
