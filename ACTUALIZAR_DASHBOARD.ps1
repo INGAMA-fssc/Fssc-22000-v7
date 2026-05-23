@@ -1,6 +1,6 @@
 Set-Location $PSScriptRoot
 
-$python = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
+$python = Join-Path $PSScriptRoot "backend\.venv\Scripts\python.exe"
 
 Write-Host "[1/3] Actualizando Calidad (PPRo)..." -ForegroundColor Cyan
 Push-Location "PPRo"

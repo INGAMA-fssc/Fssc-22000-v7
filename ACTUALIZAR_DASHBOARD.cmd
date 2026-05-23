@@ -5,7 +5,7 @@ cd /d "%ROOT%"
 
 echo [1/3] Actualizando Calidad (PPRo)...
 pushd "PPRo"
-"%ROOT%.venv\Scripts\python.exe" "scrape_quality.py" build-dashboard
+"%ROOT%backend\.venv\Scripts\python.exe" "scrape_quality.py" build-dashboard
 if errorlevel 1 (
   popd
   echo ERROR: fallo al actualizar Calidad.
@@ -15,7 +15,7 @@ popd
 
 echo [2/3] Actualizando Produccion...
 pushd "Produccion"
-"%ROOT%.venv\Scripts\python.exe" "scrape_produccion.py"
+"%ROOT%backend\.venv\Scripts\python.exe" "scrape_produccion.py"
 if errorlevel 1 (
   popd
   echo ERROR: fallo al actualizar Produccion.
@@ -25,7 +25,7 @@ popd
 
 echo [3/3] Actualizando PPR (graficos prerrequisitos)...
 pushd "PPR"
-"%ROOT%.venv\Scripts\python.exe" "generar_ppr_charts.py"
+"%ROOT%backend\.venv\Scripts\python.exe" "generar_ppr_charts.py"
 if errorlevel 1 (
   popd
   echo ERROR: fallo al actualizar PPR.
