@@ -5204,6 +5204,47 @@ window._redrawCharts = function(){
   if(typeof renderProdCharts==='function')renderProdCharts();
 };
 
+// HELPER FOR DIRECT DRIVE SHEET LINKS
+function getSheetLink(code) {
+  const c = String(code).trim().toUpperCase();
+  const cc = {
+    "RC.CC.01": "1d0prT3LWszhEhg4zvmgBxQf4bxrLz_e7kF8AAhNijcE",
+    "RC.CC.1.1": "1YhGfSrQ3YtOL535wnerlmCYNxPni8ThzX41WDfy-Fs4",
+    "RC.CC.02": "180CSHCjVKgng9xKAYFTthUfNr_qhNKeGuEXjIPF7tLU",
+    "RC.CC.2.1": "1pS2egPZM_IuEFj33iyMkkXOkMt1uUJL0XrJz0pE1hNU",
+    "RC.CC.04": "1HHW21Eql5j_AlgWrEg92hquBqkEo6t7wCiqpZ2fO_8g",
+    "RC.CC.05": "19tAPT8hR8gUziLQNxVL5V0eo866C4IUr9ljzXWI5mnA",
+    "RC.CC.06": "1Azuyxj2TNKLmNzqx6QvYCLHTlF9v7xr3CJkK0_mt0uI",
+    "RC.CC.07": "1o9WflLxWc2CzcMb_kbXVAq7aGCvfWDx-aVqKAkDsRR0",
+    "RC.CC.08": "1QEiNvG3e4qz9REdlro3O5_7oI26uwy92VwpHFabgCPM",
+    "RC.CC.09": "1UNmL2BFzyBM-MXShC5lpxaMOstnkLh3NO8lXJeQyK5o",
+    "RC.CC.10": "1OKBjSUd7rIdDkHs2fh6Jmp2vudXVcLjtBcq43r7J4CU",
+    "RC.CC.11": "1apbRKPoVq8OXEYfGviZXBRkMvGc-W9Rdy--9RwDXVwI",
+    "RC.CC.13": "1xCVOvIesYySTqYB9qbroVoJtCHhfgPd6Wo0xg5ceZq0",
+    "RC.CC.14": "16mBCHcPztf_YGDI_zqmU5idmzllhw40-rIpyleZgLI0",
+    "RC.CC.16": "16mBCHcPztf_YGDI_zqmU5idmzllhw40-rIpyleZgLI0",
+    "RC.CC.17": "1ZRXfyPBLpqDc0ycwpEG_nkhWd36kCT78calkszVeSvs"
+  };
+  const pd = {
+    "RC.PD.01": "14E6s93GykPGqpVJH9f4gyKiXYV5yutpIvWOAFF7OmYg",
+    "RC.PD.02": "1_aWiCwHrAx1bHpJ3twchTRwX0sCRtmwglVkPE7WrN04",
+    "RC.PD.03": "1Ueb02r1KKiCSlsgr0DFm4LJNLSvHwMtpjsnMmLf82d8",
+    "RC.PD.04": "1fOGAkJ1Yes7WDPusEEjbt71LBw6SP72bReHnCa44wKE",
+    "RC.PD.05": "1l_WaU1PekIp_Cyk79jGhEGhtZkWJ0X6pOnupCnAhSQQ",
+    "RC.PD.06": "17KcWzCQeIyGdsn9YNTjPNtqd7dq1kcB7aQVIGqXKyL8",
+    "RC.PD.07": "1z7zUKc2-kS2BZA6e7Wakzuk0tgoBeV5_F8quvTu2qrA",
+    "RC.PD.08": "1D9R19nsSb0bhqBgEWBCEbeDDdyOmpams8sLMhCAqdf4",
+    "RC.PD.09": "1Ruel5WGlQtLjHIdXsX3LhV6bI3VaxiI4rk_C5qCNvlU",
+    "RC.PD.10": "1IadQ8KERDI8rvKLBKervoSyaotP2Opdtu_n3FmgTJT4",
+    "RC.PD.11": "1Ld8XA13BnSBYoJ6uMsQiptu7v_t4uKFdXwfBwtnFYaI",
+    "RC.PD.12": "1W5eGAe2LOzIrQax_wLI386oZpDXQiAdp9rGgWxdqLQ4",
+    "RC.PD.13": "1p9v0jkbcKgul_Ba40-2166b0vOucHh53U3qbp6aib0M"
+  };
+  if (cc[c]) return `https://docs.google.com/spreadsheets/d/${cc[c]}/edit?usp=sharing`;
+  if (pd[c]) return `https://docs.google.com/spreadsheets/d/${pd[c]}/edit?usp=sharing`;
+  return "#";
+}
+
 // ═══════════════════════════════════════════════════
 // VIEW SWITCHING
 // ═══════════════════════════════════════════════════
@@ -5569,7 +5610,9 @@ function renderHero(){
         <div class="hl">Lote seleccionado</div>
         <div class="hv"><em>${L.codigo}</em></div>
         <div class="hs">${L.proveedor} · ${L.kilosTotal.toLocaleString('es')} kg · ${L.tipo}</div>
-        <div style="font-family:var(--mono);font-size:8.5px;color:rgba(255,255,255,0.55);margin-top:10px;text-transform:uppercase;letter-spacing:0.04em">📊 Origen: Lote de RC.PD.02 · Kilos de RC.PD.01 · Tipo de RC.PD.03</div>
+        <div style="font-family:var(--mono);font-size:8.5px;color:rgba(255,255,255,0.7);margin-top:10px;text-transform:uppercase;letter-spacing:0.04em">
+          📊 Origen: Lote de <a href="${getSheetLink('RC.PD.02')}" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700">RC.PD.02 ↗</a> · Kilos de <a href="${getSheetLink('RC.PD.01')}" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700">RC.PD.01 ↗</a> · Tipo de <a href="${getSheetLink('RC.PD.03')}" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700">RC.PD.03 ↗</a>
+        </div>
       </div>
       <div class="hero-cell">
         <div class="hl">Conformes</div>
@@ -5600,7 +5643,9 @@ function indCard({label,val,unit,limit,rc,pcc,status:st,extra,limitText}){
   return `<div class="ind">
     <div class="ind-dot-wrap">
       <div class="ind-dot ${sClass(s)}"></div>
-      <span class="ind-tag ${pcc?'pcc':''}">${pcc?'PCC · ':''}${rc}</span>
+      <a href="${getSheetLink(rc)}" target="_blank" class="ind-tag ${pcc?'pcc':''}" style="text-decoration:underline;cursor:pointer;color:inherit" title="Abrir registro ${rc} en Google Drive">
+        ${pcc?'PCC · ':''}${rc} ↗
+      </a>
     </div>
     <div class="ind-lbl">${label}</div>
     <div class="ind-val">${val}${unit?`<em>${unit}</em>`:''}</div>
@@ -5683,7 +5728,7 @@ function renderStages(){
         <div class="stage-num">${stg.num}</div>
         <div class="stage-info">
           <div class="stage-nm">${stg.name}</div>
-          <div class="stage-rc">${stg.rc}${stg.pcc?' · <strong style="color:var(--accent2)">PCC</strong>':''}</div>
+          <div class="stage-rc">${stg.rc.split(' · ').map(code => `<a href="${getSheetLink(code)}" target="_blank" style="color:inherit;text-decoration:underline" title="Abrir ${code} en Google Drive" onclick="event.stopPropagation()">${code} ↗</a>`).join(' · ')}${stg.pcc?' · <strong style="color:var(--accent2)">PCC</strong>':''}</div>
         </div>
         <div class="stage-right">
           ${sc.fails?`<span class="pill p-fail">${sc.fails} fuera</span>`:''}
