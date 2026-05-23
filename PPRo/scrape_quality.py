@@ -617,9 +617,9 @@ def pll_number(tab_name):
 
 
 def _lot_from_rows(rows):
-    """Escanea las primeras 8 filas del tab buscando un identificador de lote en los datos.
+    """Escanea las primeras 15 filas del tab buscando un identificador de lote en los datos.
     Retorna el nombre canónico del lote o None si no se encuentra."""
-    for row in rows[:8]:
+    for row in rows[:15]:
         for cell in row:
             s = str(cell).strip().upper()
             if 'ORG. 01' in s:             return 'AA 01-26'
@@ -722,6 +722,12 @@ def group_name(code, tab_name, tab_index=0, rows=None):
     if number <= 34:        return 'BSI 01'     # PLLs 29-34 = BSI 01
     if number <= 40:        return 'RG 03-CV'   # PLLs 35-40 = RG 03-CV
     if number <= 47:        return 'RG 04-CV'   # PLLs 41-47 = RG 04-CV
+    if number <= 55:        return 'FV 01-CV'   # PLLs 48-55 = FV 01-CV
+    if number <= 60:        return 'DA 02-CV'   # PLLs 56-60 = DA 02-CV
+    if number <= 65:        return 'RE 01-CV'   # PLLs 61-65 = RE 01-CV
+    if number <= 70:        return 'BSI 02-26'  # PLLs 66-70 = BSI 02-26
+    if number <= 75:        return 'BSI 03-26'  # PLLs 71-75 = BSI 03-26
+    if number <= 82:        return 'FV 02-CV'   # PLLs 76-82 = FV 02-CV
     return None  # Rangos desconocidos sin identificador: omitir
 
 
