@@ -10,6 +10,7 @@ __pycache__/
 # Virtual env
 .venv/
 venv/
+backend/.venv/
 
 # OS
 .DS_Store
@@ -28,11 +29,7 @@ PPRo/diagnostico/
 PPRo/out.txt
 PPRo/err.txt
 
-# Large generated artifacts (keep tracked if needed by dashboard)
-# PPRo/aggregates_by_tab_generated.json
-# Produccion/produccion_aggregates_generated.json
-
-# Agent Manager worktrees (Kilo/Claude infrastructure)
+# Agent Manager worktrees
 .claude/
 .kilo/worktrees/
 
@@ -41,7 +38,4 @@ PPRo/err.txt
 
 # Bases de datos
 *.db
-ingama.db
-
-# Backend (Oculto del repo)
-backend/
+!ingama.db

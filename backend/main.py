@@ -1,0 +1,182 @@
+from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy.orm import Session
+import os
+import sys
+import json
+import datetime
+import threading
+from fastapi import BackgroundTasks
+
+# Configurar sys.path para poder importar los scripts
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
+
+try:
+    from Produccion.scrape_produccion import build_all as build_produccion_all
+except ImportError:
+    build_produccion_all = None
+
+try:
+    from PPRo.scrape_quality import build_all as build_calidad_all
+except ImportError:
+    build_calidad_all = None
+
+from .database import engine, Base, SessionLocal, get_db
+from . import models
+
+# Crea las tablas en la base de datos si no existen
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="INGAMA API", version="2.0.0")
+
+# CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Servir archivos estáticos (JS generados de PPRo, Produccion, etc.)
+for subdir in ["PPRo", "Produccion"]:
+    path = os.path.join(PROJECT_ROOT, subdir)
+    if os.path.isdir(path):
+        app.mount(f"/{subdir}", StaticFiles(directory=path), name=subdir)
+
+# Ruta absoluta al dashboard oficial
+DASHBOARD_PATH = os.path.join(PROJECT_ROOT, "INGAMA_Dashboar Oficial.html")
+
+
+# ═══════════════════════════════════════════════════════════════
+# FUNCIONES DE SINCRONIZACIÓN
+# ═══════════════════════════════════════════════════════════════
+
+def _upsert_module(db: Session, module_name: str, data: dict):
+    """Inserta o actualiza un módulo en la tabla DashboardData."""
+    json_str = json.dumps(data, ensure_ascii=False)
+    record = db.query(models.DashboardData).filter(
+        models.DashboardData.module_name == module_name
+    ).first()
+    if not record:
+        record = models.DashboardData(module_name=module_name)
+        db.add(record)
+    record.json_payload = json_str
+    record.last_updated = datetime.datetime.utcnow()
+    db.commit()
+    print(f"  [OK] Modulo '{module_name}' sincronizado ({len(json_str):,} bytes)")
+
+
+def sync_calidad_background(db: Session):
+    if not build_calidad_all:
+        return
+    try:
+        print("[SYNC] Sincronizando Calidad (RC.CC) desde Google Sheets...")
+        data = build_calidad_all()
+        _upsert_module(db, "calidad", data)
+    except Exception as e:
+        print(f"[ERROR] Error sincronizando calidad: {e}")
+
+
+def sync_produccion_background(db: Session):
+    if not build_produccion_all:
+        return
+    try:
+        print("[SYNC] Sincronizando Produccion (RC.PD) desde Google Sheets...")
+        data = build_produccion_all()
+        _upsert_module(db, "produccion", data)
+    except Exception as e:
+        print(f"[ERROR] Error sincronizando produccion: {e}")
+
+
+def _auto_sync_on_startup():
+    """Sincroniza todos los módulos en un hilo separado al arrancar."""
+    db = SessionLocal()
+    try:
+        sync_calidad_background(db)
+        sync_produccion_background(db)
+        print("[OK] Auto-sync al arranque completado.")
+    except Exception as e:
+        print(f"[ERROR] Error en auto-sync: {e}")
+    finally:
+        db.close()
+
+
+@app.on_event("startup")
+def on_startup():
+    print("=" * 50)
+    print("  INGAMA API v2.0 -- Iniciando...")
+    print("=" * 50)
+    # Lanzar auto-sync en hilo separado para no bloquear el arranque
+    t = threading.Thread(target=_auto_sync_on_startup, daemon=True)
+    t.start()
+
+
+# ═══════════════════════════════════════════════════════════════
+# RUTAS
+# ═══════════════════════════════════════════════════════════════
+
+@app.get("/")
+def read_root():
+    if os.path.exists(DASHBOARD_PATH):
+        return FileResponse(DASHBOARD_PATH)
+    return {"error": "Archivo HTML no encontrado."}
+
+
+@app.get("/api/status")
+def get_status(db: Session = Depends(get_db)):
+    calidad = db.query(models.DashboardData).filter(models.DashboardData.module_name == "calidad").first()
+    produccion = db.query(models.DashboardData).filter(models.DashboardData.module_name == "produccion").first()
+    return {
+        "status": "ok",
+        "database": "conectada",
+        "time": datetime.datetime.now().isoformat(),
+        "modulos": {
+            "calidad": {
+                "disponible": calidad is not None and calidad.json_payload is not None,
+                "ultima_sync": calidad.last_updated.isoformat() if calidad and calidad.last_updated else None,
+            },
+            "produccion": {
+                "disponible": produccion is not None and produccion.json_payload is not None,
+                "ultima_sync": produccion.last_updated.isoformat() if produccion and produccion.last_updated else None,
+            },
+        },
+    }
+
+
+@app.post("/api/sync/calidad")
+def trigger_sync_calidad(background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    background_tasks.add_task(sync_calidad_background, db)
+    return {"message": "Sincronización de Calidad iniciada en segundo plano."}
+
+
+@app.post("/api/sync/produccion")
+def trigger_sync_produccion(background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    background_tasks.add_task(sync_produccion_background, db)
+    return {"message": "Sincronización de Producción iniciada en segundo plano."}
+
+
+@app.post("/api/sync/all")
+def trigger_sync_all(background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
+    background_tasks.add_task(sync_calidad_background, db)
+    background_tasks.add_task(sync_produccion_background, db)
+    return {"message": "Sincronización de todos los módulos iniciada."}
+
+
+@app.get("/api/data/calidad")
+def get_calidad_data(db: Session = Depends(get_db)):
+    record = db.query(models.DashboardData).filter(models.DashboardData.module_name == "calidad").first()
+    if not record or not record.json_payload:
+        return {"error": "No hay datos de calidad disponibles aún. Sincronización en progreso..."}
+    return json.loads(record.json_payload)
+
+
+@app.get("/api/data/produccion")
+def get_produccion_data(db: Session = Depends(get_db)):
+    record = db.query(models.DashboardData).filter(models.DashboardData.module_name == "produccion").first()
+    if not record or not record.json_payload:
+        return {"error": "No hay datos de producción disponibles aún. Sincronización en progreso..."}
+    return json.loads(record.json_payload)
