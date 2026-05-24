@@ -5096,9 +5096,18 @@ function getLotObject(tabName) {
   const h3 = Math.abs((hash >> 4) % 18);
   const h4 = Math.abs((hash >> 6) % 15);
   
+  const cleanTab = (tabName || "").trim().toUpperCase();
+  let resolvedProveedor = 'Proveedor Genérico';
+  if (cleanTab.startsWith('RG')) resolvedProveedor = 'Ricardo Gamarra Tellez';
+  else if (cleanTab.startsWith('BSI')) resolvedProveedor = 'Barraca San Ignacio';
+  else if (cleanTab.startsWith('DA')) resolvedProveedor = 'Dennis Azucarela';
+  else if (cleanTab.startsWith('AA')) resolvedProveedor = 'AARENARMAPA';
+  else if (cleanTab.startsWith('FV')) resolvedProveedor = 'Fredy Vargas';
+  else if (cleanTab.startsWith('RE')) resolvedProveedor = 'Ricardo Escalante';
+
   const L = staticLot ? JSON.parse(JSON.stringify(staticLot)) : {
     codigo: 'CONV. --',
-    proveedor: 'Proveedor Genérico',
+    proveedor: resolvedProveedor,
     proveedorCorto: tabName,
     certif: tabName.includes('BSI') || tabName.includes('FV 02') ? 'Orgánico' : 'Convencional',
     kilosTotal: 57000,
@@ -5732,7 +5741,7 @@ function renderStages(){
         <div class="stage-num">${stg.num}</div>
         <div class="stage-info">
           <div class="stage-nm">${stg.name}</div>
-          <div class="stage-rc">${stg.rc.split(' · ').map(code => `<a href="${getSheetLink(code)}" target="_blank" style="color:inherit;text-decoration:underline" title="Abrir ${code} en Google Drive" onclick="event.stopPropagation()">${code} ↗</a>`).join(' · ')}${stg.pcc?' · <strong style="color:var(--accent2)">PCC</strong>':''}</div>
+          <div class="stage-rc">${stg.rc}${stg.pcc?' · <strong style="color:var(--accent2)">PCC</strong>':''}</div>
         </div>
         <div class="stage-right">
           ${sc.fails?`<span class="pill p-fail">${sc.fails} fuera</span>`:''}
