@@ -1084,7 +1084,7 @@ html[data-theme="light"] .login-error {
   <!-- TOPBAR -->
   <div class="topbar">
     <div>
-      <div class="tb-title" id="tbTitle">Control Room — Calidad</div>
+      <div class="tb-title" id="tbTitle">Monitoreo de PCC/PPRO</div>
       <div class="tb-sub" id="tbSub">14 Registros RC.CC · INGAMA Beneficiadora · Riberalta</div>
     </div>
     <div class="tb-right">
@@ -5513,7 +5513,7 @@ function setView(v){
   }
 
   const T={
-    'calidad':'Control Room — Calidad',
+    'calidad':'Monitoreo de PCC/PPRO',
     'produccion':'Control Room — Producción',
     'ppr':'Control Room — PPR / FSSC 22000',
     'clausulas':'Cláusulas ISO 22000:2018',
@@ -5615,29 +5615,26 @@ function renderHero(){
     <div class="hero">
       <div class="hero-cell primary">
         <div class="hl">Lote seleccionado</div>
-        <div class="hv"><em>${L.codigo}</em></div>
-        <div class="hs">${L.proveedor} · ${L.kilosTotal.toLocaleString('es')} kg · ${L.tipo}</div>
-        <div style="font-family:var(--mono);font-size:8.5px;color:rgba(255,255,255,0.7);margin-top:10px;text-transform:uppercase;letter-spacing:0.04em">
-          📊 Origen: Lote de <a href="${getSheetLink('RC.PD.02')}" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700">RC.PD.02 ↗</a> · Kilos de <a href="${getSheetLink('RC.PD.01')}" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700">RC.PD.01 ↗</a> · Tipo de <a href="${getSheetLink('RC.PD.03')}" target="_blank" style="color:#fff;text-decoration:underline;font-weight:700">RC.PD.03 ↗</a>
+        <div class="hv" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:6px">
+          <em>${L.proveedorCorto}</em>
+          <span style="font-size:14px;font-weight:700;background:rgba(255,255,255,0.16);padding:3px 8px;border-radius:4px;font-family:var(--mono);color:#fff" title="Lote de trazabilidad">${L.codigo}</span>
         </div>
+        <div class="hs">${L.proveedor} · ${L.kilosTotal.toLocaleString('es')} kg · ${L.tipo}</div>
       </div>
       <div class="hero-cell">
         <div class="hl">Conformes</div>
         <div class="hv" style="color:${COLORS.ok}">${nOk}</div>
         <div class="hs"><span class="pill p-ok">dentro de límite</span></div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--ink-500);margin-top:8px;text-transform:uppercase;letter-spacing:0.04em">🔍 Origen: 14 hojas RC.CC</div>
       </div>
       <div class="hero-cell">
         <div class="hl">En atención</div>
         <div class="hv" style="color:${COLORS.warn}">${nWarn}</div>
         <div class="hs"><span class="pill p-warn">cerca del límite</span></div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--ink-500);margin-top:8px;text-transform:uppercase;letter-spacing:0.04em">🔍 Origen: 14 hojas RC.CC</div>
       </div>
       <div class="hero-cell">
         <div class="hl">Fuera de límite</div>
         <div class="hv" style="color:${COLORS.fail}">${nFail}</div>
         <div class="hs"><span class="pill ${pClass(overall)}">${sLabel(overall)}</span></div>
-        <div style="font-family:var(--mono);font-size:8px;color:var(--ink-500);margin-top:8px;text-transform:uppercase;letter-spacing:0.04em">🔍 Origen: 14 hojas RC.CC</div>
       </div>
     </div>`;
 }
