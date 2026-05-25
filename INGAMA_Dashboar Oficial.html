@@ -306,6 +306,87 @@ body{min-height:100vh}
 .hv em{font-style:italic;font-weight:400;font-size:0.7em;color:var(--ink3)}
 .hs{font-size:13px;color:var(--ink3);margin-top:8px;font-weight:500}
 
+/* ── COLLAPSIBLE SIDEBAR & HAMBURGER ───────────────── */
+.sidebar {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.main-area {
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+body.sidebar-collapsed .sidebar {
+  transform: translateX(-240px);
+}
+body.sidebar-collapsed .main-area {
+  margin-left: 0;
+}
+.hamburger-btn {
+  background: transparent;
+  border: none;
+  color: var(--ink2);
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  transition: background 0.2s, transform 0.2s;
+}
+.hamburger-btn:hover {
+  background: var(--bg-strong);
+  color: var(--ink);
+  transform: scale(1.05);
+}
+.hamburger-btn:active {
+  transform: scale(0.95);
+}
+
+/* ── TOP SUMMARY GRID ────────────────────────────────── */
+.top-summary-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1.25fr 1.25fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.top-summary-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100px;
+}
+.top-summary-card.accent {
+  background: linear-gradient(135deg, var(--green-600), var(--green-800));
+  color: #fff;
+  border-right: none;
+}
+:root[data-theme="dark"] .top-summary-card.accent {
+  background: linear-gradient(135deg, #064E3B, #065F46);
+  color: #f8fafc;
+}
+.top-summary-card.accent::after {
+  content: ''; position: absolute; right: -20px; bottom: -20px;
+  width: 80px; height: 80px; background: rgba(255,255,255,0.1);
+  border-radius: 50%; filter: blur(15px);
+}
+.top-summary-card.accent .hl { color: rgba(255, 255, 255, 0.75); }
+.top-summary-card.accent .hs { color: rgba(255, 255, 255, 0.85); }
+.top-summary-card.accent .hv { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+
+@media(max-width:1150px){
+  .top-summary-grid{grid-template-columns: 1fr 1fr; gap:12px}
+}
+@media(max-width:640px){
+  .top-summary-grid{grid-template-columns: 1fr}
+}
+
 .pill{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:var(--r-xl);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em}
 .p-ok{background:var(--ok-bg);color:var(--ok);border:1px solid rgba(16,185,129,0.2)}
 .p-warn{background:var(--warn-bg);color:var(--warn);border:1px solid rgba(245,158,11,0.2)}
@@ -1067,7 +1148,6 @@ html[data-theme="light"] .login-error {
   <div class="sb-foot">
     <span id="sbSyncDate">Actualizado: —</span><br>
     FSSC 22000 v6 · ISO/TS 22002-1
-    <div class="theme-switch"><button id="themeLight" class="active" onclick="setTheme('light')">☀️ Claro</button><button id="themeDark" onclick="setTheme('dark')">🌙 Oscuro</button></div>
     <div class="logout-btn-container">
       <button class="btn-logout" onclick="logout()">🔓 Cerrar Sesión</button>
     </div>
@@ -1083,11 +1163,17 @@ html[data-theme="light"] .login-error {
 
   <!-- TOPBAR -->
   <div class="topbar">
-    <div>
-      <div class="tb-title" id="tbTitle">Monitoreo de PCC/PPRO</div>
-      <div class="tb-sub" id="tbSub">14 Registros RC.CC · INGAMA Beneficiadora · Riberalta</div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <button class="hamburger-btn" onclick="toggleSidebar()" title="Alternar panel izquierdo">
+        ☰
+      </button>
+      <div>
+        <div class="tb-title" id="tbTitle">Monitoreo de PCC/PPRO</div>
+        <div class="tb-sub" id="tbSub">14 Registros RC.CC · INGAMA Beneficiadora · Riberalta</div>
+      </div>
     </div>
-    <div class="tb-right">
+    <div class="tb-right" style="display:flex;align-items:center;gap:16px">
+      <div class="theme-switch"><button id="themeLight" class="active" onclick="setTheme('light')">☀️ Claro</button><button id="themeDark" onclick="setTheme('dark')">🌙 Oscuro</button></div>
       <span class="status-live">SISTEMA ACTIVO</span>
     </div>
   </div>
@@ -1097,6 +1183,9 @@ html[data-theme="light"] .login-error {
 
     <!-- ═══════════ CALIDAD ═══════════ -->
     <div class="view" id="view-calidad">
+
+      <!-- Resumen General de Planta y Procesos (RC.PD.05 y RC.PD.09) -->
+      <div id="topProductionSummarySection"></div>
 
       <!-- Hero KPIs (V1 style) -->
       <div id="heroSection"></div>
@@ -5194,6 +5283,13 @@ function toggleTheme(){
   var current=document.documentElement.getAttribute('data-theme')||'light';
   setTheme(current==='dark'?'light':'dark');
 }
+function toggleSidebar() {
+  if (window.innerWidth <= 900) {
+    document.getElementById('sidebar').classList.toggle('show');
+  } else {
+    document.body.classList.toggle('sidebar-collapsed');
+  }
+}
 setTimeout(function(){if(typeof renderV1Charts==='function')renderV1Charts();if(typeof renderProdCharts==='function')renderProdCharts();},50);
 
 window._redrawCharts = function(){
@@ -5627,6 +5723,78 @@ function renderHero(){
         <div class="hs"><span class="pill ${pClass(overall)}">${sLabel(overall)}</span></div>
       </div>
     </div>`;
+}
+
+function renderTopProductionSummary() {
+  const el = document.getElementById('topProductionSummarySection');
+  if (!el) return;
+
+  const L = getCurrentLotObject();
+  if (!L) return;
+
+  // Calculate global summary across all lots
+  const allLots = TAB_REFERENCE.map(t => getLotObject(t));
+  const totalLotes = TAB_REFERENCE.length;
+  const totalKg = allLots.reduce((sum, l) => sum + (l.kilosTotal || 0), 0);
+
+  // Fetch production values for RC.PD.05 (moisture entrance -> exit)
+  const humEnt = getProdVal('RC.PD.05', '% Humedad Entrada', null);
+  const humSal = getProdVal('RC.PD.05', '% Humedad Salida', null);
+  const valPD05 = (humEnt !== null && humSal !== null) ? `${humEnt.toFixed(1)}% → ${humSal.toFixed(1)}%` : 'Sin Datos';
+  const subPD05 = (humEnt !== null && humSal !== null) ? 'PPRO-02 · Entrada a Salida' : 'Lím: ≤25% · En espera de proceso';
+
+  // Fetch production values for RC.PD.09 (drying temp)
+  const temp = getProdVal('RC.PD.09', 'Temp Deshidratacion C', null);
+  const humFin = getProdVal('RC.PD.09', '% Humedad Final', null);
+  const valPD09 = (temp !== null) ? `${temp.toFixed(1)}°C` : 'Sin Datos';
+  const subPD09 = (humFin !== null) ? `PCC-01 · Humedad Final: ${humFin.toFixed(2)}%` : 'Lím: ≥75°C · En espera de secado';
+
+  el.innerHTML = `
+    <div class="top-summary-grid">
+      <!-- Card 1: Planta Global (Dorado/Esmeralda) -->
+      <div class="top-summary-card accent">
+        <div class="hl">Resumen Histórico Planta</div>
+        <div class="hv">${totalLotes} <em>Lotes</em></div>
+        <div class="hs">Suma total: ${totalKg.toLocaleString('es')} kg</div>
+      </div>
+      
+      <!-- Card 2: Lote de Proveedor (mockup style) -->
+      <div class="top-summary-card">
+        <div class="hl">Lote de Proveedor</div>
+        <div class="hv" style="font-size: 22px; color: var(--accent); font-style: italic; margin-top: 4px; line-height: 1.2;">
+          ${L.proveedorCorto}
+        </div>
+        <div class="hs" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px;" title="${L.proveedor}">${L.proveedor}</div>
+      </div>
+
+      <!-- Card 3: Lote de Trazabilidad (mockup style) -->
+      <div class="top-summary-card">
+        <div class="hl">Lote de Trazab.</div>
+        <div class="hv" style="margin-top: 4px; display: flex; align-items: center; min-height: 28px;">
+          <span class="pill" style="font-size:12px; font-weight:700; background:rgba(176,138,62,0.15); border:1px solid rgba(176,138,62,0.3); color:#B08A3E; border-radius:4px; padding:3px 8px; font-family:var(--mono);">${L.codigo}</span>
+        </div>
+        <div class="hs" style="margin-top: 4px;">Tipo: ${L.tipo}</div>
+      </div>
+
+      <!-- Card 4: Humedad en Cilindros (RC.PD.05) -->
+      <div class="top-summary-card">
+        <div class="hl">Humedad en Cilindros</div>
+        <div class="hv" style="font-size: 20px; font-family: var(--mono); font-weight: 700; margin-top: 4px; color: var(--ink);">
+          ${valPD05}
+        </div>
+        <div class="hs" style="color: var(--ink3); font-size: 11px; margin-top: 4px;">${subPD05}</div>
+      </div>
+
+      <!-- Card 5: Deshidratado PCC-1 (RC.PD.09) -->
+      <div class="top-summary-card">
+        <div class="hl">Temperatura Deshidratado</div>
+        <div class="hv" style="font-size: 20px; font-family: var(--mono); font-weight: 700; margin-top: 4px; color: var(--ink);">
+          ${valPD09}
+        </div>
+        <div class="hs" style="color: var(--ink3); font-size: 11px; margin-top: 4px;">${subPD09}</div>
+      </div>
+    </div>
+  `;
 }
 
 // ═══════════════════════════════════════════════════
@@ -6275,6 +6443,7 @@ function renderCoverage(){
 function renderCalidad(){
   const sheets=computeSheets();
   renderLoteGrid();
+  renderTopProductionSummary();
   renderHero();
   renderStages();
   renderV1Charts();
