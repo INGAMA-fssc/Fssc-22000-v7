@@ -5152,6 +5152,22 @@ function getLotObject(tabName) {
     L.exportacion.salmonella = salmVal;
   }
 
+  // Extraer datos de RC.CC.11 (Broken)
+  L.broken = {
+    podrida: getVal(sheets, "RC.CC.11", "% Podrida Broken N", 0.40),
+    chias: getVal(sheets, "RC.CC.11", "Chias Broken", 0.63),
+    puntoCafe: getVal(sheets, "RC.CC.11", "Punto Cafe", 0.20),
+    cajasTotal: getVal(sheets, "RC.CC.06", "Cajas Reembazadas (Promedio)", 62)
+  };
+  
+  // Extraer datos de RC.CC.13 (Peso PT)
+  L.peso = {
+    tara: getVal(sheets, "RC.CC.13", "Tara Promedio (kg)", 0.68),
+    pesoNeto: getVal(sheets, "RC.CC.13", "Peso Neto (kg)", 19.96),
+    balanza: "AE-11",
+    cumple: getVal(sheets, "RC.CC.13", "Cumple", "SI")
+  };
+
   return L;
 }
 
@@ -5684,7 +5700,7 @@ function renderStages(){
       ]
     },
     {
-      key:'exportacion',num:'06',name:'Embalado, PT y exportación',rc:'RC.CC.09 · RC.CC.10',
+      key:'exportacion',num:'06',name:'Embalado, PT y exportación',rc:'RC.CC.09 · RC.CC.10 · RC.CC.11 · RC.CC.13',
       indicators:[
         {label:'Aflatoxina B1 (COA)',val:e.aflatoxB1,unit:' ppb',rc:'RC.CC.09',limitText:'Límite: ≤ 5 ppb (UE: 2 ppb)',status:'ok'},
         {label:'Aflatoxinas totales (COA)',val:e.aflatoxTotal,unit:' ppb',rc:'RC.CC.09',limitText:'Límite: ≤ 10 ppb',status:'ok'},
@@ -5692,6 +5708,8 @@ function renderStages(){
         {label:'E. coli',val:e.ecoli,rc:'RC.CC.09',limitText:'Límite: Ausente',status:e.ecoli==='Ausente'?'ok':'fail'},
         {label:'Salmonella',val:e.salmonella,rc:'RC.CC.09',limitText:'Límite: Ausente',status:e.salmonella==='Ausente'?'ok':'fail'},
         {label:'Inspección contenedor',val:e.inspec,rc:'RC.CC.10',limitText:`Contenedor: ${e.contenedor}`,status:e.inspec==='Aprobado'?'ok':'warn'},
+        {label:'Cajas Broken Embaladas (RC.CC.11)',val:L.broken.cajasTotal,unit:' cajas',rc:'RC.CC.11',limitText:`% Chías Broken: ${L.broken.chias}%`,status:'ok'},
+        {label:'Peso Neto Promedio (RC.CC.13)',val:L.peso.pesoNeto,unit:' kg',limit:19.80,rc:'RC.CC.13',limitText:`Balanza: ${L.peso.balanza} · Tara: ${L.peso.tara}kg`,status:L.peso.pesoNeto>=19.80?'ok':'fail'},
       ]
     }
   ];
@@ -5741,6 +5759,21 @@ function renderStages(){
                 <div class="chart-wrap" style="height: 180px;"><canvas id="chart_stage_${stg.key}"></canvas></div>
               </div>
             </div>
+            ` : stg.key === 'exportacion' ? `
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; width: 100%;">
+              <div>
+                <div class="chart-title" style="font-size: 10px; margin-bottom: 6px; color: var(--accent2);">% Humedad Producto Terminado (PPRO-06)</div>
+                <div class="chart-wrap" style="height: 180px;"><canvas id="chart_stage_${stg.key}"></canvas></div>
+              </div>
+              <div>
+                <div class="chart-title" style="font-size: 10px; margin-bottom: 6px; color: var(--accent2);">% Chías en Broken Embalado (RC.CC.11)</div>
+                <div class="chart-wrap" style="height: 180px;"><canvas id="chart_stage_broken"></canvas></div>
+              </div>
+              <div>
+                <div class="chart-title" style="font-size: 10px; margin-bottom: 6px; color: var(--accent2);">Peso Neto Promedio Empaque (RC.CC.13)</div>
+                <div class="chart-wrap" style="height: 180px;"><canvas id="chart_stage_peso"></canvas></div>
+              </div>
+            </div>
             ` : `
             <div class="chart-wrap" style="height: 200px;"><canvas id="chart_stage_${stg.key}"></canvas></div>
             `}
@@ -5786,138 +5819,12 @@ function renderV1Charts(){
   ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:getColors().ink3,font:{size:9}}}},scales:{r:{min:0,max:140,ticks:{color:getColors().ink3,backdropColor:'transparent',stepSize:35},grid:{color:getColors().grid},pointLabels:{color:getColors().ink2,font:{size:9}},angleLines:{color:'var(--line2)'}}}}});
 }
 
-function renderStageChart(key) {
-  if (!window.Chart) return;
-  const allLots = TAB_REFERENCE.map(t => getLotObject(t));
-  const currentLot = getCurrentLotObject();
-  
-  const titleEl = document.getElementById(`title_chart_${key}`);
-  const subEl = document.getElementById(`sub_chart_${key}`);
-  
-  let label = '';
-  let subText = '';
-  let limit = 0;
-  let unit = '';
-  let dataExtractor = (l) => 0;
-  
-  switch(key) {
-    case 'recepcion':
-      label = '% Humedad Recepción (PPRO-02)';
-      subText = 'RC.CC.14 · Comparación histórica de humedad de materia prima · Lím: ≤ 25%';
-      limit = 25;
-      unit = '%';
-      dataExtractor = (l) => l.recepcion.humedad;
-      break;
-    case 'sancochado':
-      label = 'Presión del Autoclave (PCC-01)';
-      subText = 'RC.CC.17 · Control de presión crítica del autoclave · Límite Crítico: 4 bar';
-      limit = 4;
-      unit = ' bar';
-      dataExtractor = (l) => l.sancochado.presionAuto;
-      break;
-    case 'seleccionado':
-      label = '% Podrida Promedio (PPRO-04)';
-      subText = 'RC.CC.01 · Defectos en lona y zarandas · Límite Podrida < 3% / Ombligo < 2%';
-      limit = 3;
-      unit = '%';
-      dataExtractor = (l) => l.seleccionado.promPod;
-      
-      // Render selection specifics embedded inside Stage 3 body
-      setTimeout(() => {
-        renderStageSeleccionadoSpecifics(currentLot);
-      }, 50);
-      break;
-    case 'deshidratado':
-      label = '% Dañadas Hornos (PPRO-05)';
-      subText = 'RC.CC.04 · Control de almendra dañada en hornos · Límite: ≤ 5%';
-      limit = 5;
-      unit = '%';
-      dataExtractor = (l) => l.deshidratado.danadas;
-      break;
-    case 'detector':
-      label = 'Cajas PT';
-      subText = 'RC.CC.06 · Cajas producidas, pinchadas y reembaladas';
-      break;
-    case 'exportacion':
-      label = '% Humedad PT (PPRO-06)';
-      subText = 'RC.CC.09 · Control de humedad final en envasado · Límite: ≤ 7%';
-      limit = 7;
-      unit = '%';
-      dataExtractor = (l) => l.exportacion.humPT;
-      break;
-  }
-  
-  if (titleEl) titleEl.textContent = label;
-  if (subEl) subEl.textContent = subText;
-  
-  const canvasId = `chart_stage_${key}`;
-  destroyChart(canvasId);
+function renderSingleBarChart(canvasId, allLots, currentLot, dataExtractor, limit, unit, label, isGreaterOrEqual = false) {
   const cv = document.getElementById(canvasId);
   if (!cv) return;
   
+  destroyChart(canvasId);
   const labels = allLots.map(l => l.proveedorCorto);
-  
-  // Custom multi-series renderer for Stage 5 (Detector / Cajas PT)
-  if (key === 'detector') {
-    charts[canvasId] = new Chart(cv, {
-      type: 'bar',
-      data: {
-        labels: labels,
-        datasets: [
-          {
-            label: 'Cajas Producidas',
-            data: allLots.map(l => l.pt.cajasProducidas),
-            backgroundColor: allLots.map(l => (currentLot && sameTab(l.proveedorCorto, currentLot.proveedorCorto)) ? '#B08A3E' : 'rgba(46, 125, 91, 0.6)'),
-            borderColor: allLots.map(l => (currentLot && sameTab(l.proveedorCorto, currentLot.proveedorCorto)) ? '#ffcc00' : '#2C4A3E'),
-            borderWidth: 1.5,
-            borderRadius: 3
-          },
-          {
-            label: 'Cajas Pinchadas',
-            data: allLots.map(l => l.pt.cajasPinchadas),
-            backgroundColor: 'rgba(178, 62, 62, 0.7)',
-            borderColor: COLORS.fail,
-            borderWidth: 1.5,
-            borderRadius: 3
-          },
-          {
-            label: 'Reembaladas',
-            data: allLots.map(l => l.pt.cajasReembazadas),
-            backgroundColor: 'rgba(193, 121, 23, 0.7)',
-            borderColor: COLORS.warn,
-            borderWidth: 1.5,
-            borderRadius: 3
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            labels: {
-              color: getColors().ink3,
-              font: { family: 'JetBrains Mono', size: 9 },
-              boxWidth: 10
-            }
-          }
-        },
-        scales: {
-          y: {
-            grid: { color: getColors().grid },
-            ticks: { color: getColors().ink3, font: { size: 9 } }
-          },
-          x: {
-            grid: { display: false },
-            ticks: { color: getColors().ink3, font: { size: 9 } }
-          }
-        }
-      }
-    });
-    return;
-  }
-  
-  // Standard single series renderer with threshold line
   const dataValues = allLots.map(l => dataExtractor(l));
   
   const backgroundColors = allLots.map(l => {
@@ -5925,10 +5832,10 @@ function renderStageChart(key) {
       return '#B08A3E'; // Gold highlight for active lot
     }
     const val = dataExtractor(l);
-    if (key === 'recepcion' || key === 'sancochado' || key === 'deshidratado' || key === 'exportacion') {
+    if (isGreaterOrEqual) {
+      return val < limit ? `${COLORS.fail}aa` : val < (limit * 1.01) ? `${COLORS.warn}aa` : 'rgba(46, 125, 91, 0.5)';
+    } else {
       return val > limit ? `${COLORS.fail}aa` : val > (limit * 0.8) ? `${COLORS.warn}aa` : 'rgba(46, 125, 91, 0.5)';
-    } else { // podridas / ombligos
-      return val >= limit ? `${COLORS.fail}aa` : val >= (limit * 0.78) ? `${COLORS.warn}aa` : 'rgba(46, 125, 91, 0.5)';
     }
   });
 
@@ -5938,7 +5845,7 @@ function renderStageChart(key) {
     }
     return '#2C4A3E';
   });
-  
+
   charts[canvasId] = new Chart(cv, {
     type: 'bar',
     data: {
@@ -6002,6 +5909,138 @@ function renderStageChart(key) {
       }
     }
   });
+}
+
+function renderStageDetectorChart(allLots, currentLot) {
+  const canvasId = 'chart_stage_detector';
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  
+  destroyChart(canvasId);
+  const labels = allLots.map(l => l.proveedorCorto);
+  
+  charts[canvasId] = new Chart(cv, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'Cajas Producidas',
+          data: allLots.map(l => l.pt.cajasProducidas),
+          backgroundColor: allLots.map(l => (currentLot && sameTab(l.proveedorCorto, currentLot.proveedorCorto)) ? '#B08A3E' : 'rgba(46, 125, 91, 0.6)'),
+          borderColor: allLots.map(l => (currentLot && sameTab(l.proveedorCorto, currentLot.proveedorCorto)) ? '#ffcc00' : '#2C4A3E'),
+          borderWidth: 1.5,
+          borderRadius: 3
+        },
+        {
+          label: 'Cajas Pinchadas',
+          data: allLots.map(l => l.pt.cajasPinchadas),
+          backgroundColor: 'rgba(178, 62, 62, 0.7)',
+          borderColor: COLORS.fail,
+          borderWidth: 1.5,
+          borderRadius: 3
+        },
+        {
+          label: 'Reembaladas',
+          data: allLots.map(l => l.pt.cajasReembazadas),
+          backgroundColor: 'rgba(193, 121, 23, 0.7)',
+          borderColor: COLORS.warn,
+          borderWidth: 1.5,
+          borderRadius: 3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: {
+            color: getColors().ink3,
+            font: { family: 'JetBrains Mono', size: 9 },
+            boxWidth: 10
+          }
+        }
+      },
+      scales: {
+        y: {
+          grid: { color: getColors().grid },
+          ticks: { color: getColors().ink3, font: { size: 9 } }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: getColors().ink3, font: { size: 9 } }
+        }
+      }
+    }
+  });
+}
+
+function renderStageChart(key) {
+  if (!window.Chart) return;
+  const allLots = TAB_REFERENCE.map(t => getLotObject(t));
+  const currentLot = getCurrentLotObject();
+  
+  const titleEl = document.getElementById(`title_chart_${key}`);
+  const subEl = document.getElementById(`sub_chart_${key}`);
+  
+  let label = '';
+  let subText = '';
+  
+  switch(key) {
+    case 'recepcion':
+      label = '% Humedad Recepción (PPRO-02)';
+      subText = 'RC.CC.14 · Comparación histórica de humedad de materia prima · Lím: ≤ 25%';
+      if (titleEl) titleEl.textContent = label;
+      if (subEl) subEl.textContent = subText;
+      renderSingleBarChart('chart_stage_recepcion', allLots, currentLot, l => l.recepcion.humedad, 25, '%', '% Humedad');
+      break;
+      
+    case 'sancochado':
+      label = 'Presión del Autoclave (PCC-01)';
+      subText = 'RC.CC.17 · Control de presión crítica del autoclave · Límite Crítico: 4 bar';
+      if (titleEl) titleEl.textContent = label;
+      if (subEl) subEl.textContent = subText;
+      renderSingleBarChart('chart_stage_sancochado', allLots, currentLot, l => l.sancochado.presionAuto, 4, ' bar', 'Presión Autoclave');
+      break;
+      
+    case 'seleccionado':
+      label = '% Podrida Promedio (PPRO-04)';
+      subText = 'RC.CC.01 · Defectos en lona y zarandas · Límite Podrida < 3% / Ombligo < 2%';
+      if (titleEl) titleEl.textContent = label;
+      if (subEl) subEl.textContent = subText;
+      renderSingleBarChart('chart_stage_seleccionado', allLots, currentLot, l => l.seleccionado.promPod, 3, '%', '% Podrida Promedio');
+      setTimeout(() => {
+        renderStageSeleccionadoSpecifics(currentLot);
+      }, 50);
+      break;
+      
+    case 'deshidratado':
+      label = '% Dañadas Hornos (PPRO-05)';
+      subText = 'RC.CC.04 · Control de almendra dañada en hornos · Límite: ≤ 5%';
+      if (titleEl) titleEl.textContent = label;
+      if (subEl) subEl.textContent = subText;
+      renderSingleBarChart('chart_stage_deshidratado', allLots, currentLot, l => l.deshidratado.danadas, 5, '%', '% Dañadas');
+      break;
+      
+    case 'detector':
+      label = 'Cajas PT';
+      subText = 'RC.CC.06 · Cajas producidas, pinchadas y reembaladas';
+      if (titleEl) titleEl.textContent = label;
+      if (subEl) subEl.textContent = subText;
+      renderStageDetectorChart(allLots, currentLot);
+      break;
+      
+    case 'exportacion':
+      label = 'Monitoreo PT Embalado y Embarque';
+      subText = 'Control consolidado de humedad final, broken y peso neto promedio';
+      if (titleEl) titleEl.textContent = label;
+      if (subEl) subEl.textContent = subText;
+      renderSingleBarChart('chart_stage_exportacion', allLots, currentLot, l => l.exportacion.humPT, 7, '%', '% Humedad PT');
+      renderSingleBarChart('chart_stage_broken', allLots, currentLot, l => l.broken.chias, 2, '%', '% Chías Broken');
+      renderSingleBarChart('chart_stage_peso', allLots, currentLot, l => l.peso.pesoNeto, 19.80, ' kg', 'Peso Neto Promedio', true);
+      break;
+  }
 }
 
 function renderStageSeleccionadoSpecifics(L) {
