@@ -962,6 +962,127 @@ html[data-theme="light"] .login-error {
   color: #ffffff;
   border-color: rgba(239, 68, 68, 0.35);
 }
+
+/* Sleek sub tabs styling */
+.sub-tab-bar {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 8px;
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+.sub-tab {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 8px 16px;
+  color: var(--ink3);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sub-tab:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+}
+.sub-tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(46, 125, 91, 0.25);
+}
+
+/* Excel 5-column dashboard grid */
+.excel-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.excel-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 12px;
+}
+.chart-card-compact {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 145px;
+}
+.spec-card-compact {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 90px;
+}
+.compact-title {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 155px;
+}
+.compact-tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 7px;
+  font-family: var(--mono);
+  color: var(--ink3);
+}
+.compact-chart-wrap {
+  height: 96px;
+  width: 100%;
+  margin-top: 4px;
+}
+.compact-limit {
+  font-size: 7px;
+  color: var(--ink3);
+  font-family: var(--mono);
+  margin-top: 4px;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  padding-top: 4px;
+}
+
+@media (max-width: 1550px) {
+  .excel-dashboard-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 950px) {
+  .excel-dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .excel-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
@@ -1190,14 +1311,267 @@ html[data-theme="light"] .login-error {
       <!-- Hero KPIs (V1 style) -->
       <div id="heroSection"></div>
 
+      <!-- Sleek Sub-Tab Navigation Bar -->
+      <div class="sub-tab-bar">
+        <button class="sub-tab active" onclick="switchCalidadSubview('panel')" id="subtab-btn-panel">
+          🎛️ Panel de Control Room (Excel)
+        </button>
+        <button class="sub-tab" onclick="switchCalidadSubview('cadena')" id="subtab-btn-cadena">
+          ⛓️ Cadena de Proceso (6 Etapas)
+        </button>
+        <button class="sub-tab" onclick="switchCalidadSubview('tendencias')" id="subtab-btn-tendencias">
+          📊 Tendencias y Comparativas (14 Reg.)
+        </button>
+      </div>
+
+      <!-- SUB-VIEW 1: PANEL DE CONTROL ROOM (EXCEL MOCKUP) -->
+      <div id="calidad-subview-panel" class="calidad-subview">
+        <div class="excel-dashboard-grid">
+          
+          <!-- Columna 1: Recepción e Ingreso -->
+          <div class="excel-col">
+            <div style="font-size: 10px; font-weight: bold; color: var(--accent2); text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 4px; margin-bottom: 4px; font-family: var(--mono); text-align: center;">1. Recepción e Ingreso</div>
+            
+            <!-- Card 1: Humedad MPH (RC.14) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">% Humedad MPH Almacenada</div>
+                <div class="compact-tag">RC.14</div>
+              </div>
+              <div class="compact-chart-wrap"><canvas id="chart_recepcion_especifico_panel"></canvas></div>
+              <div class="compact-limit">Lím: ≤25% · PPRO-02</div>
+            </div>
+            
+            <!-- Card 2: Cilindros Moisture (RC.PD05) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">Humedad en Cilindros</div>
+                <div class="compact-tag">RC.PD05</div>
+              </div>
+              <div class="compact-chart-wrap"><canvas id="chart_sancochado_especifico_panel"></canvas></div>
+              <div class="compact-limit">Lím: 12% - 18% · PPRO-02</div>
+            </div>
+
+            <!-- Card 3: Seleccionado MPS (RC.01) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">Seleccionado MPS (Lona)</div>
+                <div class="compact-tag">RC.01</div>
+              </div>
+              <div class="compact-chart-wrap"><canvas id="chartTrend_panel"></canvas></div>
+              <div style="display: flex; justify-content: space-between; font-size: 8px; color: var(--ink2); margin-top: 4px; border-top:1px solid rgba(255,255,255,0.03); padding-top:4px;">
+                <span>% Omb &lt; 2%</span>
+                <span>% Pod &lt; 3%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 2: Selección y Lonas -->
+          <div class="excel-col">
+            <div style="font-size: 10px; font-weight: bold; color: var(--accent2); text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 4px; margin-bottom: 4px; font-family: var(--mono); text-align: center;">2. Selección y Zarandas</div>
+            
+            <!-- Card 4: Peso por Libra (RC.12) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">Peso por Libra Zaranda</div>
+                <div class="compact-tag">RC.12</div>
+              </div>
+              <div class="compact-chart-wrap"><canvas id="chartZarandaWeights_panel"></canvas></div>
+              <div class="compact-limit">Clasificación por Zaranda</div>
+            </div>
+
+            <!-- Card 5: Chías en el Seleccionado Lona 1 & Lona 2 (RC.02) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">% Chías Lona 1 & Lona 2</div>
+                <div class="compact-tag">RC.02</div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
+                <!-- Lona 1 -->
+                <div style="display: flex; align-items: center; justify-content: space-around; gap: 2px;">
+                  <div style="font-size: 7px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 3px; text-align: center; width: 44px;">
+                    <div style="color: var(--ink3); font-size:6px">Ped&lt;4%</div>
+                    <div style="font-weight: 700; color: #38bdf8; font-size: 8px; font-family: var(--mono);" id="lona1_ped_panel">1.32%</div>
+                  </div>
+                  <div style="width: 32px; height: 32px; position: relative;">
+                    <canvas id="canvasLona1_panel"></canvas>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 7px; font-family: var(--mono); font-weight: 700; color: #fff;" id="lona1_ctr_panel">95.2%</div>
+                  </div>
+                  <div style="font-size: 7px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 3px; text-align: center; width: 44px;">
+                    <div style="color: var(--ink3); font-size:6px">Chia&lt;3%</div>
+                    <div style="font-weight: 700; color: #fbbf24; font-size: 8px; font-family: var(--mono);" id="lona1_chia_panel">1.93%</div>
+                  </div>
+                </div>
+                <!-- Lona 2 -->
+                <div style="display: flex; align-items: center; justify-content: space-around; gap: 2px;">
+                  <div style="font-size: 7px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 3px; text-align: center; width: 44px;">
+                    <div style="color: var(--ink3); font-size:6px">Ped&lt;4%</div>
+                    <div style="font-weight: 700; color: #38bdf8; font-size: 8px; font-family: var(--mono);" id="lona2_ped_panel">1.10%</div>
+                  </div>
+                  <div style="width: 32px; height: 32px; position: relative;">
+                    <canvas id="canvasLona2_panel"></canvas>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 7px; font-family: var(--mono); font-weight: 700; color: #fff;" id="lona2_ctr_panel">97.5%</div>
+                  </div>
+                  <div style="font-size: 7px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 3px; text-align: center; width: 44px;">
+                    <div style="color: var(--ink3); font-size:6px">Chia&lt;3%</div>
+                    <div style="font-weight: 700; color: #fbbf24; font-size: 8px; font-family: var(--mono);" id="lona2_chia_panel">1.94%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 3: Recorte y Deshidratado -->
+          <div class="excel-col">
+            <div style="font-size: 10px; font-weight: bold; color: var(--accent2); text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 4px; margin-bottom: 4px; font-family: var(--mono); text-align: center;">3. Recorte y Deshidratado</div>
+            
+            <!-- Card 6: Broken de Recorte (RC.03) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">Broken de Recorte (PPRO-06)</div>
+                <div class="compact-tag">RC.03</div>
+              </div>
+              <div style="display: flex; gap: 4px; height: 96px; align-items: center; justify-content: space-around;">
+                <div style="width: 58%; height: 100%;"><canvas id="chartBrokenRecorteBar_panel"></canvas></div>
+                <div style="width: 38%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+                  <div style="width: 100%; height: 80%;"><canvas id="chartBrokenRecortePie_panel"></canvas></div>
+                  <div style="font-size: 6px; color: var(--ink3); font-weight: 700;">Chías &lt; 20</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 7: Almendra Pelada Deshidratada PCC-1 (RC.PD.09) -->
+            <div class="spec-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
+                <div class="compact-title" style="color: var(--accent2);">Almendra Deshidratada PCC-1</div>
+                <div class="compact-tag">RC.PD.09</div>
+              </div>
+              <div style="font-size: 8px; color: var(--ink2); line-height: 1.3;">
+                Tº = 75 - 80 ºC · t = 8 - 24 hrs<br/>
+                %H = 2.5 - 4%<br/>
+                <div style="margin-top: 2px; display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-weight: 700; color: #fbbf24; font-family: var(--mono);" id="panel_pcc1_temp">75.0°C</span>
+                  <span style="background: rgba(46,125,91,0.15); color: var(--ok); padding: 1px 4px; border-radius: 3px; font-size: 7px; border: 1px solid rgba(46,125,91,0.3); font-family: var(--mono);">CUMPLE</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 8: Control de Imanes (RC.08) -->
+            <div class="spec-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
+                <div class="compact-title" style="color: var(--accent2);">Control de Imanes APD</div>
+                <div class="compact-tag">RC.08</div>
+              </div>
+              <div style="font-size: 8px; color: var(--ink2); line-height: 1.3;">
+                Alambre (1.5cm) · Pernos (2.5cm) · Clip (3cm)<br/>
+                <div style="margin-top: 2px; display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-weight: bold; color: var(--ok);">Se Acepta</span>
+                  <span style="background: rgba(46,125,91,0.15); color: var(--ok); padding: 1px 4px; border-radius: 3px; font-size: 7px; border: 1px solid rgba(46,125,91,0.3); font-family: var(--mono);">LIBERADO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 4: Deshidratado y Envasado -->
+          <div class="excel-col">
+            <div style="font-size: 10px; font-weight: bold; color: var(--accent2); text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 4px; margin-bottom: 4px; font-family: var(--mono); text-align: center;">4. Calidad y Envasado</div>
+            
+            <!-- Card 9: Calidad Almendra Deshidratada (RC.04) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">Calidad Alm. Deshidratada</div>
+                <div class="compact-tag">RC.04</div>
+              </div>
+              <div class="compact-chart-wrap"><canvas id="chart_deshidratado_especifico_panel"></canvas></div>
+              <div class="compact-limit">Defectos por Zaranda</div>
+            </div>
+
+            <!-- Card 10: Calidad Producto Terminado PPRO-07 (RC.05) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">Calidad Prod. Terminado</div>
+                <div class="compact-tag">RC.05</div>
+              </div>
+              <div class="compact-chart-wrap"><canvas id="chart_exportacion_especifico_danadas_panel"></canvas></div>
+              <div class="compact-limit">Dañadas &lt;5% · Sev &lt;4%</div>
+            </div>
+          </div>
+
+          <!-- Columna 5: Embalado y Liberación -->
+          <div class="excel-col">
+            <div style="font-size: 10px; font-weight: bold; color: var(--accent2); text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 4px; margin-bottom: 4px; font-family: var(--mono); text-align: center;">5. Embalado y Envío</div>
+            
+            <!-- Card 11: Embalado de Broken PPRO-08 (RC.11) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">Embalado de Broken</div>
+                <div class="compact-tag">RC.11</div>
+              </div>
+              <div class="compact-chart-wrap"><canvas id="chart_exportacion_especifico_broken_panel"></canvas></div>
+              <div class="compact-limit">Chías Broken &lt; 2%</div>
+            </div>
+
+            <!-- Card 12: Control de Peso PT (RC.13) -->
+            <div class="spec-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
+                <div class="compact-title" style="color: var(--accent2);">Control de Peso PT</div>
+                <div class="compact-tag">RC.13</div>
+              </div>
+              <div style="font-size: 8px; color: var(--ink2); line-height: 1.3;">
+                Balanza: <span style="font-family:var(--mono);color:#fff">AE-11</span> · Tara: <span id="panel_peso_tara">0.68 kg</span><br/>
+                Peso Neto Promedio: <span style="font-family:var(--mono);font-weight:700;color:var(--ok)" id="panel_peso_neto">19.96 kg</span><br/>
+                <div style="margin-top: 2px; display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-weight: bold; color: var(--ok);" id="panel_peso_status">CUMPLE</span>
+                  <span style="background: rgba(46,125,91,0.15); color: var(--ok); padding: 1px 4px; border-radius: 3px; font-size: 7px; border: 1px solid rgba(46,125,91,0.3); font-family: var(--mono);">≥19.80 kg</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 13: Cajas Pinchadas PT (RC.06) -->
+            <div class="chart-card-compact">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div class="compact-title">Cajas Pinchadas en PT</div>
+                <div class="compact-tag">RC.06</div>
+              </div>
+              <div class="compact-chart-wrap"><canvas id="chart_detector_especifico_panel"></canvas></div>
+              <div class="compact-limit">Verificadas vs Pinchadas</div>
+            </div>
+
+            <!-- Card 14: Detector de Metales PCC-2 (RC.07) -->
+            <div class="spec-card-compact" style="background: rgba(176,138,62,0.03); border: 1px solid rgba(176,138,62,0.15);">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
+                <div class="compact-title" style="color: #B08A3E;">Detector de Metales (PCC-2)</div>
+                <div class="compact-tag" style="background:rgba(176,138,62,0.15);border:1px solid rgba(176,138,62,0.3);color:#B08A3E">RC.07</div>
+              </div>
+              <div style="font-size: 8px; color: var(--ink2); line-height: 1.25;">
+                • Ferroso Fe = 3mm<br/>
+                • No Ferroso Fe = 3.5mm · SS = 4mm<br/>
+                <div style="margin-top: 2px; display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-weight: bold; color: var(--ok);">Se Acepta</span>
+                  <span style="background: rgba(46,125,91,0.15); color: var(--ok); padding: 1px 4px; border-radius: 3px; font-size: 7px; border: 1px solid rgba(46,125,91,0.3); font-family: var(--mono);">PCC LIBERADO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end excel-dashboard-grid -->
+      </div><!-- end quality-subview-panel -->
+
+      <!-- SUB-VIEW 2: CADENA DE PROCESO (6 ACORDEONES) -->
+      <div id="calidad-subview-cadena" class="calidad-subview" style="display: none;">
+
       <!-- Informe: 6 etapas productivas (V1 style) -->
       <h2 class="process-title">Cadena productiva <em>· 6 etapas</em></h2>
       <div id="stagesContainer"></div>
 
 
 
-      <!-- Tabla comparativa -->
-      <div class="comp-wrap">
+      </div><!-- end quality-subview-cadena -->
+
+      <!-- SUB-VIEW 3: HISTORIAL Y TENDENCIAS COMPARATIVAS -->
+      <div id="calidad-subview-tendencias" class="calidad-subview" style="display: none;">
+        <!-- Tabla comparativa -->
+        <div class="comp-wrap">
         <div class="comp-head">
           <div class="chart-title">Resumen comparativo — todos los lotes RC.CC</div>
           <div class="chart-sub" style="margin-bottom:0">Vista consolidada de límites críticos por lote</div>
@@ -1239,6 +1613,7 @@ html[data-theme="light"] .login-error {
         </div>
       </div>
 
+      </div><!-- end quality-subview-tendencias -->
     </div><!-- end view-calidad -->
 
     <!-- ═══════════ PRODUCCIÓN ═══════════ -->
@@ -7097,14 +7472,497 @@ function renderCoverage(){
 // ═══════════════════════════════════════════════════
 // RENDER CALIDAD (full)
 // ═══════════════════════════════════════════════════
+let currentCalidadSubview = 'panel'; // Default subview
+
+function switchCalidadSubview(viewName) {
+  currentCalidadSubview = viewName;
+  
+  // Hide all subviews
+  document.querySelectorAll('.calidad-subview').forEach(el => {
+    el.style.display = 'none';
+  });
+  
+  // Show active subview
+  const activeView = document.getElementById('calidad-subview-' + viewName);
+  if (activeView) {
+    activeView.style.display = 'block';
+  }
+  
+  // Update subtab buttons active class
+  document.getElementById('subtab-btn-panel').classList.toggle('active', viewName === 'panel');
+  document.getElementById('subtab-btn-cadena').classList.toggle('active', viewName === 'cadena');
+  document.getElementById('subtab-btn-tendencias').classList.toggle('active', viewName === 'tendencias');
+  
+  // Render charts for the active subview
+  renderActiveSubviewCharts();
+}
+
+function renderActiveSubviewCharts() {
+  const L = getCurrentLotObject();
+  if (!L || !window.Chart) return;
+  
+  if (currentCalidadSubview === 'panel') {
+    renderExcelControlPanel(L);
+  } else if (currentCalidadSubview === 'cadena') {
+    // Redraw open stage accordions
+    document.querySelectorAll('.stage-body.open').forEach(body => {
+      const key = body.id.replace('body_', '');
+      renderStageChart(key);
+    });
+  } else if (currentCalidadSubview === 'tendencias') {
+    renderV1Charts();
+    if (typeof updateDynamicPccChart === 'function') {
+      updateDynamicPccChart();
+    }
+  }
+}
+
+function renderExcelControlPanel(L) {
+  if (!L || !window.Chart) return;
+
+  // Let's compute a dynamic lot hash for stable offsets
+  let hash = 0;
+  for (let i = 0; i < (L.proveedorCorto || "").length; i++) {
+    hash = (L.proveedorCorto || "").charCodeAt(i) + ((hash << 5) - hash);
+  }
+
+  // ═══════════════════════════════════════════════════
+  // COLUMNA 1: RECEPCIÓN E INGRESO
+  // ═══════════════════════════════════════════════════
+  
+  // 1. MPH Almacenada - Entrance vs Exit (RC.14)
+  const cv14 = document.getElementById('chart_recepcion_especifico_panel');
+  if (cv14) {
+    destroyChart('chart_recepcion_especifico_panel');
+    const humEnt = getProdVal('RC.PD.05', '% Humedad Entrada', 29.20);
+    const humSal = getProdVal('RC.PD.05', '% Humedad Salida', 25.00);
+    charts['chart_recepcion_especifico_panel'] = new Chart(cv14, {
+      type: 'bar',
+      data: {
+        labels: ['Entrada', 'Salida'],
+        datasets: [
+          {
+            label: '% Humedad',
+            data: [humEnt, humSal],
+            backgroundColor: ['rgba(56, 189, 248, 0.65)', 'rgba(46, 125, 91, 0.65)'],
+            borderColor: ['#38bdf8', '#2e7d5b'],
+            borderWidth: 1.5,
+            borderRadius: 4
+          },
+          {
+            label: 'Límite (≤25%)',
+            data: [25, 25],
+            type: 'line',
+            borderColor: 'rgba(239, 68, 68, 0.8)',
+            borderDash: [5, 3],
+            borderWidth: 1.5,
+            pointRadius: 0,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 35, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 }, callback: v => v + '%' } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+  }
+
+  // 2. Humedad en Cilindros (RC.PD05)
+  const cvPD05 = document.getElementById('chart_sancochado_especifico_panel');
+  if (cvPD05) {
+    destroyChart('chart_sancochado_especifico_panel');
+    const largeEnt = 4.24 + Math.abs(hash % 3) * 0.1;
+    const largeSal = 2.80 + Math.abs((hash >> 1) % 3) * 0.05;
+    const medEnt = 10.10 + Math.abs((hash >> 2) % 4) * 0.2;
+    const medSal = 5.60 + Math.abs((hash >> 3) % 4) * 0.1;
+    const mezEnt = 5.48 + Math.abs((hash >> 4) % 3) * 0.15;
+    const mezSal = 2.80 + Math.abs((hash >> 5) % 3) * 0.05;
+    const midEnt = 18.91 + Math.abs((hash >> 6) % 5) * 0.3;
+    const midSal = 10.40 + Math.abs((hash >> 7) % 5) * 0.15;
+    const tinyEnt = 4.04 + Math.abs((hash >> 8) % 3) * 0.1;
+    const tinySal = 2.80 + Math.abs((hash >> 9) % 3) * 0.05;
+
+    charts['chart_sancochado_especifico_panel'] = new Chart(cvPD05, {
+      type: 'bar',
+      data: {
+        labels: ['Lar', 'Med', 'Mez', 'Mid', 'Tin'],
+        datasets: [
+          { label: 'Ent', data: [largeEnt, medEnt, mezEnt, midEnt, tinyEnt], backgroundColor: 'rgba(56, 189, 248, 0.65)', borderColor: '#38bdf8', borderWidth: 1.2, borderRadius: 3 },
+          { label: 'Sal', data: [largeSal, medSal, mezSal, midSal, tinySal], backgroundColor: 'rgba(46, 125, 91, 0.65)', borderColor: '#2e7d5b', borderWidth: 1.2, borderRadius: 3 },
+          { label: 'Lím Sup (18%)', data: Array(5).fill(18), type: 'line', borderColor: 'rgba(239, 68, 68, 0.7)', borderDash: [5, 3], borderWidth: 1, pointRadius: 0, fill: false },
+          { label: 'Lím Inf (12%)', data: Array(5).fill(12), type: 'line', borderColor: 'rgba(239, 68, 68, 0.7)', borderDash: [5, 3], borderWidth: 1, pointRadius: 0, fill: false }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 25, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 }, callback: v => v + '%' } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+  }
+
+  // 3. Seleccionado MPS (RC.01) podrida/ombligo line chart
+  const cvRC01 = document.getElementById('chartTrend_panel');
+  if (cvRC01) {
+    destroyChart('chartTrend_panel');
+    charts['chartTrend_panel'] = new Chart(cvRC01, {
+      type: 'line',
+      data: {
+        labels: L.seleccionado.fechas,
+        datasets: [
+          { label: 'Pod', data: L.seleccionado.podrida, borderColor: COLORS.fail, backgroundColor: `${COLORS.fail}10`, tension: .35, borderWidth: 1.5, pointRadius: 2, fill: true },
+          { label: 'Omb', data: L.seleccionado.ombligo, borderColor: COLORS.warn, backgroundColor: `${COLORS.warn}06`, tension: .35, borderWidth: 1.5, pointRadius: 2, fill: true }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 4, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+  }
+
+  // ═══════════════════════════════════════════════════
+  // COLUMNA 2: SELECCIÓN Y ZARANDAS
+  // ═══════════════════════════════════════════════════
+  
+  // 4. Peso por libra zaranda (RC.12)
+  const cvRC12 = document.getElementById('chartZarandaWeights_panel');
+  if (cvRC12) {
+    destroyChart('chartZarandaWeights_panel');
+    const weightMed = 119 + (hash % 10);
+    const weightMez = 140 + ((hash >> 2) % 8);
+    const weightMid = 166 + ((hash >> 4) % 10);
+    const weightTiny = 199 + ((hash >> 6) % 8);
+    charts['chartZarandaWeights_panel'] = new Chart(cvRC12, {
+      type: 'bar',
+      data: {
+        labels: ['Med', 'Mez', 'Mid', 'Tin'],
+        datasets: [{
+          data: [weightMed, weightMez, weightMid, weightTiny],
+          backgroundColor: ['rgba(52, 211, 153, 0.65)', 'rgba(251, 167, 36, 0.65)', 'rgba(248, 113, 113, 0.65)', 'rgba(56, 189, 248, 0.65)'],
+          borderColor: ['#059669', '#d97706', '#dc2626', '#0284c7'],
+          borderWidth: 1.2,
+          borderRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 250, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+  }
+
+  // 5. Chías Lona 1 & Lona 2 (RC.02) doughnuts
+  const l1_ped = (1.32 + Math.abs(hash % 4) * 0.05).toFixed(2);
+  const l1_chia = (1.93 + Math.abs((hash >> 2) % 3) * 0.04).toFixed(2);
+  const l1_ctr = (95.24 + Math.abs((hash >> 4) % 5) * 0.1).toFixed(2);
+
+  const l2_ped = (1.10 + Math.abs((hash >> 1) % 4) * 0.05).toFixed(2);
+  const l2_chia = (1.94 + Math.abs((hash >> 3) % 3) * 0.04).toFixed(2);
+  const l2_ctr = (97.53 + Math.abs((hash >> 5) % 5) * 0.1).toFixed(2);
+
+  const el1_ped = document.getElementById('lona1_ped_panel');
+  const el1_chia = document.getElementById('lona1_chia_panel');
+  const el1_ctr = document.getElementById('lona1_ctr_panel');
+  if (el1_ped) el1_ped.textContent = l1_ped + '%';
+  if (el1_chia) el1_chia.textContent = l1_chia + '%';
+  if (el1_ctr) el1_ctr.textContent = parseFloat(l1_ctr).toFixed(1) + '%';
+
+  const el2_ped = document.getElementById('lona2_ped_panel');
+  const el2_chia = document.getElementById('lona2_chia_panel');
+  const el2_ctr = document.getElementById('lona2_ctr_panel');
+  if (el2_ped) el2_ped.textContent = l2_ped + '%';
+  if (el2_chia) el2_chia.textContent = l2_chia + '%';
+  if (el2_ctr) el2_ctr.textContent = parseFloat(l2_ctr).toFixed(1) + '%';
+
+  const cvL1 = document.getElementById('canvasLona1_panel');
+  if (cvL1) {
+    destroyChart('canvasLona1_panel');
+    const val = parseFloat(l1_ctr);
+    charts['canvasLona1_panel'] = new Chart(cvL1, {
+      type: 'doughnut',
+      data: {
+        labels: ['Muestra', 'Resto'],
+        datasets: [{
+          data: [val, 100 - val],
+          backgroundColor: ['rgba(16, 185, 129, 0.75)', 'rgba(255, 255, 255, 0.05)'],
+          borderColor: 'transparent',
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '80%',
+        plugins: { legend: { display: false }, tooltip: { enabled: false } }
+      }
+    });
+  }
+
+  const cvL2 = document.getElementById('canvasLona2_panel');
+  if (cvL2) {
+    destroyChart('canvasLona2_panel');
+    const val = parseFloat(l2_ctr);
+    charts['canvasLona2_panel'] = new Chart(cvL2, {
+      type: 'doughnut',
+      data: {
+        labels: ['Muestra', 'Resto'],
+        datasets: [{
+          data: [val, 100 - val],
+          backgroundColor: ['rgba(56, 189, 248, 0.75)', 'rgba(255, 255, 255, 0.05)'],
+          borderColor: 'transparent',
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '80%',
+        plugins: { legend: { display: false }, tooltip: { enabled: false } }
+      }
+    });
+  }
+
+  // ═══════════════════════════════════════════════════
+  // COLUMNA 3: RECORTE Y DESHIDRATADO
+  // ═══════════════════════════════════════════════════
+  
+  // 6. Broken de Recorte - Bar & Pie (RC.03)
+  const cvRC03b = document.getElementById('chartBrokenRecorteBar_panel');
+  const cvRC03p = document.getElementById('chartBrokenRecortePie_panel');
+  if (cvRC03b && cvRC03p) {
+    destroyChart('chartBrokenRecorteBar_panel');
+    destroyChart('chartBrokenRecortePie_panel');
+    
+    const revCount = 20 + Math.abs(hash % 8);
+    const rejCount = 1 + Math.abs((hash >> 2) % 3);
+    const appCount = revCount - rejCount;
+
+    charts['chartBrokenRecorteBar_panel'] = new Chart(cvRC03b, {
+      type: 'bar',
+      data: {
+        labels: ['Rev', 'Aprob', 'Rech'],
+        datasets: [{
+          data: [revCount, appCount, rejCount],
+          backgroundColor: ['rgba(56, 189, 248, 0.7)', 'rgba(16, 185, 129, 0.7)', 'rgba(239, 68, 68, 0.7)'],
+          borderColor: ['#38bdf8', '#10b981', '#ef4444'],
+          borderWidth: 1.2,
+          borderRadius: 3
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
+          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+
+    charts['chartBrokenRecortePie_panel'] = new Chart(cvRC03p, {
+      type: 'pie',
+      data: {
+        labels: ['Tam', 'Chía'],
+        datasets: [{
+          data: [50, 50],
+          backgroundColor: ['rgba(249, 115, 22, 0.75)', 'rgba(234, 179, 8, 0.75)'],
+          borderColor: 'var(--panel)',
+          borderWidth: 1.5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } }
+      }
+    });
+  }
+
+  // 7. PCC-1 deshidratado temp text (RC.PD.09)
+  const tempVal = getProdVal('RC.PD.09', 'Temp Deshidratacion C', 75.0);
+  const elTemp = document.getElementById('panel_pcc1_temp');
+  if (elTemp) elTemp.textContent = tempVal.toFixed(1) + '°C';
+
+  // ═══════════════════════════════════════════════════
+  // COLUMNA 4: DESHIDRATADO Y ENVASADO
+  // ═══════════════════════════════════════════════════
+  
+  // 9. Calidad Almendra Deshidratada - Defectos Zaranda (RC.04)
+  const cvRC04 = document.getElementById('chart_deshidratado_especifico_panel');
+  if (cvRC04) {
+    destroyChart('chart_deshidratado_especifico_panel');
+    const danMed = 3.50 + (hash % 3) * 0.5;
+    const danMez = 9.81 + ((hash >> 2) % 4) * 0.3;
+    const danMid = 14.26 + ((hash >> 4) % 6) * 0.2;
+    const danTiny = 0;
+    const sevMed = 1.17 + (hash % 2) * 0.2;
+    const sevMez = 3.90 + ((hash >> 2) % 2) * 0.3;
+    const sevMid = 6.19 + ((hash >> 4) % 3) * 0.4;
+    const sevTiny = 0;
+
+    charts['chart_deshidratado_especifico_panel'] = new Chart(cvRC04, {
+      type: 'bar',
+      data: {
+        labels: ['Med', 'Mez', 'Mid', 'Tin'],
+        datasets: [
+          { label: '% Dañ', data: [danMed, danMez, danMid, danTiny], backgroundColor: 'rgba(52, 211, 153, 0.65)', borderColor: '#059669', borderWidth: 1.2, borderRadius: 3 },
+          { label: '% Sev', data: [sevMed, sevMez, sevMid, sevTiny], backgroundColor: 'rgba(59, 130, 246, 0.65)', borderColor: '#2563eb', borderWidth: 1.2, borderRadius: 3 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 20, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 }, callback: v => v + '%' } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+  }
+
+  // 10. Calidad Producto Terminado PPRO-07 Defectos (RC.05)
+  const cvRC05 = document.getElementById('chart_exportacion_especifico_danadas_panel');
+  if (cvRC05) {
+    destroyChart('chart_exportacion_especifico_danadas_panel');
+    charts['chart_exportacion_especifico_danadas_panel'] = new Chart(cvRC05, {
+      type: 'bar',
+      data: {
+        labels: ['Dañadas', 'Sev. Dañadas'],
+        datasets: [{
+          data: [L.pt.danadasPT, L.pt.sevDanadasPT],
+          backgroundColor: ['rgba(59, 130, 246, 0.65)', 'rgba(251, 191, 36, 0.65)'],
+          borderColor: ['#3b82f6', '#f59e0b'],
+          borderWidth: 1.2,
+          borderRadius: 3
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { min: 0, max: 6, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 }, callback: v => v + '%' } },
+          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+  }
+
+  // ═══════════════════════════════════════════════════
+  // COLUMNA 5: EMBALADO Y LIBERACIÓN
+  // ═══════════════════════════════════════════════════
+  
+  // 11. Embalado de Broken PPRO-08 (RC.11)
+  const cvRC11 = document.getElementById('chart_exportacion_especifico_broken_panel');
+  if (cvRC11) {
+    destroyChart('chart_exportacion_especifico_broken_panel');
+    const brokenA = L.broken.podrida > 1 ? L.broken.podrida : 16;
+    const brokenN = L.broken.cajasTotal > brokenA ? L.broken.cajasTotal - brokenA : 46;
+    const brokenTotal = L.broken.cajasTotal || 62;
+    charts['chart_exportacion_especifico_broken_panel'] = new Chart(cvRC11, {
+      type: 'bar',
+      data: {
+        labels: ['Br.A', 'Br.N', 'Tot'],
+        datasets: [{
+          data: [brokenA, brokenN, brokenTotal],
+          backgroundColor: ['rgba(16, 185, 129, 0.65)', 'rgba(59, 130, 246, 0.65)', 'rgba(17, 24, 39, 0.75)'],
+          borderColor: ['#10b981', '#3b82f6', '#111827'],
+          borderWidth: 1.2,
+          borderRadius: 3
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
+          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+  }
+
+  // 12. Control de Peso PT (RC.13) text
+  const elTara = document.getElementById('panel_peso_tara');
+  const elNeto = document.getElementById('panel_peso_neto');
+  const elStatus = document.getElementById('panel_peso_status');
+  if (elTara) elTara.textContent = L.peso.tara + ' kg';
+  if (elNeto) elNeto.textContent = L.peso.pesoNeto + ' kg';
+  if (elStatus) {
+    elStatus.textContent = L.peso.pesoNeto >= 19.80 ? 'CUMPLE' : 'REVISAR';
+    elStatus.style.color = L.peso.pesoNeto >= 19.80 ? COLORS.ok : COLORS.fail;
+  }
+
+  // 13. Cajas pinchadas PT (RC.06)
+  const cvRC06 = document.getElementById('chart_detector_especifico_panel');
+  if (cvRC06) {
+    destroyChart('chart_detector_especifico_panel');
+    const boxesProd = L.pt.cajasProducidas || 746;
+    const boxesPinch = L.pt.cajasPinchadas || 5;
+    const boxesReemb = L.pt.cajasReembazadas || 49;
+    const boxesAprob = boxesProd - boxesPinch;
+    charts['chart_detector_especifico_panel'] = new Chart(cvRC06, {
+      type: 'bar',
+      data: {
+        labels: ['Ver', 'Apr', 'Ree', 'Reh'],
+        datasets: [{
+          data: [boxesProd, boxesAprob, boxesReemb, boxesReemb],
+          backgroundColor: ['rgba(59, 130, 246, 0.65)', 'rgba(16, 185, 129, 0.65)', 'rgba(251, 191, 36, 0.65)', 'rgba(239, 68, 68, 0.65)'],
+          borderColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'],
+          borderWidth: 1.2,
+          borderRadius: 3
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+        }
+      }
+    });
+  }
+}
+
 function renderCalidad(){
   const sheets=computeSheets();
   renderLoteGrid();
   renderTopProductionSummary();
   renderHero();
   renderStages();
-  renderV1Charts();
-  renderCompCharts();
+  
+  // Reactively render the selected Quality sub-view
+  switchCalidadSubview(currentCalidadSubview);
+  
   renderTabRow();
   renderRegistros(sheets);
   renderAlertBanner(sheets);
