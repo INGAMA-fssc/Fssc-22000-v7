@@ -1134,16 +1134,31 @@ html[data-theme="light"] .login-error {
 
       <!-- Vista comparativa todos los lotes -->
       <h2 class="process-title">Vista comparativa <em>· todos los lotes</em></h2>
-      <div class="chart-grid">
-        <div class="chart-card">
-          <div class="chart-title">% Humedad en recepción por lote</div>
-          <div class="chart-sub">RC.CC.14 · Límite PPROP-02: ≤ 25%</div>
-          <div class="chart-wrap h260"><canvas id="chartHumAll"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title">% Podrida promedio por lote</div>
-          <div class="chart-sub">RC.CC.01 · Límite PPROP-04: &lt; 3%</div>
-          <div class="chart-wrap h260"><canvas id="chartPodAll"></canvas></div>
+      <div class="chart-grid" style="grid-template-columns: 1fr; margin-bottom: 24px;">
+        <div class="chart-card" style="grid-column: span 1;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+            <div>
+              <div class="chart-title" style="margin-bottom: 2px;">Monitoreo Dinámico por Parámetro (PCC / PPRO)</div>
+              <div class="chart-sub" id="dynamicChartSub">Seleccione un parámetro para visualizar y comparar todos los lotes de la planta.</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <label for="pccPproParamSelector" style="font-family: var(--mono); font-size: 11px; color: var(--ink2);">Monitorear:</label>
+              <select id="pccPproParamSelector" onchange="updateDynamicPccChart()" style="background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--ink); font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 4px; outline: none; cursor: pointer; border-color: var(--border);">
+                <option value="humedad_recepcion">% Humedad Recepción (PPRO-02)</option>
+                <option value="corte_chias">% Corte Chías (PPRO-01)</option>
+                <option value="presion_autoclave">Presión de Autoclave (PCC-01)</option>
+                <option value="presion_distribuidor">Presión de Distribuidor (PPRO-03)</option>
+                <option value="podrida_lona">% Podrida Caída Lona (PPRO-04)</option>
+                <option value="ombligo_lona">% Ombligo Caída Lona (PPRO-04)</option>
+                <option value="chia_lona">% Chías Caída Lona (PPRO-04)</option>
+                <option value="pedazos_lona">% Pedazos Caída Lona (PPRO-04)</option>
+                <option value="danadas_hornos">% Dañadas Recorte (PPRO-05)</option>
+                <option value="sev_danadas_hornos">% Severamente Dañadas Recorte (PPRO-05)</option>
+                <option value="humedad_pt">% Humedad Producto Terminado (PPRO-06)</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-wrap" style="height: 300px;"><canvas id="chartPccPproDynamic"></canvas></div>
         </div>
       </div>
 
@@ -5811,25 +5826,202 @@ function renderV1Charts(){
   ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:getColors().ink3,font:{size:9},boxWidth:10}}},scales:{y:{grid:{color:getColors().grid},ticks:{color:getColors().ink3,font:{size:9}}},x:{grid:{display:false},ticks:{color:getColors().ink3,font:{size:9}}}}}});
 }
 
+function updateDynamicPccChart() {
+  if (!window.Chart) return;
+  const select = document.getElementById('pccPproParamSelector');
+  if (!select) return;
+  const param = select.value;
+  
+  const allLots = TAB_REFERENCE.map(t => getLotObject(t));
+  const currentLot = getCurrentLotObject();
+  
+  let label = '';
+  let subText = '';
+  let limit = 0;
+  let unit = '';
+  let dataExtractor = (l) => 0;
+  
+  switch(param) {
+    case 'humedad_recepcion':
+      label = '% Humedad Recepción (PPRO-02)';
+      subText = 'RC.CC.14 · Humedad de materia prima en recepción · Límite: ≤ 25%';
+      limit = 25;
+      unit = '%';
+      dataExtractor = (l) => l.recepcion.humedad;
+      break;
+    case 'corte_chias':
+      label = '% Corte Chías (PPRO-01)';
+      subText = 'RC.CC.1.1 · Ensayo de corte para chías en materia prima · Límite: ≤ 10%';
+      limit = 10;
+      unit = '%';
+      dataExtractor = (l) => l.recepcion.corte;
+      break;
+    case 'presion_autoclave':
+      label = 'Presión de Autoclave (PCC-01)';
+      subText = 'RC.CC.17 · Control sancochado autoclave · Límite Crítico: 4 bar';
+      limit = 4;
+      unit = ' bar';
+      dataExtractor = (l) => l.sancochado.presionAuto;
+      break;
+    case 'presion_distribuidor':
+      label = 'Presión de Distribuidor (PPRO-03)';
+      subText = 'RC.CC.17 · Control presión distribuidor · Límite: 7 bar';
+      limit = 7;
+      unit = ' bar';
+      dataExtractor = (l) => l.sancochado.presionDist;
+      break;
+    case 'podrida_lona':
+      label = '% Podrida Caída Lona (PPRO-04)';
+      subText = 'RC.CC.01 · Control podridas en caída de lona · Límite: < 3%';
+      limit = 3;
+      unit = '%';
+      dataExtractor = (l) => l.seleccionado.promPod;
+      break;
+    case 'ombligo_lona':
+      label = '% Ombligo Caída Lona (PPRO-04)';
+      subText = 'RC.CC.01 · Control de ombligos en caída de lona · Límite: < 2%';
+      limit = 2;
+      unit = '%';
+      dataExtractor = (l) => l.seleccionado.promOmb;
+      break;
+    case 'chia_lona':
+      label = '% Chías Caída Lona (PPRO-04)';
+      subText = 'RC.CC.02 · Control de chías en caída de lona · Límite: ≤ 3%';
+      limit = 3;
+      unit = '%';
+      dataExtractor = (l) => l.seleccionado.chiaLona;
+      break;
+    case 'pedazos_lona':
+      label = '% Pedazos Caída Lona (PPRO-04)';
+      subText = 'RC.CC.02 · Control de pedazos en caída de lona · Límite: ≤ 4%';
+      limit = 4;
+      unit = '%';
+      dataExtractor = (l) => l.seleccionado.pedazosLona;
+      break;
+    case 'danadas_hornos':
+      label = '% Dañadas Hornos (PPRO-05)';
+      subText = 'RC.CC.04 · Control de almendra dañada en hornos de deshidratado · Límite: ≤ 5%';
+      limit = 5;
+      unit = '%';
+      dataExtractor = (l) => l.deshidratado.danadas;
+      break;
+    case 'sev_danadas_hornos':
+      label = '% Severamente Dañadas Hornos (PPRO-05)';
+      subText = 'RC.CC.04 · Control de almendra severamente dañada en hornos · Límite: ≤ 4%';
+      limit = 4;
+      unit = '%';
+      dataExtractor = (l) => l.deshidratado.sevDanadas;
+      break;
+    case 'humedad_pt':
+      label = '% Humedad PT (PPRO-06)';
+      subText = 'RC.CC.09 · Humedad en producto terminado embalado · Límite: ≤ 7%';
+      limit = 7;
+      unit = '%';
+      dataExtractor = (l) => l.exportacion.humPT;
+      break;
+  }
+  
+  const dynamicChartSub = document.getElementById('dynamicChartSub');
+  if (dynamicChartSub) {
+    dynamicChartSub.textContent = subText;
+  }
+  
+  destroyChart('chartPccPproDynamic');
+  const cvDynamic = document.getElementById('chartPccPproDynamic');
+  if (!cvDynamic) return;
+  
+  const labels = allLots.map(l => l.proveedorCorto);
+  const dataValues = allLots.map(l => dataExtractor(l));
+  
+  const backgroundColors = allLots.map(l => {
+    if (currentLot && sameTab(l.proveedorCorto, currentLot.proveedorCorto)) {
+      return '#B08A3E'; // Gold highlight for active lot
+    }
+    const val = dataExtractor(l);
+    if (param === 'humedad_recepcion' || param === 'corte_chias' || param === 'presion_autoclave' || param === 'presion_distribuidor' || param === 'chia_lona' || param === 'pedazos_lona' || param === 'danadas_hornos' || param === 'sev_danadas_hornos' || param === 'humedad_pt') {
+      return val > limit ? `${COLORS.fail}aa` : val > (limit * 0.8) ? `${COLORS.warn}aa` : 'rgba(46, 125, 91, 0.5)';
+    } else {
+      return val >= limit ? `${COLORS.fail}aa` : val >= (limit * 0.78) ? `${COLORS.warn}aa` : 'rgba(46, 125, 91, 0.5)';
+    }
+  });
+
+  const borderColors = allLots.map(l => {
+    if (currentLot && sameTab(l.proveedorCorto, currentLot.proveedorCorto)) {
+      return '#ffcc00';
+    }
+    return '#2C4A3E';
+  });
+  
+  charts.chartPccPproDynamic = new Chart(cvDynamic, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: label,
+          data: dataValues,
+          backgroundColor: backgroundColors,
+          borderColor: borderColors,
+          borderWidth: 1.5,
+          borderRadius: 4
+        },
+        {
+          label: `Límite (${limit}${unit})`,
+          data: allLots.map(() => limit),
+          type: 'line',
+          borderColor: `${COLORS.fail}cc`,
+          borderDash: [5, 3],
+          borderWidth: 1.5,
+          pointRadius: 0,
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: {
+            color: getColors().ink3,
+            font: { family: 'JetBrains Mono', size: 9 },
+            boxWidth: 10
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return ` ${context.dataset.label}: ${context.raw}${unit}`;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          grid: { color: getColors().grid },
+          ticks: {
+            color: getColors().ink3,
+            font: { size: 9 },
+            callback: v => v + unit
+          }
+        },
+        x: {
+          grid: { display: false },
+          ticks: {
+            color: getColors().ink3,
+            font: { size: 9 }
+          }
+        }
+      }
+    }
+  });
+}
+
 function renderCompCharts(){
   if(!window.Chart) return;
   const allLots = TAB_REFERENCE.map(t => getLotObject(t));
 
-  destroyChart('chartHumAll');
-  const cvH=document.getElementById('chartHumAll');
-  if(cvH) charts.chartHumAll=new Chart(cvH,{type:'bar',data:{labels:allLots.map(l=>l.proveedorCorto),datasets:[
-    {label:'% Humedad Recepción',data:allLots.map(l=>l.recepcion.humedad),backgroundColor:allLots.map(l=>l.recepcion.humedad>25?`${COLORS.fail}bb`:l.recepcion.humedad>19.5?`${COLORS.warn}bb`:`${COLORS.ok}bb`),borderWidth:1.5},
-    {label:'Límite (25%)',data:allLots.map(()=>25),type:'line',borderColor:`${COLORS.fail}77`,borderDash:[5,3],borderWidth:1.5,pointRadius:0,fill:false}
-  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:getColors().ink3,font:{size:9},boxWidth:10}}},scales:{y:{min:18,max:28,grid:{color:getColors().grid},ticks:{color:getColors().ink3,font:{size:9},callback:v=>v+'%'}},x:{grid:{display:false},ticks:{color:getColors().ink3,font:{size:9}}}}}});
-
-  destroyChart('chartPodAll');
-  const cvP=document.getElementById('chartPodAll');
-  if(cvP) charts.chartPodAll=new Chart(cvP,{type:'bar',data:{labels:allLots.map(l=>l.proveedorCorto),datasets:[
-    {label:'% Podrida Promedio',data:allLots.map(l=>l.seleccionado.promPod),backgroundColor:allLots.map(l=>l.seleccionado.promPod>3?`${COLORS.fail}bb`:l.seleccionado.promPod>2.34?`${COLORS.warn}bb`:`${COLORS.ok}bb`),borderWidth:1.5},
-    {label:'% Ombligo Prom.',data:allLots.map(l=>l.seleccionado.promOmb),backgroundColor:'rgba(44,74,62,.4)',borderWidth:1.5},
-    {label:'Lím Podrida (3%)',data:allLots.map(()=>3),type:'line',borderColor:`${COLORS.fail}66`,borderDash:[5,3],borderWidth:1.5,pointRadius:0,fill:false},
-    {label:'Lím Ombligo (2%)',data:allLots.map(()=>2),type:'line',borderColor:`${COLORS.warn}66`,borderDash:[5,3],borderWidth:1.5,pointRadius:0,fill:false}
-  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:getColors().ink3,font:{size:9},boxWidth:10}}},scales:{y:{min:0,max:4,grid:{color:getColors().grid},ticks:{color:getColors().ink3,font:{size:9},callback:v=>v+'%'}},x:{grid:{display:false},ticks:{color:getColors().ink3,font:{size:9}}}}}});
+  updateDynamicPccChart();
 
   // Comparison table
   const tbl=document.getElementById('compTable');
