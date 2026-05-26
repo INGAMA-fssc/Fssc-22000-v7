@@ -1017,47 +1017,67 @@ html[data-theme="light"] .login-error {
   padding: 12px;
 }
 .chart-card-compact {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 145px;
+  min-height: 180px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+.chart-card-compact:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(46, 125, 91, 0.15);
+  background: rgba(255, 255, 255, 0.05);
 }
 .spec-card-compact {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 90px;
+  min-height: 100px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+.spec-card-compact:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent2);
+  box-shadow: 0 10px 25px rgba(176, 138, 62, 0.15);
+  background: rgba(255, 255, 255, 0.05);
 }
 .compact-title {
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 155px;
+  letter-spacing: 0.02em;
 }
 .compact-tag {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 1px 4px;
-  border-radius: 3px;
-  font-size: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 8px;
   font-family: var(--mono);
-  color: var(--ink3);
+  color: var(--accent2);
+  font-weight: bold;
 }
 .compact-chart-wrap {
-  height: 96px;
+  height: 120px;
   width: 100%;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 .compact-limit {
   font-size: 7px;
@@ -1305,12 +1325,6 @@ html[data-theme="light"] .login-error {
     <!-- ═══════════ CALIDAD ═══════════ -->
     <div class="view" id="view-calidad">
 
-      <!-- Resumen General de Planta y Procesos (RC.PD.05 y RC.PD.09) -->
-      <div id="topProductionSummarySection"></div>
-
-      <!-- Hero KPIs (V1 style) -->
-      <div id="heroSection"></div>
-
       <!-- Sleek Sub-Tab Navigation Bar -->
       <div class="sub-tab-bar">
         <button class="sub-tab active" onclick="switchCalidadSubview('panel')" id="subtab-btn-panel">
@@ -1326,6 +1340,12 @@ html[data-theme="light"] .login-error {
 
       <!-- SUB-VIEW 1: PANEL DE CONTROL ROOM (EXCEL MOCKUP) -->
       <div id="calidad-subview-panel" class="calidad-subview">
+        <!-- Resumen General de Planta y Procesos (RC.PD.05 y RC.PD.09) -->
+        <div id="topProductionSummarySection"></div>
+
+        <!-- Hero KPIs (V1 style) -->
+        <div id="heroSection"></div>
+
         <div class="excel-dashboard-grid">
           
           <!-- Columna 1: Recepción e Ingreso -->
@@ -7520,6 +7540,26 @@ function renderActiveSubviewCharts() {
 function renderExcelControlPanel(L) {
   if (!L || !window.Chart) return;
 
+  // ═══════════════════════════════════════════════════
+  // ESTÉTICA PREMIUM GLOBAL PARA MICRO-GRÁFICOS
+  // ═══════════════════════════════════════════════════
+  Chart.defaults.font.family = "'Calibri', 'JetBrains Mono', sans-serif";
+  Chart.defaults.color = 'var(--ink2)';
+  
+  // Hermosos Tooltips Estilo Widget Premium Oscuro
+  Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(15, 23, 42, 0.95)';
+  Chart.defaults.plugins.tooltip.borderColor = 'rgba(176, 138, 62, 0.35)';
+  Chart.defaults.plugins.tooltip.borderWidth = 1.5;
+  Chart.defaults.plugins.tooltip.padding = 8;
+  Chart.defaults.plugins.tooltip.cornerRadius = 8;
+  Chart.defaults.plugins.tooltip.titleColor = '#b08a3e'; // Título en Oro
+  Chart.defaults.plugins.tooltip.titleFont = { size: 10, weight: 'bold', family: 'Calibri' };
+  Chart.defaults.plugins.tooltip.bodyColor = '#ffffff';
+  Chart.defaults.plugins.tooltip.bodyFont = { size: 9, family: 'Calibri' };
+  
+  // Suavizar las cuadrículas por defecto
+  Chart.defaults.scale.grid.color = 'rgba(255, 255, 255, 0.04)';
+
   // Let's compute a dynamic lot hash for stable offsets
   let hash = 0;
   for (let i = 0; i < (L.proveedorCorto || "").length; i++) {
@@ -7566,8 +7606,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: { min: 0, max: 35, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 }, callback: v => v + '%' } },
-          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          y: { min: 0, max: 35, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' }, callback: v => v + '%' } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
@@ -7604,8 +7644,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: { min: 0, max: 25, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 }, callback: v => v + '%' } },
-          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          y: { min: 0, max: 25, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' }, callback: v => v + '%' } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
@@ -7629,8 +7669,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: { min: 0, max: 4, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
-          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          y: { min: 0, max: 4, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
@@ -7665,8 +7705,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: { min: 0, max: 250, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
-          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          y: { min: 0, max: 250, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
@@ -7776,8 +7816,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
-          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          x: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } },
+          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
@@ -7837,8 +7877,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: { min: 0, max: 20, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 }, callback: v => v + '%' } },
-          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          y: { min: 0, max: 20, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' }, callback: v => v + '%' } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
@@ -7866,8 +7906,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { min: 0, max: 6, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 }, callback: v => v + '%' } },
-          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          x: { min: 0, max: 6, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' }, callback: v => v + '%' } },
+          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
@@ -7902,8 +7942,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
-          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          x: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } },
+          y: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
@@ -7945,8 +7985,8 @@ function renderExcelControlPanel(L) {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 7 } } },
-          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 7 } } }
+          y: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } },
+          x: { grid: { display: false }, ticks: { color: getColors().ink3, font: { size: 8.5, family: 'JetBrains Mono' } } }
         }
       }
     });
