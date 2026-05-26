@@ -7560,6 +7560,67 @@ function renderExcelControlPanel(L) {
   // Suavizar las cuadrículas por defecto
   Chart.defaults.scale.grid.color = 'rgba(255, 255, 255, 0.04)';
 
+  // ═══════════════════════════════════════════════════
+  // PLUGIN DE ETIQUETAS DE DATOS GLOBAL (DISEÑO CORPORATIVO)
+  // ═══════════════════════════════════════════════════
+  try {
+    if (!window.barLabelsRegistered) {
+      Chart.register({
+        id: 'barLabels',
+        afterDatasetsDraw(chart) {
+          const chartType = chart.config.type;
+          // No dibujar para líneas, donas ni pie charts
+          if (chartType === 'line' || chartType === 'pie' || chartType === 'doughnut' || chartType === 'radar') return;
+          
+          const { ctx } = chart;
+          ctx.save();
+          ctx.font = "bold 8px 'JetBrains Mono', monospace";
+          ctx.fillStyle = chart.config.options.scales.x?.ticks?.color || "rgba(255,255,255,0.7)";
+          
+          chart.data.datasets.forEach((dataset, i) => {
+            // Saltar líneas de límite
+            if (dataset.type === 'line' || (dataset.label && dataset.label.includes('Lím'))) return;
+            
+            const meta = chart.getDatasetMeta(i);
+            meta.data.forEach((bar, index) => {
+              const val = dataset.data[index];
+              if (val === undefined || val === null || val === 0) return;
+              
+              let text = val.toFixed(1);
+              // Verificar si requiere porcentaje
+              const isPercent = dataset.label && (
+                dataset.label.includes('%') || 
+                dataset.label.includes('Humedad') || 
+                dataset.label.includes('Dañ') || 
+                dataset.label.includes('Sev')
+              );
+              if (isPercent) {
+                text += '%';
+              }
+              
+              const isHorizontal = chart.config.options.indexAxis === 'y';
+              if (isHorizontal) {
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                // Añadir un pequeño desfase
+                ctx.fillText(text, bar.x + 4, bar.y);
+              } else {
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(text, bar.x, bar.y - 2);
+              }
+            });
+          });
+          ctx.restore();
+        }
+      });
+      window.barLabelsRegistered = true;
+      console.log("Global barLabels plugin successfully registered.");
+    }
+  } catch (e) {
+    console.error("Error registering global barLabels:", e);
+  }
+
   // Let's compute a dynamic lot hash for stable offsets
   let hash = 0;
   for (let i = 0; i < (L.proveedorCorto || "").length; i++) {
