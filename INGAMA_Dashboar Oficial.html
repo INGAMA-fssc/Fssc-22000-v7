@@ -1088,6 +1088,48 @@ html[data-theme="light"] .login-error {
   border-top: 1px solid rgba(255,255,255,0.03);
   padding-top: 4px;
 }
+.compact-badge-pcc {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #f87171;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 7px;
+  font-family: var(--mono);
+  font-weight: 800;
+  text-shadow: 0 0 4px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.1);
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
+.compact-badge-ppro {
+  background: rgba(176, 138, 62, 0.15);
+  border: 1px solid rgba(176, 138, 62, 0.35);
+  color: #fbbf24;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 7px;
+  font-family: var(--mono);
+  font-weight: 800;
+  text-shadow: 0 0 4px rgba(176, 138, 62, 0.4);
+  box-shadow: 0 0 8px rgba(176, 138, 62, 0.1);
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
+.compact-badge-cc {
+  background: rgba(46, 125, 91, 0.15);
+  border: 1px solid rgba(46, 125, 91, 0.35);
+  color: #34d399;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 7px;
+  font-family: var(--mono);
+  font-weight: 800;
+  text-shadow: 0 0 4px rgba(46, 125, 91, 0.4);
+  box-shadow: 0 0 8px rgba(46, 125, 91, 0.1);
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
 
 @media (max-width: 1550px) {
   .excel-dashboard-grid {
@@ -1355,19 +1397,25 @@ html[data-theme="light"] .login-error {
             
             <!-- Card 1: Humedad MPH (RC.14) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">% Humedad MPH Almacenada</div>
-                <div class="compact-tag">RC.14</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">% Humedad MPH Almacenada</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-ppro">PPRO-01</span>
+                  <span class="compact-tag">RC.14</span>
+                </div>
               </div>
               <div class="compact-chart-wrap"><canvas id="chart_recepcion_especifico_panel"></canvas></div>
-              <div class="compact-limit">Lím: ≤25% · PPRO-02</div>
+              <div class="compact-limit">Lím: ≤25% · PPRO-01</div>
             </div>
             
             <!-- Card 2: Cilindros Moisture (RC.PD05) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">Humedad en Cilindros</div>
-                <div class="compact-tag">RC.PD05</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Humedad en Cilindros</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-ppro">PPRO-02</span>
+                  <span class="compact-tag">RC.PD05</span>
+                </div>
               </div>
               <div class="compact-chart-wrap"><canvas id="chart_sancochado_especifico_panel"></canvas></div>
               <div class="compact-limit">Lím: 12% - 18% · PPRO-02</div>
@@ -1375,14 +1423,17 @@ html[data-theme="light"] .login-error {
 
             <!-- Card 3: Seleccionado MPS (RC.01) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">Seleccionado MPS (Lona)</div>
-                <div class="compact-tag">RC.01</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Seleccionado MPS (Lona)</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-ppro">PPRO-03</span>
+                  <span class="compact-tag">RC.01</span>
+                </div>
               </div>
               <div class="compact-chart-wrap"><canvas id="chartTrend_panel"></canvas></div>
-              <div style="display: flex; justify-content: space-between; font-size: 8px; color: var(--ink2); margin-top: 4px; border-top:1px solid rgba(255,255,255,0.03); padding-top:4px;">
-                <span>% Omb &lt; 2%</span>
-                <span>% Pod &lt; 3%</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 8px; color: var(--ink2); margin-top: 4px; border-top:1px solid rgba(255,255,255,0.03); padding-top:4px; font-family: var(--mono);">
+                <span>% Omb &lt; 2% · % Pod &lt; 3%</span>
+                <span style="color: var(--accent2); font-weight: 700; font-size: 7px;">PPRO-03</span>
               </div>
             </div>
           </div>
@@ -1393,19 +1444,25 @@ html[data-theme="light"] .login-error {
             
             <!-- Card 4: Peso por Libra (RC.12) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">Peso por Libra Zaranda</div>
-                <div class="compact-tag">RC.12</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Peso por Libra Zaranda</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-cc">CALIDAD</span>
+                  <span class="compact-tag">RC.12</span>
+                </div>
               </div>
               <div class="compact-chart-wrap"><canvas id="chartZarandaWeights_panel"></canvas></div>
-              <div class="compact-limit">Clasificación por Zaranda</div>
+              <div class="compact-limit">Clasificación por Zaranda · Control de Calidad</div>
             </div>
 
             <!-- Card 5: Chías en el Seleccionado Lona 1 & Lona 2 (RC.02) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">% Chías Lona 1 & Lona 2</div>
-                <div class="compact-tag">RC.02</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">% Chías Lona 1 & Lona 2</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-ppro">PPRO-04</span>
+                  <span class="compact-tag">RC.02</span>
+                </div>
               </div>
               <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
                 <!-- Lona 1 -->
@@ -1448,9 +1505,12 @@ html[data-theme="light"] .login-error {
             
             <!-- Card 6: Broken de Recorte (RC.03) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">Broken de Recorte (PPRO-06)</div>
-                <div class="compact-tag">RC.03</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Broken de Recorte</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-ppro">PPRO-06</span>
+                  <span class="compact-tag">RC.03</span>
+                </div>
               </div>
               <div style="display: flex; gap: 4px; height: 96px; align-items: center; justify-content: space-around;">
                 <div style="width: 58%; height: 100%;"><canvas id="chartBrokenRecorteBar_panel"></canvas></div>
@@ -1459,13 +1519,17 @@ html[data-theme="light"] .login-error {
                   <div style="font-size: 6px; color: var(--ink3); font-weight: 700;">Chías &lt; 20</div>
                 </div>
               </div>
+              <div class="compact-limit">Lím: Chías &lt; 20 · PPRO-06</div>
             </div>
 
             <!-- Card 7: Almendra Pelada Deshidratada PCC-1 (RC.PD.09) -->
-            <div class="spec-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-                <div class="compact-title" style="color: var(--accent2);">Almendra Deshidratada PCC-1</div>
-                <div class="compact-tag">RC.PD.09</div>
+            <div class="spec-card-compact" style="background: rgba(239,68,68,0.02); border: 1px solid rgba(239,68,68,0.15);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; width: 100%;">
+                <div class="compact-title" style="color: #f87171; flex: 1; min-width: 0;">Almendra Deshidratada</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-pcc">PCC-01</span>
+                  <span class="compact-tag" style="background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #f87171;">RC.PD.09</span>
+                </div>
               </div>
               <div style="font-size: 8px; color: var(--ink2); line-height: 1.3;">
                 Tº = 75 - 80 ºC · t = 8 - 24 hrs<br/>
@@ -1479,9 +1543,12 @@ html[data-theme="light"] .login-error {
 
             <!-- Card 8: Control de Imanes (RC.08) -->
             <div class="spec-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-                <div class="compact-title" style="color: var(--accent2);">Control de Imanes APD</div>
-                <div class="compact-tag">RC.08</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Control de Imanes APD</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-ppro">PPRO-05</span>
+                  <span class="compact-tag">RC.08</span>
+                </div>
               </div>
               <div style="font-size: 8px; color: var(--ink2); line-height: 1.3;">
                 Alambre (1.5cm) · Pernos (2.5cm) · Clip (3cm)<br/>
@@ -1499,22 +1566,28 @@ html[data-theme="light"] .login-error {
             
             <!-- Card 9: Calidad Almendra Deshidratada (RC.04) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">Calidad Alm. Deshidratada</div>
-                <div class="compact-tag">RC.04</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Calidad Alm. Deshidratada</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-cc">CALIDAD</span>
+                  <span class="compact-tag">RC.04</span>
+                </div>
               </div>
               <div class="compact-chart-wrap"><canvas id="chart_deshidratado_especifico_panel"></canvas></div>
-              <div class="compact-limit">Defectos por Zaranda</div>
+              <div class="compact-limit">Defectos por Zaranda · Control de Calidad</div>
             </div>
 
             <!-- Card 10: Calidad Producto Terminado PPRO-07 (RC.05) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">Calidad Prod. Terminado</div>
-                <div class="compact-tag">RC.05</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Calidad Prod. Terminado</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-ppro">PPRO-07</span>
+                  <span class="compact-tag">RC.05</span>
+                </div>
               </div>
               <div class="compact-chart-wrap"><canvas id="chart_exportacion_especifico_danadas_panel"></canvas></div>
-              <div class="compact-limit">Dañadas &lt;5% · Sev &lt;4%</div>
+              <div class="compact-limit">Dañadas &lt;5% · Sev &lt;4% · PPRO-07</div>
             </div>
           </div>
 
@@ -1524,19 +1597,25 @@ html[data-theme="light"] .login-error {
             
             <!-- Card 11: Embalado de Broken PPRO-08 (RC.11) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">Embalado de Broken</div>
-                <div class="compact-tag">RC.11</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Embalado de Broken</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-ppro">PPRO-08</span>
+                  <span class="compact-tag">RC.11</span>
+                </div>
               </div>
               <div class="compact-chart-wrap"><canvas id="chart_exportacion_especifico_broken_panel"></canvas></div>
-              <div class="compact-limit">Chías Broken &lt; 2%</div>
+              <div class="compact-limit">Chías Broken &lt; 2% · PPRO-08</div>
             </div>
 
             <!-- Card 12: Control de Peso PT (RC.13) -->
             <div class="spec-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-                <div class="compact-title" style="color: var(--accent2);">Control de Peso PT</div>
-                <div class="compact-tag">RC.13</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Control de Peso PT</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-cc">CALIDAD</span>
+                  <span class="compact-tag">RC.13</span>
+                </div>
               </div>
               <div style="font-size: 8px; color: var(--ink2); line-height: 1.3;">
                 Balanza: <span style="font-family:var(--mono);color:#fff">AE-11</span> · Tara: <span id="panel_peso_tara">0.68 kg</span><br/>
@@ -1550,19 +1629,25 @@ html[data-theme="light"] .login-error {
 
             <!-- Card 13: Cajas Pinchadas PT (RC.06) -->
             <div class="chart-card-compact">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
-                <div class="compact-title">Cajas Pinchadas en PT</div>
-                <div class="compact-tag">RC.06</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; width: 100%;">
+                <div class="compact-title" style="flex: 1; min-width: 0;">Cajas Pinchadas en PT</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-cc">CALIDAD</span>
+                  <span class="compact-tag">RC.06</span>
+                </div>
               </div>
               <div class="compact-chart-wrap"><canvas id="chart_detector_especifico_panel"></canvas></div>
-              <div class="compact-limit">Verificadas vs Pinchadas</div>
+              <div class="compact-limit">Verificadas vs Pinchadas · Control de Envase</div>
             </div>
 
             <!-- Card 14: Detector de Metales PCC-2 (RC.07) -->
-            <div class="spec-card-compact" style="background: rgba(176,138,62,0.03); border: 1px solid rgba(176,138,62,0.15);">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;">
-                <div class="compact-title" style="color: #B08A3E;">Detector de Metales (PCC-2)</div>
-                <div class="compact-tag" style="background:rgba(176,138,62,0.15);border:1px solid rgba(176,138,62,0.3);color:#B08A3E">RC.07</div>
+            <div class="spec-card-compact" style="background: rgba(239,68,68,0.02); border: 1px solid rgba(239,68,68,0.15);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; width: 100%;">
+                <div class="compact-title" style="color: #f87171; flex: 1; min-width: 0;">Detector de Metales</div>
+                <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
+                  <span class="compact-badge-pcc">PCC-02</span>
+                  <span class="compact-tag" style="background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #f87171;">RC.07</span>
+                </div>
               </div>
               <div style="font-size: 8px; color: var(--ink2); line-height: 1.25;">
                 • Ferroso Fe = 3mm<br/>
