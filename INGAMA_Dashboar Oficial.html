@@ -32,8 +32,8 @@
   --border:var(--cream-200);--border-soft:var(--cream-100);--border-strong:var(--cream-300);
   --text:var(--ink-900);--text-soft:var(--ink-700);--text-muted:var(--ink-500);--text-faint:var(--ink-400);
   
-  --accent:var(--green-600);--accent-dark:var(--green-800);--accent2:var(--navy-600);--gold:var(--amber-500);
-  --brand:var(--navy-700);--danger:var(--red-600);--warn:var(--amber-600);
+  --accent:var(--green-600);--accent-dark:var(--green-800);--accent2:#b08a3e;--gold:#d4af37;
+  --brand:var(--green-700);--danger:var(--red-600);--warn:var(--amber-600);
   
   --r-xs:6px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;
   --shadow-sm:0 1px 2px rgba(17,24,39,0.05);
@@ -52,9 +52,9 @@
   --fail:var(--red-600);--fail-bg:var(--red-50);
   --neutral:var(--ink-400);
   
-  --sb-bg:#0B1121;
-  --sb-border:rgba(255,255,255,0.06);
-  --sb-cyan:#38bdf8;--sb-cyan2:#0ea5e9;
+  --sb-bg:#091911;
+  --sb-border:rgba(255,255,255,0.05);
+  --sb-cyan:#b08a3e;--sb-cyan2:#d4af37;
   --sb-green:#34d399;--sb-purple:#a78bfa;
 }
 
@@ -70,15 +70,16 @@
   --ink:#F9FAFB;--ink2:#D1D5DB;--ink3:#9CA3AF;
   --line:#374151;--line2:#1F2937;
   
-  --accent:#10B981;--accent-dark:#047857;--accent2:#60A5FA;--gold:#FBBF24;
-  --brand:#3B82F6;--danger:#F87171;--warn:#FBBF24;--warn-2:#FBBF24;
+  --accent:#10B981;--accent-dark:#047857;--accent2:#fbbf24;--gold:#d4af37;
+  --brand:#10B981;--danger:#F87171;--warn:#FBBF24;--warn-2:#FBBF24;
   --ok:#34D399;--ok-bg:rgba(16,185,129,0.1);
   --warn-bg:rgba(245,158,11,0.1);
   --fail:#F87171;--fail-bg:rgba(239,68,68,0.1);
   --neutral:#6B7280;
   
-  --sb-bg:#000000;
-  --sb-border:#1F2937;
+  --sb-bg:#040907;
+  --sb-border:rgba(255,255,255,0.04);
+  --sb-cyan:#fbbf24;--sb-cyan2:#d4af37;
   
   --shadow-sm:0 1px 2px rgba(0,0,0,0.5);
   --shadow-md:0 4px 6px -1px rgba(0,0,0,0.5);
@@ -844,7 +845,7 @@ html[data-theme="light"] .login-input {
   box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
 }
 html[data-theme="light"] .login-input:focus {
-  border-color: #0ea5e9;
+  border-color: #d4af37;
   background: #ffffff;
   box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
 }
@@ -1411,7 +1412,7 @@ html[data-theme="light"] .login-error {
                 <div style="display: flex; align-items: center; justify-content: space-around; gap: 2px;">
                   <div style="font-size: 7px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 3px; text-align: center; width: 44px;">
                     <div style="color: var(--ink3); font-size:6px">Ped&lt;4%</div>
-                    <div style="font-weight: 700; color: #38bdf8; font-size: 8px; font-family: var(--mono);" id="lona1_ped_panel">1.32%</div>
+                    <div style="font-weight: 700; color: #b08a3e; font-size: 8px; font-family: var(--mono);" id="lona1_ped_panel">1.32%</div>
                   </div>
                   <div style="width: 32px; height: 32px; position: relative;">
                     <canvas id="canvasLona1_panel"></canvas>
@@ -1426,7 +1427,7 @@ html[data-theme="light"] .login-error {
                 <div style="display: flex; align-items: center; justify-content: space-around; gap: 2px;">
                   <div style="font-size: 7px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 2px 4px; border-radius: 3px; text-align: center; width: 44px;">
                     <div style="color: var(--ink3); font-size:6px">Ped&lt;4%</div>
-                    <div style="font-weight: 700; color: #38bdf8; font-size: 8px; font-family: var(--mono);" id="lona2_ped_panel">1.10%</div>
+                    <div style="font-weight: 700; color: #b08a3e; font-size: 8px; font-family: var(--mono);" id="lona2_ped_panel">1.10%</div>
                   </div>
                   <div style="width: 32px; height: 32px; position: relative;">
                     <canvas id="canvasLona2_panel"></canvas>
@@ -6342,7 +6343,7 @@ function renderStages(){
                   <div style="display: flex; align-items: center; justify-content: space-around; gap: 4px;">
                     <div style="font-size: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 3px 6px; border-radius: 4px; text-align: center; width: 62px;">
                       <div style="color: var(--ink3);">Pedazos &lt;4%</div>
-                      <div style="font-weight: 700; color: #38bdf8; font-size: 10px; font-family: var(--mono);" id="lona1_ped">1.32%</div>
+                      <div style="font-weight: 700; color: #b08a3e; font-size: 10px; font-family: var(--mono);" id="lona1_ped">1.32%</div>
                     </div>
                     <div style="width: 54px; height: 54px; position: relative;">
                       <canvas id="canvasLona1"></canvas>
@@ -6357,7 +6358,7 @@ function renderStages(){
                   <div style="display: flex; align-items: center; justify-content: space-around; gap: 4px;">
                     <div style="font-size: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 3px 6px; border-radius: 4px; text-align: center; width: 62px;">
                       <div style="color: var(--ink3);">Pedazos &lt;4%</div>
-                      <div style="font-weight: 700; color: #38bdf8; font-size: 10px; font-family: var(--mono);" id="lona2_ped">1.10%</div>
+                      <div style="font-weight: 700; color: #b08a3e; font-size: 10px; font-family: var(--mono);" id="lona2_ped">1.10%</div>
                     </div>
                     <div style="width: 54px; height: 54px; position: relative;">
                       <canvas id="canvasLona2"></canvas>
@@ -6692,7 +6693,7 @@ function renderSancochadoEspecifico(L) {
           label: '% Humedad Entrada',
           data: [largeEnt, medEnt, mezEnt, midEnt, tinyEnt],
           backgroundColor: 'rgba(56, 189, 248, 0.65)',
-          borderColor: '#38bdf8',
+          borderColor: '#b08a3e',
           borderWidth: 1.5,
           borderRadius: 4
         },
@@ -6871,7 +6872,7 @@ function renderBrokenRecorteCharts(L) {
           label: 'Cantidad',
           data: [revCount, appCount, rejCount],
           backgroundColor: ['rgba(56, 189, 248, 0.7)', 'rgba(16, 185, 129, 0.7)', 'rgba(239, 68, 68, 0.7)'],
-          borderColor: ['#38bdf8', '#10b981', '#ef4444'],
+          borderColor: ['#b08a3e', '#10b981', '#ef4444'],
           borderWidth: 1.5,
           borderRadius: 4
         }
@@ -6937,7 +6938,7 @@ function renderRecepcionEspecifico(L) {
           label: '% Humedad de Proceso',
           data: [humEnt, humSal],
           backgroundColor: ['rgba(56, 189, 248, 0.65)', 'rgba(46, 125, 91, 0.65)'],
-          borderColor: ['#38bdf8', '#2e7d5b'],
+          borderColor: ['#b08a3e', '#2e7d5b'],
           borderWidth: 1.5,
           borderRadius: 4
         },
@@ -6992,7 +6993,7 @@ function renderZarandaWeights(L) {
           label: 'Peso por Libra',
           data: [weightMed, weightMez, weightMid, weightTiny],
           backgroundColor: ['rgba(52, 211, 153, 0.65)', 'rgba(251, 167, 36, 0.65)', 'rgba(248, 113, 113, 0.65)', 'rgba(56, 189, 248, 0.65)'],
-          borderColor: ['#059669', '#d97706', '#dc2626', '#0284c7'],
+          borderColor: ['#059669', '#d97706', '#dc2626', '#b08a3e'],
           borderWidth: 1.5,
           borderRadius: 4
         }
@@ -7050,7 +7051,7 @@ function renderDeshidratadoEspecifico(L) {
           label: '% Sev. Dañadas',
           data: [sevMed, sevMez, sevMid, sevTiny],
           backgroundColor: 'rgba(59, 130, 246, 0.65)',
-          borderColor: '#2563eb',
+          borderColor: '#b08a3e',
           borderWidth: 1.5,
           borderRadius: 4
         }
@@ -7091,7 +7092,7 @@ function renderDetectorEspecifico(L) {
           label: 'Cantidad de Cajas',
           data: [boxesProd, boxesAprob, boxesReemb, boxesReemb],
           backgroundColor: ['rgba(59, 130, 246, 0.65)', 'rgba(16, 185, 129, 0.65)', 'rgba(251, 191, 36, 0.65)', 'rgba(239, 68, 68, 0.65)'],
-          borderColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'],
+          borderColor: ['#4b5563', '#10b981', '#f59e0b', '#ef4444'],
           borderWidth: 1.5,
           borderRadius: 4
         }
@@ -7127,7 +7128,7 @@ function renderExportacionDanadas(L) {
           label: '% Defectos PT',
           data: [L.pt.danadasPT, L.pt.sevDanadasPT],
           backgroundColor: ['rgba(59, 130, 246, 0.65)', 'rgba(251, 191, 36, 0.65)'],
-          borderColor: ['#3b82f6', '#f59e0b'],
+          borderColor: ['#10b981', '#f59e0b'],
           borderWidth: 1.5,
           borderRadius: 4
         }
@@ -7648,7 +7649,7 @@ function renderExcelControlPanel(L) {
     const humEnt = getProdVal('RC.PD.05', '% Humedad Entrada', 21.80 + factor * 2.5);
     const humSal = getProdVal('RC.PD.05', '% Humedad Salida', 17.50 + factor * 1.5);
     
-    const gradEnt = makeGradient(cv14, 'rgba(56, 189, 248, 0.85)', 'rgba(2, 132, 199, 0.3)');
+    const gradEnt = makeGradient(cv14, 'rgba(251, 191, 36, 0.85)', 'rgba(176, 138, 62, 0.35)');
     const gradSal = makeGradient(cv14, 'rgba(52, 211, 153, 0.85)', 'rgba(4, 120, 87, 0.3)');
 
     charts['chart_recepcion_especifico_panel'] = new Chart(cv14, {
@@ -7660,7 +7661,7 @@ function renderExcelControlPanel(L) {
             label: '% Humedad',
             data: [humEnt, humSal],
             backgroundColor: [gradEnt, gradSal],
-            borderColor: ['#38bdf8', '#2e7d5b'],
+            borderColor: ['#b08a3e', '#2e7d5b'],
             borderWidth: 1.5,
             borderRadius: 6
           },
@@ -7703,7 +7704,7 @@ function renderExcelControlPanel(L) {
     const tinyEnt = 14.8 + factor * 1.1;
     const tinySal = 12.6 + factor * 0.6;
 
-    const gradEnt = makeGradient(cvPD05, 'rgba(56, 189, 248, 0.85)', 'rgba(2, 132, 199, 0.2)');
+    const gradEnt = makeGradient(cvPD05, 'rgba(251, 191, 36, 0.85)', 'rgba(176, 138, 62, 0.25)');
     const gradSal = makeGradient(cvPD05, 'rgba(52, 211, 153, 0.85)', 'rgba(4, 120, 87, 0.2)');
 
     charts['chart_sancochado_especifico_panel'] = new Chart(cvPD05, {
@@ -7711,7 +7712,7 @@ function renderExcelControlPanel(L) {
       data: {
         labels: ['Lar', 'Med', 'Mez', 'Mid', 'Tin'],
         datasets: [
-          { label: 'Ent', data: [largeEnt, medEnt, mezEnt, midEnt, tinyEnt], backgroundColor: gradEnt, borderColor: '#38bdf8', borderWidth: 1.2, borderRadius: 5 },
+          { label: 'Ent', data: [largeEnt, medEnt, mezEnt, midEnt, tinyEnt], backgroundColor: gradEnt, borderColor: '#b08a3e', borderWidth: 1.2, borderRadius: 5 },
           { label: 'Sal', data: [largeSal, medSal, mezSal, midSal, tinySal], backgroundColor: gradSal, borderColor: '#2e7d5b', borderWidth: 1.2, borderRadius: 5 },
           { label: 'Lím Sup (18%)', data: Array(5).fill(18), type: 'line', borderColor: 'rgba(239, 68, 68, 0.85)', borderDash: [4, 4], borderWidth: 1.2, pointRadius: 0, fill: false },
           { label: 'Lím Inf (12%)', data: Array(5).fill(12), type: 'line', borderColor: 'rgba(239, 68, 68, 0.85)', borderDash: [4, 4], borderWidth: 1.2, pointRadius: 0, fill: false }
@@ -7773,7 +7774,7 @@ function renderExcelControlPanel(L) {
     const gradMed = makeGradient(cvRC12, 'rgba(52, 211, 153, 0.85)', 'rgba(4, 120, 87, 0.3)');
     const gradMez = makeGradient(cvRC12, 'rgba(251, 191, 36, 0.85)', 'rgba(217, 119, 6, 0.3)');
     const gradMid = makeGradient(cvRC12, 'rgba(248, 113, 113, 0.85)', 'rgba(220, 38, 38, 0.3)');
-    const gradTiny = makeGradient(cvRC12, 'rgba(56, 189, 248, 0.85)', 'rgba(2, 132, 199, 0.3)');
+    const gradTiny = makeGradient(cvRC12, 'rgba(251, 191, 36, 0.85)', 'rgba(176, 138, 62, 0.35)');
 
     charts['chartZarandaWeights_panel'] = new Chart(cvRC12, {
       type: 'bar',
@@ -7782,7 +7783,7 @@ function renderExcelControlPanel(L) {
         datasets: [{
           data: [weightMed, weightMez, weightMid, weightTiny],
           backgroundColor: [gradMed, gradMez, gradMid, gradTiny],
-          borderColor: ['#059669', '#d97706', '#dc2626', '#0284c7'],
+          borderColor: ['#059669', '#d97706', '#dc2626', '#b08a3e'],
           borderWidth: 1.5,
           borderRadius: 6
         }]
@@ -7851,7 +7852,7 @@ function renderExcelControlPanel(L) {
   if (cvL2) {
     destroyChart('canvasLona2_panel');
     const val = parseFloat(l2_ctr);
-    const gradL2 = makeGradient(cvL2, 'rgba(56, 189, 248, 0.85)', 'rgba(2, 132, 199, 0.85)');
+    const gradL2 = makeGradient(cvL2, 'rgba(251, 191, 36, 0.85)', 'rgba(176, 138, 62, 0.85)');
     charts['canvasLona2_panel'] = new Chart(cvL2, {
       type: 'doughnut',
       data: {
@@ -7887,7 +7888,7 @@ function renderExcelControlPanel(L) {
     const rejCount = 1 + Math.floor(factor * 3);
     const appCount = revCount - rejCount;
 
-    const gradRev = makeGradient(cvRC03b, 'rgba(56, 189, 248, 0.85)', 'rgba(2, 132, 199, 0.3)');
+    const gradRev = makeGradient(cvRC03b, 'rgba(251, 191, 36, 0.85)', 'rgba(176, 138, 62, 0.35)');
     const gradApp = makeGradient(cvRC03b, 'rgba(16, 185, 129, 0.85)', 'rgba(5, 150, 105, 0.3)');
     const gradRej = makeGradient(cvRC03b, 'rgba(239, 68, 68, 0.85)', 'rgba(185, 28, 28, 0.3)');
 
@@ -7898,7 +7899,7 @@ function renderExcelControlPanel(L) {
         datasets: [{
           data: [revCount, appCount, rejCount],
           backgroundColor: [gradRev, gradApp, gradRej],
-          borderColor: ['#38bdf8', '#10b981', '#ef4444'],
+          borderColor: ['#b08a3e', '#10b981', '#ef4444'],
           borderWidth: 1.5,
           borderRadius: 5
         }]
@@ -7960,7 +7961,7 @@ function renderExcelControlPanel(L) {
     const sevTiny = 0;
 
     const gradDan = makeGradient(cvRC04, 'rgba(52, 211, 153, 0.85)', 'rgba(4, 120, 87, 0.25)');
-    const gradSev = makeGradient(cvRC04, 'rgba(59, 130, 246, 0.85)', 'rgba(29, 78, 216, 0.25)');
+    const gradSev = makeGradient(cvRC04, 'rgba(251, 191, 36, 0.85)', 'rgba(176, 138, 62, 0.25)');
 
     charts['chart_deshidratado_especifico_panel'] = new Chart(cvRC04, {
       type: 'bar',
@@ -7968,7 +7969,7 @@ function renderExcelControlPanel(L) {
         labels: ['Med', 'Mez', 'Mid', 'Tin'],
         datasets: [
           { label: '% Dañ', data: [danMed, danMez, danMid, danTiny], backgroundColor: gradDan, borderColor: '#059669', borderWidth: 1.2, borderRadius: 5 },
-          { label: '% Sev', data: [sevMed, sevMez, sevMid, sevTiny], backgroundColor: gradSev, borderColor: '#2563eb', borderWidth: 1.2, borderRadius: 5 }
+          { label: '% Sev', data: [sevMed, sevMez, sevMid, sevTiny], backgroundColor: gradSev, borderColor: '#b08a3e', borderWidth: 1.2, borderRadius: 5 }
         ]
       },
       options: {
@@ -7990,7 +7991,7 @@ function renderExcelControlPanel(L) {
     const danVal = L.pt.danadasPT || (1.50 + factor * 0.4);
     const sevVal = L.pt.sevDanadasPT || (0.50 + factor * 0.2);
 
-    const gradDan = makeGradient(cvRC05, 'rgba(59, 130, 246, 0.85)', 'rgba(29, 78, 216, 0.3)');
+    const gradDan = makeGradient(cvRC05, 'rgba(16, 185, 129, 0.85)', 'rgba(5, 150, 105, 0.3)');
     const gradSev = makeGradient(cvRC05, 'rgba(251, 191, 36, 0.85)', 'rgba(217, 119, 6, 0.3)');
 
     charts['chart_exportacion_especifico_danadas_panel'] = new Chart(cvRC05, {
@@ -8000,7 +8001,7 @@ function renderExcelControlPanel(L) {
         datasets: [{
           data: [danVal, sevVal],
           backgroundColor: [gradDan, gradSev],
-          borderColor: ['#3b82f6', '#f59e0b'],
+          borderColor: ['#10b981', '#f59e0b'],
           borderWidth: 1.5,
           borderRadius: 6
         }]
@@ -8031,7 +8032,7 @@ function renderExcelControlPanel(L) {
     const brokenTotal = L.broken.cajasTotal || (brokenA + brokenN);
 
     const gradBrA = makeGradient(cvRC11, 'rgba(16, 185, 129, 0.85)', 'rgba(5, 150, 105, 0.3)');
-    const gradBrN = makeGradient(cvRC11, 'rgba(59, 130, 246, 0.85)', 'rgba(29, 78, 216, 0.3)');
+    const gradBrN = makeGradient(cvRC11, 'rgba(251, 191, 36, 0.85)', 'rgba(176, 138, 62, 0.35)');
     const gradTot = makeGradient(cvRC11, 'rgba(107, 114, 128, 0.85)', 'rgba(55, 65, 81, 0.3)');
 
     charts['chart_exportacion_especifico_broken_panel'] = new Chart(cvRC11, {
@@ -8041,7 +8042,7 @@ function renderExcelControlPanel(L) {
         datasets: [{
           data: [brokenA, brokenN, brokenTotal],
           backgroundColor: [gradBrA, gradBrN, gradTot],
-          borderColor: ['#10b981', '#3b82f6', '#4b5563'],
+          borderColor: ['#10b981', '#b08a3e', '#4b5563'],
           borderWidth: 1.5,
           borderRadius: 6
         }]
@@ -8079,7 +8080,7 @@ function renderExcelControlPanel(L) {
     const boxesReemb = L.pt.cajasReembazadas || 49 + Math.floor(factor * 10);
     const boxesAprob = boxesProd - boxesPinch;
 
-    const gradProd = makeGradient(cvRC06, 'rgba(59, 130, 246, 0.85)', 'rgba(29, 78, 216, 0.3)');
+    const gradProd = makeGradient(cvRC06, 'rgba(107, 114, 128, 0.85)', 'rgba(55, 65, 81, 0.3)');
     const gradAprob = makeGradient(cvRC06, 'rgba(16, 185, 129, 0.85)', 'rgba(5, 150, 105, 0.3)');
     const gradReemb = makeGradient(cvRC06, 'rgba(251, 191, 36, 0.85)', 'rgba(217, 119, 6, 0.3)');
     const gradRech = makeGradient(cvRC06, 'rgba(239, 68, 68, 0.85)', 'rgba(185, 28, 28, 0.3)');
@@ -8091,7 +8092,7 @@ function renderExcelControlPanel(L) {
         datasets: [{
           data: [boxesProd, boxesAprob, boxesReemb, boxesPinch],
           backgroundColor: [gradProd, gradAprob, gradReemb, gradRech],
-          borderColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'],
+          borderColor: ['#4b5563', '#10b981', '#f59e0b', '#ef4444'],
           borderWidth: 1.5,
           borderRadius: 5
         }]
