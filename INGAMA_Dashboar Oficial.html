@@ -1089,46 +1089,66 @@ html[data-theme="light"] .login-error {
   padding-top: 4px;
 }
 .compact-badge-pcc {
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #f87171;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: var(--danger);
   padding: 1px 5px;
   border-radius: 4px;
   font-size: 7px;
   font-family: var(--mono);
   font-weight: 800;
-  text-shadow: 0 0 4px rgba(239, 68, 68, 0.4);
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.1);
   display: inline-block;
   letter-spacing: 0.02em;
 }
 .compact-badge-ppro {
-  background: rgba(176, 138, 62, 0.15);
-  border: 1px solid rgba(176, 138, 62, 0.35);
-  color: #fbbf24;
+  background: rgba(176, 138, 62, 0.08);
+  border: 1px solid rgba(176, 138, 62, 0.25);
+  color: var(--accent2);
   padding: 1px 5px;
   border-radius: 4px;
   font-size: 7px;
   font-family: var(--mono);
   font-weight: 800;
-  text-shadow: 0 0 4px rgba(176, 138, 62, 0.4);
-  box-shadow: 0 0 8px rgba(176, 138, 62, 0.1);
   display: inline-block;
   letter-spacing: 0.02em;
 }
 .compact-badge-cc {
-  background: rgba(46, 125, 91, 0.15);
-  border: 1px solid rgba(46, 125, 91, 0.35);
-  color: #34d399;
+  background: rgba(5, 150, 105, 0.08);
+  border: 1px solid rgba(5, 150, 105, 0.25);
+  color: var(--accent);
   padding: 1px 5px;
   border-radius: 4px;
   font-size: 7px;
   font-family: var(--mono);
   font-weight: 800;
-  text-shadow: 0 0 4px rgba(46, 125, 91, 0.4);
-  box-shadow: 0 0 8px rgba(46, 125, 91, 0.1);
   display: inline-block;
   letter-spacing: 0.02em;
+}
+
+/* Dark Theme Overrides for premium pop and text shadows */
+:root[data-theme="dark"] .compact-badge-pcc {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  text-shadow: 0 0 4px rgba(239, 68, 68, 0.4);
+}
+:root[data-theme="dark"] .compact-badge-ppro {
+  background: rgba(176, 138, 62, 0.18);
+  border: 1px solid rgba(176, 138, 62, 0.4);
+  text-shadow: 0 0 4px rgba(176, 138, 62, 0.4);
+}
+:root[data-theme="dark"] .compact-badge-cc {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  text-shadow: 0 0 4px rgba(16, 185, 129, 0.4);
+}
+
+.pcc-card-highlight {
+  background: rgba(220, 38, 38, 0.03) !important;
+  border: 1px solid rgba(220, 38, 38, 0.22) !important;
+}
+:root[data-theme="dark"] .pcc-card-highlight {
+  background: rgba(239, 68, 68, 0.02) !important;
+  border: 1px solid rgba(239, 68, 68, 0.18) !important;
 }
 
 @media (max-width: 1550px) {
@@ -1523,12 +1543,12 @@ html[data-theme="light"] .login-error {
             </div>
 
             <!-- Card 7: Almendra Pelada Deshidratada PCC-1 (RC.PD.09) -->
-            <div class="spec-card-compact" style="background: rgba(239,68,68,0.02); border: 1px solid rgba(239,68,68,0.15);">
+            <div class="spec-card-compact pcc-card-highlight">
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; width: 100%;">
-                <div class="compact-title" style="color: #f87171; flex: 1; min-width: 0;">Almendra Deshidratada</div>
+                <div class="compact-title" style="color: var(--danger); flex: 1; min-width: 0;">Almendra Deshidratada</div>
                 <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
                   <span class="compact-badge-pcc">PCC-01</span>
-                  <span class="compact-tag" style="background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #f87171;">RC.PD.09</span>
+                  <span class="compact-tag" style="background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.25); color: var(--danger);">RC.PD.09</span>
                 </div>
               </div>
               <div style="font-size: 8px; color: var(--ink2); line-height: 1.3;">
@@ -1641,12 +1661,12 @@ html[data-theme="light"] .login-error {
             </div>
 
             <!-- Card 14: Detector de Metales PCC-2 (RC.07) -->
-            <div class="spec-card-compact" style="background: rgba(239,68,68,0.02); border: 1px solid rgba(239,68,68,0.15);">
+            <div class="spec-card-compact pcc-card-highlight">
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; width: 100%;">
-                <div class="compact-title" style="color: #f87171; flex: 1; min-width: 0;">Detector de Metales</div>
+                <div class="compact-title" style="color: var(--danger); flex: 1; min-width: 0;">Detector de Metales</div>
                 <div style="display: flex; gap: 4px; align-items: center; flex-shrink: 0;">
                   <span class="compact-badge-pcc">PCC-02</span>
-                  <span class="compact-tag" style="background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #f87171;">RC.07</span>
+                  <span class="compact-tag" style="background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.25); color: var(--danger);">RC.07</span>
                 </div>
               </div>
               <div style="font-size: 8px; color: var(--ink2); line-height: 1.25;">
