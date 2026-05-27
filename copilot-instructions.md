@@ -1,33 +1,36 @@
 # Instrucciones del proyecto INGAMA — FSSC 22000 v6
 
 ## ⚠️ LEER SIEMPRE AL INICIO DE CADA CHAT
-Este archivo es la memoria persistente del proyecto. Cada chat nuevo debe leerlo completo
-para retomar el trabajo sin que Ever tenga que explicar nada desde cero.
-Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad.
+Este archivo es la memoria persistente del proyecto. Cada chat nuevo debe leerlo completo para retomar el trabajo sin que Ever tenga que explicar nada desde cero.
+Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad y Vercel es el entorno de producción.
 
 ---
 
 ## Sobre Ever (el usuario)
 - Nombre: **Ever**
-- Trabaja solo — no hay colaboradores
-- Accede desde distintas PCs (trabajo y casa) — siempre hacer git pull al empezar
-- Visión: crear su propia **agencia de IA**, replicar el sistema FSSC 22000 a otras empresas
-- Los datos de Google Sheets están en OneDrive y se leen vía scraping público (sin API key)
+- Trabaja solo — no hay colaboradores.
+- Accede desde distintas PCs (trabajo y casa) — siempre hacer `git pull` al empezar.
+- Visión comercial: Crear su propia **agencia de IA**, replicando este sistema FSSC 22000 a otras empresas del sector alimentario.
+- Los datos de Google Sheets están en OneDrive/Google Drive y se extraen vía scraping público en Python para alimentar la base de datos de la planta.
 
 ---
 
-## Repositorio
-- GitHub: https://github.com/moronever21-dot/INGAMA (rama main)
-- Flujo diario: `git pull` → trabajar → `git add . && git commit -m "..." && git push`
-- Dashboard publicado en Vercel (outputDirectory: PPRo) — se actualiza en cada push
+## Repositorio y Arquitectura de Despliegue
+- **GitHub:** https://github.com/moronever21-dot/INGAMA (rama `main`).
+- **Despliegue Continuo (CD):** El dashboard está publicado en **Vercel** y se reconstruye automáticamente en cada `git push` a la rama `main`.
+- **Base de Datos local:** `ingama.db` (SQLite) actúa como almacén rápido y caché local de datos de calidad y producción para evitar llamadas excesivas a Google Sheets.
+- **Backend FastAPI:** Servidor en `backend/main.py` corriendo localmente (puerto `8000`) para servir los datos de la base de datos a la interfaz.
+- **Sincronizador SQLite:** El script `sync_sqlite.py` jala los datos del scraping de Google Sheets y los inyecta en caliente en `ingama.db`.
 
 ---
 
 ## Estructura de carpetas
-- `PPRo/`         → Dashboard de Calidad (index.html + React CDN + Chart.js, sin Node)
-- `Produccion/`   → Dashboard de Producción
-- `TRAZABILIDAD/` → Apps Script Google Sheets (RC.PD + RC.CC)
-- `sheets_config.py` → **archivo central de IDs** — única fuente de IDs de Google Sheets
+- `INGAMA_Dashboar Oficial.html` → **Archivo principal del Dashboard** (Frontend premium con glassmorphism multi-tema esmeralda/oro, Chart.js y plugins).
+- `PPRo/`         → Scripts de scraping de Calidad (`scrape_quality.py`), datos generados (`ppr_charts_data.js`) e index del dashboard de calidad.
+- `Produccion/`   → Scripts de scraping y procesamiento de Producción.
+- `TRAZABILIDAD/` → Código de Apps Script para Google Sheets (`RC.PD` + `RC.CC`).
+- `backend/`      → Backend en FastAPI (`main.py`) y entorno virtual de Python.
+- `sheets_config.py` → **Archivo central de IDs** — única fuente de IDs de Google Sheets de la planta.
 
 ---
 
@@ -78,43 +81,55 @@ Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad.
 
 ---
 
-## Estado actual del proyecto (Fase 1 — en desarrollo)
+## Estado actual del proyecto (Fase 1 — Completada y Refinada)
 
 | Módulo | Estado | Archivo principal |
 |--------|--------|-------------------|
-| Dashboard Calidad (PPRo) | ✅ funcionando, publicado en Vercel | `PPRo/index.html` |
-| Dashboard Producción | ✅ funcionando | `Produccion/scrape_produccion.py` |
-| Trazabilidad RC.PD + RC.CC | ✅ funcionando (cadena 6 pasos anti-timeout) | `TRAZABILIDAD/RC_PD_Panel.gs` |
-| Config central de IDs | ✅ creado | `sheets_config.py` |
-| App de Auditoría | 🔜 Fase 2 — pendiente | — |
-| App Cliente | 🔜 Fase 2 — pendiente | — |
-| Chatbot OCR registros fotográficos | 🔜 Fase 3 — pendiente | — |
+| **Dashboard Calidad** | ✅ Funcionando al 100%, publicado en Vercel con sub-pestañas. | `INGAMA_Dashboar Oficial.html` |
+| **Dashboard Producción** | ✅ Funcionando con scraping e integración en base de datos. | `Produccion/scrape_produccion.py` |
+| **Trazabilidad RC.PD + RC.CC** | ✅ Funcionando (cadena de 6 pasos anti-timeout en Google Sheets). | `TRAZABILIDAD/RC_PD_Panel.gs` |
+| **Configuración central de IDs** | ✅ Funcionando de forma centralizada. | `sheets_config.py` |
+| **Base de Datos SQLite** | ✅ `ingama.db` integrada y sincronizada. | `ingama.db` |
+| **Servidor Backend** | ✅ API local en FastAPI respondiendo en puerto 8000. | `backend/main.py` |
+
+---
+
+## Características de Diseño del Dashboard Premium (INGAMA Oficial)
+1. **Sub-pestañas Horizontales:** Navegación en el encabezado de calidad con 3 secciones exclusivas:
+   - *🎛️ Panel de Control Room (Excel)*: Layout de 5 columnas del flujo de planta con 14 micro-gráficos reactivos.
+   - *⛓️ Cadena de Proceso*: Acordeones dinámicos de las 6 etapas físicas con gráficos comparativos globales.
+   - *📊 Tendencias y Comparativa*: Mapeo de límites de los 14 registros, selector paramétrico y radar final de conformidad.
+2. **Sistema Multi-Tema Adaptativo:** Las etiquetas de control e inocuidad utilizan variables CSS (`var(--danger)`, `var(--accent2)`, `var(--accent)`) para ofrecer un alto contraste de lectura sobre fondos claros (diurno ☀️) y un estilo neón glowing sobre fondos oscuros (nocturno 🌙).
+3. **Resaltado Crítico de PCCs:** Los Puntos Críticos de Control (PCC-01 y PCC-02) poseen pastillas rojas (`compact-badge-pcc`) y un recuadro translúcido glowing carmesí (`.pcc-card-highlight`) para llamar de inmediato la atención del auditor de inocuidad FSSC 22000.
+4. **Plugin `barLabels` Inline:** Un motor personalizado dentro de Chart.js inyecta el valor porcentual o numérico directamente encima o al lado de cada barra en las micro-gráficas utilizando la fuente `JetBrains Mono` a 8.5px.
+5. **Agregación Lote "TODAS":** Al seleccionar la opción `"TODAS"` en la barra de lotes, el dashboard ejecuta un motor de agregación matemática en caliente en `getLotObject()`, calculando promedios y sumas reales de toda la planta en el Panel de Control.
 
 ---
 
 ## Roadmap FSSC 22000 v6 — INGAMA
 
-### Fase 1 (actual): Sistema automatizado base
-- Dashboards de calidad y producción scrapeando Google Sheets públicas
-- Trazabilidad automática RC.PD ↔ RC.CC via Apps Script
-- Todo centralizado en GitHub, publicado en Vercel
+### Fase 1 (actual): Sistema automatizado base (COMPLETADA)
+- Dashboards de calidad y producción scrapeando Google Sheets públicas.
+- Trazabilidad automática RC.PD ↔ RC.CC via Apps Script.
+- Integración robusta SQLite + FastAPI.
+- Todo centralizado en GitHub, publicado en Vercel.
 
-### Fase 2: Apps
-- **App de Auditoría**: interfaz web/móvil para que auditores internos/externos revisen registros
-  - Usará los IDs de RC.CC y RC.PD para leer datos en tiempo real
-- **App Cliente**: vista simplificada del estado del sistema de calidad para el cliente INGAMA
+### Fase 2: Apps (En Desarrollo)
+- **App de Auditoría**: interfaz web/móvil para que auditores internos/externos revisen registros.
+  - Usará los IDs de RC.CC y RC.PD para leer datos en tiempo real de `ingama.db`.
+- **App Cliente**: vista simplificada del estado del sistema de calidad para el cliente final de INGAMA.
 
-### Fase 3: Chatbot OCR
-- Los encargados de área toman foto del registro físico (papel) y la mandan por la app
-- La API de IA (Claude/GPT vision) extrae el contenido: texto, números, firma, fecha
-- El sistema lo carga automáticamente al Google Sheet correspondiente (RC.CC o RC.PD)
-- Se conserva el formato y lo que escribieron a mano
-- **IDs a usar**: los de la tabla RC.CC arriba, según el tipo de registro fotografiado
+### Fase 3: Chatbot OCR (Digitalización de Registros Físicos)
+- Los encargados de área toman foto del registro físico (papel) y la mandan por WhatsApp o App Web hacia la API.
+- La API de IA (Claude/GPT vision) extrae el contenido: texto, números, firma, fecha.
+- El sistema lo carga automáticamente al Google Sheet correspondiente (RC.CC o RC.PD).
+- Se conserva el formato y lo que escribieron a mano.
+- **IDs a usar**: los de la tabla RC.CC arriba, según el tipo de registro fotografiado.
 
-### Fase 4: Agencia de IA
-- Replicar todo el sistema a otras empresas del sector alimentario
-- `sheets_config.py` es el archivo que cambia por empresa — el resto del código no se toca
-- Documentar bien para que otro desarrollador pueda tomar el proyecto
+### Fase 4: Agencia de IA (Escalamiento Comercial)
+- Replicar todo el sistema a otras empresas del sector alimentario.
+- `sheets_config.py` es el archivo único que cambia por empresa — el resto del código no se toca (replicabilidad inmediata).
+- Documentar bien para que otro desarrollador pueda tomar el proyecto.
 
 ---
 
@@ -131,33 +146,35 @@ Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad.
 ---
 
 ## Reglas de trabajo
-- Leer este archivo al inicio de cada chat para retomar el contexto
-- Prioridad: datos reales. Si no hay dato → "sin dato", nunca fallback estático
-- No mover bloques visuales del dashboard sin que Ever lo pida
-- No romper la lógica de consolidación de TRAZABILIDAD — está funcionando
-- Si se toca RC_PD_Panel.gs, actualizar también RC_PD_Sidebar.html
-- Código limpio y parametrizable — pensar siempre en replicabilidad a otras empresas
-- Cuando se añada un nuevo registro (RC.CC.XX o RC.PD.XX), agregarlo en `sheets_config.py`
+- **Leer este archivo al inicio de cada chat para retomar el contexto.**
+- **Prioridad: Datos reales.** Si no hay dato → "sin dato", nunca fallback estático.
+- **Consistencia Visual:** Mantener la paleta Esmeralda (`#059669`) y Oro (`#b08a3e`) en modo claro y oscuro.
+- No mover bloques visuales del dashboard sin que Ever lo pida.
+- No romper la lógica de consolidación de TRAZABILIDAD — está funcionando.
+- Si se toca `RC_PD_Panel.gs`, actualizar también `RC_PD_Sidebar.html`.
+- **Sincronización:** Cada vez que modifiques código que interactúe con datos de planillas o del dashboard, ejecuta `.\ACTUALIZAR_DASHBOARD.cmd` para compilar y sincronizar con SQLite y refrescar los datos.
+- Código limpio y parametrizable — pensar siempre en replicabilidad a otras empresas.
+- Cuando se añada un nuevo registro (RC.CC.XX o RC.PD.XX), agregarlo en `sheets_config.py`.
 
 ---
 
-## Commit diario obligatorio
-Al finalizar la sesión, recordar a Ever hacer push:
-```
-cd "c:\Users\Ingama\OneDrive - Escuela Militar de Ingenieria\INGAMA"
+## Flujo de Sincronización Diario (Ever/Agente)
+Al finalizar cada sesión de trabajo, el Agente debe invocar la sincronización y recordar a Ever realizar el commit y push:
+```powershell
+.\ACTUALIZAR_DASHBOARD.cmd
 git add .
-git commit -m "trabajo del dia: <descripcion breve>"
-git push
+git commit -m "feat/style/fix: <descripción corta de lo completado hoy>"
+git push origin main
 ```
 
-## guia del Agente 
-Solicita al agente : 
-Detalla el proceso de eleaboracion y los pasos a continuar del proyecto INGAMA
-el agente leera la carpeta y dara un informe basado el los datos del proyecto
-y los pasos que se consideraron para la culminacion del proyecto
+---
 
+## Guía del Agente 
+Solicita al agente:
+*Detalla el proceso de elaboración y los pasos a continuar del proyecto INGAMA.*
+El agente leerá la carpeta y dará un informe basado en los datos del proyecto y los pasos que se consideraron para la culminación del proyecto.
 
-## Digitalizaciòn 
-Los encargados de esta operaciòn 
-se encargan de eviar fotografìa via app web
-hacia la API de code para su respectiva extraciòn 
+---
+
+## Digitalización de Registros
+Los encargados de esta operación se encargan de enviar fotografías vía app web hacia la API de código para su respectiva extracción automatizada vía IA y almacenamiento directo en Google Sheets.
