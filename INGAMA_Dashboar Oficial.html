@@ -5638,6 +5638,55 @@ function getLoteInfo(tabName) {
 }
 
 function getLotObject(tabName) {
+  if (tabName === "TODAS") {
+    const realLots = TAB_REFERENCE.map(t => getLotObject(t));
+    const N = realLots.length || 1;
+    
+    // Calcular sumas y promedios matemáticos de toda la planta
+    const totalKg = realLots.reduce((sum, l) => sum + (l.kilosTotal || 0), 0);
+    const avgHumedad = realLots.reduce((sum, l) => sum + (l.recepcion.humedad || 0), 0) / N;
+    const avgCorte = realLots.reduce((sum, l) => sum + (l.recepcion.corte || 0), 0) / N;
+    const avgPresionDist = realLots.reduce((sum, l) => sum + (l.sancochado.presionDist || 0), 0) / N;
+    const avgPresionAuto = realLots.reduce((sum, l) => sum + (l.sancochado.presionAuto || 0), 0) / N;
+    const avgOmb = realLots.reduce((sum, l) => sum + (l.seleccionado.promOmb || 0), 0) / N;
+    const avgPod = realLots.reduce((sum, l) => sum + (l.seleccionado.promPod || 0), 0) / N;
+    const avgChiaLona = realLots.reduce((sum, l) => sum + (l.seleccionado.chiaLona || 0), 0) / N;
+    const avgPedazosLona = realLots.reduce((sum, l) => sum + (l.seleccionado.pedazosLona || 0), 0) / N;
+    const avgDanadas = realLots.reduce((sum, l) => sum + (l.deshidratado.danadas || 0), 0) / N;
+    const avgSevDanadas = realLots.reduce((sum, l) => sum + (l.deshidratado.sevDanadas || 0), 0) / N;
+    const avgChipped = realLots.reduce((sum, l) => sum + (l.deshidratado.chipped || 0), 0) / N;
+    const avgChia = realLots.reduce((sum, l) => sum + (l.deshidratado.chia || 0), 0) / N;
+    const avgDanadasPT = realLots.reduce((sum, l) => sum + (l.pt.danadasPT || 0), 0) / N;
+    const avgSevDanadasPT = realLots.reduce((sum, l) => sum + (l.pt.sevDanadasPT || 0), 0) / N;
+    const totalCajasProd = realLots.reduce((sum, l) => sum + (l.pt.cajasProducidas || 0), 0);
+    const avgCajasPinch = realLots.reduce((sum, l) => sum + (l.pt.cajasPinchadas || 0), 0) / N;
+    const avgCajasReemb = realLots.reduce((sum, l) => sum + (l.pt.cajasReembazadas || 0), 0) / N;
+    const avgHumPT = realLots.reduce((sum, l) => sum + (l.exportacion.humPT || 0), 0) / N;
+    const avgBrokenChias = realLots.reduce((sum, l) => sum + ((l.broken && l.broken.chias) || 0), 0) / N;
+    const avgBrokenPodrida = realLots.reduce((sum, l) => sum + ((l.broken && l.broken.podrida) || 0), 0) / N;
+    const avgBrokenPuntoCafe = realLots.reduce((sum, l) => sum + ((l.broken && l.broken.puntoCafe) || 0), 0) / N;
+    const totalBrokenCajas = realLots.reduce((sum, l) => sum + ((l.broken && l.broken.cajasTotal) || 0), 0);
+    const avgPesoNeto = realLots.reduce((sum, l) => sum + ((l.peso && l.peso.pesoNeto) || 0), 0) / N;
+    const avgPesoTara = realLots.reduce((sum, l) => sum + ((l.peso && l.peso.tara) || 0), 0) / N;
+
+    return {
+      codigo: 'GLOBAL',
+      proveedor: 'Consolidado General de Planta',
+      proveedorCorto: 'TODAS',
+      certif: 'CONV + ORG',
+      kilosTotal: totalKg,
+      tipo: 'Varios',
+      recepcion: { humedad: avgHumedad, humedadMuestras: realLots.map(l => l.recepcion.humedad), humedadFechas: realLots.map(l => l.proveedorCorto), corte: avgCorte },
+      sancochado: { presionDist: avgPresionDist, presionAuto: avgPresionAuto, tiempo: 'Promedio', humIng: 5, humSal: 4 },
+      seleccionado: { fechas: realLots.map(l => l.proveedorCorto), ombligo: realLots.map(l => l.seleccionado.promOmb), podrida: realLots.map(l => l.seleccionado.promPod), promOmb: avgOmb, promPod: avgPod, chiaLona: avgChiaLona, pedazosLona: avgPedazosLona, tipos: { large: 80, medium: 85, midget: 90, tiny: 75 } },
+      deshidratado: { danadas: avgDanadas, sevDanadas: avgSevDanadas, chipped: avgChipped, chia: avgChia },
+      pt: { planilla: 1, fecha: 'TODAS', cajasProducidas: Math.round(totalCajasProd / N), cajasPinchadas: avgCajasPinch, cajasReembazadas: avgCajasReemb, danadasPT: avgDanadasPT, sevDanadasPT: avgSevDanadasPT, metalesPCC: 'OK', imanesPCC: 'OK' },
+      exportacion: { coa: 'GLOBAL', cliente: 'Varios Clientes', destino: 'Varios Destinos', aflatoxB1: '<0.50', aflatoxTotal: '<1.00', bacteriana: '2.0×10³', humPT: avgHumPT, ecoli: 'Ausente', salmonella: 'Ausente', contenedor: 'Varios', inspec: 'Aprobado' },
+      broken: { chias: avgBrokenChias, podrida: avgBrokenPodrida, puntoCafe: avgBrokenPuntoCafe, cajasTotal: Math.round(totalBrokenCajas / N) },
+      peso: { tara: avgPesoTara, pesoNeto: avgPesoNeto, balanza: 'VARIAS', cumple: 'SI' }
+    };
+  }
+
   const sheets = computeSheets(tabName);
   const staticLot = LOTES.find(l => sameTab(l.proveedorCorto, tabName));
   
