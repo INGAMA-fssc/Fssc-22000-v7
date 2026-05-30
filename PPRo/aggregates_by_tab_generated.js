@@ -846,43 +846,37 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.07": {
-      "muestras": 3,
+      "muestras": 1,
       "controles": {
         "Acero Inox 4mm": {
-          "valor": "REVISAR"
+          "valor": "ATRAPA ok"
         },
         "Cajas Almendra 1ra": {
-          "valor": 303.0,
+          "valor": 284.0,
           "hist": [
-            284,
-            399,
-            226
+            284
           ]
         },
         "Cajas Almendra 2da": {
-          "valor": 505.67,
+          "valor": 513.0,
           "hist": [
-            513,
-            435,
-            569
+            513
           ]
         },
         "Ferroso Fe 3mm": {
-          "valor": "REVISAR"
+          "valor": "ATRAPA ok"
         },
         "No Ferroso 3.5mm": {
-          "valor": "REVISAR"
+          "valor": "ATRAPA ok"
         },
         "Pasajes Verificados": {
-          "valor": 17.33,
+          "valor": 18.0,
           "hist": [
-            18,
-            18,
-            16
+            18
           ]
         },
         "Ultima Fecha Registro": {
-          "valor": "09-05-2026"
+          "valor": "16-02-2026"
         }
       }
     },
@@ -2343,7 +2337,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "Cajas Reembazadas (Promedio)": {
-          "valor": 1.46,
+          "valor": 1.28,
           "hist": [
             3.0,
             2.0,
@@ -2360,8 +2354,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.0,
             0.0,
             1.0,
-            4.0,
             3.0,
+            1.0,
+            0.0,
             1.0,
             1.0,
             3.0,
@@ -2389,6 +2384,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "19/3/2026 IA-005",
             "19/3/2026 IA-005",
             "19/3/2026 IA-022",
+            "19/3/2026 IA-023",
             "19/3/2026 IA-023",
             "20/3/2026 IA-005",
             "20/3/2026 IA-005",
@@ -4856,20 +4852,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
   },
   "RE 01-CV": {
     "RC.CC.01": {
-      "muestras": 2,
+      "muestras": 1,
       "controles": {
         "% Ombligo (Lona)": {
-          "valor": 1.28,
+          "valor": 1.02,
           "hist": [
-            1.02,
-            1.54
+            1.32,
+            1.45,
+            1.09,
+            1.02
+          ],
+          "labels": [
+            "3/16/2026",
+            "3/17/2026",
+            "3/18/2026",
+            "3/20/2026"
           ]
         },
         "% Podrida (Lona)": {
-          "valor": 1.77,
+          "valor": 1.32,
           "hist": [
-            1.32,
-            2.22
+            2.48,
+            2.5,
+            1.96,
+            1.32
+          ],
+          "labels": [
+            "3/16/2026",
+            "3/17/2026",
+            "3/18/2026",
+            "3/20/2026"
           ]
         }
       }
@@ -4945,13 +4957,83 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.06": {
-      "muestras": 2,
+      "muestras": 1,
       "controles": {
         "Cajas Reembazadas (Promedio)": {
-          "valor": 1.54,
+          "valor": 0.69,
           "hist": [
-            0.69,
-            2.39
+            2.0,
+            4.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            3.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "labels": [
+            "27/4/2026 IA-016",
+            "27/4/2026 IA-016",
+            "27/4/2026 IA-012",
+            "27/4/2026 IA-011",
+            "27/4/2026 IA-013",
+            "27/4/2026 IA-014",
+            "27/4/2026 IA-015",
+            "28/4/2026 IA-016",
+            "28/4/2026 IA-016",
+            "28/4/2026 IA-011",
+            "28/4/2026 IA-012",
+            "28/4/2026 IA-013",
+            "28/4/2026 IA-014",
+            "28/4/2026 IA-015",
+            "29/4/2026 IA-016",
+            "29/4/2026 IA-016",
+            "29/4/2026 IA-011",
+            "29/4/2026 IA-012",
+            "29/4/2026 IA-013",
+            "29/4/2026 IA-014",
+            "29/4/2026 IA-015",
+            "30/4/2026 IA-016",
+            "30/4/2026 IA-016",
+            "30/4/2026 IA-012",
+            "30/4/2026 IA-011",
+            "30/4/2026 IA-013",
+            "30/4/2026 IA-014",
+            "30/4/2026 IA-015",
+            "2/5/2026 IA-016",
+            "2/5/2026 IA-016",
+            "2/5/2026 IA-012",
+            "2/5/2026 IA-011",
+            "2/5/2026 IA-013",
+            "2/5/2026 IA-014",
+            "2/5/2026 IA-015"
           ]
         },
         "Estado Reemplazo": {
@@ -4995,7 +5077,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.08": {
-      "muestras": 2,
+      "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
           "valor": "DETECTADO"
@@ -5006,7 +5088,6 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6,
             6
           ]
         },
@@ -5033,7 +5114,257 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     }
   },
-  "FV 02-CV": {
+  "BSI 02-26": {
+    "RC.CC.01": {
+      "muestras": 1,
+      "controles": {
+        "% Ombligo (Lona)": {
+          "valor": 1.54,
+          "hist": [
+            1.28,
+            1.44,
+            1.65,
+            1.54
+          ],
+          "labels": [
+            "3/21/2026",
+            "3/23/2026",
+            "3/24/2026",
+            "3/25/2026"
+          ]
+        },
+        "% Podrida (Lona)": {
+          "valor": 2.22,
+          "hist": [
+            2.4,
+            2.47,
+            2.64,
+            2.22
+          ],
+          "labels": [
+            "3/21/2026",
+            "3/23/2026",
+            "3/24/2026",
+            "3/25/2026"
+          ]
+        }
+      }
+    },
+    "RC.CC.02": {
+      "muestras": 5,
+      "controles": {
+        "% Chias Lona 1": {
+          "valor": 4.51,
+          "hist": [
+            5.47,
+            3.74,
+            4.85,
+            4.16,
+            4.31
+          ]
+        },
+        "% Pedazos Lona 1": {
+          "valor": 4.84,
+          "hist": [
+            4.83,
+            4.88,
+            4.86,
+            4.87,
+            4.76
+          ]
+        },
+        "% Primera Banadera": {
+          "valor": 83.26,
+          "hist": [
+            82.34,
+            84.45,
+            83.39,
+            83.72,
+            82.39
+          ]
+        }
+      }
+    },
+    "RC.CC.04": {
+      "muestras": 5,
+      "controles": {
+        "% Chias": {
+          "valor": 6.03,
+          "hist": [
+            4.5,
+            4.12,
+            8.78,
+            7.85,
+            4.9
+          ]
+        },
+        "% Dannadas": {
+          "valor": 6.42,
+          "hist": [
+            4.97,
+            4.55,
+            9.32,
+            7.78,
+            5.5
+          ]
+        },
+        "% Severamente Dannadas": {
+          "valor": 6.09,
+          "hist": [
+            4.57,
+            4.22,
+            8.9,
+            7.85,
+            4.9
+          ]
+        }
+      }
+    },
+    "RC.CC.06": {
+      "muestras": 1,
+      "controles": {
+        "Cajas Reembazadas (Promedio)": {
+          "valor": 2.39,
+          "hist": [
+            5.0,
+            6.0,
+            1.0,
+            1.0,
+            2.0,
+            0.0,
+            2.0,
+            3.0,
+            0.0,
+            3.0,
+            4.0,
+            2.0,
+            5.0,
+            1.0,
+            2.0,
+            3.0,
+            1.0,
+            3.0,
+            1.0,
+            2.0,
+            1.0,
+            5.0,
+            3.0,
+            2.0,
+            1.0,
+            2.0,
+            5.0,
+            1.0
+          ],
+          "labels": [
+            "4/5/2026 IA-017",
+            "4/5/2026 IA-017",
+            "4/5/2026 IA-022",
+            "4/5/2026 IA-024",
+            "4/5/2026 IA-024",
+            "4/5/2026 IA-015",
+            "5/5/2026 IA-017",
+            "5/5/2026 IA-017",
+            "5/5/2026 IA-022",
+            "5/5/2026 IA-024",
+            "5/5/2026 IA-024",
+            "6/5/2026 IA-017",
+            "6/5/2026 IA-017",
+            "6/5/2026 IA-022",
+            "6/5/2026 IA-024",
+            "6/5/2026 IA-024",
+            "7/5/2026 IA-017",
+            "7/5/2026 IA-017",
+            "7/5/2026 IA-022",
+            "7/5/2026 IA-024",
+            "7/5/2026 IA-024",
+            "8/5/2026 IA-017",
+            "8/5/2026 IA-017",
+            "8/5/2026 IA-021",
+            "8/5/2026 IA-022",
+            "8/5/2026 IA-024",
+            "8/5/2026 IA-024",
+            "8/5/2026 IA-015"
+          ]
+        },
+        "Estado Reemplazo": {
+          "valor": "CONTROLADO"
+        }
+      }
+    },
+    "RC.CC.07": {
+      "muestras": 1,
+      "controles": {
+        "Acero Inox 4mm": {
+          "valor": "ATRAPA ok"
+        },
+        "Cajas Almendra 1ra": {
+          "valor": 399.0,
+          "hist": [
+            399
+          ]
+        },
+        "Cajas Almendra 2da": {
+          "valor": 435.0,
+          "hist": [
+            435
+          ]
+        },
+        "Ferroso Fe 3mm": {
+          "valor": "ATRAPA ok"
+        },
+        "No Ferroso 3.5mm": {
+          "valor": "ATRAPA ok"
+        },
+        "Pasajes Verificados": {
+          "valor": 18.0,
+          "hist": [
+            18
+          ]
+        },
+        "Ultima Fecha Registro": {
+          "valor": "08-05-2026"
+        }
+      }
+    },
+    "RC.CC.08": {
+      "muestras": 1,
+      "controles": {
+        "Alambre 1.5cm": {
+          "valor": "DETECTADO"
+        },
+        "Clavos/Clips": {
+          "valor": "DETECTADO"
+        },
+        "Pase Patrones Pre OK": {
+          "valor": 6.0,
+          "hist": [
+            6
+          ]
+        },
+        "Pernos 2cm": {
+          "valor": "DETECTADO"
+        },
+        "Ultima Fecha Registro": {
+          "valor": "10-10-2026"
+        }
+      }
+    },
+    "RC.CC.13": {
+      "muestras": 5,
+      "controles": {
+        "Cumple": {
+          "valor": "SI"
+        },
+        "Peso Neto (kg)": {
+          "valor": null
+        },
+        "Tara Promedio (kg)": {
+          "valor": null
+        }
+      }
+    }
+  },
+  "BSI 03-26": {
     "RC.CC.01": {
       "muestras": 1,
       "controles": {
@@ -5070,42 +5401,59 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.02": {
-      "muestras": 7,
+      "muestras": 5,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 4.25,
+          "valor": 4.29,
           "hist": [
-            5.31,
-            4.59,
-            5.02,
-            3.88,
-            3.6,
-            3.67,
-            3.67
+            4.1,
+            4.97,
+            4.05,
+            4.6,
+            3.74
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 4.98,
+          "valor": 4.89,
           "hist": [
-            5.03,
-            5.11,
-            5.07,
-            4.87,
-            4.89,
-            4.95,
-            4.95
+            4.82,
+            4.81,
+            4.93,
+            5.04,
+            4.85
           ]
         },
         "% Primera Banadera": {
-          "valor": 83.81,
+          "valor": 83.23,
           "hist": [
-            83.82,
-            83.49,
-            82.13,
-            82.91,
-            84.69,
-            84.81,
-            84.81
+            82.3,
+            83.47,
+            81.96,
+            83.53,
+            84.91
+          ]
+        }
+      }
+    },
+    "RC.CC.04": {
+      "muestras": 1,
+      "controles": {
+        "% Chias": {
+          "valor": 4.67,
+          "hist": [
+            4.67
+          ]
+        },
+        "% Dannadas": {
+          "valor": 5.2,
+          "hist": [
+            5.2
+          ]
+        },
+        "% Severamente Dannadas": {
+          "valor": 4.67,
+          "hist": [
+            4.67
           ]
         }
       }
@@ -5183,6 +5531,41 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.07": {
+      "muestras": 1,
+      "controles": {
+        "Acero Inox 4mm": {
+          "valor": "REVISAR"
+        },
+        "Cajas Almendra 1ra": {
+          "valor": 226.0,
+          "hist": [
+            226
+          ]
+        },
+        "Cajas Almendra 2da": {
+          "valor": 569.0,
+          "hist": [
+            569
+          ]
+        },
+        "Ferroso Fe 3mm": {
+          "valor": "REVISAR"
+        },
+        "No Ferroso 3.5mm": {
+          "valor": "REVISAR"
+        },
+        "Pasajes Verificados": {
+          "valor": 16.0,
+          "hist": [
+            16
+          ]
+        },
+        "Ultima Fecha Registro": {
+          "valor": "09-05-2026"
+        }
+      }
+    },
     "RC.CC.08": {
       "muestras": 1,
       "controles": {
@@ -5203,6 +5586,63 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
+        }
+      }
+    },
+    "RC.CC.13": {
+      "muestras": 5,
+      "controles": {
+        "Cumple": {
+          "valor": "SI"
+        },
+        "Peso Neto (kg)": {
+          "valor": null
+        },
+        "Tara Promedio (kg)": {
+          "valor": null
+        }
+      }
+    }
+  },
+  "FV 02-CV": {
+    "RC.CC.02": {
+      "muestras": 7,
+      "controles": {
+        "% Chias Lona 1": {
+          "valor": 4.25,
+          "hist": [
+            5.31,
+            4.59,
+            5.02,
+            3.88,
+            3.6,
+            3.67,
+            3.67
+          ]
+        },
+        "% Pedazos Lona 1": {
+          "valor": 4.98,
+          "hist": [
+            5.03,
+            5.11,
+            5.07,
+            4.87,
+            4.89,
+            4.95,
+            4.95
+          ]
+        },
+        "% Primera Banadera": {
+          "valor": 83.81,
+          "hist": [
+            83.82,
+            83.49,
+            82.13,
+            82.91,
+            84.69,
+            84.81,
+            84.81
+          ]
         }
       }
     },
@@ -5329,134 +5769,77 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     }
   },
-  "BSI 02-26": {
-    "RC.CC.02": {
-      "muestras": 5,
-      "controles": {
-        "% Chias Lona 1": {
-          "valor": 4.51,
-          "hist": [
-            5.47,
-            3.74,
-            4.85,
-            4.16,
-            4.31
-          ]
-        },
-        "% Pedazos Lona 1": {
-          "valor": 4.84,
-          "hist": [
-            4.83,
-            4.88,
-            4.86,
-            4.87,
-            4.76
-          ]
-        },
-        "% Primera Banadera": {
-          "valor": 83.26,
-          "hist": [
-            82.34,
-            84.45,
-            83.39,
-            83.72,
-            82.39
-          ]
-        }
-      }
-    },
-    "RC.CC.04": {
-      "muestras": 5,
-      "controles": {
-        "% Chias": {
-          "valor": 6.03,
-          "hist": [
-            4.5,
-            4.12,
-            8.78,
-            7.85,
-            4.9
-          ]
-        },
-        "% Dannadas": {
-          "valor": 6.42,
-          "hist": [
-            4.97,
-            4.55,
-            9.32,
-            7.78,
-            5.5
-          ]
-        },
-        "% Severamente Dannadas": {
-          "valor": 6.09,
-          "hist": [
-            4.57,
-            4.22,
-            8.9,
-            7.85,
-            4.9
-          ]
-        }
-      }
-    }
-  },
-  "BSI 03-26": {
-    "RC.CC.02": {
-      "muestras": 5,
-      "controles": {
-        "% Chias Lona 1": {
-          "valor": 4.29,
-          "hist": [
-            4.1,
-            4.97,
-            4.05,
-            4.6,
-            3.74
-          ]
-        },
-        "% Pedazos Lona 1": {
-          "valor": 4.89,
-          "hist": [
-            4.82,
-            4.81,
-            4.93,
-            5.04,
-            4.85
-          ]
-        },
-        "% Primera Banadera": {
-          "valor": 83.23,
-          "hist": [
-            82.3,
-            83.47,
-            81.96,
-            83.53,
-            84.91
-          ]
-        }
-      }
-    },
-    "RC.CC.04": {
+  "BSI 04-26": {
+    "RC.CC.06": {
       "muestras": 1,
       "controles": {
-        "% Chias": {
-          "valor": 4.67,
+        "Cajas Reembazadas (Promedio)": {
+          "valor": 1.66,
           "hist": [
-            4.67
+            2.0,
+            3.0,
+            1.0,
+            0.0,
+            1.0,
+            2.0,
+            2.0,
+            0.0,
+            2.0,
+            1.0,
+            0.0,
+            1.0,
+            2.0,
+            1.0,
+            2.0,
+            2.0,
+            3.0,
+            0.0,
+            2.0,
+            3.0,
+            0.0,
+            2.0,
+            3.0,
+            0.0,
+            2.0,
+            8.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          "labels": [
+            "9/5/2026 IA-018",
+            "9/5/2026 IA-018",
+            "9/5/2026 IA-022",
+            "9/5/2026 IA-024",
+            "9/5/2026 IA-024",
+            "11/5/2026 IA-018",
+            "11/5/2026 IA-018",
+            "11/5/2026 IA-022",
+            "11/5/2026 IA-024",
+            "11/5/2026 IA-024",
+            "11/5/2026 IA-015",
+            "13/5/2026 IA-018",
+            "13/5/2026 IA-018",
+            "13/5/2026 IA-021",
+            "13/5/2026 IA-022",
+            "13/5/2026 IA-024",
+            "13/5/2026 IA-024",
+            "13/5/2026 IA-015",
+            "14/5/2026 IA-018",
+            "14/5/2026 IA-018",
+            "14/5/2026 IA-022",
+            "14/5/2026 IA-024",
+            "14/5/2026 IA-024",
+            "14/5/2026 IA-015",
+            "15/5/2026 IA-018",
+            "15/5/2026 IA-018",
+            "15/5/2026 IA-022",
+            "15/5/2026 IA-024",
+            "15/5/2026 IA-024"
           ]
         },
-        "% Dannadas": {
-          "valor": 5.2,
-          "hist": [
-            5.2
-          ]
-        },
-        "% Severamente Dannadas": {
-          "valor": 4.67,
-          "hist": [
-            4.67
-          ]
+        "Estado Reemplazo": {
+          "valor": "CONTROLADO"
         }
       }
     }

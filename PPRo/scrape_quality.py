@@ -659,6 +659,12 @@ def canonical_tab_name(tab_name):
         return 'RE 01-CV'
     if re.search(r'\bBSI\s*01\b', name) or 'BSI01' in compact:
         return 'BSI 01'
+    if re.search(r'\bBSI\s*02\b', name) or 'BSI02' in compact:
+        return 'BSI 02-26'
+    if re.search(r'\bBSI\s*03\b', name) or 'BSI03' in compact:
+        return 'BSI 03-26'
+    if re.search(r'\bBSI\s*04\b', name) or 'BSI04' in compact:
+        return 'BSI 04-26'
     if re.search(r'\bAA\s*01\s*26\b', name) or 'AA0126' in compact:
         return 'AA 01-26'
     if re.search(r'\bAA\s*02\s*26\b', name) or 'AA0226' in compact:
@@ -686,6 +692,9 @@ REFERENCE_TAB_ORDER = [
     'DA 02-CV',
     'RE 01-CV',
     'FV 02-CV',
+    'BSI 02-26',
+    'BSI 03-26',
+    'BSI 04-26',
 ]
 
 

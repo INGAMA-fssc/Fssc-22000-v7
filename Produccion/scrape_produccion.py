@@ -550,7 +550,7 @@ def get_sheet_rows_csv(sheet_id, gid):
 
 
 def extract_lote_info_from_csv(rows):
-    """Extrae D6, E6 y ultimo valor no-vacio de columna I del RC.PD.02."""
+    """Extrae D6, E6, rango de CPs y ultimo valor no-vacio de columna I del RC.PD.02."""
     def safe_cell(r_idx, c_idx):
         if r_idx < len(rows):
             row = rows[r_idx]
@@ -561,6 +561,28 @@ def extract_lote_info_from_csv(rows):
     # Fila 6 = indice 5 (0-based); D=3, E=4
     lote_proveedor = safe_cell(5, 3)
     lote_trazabilidad = safe_cell(5, 4)
+
+    # Identificar columna CP- dinamicamente (normalmente indice 6, columna G)
+    cp_idx = 6
+    if len(rows) > 3:
+        headers = [h.strip().upper() for h in rows[3]]
+        for idx, h in enumerate(headers):
+            if "CP" in h:
+                cp_idx = idx
+                break
+
+    # Recolectar todos los CPs del lote (desde fila 6 = indice 5)
+    cps = []
+    if cp_idx != -1:
+        for r_idx in range(5, len(rows)):
+            row = rows[r_idx]
+            if len(row) > cp_idx:
+                val = row[cp_idx].strip()
+                if val:
+                    cps.append(val)
+
+    cp_min = cps[0] if cps else ""
+    cp_max = cps[-1] if len(cps) > 1 else (cps[0] if cps else "")
 
     # Ultimo valor numerico en columna I (indice 8)
     recepcion_mp = None
@@ -574,6 +596,8 @@ def extract_lote_info_from_csv(rows):
         "lote_proveedor": lote_proveedor,
         "lote_trazabilidad": lote_trazabilidad,
         "recepcion_mp": recepcion_mp,
+        "cp_min": cp_min,
+        "cp_max": cp_max,
     }
 
 
@@ -617,6 +641,8 @@ def build_lote_info_pd02():
                     "lote_trazabilidad": "",
                     "recepcion_mp": None,
                     "exportado": None,
+                    "cp_min": "",
+                    "cp_max": "",
                     "error": str(exc),
                 }
     except Exception as exc:

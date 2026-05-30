@@ -10,6 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../Produccion/lote_info_pd02.js"></script>
 <style>
 
 /* ── TOKENS PREMIUM ───────────────────────────────────── */
@@ -1390,10 +1391,10 @@ html[data-theme="light"] .login-error {
 
       <!-- Sleek Sub-Tab Navigation Bar -->
       <div class="sub-tab-bar">
-        <button class="sub-tab active" onclick="switchCalidadSubview('panel')" id="subtab-btn-panel">
+        <button class="sub-tab" onclick="switchCalidadSubview('panel')" id="subtab-btn-panel">
           🎛️ Panel de Control Room (Excel)
         </button>
-        <button class="sub-tab" onclick="switchCalidadSubview('cadena')" id="subtab-btn-cadena">
+        <button class="sub-tab active" onclick="switchCalidadSubview('cadena')" id="subtab-btn-cadena">
           ⛓️ Cadena de Proceso (6 Etapas)
         </button>
         <button class="sub-tab" onclick="switchCalidadSubview('tendencias')" id="subtab-btn-tendencias">
@@ -1402,7 +1403,7 @@ html[data-theme="light"] .login-error {
       </div>
 
       <!-- SUB-VIEW 1: PANEL DE CONTROL ROOM (EXCEL MOCKUP) -->
-      <div id="calidad-subview-panel" class="calidad-subview">
+      <div id="calidad-subview-panel" class="calidad-subview" style="display: none;">
         <!-- Resumen General de Planta y Procesos (RC.PD.05 y RC.PD.09) -->
         <div id="topProductionSummarySection"></div>
 
@@ -1684,7 +1685,7 @@ html[data-theme="light"] .login-error {
       </div><!-- end quality-subview-panel -->
 
       <!-- SUB-VIEW 2: CADENA DE PROCESO (6 ACORDEONES) -->
-      <div id="calidad-subview-cadena" class="calidad-subview" style="display: none;">
+      <div id="calidad-subview-cadena" class="calidad-subview">
 
       <!-- Informe: 6 etapas productivas (V1 style) -->
       <h2 class="process-title">Cadena productiva <em>· 6 etapas</em></h2>
@@ -5153,7 +5154,7 @@ window.SHEETS=[
   {name:"% Corte (max aceptable)",limite:9,op:"max",unidad:"%",valor:5,
    hist:{labels:["13/01","14/01","17/01","19/01","20/01","22/01","24/01","26/01"],data:[4,4,5,2,5,3,9,4]}}]}
 ];
-window.LOTE_INFO_PD02 = {
+window.LOTE_INFO_PD02 = window.LOTE_INFO_PD02 || {
   "RG 01-CV": {
     "lote_proveedor": "RG 01-CV",
     "lote_trazabilidad": "CONV. 01",
@@ -7647,7 +7648,7 @@ function renderCoverage(){
 // ═══════════════════════════════════════════════════
 // RENDER CALIDAD (full)
 // ═══════════════════════════════════════════════════
-let currentCalidadSubview = 'panel'; // Default subview
+let currentCalidadSubview = 'cadena'; // Default subview
 
 function switchCalidadSubview(viewName) {
   currentCalidadSubview = viewName;
@@ -9265,6 +9266,42 @@ function logout() {
 
 async function init(){
   checkAuth();
+  
+  // -- Cargar Lotes Dinámicos y fusionarlos con TAB_REFERENCE --
+  const uniqueLots = new Set(["RG 01-CV", "RG 02-CV", "BSI 01", "DA 01-CV", "AA 01-26", "AA 02-26", "RG 03-CV", "RG 04-CV", "FV 01-CV", "DA 02-CV", "RE 01-CV", "FV 02-CV", "AA 03-26"]);
+  if (window.LOTE_INFO_PD02) {
+    Object.keys(window.LOTE_INFO_PD02).forEach(k => uniqueLots.add(k));
+  }
+  if (window.AGGREGATES_BY_TAB_GENERATED) {
+    Object.keys(window.AGGREGATES_BY_TAB_GENERATED).forEach(k => uniqueLots.add(k));
+  }
+  const REFERENCE_ORDER = [
+    "RG 01-CV",
+    "RG 02-CV",
+    "BSI 01-26",
+    "BSI 01",
+    "DA 01-CV",
+    "AA 01-26",
+    "AA 02-26",
+    "RG 03-CV",
+    "AA 03-26",
+    "RG 04-CV",
+    "FV 01-CV",
+    "DA 02-CV",
+    "RE 01-CV",
+    "FV 02-CV",
+    "BSI 02-26",
+    "BSI 03-26",
+    "BSI 04-26"
+  ];
+  TAB_REFERENCE = Array.from(uniqueLots).filter(Boolean).sort((a, b) => {
+    let idxA = REFERENCE_ORDER.indexOf(a);
+    let idxB = REFERENCE_ORDER.indexOf(b);
+    if (idxA === -1) idxA = 999;
+    if (idxB === -1) idxB = 999;
+    return idxA - idxB;
+  });
+  rebuildAliases();
   var saved=null;try{saved=localStorage.getItem('ingama-theme');}catch(e){}
   if(saved==='dark'||saved==='light'){document.documentElement.setAttribute('data-theme', saved);document.getElementById('themeLight').classList.toggle('active',saved==='light');document.getElementById('themeDark').classList.toggle('active',saved==='dark');}
   

@@ -1,5 +1,5 @@
 // Datos generados automáticamente para gráficos PPR FSSC 22000
-// Generado: 2026-05-26 22:38
+// Generado: 2026-05-29 15:54
 const PPR_CHARTS_DATA = {
   "residuos": {
     "por_area": {},
