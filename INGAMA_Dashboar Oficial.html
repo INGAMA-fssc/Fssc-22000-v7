@@ -1763,25 +1763,25 @@ html[data-theme="light"] .login-error {
 
       <!-- KPIs Superiores de Producción (Dinámicos) -->
       <div class="kpi-row" style="margin-bottom:24px">
+        <!-- Card 1: Lote de Proveedor -->
         <div class="kpi">
-          <div class="kpi-lbl">Lote Principal</div>
-          <div class="kpi-val" id="kpiProdLoteVal">CONV.01</div>
-          <div class="kpi-sub mono" id="kpiProdLoteSub">Ricardo Gamarra · RG.01-CV</div>
+          <div class="kpi-lbl">Lote de Proveedor</div>
+          <div class="kpi-val" id="kpiProdLoteProvVal" style="font-size:32px;padding-top:4px">RG 01-CV</div>
+          <div class="kpi-sub" id="kpiProdLoteProvSub" style="font-weight:600;">Ricardo Gamarra Tellez</div>
+          <div class="kpi-sub ok" id="kpiProdLoteProvDetail" style="margin-top:4px; font-weight:600; color:var(--ok);">52,952 kg · 8 recepciones · 832 sacos</div>
         </div>
+        <!-- Card 2: Lote de Trazabilidad -->
         <div class="kpi">
-          <div class="kpi-lbl">Kilos Recibidos</div>
-          <div class="kpi-val ok" id="kpiProdKilosVal">52,952</div>
-          <div class="kpi-sub" id="kpiProdKilosSub">8 recepciones · 832 sacos</div>
+          <div class="kpi-lbl">Lote de Trazabilidad</div>
+          <div class="kpi-val" id="kpiProdLoteTrazVal" style="font-size:32px;padding-top:4px">CONV. 01</div>
+          <div class="kpi-sub" id="kpiProdLoteTrazSub">Lote de proceso interno</div>
         </div>
+        <!-- Card 3: Lote de Exportación -->
         <div class="kpi">
-          <div class="kpi-lbl">Tipo Principal</div>
-          <div class="kpi-val" style="font-size:22px;padding-top:4px" id="kpiProdTipoVal">Midget</div>
-          <div class="kpi-sub" id="kpiProdTipoSub">Medium / Midget / Tiny</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-lbl">Certificación</div>
-          <div class="kpi-val warn" style="font-size:22px;padding-top:4px" id="kpiProdCertVal">CONV.</div>
-          <div class="kpi-sub" id="kpiProdCertSub">BO-BIO-140 · Riberalta</div>
+          <div class="kpi-lbl">Lote de Exportación</div>
+          <div class="kpi-val" id="kpiProdLoteExpVal" style="font-size:32px;padding-top:4px">IA-001</div>
+          <div class="kpi-sub" id="kpiProdLoteExpSub" style="font-weight:600;">0 Cjas exportadas</div>
+          <div class="kpi-sub" id="kpiProdLoteExpDetail" style="margin-top:4px; font-size:11px;">Med: 0 · Mid: 0 · Tin: 0 · Lrg: 0</div>
         </div>
       </div>
 
@@ -5616,7 +5616,8 @@ const PROD_DATA = [
 // ═══════════════════════════════════════════════════
 // ESTADO Y CONSTANTES
 // ═══════════════════════════════════════════════════
-let TAB_REFERENCE = ["RG 01-CV", "RG 02-CV", "BSI 01", "DA 01-CV", "AA 01-26", "AA 02-26", "RG 03-CV", "RG 04-CV", "FV 01-CV", "DA 02-CV", "RE 01-CV", "FV 02-CV", "AA 03-26"];
+window.TAB_REFERENCE = ["RG 01-CV", "RG 02-CV", "BSI 01", "DA 01-CV", "AA 01-26", "AA 02-26", "RG 03-CV", "RG 04-CV", "FV 01-CV", "DA 02-CV", "RE 01-CV", "FV 02-CV", "AA 03-26"];
+let TAB_REFERENCE = window.TAB_REFERENCE;
 const SHEET_TAB_MAP = {
   1:["RG 01-CV","RG 02-CV","BSI 01","DA 01-CV","AA 01-26"],
   2:["RG 01-CV","RG 02-CV","DA 01-CV","AA 01-26","AA 02-26","RG 03-CV"],
@@ -8675,85 +8676,55 @@ function renderProduccion(){
   // 1. Actualizar KPIs Superiores
   const L = getCurrentLotObject();
   
-  const loteValEl = document.getElementById('kpiProdLoteVal');
-  const loteSubEl = document.getElementById('kpiProdLoteSub');
-  if (loteValEl) loteValEl.textContent = L.codigo || 'CONV. --';
-  if (loteSubEl) loteSubEl.textContent = `${L.proveedor} · ${L.proveedorCorto}`;
-
-  const kilosValEl = document.getElementById('kpiProdKilosVal');
-  const kilosSubEl = document.getElementById('kpiProdKilosSub');
-  if (kilosValEl) {
-    kilosValEl.textContent = Math.round(L.kilosTotal).toLocaleString('es');
-  }
-  if (kilosSubEl) {
+  const loteProvValEl = document.getElementById('kpiProdLoteProvVal');
+  const loteProvSubEl = document.getElementById('kpiProdLoteProvSub');
+  const loteProvDetailEl = document.getElementById('kpiProdLoteProvDetail');
+  
+  if (loteProvValEl) loteProvValEl.textContent = L.proveedorCorto || 'TODAS';
+  if (loteProvSubEl) loteProvSubEl.textContent = L.proveedor || 'Consolidado General de Planta';
+  if (loteProvDetailEl) {
+    const kilosFormatted = Math.round(L.kilosTotal || 0).toLocaleString('es');
     if (selectedTab === 'TODAS') {
-      kilosSubEl.textContent = `${TAB_REFERENCE.length} lotes procesados`;
+      const totalLots = (window.TAB_REFERENCE || TAB_REFERENCE || []).filter(t => t !== 'TODAS').length;
+      loteProvDetailEl.textContent = `${kilosFormatted} kg recibidos total · ${totalLots} lotes`;
     } else {
       const numRecepciones = L.recepcion && L.recepcion.humedadMuestras ? L.recepcion.humedadMuestras.length : 8;
-      const numSacos = Math.ceil(L.kilosTotal / 70);
-      kilosSubEl.textContent = `${numRecepciones} recepciones · ${numSacos.toLocaleString('es')} sacos`;
+      const numSacos = Math.ceil((L.kilosTotal || 0) / 70);
+      loteProvDetailEl.textContent = `${kilosFormatted} kg · ${numRecepciones} recepciones · ${numSacos.toLocaleString('es')} sacos`;
     }
   }
 
-  const tipoValEl = document.getElementById('kpiProdTipoVal');
-  const tipoSubEl = document.getElementById('kpiProdTipoSub');
-  if (tipoValEl) {
-    if (selectedTab === 'TODAS') {
-      tipoValEl.textContent = 'Varios';
-    } else {
-      const kgMed = getProdVal('RC.PD.08', 'Kg MEDIUM', null);
-      const kgMid = getProdVal('RC.PD.08', 'Kg MIDGET', null);
-      const kgTiny = getProdVal('RC.PD.08', 'Kg TINY', null);
-      
-      let largestType = L.tipo || 'Midget';
-      if (kgMed !== null || kgMid !== null || kgTiny !== null) {
-        const valMed = kgMed || 0;
-        const valMid = kgMid || 0;
-        const valTiny = kgTiny || 0;
-        const maxVal = Math.max(valMed, valMid, valTiny);
-        if (maxVal > 0) {
-          if (maxVal === valMed) largestType = 'Medium';
-          else if (maxVal === valMid) largestType = 'Midget';
-          else if (maxVal === valTiny) largestType = 'Tiny';
-        }
-      }
-      tipoValEl.textContent = largestType;
-    }
-  }
-  if (tipoSubEl) {
-    if (selectedTab === 'TODAS') {
-      tipoSubEl.textContent = 'Distribución General';
-    } else {
-      const kgMed = getProdVal('RC.PD.08', 'Kg MEDIUM', null);
-      const kgMid = getProdVal('RC.PD.08', 'Kg MIDGET', null);
-      const kgTiny = getProdVal('RC.PD.08', 'Kg TINY', null);
-      if (kgMed !== null || kgMid !== null || kgTiny !== null) {
-        const tMed = kgMed ? (kgMed/1000).toFixed(1) + 't' : '—';
-        const tMid = kgMid ? (kgMid/1000).toFixed(1) + 't' : '—';
-        const tTiny = kgTiny ? (kgTiny/1000).toFixed(1) + 't' : '—';
-        tipoSubEl.textContent = `Med: ${tMed} · Mid: ${tMid} · Tin: ${tTiny}`;
-      } else {
-        tipoSubEl.textContent = 'Medium / Midget / Tiny';
-      }
-    }
+  const loteTrazValEl = document.getElementById('kpiProdLoteTrazVal');
+  const loteTrazSubEl = document.getElementById('kpiProdLoteTrazSub');
+  if (loteTrazValEl) loteTrazValEl.textContent = L.codigo || 'CONV. --';
+  if (loteTrazSubEl) {
+    loteTrazSubEl.textContent = selectedTab === 'TODAS' ? 'Consolidación de lotes de zafra' : 'Lote de proceso interno';
   }
 
-  const certValEl = document.getElementById('kpiProdCertVal');
-  const certSubEl = document.getElementById('kpiProdCertSub');
-  if (certValEl) {
+  const loteExpValEl = document.getElementById('kpiProdLoteExpVal');
+  const loteExpSubEl = document.getElementById('kpiProdLoteExpSub');
+  const loteExpDetailEl = document.getElementById('kpiProdLoteExpDetail');
+  
+  if (loteExpValEl) {
     if (selectedTab === 'TODAS') {
-      certValEl.textContent = 'CONV + ORG';
-      certValEl.className = 'kpi-val';
-      certValEl.style.color = 'var(--ink)';
+      loteExpValEl.textContent = 'IA-ALL';
     } else {
-      const isOrg = L.certif === 'Orgánico';
-      certValEl.textContent = isOrg ? 'ORG.' : 'CONV.';
-      certValEl.className = isOrg ? 'kpi-val ok' : 'kpi-val warn';
-      certValEl.style.color = isOrg ? 'var(--ok)' : 'var(--warn)';
+      const idx = (window.TAB_REFERENCE || TAB_REFERENCE || []).indexOf(selectedTab);
+      const alias = idx !== -1 ? 'IA-' + String(idx + 1).padStart(3, '0') : 'IA-001';
+      loteExpValEl.textContent = alias;
     }
   }
-  if (certSubEl) {
-    certSubEl.textContent = selectedTab === 'TODAS' ? 'Riberalta · Bolivia' : (L.certif === 'Orgánico' ? 'Cert. Orgánica · Riberalta' : 'BO-BIO-140 · Riberalta');
+  
+  const boxes = getPD10Boxes(selectedTab);
+  if (loteExpSubEl) {
+    loteExpSubEl.textContent = `${boxes.total.toLocaleString('es')} Cjas exportadas`;
+  }
+  if (loteExpDetailEl) {
+    if (selectedTab === 'TODAS') {
+      loteExpDetailEl.textContent = `Med: ${boxes.medium.toLocaleString('es')} · Mid: ${boxes.midget.toLocaleString('es')} · Tin: ${boxes.tiny.toLocaleString('es')} · Lrg: ${boxes.large.toLocaleString('es')} · Bro: ${boxes.broken.toLocaleString('es')}`;
+    } else {
+      loteExpDetailEl.textContent = `Med: ${boxes.medium} · Mid: ${boxes.midget} · Tin: ${boxes.tiny} · Lrg: ${boxes.large} · Bro: ${boxes.broken}`;
+    }
   }
 
   // Rellenar la Tabla de Lotes Activos dinámicamente en orden cronológico estricto
