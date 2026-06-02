@@ -65,44 +65,48 @@ def _upsert_module(db: Session, module_name: str, data: dict):
         record = models.DashboardData(module_name=module_name)
         db.add(record)
     record.json_payload = json_str
-    record.last_updated = datetime.datetime.utcnow()
+    # Usar tz UTC y remover info de tz para mantener compatibilidad naive en DB sin warnings de deprecación
+    record.last_updated = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     db.commit()
     print(f"  [OK] Modulo '{module_name}' sincronizado ({len(json_str):,} bytes)")
 
 
-def sync_calidad_background(db: Session):
+def sync_calidad_background():
     if not build_calidad_all:
         return
+    db = SessionLocal()
     try:
         print("[SYNC] Sincronizando Calidad (RC.CC) desde Google Sheets...")
         data = build_calidad_all()
         _upsert_module(db, "calidad", data)
     except Exception as e:
         print(f"[ERROR] Error sincronizando calidad: {e}")
+    finally:
+        db.close()
 
 
-def sync_produccion_background(db: Session):
+def sync_produccion_background():
     if not build_produccion_all:
         return
+    db = SessionLocal()
     try:
         print("[SYNC] Sincronizando Produccion (RC.PD) desde Google Sheets...")
         data = build_produccion_all()
         _upsert_module(db, "produccion", data)
     except Exception as e:
         print(f"[ERROR] Error sincronizando produccion: {e}")
+    finally:
+        db.close()
 
 
 def _auto_sync_on_startup():
     """Sincroniza todos los módulos en un hilo separado al arrancar."""
-    db = SessionLocal()
     try:
-        sync_calidad_background(db)
-        sync_produccion_background(db)
+        sync_calidad_background()
+        sync_produccion_background()
         print("[OK] Auto-sync al arranque completado.")
     except Exception as e:
         print(f"[ERROR] Error en auto-sync: {e}")
-    finally:
-        db.close()
 
 
 @app.on_event("startup")
@@ -148,21 +152,21 @@ def get_status(db: Session = Depends(get_db)):
 
 
 @app.post("/api/sync/calidad")
-def trigger_sync_calidad(background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
-    background_tasks.add_task(sync_calidad_background, db)
+def trigger_sync_calidad(background_tasks: BackgroundTasks):
+    background_tasks.add_task(sync_calidad_background)
     return {"message": "Sincronización de Calidad iniciada en segundo plano."}
 
 
 @app.post("/api/sync/produccion")
-def trigger_sync_produccion(background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
-    background_tasks.add_task(sync_produccion_background, db)
+def trigger_sync_produccion(background_tasks: BackgroundTasks):
+    background_tasks.add_task(sync_produccion_background)
     return {"message": "Sincronización de Producción iniciada en segundo plano."}
 
 
 @app.post("/api/sync/all")
-def trigger_sync_all(background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
-    background_tasks.add_task(sync_calidad_background, db)
-    background_tasks.add_task(sync_produccion_background, db)
+def trigger_sync_all(background_tasks: BackgroundTasks):
+    background_tasks.add_task(sync_calidad_background)
+    background_tasks.add_task(sync_produccion_background)
     return {"message": "Sincronización de todos los módulos iniciada."}
 
 
