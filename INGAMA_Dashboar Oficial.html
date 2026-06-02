@@ -5659,6 +5659,53 @@ function getColors(){
   };
 };
 
+
+// ═══════════════════════════════════════════════════
+// PPR ANALYTICS & HELPERS
+// ═══════════════════════════════════════════════════
+const PPR_ANALYTICS = [
+  {id:'limp',n:'Limpieza (Sanitización)',cl:'8.2.4 i)',m:[88,91,93,94],ncs:12,color:'#2C4A3E',reg:'RC.LD.01',resp:'Mery Saavedra Chipunavi'},
+  {id:'plag',n:'Control de Plagas',cl:'8.2.4 d)',m:[72,75,78,80],ncs:11,color:'#B23E3E',reg:'RC.PL.02/03',resp:'Tania Rojas Quette'},
+  {id:'hig', n:'Higiene Personal',cl:'8.2.4 j)',m:[90,92,93,95],ncs:4, color:'#7c3aed',reg:'RC.HP.05',resp:'Mery Saavedra Chipunavi'},
+  {id:'res', n:'Eliminación Residuos',cl:'8.2.4 d)',m:[85,87,88,90],ncs:5, color:'#166534',reg:'Elim.Residuos 26',resp:'Jefe Calidad'},
+  {id:'ins', n:'Infraestructuras',cl:'8.2.4 a)b)',m:[88,88,90,91],ncs:7, color:'#92400e',reg:'RC.INF.01',resp:'Jefe Mantenimiento'},
+  {id:'equ', n:'Mantenimiento Equipos',cl:'8.2.4 e)',m:[82,84,86,88],ncs:8, color:'#9a3412',reg:'RC.MAN.01',resp:'Jefe Mantenimiento'},
+  {id:'agu', n:'Agua, Aire, Energía',cl:'8.2.4 c)',m:[91,92,93,94],ncs:3, color:'#065f46',reg:'RC.SRV.01',resp:'Jefe Planta'},
+  {id:'pro', n:'Gestión Proveedores',cl:'8.2.4 f)',m:[78,80,82,84],ncs:9, color:'#86198f',reg:'RC.PRV.01',resp:'Jefe Calidad'},
+  {id:'ale', n:'Alérgenos',cl:'8.2.4 h)',m:[70,74,76,79],ncs:6, color:'#B08A3E',reg:'RC.ALE.01',resp:'Jefe Calidad'},
+];
+
+const PPR_MES=['Dic 2025','Ene 2026','Feb 2026','Mar 2026'];
+const PPR_MS=['Dic','Ene','Feb','Mar'];
+
+function pprCC(v){return v>=90?'var(--ok)':v>=75?'var(--warn)':'var(--fail)';}
+function pprBG(v){return v>=90?'var(--ok-bg)':v>=75?'var(--warn-bg)':'var(--fail-bg)';}
+function pprEM(v){return v>=90?'🟢':v>=75?'🟡':'🔴';}
+function pprTI(arr){
+  const s=arr[arr.length-1]-arr[0];
+  if(s>1) return {icon:'▲▲',color:'var(--ok)'};
+  if(s>0.1) return {icon:'▲',color:'#86efac'};
+  if(Math.abs(s)<=0.1) return {icon:'►',color:getColors().ink3};
+  if(s>=-1) return {icon:'▼',color:'var(--warn)'};
+  return {icon:'▼▼',color:'var(--fail)'};
+}
+function pprSlope(vals){
+  const n=vals.length,xm=(n-1)/2,ym=vals.reduce((a,b)=>a+b)/n;
+  let num=0,den=0;
+  vals.forEach((v,i)=>{num+=(i-xm)*(v-ym);den+=(i-xm)**2;});
+  return den?num/den:0;
+}
+
+let activePPRSec='s1';
+function setPPRSec(id){
+  activePPRSec=id;
+  document.querySelectorAll('.ppr-sec').forEach(el=>el.style.display='none');
+  document.getElementById('ppr-'+id).style.display='block';
+  document.querySelectorAll('#pprTabRow button').forEach(b=>{
+    b.className='tab-btn'+(b.dataset.sec===id?' active':'');
+  });
+}
+
 let selectedTab = "RG 01-CV";
 let currentLote = 0;
 const charts = {};
@@ -9661,6 +9708,91 @@ function renderProdCharts(){
       }
     });
   }
+}
+
+
+function renderPPR(){
+  // Build tab row (like lote tabs in Calidad)
+  const tabRow=document.getElementById('pprTabRow');
+  tabRow.innerHTML='';
+  const tabs=[
+    {id:'s1',lbl:'§1 Panel General'},
+    {id:'s2',lbl:'§2 Ranking'},
+    {id:'s3',lbl:'§3 Tendencias'},
+    {id:'s4',lbl:'§4 NCs & Pareto'},
+    {id:'s5',lbl:'§5 Riesgo & Eisenhower'},
+    {id:'s6',lbl:'§6 KPIs'},
+    {id:'s9',lbl:'§9 Sparklines'},
+  ];
+  tabs.forEach(function(t){
+    const btn=document.createElement('button');
+    btn.className='tab-btn'+(t.id===activePPRSec?' active':'');
+    btn.textContent=t.lbl;
+    btn.dataset.sec=t.id;
+    btn.onclick=function(){setPPRSec(t.id);};
+    tabRow.appendChild(btn);
+  });
+
+  // Show active section
+  document.querySelectorAll('.ppr-sec').forEach(el=>el.style.display='none');
+  document.getElementById('ppr-'+activePPRSec).style.display='block';
+
+  renderPPRSection1();
+  renderPPRSection2();
+  renderPPRSection3();
+  renderPPRSection4();
+  renderPPRSection5();
+  renderPPRSection6();
+  renderPPRSection9();
+  renderPPRCards();
+}
+
+function renderPPRSection1(){
+  const t=document.getElementById('pprHeatmap');
+  t.innerHTML=`<thead><tr>
+    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:left">Categoría PPR</th>
+    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2)">Cláusula</th>
+    ${PPR_MES.map(m=>`<th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">${m}</th>`).join('')}
+    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">Tendencia</th>
+    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2)">Estado</th>
+  </tr></thead>`;
+  const tb=document.createElement('tbody');
+  PPR_ANALYTICS.forEach(p=>{
+    const tr=pprTI(p.m);
+    const last=p.m[3];
+    const row=document.createElement('tr');
+    row.innerHTML=`
+      <td style="padding:7px 10px;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:13px;font-weight:500;color:${p.color}">${p.n}</td>
+      <td style="padding:7px 10px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:10px;color:var(--ink3)">${p.cl}</td>
+      ${p.m.map(v=>`<td style="padding:7px 10px;border-bottom:1px solid var(--line2);text-align:center"><span style="background:${pprBG(v)};color:${pprCC(v)};padding:2px 8px;border-radius:2px;font-family:var(--mono);font-weight:500;font-size:11px">${v}%</span></td>`).join('')}
+      <td style="padding:7px 10px;border-bottom:1px solid var(--line2);text-align:center;font-family:var(--mono);font-size:14px;font-weight:700;color:${tr.color}">${tr.icon}</td>
+      <td style="padding:7px 10px;border-bottom:1px solid var(--line2)">${pprEM(last)} <span style="font-family:var(--mono);font-size:10px;color:${pprCC(last)}">${last>=90?'CONFORME':last>=75?'ATENCIÓN':'CRÍTICO'}</span></td>
+    `;
+    tb.appendChild(row);
+  });
+  t.appendChild(tb);
+}
+
+function renderPPRSection2(){
+  const el=document.getElementById('pprRanking');
+  const sorted=[...PPR_ANALYTICS].sort((a,b)=>b.m[3]-a.m[3]);
+  el.innerHTML=sorted.map(p=>{
+    const v=p.m[3];
+    return `<div style="margin-bottom:11px">
+      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:3px">
+        <span style="color:${p.color};font-weight:600">${p.n}</span>
+        <span style="color:${pprCC(v)};font-weight:700">${v}% ${pprEM(v)}</span>
+      </div>
+      <div style="position:relative;height:24px;background:var(--line2);border-radius:3px;overflow:visible">
+        <div style="width:${v}%;height:100%;background:${pprCC(v)};border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px">
+          <span style="font-family:var(--mono);font-size:9px;font-weight:700;color:#fff">${v}%</span>
+        </div>
+        <div style="position:absolute;top:-4px;bottom:-4px;left:90%;width:2px;background:var(--fail);border-radius:1px">
+          <span style="position:absolute;top:-15px;left:-10px;font-family:var(--mono);font-size:9px;color:var(--fail);white-space:nowrap">90%</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 // §3 TENDENCIAS ASCII
