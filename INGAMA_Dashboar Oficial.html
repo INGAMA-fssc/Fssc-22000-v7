@@ -1766,9 +1766,9 @@ html[data-theme="light"] .login-error {
         <!-- Card 1: Lote de Proveedor -->
         <div class="kpi">
           <div class="kpi-lbl">Lote de Proveedor</div>
-          <div class="kpi-val" id="kpiProdLoteProvVal" style="font-size:32px;padding-top:4px">RG 01-CV</div>
-          <div class="kpi-sub" id="kpiProdLoteProvSub" style="font-weight:600;">Ricardo Gamarra Tellez</div>
-          <div class="kpi-sub ok" id="kpiProdLoteProvDetail" style="margin-top:4px; font-weight:600; color:var(--ok);">52,952 kg · 8 recepciones · 832 sacos</div>
+          <div class="kpi-val" id="kpiProdLoteProvVal" style="font-size:32px;padding-top:4px;color:var(--ok)">52,952 kg</div>
+          <div class="kpi-sub" id="kpiProdLoteProvSub" style="font-weight:600;">Ricardo Gamarra Tellez - RG 01-CV</div>
+          <div class="kpi-sub" id="kpiProdLoteProvDetail" style="margin-top:4px;color:var(--ink2)">8 recepciones · 832 sacos</div>
         </div>
         <!-- Card 2: Lote de Trazabilidad -->
         <div class="kpi">
@@ -8679,18 +8679,26 @@ function renderProduccion(){
   const loteProvValEl = document.getElementById('kpiProdLoteProvVal');
   const loteProvSubEl = document.getElementById('kpiProdLoteProvSub');
   const loteProvDetailEl = document.getElementById('kpiProdLoteProvDetail');
-  
-  if (loteProvValEl) loteProvValEl.textContent = L.proveedorCorto || 'TODAS';
-  if (loteProvSubEl) loteProvSubEl.textContent = L.proveedor || 'Consolidado General de Planta';
-  if (loteProvDetailEl) {
+
+  if (loteProvValEl) {
     const kilosFormatted = Math.round(L.kilosTotal || 0).toLocaleString('es');
+    loteProvValEl.textContent = kilosFormatted + ' kg';
+  }
+  if (loteProvSubEl) {
+    if (selectedTab === 'TODAS') {
+      loteProvSubEl.textContent = 'Consolidado General de Planta';
+    } else {
+      loteProvSubEl.textContent = `${L.proveedor || 'Proveedor Genérico'} - ${L.proveedorCorto || selectedTab}`;
+    }
+  }
+  if (loteProvDetailEl) {
     if (selectedTab === 'TODAS') {
       const totalLots = (window.TAB_REFERENCE || TAB_REFERENCE || []).filter(t => t !== 'TODAS').length;
-      loteProvDetailEl.textContent = `${kilosFormatted} kg recibidos total · ${totalLots} lotes`;
+      loteProvDetailEl.textContent = `${totalLots} lotes de zafra`;
     } else {
       const numRecepciones = L.recepcion && L.recepcion.humedadMuestras ? L.recepcion.humedadMuestras.length : 8;
       const numSacos = Math.ceil((L.kilosTotal || 0) / 70);
-      loteProvDetailEl.textContent = `${kilosFormatted} kg · ${numRecepciones} recepciones · ${numSacos.toLocaleString('es')} sacos`;
+      loteProvDetailEl.textContent = `${numRecepciones} recepciones · ${numSacos.toLocaleString('es')} sacos`;
     }
   }
 
@@ -10408,6 +10416,7 @@ async function init(){
     if (idxB === -1) idxB = 999;
     return idxA - idxB;
   });
+  window.TAB_REFERENCE = TAB_REFERENCE;
   rebuildAliases();
   var saved=null;try{saved=localStorage.getItem('ingama-theme');}catch(e){}
   if(saved==='dark'||saved==='light'){document.documentElement.setAttribute('data-theme', saved);document.getElementById('themeLight').classList.toggle('active',saved==='light');document.getElementById('themeDark').classList.toggle('active',saved==='dark');}

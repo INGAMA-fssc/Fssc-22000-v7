@@ -93,7 +93,7 @@ window.LOTE_INFO_PD02 = {
     "recepcion_mp": 58.545,
     "cp_min": "000103",
     "cp_max": "000109",
-    "exportado": "300 MED - 500 MID"
+    "exportado": "400 MED - 400 MID"
   },
   "BSI 03-26": {
     "lote_proveedor": "BSI 03-26",

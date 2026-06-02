@@ -23,22 +23,13 @@ if errorlevel 1 (
 )
 popd
 
-echo [3/3] Actualizando PPR (graficos prerrequisitos)...
-pushd "PPR"
-"%ROOT%backend\.venv\Scripts\python.exe" "generar_ppr_charts.py"
-if errorlevel 1 (
-  popd
-  echo ERROR: fallo al actualizar PPR.
-  exit /b 1
-)
-popd
-
-echo [4/4] Sincronizando base de datos SQLite (ingama.db)...
+echo [3/3] Sincronizando base de datos SQLite (ingama.db)...
 "%ROOT%backend\.venv\Scripts\python.exe" "sync_sqlite.py"
 if errorlevel 1 (
   echo ERROR: fallo al actualizar base de datos SQLite.
   exit /b 1
 )
+
 
 echo.
 echo OK: dashboard actualizado (calidad + produccion + PPR + SQLite).
