@@ -1,4 +1,4 @@
-﻿// Script principal: panel con selección por fuente y lote
+// Script principal: panel con selección por fuente y lote
 // Operaciones de lote incluyen RC.PD.02 -> RC.PD.13
 // + Consolidación automática hacia RC.PD.01 desde el link externo (14E6s93...)
 //   leyendo la lista desde RC.PD.02!G6:G15 y trayendo por cada pestaña encontrada
@@ -61,6 +61,12 @@ function showSidebar() {
  * diferencias de non-breaking space (\u00A0). Devuelve Sheet o null.
  */
 function _getSheetByNameNorm_(ss, name) {
+  if (!name) return null;
+  // Intento 1: Coincidencia exacta (ultra rápida, 1 sola llamada a la API)
+  const exact = ss.getSheetByName(name);
+  if (exact) return exact;
+
+  // Intento 2: Coincidencia normalizada (fallback si hay espacios raros o no-breaking spaces)
   const norm = String(name).replace(/\u00A0/g, " ").trim().toLowerCase();
   return ss.getSheets().find(sh => String(sh.getName()).replace(/\u00A0/g, " ").trim().toLowerCase() === norm) || null;
 }
@@ -416,6 +422,27 @@ function _copyColumnWidths_(srcSheet, dstSheet, srcStartCol, dstStartCol, numCol
   }
 }
 
+/**
+ * Normaliza valores texto->número de forma segura, preservando leading zeros
+ */
+function _normalizeValues_(vals) {
+  if (!vals) return vals;
+  for (var r = 0; r < vals.length; r++) {
+    for (var c = 0; c < vals[r].length; c++) {
+      var val = vals[r][c];
+      if (typeof val !== 'string' || val.trim() === '') continue;
+      var s = val.trim();
+      if (s.length > 1 && s[0] === '0' && s[1] !== '.') continue;
+      var p;
+      if      (/^-?\d+(\.\d+)?$/.test(s)) p = Number(s);
+      else if (/^-?\d+,\d+$/.test(s))     p = Number(s.replace(',', '.'));
+      else continue;
+      if (!isNaN(p)) vals[r][c] = p;
+    }
+  }
+  return vals;
+}
+
 function consolidarRC_PD_01_desdeLink() {
   try {
     const master = SpreadsheetApp.getActiveSpreadsheet();
@@ -676,19 +703,7 @@ function _escribirBloque_(srcSheet, srcStartRow, srcStartCol, srcNumRows, numCol
     var _vals_;
     try { _vals_ = tmpRange.getValues(); } catch(_gve_) {}
     if (_vals_) {
-      for (var _ri_ = 0; _ri_ < _vals_.length; _ri_++) {
-        for (var _ci_ = 0; _ci_ < _vals_[_ri_].length; _ci_++) {
-          var _cv_ = _vals_[_ri_][_ci_];
-          if (typeof _cv_ !== 'string' || _cv_.trim() === '') continue;
-          var _s_ = _cv_.trim();
-          if (_s_.length > 1 && _s_[0] === '0' && _s_[1] !== '.') continue;
-          var _p_;
-          if      (/^-?\d+(\.\d+)?$/.test(_s_))  _p_ = Number(_s_);
-          else if (/^-?\d+,\d+$/.test(_s_))       _p_ = Number(_s_.replace(',', '.'));
-          else continue;
-          if (!isNaN(_p_)) _vals_[_ri_][_ci_] = _p_;
-        }
-      }
+      _vals_ = _normalizeValues_(_vals_);
       try { dstRange.setValues(_vals_); } catch(_sve_) {}
     }
 
@@ -795,19 +810,7 @@ function _escribirBloque_(srcSheet, srcStartRow, srcStartCol, srcNumRows, numCol
     var _vals2_;
     try { _vals2_ = srcRange.getValues(); } catch(_gve_) {}
     if (_vals2_) {
-      for (var _ri2_ = 0; _ri2_ < _vals2_.length; _ri2_++) {
-        for (var _ci2_ = 0; _ci2_ < _vals2_[_ri2_].length; _ci2_++) {
-          var _cv2_ = _vals2_[_ri2_][_ci2_];
-          if (typeof _cv2_ !== 'string' || _cv2_.trim() === '') continue;
-          var _s2_ = _cv2_.trim();
-          if (_s2_.length > 1 && _s2_[0] === '0' && _s2_[1] !== '.') continue;
-          var _p2_;
-          if      (/^-?\d+(\.\d+)?$/.test(_s2_))  _p2_ = Number(_s2_);
-          else if (/^-?\d+,\d+$/.test(_s2_))       _p2_ = Number(_s2_.replace(',', '.'));
-          else continue;
-          if (!isNaN(_p2_)) _vals2_[_ri2_][_ci2_] = _p2_;
-        }
-      }
+      _vals2_ = _normalizeValues_(_vals2_);
       try { dstRange.setValues(_vals2_); } catch(_sve_) {}
     }
     try {
