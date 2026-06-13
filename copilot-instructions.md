@@ -11,7 +11,7 @@ Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad y Vercel e
 - Trabaja solo — no hay colaboradores.
 - Accede desde distintas PCs (trabajo y casa) — siempre hacer `git pull` al empezar.
 - Visión comercial: Crear su propia **agencia de IA**, replicando este sistema FSSC 22000 a otras empresas del sector alimentario.
-- Los datos de Google Sheets están en OneDrive/Google Drive y se extraen vía scraping público en Python para alimentar la base de datos de la planta.
+- Los datos de Google Sheets están en Google Drive y se extraen vía scraping público en Python para alimentar la base de datos de la planta.
 
 ---
 
@@ -26,11 +26,12 @@ Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad y Vercel e
 
 ## Estructura de carpetas
 - `INGAMA_Dashboar Oficial.html` → **Archivo principal del Dashboard** (Frontend premium con glassmorphism multi-tema esmeralda/oro, Chart.js y plugins).
-- `PPRo/`         → Scripts de scraping de Calidad (`scrape_quality.py`), datos generados (`ppr_charts_data.js`) e index del dashboard de calidad.
-- `Produccion/`   → Scripts de scraping y procesamiento de Producción.
+- `PPRo/`         → Scripts de scraping de Calidad (`scrape_quality.py`), datos generados (`aggregates_by_tab_generated.json`, `.js`) e index del dashboard de calidad.
+- `Produccion/`   → Scripts de scraping y procesamiento de Producción (`scrape_produccion.py`, `produccion_aggregates_generated.json`, `.js`).
 - `TRAZABILIDAD/` → Código de Apps Script para Google Sheets (`RC.PD` + `RC.CC`).
 - `backend/`      → Backend en FastAPI (`main.py`) y entorno virtual de Python.
 - `sheets_config.py` → **Archivo central de IDs** — única fuente de IDs de Google Sheets de la planta.
+- `sync_sqlite.py` → Sincronizador que lee los JSON generados por los scrapers y los carga en `ingama.db`.
 
 ---
 
@@ -81,12 +82,55 @@ Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad y Vercel e
 
 ---
 
+## ✅ Lotes Canónicos del Sistema (18 lotes — Fuente de Verdad)
+
+Esta es la lista oficial de lotes de la planta. Cualquier dato que no pertenezca a esta lista es basura y debe ignorarse.
+
+```
+RG 01-CV, RG 02-CV, RG 03-CV, RG 04-CV, RG 05-CV
+DA 01-CV, DA 02-CV
+FV 01-CV, FV 02-CV
+RE 01-CV
+BSI 01-26, BSI 02-26, BSI 03-26, BSI 04-26, BSI 05-26
+AA 01-26, AA 02-26, AA 03-26
+```
+
+### ⚠️ Reglas críticas de normalización de nombres de lotes:
+- **`BSI 01` (sin `-26`) es el mismo lote que `BSI 01-26`**. El primer tab en Google Sheets RC.CC se llamaba históricamente `BSI 01` sin sufijo. Siempre tratar `BSI 01` como `BSI 01-26`.
+- La función `sameTab(a, b)` en el dashboard ya normaliza quitando `-26` y espacios para comparar. Sin embargo, el nombre canónico en la BD y el HTML **siempre debe ser `BSI 01-26`**.
+- Los tabs en producción que NO son lotes (ej: `RC.CC.01`, `ZAFRA 2023`, `Bolsas Pinchas`, `RA 03-CVC`, `RC.TR.XX`) deben ser ignorados al construir `TAB_REFERENCE`.
+- El filtro de lotes válidos usa regex: `/^(RG|BSI|DA|AA|FV|RE)\s*\d+/i`
+
+---
+
+## Lotes reales por Registro RC.CC (extraídos de ingama.db — Junio 2026)
+
+| Registro | N° Lotes | Lotes que tienen datos reales |
+|----------|-----------|-------------------------------|
+| RC.CC.01 | 13 | RG 01-CV, RG 02-CV, RG 03-CV, RG 04-CV, DA 01-CV, DA 02-CV, FV 01-CV, RE 01-CV, BSI 01-26, BSI 02-26, BSI 03-26, AA 01-26, AA 02-26 |
+| RC.CC.1.1| 9  | RG 01-CV, RG 02-CV, RG 03-CV, RG 04-CV, DA 01-CV, FV 01-CV, BSI 01-26, AA 01-26, AA 02-26 |
+| RC.CC.02 | 13 | RG 01-CV, RG 02-CV, RG 04-CV, DA 01-CV, DA 02-CV, FV 01-CV, FV 02-CV, RE 01-CV, BSI 01-26, BSI 02-26, BSI 03-26, AA 01-26, AA 02-26 |
+| RC.CC.04 | 12 | RG 01-CV, RG 02-CV, RG 03-CV, RG 04-CV, DA 01-CV, DA 02-CV, FV 01-CV, FV 02-CV, RE 01-CV, BSI 01-26, BSI 02-26, BSI 03-26 |
+| RC.CC.05 | 8  | RG 01-CV, RG 02-CV, RG 03-CV, RG 04-CV, DA 01-CV, DA 02-CV, FV 01-CV, BSI 01-26 |
+| RC.CC.06 | 16 | Todos los 16 lotes excepto FV 02-CV y AA 03-26 |
+| RC.CC.07 | 16 | Todos los 16 lotes excepto FV 02-CV y AA 03-26 |
+| RC.CC.08 | 13 | RG 01-CV, RG 02-CV, RG 03-CV, RG 04-CV, DA 01-CV, DA 02-CV, FV 01-CV, RE 01-CV, BSI 01-26, BSI 02-26, BSI 03-26, AA 01-26, AA 02-26 |
+| RC.CC.09 | 8  | RG 01-CV, RG 02-CV, RG 03-CV, RG 04-CV, DA 01-CV, BSI 01-26, AA 01-26, AA 02-26 |
+| RC.CC.11 | 10 | RG 01-CV, RG 02-CV, RG 03-CV, RG 04-CV, DA 01-CV, DA 02-CV, FV 01-CV, BSI 01-26, AA 01-26, AA 02-26 |
+| RC.CC.13 | 14 | + AA 03-26 vs RC.CC.08 |
+| RC.CC.14 | 10 | + AA 03-26 vs RC.CC.11 |
+| RC.CC.17 | 16 | Todos los 16 lotes excepto FV 02-CV y AA 03-26 |
+
+> **Nota:** Los lotes `AA 03-26` y `FV 02-CV` solo existen en Calidad (RC.CC). No tienen tabs en los registros de producción (RC.PD). Son lotes válidos y deben mostrarse.
+
+---
+
 ## Estado actual del proyecto (Fase 1 — Completada y Refinada)
 
 | Módulo | Estado | Archivo principal |
 |--------|--------|-------------------|
-| **Dashboard Calidad** | ✅ Funcionando al 100%, publicado en Vercel con sub-pestañas. | `INGAMA_Dashboar Oficial.html` |
-| **Dashboard Producción** | ✅ Funcionando con scraping e integración en base de datos. | `Produccion/scrape_produccion.py` |
+| **Dashboard Calidad (Tendencias FSSC)** | ✅ Funcionando con datos reales por lote por registro. | `INGAMA_Dashboar Oficial.html` |
+| **Dashboard Producción (Control Room)** | ✅ Funcionando con scraping e integración en base de datos. | `Produccion/scrape_produccion.py` |
 | **Trazabilidad RC.PD + RC.CC** | ✅ Funcionando (cadena de 6 pasos anti-timeout en Google Sheets). | `TRAZABILIDAD/RC_PD_Panel.gs` |
 | **Configuración central de IDs** | ✅ Funcionando de forma centralizada. | `sheets_config.py` |
 | **Base de Datos SQLite** | ✅ `ingama.db` integrada y sincronizada. | `ingama.db` |
@@ -94,25 +138,177 @@ Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad y Vercel e
 
 ---
 
+## Arquitectura de Datos — Flujo Completo
+
+```
+Google Sheets (públicos, gviz/tq)
+        │
+        ▼
+PPRo/scrape_quality.py        Produccion/scrape_produccion.py
+        │                                   │
+        ▼                                   ▼
+PPRo/aggregates_by_tab_generated.json   Produccion/produccion_aggregates_generated.json
+PPRo/dashboard_meta_generated.json      Produccion/lote_info_pd02.json
+        │                                   │
+        └─────────────┬─────────────────────┘
+                      ▼
+              sync_sqlite.py
+                      │
+                      ▼
+                 ingama.db
+           (tabla: dashboard_data)
+           módulos: 'calidad', 'produccion'
+                      │
+          ┌───────────┴───────────┐
+          ▼                       ▼
+   backend/main.py          (Static embed)
+   /api/data/calidad    window.AGGREGATES_BY_TAB_GENERATED
+   /api/data/produccion window.PRODUCCION_AGGREGATES_GENERATED
+          │
+          ▼
+ INGAMA_Dashboar Oficial.html
+ (updateLotsList + renderXXX functions)
+```
+
+### Estructura del JSON de Calidad (`aggregates_by_tab_generated.json`)
+```json
+{
+  "RG 01-CV": {
+    "RC.CC.01": {
+      "muestras": N,
+      "controles": {
+        "% Podrida (Lona)": { "valor": 2.25, "hist": [2.1, 2.3, ...] },
+        "% Ombligo (Lona)": { "valor": 1.57, "hist": [...] }
+      }
+    },
+    "RC.CC.02": { ... },
+    ...
+  },
+  "RG 02-CV": { ... },
+  "BSI 01-26": { ... }   ← nombre SIEMPRE con -26
+}
+```
+
+### Estructura del JSON de Producción (`produccion_aggregates_generated.json`)
+```json
+{
+  "RC.PD.02": {
+    "codigo": "RC.PD.02",
+    "byTab": {
+      "AA 01-26": { "metrics": { "Kilos MPH": 5000, ... } },
+      "BSI 01-26": { ... }
+    }
+  },
+  "RC.PD.05": { ... }
+}
+```
+
+---
+
+## Lógica de Resolución de Lotes en el Dashboard (JavaScript)
+
+### TAB_REFERENCE — Lista maestra de lotes
+```javascript
+window.TAB_REFERENCE = [
+  "RG 01-CV", "RG 02-CV", "BSI 01-26", "DA 01-CV", "AA 01-26", "AA 02-26",
+  "RG 03-CV", "RG 04-CV", "FV 01-CV", "DA 02-CV", "RE 01-CV", "FV 02-CV",
+  "AA 03-26", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26", "RG 05-CV"
+];
+```
+- Se construye inicialmente como constante hardcodeada (18 lotes reales).
+- Se actualiza dinámicamente en `updateLotsList()` fusionando datos de AGGREGATES + PRODUCCION, filtrando con regex `/^(RG|BSI|DA|AA|FV|RE)\s*\d+/i` para excluir tabs basura.
+- Ordenada por `REFERENCE_ORDER` (orden cronológico de lotes en planta).
+
+### Funciones clave de resolución de datos
+
+#### `getRCCCValForLot(lotName, code, metricName)` — Calidad
+1. Si `meta.origen === 'produccion'` → delega a `getProdValForTab()`.
+2. Busca `window.AGGREGATES_BY_TAB_GENERATED[lotName][code].controles[metricName].valor`.
+3. Matching flexible: primero exacto, luego normalizado (sin espacios, sin `-26`, uppercase).
+4. Retorna `null` si no hay dato — **nunca retorna fallback ficticio**.
+
+#### `getProdValForTab(tabName, sheetCode, metricName, fallback)` — Producción
+1. Busca `window.PRODUCCION_AGGREGATES_GENERATED[sheetCode].byTab[tabName].metrics[metricName]`.
+2. Si `tabName === "TODAS"` → promedia o suma todos los lotes (suma para `kg`/`sacos`/`cajas`).
+3. Matching flexible igual que calidad (normalización de nombres).
+4. Retorna `fallback` (normalmente `null`) si no hay dato.
+
+#### `getLotCriticidad(lotName, code)` — Clasificación de Criticidad
+1. Obtiene el valor real del lote para el registro seleccionado via `getRCCCValueForMetric()`.
+2. Convierte textos cualitativos: `"SI"/"ACEPTADO"/"CONTROLADO"` → `100`, `"NO"/"RECHAZADO"` → `0`.
+3. Calcula score vs límites críticos y de alerta:
+   - `score > 10` → status `fail` (CRÍTICO)
+   - `score > 5` → status `warn` (ADVERTENCIA)
+   - Resto → status `ok` (CONFORME)
+4. Para registros multi-parámetro → devuelve el **peor parámetro** (worst case).
+
+#### `getLotsForRegister(code)` — Lotes con datos reales por registro
+Filtra `window.AGGREGATES_BY_TAB_GENERATED` para retornar solo los lotes que tienen `valor !== null` en algún control del registro `code`. Usado para badge de conteo y tooltips en UI.
+
+---
+
 ## Características de Diseño del Dashboard Premium (INGAMA Oficial)
-1. **Sub-pestañas Horizontales:** Navegación en el encabezado de calidad con 3 secciones exclusivas:
-   - *🎛️ Panel de Control Room (Excel)*: Layout de 5 columnas del flujo de planta con 14 micro-gráficos reactivos.
+1. **Pestañas principales:** 3 tabs en el encabezado:
+   - *🖥️ Control Room (Registros)*: Layout de 5 columnas del flujo de planta con 14 micro-gráficos reactivos por lote seleccionado.
    - *⛓️ Cadena de Proceso*: Acordeones dinámicos de las 6 etapas físicas con gráficos comparativos globales.
-   - *📊 Tendencias y Comparativa*: Mapeo de límites de los 14 registros, selector paramétrico y radar final de conformidad.
-2. **Sistema Multi-Tema Adaptativo:** Las etiquetas de control e inocuidad utilizan variables CSS (`var(--danger)`, `var(--accent2)`, `var(--accent)`) para ofrecer un alto contraste de lectura sobre fondos claros (diurno ☀️) y un estilo neón glowing sobre fondos oscuros (nocturno 🌙).
-3. **Resaltado Crítico de PCCs:** Los Puntos Críticos de Control (PCC-01 y PCC-02) poseen pastillas rojas (`compact-badge-pcc`) y un recuadro translúcido glowing carmesí (`.pcc-card-highlight`) para llamar de inmediato la atención del auditor de inocuidad FSSC 22000.
-4. **Plugin `barLabels` Inline:** Un motor personalizado dentro de Chart.js inyecta el valor porcentual o numérico directamente encima o al lado de cada barra en las micro-gráficas utilizando la fuente `JetBrains Mono` a 8.5px.
-5. **Agregación Lote "TODAS":** Al seleccionar la opción `"TODAS"` en la barra de lotes, el dashboard ejecuta un motor de agregación matemática en caliente en `getLotObject()`, calculando promedios y sumas reales de toda la planta en el Panel de Control.
+   - *📈 Tendencias FSSC 22000*: Selector de 13 registros de inocuidad (RC.CC), gráficos históricos por lote, tabla de Clasificación de Criticidad y límites críticos documentados.
+2. **Sistema Multi-Tema Adaptativo:** Variables CSS (`var(--danger)`, `var(--accent2)`, `var(--accent)`) para alto contraste diurno ☀️ y neón glowing nocturno 🌙.
+3. **Resaltado Crítico de PCCs:** Los Puntos Críticos de Control (PCC-01 y PCC-02) poseen pastillas rojas y recuadro translúcido glowing carmesí para llamar la atención del auditor.
+4. **Plugin `barLabels` Inline:** Motor personalizado de Chart.js que inyecta valores directamente sobre barras usando `JetBrains Mono` 8.5px.
+5. **Agregación Lote "TODAS":** Selección especial que ejecuta `getLotObject()` en caliente calculando promedios y sumas reales de toda la planta.
+6. **Badge dinámico de lotes por registro:** Cada tarjeta RC.CC en Control Room muestra cuántos lotes tienen datos reales (`X Lotes`) con tooltip hover listando los nombres exactos.
+7. **Clasificación de Criticidad por Lotes:** Tabla ordenada de mayor a menor desviación respecto a límites de inocuidad FSSC 22000, con origen `Real` o `Estimado`, acción correctiva recomendada y badge de status.
+
+---
+
+## TRAZABILIDAD — Cadena de 6 pasos (anti-timeout)
+- Paso A1a (1/6): `pullLotePasoA1a` → jala RC.PD.02–13
+- Paso A1b (2/6): `pullLotePasoA1b` → jala RC.CC Grupo 1
+- Paso A2a (3/6): `pullLotePasoA2a` → consolida RC.CC.04 / RC.CC.11 (`_consolidarPorNombreTab_`)
+- Paso A2b (4/6): `pullLotePasoA2b` → consolida RC.CC.05 PLLs (`_consolidarPorNombreTab_`)
+- Paso B1  (5/6): `pullLotePasoB1`  → jala RC.PD.01 (directo + fallback)
+- Paso B2  (6/6): `pullLotePasoB2`  → consolida RC.CC.02 / RC.CC.13 (`_consolidarPorCelda_`)
+- `CONTROL_TIMESTAMP_CELL = "C3"`
+- Todos los pasos tienen live-view: `master.setActiveSheet(sheet)` + `SpreadsheetApp.flush()`
+
+---
+
+## Reglas de trabajo
+- **Leer este archivo al inicio de cada chat para retomar el contexto.**
+- **Prioridad: Datos reales.** Si no hay dato → mostrar `"-"` o `➖ SIN DATOS`, nunca fallback estático.
+- **BSI 01 = BSI 01-26.** Siempre usar el nombre con sufijo `-26` en BD, JSON y HTML.
+- **Consistencia Visual:** Mantener la paleta Esmeralda (`#059669`) y Oro (`#b08a3e`) en modo claro y oscuro.
+- No mover bloques visuales del dashboard sin que Ever lo pida.
+- No romper la lógica de consolidación de TRAZABILIDAD — está funcionando.
+- Si se toca `RC_PD_Panel.gs`, actualizar también `RC_PD_Sidebar.html`.
+- **Sincronización:** Cada vez que modifiques datos de planillas o dashboard, ejecuta `sync_sqlite.py` para compilar y sincronizar con SQLite.
+- Código limpio y parametrizable — pensar siempre en replicabilidad a otras empresas.
+- Cuando se añada un nuevo registro (RC.CC.XX o RC.PD.XX), agregarlo en `sheets_config.py`.
+- **No mezclar tabs de registros/trazabilidad con lotes reales.** El filtro regex `/^(RG|BSI|DA|AA|FV|RE)\s*\d+/i` es el guardián de `TAB_REFERENCE`.
+
+---
+
+## Flujo de Sincronización Diario (Ever/Agente)
+Al finalizar cada sesión de trabajo, el Agente debe invocar la sincronización y recordar a Ever realizar el commit y push:
+```powershell
+python sync_sqlite.py
+git add .
+git commit -m "feat/style/fix: <descripción corta de lo completado hoy>"
+git push origin main
+```
 
 ---
 
 ## Roadmap FSSC 22000 v6 — INGAMA
 
-### Fase 1 (actual): Sistema automatizado base (COMPLETADA)
+### Fase 1 (actual): Sistema automatizado base (COMPLETADA y REFINADA)
 - Dashboards de calidad y producción scrapeando Google Sheets públicas.
 - Trazabilidad automática RC.PD ↔ RC.CC via Apps Script.
 - Integración robusta SQLite + FastAPI.
 - Todo centralizado en GitHub, publicado en Vercel.
+- Datos 100% reales: cero fallbacks ficticios. Missing data = `null` / `"-"` / `➖ SIN DATOS`.
+- Normalización completa de nombres de lotes (`BSI 01` → `BSI 01-26`).
+- TAB_REFERENCE canónico de 18 lotes verificados contra la BD.
 
 ### Fase 2: Apps (En Desarrollo)
 - **App de Auditoría**: interfaz web/móvil para que auditores internos/externos revisen registros.
@@ -133,43 +329,7 @@ Ever trabaja solo, desde distintas PCs. GitHub es la fuente de verdad y Vercel e
 
 ---
 
-## TRAZABILIDAD — Cadena de 6 pasos (anti-timeout)
-- Paso A1a (1/6): `pullLotePasoA1a` → jala RC.PD.02–13
-- Paso A1b (2/6): `pullLotePasoA1b` → jala RC.CC Grupo 1
-- Paso A2a (3/6): `pullLotePasoA2a` → consolida RC.CC.04 / RC.CC.11 (_consolidarPorNombreTab_)
-- Paso A2b (4/6): `pullLotePasoA2b` → consolida RC.CC.05 PLLs (_consolidarPorNombreTab_)
-- Paso B1  (5/6): `pullLotePasoB1`  → jala RC.PD.01 (directo + fallback)
-- Paso B2  (6/6): `pullLotePasoB2`  → consolida RC.CC.02 / RC.CC.13 (_consolidarPorCelda_)
-- `CONTROL_TIMESTAMP_CELL = "C3"`
-- Todos los pasos tienen live-view: `master.setActiveSheet(sheet)` + `SpreadsheetApp.flush()`
-
----
-
-## Reglas de trabajo
-- **Leer este archivo al inicio de cada chat para retomar el contexto.**
-- **Prioridad: Datos reales.** Si no hay dato → "sin dato", nunca fallback estático.
-- **Consistencia Visual:** Mantener la paleta Esmeralda (`#059669`) y Oro (`#b08a3e`) en modo claro y oscuro.
-- No mover bloques visuales del dashboard sin que Ever lo pida.
-- No romper la lógica de consolidación de TRAZABILIDAD — está funcionando.
-- Si se toca `RC_PD_Panel.gs`, actualizar también `RC_PD_Sidebar.html`.
-- **Sincronización:** Cada vez que modifiques código que interactúe con datos de planillas o del dashboard, ejecuta `.\ACTUALIZAR_DASHBOARD.cmd` para compilar y sincronizar con SQLite y refrescar los datos.
-- Código limpio y parametrizable — pensar siempre en replicabilidad a otras empresas.
-- Cuando se añada un nuevo registro (RC.CC.XX o RC.PD.XX), agregarlo en `sheets_config.py`.
-
----
-
-## Flujo de Sincronización Diario (Ever/Agente)
-Al finalizar cada sesión de trabajo, el Agente debe invocar la sincronización y recordar a Ever realizar el commit y push:
-```powershell
-.\ACTUALIZAR_DASHBOARD.cmd
-git add .
-git commit -m "feat/style/fix: <descripción corta de lo completado hoy>"
-git push origin main
-```
-
----
-
-## Guía del Agente 
+## Guía del Agente
 Solicita al agente:
 *Detalla el proceso de elaboración y los pasos a continuar del proyecto INGAMA.*
 El agente leerá la carpeta y dará un informe basado en los datos del proyecto y los pasos que se consideraron para la culminación del proyecto.

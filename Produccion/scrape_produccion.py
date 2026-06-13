@@ -102,10 +102,30 @@ def parse_number(value):
         return None
     text = text.replace("%", "").replace(" ", "")
     text = text.replace("−", "-")
+    
+    if text.endswith(".0") or text.endswith(",0"):
+        text = text[:-2]
+        
     if text.count(",") > 0 and text.count(".") > 0:
-        text = text.replace(",", "")
-    elif text.count(",") > 0 and text.count(".") == 0:
-        text = text.replace(",", ".")
+        comma_pos = text.find(",")
+        dot_pos = text.find(".")
+        if comma_pos < dot_pos:
+            text = text.replace(",", "")
+        else:
+            text = text.replace(".", "").replace(",", ".")
+    elif text.count(",") > 0:
+        parts = text.split(",")
+        if len(parts) == 2 and len(parts[1]) == 3:
+            text = text.replace(",", "")
+        else:
+            text = text.replace(",", ".")
+    elif text.count(".") > 0:
+        parts = text.split(".")
+        if len(parts) == 2 and len(parts[1]) == 3:
+            text = text.replace(".", "")
+        elif len(parts) > 2:
+            text = text.replace(".", "")
+            
     text = re.sub(r"[^0-9.\-]", "", text)
     if not text or text in {"-", ".", "-."}:
         return None
@@ -248,7 +268,7 @@ def _make_metric(pts):
 def parse_rc_pd_05(rows):
     """Parsea RC.PD.05: extrae Kg Ingreso, %H Entrada, %H Salida por sesion de cilindrado."""
     metrics = {}
-    data = rows[3:] if len(rows) > 3 else []
+    data = rows[1:] if len(rows) > 1 else []
     # col 5 = fecha ingreso, col 17 o 8 = kg ingreso (varía por depósito)
     # col 18 = %H entrada, col 19 = %H salida
     kg_pts, h_ent_pts, h_sal_pts = [], [], []
@@ -433,12 +453,203 @@ def parse_rc_pd_11(rows):
     return {"metrics": metrics, "latestDate": latest, "latestDateTs": latest_ts, "rows": len(rows)}
 
 
+def parse_rc_pd_10(rows):
+    metrics = {}
+    latest_date = ""
+    latest_ts = 0
+    data_rows = []
+    for r in rows:
+        if len(r) > 1 and r[1].strip():
+            date_val = r[1].strip()
+            if re.match(r"^\d{1,2}[/-]\d{1,2}", date_val) and "TOTAL" not in date_val.upper():
+                data_rows.append(r)
+                
+    col_mappings = {
+        7: "Columna 8",
+        10: "Columna 11",
+        13: "Columna 14",
+        16: "Columna 17",
+        19: "Columna 20",
+        22: "Columna 23",
+        25: "Columna 26",
+        30: "Columna 31"
+    }
+    
+    name_map = {
+        "Columna 8": "Medium",
+        "Columna 11": "Midget",
+        "Columna 14": "Tiny",
+        "Columna 17": "Chipped",
+        "Columna 20": "Broken_AB",
+        "Columna 23": "Broken_N",
+        "Columna 26": "Broken_E",
+        "Columna 31": "Total"
+    }
+    
+    for col_idx, col_name in col_mappings.items():
+        pts = []
+        for row in data_rows:
+            if len(row) > col_idx:
+                v = parse_number(row[col_idx])
+                if v is not None:
+                    label = row[1].strip() or f"M{len(pts)+1}"
+                    pts.append((label, v))
+                    
+                    dt = parse_date(row[1])
+                    if dt and dt.timestamp() > latest_ts:
+                        latest_ts = dt.timestamp()
+                        latest_date = row[1].strip()
+                        
+        if len(pts) >= 1:
+            metrics[col_name] = _make_metric(pts)
+            metrics[name_map[col_name]] = _make_metric(pts)
+            
+    return {
+        "metrics": metrics,
+        "latestDate": latest_date,
+        "latestDateTs": latest_ts,
+        "rows": len(rows)
+    }
+
+
+def parse_rc_pd_12(rows):
+    metrics = {}
+    latest_date = ""
+    latest_ts = 0
+    data_rows = []
+    for r in rows:
+        if len(r) > 1 and r[1].strip():
+            date_val = r[1].strip()
+            if re.match(r"^\d{1,2}[/-]\d{1,2}", date_val) and "TOTAL" not in date_val.upper():
+                data_rows.append(r)
+                
+    col_mappings = {
+        5: "Columna 6",
+        8: "Columna 9",
+        11: "Columna 12",
+        14: "Columna 15",
+        17: "Columna 18",
+        20: "Columna 21",
+        23: "Columna 24",
+        24: "Columna 25"
+    }
+    
+    name_map = {
+        "Columna 6": "Medium",
+        "Columna 9": "Midget",
+        "Columna 12": "Tiny",
+        "Columna 15": "Chipped",
+        "Columna 18": "Broken_AB",
+        "Columna 21": "Broken_N",
+        "Columna 24": "Broken_E",
+        "Columna 25": "Total"
+    }
+    
+    for col_idx, col_name in col_mappings.items():
+        pts = []
+        for row in data_rows:
+            if len(row) > col_idx:
+                v = parse_number(row[col_idx])
+                if v is not None:
+                    label = row[1].strip() or f"M{len(pts)+1}"
+                    pts.append((label, v))
+                    
+                    dt = parse_date(row[1])
+                    if dt and dt.timestamp() > latest_ts:
+                        latest_ts = dt.timestamp()
+                        latest_date = row[1].strip()
+                        
+        if len(pts) >= 1:
+            metrics[col_name] = _make_metric(pts)
+            metrics[name_map[col_name]] = _make_metric(pts)
+            
+    return {
+        "metrics": metrics,
+        "latestDate": latest_date,
+        "latestDateTs": latest_ts,
+        "rows": len(rows)
+    }
+
+
+def parse_rc_pd_13(rows):
+    metrics = {}
+    box_counts = {
+        "Medium": 0,
+        "Midget": 0,
+        "Tiny": 0,
+        "Large": 0,
+        "Broken": 0,
+        "Chipped": 0,
+        "Total": 0
+    }
+    
+    header_idx = -1
+    for idx, r in enumerate(rows):
+        if len(r) > 3 and "TIPO" in r[1] and "Cantidad Cajas" in r[3]:
+            header_idx = idx
+            break
+    if header_idx == -1:
+        if len(rows) > 13:
+            header_idx = 13
+            
+    if header_idx != -1:
+        for r_idx in range(header_idx + 1, len(rows)):
+            r = rows[r_idx]
+            if len(r) > 3:
+                tipo = r[1].strip().lower()
+                cajas_str = r[3].strip()
+                if tipo and cajas_str:
+                    cajas = parse_number(cajas_str)
+                    if cajas is not None and cajas > 0:
+                        cajas = int(cajas)
+                        if "medium" in tipo:
+                            box_counts["Medium"] += cajas
+                        elif "midget" in tipo:
+                            box_counts["Midget"] += cajas
+                        elif "tiny" in tipo or "tinny" in tipo:
+                            box_counts["Tiny"] += cajas
+                        elif "large" in tipo:
+                            box_counts["Large"] += cajas
+                        elif "broken" in tipo or "pedazos" in tipo or "chia" in tipo:
+                            box_counts["Broken"] += cajas
+                        elif "chipped" in tipo or "chipp" in tipo:
+                            box_counts["Chipped"] += cajas
+        box_counts["Total"] = (
+            box_counts["Medium"] +
+            box_counts["Midget"] +
+            box_counts["Tiny"] +
+            box_counts["Large"] +
+            box_counts["Broken"] +
+            box_counts["Chipped"]
+        )
+                        
+    for k, v in box_counts.items():
+        metrics[k] = {
+            "valor": v,
+            "hist": [v],
+            "labels": ["Total"],
+            "min": v,
+            "max": v,
+            "avg": v
+        }
+        
+    return {
+        "metrics": metrics,
+        "latestDate": "",
+        "latestDateTs": 0,
+        "rows": len(rows)
+    }
+
+
 # ── Dispatcher de parsers especializados ─────────────────────────────────────
 _CUSTOM_PARSERS = {
     "RC.PD.05": parse_rc_pd_05,
     "RC.PD.08": parse_rc_pd_08,
     "RC.PD.09": parse_rc_pd_09,
+    "RC.PD.10": parse_rc_pd_10,
     "RC.PD.11": parse_rc_pd_11,
+    "RC.PD.12": parse_rc_pd_12,
+    "RC.PD.13": parse_rc_pd_13,
 }
 
 
@@ -584,35 +795,63 @@ def extract_lote_info_from_csv(rows):
     cp_min = cps[0] if cps else ""
     cp_max = cps[-1] if len(cps) > 1 else (cps[0] if cps else "")
 
-    # Ultimo valor numerico en columna I (indice 8)
-    recepcion_mp = None
-    for row in rows:
-        if len(row) > 8 and row[8].strip():
-            val = parse_number(row[8])
-            if val is not None:
-                recepcion_mp = val
+    # Identificar columna CAJAS dinamicamente (normalmente indice 10)
+    cajas_idx = 10
+    if len(rows) > 3:
+        headers = [h.strip().upper() for h in rows[3]]
+        for idx, h in enumerate(headers):
+            if "CAJAS" in h:
+                cajas_idx = idx
+                break
+
+    # Sum kilos of all valid data rows and count receptions
+    total_kilos = 0
+    recepciones_count = 0
+    total_cajas = 0
+    for r_idx in range(5, len(rows)):
+        row = rows[r_idx]
+        if len(row) > 8:
+            date_val = row[0].strip()
+            kilos_val = row[8].strip()
+            prov_val = row[2].strip() if len(row) > 2 else ""
+            if date_val and kilos_val:
+                if "TOTAL" not in date_val.upper() and "TOTAL" not in prov_val.upper():
+                    kilos = parse_number(kilos_val)
+                    if kilos is not None and kilos > 0:
+                        total_kilos += kilos
+                        recepciones_count += 1
+                    
+                    if len(row) > cajas_idx and cajas_idx != -1:
+                        cajas_val = row[cajas_idx].strip()
+                        cajas = parse_number(cajas_val)
+                        if cajas is not None and cajas > 0:
+                            total_cajas += cajas
 
     return {
         "lote_proveedor": lote_proveedor,
         "lote_trazabilidad": lote_trazabilidad,
-        "recepcion_mp": recepcion_mp,
+        "recepcion_mp": total_kilos if total_kilos > 0 else None,
+        "recepciones_count": recepciones_count,
+        "cajas_recepcion": int(total_cajas) if total_cajas > 0 else None,
         "cp_min": cp_min,
         "cp_max": cp_max,
     }
 
 
 def extract_exportado_pd11_from_csv(rows):
-    """Extrae D23 del RC.PD.11."""
-    if len(rows) <= 22:
-        return None
-    row = rows[22]
-    if len(row) <= 3:
-        return None
-    raw = (row[3] or "").strip()
-    if not raw:
-        return None
-    val = parse_number(raw)
-    return val if val is not None else raw
+    """Extrae dinámicamente el detalle de exportación del RC.PD.11 (ej. '200 MED - 600 MID')."""
+    for r_idx, row in enumerate(rows):
+        for c_idx, val in enumerate(row):
+            val_str = (val or "").strip()
+            if "MED" in val_str.upper() and "MID" in val_str.upper():
+                return val_str
+    # Fallback si no se encuentra
+    if len(rows) > 22 and len(rows[22]) > 3:
+        raw = (rows[22][3] or "").strip()
+        if raw:
+            val = parse_number(raw)
+            return val if val is not None else raw
+    return None
 
 
 def build_lote_info_pd02():
