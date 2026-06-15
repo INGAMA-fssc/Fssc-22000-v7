@@ -95,8 +95,10 @@ BSI 01-26, BSI 02-26, BSI 03-26, BSI 04-26, BSI 05-26
 AA 01-26, AA 02-26, AA 03-26
 ```
 
-### ⚠️ Reglas críticas de normalización de nombres de lotes:
-- **`BSI 01` (sin `-26`) es el mismo lote que `BSI 01-26`**. El primer tab en Google Sheets RC.CC se llamaba históricamente `BSI 01` sin sufijo. Siempre tratar `BSI 01` como `BSI 01-26`.
+### ⚠️ Reglas críticas de normalización y scraping:
+- **`BSI 01` (sin `-26`) es el mismo lote que `BSI 01-26`**. El primer tab en Google Sheets RC.CC se llamaba históricamente `BSI 01` sin sufijo. Siempre tratar `BSI 01` como `BSI 01-26`. En `scrape_quality.py`, todas las agrupaciones se hacen bajo `'BSI 01-26'`.
+- **Lógica adaptativa con offset en `RC.CC.09`**: Para evitar falsos negativos, el parser de `RC.CC.09` detecta dinámicamente un desplazamiento de una columna a la derecha (offset = 1) cuando la primera columna está vacía y la segunda contiene la etiqueta, y extrae los resultados toxicológicos de Aflatoxinas de forma robusta a partir de la celda de resultados.
+- **Límite de PLL para `RC.CC.02`**: El registro `RC.CC.02` solo tiene datos reales hasta `BSI 03-26` (PLL 75). Cualquier PLL >= 76 en este registro es omitida (devuelve `None` en `group_name`) para evitar la inyección de datos ficticios para lotes posteriores.
 - La función `sameTab(a, b)` en el dashboard ya normaliza quitando `-26` y espacios para comparar. Sin embargo, el nombre canónico en la BD y el HTML **siempre debe ser `BSI 01-26`**.
 - Los tabs en producción que NO son lotes (ej: `RC.CC.01`, `ZAFRA 2023`, `Bolsas Pinchas`, `RA 03-CVC`, `RC.TR.XX`) deben ser ignorados al construir `TAB_REFERENCE`.
 - El filtro de lotes válidos usa regex: `/^(RG|BSI|DA|AA|FV|RE)\s*\d+/i`

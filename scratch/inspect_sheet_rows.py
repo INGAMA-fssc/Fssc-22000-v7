@@ -1,30 +1,37 @@
-import sqlite3
-import json
 import sys
+from pathlib import Path
+import json
 
-def main():
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from sheets_config import RC_CC_SHEETS
+from PPRo.scrape_quality import get_tabs, get_table
+
+# Reconfigure stdout to support UTF-8 printing in Windows terminals
+if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
-    conn = sqlite3.connect('ingama.db')
-    cursor = conn.cursor()
-    cursor.execute("SELECT json_payload FROM dashboard_data WHERE module_name='produccion';")
-    row = cursor.fetchone()
-    if row:
-        payload = json.loads(row[0])
-        if 'RC.PD.10' in payload:
-            pd10 = payload['RC.PD.10']
-            if 'byTab' in pd10:
-                tabs = list(pd10['byTab'].keys())
-                print(f"Tabs in RC.PD.10: {tabs}")
-                if len(tabs) > 0:
-                    tab_data = pd10['byTab'][tabs[0]]
-                    print("tab_data keys and types:")
-                    for k, v in tab_data.items():
-                        print(f"  {k}: {type(v)}")
-                        if isinstance(v, (int, float, str)):
-                            print(f"    value: {v}")
-                        elif isinstance(v, dict):
-                            print(f"    keys: {list(v.keys())[:10]}")
-    conn.close()
+
+def inspect_rows():
+    # Inspect RC.CC.01 tab 1
+    sheet_id = RC_CC_SHEETS['RC.CC.01']
+    tabs = get_tabs(sheet_id)
+    if tabs:
+        print(f"RC.CC.01 tab name: {tabs[0]['name']}")
+        rows = get_table(sheet_id, tabs[0]['gid'])
+        print(f"Total rows: {len(rows)}")
+        print("First 15 rows of RC.CC.01 (RG 01-CV):")
+        for i, row in enumerate(rows[:15]):
+            print(f"Row {i}: {repr(row)}")
+            
+    # Inspect RC.CC.02 tab 1
+    sheet_id_cc02 = RC_CC_SHEETS['RC.CC.02']
+    tabs_cc02 = get_tabs(sheet_id_cc02)
+    if tabs_cc02:
+        print(f"\nRC.CC.02 tab name: {tabs_cc02[0]['name']}")
+        rows_cc02 = get_table(sheet_id_cc02, tabs_cc02[0]['gid'])
+        print(f"Total rows: {len(rows_cc02)}")
+        print("First 15 rows of RC.CC.02 (PLL 1):")
+        for i, row in enumerate(rows_cc02[:15]):
+            print(f"Row {i}: {repr(row)}")
 
 if __name__ == '__main__':
-    main()
+    inspect_rows()

@@ -512,14 +512,26 @@ def parse_rc_cc_09(rows):
         'salmonella': 'AUSENTE',
     }
     for row in rows:
-        if not row:
+        if not row or len(row) < 1:
             continue
-        label = normalize_text(row[0])
-        label_raw = str(row[0] or '').lower()
-        value_cell = row[4] if len(row) > 4 else ''
+            
+        # Detect offset: if col 0 is empty but col 1 contains text, shift by 1 column
+        offset = 0
+        col0 = str(row[0] or '').strip()
+        col1 = str(row[1] or '').strip() if len(row) > 1 else ''
+        if not col0 and col1:
+            offset = 1
+            
+        label_raw = row[offset]
+        label = normalize_text(label_raw)
+        label_raw_lc = str(label_raw or '').lower()
+        
+        value_cell = row[4 + offset] if len(row) > (4 + offset) else ''
         value_num = to_float(value_cell)
         value_txt = normalize_text(value_cell)
-        if 'AFLATOXIN' in label and '(B1)' in label_raw:
+        
+        # Toxicological/chemical match
+        if 'AFLATOXIN' in label and '(B1)' in label_raw_lc:
             map_values['aflatoxina b1'] = value_num
         elif 'TOTAL AFLATOXINS' in label:
             map_values['total aflatoxinas'] = value_num
@@ -539,6 +551,30 @@ def parse_rc_cc_09(rows):
                 map_values['salmonella'] = 'AUSENTE'
             elif value_txt:
                 map_values['salmonella'] = 'OBSERVAR'
+                
+    # Also support parsing Aflatoxinas when they are defined horizontally in row 0
+    # (like in RG 02-CV where all toxicological names are in row 0 column 1, and results are in row 0 column 4/5)
+    for row in rows:
+        if not row:
+            continue
+        for cell in row:
+            cell_s = str(cell).upper()
+            if 'RESULT' in cell_s:
+                parts = cell_s.split('RESULT')
+                if len(parts) > 1:
+                    num_parts = re.findall(r'<\s*([0-9.,]+)|([0-9.,]+)', parts[1])
+                    nums = []
+                    for p in num_parts:
+                        val_str = p[0] if p[0] else p[1]
+                        val_str = val_str.strip().replace(',', '.')
+                        if val_str and val_str not in {'.', ','}:
+                            try:
+                                nums.append(float(val_str))
+                            except ValueError:
+                                pass
+                    if len(nums) >= 5:
+                        map_values['aflatoxina b1'] = nums[0]
+                        map_values['total aflatoxinas'] = nums[4]
 
     return {
         'Aflatoxina B1': map_values['aflatoxina b1'],
@@ -624,8 +660,8 @@ def _lot_from_rows(rows):
             s = str(cell).strip().upper()
             if 'ORG. 01' in s:             return 'AA 01-26'
             if 'ORG. 02' in s:             return 'AA 02-26'
-            if 'ORG. 03' in s:             return 'BSI 01'
-            if 'BSI 01' in s or 'BSI01' in s: return 'BSI 01'
+            if 'ORG. 03' in s:             return 'BSI 01-26'
+            if 'BSI 01' in s or 'BSI01' in s: return 'BSI 01-26'
             if 'RG.02-CV' in s or 'RG 02-CV' in s: return 'RG 02-CV'
             if 'RG.01-CV' in s or 'RG 01-CV' in s: return 'RG 01-CV'
             if 'DA 01-CV' in s or 'DA.01-CV' in s: return 'DA 01-CV'
@@ -658,7 +694,7 @@ def canonical_tab_name(tab_name):
     if re.search(r'\bRE\s*01\s*CV\b', name) or 'RE01CV' in compact:
         return 'RE 01-CV'
     if re.search(r'\bBSI\s*01\b', name) or 'BSI01' in compact:
-        return 'BSI 01'
+        return 'BSI 01-26'
     if re.search(r'\bBSI\s*02\b', name) or 'BSI02' in compact:
         return 'BSI 02-26'
     if re.search(r'\bBSI\s*03\b', name) or 'BSI03' in compact:
@@ -685,7 +721,7 @@ def canonical_tab_name(tab_name):
 REFERENCE_TAB_ORDER = [
     'RG 01-CV',
     'RG 02-CV',
-    'BSI 01',
+    'BSI 01-26',
     'DA 01-CV',
     'AA 01-26',
     'AA 02-26',
@@ -730,19 +766,25 @@ def group_name(code, tab_name, tab_index=0, rows=None):
         number = tab_index
     if number is None:
         return None
+        
+    # El usuario comento que RC.CC.02 solo tiene datos hasta BSI 03-26 (PLL 75)
+    # Por lo tanto, no se debe mapear ninguna PLL >= 76 para RC.CC.02
+    if code == 'RC.CC.02' and number >= 76:
+        return None
+        
     if number <= 8:         return 'RG 01-CV'
     if number <= 14:        return 'RG 02-CV'
-    if number <= 21:        return 'BSI 01'    # Corrección: 15-21 = BSI 01 (no DA 01-CV)
-    if number <= 28:        return 'DA 01-CV'  # PLLs 22-28 sin identificador = DA 01-CV
-    if number <= 34:        return 'BSI 01'     # PLLs 29-34 = BSI 01
-    if number <= 40:        return 'RG 03-CV'   # PLLs 35-40 = RG 03-CV
-    if number <= 47:        return 'RG 04-CV'   # PLLs 41-47 = RG 04-CV
-    if number <= 55:        return 'FV 01-CV'   # PLLs 48-55 = FV 01-CV
-    if number <= 60:        return 'DA 02-CV'   # PLLs 56-60 = DA 02-CV
-    if number <= 65:        return 'RE 01-CV'   # PLLs 61-65 = RE 01-CV
-    if number <= 70:        return 'BSI 02-26'  # PLLs 66-70 = BSI 02-26
-    if number <= 75:        return 'BSI 03-26'  # PLLs 71-75 = BSI 03-26
-    if number <= 82:        return 'FV 02-CV'   # PLLs 76-82 = FV 02-CV
+    if number <= 21:        return 'BSI 01-26'  # Corrección: 15-21 = BSI 01-26 (no DA 01-CV)
+    if number <= 28:        return 'DA 01-CV'    # PLLs 22-28 sin identificador = DA 01-CV
+    if number <= 34:        return 'BSI 01-26'   # PLLs 29-34 = BSI 01-26
+    if number <= 40:        return 'RG 03-CV'    # PLLs 35-40 = RG 03-CV
+    if number <= 47:        return 'RG 04-CV'    # PLLs 41-47 = RG 04-CV
+    if number <= 55:        return 'FV 01-CV'    # PLLs 48-55 = FV 01-CV
+    if number <= 60:        return 'DA 02-CV'    # PLLs 56-60 = DA 02-CV
+    if number <= 65:        return 'RE 01-CV'    # PLLs 61-65 = RE 01-CV
+    if number <= 70:        return 'BSI 02-26'   # PLLs 66-70 = BSI 02-26
+    if number <= 75:        return 'BSI 03-26'   # PLLs 71-75 = BSI 03-26
+    if number <= 82:        return 'FV 02-CV'    # PLLs 76-82 = FV 02-CV
     return None  # Rangos desconocidos sin identificador: omitir
 
 

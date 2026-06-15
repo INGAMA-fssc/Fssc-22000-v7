@@ -14,9 +14,9 @@
     },
     {
       "codigo": "RC.CC.02",
-      "ultimaFecha": "08-06-2026",
-      "ultimaHoja": "PLL 93",
-      "timestamp": "2026-06-08"
+      "ultimaFecha": "12-06-2026",
+      "ultimaHoja": "PLL 97",
+      "timestamp": "2026-06-12"
     },
     {
       "codigo": "RC.CC.06",
@@ -171,7 +171,7 @@
       "isComplete": false
     },
     {
-      "tab": "BSI 01",
+      "tab": "BSI 01-26",
       "present": [
         "RC.CC.01",
         "RC.CC.1.1",
@@ -365,12 +365,12 @@
     {
       "tab": "FV 02-CV",
       "present": [
-        "RC.CC.02",
         "RC.CC.04"
       ],
       "missing": [
         "RC.CC.01",
         "RC.CC.1.1",
+        "RC.CC.02",
         "RC.CC.2.1",
         "RC.CC.05",
         "RC.CC.06",
@@ -455,6 +455,174 @@
         "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 76",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 77",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 78",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 79",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 80",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 81",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 82",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
     },
@@ -748,6 +916,102 @@
     },
     {
       "tab": "PLL 93",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 94",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 95",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 96",
+      "present": [
+        "RC.CC.02"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "PLL 97",
       "present": [
         "RC.CC.02"
       ],

@@ -907,22 +907,34 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "Aflatoxina B1": {
-          "valor": null
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ]
         },
         "E. coli": {
           "valor": "AUSENTE"
         },
         "Humedad": {
-          "valor": null
+          "valor": 3.2,
+          "hist": [
+            3.2
+          ]
         },
         "Salmonella": {
           "valor": "AUSENTE"
         },
         "Total Aflatoxinas": {
-          "valor": null
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ]
         },
         "Total Bacterias": {
-          "valor": null
+          "valor": 10.0,
+          "hist": [
+            10.0
+          ]
         }
       }
     },
@@ -1164,7 +1176,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     }
   },
-  "BSI 01": {
+  "BSI 01-26": {
     "RC.CC.01": {
       "muestras": 1,
       "controles": {
@@ -1481,7 +1493,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "Aflatoxina B1": {
-          "valor": null
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ]
         },
         "E. coli": {
           "valor": "AUSENTE"
@@ -1493,7 +1508,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Total Aflatoxinas": {
-          "valor": null
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ]
         },
         "Total Bacterias": {
           "valor": null
@@ -2028,7 +2046,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "Aflatoxina B1": {
-          "valor": null
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ]
         },
         "E. coli": {
           "valor": "AUSENTE"
@@ -2040,7 +2061,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Total Aflatoxinas": {
-          "valor": null
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ]
         },
         "Total Bacterias": {
           "valor": null
@@ -2460,7 +2484,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "Aflatoxina B1": {
-          "valor": null
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ]
         },
         "E. coli": {
           "valor": "AUSENTE"
@@ -2472,7 +2499,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Total Aflatoxinas": {
-          "valor": null
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ]
         },
         "Total Bacterias": {
           "valor": null
@@ -6213,47 +6243,6 @@ window.AGGREGATES_BY_TAB_GENERATED = {
     }
   },
   "FV 02-CV": {
-    "RC.CC.02": {
-      "muestras": 7,
-      "controles": {
-        "% Chias Lona 1": {
-          "valor": 4.55,
-          "hist": [
-            5.31,
-            4.59,
-            5.02,
-            3.88,
-            3.6,
-            3.93,
-            5.52
-          ]
-        },
-        "% Pedazos Lona 1": {
-          "valor": 4.99,
-          "hist": [
-            5.03,
-            5.11,
-            5.07,
-            4.87,
-            4.89,
-            5.02,
-            4.92
-          ]
-        },
-        "% Primera Banadera": {
-          "valor": 83.0,
-          "hist": [
-            83.82,
-            83.49,
-            82.13,
-            82.91,
-            84.69,
-            82.42,
-            81.53
-          ]
-        }
-      }
-    },
     "RC.CC.04": {
       "muestras": 7,
       "controles": {
