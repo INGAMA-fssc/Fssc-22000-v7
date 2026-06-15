@@ -8597,27 +8597,7 @@ function renderTendenciasRCCC() {
     </div>
   </div>`;
   
-  h += `<div class="selector-bar">`;
-  
-  const groups = [
-    { title: "🌾 Recepción y Calidad Lona (PPRO)", items: ["RC.CC.01", "RC.CC.1.1", "RC.CC.02", "RC.CC.2.1"] },
-    { title: "🌡️ Humedad y Deshidratación (PCC / PPRO)", items: ["RC.CC.14", "RC.PD.05", "RC.PD.09", "RC.CC.04"] },
-    { title: "⚙️ Selección y Empaque (PPRO)", items: ["RC.CC.05", "RC.CC.11", "RC.CC.17"] },
-    { title: "🔬 Contaminación Química (Límites FSSC)", items: ["RC.CC.09"] }
-  ];
-  
-  groups.forEach(g => {
-    h += `<div class="group-title">${g.title}</div>`;
-    g.items.forEach(code => {
-      const activeClass = (code === currentRCCC) ? 'active' : '';
-      h += `<button class="selector-btn ${activeClass}" onclick="switchRCCC('${code}')">
-        <span>📊</span> ${code}
-      </button>`;
-    });
-  });
-  
-  h += `</div>`;
-  
+
   const meta = RCCC_METADATA[currentRCCC];
   if (meta) {
     const realLots = (window.TAB_REFERENCE || []).filter(t => t !== "TODAS").filter(lotName => {
