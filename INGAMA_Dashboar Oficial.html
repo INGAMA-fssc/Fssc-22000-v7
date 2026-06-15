@@ -214,6 +214,22 @@ body{min-height:100vh}
 .sb-btn.open .arrow {
   transform: rotate(180deg);
 }
+.sb-group-btn:hover {
+  color: rgba(255,255,255,0.85) !important;
+}
+.sb-group-btn.open {
+  color: rgba(255,255,255,0.85) !important;
+}
+.sb-reg-btn:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #FFFFFF !important;
+}
+.sb-reg-btn.active {
+  background: rgba(56, 189, 248, 0.08) !important;
+  border-color: rgba(56, 189, 248, 0.15) !important;
+  color: var(--sb-cyan) !important;
+  font-weight: 600 !important;
+}
 
 .sb-foot{
   margin-top:auto;padding:16px 20px;
@@ -1359,6 +1375,11 @@ html[data-theme="light"] .login-error {
     <div class="sb-div" style="margin:6px 10px"></div>
     <div class="sb-lbl">PPR · FSSC 22000 v6</div>
     <div id="sbPPRList"></div>
+  </div>
+
+  <div id="sbTendenciasSection" style="display:none">
+    <div class="sb-lbl">Registros de Tendencia</div>
+    <div id="sbTendenciasAccordion" style="padding: 0 4px;"></div>
   </div>
 
   <div class="sb-foot">
@@ -3770,6 +3791,7 @@ function renderFSSCModules() {
 function setView(v){
   const sbLotesSection = document.getElementById('sbLotesSection');
   const sbPPRSection = document.getElementById('sbPPRSection');
+  const sbTendenciasSection = document.getElementById('sbTendenciasSection');
   
   if (currentView === v) {
     if (v === 'calidad' || v === 'produccion') {
@@ -3779,6 +3801,10 @@ function setView(v){
     } else if (v === 'ppr') {
       if (sbPPRSection) {
         sbPPRSection.style.display = (sbPPRSection.style.display === 'block') ? 'none' : 'block';
+      }
+    } else if (v === 'tendencias') {
+      if (sbTendenciasSection) {
+        sbTendenciasSection.style.display = (sbTendenciasSection.style.display === 'block') ? 'none' : 'block';
       }
     }
     return;
@@ -3848,6 +3874,19 @@ function setView(v){
     }
   } else {
     if (sbPPRSection) sbPPRSection.style.display = 'none';
+  }
+
+  if (v === 'tendencias') {
+    const actBtn = document.getElementById('sb-tendencias');
+    if (actBtn && sbTendenciasSection) {
+      sbTendenciasSection.style.display = 'none'; // reset display state
+      actBtn.parentNode.insertBefore(sbTendenciasSection, actBtn.nextElementSibling);
+      sbTendenciasSection.offsetHeight; // force DOM reflow
+      sbTendenciasSection.style.display = 'block';
+      renderSBTendencias();
+    }
+  } else {
+    if (sbTendenciasSection) sbTendenciasSection.style.display = 'none';
   }
 
   const T={
@@ -7509,6 +7548,77 @@ function renderPPRCards(){
     </div>`).join('');
 }
 
+function renderSBTendencias() {
+  const el = document.getElementById('sbTendenciasAccordion');
+  if (!el) return;
+
+  const groups = [
+    { title: "🌾 Recepción y Calidad Lona", items: ["RC.CC.01", "RC.CC.1.1", "RC.CC.02", "RC.CC.2.1"] },
+    { title: "🌡️ Humedad y Deshidratación", items: ["RC.CC.14", "RC.PD.05", "RC.PD.09", "RC.CC.04"] },
+    { title: "⚙️ Selección y Empaque", items: ["RC.CC.05", "RC.CC.11", "RC.CC.17"] },
+    { title: "🔬 Contaminación Química", items: ["RC.CC.09"] }
+  ];
+
+  let html = '';
+  groups.forEach((g, gIdx) => {
+    const hasActiveItem = g.items.includes(currentRCCC);
+    const displayStyle = hasActiveItem ? 'flex' : 'none';
+    const openClass = hasActiveItem ? 'open' : '';
+    const arrowSymbol = hasActiveItem ? '▲' : '▼';
+
+    html += `
+      <div class="sb-group-wrapper" style="margin-bottom: 4px;">
+        <button class="sb-group-btn ${openClass}" onclick="toggleTrendsGroup('tg-${gIdx}', this)" style="width:100%; text-align:left; background:transparent; border:none; padding:6px 8px; cursor:pointer; font-family:var(--sans); font-size:10.5px; font-weight:700; text-transform:uppercase; color:rgba(255,255,255,0.45); display:flex; align-items:center; justify-content:space-between; transition:all 0.2s;">
+          <span style="display:flex; align-items:center; gap:6px;"><span>${g.title}</span></span>
+          <span class="arrow" style="font-size:7px; color:rgba(255,255,255,0.3); transition:transform 0.2s;">${arrowSymbol}</span>
+        </button>
+        <div class="sb-group-content" id="tg-${gIdx}" style="display:${displayStyle}; flex-direction:column; padding-left:6px; margin:2px 0 4px 8px; border-left:1px dashed rgba(255,255,255,0.1);">
+    `;
+
+    g.items.forEach(code => {
+      const isActive = (code === currentRCCC);
+      const activeClass = isActive ? 'active' : '';
+      const btnStyle = isActive
+        ? 'background:rgba(56, 189, 248, 0.08); border-color:rgba(56, 189, 248, 0.15); color:var(--sb-cyan); font-weight:600;'
+        : 'background:transparent; border-color:transparent; color:rgba(255,255,255,0.55);';
+
+      html += `
+        <button class="sb-reg-btn ${activeClass}" onclick="switchRCCC('${code}')" style="width:100%; text-align:left; border:1px solid; border-radius:4px; padding:5px 8px; cursor:pointer; font-family:var(--sans); font-size:11px; display:flex; align-items:center; gap:6px; transition:all 0.15s; margin-bottom:2px; ${btnStyle}">
+          <span>📊</span> ${code}
+        </button>
+      `;
+    });
+
+    html += `
+        </div>
+      </div>
+    `;
+  });
+
+  el.innerHTML = html;
+}
+
+function toggleTrendsGroup(id, btn) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const isVisible = target.style.display === 'flex';
+  
+  // Toggle visibility
+  target.style.display = isVisible ? 'none' : 'flex';
+  
+  // Toggle open class on button
+  if (btn) {
+    const arrow = btn.querySelector('.arrow');
+    if (isVisible) {
+      btn.classList.remove('open');
+      if (arrow) arrow.textContent = '▼';
+    } else {
+      btn.classList.add('open');
+      if (arrow) arrow.textContent = '▲';
+    }
+  }
+}
+
 // ═══════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════
@@ -8738,6 +8848,7 @@ function renderTendenciasRCCC() {
 function switchRCCC(code) {
   currentRCCC = code;
   renderTendenciasRCCC();
+  renderSBTendencias();
 }
 
 function renderTendencias() {
