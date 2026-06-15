@@ -23,15 +23,22 @@ if errorlevel 1 (
 )
 popd
 
-echo [3/3] Sincronizando base de datos SQLite (ingama.db)...
+echo [3/4] Sincronizando base de datos SQLite (ingama.db)...
 "%ROOT%backend\.venv\Scripts\python.exe" "sync_sqlite.py"
 if errorlevel 1 (
   echo ERROR: fallo al actualizar base de datos SQLite.
   exit /b 1
 )
 
+echo [4/4] Inyectando datos estaticos en HTML...
+"%ROOT%backend\.venv\Scripts\python.exe" "regen_static_agg.py"
+if errorlevel 1 (
+  echo ERROR: fallo al inyectar datos estaticos.
+  exit /b 1
+)
 
 echo.
-echo OK: dashboard actualizado (calidad + produccion + PPR + SQLite).
+echo OK: dashboard actualizado (calidad + produccion + PPR + SQLite + Estatico).
 echo Refresca el navegador con Ctrl+F5.
 exit /b 0
+

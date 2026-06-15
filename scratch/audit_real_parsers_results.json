@@ -65,7 +65,7 @@
     {
       "tab_name": "BSI 01-26",
       "tab_index": 3,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Corte Chias": {
           "valor": 6.0,
@@ -365,7 +365,7 @@
     {
       "tab_name": "BSI 01-26",
       "tab_index": 3,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Ombligo (Lona)": {
           "valor": 1.57,
@@ -964,7 +964,7 @@
     {
       "tab_name": "PLL 15",
       "tab_index": 15,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Primera Banadera": 88.3,
         "% Pedazos Lona 1": 5.19,
@@ -976,7 +976,7 @@
     {
       "tab_name": "PLL 16",
       "tab_index": 16,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Primera Banadera": 88.01,
         "% Pedazos Lona 1": 5.18,
@@ -988,7 +988,7 @@
     {
       "tab_name": "PLL 17",
       "tab_index": 17,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Primera Banadera": 87.96,
         "% Pedazos Lona 1": 5.25,
@@ -1000,7 +1000,7 @@
     {
       "tab_name": "PLL 18",
       "tab_index": 18,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Primera Banadera": 88.24,
         "% Pedazos Lona 1": 5.03,
@@ -1012,7 +1012,7 @@
     {
       "tab_name": "PLL 19",
       "tab_index": 19,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Primera Banadera": 88.23,
         "% Pedazos Lona 1": 5.12,
@@ -1024,7 +1024,7 @@
     {
       "tab_name": "PLL 20",
       "tab_index": 20,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Primera Banadera": 88.7,
         "% Pedazos Lona 1": 4.96,
@@ -1036,7 +1036,7 @@
     {
       "tab_name": "PLL 21",
       "tab_index": 21,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Primera Banadera": 88.22,
         "% Pedazos Lona 1": 5.15,
@@ -1696,7 +1696,7 @@
     {
       "tab_name": "PLL 76",
       "tab_index": 76,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 03-26",
       "summary": {
         "% Primera Banadera": 83.82,
         "% Pedazos Lona 1": 5.03,
@@ -1708,7 +1708,7 @@
     {
       "tab_name": "PLL 77",
       "tab_index": 77,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 04-26",
       "summary": {
         "% Primera Banadera": 83.49,
         "% Pedazos Lona 1": 5.11,
@@ -1720,7 +1720,7 @@
     {
       "tab_name": "PLL 78",
       "tab_index": 78,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 04-26",
       "summary": {
         "% Primera Banadera": 82.13,
         "% Pedazos Lona 1": 5.07,
@@ -1732,7 +1732,7 @@
     {
       "tab_name": "PLL 79",
       "tab_index": 79,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 04-26",
       "summary": {
         "% Primera Banadera": 82.91,
         "% Pedazos Lona 1": 4.87,
@@ -1744,7 +1744,7 @@
     {
       "tab_name": "PLL 80",
       "tab_index": 80,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 04-26",
       "summary": {
         "% Primera Banadera": 84.69,
         "% Pedazos Lona 1": 4.89,
@@ -1756,7 +1756,7 @@
     {
       "tab_name": "PLL 81",
       "tab_index": 81,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Primera Banadera": 82.42,
         "% Pedazos Lona 1": 5.02,
@@ -1768,7 +1768,7 @@
     {
       "tab_name": "PLL 82",
       "tab_index": 82,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Primera Banadera": 81.53,
         "% Pedazos Lona 1": 4.92,
@@ -1780,7 +1780,7 @@
     {
       "tab_name": "PLL 83",
       "tab_index": 83,
-      "detected_lot": null,
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Primera Banadera": 82.06,
         "% Pedazos Lona 1": 5.02,
@@ -1792,7 +1792,7 @@
     {
       "tab_name": "PLL 84",
       "tab_index": 84,
-      "detected_lot": null,
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Primera Banadera": 81.04,
         "% Pedazos Lona 1": 4.96,
@@ -1804,7 +1804,7 @@
     {
       "tab_name": "PLL 85",
       "tab_index": 85,
-      "detected_lot": null,
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Primera Banadera": 82.35,
         "% Pedazos Lona 1": 5.0,
@@ -1816,7 +1816,7 @@
     {
       "tab_name": "PLL 86",
       "tab_index": 86,
-      "detected_lot": null,
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Primera Banadera": 83.08,
         "% Pedazos Lona 1": 4.93,
@@ -1828,7 +1828,7 @@
     {
       "tab_name": "PLL 87-IA-025",
       "tab_index": 87,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Primera Banadera": 83.14,
         "% Pedazos Lona 1": 4.97,
@@ -1840,7 +1840,7 @@
     {
       "tab_name": "PLL 88",
       "tab_index": 88,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Primera Banadera": 82.48,
         "% Pedazos Lona 1": 5.04,
@@ -1852,7 +1852,7 @@
     {
       "tab_name": "PLL 89",
       "tab_index": 89,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Primera Banadera": 82.31,
         "% Pedazos Lona 1": 4.82,
@@ -1864,7 +1864,7 @@
     {
       "tab_name": "PLL 90",
       "tab_index": 90,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Primera Banadera": 82.12,
         "% Pedazos Lona 1": 5.05,
@@ -1876,7 +1876,7 @@
     {
       "tab_name": "PLL 91",
       "tab_index": 91,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Primera Banadera": 81.91,
         "% Pedazos Lona 1": 5.09,
@@ -1888,7 +1888,7 @@
     {
       "tab_name": "PLL 92-IA-025",
       "tab_index": 92,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Primera Banadera": 81.16,
         "% Pedazos Lona 1": 5.0,
@@ -1900,7 +1900,7 @@
     {
       "tab_name": "PLL 93",
       "tab_index": 93,
-      "detected_lot": null,
+      "detected_lot": "FV 02-CV",
       "summary": {
         "% Primera Banadera": 81.12,
         "% Pedazos Lona 1": 4.96,
@@ -1912,7 +1912,7 @@
     {
       "tab_name": "PLL 94",
       "tab_index": 94,
-      "detected_lot": null,
+      "detected_lot": "FV 02-CV",
       "summary": {
         "% Primera Banadera": 81.34,
         "% Pedazos Lona 1": 5.02,
@@ -1924,7 +1924,7 @@
     {
       "tab_name": "PLL 95",
       "tab_index": 95,
-      "detected_lot": null,
+      "detected_lot": "FV 02-CV",
       "summary": {
         "% Primera Banadera": 81.16,
         "% Pedazos Lona 1": 5.0,
@@ -1936,7 +1936,7 @@
     {
       "tab_name": "PLL 96",
       "tab_index": 96,
-      "detected_lot": null,
+      "detected_lot": "FV 02-CV",
       "summary": {
         "% Primera Banadera": 81.1,
         "% Pedazos Lona 1": 5.1,
@@ -1948,7 +1948,7 @@
     {
       "tab_name": "PLL 97",
       "tab_index": 97,
-      "detected_lot": null,
+      "detected_lot": "FV 02-CV",
       "summary": {
         "% Primera Banadera": 81.09,
         "% Pedazos Lona 1": 5.15,
@@ -2130,7 +2130,7 @@
     {
       "tab_name": "PLL 15",
       "tab_index": 15,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 10.35,
         "% Severamente Dannadas": 6.85,
@@ -2142,7 +2142,7 @@
     {
       "tab_name": "PLL 16",
       "tab_index": 16,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 7.33,
         "% Severamente Dannadas": 8.03,
@@ -2154,7 +2154,7 @@
     {
       "tab_name": "PLL 17",
       "tab_index": 17,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 4.6,
         "% Severamente Dannadas": 3.82,
@@ -2166,7 +2166,7 @@
     {
       "tab_name": "PLL 18",
       "tab_index": 18,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 10.35,
         "% Severamente Dannadas": 6.83,
@@ -2178,7 +2178,7 @@
     {
       "tab_name": "PLL 19",
       "tab_index": 19,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 12.7,
         "% Severamente Dannadas": 12.18,
@@ -2190,7 +2190,7 @@
     {
       "tab_name": "PLL 20",
       "tab_index": 20,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 8.8,
         "% Severamente Dannadas": 7.95,
@@ -2202,7 +2202,7 @@
     {
       "tab_name": "PLL 21",
       "tab_index": 21,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 8.4,
         "% Severamente Dannadas": 8.13,
@@ -2298,7 +2298,7 @@
     {
       "tab_name": "PLL 29",
       "tab_index": 29,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 11.45,
         "% Severamente Dannadas": 10.2,
@@ -2310,7 +2310,7 @@
     {
       "tab_name": "PLL 30",
       "tab_index": 30,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 5.35,
         "% Severamente Dannadas": 5.62,
@@ -2322,7 +2322,7 @@
     {
       "tab_name": "PLL 31",
       "tab_index": 31,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 7.12,
         "% Severamente Dannadas": 5.67,
@@ -2334,7 +2334,7 @@
     {
       "tab_name": "PLL 32",
       "tab_index": 32,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 7.47,
         "% Severamente Dannadas": 7.1,
@@ -2346,7 +2346,7 @@
     {
       "tab_name": "PLL 33",
       "tab_index": 33,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 5.5,
         "% Severamente Dannadas": 4.6,
@@ -2358,7 +2358,7 @@
     {
       "tab_name": "PLL 34",
       "tab_index": 34,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Dannadas": 5.12,
         "% Severamente Dannadas": 4.33,
@@ -2862,7 +2862,7 @@
     {
       "tab_name": "PLL 76",
       "tab_index": 76,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 03-26",
       "summary": {
         "% Dannadas": 10.43,
         "% Severamente Dannadas": 6.35,
@@ -2874,7 +2874,7 @@
     {
       "tab_name": "PLL 77",
       "tab_index": 77,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 04-26",
       "summary": {
         "% Dannadas": 6.65,
         "% Severamente Dannadas": 5.78,
@@ -2886,7 +2886,7 @@
     {
       "tab_name": "PLL 78",
       "tab_index": 78,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 04-26",
       "summary": {
         "% Dannadas": 7.6,
         "% Severamente Dannadas": 5.38,
@@ -2898,7 +2898,7 @@
     {
       "tab_name": "PLL 79",
       "tab_index": 79,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 04-26",
       "summary": {
         "% Dannadas": 11.15,
         "% Severamente Dannadas": 5.08,
@@ -2910,7 +2910,7 @@
     {
       "tab_name": "PLL 80",
       "tab_index": 80,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 04-26",
       "summary": {
         "% Dannadas": 8.47,
         "% Severamente Dannadas": 5.97,
@@ -2922,7 +2922,7 @@
     {
       "tab_name": "PLL 81",
       "tab_index": 81,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Dannadas": 5.72,
         "% Severamente Dannadas": 6.38,
@@ -2934,7 +2934,7 @@
     {
       "tab_name": "PLL 82",
       "tab_index": 82,
-      "detected_lot": "FV 02-CV",
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Dannadas": 6.15,
         "% Severamente Dannadas": 5.57,
@@ -2946,7 +2946,7 @@
     {
       "tab_name": "PLL 83",
       "tab_index": 83,
-      "detected_lot": null,
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Dannadas": 10.45,
         "% Severamente Dannadas": 5.9,
@@ -2958,7 +2958,7 @@
     {
       "tab_name": "PLL 84",
       "tab_index": 84,
-      "detected_lot": null,
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Dannadas": 7.3,
         "% Severamente Dannadas": 6.03,
@@ -2970,7 +2970,7 @@
     {
       "tab_name": "PLL 85",
       "tab_index": 85,
-      "detected_lot": null,
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Dannadas": 15.12,
         "% Severamente Dannadas": 12.05,
@@ -2982,7 +2982,7 @@
     {
       "tab_name": "PLL 86",
       "tab_index": 86,
-      "detected_lot": null,
+      "detected_lot": "BSI 05-26",
       "summary": {
         "% Dannadas": 6.42,
         "% Severamente Dannadas": 5.88,
@@ -2994,7 +2994,7 @@
     {
       "tab_name": "PLL 87",
       "tab_index": 87,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Dannadas": 5.6,
         "% Severamente Dannadas": 3.75,
@@ -3006,7 +3006,7 @@
     {
       "tab_name": "PLL 88",
       "tab_index": 88,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Dannadas": 10.1,
         "% Severamente Dannadas": 7.9,
@@ -3018,7 +3018,7 @@
     {
       "tab_name": "PLL 89",
       "tab_index": 89,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Dannadas": 5.92,
         "% Severamente Dannadas": 3.58,
@@ -3030,7 +3030,7 @@
     {
       "tab_name": "PLL 90",
       "tab_index": 90,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Dannadas": 7.55,
         "% Severamente Dannadas": 4.03,
@@ -3042,7 +3042,7 @@
     {
       "tab_name": "PLL 91",
       "tab_index": 91,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Dannadas": 8.03,
         "% Severamente Dannadas": 6.28,
@@ -3054,7 +3054,7 @@
     {
       "tab_name": "PLL 92",
       "tab_index": 92,
-      "detected_lot": null,
+      "detected_lot": "RG 05-CV",
       "summary": {
         "% Dannadas": 6.9,
         "% Severamente Dannadas": 5.45,
@@ -3236,7 +3236,7 @@
     {
       "tab_name": "PLL 15",
       "tab_index": 15,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": null,
         "% Sev. Danadas": null,
@@ -3248,7 +3248,7 @@
     {
       "tab_name": "PLL 16",
       "tab_index": 16,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": null,
         "% Sev. Danadas": null,
@@ -3260,7 +3260,7 @@
     {
       "tab_name": "PLL 17",
       "tab_index": 17,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": null,
         "% Sev. Danadas": null,
@@ -3272,7 +3272,7 @@
     {
       "tab_name": "PLL 18",
       "tab_index": 18,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": null,
         "% Sev. Danadas": null,
@@ -3284,7 +3284,7 @@
     {
       "tab_name": "PLL 19",
       "tab_index": 19,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": null,
         "% Sev. Danadas": null,
@@ -3296,7 +3296,7 @@
     {
       "tab_name": "PLL 20",
       "tab_index": 20,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": null,
         "% Sev. Danadas": null,
@@ -3308,7 +3308,7 @@
     {
       "tab_name": "PLL 21",
       "tab_index": 21,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": 1.65,
         "% Sev. Danadas": 0.45,
@@ -3404,7 +3404,7 @@
     {
       "tab_name": "  PLL 29",
       "tab_index": 29,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": 0.93,
         "% Sev. Danadas": 0.29,
@@ -3416,7 +3416,7 @@
     {
       "tab_name": "  PLL 30",
       "tab_index": 30,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": 0.75,
         "% Sev. Danadas": 0.37,
@@ -3428,7 +3428,7 @@
     {
       "tab_name": "  PLL 31",
       "tab_index": 31,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": 0.9,
         "% Sev. Danadas": 0.33,
@@ -3440,7 +3440,7 @@
     {
       "tab_name": "PLL 32",
       "tab_index": 32,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": 0.77,
         "% Sev. Danadas": 0.3,
@@ -3452,7 +3452,7 @@
     {
       "tab_name": "PLL 33",
       "tab_index": 33,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": 0.78,
         "% Sev. Danadas": 0.39,
@@ -3464,7 +3464,7 @@
     {
       "tab_name": "PLL 34",
       "tab_index": 34,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Danadas": 0.74,
         "% Sev. Danadas": 0.33,
@@ -3908,7 +3908,7 @@
     {
       "tab_name": "BSI 01-26",
       "tab_index": 3,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "Cajas Reembazadas (Promedio)": {
           "valor": 1.91,
@@ -5060,7 +5060,7 @@
     {
       "tab_name": "BSI 01-26",
       "tab_index": 3,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "Ferroso Fe 3mm": "ATRAPA ok",
         "No Ferroso 3.5mm": "ATRAPA ok",
@@ -5313,7 +5313,7 @@
     {
       "tab_name": " BSI 01-26",
       "tab_index": 3,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "Alambre 1.5cm": "DETECTADO",
         "Pernos 2cm": "DETECTADO",
@@ -5486,29 +5486,29 @@
       "tab_index": 2,
       "detected_lot": "RG 02-CV",
       "summary": {
-        "Aflatoxina B1": null,
-        "Total Aflatoxinas": null,
-        "Humedad": null,
-        "Total Bacterias": null,
+        "Aflatoxina B1": 0.35,
+        "Total Aflatoxinas": 0.9,
+        "Humedad": 3.2,
+        "Total Bacterias": 10.0,
         "E. coli": "AUSENTE",
         "Salmonella": "AUSENTE"
       },
-      "has_real_data": false,
+      "has_real_data": true,
       "status": "ok"
     },
     {
       "tab_name": "BSI 01-26",
       "tab_index": 3,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
-        "Aflatoxina B1": null,
-        "Total Aflatoxinas": null,
+        "Aflatoxina B1": 0.35,
+        "Total Aflatoxinas": 0.9,
         "Humedad": null,
         "Total Bacterias": null,
         "E. coli": "AUSENTE",
         "Salmonella": "AUSENTE"
       },
-      "has_real_data": false,
+      "has_real_data": true,
       "status": "ok"
     },
     {
@@ -5516,14 +5516,14 @@
       "tab_index": 4,
       "detected_lot": "DA 01-CV",
       "summary": {
-        "Aflatoxina B1": null,
-        "Total Aflatoxinas": null,
+        "Aflatoxina B1": 0.35,
+        "Total Aflatoxinas": 0.9,
         "Humedad": null,
         "Total Bacterias": null,
         "E. coli": "AUSENTE",
         "Salmonella": "AUSENTE"
       },
-      "has_real_data": false,
+      "has_real_data": true,
       "status": "ok"
     },
     {
@@ -5531,14 +5531,14 @@
       "tab_index": 5,
       "detected_lot": "AA 01-26",
       "summary": {
-        "Aflatoxina B1": null,
-        "Total Aflatoxinas": null,
+        "Aflatoxina B1": 0.35,
+        "Total Aflatoxinas": 0.9,
         "Humedad": null,
         "Total Bacterias": null,
         "E. coli": "AUSENTE",
         "Salmonella": "AUSENTE"
       },
-      "has_real_data": false,
+      "has_real_data": true,
       "status": "ok"
     },
     {
@@ -5781,7 +5781,7 @@
     {
       "tab_name": "PLL 15",
       "tab_index": 15,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Podrida Broken N": 0.12,
         "Chias Broken": 0.06,
@@ -5794,7 +5794,7 @@
     {
       "tab_name": "PLL 16",
       "tab_index": 16,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Podrida Broken N": 0.11,
         "Chias Broken": 0.03,
@@ -5807,7 +5807,7 @@
     {
       "tab_name": "PLL 17",
       "tab_index": 17,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Podrida Broken N": 0.11,
         "Chias Broken": 0.04,
@@ -5820,7 +5820,7 @@
     {
       "tab_name": "PLL 18",
       "tab_index": 18,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Podrida Broken N": 0.17,
         "Chias Broken": 0.08,
@@ -5833,7 +5833,7 @@
     {
       "tab_name": "PLL 19",
       "tab_index": 19,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Podrida Broken N": 0.19,
         "Chias Broken": 0.07,
@@ -5846,7 +5846,7 @@
     {
       "tab_name": "PLL 20",
       "tab_index": 20,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Podrida Broken N": 0.18,
         "Chias Broken": 0.11,
@@ -5859,7 +5859,7 @@
     {
       "tab_name": "PLL 21",
       "tab_index": 21,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Podrida Broken N": 0.19,
         "Chias Broken": 0.1,
@@ -5989,7 +5989,7 @@
     {
       "tab_name": "PLL 3",
       "tab_index": 3,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "Tara Promedio (kg)": 0.68,
         "Peso Neto (kg)": 19.96,
@@ -6133,7 +6133,7 @@
     {
       "tab_name": "BSI 01-26 PLL01",
       "tab_index": 15,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "Tara Promedio (kg)": 0.68,
         "Peso Neto (kg)": 19.96,
@@ -6145,7 +6145,7 @@
     {
       "tab_name": "BSI 01-26 PLL02",
       "tab_index": 16,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "Tara Promedio (kg)": 0.68,
         "Peso Neto (kg)": 19.96,
@@ -6157,7 +6157,7 @@
     {
       "tab_name": "BSI 01-26PLL03",
       "tab_index": 17,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "Tara Promedio (kg)": 0.68,
         "Peso Neto (kg)": 19.96,
@@ -6939,7 +6939,7 @@
     {
       "tab_name": "BSI 01-26",
       "tab_index": 7,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "% Humedad Recepcion": {
           "valor": 25.7,
@@ -7323,7 +7323,7 @@
     {
       "tab_name": "BSI 01-26",
       "tab_index": 3,
-      "detected_lot": "BSI 01",
+      "detected_lot": "BSI 01-26",
       "summary": {
         "Manometro Distribuidor": {
           "valor": 7.0,

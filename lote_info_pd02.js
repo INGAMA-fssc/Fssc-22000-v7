@@ -148,5 +148,15 @@ window.LOTE_INFO_PD02 = {
     "cp_min": "137",
     "cp_max": "143",
     "exportado": "400 MED -  MID 400"
+  },
+  "RG 05-CV": {
+    "lote_proveedor": "RG 05-CV",
+    "lote_trazabilidad": "CONV.11",
+    "recepcion_mp": 57848.0,
+    "recepciones_count": 6,
+    "cajas_recepcion": 2516,
+    "cp_min": "000124",
+    "cp_max": "000129",
+    "exportado": "475 MED - 400 MID"
   }
 };
