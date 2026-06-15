@@ -658,9 +658,15 @@ def _lot_from_rows(rows):
     for row in rows[:15]:
         for cell in row:
             s = str(cell).strip().upper()
-            if 'ORG. 01' in s:             return 'AA 01-26'
-            if 'ORG. 02' in s:             return 'AA 02-26'
-            if 'ORG. 03' in s:             return 'BSI 01-26'
+            if 'ORG. 01' in s or 'ORG.01' in s: return 'AA 01-26'
+            if 'ORG. 02' in s or 'ORG.02' in s: return 'AA 02-26'
+            if 'ORG. 03' in s or 'ORG.03' in s: return 'BSI 01-26'
+            if 'ORG. 04' in s or 'ORG.04' in s: return 'AA 03-26'
+            if 'ORG. 05' in s or 'ORG.05' in s: return 'BSI 02-26'
+            if 'ORG. 06' in s or 'ORG.06' in s: return 'BSI 03-26'
+            if 'ORG. 07' in s or 'ORG.07' in s: return 'BSI 04-26'
+            if 'ORG. 08' in s or 'ORG.08' in s: return 'BSI 05-26'
+            if 'ORG. 09' in s or 'ORG.09' in s: return 'AA 03-26'
             if 'BSI 01' in s or 'BSI01' in s: return 'BSI 01-26'
             if 'RG.02-CV' in s or 'RG 02-CV' in s: return 'RG 02-CV'
             if 'RG.01-CV' in s or 'RG 01-CV' in s: return 'RG 01-CV'
@@ -673,6 +679,9 @@ def _lot_from_rows(rows):
             if 'FV 01-CV' in s or 'FV.01-CV' in s: return 'FV 01-CV'
             if 'RG 03-CV' in s or 'RG.03-CV' in s: return 'RG 03-CV'
             if 'RG 04-CV' in s or 'RG.04-CV' in s: return 'RG 04-CV'
+            if 'CONV. 08' in s or 'CONV.08' in s: return 'RE 01-CV'
+            if 'CONV. 09' in s or 'CONV.09' in s: return 'FV 02-CV'
+            if 'CONV. 11' in s or 'CONV.11' in s: return 'RG 05-CV'
     return None
 
 
@@ -767,24 +776,22 @@ def group_name(code, tab_name, tab_index=0, rows=None):
     if number is None:
         return None
         
-    # El usuario comento que RC.CC.02 solo tiene datos hasta BSI 03-26 (PLL 75)
-    # Por lo tanto, no se debe mapear ninguna PLL >= 76 para RC.CC.02
-    if code == 'RC.CC.02' and number >= 76:
-        return None
-        
     if number <= 8:         return 'RG 01-CV'
     if number <= 14:        return 'RG 02-CV'
-    if number <= 21:        return 'BSI 01-26'  # Corrección: 15-21 = BSI 01-26 (no DA 01-CV)
-    if number <= 28:        return 'DA 01-CV'    # PLLs 22-28 sin identificador = DA 01-CV
-    if number <= 34:        return 'BSI 01-26'   # PLLs 29-34 = BSI 01-26
-    if number <= 40:        return 'RG 03-CV'    # PLLs 35-40 = RG 03-CV
-    if number <= 47:        return 'RG 04-CV'    # PLLs 41-47 = RG 04-CV
-    if number <= 55:        return 'FV 01-CV'    # PLLs 48-55 = FV 01-CV
-    if number <= 60:        return 'DA 02-CV'    # PLLs 56-60 = DA 02-CV
-    if number <= 65:        return 'RE 01-CV'    # PLLs 61-65 = RE 01-CV
-    if number <= 70:        return 'BSI 02-26'   # PLLs 66-70 = BSI 02-26
-    if number <= 75:        return 'BSI 03-26'   # PLLs 71-75 = BSI 03-26
-    if number <= 82:        return 'FV 02-CV'    # PLLs 76-82 = FV 02-CV
+    if number <= 21:        return 'BSI 01-26'
+    if number <= 28:        return 'DA 01-CV'
+    if number <= 34:        return 'BSI 01-26'
+    if number <= 40:        return 'RG 03-CV'
+    if number <= 47:        return 'RG 04-CV'
+    if number <= 55:        return 'FV 01-CV'
+    if number <= 60:        return 'DA 02-CV'
+    if number <= 65:        return 'RE 01-CV'
+    if number <= 70:        return 'BSI 02-26'
+    if number <= 76:        return 'BSI 03-26'
+    if number <= 80:        return 'BSI 04-26'
+    if number <= 86:        return 'BSI 05-26'
+    if number <= 92:        return 'RG 05-CV'
+    if number <= 97:        return 'FV 02-CV'
     return None  # Rangos desconocidos sin identificador: omitir
 
 
