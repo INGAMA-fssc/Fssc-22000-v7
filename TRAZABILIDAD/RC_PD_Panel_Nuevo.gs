@@ -1112,60 +1112,70 @@ function restaurarFormulasInformes() {
     const items = REPORT_FORMULAS_DATA[sName];
     if (items.length === 0) return;
     
-    let maxRow = 1;
-    let maxCol = 1;
-    
-    // Convertir celdas A1 a coordenadas de fila/columna en memoria
-    const cellCoords = items.map(function(item) {
+    // Convertir celdas A1 a coordenadas y agrupar por columna
+    const colGroups = {};
+    items.forEach(function(item) {
       const coords = _a1ToCoords_(item.cell);
-      if (coords.row > maxRow) maxRow = coords.row;
-      if (coords.col > maxCol) maxCol = coords.col;
-      return { item: item, row: coords.row, col: coords.col };
+      if (!colGroups[coords.col]) {
+        colGroups[coords.col] = [];
+      }
+      colGroups[coords.col].push({ row: coords.row, formula: item.formula });
     });
     
-    // Asegurar que la hoja del informe tenga el tamaño necesario
-    const currentMaxRows = sheet.getMaxRows();
-    const currentMaxCols = sheet.getMaxColumns();
-    if (currentMaxRows < maxRow) {
-      try { sheet.insertRowsAfter(currentMaxRows, maxRow - currentMaxRows); } catch(e) {}
-    }
-    if (currentMaxCols < maxCol) {
-      try { sheet.insertColumnsAfter(currentMaxCols, maxCol - currentMaxCols); } catch(e) {}
-    }
-    
-    // Obtener la matriz de fórmulas y de valores para el rango completo necesario
-    const range = sheet.getRange(1, 1, maxRow, maxCol);
-    const formulas2D = range.getFormulas();
-    const values2D = range.getValues();
-    
-    // Crear una matriz combinada que conserve valores estáticos y fórmulas existentes
-    const write2D = [];
-    for (let r = 0; r < maxRow; r++) {
-      const rowArr = [];
-      for (let c = 0; c < maxCol; c++) {
-        const formula = formulas2D[r][c];
-        if (formula !== "") {
-          rowArr.push(formula);
+    // Para cada columna, agrupar las filas contiguas en segmentos
+    Object.keys(colGroups).forEach(function(colStr) {
+      const col = parseInt(colStr, 10);
+      const rowItems = colGroups[col];
+      
+      // Ordenar por fila
+      rowItems.sort(function(a, b) { return a.row - b.row; });
+      
+      const segments = [];
+      let currentSeg = [rowItems[0]];
+      
+      for (let i = 1; i < rowItems.length; i++) {
+        const prevItem = rowItems[i - 1];
+        const currItem = rowItems[i];
+        if (currItem.row === prevItem.row + 1) {
+          currentSeg.push(currItem);
         } else {
-          rowArr.push(values2D[r][c]);
+          segments.push(currentSeg);
+          currentSeg = [currItem];
         }
       }
-      write2D.push(rowArr);
-    }
-    
-    let sheetRestored = 0;
-    cellCoords.forEach(function(coord) {
-      const rIdx = coord.row - 1;
-      const cIdx = coord.col - 1;
-      write2D[rIdx][cIdx] = coord.item.formula;
-      sheetRestored++;
-      totalRestored++;
+      segments.push(currentSeg);
+      
+      // Escribir cada segmento de fórmulas en lote
+      segments.forEach(function(seg) {
+        const startRow = seg[0].row;
+        const numRows = seg.length;
+        
+        // Asegurar tamaño de la hoja
+        const currentMaxRows = sheet.getMaxRows();
+        const currentMaxCols = sheet.getMaxColumns();
+        if (currentMaxRows < startRow + numRows - 1) {
+          try { sheet.insertRowsAfter(currentMaxRows, (startRow + numRows - 1) - currentMaxRows); } catch(e) {}
+        }
+        if (currentMaxCols < col) {
+          try { sheet.insertColumnsAfter(currentMaxCols, col - currentMaxCols); } catch(e) {}
+        }
+        
+        // Construir matriz de fórmulas de 2D (numRows x 1)
+        const segmentFormulas = [];
+        seg.forEach(function(cellItem) {
+          segmentFormulas.push([cellItem.formula]);
+        });
+        
+        // Escribir las fórmulas
+        try {
+          const range = sheet.getRange(startRow, col, numRows, 1);
+          range.setFormulas(segmentFormulas);
+          totalRestored += numRows;
+        } catch(e) {
+          Logger.log("Error al escribir rango de fórmulas en " + sName + " (Col " + col + ", Fila " + startRow + "): " + e.message);
+        }
+      });
     });
-    
-    if (sheetRestored > 0) {
-      range.setValues(write2D);
-      Logger.log("Restauradas " + sheetRestored + " fórmulas en " + sName);
-    }
   });
   
   return { success: true, count: totalRestored };
