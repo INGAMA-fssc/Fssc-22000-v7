@@ -281,7 +281,7 @@ function pullLotePasoB2(sheetName) {
   const master  = SpreadsheetApp.getActiveSpreadsheet();
   const results = [];
 
-  // ── RC.CC.02: lote en celda H2 (Lote de Compra) ──────────────────────
+  // ── RC.CC.02: lote en celda C7 (con fallback a H2 en consolidación) ──────────────────────
   try {
     const src = CC_SOURCES.find(function(s) { return s.label === "RC.CC.02"; });
     if (src) {
@@ -289,7 +289,7 @@ function pullLotePasoB2(sheetName) {
       const dst   = _prepararTabDestino_(master, "RC.CC.02");
       try { master.setActiveSheet(dst); SpreadsheetApp.flush(); } catch (_e_) {}
       const state = { writeRow: 1, widthsCopied: false };
-      _consolidarPorCelda_(srcSS, "RC.CC.02", sheetName, "H2",
+      _consolidarPorCelda_(srcSS, "RC.CC.02", sheetName, "C7",
                            1, 1, 19, 100, dst, state, null, null);
       const m = state.matched || 0;
       results.push({ label: "RC.CC.02", ok: true,
@@ -962,6 +962,25 @@ function _consolidarPorCelda_(srcSS, ccLabel, loteName, loteCell,
       if (loteNorm === "da 01-cv" && (cellNorm === "da 01-cv" || cellNorm === "da01cv")) matched = true;
     }
 
+    // Fallback para RC.CC.02 si la celda primaria no coincide (ej. C7 vs H2)
+    if (!matched && ccLabel === "RC.CC.02") {
+      var altCell = (loteCell === "H2") ? "C7" : "H2";
+      var altVal = "";
+      try { altVal = String(sh.getRange(altCell).getDisplayValue()); } catch(e) { altVal = ""; }
+      var altNorm = _nLote_(altVal);
+      if (altNorm === loteNorm) {
+        matched = true;
+      } else if (loteNorm === "rg 01-cv" && (altNorm === "conv 01" || altNorm === "conv01" || altNorm === "conv")) {
+        matched = true;
+      } else if (loteNorm === "rg 02-cv" && (altNorm === "conv 02" || altNorm === "conv02")) {
+        matched = true;
+      } else if (loteNorm === "bsi 01" && (altNorm === "bsi 01-26" || altNorm === "bsi01")) {
+        matched = true;
+      } else if (loteNorm === "da 01-cv" && (altNorm === "da 01-cv" || altNorm === "da01cv")) {
+        matched = true;
+      }
+    }
+
     // Fallback si la celda está vacía pero el número de pestaña cae en el rango del lote
     if (!matched && (!cellVal || cellVal.trim() === "")) {
       var pllNum = _pllNumber_(tabName);
@@ -1021,6 +1040,21 @@ function _consolidarPorCelda_(srcSS, ccLabel, loteName, loteCell,
  * Restaura por completo todas las fórmulas limpias de los 5 informes.
  * Utiliza setFormulas en lote por cada hoja para una velocidad máxima (5 llamadas API en total).
  */
+function _a1ToCoords_(a1) {
+  var cleaned = a1.replace(/\$/g, "").split(":")[0];
+  var match = cleaned.match(/^([A-Z]+)(\d+)$/i);
+  if (!match) return { row: 1, col: 1 };
+  
+  var colStr = match[1].toUpperCase();
+  var row = parseInt(match[2], 10);
+  
+  var col = 0;
+  for (var i = 0; i < colStr.length; i++) {
+    col = col * 26 + (colStr.charCodeAt(i) - 64);
+  }
+  return { row: row, col: col };
+}
+
 function restaurarFormulasInformes() {
   const master = SpreadsheetApp.getActiveSpreadsheet();
   let totalRestored = 0;
@@ -1032,28 +1066,41 @@ function restaurarFormulasInformes() {
       return;
     }
     
-    // Obtener el rango de datos y sus fórmulas actuales
-    const range = sheet.getDataRange();
+    const items = REPORT_FORMULAS_DATA[sName];
+    if (items.length === 0) return;
+    
+    let maxRow = 1;
+    let maxCol = 1;
+    
+    // Convertir celdas A1 a coordenadas de fila/columna en memoria
+    const cellCoords = items.map(function(item) {
+      const coords = _a1ToCoords_(item.cell);
+      if (coords.row > maxRow) maxRow = coords.row;
+      if (coords.col > maxCol) maxCol = coords.col;
+      return { item: item, row: coords.row, col: coords.col };
+    });
+    
+    // Asegurar que la hoja del informe tenga el tamaño necesario
+    const currentMaxRows = sheet.getMaxRows();
+    const currentMaxCols = sheet.getMaxColumns();
+    if (currentMaxRows < maxRow) {
+      try { sheet.insertRowsAfter(currentMaxRows, maxRow - currentMaxRows); } catch(e) {}
+    }
+    if (currentMaxCols < maxCol) {
+      try { sheet.insertColumnsAfter(currentMaxCols, maxCol - currentMaxCols); } catch(e) {}
+    }
+    
+    // Obtener la matriz de fórmulas del rango completo necesario
+    const range = sheet.getRange(1, 1, maxRow, maxCol);
     const formulas2D = range.getFormulas();
     
-    const items = REPORT_FORMULAS_DATA[sName];
     let sheetRestored = 0;
-    
-    items.forEach(function(item) {
-      try {
-        const cellRange = sheet.getRange(item.cell);
-        const rIdx = cellRange.getRow() - 1;
-        const cIdx = cellRange.getColumn() - 1;
-        
-        // Si el índice cae dentro de la matriz actual, sobreescribir la fórmula
-        if (rIdx < formulas2D.length && cIdx < formulas2D[rIdx].length) {
-          formulas2D[rIdx][cIdx] = item.formula;
-          sheetRestored++;
-          totalRestored++;
-        }
-      } catch(e) {
-        Logger.log("Error al procesar celda " + item.cell + " en " + sName + ": " + e.message);
-      }
+    cellCoords.forEach(function(coord) {
+      const rIdx = coord.row - 1;
+      const cIdx = coord.col - 1;
+      formulas2D[rIdx][cIdx] = coord.item.formula;
+      sheetRestored++;
+      totalRestored++;
     });
     
     if (sheetRestored > 0) {
