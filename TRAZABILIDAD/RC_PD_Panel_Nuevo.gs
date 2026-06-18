@@ -64,6 +64,36 @@ function _getSheetByNameNorm_(ss, name) {
   return ss.getSheets().find(sh => String(sh.getName()).replace(/\u00A0/g, " ").trim().toLowerCase() === norm) || null;
 }
 
+function _findSheetToReplace_(master, label) {
+  if (!label) return null;
+  const cleanLabel = label.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const sheets = master.getSheets();
+  for (let i = 0; i < sheets.length; i++) {
+    const shName = sheets[i].getName().toUpperCase();
+    const cleanShName = shName.replace(/[^A-Z0-9]/g, "");
+    if (cleanShName === cleanLabel) {
+      return sheets[i];
+    }
+  }
+  return null;
+}
+
+function _getReportSheetByPrefix_(master, sName) {
+  if (!sName) return null;
+  const match = sName.match(/^(RC\.TR\.\d+)/i);
+  if (!match) return master.getSheetByName(sName);
+  
+  const prefix = match[1].toUpperCase();
+  const sheets = master.getSheets();
+  for (let i = 0; i < sheets.length; i++) {
+    const name = sheets[i].getName().trim().toUpperCase().replace(/\u00A0/g, " ");
+    if (name.indexOf(prefix) === 0) {
+      return sheets[i];
+    }
+  }
+  return null;
+}
+
 function pullSheetToMaster(label, sheetName) {
   try {
     const src = SOURCES.find(s => s.label === label);
@@ -74,7 +104,7 @@ function pullSheetToMaster(label, sheetName) {
     if (!sourceSheet) return { success: false, error: "La pestaña '" + sheetName + "' no existe en el origen." };
 
     const master = SpreadsheetApp.getActiveSpreadsheet();
-    const existingMasterSheet = master.getSheetByName(label);
+    const existingMasterSheet = _findSheetToReplace_(master, label);
 
     const tempSheet = sourceSheet.copyTo(master);
     if (existingMasterSheet) {
@@ -341,7 +371,7 @@ function pullLotePorCelda(sheetName) {
 function pushMasterToSource(label, sheetName) {
   try {
     const master = SpreadsheetApp.getActiveSpreadsheet();
-    const masterSheet = master.getSheetByName(label);
+    const masterSheet = _findSheetToReplace_(master, label);
     if (!masterSheet) return { success: false, error: "La hoja '" + label + "' no existe en el master." };
 
     const src = SOURCES.find(s => s.label === label);
@@ -416,7 +446,7 @@ function consolidarRC_PD_01_desdeLink() {
   try {
     const master = SpreadsheetApp.getActiveSpreadsheet();
 
-    const listSheet = master.getSheetByName("RC.PD.02");
+    const listSheet = _findSheetToReplace_(master, "RC.PD.02");
     if (!listSheet) return { success: false, error: "No existe la hoja 'RC.PD.02' en la hoja base." };
 
     const names = listSheet.getRange("G6:G15").getDisplayValues().flat()
@@ -518,7 +548,7 @@ function pullCCSheetToMaster(ccLabel, loteName) {
     if (!sourceSheet) return { success: false, error: "La pestaña '" + loteName + "' no existe en " + ccLabel };
 
     const master = SpreadsheetApp.getActiveSpreadsheet();
-    const existingMasterSheet = master.getSheetByName(ccLabel);
+    const existingMasterSheet = _findSheetToReplace_(master, ccLabel);
 
     const tempSheet = sourceSheet.copyTo(master);
     if (existingMasterSheet) {
@@ -781,8 +811,11 @@ function _escribirBloque_(srcSheet, srcStartRow, srcStartCol, srcNumRows, numCol
 }
 
 function _prepararTabDestino_(master, masterTabName) {
-  const existing = master.getSheetByName(masterTabName);
+  const existing = _findSheetToReplace_(master, masterTabName);
   if (existing) {
+    if (existing.getName() !== masterTabName) {
+      try { existing.setName(masterTabName); } catch(e) {}
+    }
     existing.clear();
     const maxRow = existing.getMaxRows();
     if (maxRow > 1) {
@@ -1060,10 +1093,20 @@ function restaurarFormulasInformes() {
   let totalRestored = 0;
   
   Object.keys(REPORT_FORMULAS_DATA).forEach(function(sName) {
-    const sheet = master.getSheetByName(sName);
+    const sheet = _getReportSheetByPrefix_(master, sName);
     if (!sheet) {
       Logger.log("Hoja de informe no encontrada para restauración: " + sName);
       return;
+    }
+    
+    // Normalizar el nombre de la hoja si tiene espacios o diferencias
+    if (sheet.getName() !== sName) {
+      try {
+        sheet.setName(sName);
+        Logger.log("Hoja de informe renombrada a nombre limpio: " + sName);
+      } catch(e) {
+        Logger.log("No se pudo renombrar " + sheet.getName() + " a " + sName + ": " + e.message);
+      }
     }
     
     const items = REPORT_FORMULAS_DATA[sName];
@@ -1090,21 +1133,37 @@ function restaurarFormulasInformes() {
       try { sheet.insertColumnsAfter(currentMaxCols, maxCol - currentMaxCols); } catch(e) {}
     }
     
-    // Obtener la matriz de fórmulas del rango completo necesario
+    // Obtener la matriz de fórmulas y de valores para el rango completo necesario
     const range = sheet.getRange(1, 1, maxRow, maxCol);
     const formulas2D = range.getFormulas();
+    const values2D = range.getValues();
+    
+    // Crear una matriz combinada que conserve valores estáticos y fórmulas existentes
+    const write2D = [];
+    for (let r = 0; r < maxRow; r++) {
+      const rowArr = [];
+      for (let c = 0; c < maxCol; c++) {
+        const formula = formulas2D[r][c];
+        if (formula !== "") {
+          rowArr.push(formula);
+        } else {
+          rowArr.push(values2D[r][c]);
+        }
+      }
+      write2D.push(rowArr);
+    }
     
     let sheetRestored = 0;
     cellCoords.forEach(function(coord) {
       const rIdx = coord.row - 1;
       const cIdx = coord.col - 1;
-      formulas2D[rIdx][cIdx] = coord.item.formula;
+      write2D[rIdx][cIdx] = coord.item.formula;
       sheetRestored++;
       totalRestored++;
     });
     
     if (sheetRestored > 0) {
-      range.setFormulas(formulas2D);
+      range.setValues(write2D);
       Logger.log("Restauradas " + sheetRestored + " fórmulas en " + sName);
     }
   });
