@@ -1,0 +1,2792 @@
+{
+  "RC.TR.01": [
+    {
+      "cell": "L10",
+      "formula": "=+RC.PD.12!U8"
+    },
+    {
+      "cell": "L11",
+      "formula": "=+RC.PD.12!G8"
+    }
+  ],
+  "RC.TR.02 PRODUCCION": [
+    {
+      "cell": "G10",
+      "formula": "=+RC.PD.11!D22"
+    },
+    {
+      "cell": "J10",
+      "formula": "=+RC.PD.12!U8"
+    },
+    {
+      "cell": "N10",
+      "formula": "=+RC.PD.12!G8"
+    },
+    {
+      "cell": "C14",
+      "formula": "=+RC.PD.02!A46"
+    },
+    {
+      "cell": "D14",
+      "formula": "=RC.PD.02!$B$46"
+    },
+    {
+      "cell": "E14",
+      "formula": "=+RC.PD.02!C46"
+    },
+    {
+      "cell": "I14",
+      "formula": "=+RC.PD.02!H46"
+    },
+    {
+      "cell": "J14",
+      "formula": "=+RC.PD.02!I46"
+    },
+    {
+      "cell": "K14",
+      "formula": "=+RC.PD.02!J46"
+    },
+    {
+      "cell": "M14",
+      "formula": "=+RC.PD.02!K46"
+    },
+    {
+      "cell": "N14",
+      "formula": "=+RC.PD.02!L46"
+    },
+    {
+      "cell": "C15",
+      "formula": "=+RC.PD.02!A47"
+    },
+    {
+      "cell": "D15",
+      "formula": "=RC.PD.02!$B$46"
+    },
+    {
+      "cell": "E15",
+      "formula": "=+RC.PD.02!C47"
+    },
+    {
+      "cell": "I15",
+      "formula": "=+RC.PD.02!H47"
+    },
+    {
+      "cell": "J15",
+      "formula": "=+RC.PD.02!I47"
+    },
+    {
+      "cell": "K15",
+      "formula": "=+RC.PD.02!J47"
+    },
+    {
+      "cell": "M15",
+      "formula": "=+RC.PD.02!K47"
+    },
+    {
+      "cell": "N15",
+      "formula": "=+RC.PD.02!L47"
+    },
+    {
+      "cell": "C16",
+      "formula": "=+RC.PD.02!A48"
+    },
+    {
+      "cell": "D16",
+      "formula": "=RC.PD.02!$B$46"
+    },
+    {
+      "cell": "E16",
+      "formula": "=+RC.PD.02!C48"
+    },
+    {
+      "cell": "I16",
+      "formula": "=+RC.PD.02!H48"
+    },
+    {
+      "cell": "J16",
+      "formula": "=+RC.PD.02!I48"
+    },
+    {
+      "cell": "K16",
+      "formula": "=+RC.PD.02!J48"
+    },
+    {
+      "cell": "M16",
+      "formula": "=+RC.PD.02!K48"
+    },
+    {
+      "cell": "N16",
+      "formula": "=+RC.PD.02!L48"
+    },
+    {
+      "cell": "C17",
+      "formula": "=+RC.PD.02!A49"
+    },
+    {
+      "cell": "D17",
+      "formula": "=RC.PD.02!$B$46"
+    },
+    {
+      "cell": "E17",
+      "formula": "=+RC.PD.02!C49"
+    },
+    {
+      "cell": "I17",
+      "formula": "=+RC.PD.02!H49"
+    },
+    {
+      "cell": "J17",
+      "formula": "=+RC.PD.02!I49"
+    },
+    {
+      "cell": "K17",
+      "formula": "=+RC.PD.02!J49"
+    },
+    {
+      "cell": "M17",
+      "formula": "=+RC.PD.02!K49"
+    },
+    {
+      "cell": "N17",
+      "formula": "=+RC.PD.02!L49"
+    },
+    {
+      "cell": "C18",
+      "formula": "=+RC.PD.02!A50"
+    },
+    {
+      "cell": "D18",
+      "formula": "=RC.PD.02!$B$46"
+    },
+    {
+      "cell": "E18",
+      "formula": "=+RC.PD.02!C50"
+    },
+    {
+      "cell": "I18",
+      "formula": "=+RC.PD.02!H50"
+    },
+    {
+      "cell": "J18",
+      "formula": "=+RC.PD.02!I50"
+    },
+    {
+      "cell": "K18",
+      "formula": "=+RC.PD.02!J50"
+    },
+    {
+      "cell": "M18",
+      "formula": "=+RC.PD.02!K50"
+    },
+    {
+      "cell": "N18",
+      "formula": "=+RC.PD.02!L50"
+    },
+    {
+      "cell": "C19",
+      "formula": "=+RC.PD.02!A51"
+    },
+    {
+      "cell": "D19",
+      "formula": "=RC.PD.02!$B$46"
+    },
+    {
+      "cell": "E19",
+      "formula": "=+RC.PD.02!C51"
+    },
+    {
+      "cell": "I19",
+      "formula": "=+RC.PD.02!H51"
+    },
+    {
+      "cell": "J19",
+      "formula": "=+RC.PD.02!I51"
+    },
+    {
+      "cell": "K19",
+      "formula": "=+RC.PD.02!J51"
+    },
+    {
+      "cell": "M19",
+      "formula": "=+RC.PD.02!K51"
+    },
+    {
+      "cell": "N19",
+      "formula": "=+RC.PD.02!L51"
+    },
+    {
+      "cell": "C20",
+      "formula": "=+RC.PD.02!A52"
+    },
+    {
+      "cell": "D20",
+      "formula": "=RC.PD.02!$B$46"
+    },
+    {
+      "cell": "E20",
+      "formula": "=+RC.PD.02!C52"
+    },
+    {
+      "cell": "I20",
+      "formula": "=+RC.PD.02!H52"
+    },
+    {
+      "cell": "J20",
+      "formula": "=+RC.PD.02!I52"
+    },
+    {
+      "cell": "K20",
+      "formula": "=+RC.PD.02!J52"
+    },
+    {
+      "cell": "M20",
+      "formula": "=+RC.PD.02!K52"
+    },
+    {
+      "cell": "N20",
+      "formula": "=+RC.PD.02!L52"
+    },
+    {
+      "cell": "C21",
+      "formula": "=+RC.PD.02!A53"
+    },
+    {
+      "cell": "D21",
+      "formula": "=RC.PD.02!$B$46"
+    },
+    {
+      "cell": "E21",
+      "formula": "=+RC.PD.02!C53"
+    },
+    {
+      "cell": "I21",
+      "formula": "=+RC.PD.02!H53"
+    },
+    {
+      "cell": "J21",
+      "formula": "=+RC.PD.02!I53"
+    },
+    {
+      "cell": "K21",
+      "formula": "=+RC.PD.02!J53"
+    },
+    {
+      "cell": "M21",
+      "formula": "=+RC.PD.02!K53"
+    },
+    {
+      "cell": "N21",
+      "formula": "=+RC.PD.02!L53"
+    },
+    {
+      "cell": "K22",
+      "formula": "=SUM(K14:K21)"
+    },
+    {
+      "cell": "N22",
+      "formula": "=SUM(N14:N21)"
+    },
+    {
+      "cell": "E27",
+      "formula": "=+K22"
+    },
+    {
+      "cell": "I29",
+      "formula": "=+D69"
+    },
+    {
+      "cell": "C30",
+      "formula": "=+'RC.PD.03'!B16"
+    },
+    {
+      "cell": "E30",
+      "formula": "=+'RC.PD.03'!Q16"
+    },
+    {
+      "cell": "H30",
+      "formula": "=+RC.PD.08!F11"
+    },
+    {
+      "cell": "I30",
+      "formula": "=+D70"
+    },
+    {
+      "cell": "J30",
+      "formula": "=+RC.PD.08!E14"
+    },
+    {
+      "cell": "C31",
+      "formula": "=+'RC.PD.03'!B17"
+    },
+    {
+      "cell": "E31",
+      "formula": "=+'RC.PD.03'!Q17"
+    },
+    {
+      "cell": "H31",
+      "formula": "=+RC.PD.08!F38"
+    },
+    {
+      "cell": "I31",
+      "formula": "=+D71"
+    },
+    {
+      "cell": "J31",
+      "formula": "=+RC.PD.08!E40"
+    },
+    {
+      "cell": "C32",
+      "formula": "=+'RC.PD.03'!B18"
+    },
+    {
+      "cell": "E32",
+      "formula": "=+'RC.PD.03'!Q18"
+    },
+    {
+      "cell": "H32",
+      "formula": "=+RC.PD.08!F62"
+    },
+    {
+      "cell": "I32",
+      "formula": "=+D72"
+    },
+    {
+      "cell": "J32",
+      "formula": "=+RC.PD.08!E65"
+    },
+    {
+      "cell": "C33",
+      "formula": "=+'RC.PD.03'!B19"
+    },
+    {
+      "cell": "E33",
+      "formula": "=+'RC.PD.03'!Q19"
+    },
+    {
+      "cell": "H33",
+      "formula": "=+RC.PD.08!F89"
+    },
+    {
+      "cell": "I33",
+      "formula": "=+D73"
+    },
+    {
+      "cell": "J33",
+      "formula": "=+RC.PD.08!E91"
+    },
+    {
+      "cell": "C34",
+      "formula": "=+'RC.PD.03'!B20"
+    },
+    {
+      "cell": "E34",
+      "formula": "=+'RC.PD.03'!Q20"
+    },
+    {
+      "cell": "H34",
+      "formula": "=+RC.PD.08!F114"
+    },
+    {
+      "cell": "I34",
+      "formula": "=+D74"
+    },
+    {
+      "cell": "J34",
+      "formula": "=+RC.PD.08!E116"
+    },
+    {
+      "cell": "C35",
+      "formula": "=+'RC.PD.03'!B21"
+    },
+    {
+      "cell": "E35",
+      "formula": "=+'RC.PD.03'!Q21"
+    },
+    {
+      "cell": "H35",
+      "formula": "=+RC.PD.08!F139"
+    },
+    {
+      "cell": "I35",
+      "formula": "=+D75"
+    },
+    {
+      "cell": "J35",
+      "formula": "=+RC.PD.08!E141"
+    },
+    {
+      "cell": "D36",
+      "formula": "=+E30+E31+E32+E33+E34+E35"
+    },
+    {
+      "cell": "F36",
+      "formula": "=+K22-D36"
+    },
+    {
+      "cell": "H36",
+      "formula": "=+RC.PD.08!F165"
+    },
+    {
+      "cell": "I36",
+      "formula": "=+D76"
+    },
+    {
+      "cell": "J36",
+      "formula": "=+RC.PD.08!E167"
+    },
+    {
+      "cell": "H37",
+      "formula": "=+RC.PD.08!C188"
+    },
+    {
+      "cell": "I37",
+      "formula": "=+D77"
+    },
+    {
+      "cell": "J37",
+      "formula": "=+RC.PD.08!E190"
+    },
+    {
+      "cell": "J38",
+      "formula": "=SUM(J30:J37)"
+    },
+    {
+      "cell": "J39",
+      "formula": "=+E78-J38"
+    },
+    {
+      "cell": "I42",
+      "formula": "=+I29"
+    },
+    {
+      "cell": "H43",
+      "formula": "=+H30"
+    },
+    {
+      "cell": "I43",
+      "formula": "=+I30"
+    },
+    {
+      "cell": "J43",
+      "formula": "=+RC.PD.08!K19+RC.PD.08!K25"
+    },
+    {
+      "cell": "C44",
+      "formula": "=+RC.PD.05!F31"
+    },
+    {
+      "cell": "E44",
+      "formula": "=+RC.PD.05!X31+RC.PD.05!X32+RC.PD.05!X33"
+    },
+    {
+      "cell": "H44",
+      "formula": "=+H31"
+    },
+    {
+      "cell": "I44",
+      "formula": "=+I31"
+    },
+    {
+      "cell": "J44",
+      "formula": "=+RC.PD.08!K44+RC.PD.08!K50"
+    },
+    {
+      "cell": "C45",
+      "formula": "=+RC.PD.05!F34"
+    },
+    {
+      "cell": "E45",
+      "formula": "=+RC.PD.05!X34+RC.PD.05!X35+RC.PD.05!X36"
+    },
+    {
+      "cell": "H45",
+      "formula": "=+H32"
+    },
+    {
+      "cell": "I45",
+      "formula": "=+I32"
+    },
+    {
+      "cell": "J45",
+      "formula": "=+RC.PD.08!K69+RC.PD.08!K75"
+    },
+    {
+      "cell": "C46",
+      "formula": "=+RC.PD.05!F37"
+    },
+    {
+      "cell": "E46",
+      "formula": "=+RC.PD.05!X37+RC.PD.05!X38+RC.PD.05!X39"
+    },
+    {
+      "cell": "H46",
+      "formula": "=+H33"
+    },
+    {
+      "cell": "I46",
+      "formula": "=+I33"
+    },
+    {
+      "cell": "J46",
+      "formula": "=+RC.PD.08!K95+RC.PD.08!K101"
+    },
+    {
+      "cell": "C47",
+      "formula": "=+RC.PD.05!F40"
+    },
+    {
+      "cell": "E47",
+      "formula": "=+RC.PD.05!X40+RC.PD.05!X41+RC.PD.05!X42"
+    },
+    {
+      "cell": "H47",
+      "formula": "=+H34"
+    },
+    {
+      "cell": "I47",
+      "formula": "=+I34"
+    },
+    {
+      "cell": "J47",
+      "formula": "=+RC.PD.08!K120+RC.PD.08!K126"
+    },
+    {
+      "cell": "C48",
+      "formula": "=+RC.PD.05!F43"
+    },
+    {
+      "cell": "E48",
+      "formula": "=+RC.PD.05!X43+RC.PD.05!X44+RC.PD.05!X45"
+    },
+    {
+      "cell": "H48",
+      "formula": "=+H35"
+    },
+    {
+      "cell": "I48",
+      "formula": "=+I35"
+    },
+    {
+      "cell": "J48",
+      "formula": "=+RC.PD.08!K145+RC.PD.08!K151"
+    },
+    {
+      "cell": "C49",
+      "formula": "=+RC.PD.05!F46"
+    },
+    {
+      "cell": "E49",
+      "formula": "=+RC.PD.05!X46+RC.PD.05!X57+RC.PD.05!X58"
+    },
+    {
+      "cell": "H49",
+      "formula": "=+H36"
+    },
+    {
+      "cell": "I49",
+      "formula": "=+I36"
+    },
+    {
+      "cell": "J49",
+      "formula": "=+RC.PD.08!K171+RC.PD.08!K177"
+    },
+    {
+      "cell": "E50",
+      "formula": "=SUM(E44:E49)"
+    },
+    {
+      "cell": "H50",
+      "formula": "=+H37"
+    },
+    {
+      "cell": "I50",
+      "formula": "=+I37"
+    },
+    {
+      "cell": "J50",
+      "formula": "=+RC.PD.08!K194+RC.PD.08!K200"
+    },
+    {
+      "cell": "J51",
+      "formula": "=SUM(J43:J50)"
+    },
+    {
+      "cell": "K51",
+      "formula": "=+J51*100/J38"
+    },
+    {
+      "cell": "J52",
+      "formula": "=+J38-J51"
+    },
+    {
+      "cell": "K52",
+      "formula": "=+J52*100/J38"
+    },
+    {
+      "cell": "I55",
+      "formula": "=+I42"
+    },
+    {
+      "cell": "C56",
+      "formula": "=+RC.PD.07!B44"
+    },
+    {
+      "cell": "E56",
+      "formula": "=+RC.PD.07!G44"
+    },
+    {
+      "cell": "H56",
+      "formula": "=RC.PD.09!C13"
+    },
+    {
+      "cell": "I56",
+      "formula": "=+I43"
+    },
+    {
+      "cell": "J56",
+      "formula": "=RC.PD.09!C47"
+    },
+    {
+      "cell": "C57",
+      "formula": "=+RC.PD.07!B45"
+    },
+    {
+      "cell": "E57",
+      "formula": "=+RC.PD.07!G45"
+    },
+    {
+      "cell": "H57",
+      "formula": "=RC.PD.09!K13"
+    },
+    {
+      "cell": "I57",
+      "formula": "=+I44"
+    },
+    {
+      "cell": "J57",
+      "formula": "=RC.PD.09!I47"
+    },
+    {
+      "cell": "C58",
+      "formula": "=+RC.PD.07!B46"
+    },
+    {
+      "cell": "E58",
+      "formula": "=+RC.PD.07!G46"
+    },
+    {
+      "cell": "H58",
+      "formula": "=RC.PD.09!C66"
+    },
+    {
+      "cell": "I58",
+      "formula": "=+I45"
+    },
+    {
+      "cell": "J58",
+      "formula": "=RC.PD.09!C100"
+    },
+    {
+      "cell": "C59",
+      "formula": "=+RC.PD.07!B47"
+    },
+    {
+      "cell": "E59",
+      "formula": "=+RC.PD.07!G47"
+    },
+    {
+      "cell": "H59",
+      "formula": "=RC.PD.09!K66"
+    },
+    {
+      "cell": "I59",
+      "formula": "=+I46"
+    },
+    {
+      "cell": "J59",
+      "formula": "=RC.PD.09!I100"
+    },
+    {
+      "cell": "C60",
+      "formula": "=+RC.PD.07!B48"
+    },
+    {
+      "cell": "E60",
+      "formula": "=+RC.PD.07!G48"
+    },
+    {
+      "cell": "H60",
+      "formula": "=RC.PD.09!C119"
+    },
+    {
+      "cell": "I60",
+      "formula": "=+I47"
+    },
+    {
+      "cell": "J60",
+      "formula": "=RC.PD.09!C153"
+    },
+    {
+      "cell": "C61",
+      "formula": "=+RC.PD.06!O82"
+    },
+    {
+      "cell": "E61",
+      "formula": "=+RC.PD.06!X85+RC.PD.06!X86+RC.PD.06!X87+RC.PD.06!X88"
+    },
+    {
+      "cell": "H61",
+      "formula": "=RC.PD.09!K119"
+    },
+    {
+      "cell": "I61",
+      "formula": "=+I48"
+    },
+    {
+      "cell": "J61",
+      "formula": "=RC.PD.09!I153"
+    },
+    {
+      "cell": "E62",
+      "formula": "=SUM(E56:E61)"
+    },
+    {
+      "cell": "H62",
+      "formula": "=RC.PD.09!C172"
+    },
+    {
+      "cell": "I62",
+      "formula": "=+I49"
+    },
+    {
+      "cell": "J62",
+      "formula": "=RC.PD.09!C206"
+    },
+    {
+      "cell": "F63",
+      "formula": "=+E50-E62"
+    },
+    {
+      "cell": "H63",
+      "formula": "=RC.PD.09!K172"
+    },
+    {
+      "cell": "I63",
+      "formula": "=+I50"
+    },
+    {
+      "cell": "J63",
+      "formula": "=RC.PD.09!I206"
+    },
+    {
+      "cell": "J64",
+      "formula": "=+RC.PD.10!E15"
+    },
+    {
+      "cell": "J65",
+      "formula": "=SUM(J55:J64)"
+    },
+    {
+      "cell": "J66",
+      "formula": "=+J51-J65"
+    },
+    {
+      "cell": "K66",
+      "formula": "=+J66*100/J51"
+    },
+    {
+      "cell": "I69",
+      "formula": "=+I55"
+    },
+    {
+      "cell": "C70",
+      "formula": "=+RC.PD.07!I49"
+    },
+    {
+      "cell": "D70",
+      "formula": "=+RC.PD.07!H49"
+    },
+    {
+      "cell": "E70",
+      "formula": "=+RC.PD.07!Z49"
+    },
+    {
+      "cell": "H70",
+      "formula": "=+RC.PD.10!B15"
+    },
+    {
+      "cell": "I70",
+      "formula": "=+I56"
+    },
+    {
+      "cell": "J70",
+      "formula": "=+K70*L70"
+    },
+    {
+      "cell": "K70",
+      "formula": "=+RC.PD.10!AE15"
+    },
+    {
+      "cell": "C71",
+      "formula": "=+RC.PD.07!I50"
+    },
+    {
+      "cell": "D71",
+      "formula": "=+RC.PD.07!H50"
+    },
+    {
+      "cell": "E71",
+      "formula": "=+RC.PD.07!Z50"
+    },
+    {
+      "cell": "H71",
+      "formula": "=+RC.PD.10!B16"
+    },
+    {
+      "cell": "I71",
+      "formula": "=+I57"
+    },
+    {
+      "cell": "J71",
+      "formula": "=+K71*L71"
+    },
+    {
+      "cell": "K71",
+      "formula": "=+RC.PD.10!AE16"
+    },
+    {
+      "cell": "C72",
+      "formula": "=+RC.PD.07!I51"
+    },
+    {
+      "cell": "D72",
+      "formula": "=+RC.PD.07!H51"
+    },
+    {
+      "cell": "E72",
+      "formula": "=+RC.PD.07!Z51"
+    },
+    {
+      "cell": "H72",
+      "formula": "=+RC.PD.10!B17"
+    },
+    {
+      "cell": "I72",
+      "formula": "=+I58"
+    },
+    {
+      "cell": "J72",
+      "formula": "=+K72*L72"
+    },
+    {
+      "cell": "K72",
+      "formula": "=+RC.PD.10!AE17"
+    },
+    {
+      "cell": "N72",
+      "formula": "=+RC.PD.10!AB24"
+    },
+    {
+      "cell": "C73",
+      "formula": "=+RC.PD.07!I52"
+    },
+    {
+      "cell": "D73",
+      "formula": "=+RC.PD.07!H52"
+    },
+    {
+      "cell": "E73",
+      "formula": "=+RC.PD.07!Z52"
+    },
+    {
+      "cell": "H73",
+      "formula": "=+RC.PD.10!B18"
+    },
+    {
+      "cell": "I73",
+      "formula": "=+I59"
+    },
+    {
+      "cell": "J73",
+      "formula": "=+K73*L73"
+    },
+    {
+      "cell": "K73",
+      "formula": "=+RC.PD.10!AE18"
+    },
+    {
+      "cell": "N73",
+      "formula": "=+RC.PD.10!AD24"
+    },
+    {
+      "cell": "C74",
+      "formula": "=+RC.PD.07!I53"
+    },
+    {
+      "cell": "D74",
+      "formula": "=+RC.PD.07!H53"
+    },
+    {
+      "cell": "E74",
+      "formula": "=+RC.PD.07!Z53"
+    },
+    {
+      "cell": "H74",
+      "formula": "=+RC.PD.10!B19"
+    },
+    {
+      "cell": "I74",
+      "formula": "=+I60"
+    },
+    {
+      "cell": "J74",
+      "formula": "=+K74*L74"
+    },
+    {
+      "cell": "K74",
+      "formula": "=+RC.PD.10!AE19"
+    },
+    {
+      "cell": "N74",
+      "formula": "=+RC.PD.10!AC22"
+    },
+    {
+      "cell": "C75",
+      "formula": "=+RC.PD.07!I54"
+    },
+    {
+      "cell": "D75",
+      "formula": "=+RC.PD.07!H54"
+    },
+    {
+      "cell": "E75",
+      "formula": "=+RC.PD.07!Z54"
+    },
+    {
+      "cell": "H75",
+      "formula": "=+RC.PD.10!B20"
+    },
+    {
+      "cell": "I75",
+      "formula": "=+I61"
+    },
+    {
+      "cell": "J75",
+      "formula": "=+K75*L75"
+    },
+    {
+      "cell": "K75",
+      "formula": "=+RC.PD.10!AE20"
+    },
+    {
+      "cell": "N75",
+      "formula": "=+RC.PD.10!AF23"
+    },
+    {
+      "cell": "C76",
+      "formula": "=+RC.PD.07!I55"
+    },
+    {
+      "cell": "D76",
+      "formula": "=+RC.PD.07!H55"
+    },
+    {
+      "cell": "E76",
+      "formula": "=+RC.PD.07!Z55"
+    },
+    {
+      "cell": "H76",
+      "formula": "=+RC.PD.10!B21"
+    },
+    {
+      "cell": "I76",
+      "formula": "=+I62"
+    },
+    {
+      "cell": "J76",
+      "formula": "=+K76*L76"
+    },
+    {
+      "cell": "K76",
+      "formula": "=+RC.PD.10!AE21"
+    },
+    {
+      "cell": "N76",
+      "formula": "=SUM(N72:N75)"
+    },
+    {
+      "cell": "C77",
+      "formula": "=+RC.PD.07!I56"
+    },
+    {
+      "cell": "D77",
+      "formula": "=+RC.PD.07!H56"
+    },
+    {
+      "cell": "E77",
+      "formula": "=+RC.PD.07!Z56"
+    },
+    {
+      "cell": "H77",
+      "formula": "=+RC.PD.10!B22"
+    },
+    {
+      "cell": "I77",
+      "formula": "=+I63"
+    },
+    {
+      "cell": "J77",
+      "formula": "=+K77*L77"
+    },
+    {
+      "cell": "K77",
+      "formula": "=+RC.PD.10!AE22"
+    },
+    {
+      "cell": "E78",
+      "formula": "=+E70+E71+E72+E73+E74+E75+E76+E77"
+    },
+    {
+      "cell": "J78",
+      "formula": "=+K70+K71+K72+K73+K74+K75+K76+K77"
+    },
+    {
+      "cell": "E79",
+      "formula": "=+E62-E78"
+    },
+    {
+      "cell": "J79",
+      "formula": "=+J70+J71+J72+J73+J74+J75+J76+J77"
+    },
+    {
+      "cell": "J80",
+      "formula": "=+J65-J79"
+    },
+    {
+      "cell": "L80",
+      "formula": "=+J80*100/J65"
+    },
+    {
+      "cell": "C84",
+      "formula": "=+RC.PD.11!B13"
+    },
+    {
+      "cell": "D84",
+      "formula": "=+RC.PD.11!C13"
+    },
+    {
+      "cell": "E84",
+      "formula": "=+RC.PD.11!D13"
+    },
+    {
+      "cell": "F84",
+      "formula": "=+RC.PD.11!G13+RC.PD.11!J13+RC.PD.11!M13+RC.PD.11!G24+RC.PD.11!J24+RC.PD.11!M24+RC.PD.11!O24"
+    },
+    {
+      "cell": "G84",
+      "formula": "=+F84*20"
+    },
+    {
+      "cell": "C85",
+      "formula": "=+RC.PD.11!B14"
+    },
+    {
+      "cell": "D85",
+      "formula": "=+RC.PD.11!C14"
+    },
+    {
+      "cell": "E85",
+      "formula": "=+RC.PD.11!D14"
+    },
+    {
+      "cell": "F85",
+      "formula": "=+RC.PD.11!G14+RC.PD.11!J14+RC.PD.11!M14+RC.PD.11!G25+RC.PD.11!J25+RC.PD.11!M25+RC.PD.11!O25"
+    },
+    {
+      "cell": "G85",
+      "formula": "=+F85*20"
+    },
+    {
+      "cell": "C86",
+      "formula": "=+RC.PD.11!B15"
+    },
+    {
+      "cell": "D86",
+      "formula": "=+RC.PD.11!C15"
+    },
+    {
+      "cell": "E86",
+      "formula": "=+RC.PD.11!D15"
+    },
+    {
+      "cell": "F86",
+      "formula": "=+RC.PD.11!G15+RC.PD.11!J15+RC.PD.11!M15+RC.PD.11!G26+RC.PD.11!J26+RC.PD.11!M26+RC.PD.11!O26"
+    },
+    {
+      "cell": "G86",
+      "formula": "=+F86*20"
+    },
+    {
+      "cell": "C87",
+      "formula": "=+RC.PD.11!B16"
+    },
+    {
+      "cell": "D87",
+      "formula": "=+RC.PD.11!C16"
+    },
+    {
+      "cell": "E87",
+      "formula": "=+RC.PD.11!D16"
+    },
+    {
+      "cell": "F87",
+      "formula": "=+RC.PD.11!G16+RC.PD.11!J16+RC.PD.11!M16+RC.PD.11!G27+RC.PD.11!J27+RC.PD.11!M27+RC.PD.11!O27"
+    },
+    {
+      "cell": "G87",
+      "formula": "=+F87*20"
+    },
+    {
+      "cell": "C88",
+      "formula": "=+RC.PD.11!B17"
+    },
+    {
+      "cell": "D88",
+      "formula": "=+RC.PD.11!C17"
+    },
+    {
+      "cell": "E88",
+      "formula": "=+RC.PD.11!D17"
+    },
+    {
+      "cell": "F88",
+      "formula": "=+RC.PD.11!G17+RC.PD.11!J17+RC.PD.11!M17+RC.PD.11!G28+RC.PD.11!J28+RC.PD.11!M28+RC.PD.11!O28"
+    },
+    {
+      "cell": "G88",
+      "formula": "=+F88*20"
+    },
+    {
+      "cell": "C89",
+      "formula": "=+RC.PD.11!B18"
+    },
+    {
+      "cell": "D89",
+      "formula": "=+RC.PD.11!C18"
+    },
+    {
+      "cell": "E89",
+      "formula": "=+RC.PD.11!D18"
+    },
+    {
+      "cell": "F89",
+      "formula": "=+RC.PD.11!G18+RC.PD.11!J18+RC.PD.11!M18+RC.PD.11!G29+RC.PD.11!J29+RC.PD.11!M29+RC.PD.11!O29"
+    },
+    {
+      "cell": "G89",
+      "formula": "=+F89*20"
+    },
+    {
+      "cell": "C90",
+      "formula": "=+RC.PD.11!B19"
+    },
+    {
+      "cell": "D90",
+      "formula": "=+RC.PD.11!C19"
+    },
+    {
+      "cell": "E90",
+      "formula": "=+RC.PD.11!D19"
+    },
+    {
+      "cell": "F90",
+      "formula": "=+RC.PD.11!G19+RC.PD.11!J19+RC.PD.11!M19+RC.PD.11!G30+RC.PD.11!J30+RC.PD.11!M30+RC.PD.11!O30"
+    },
+    {
+      "cell": "G90",
+      "formula": "=+F90*20"
+    },
+    {
+      "cell": "C91",
+      "formula": "=+RC.PD.11!B20"
+    },
+    {
+      "cell": "D91",
+      "formula": "=+RC.PD.11!C20"
+    },
+    {
+      "cell": "E91",
+      "formula": "=+RC.PD.11!D20"
+    },
+    {
+      "cell": "F91",
+      "formula": "=+RC.PD.11!G20+RC.PD.11!J20+RC.PD.11!M20+RC.PD.11!G31+RC.PD.11!J31+RC.PD.11!M31+RC.PD.11!O31"
+    },
+    {
+      "cell": "G91",
+      "formula": "=+F91*20"
+    },
+    {
+      "cell": "F92",
+      "formula": "=SUM(F84:F91)"
+    },
+    {
+      "cell": "G92",
+      "formula": "=SUM(G84:G91)"
+    },
+    {
+      "cell": "E96",
+      "formula": "=+RC.PD.12!F13+RC.PD.12!I13+RC.PD.12!L13+RC.PD.12!R13+RC.PD.12!U13+RC.PD.12!X13"
+    },
+    {
+      "cell": "G96",
+      "formula": "=+E96-F96"
+    },
+    {
+      "cell": "C97",
+      "formula": "=+RC.PD.12!B14"
+    },
+    {
+      "cell": "E97",
+      "formula": "=+RC.PD.12!D14+RC.PD.12!G14+RC.PD.12!J14+RC.PD.12!P14+RC.PD.12!S14+RC.PD.12!V14"
+    },
+    {
+      "cell": "F97",
+      "formula": "=+RC.PD.12!E14+RC.PD.12!H14+RC.PD.12!K14+RC.PD.12!Q14+RC.PD.12!T14+RC.PD.12!W14"
+    },
+    {
+      "cell": "G97",
+      "formula": "=+G96+E97-F97"
+    },
+    {
+      "cell": "H97",
+      "formula": "=+RC.PD.12!Z14"
+    },
+    {
+      "cell": "C98",
+      "formula": "=+RC.PD.12!B15"
+    },
+    {
+      "cell": "E98",
+      "formula": "=+RC.PD.12!D15+RC.PD.12!G15+RC.PD.12!J15+RC.PD.12!P15+RC.PD.12!S15+RC.PD.12!V15"
+    },
+    {
+      "cell": "F98",
+      "formula": "=+RC.PD.12!E15+RC.PD.12!H15+RC.PD.12!K15+RC.PD.12!Q15+RC.PD.12!T15+RC.PD.12!W15"
+    },
+    {
+      "cell": "G98",
+      "formula": "=+G97+E98-F98"
+    },
+    {
+      "cell": "H98",
+      "formula": "=+RC.PD.12!Z15"
+    },
+    {
+      "cell": "C99",
+      "formula": "=+RC.PD.12!B16"
+    },
+    {
+      "cell": "D99",
+      "formula": "=+RC.PD.12!C16"
+    },
+    {
+      "cell": "E99",
+      "formula": "=+RC.PD.12!D16+RC.PD.12!G16+RC.PD.12!J16+RC.PD.12!P16+RC.PD.12!S16+RC.PD.12!V16"
+    },
+    {
+      "cell": "F99",
+      "formula": "=+RC.PD.12!E16+RC.PD.12!H16+RC.PD.12!K16+RC.PD.12!Q16+RC.PD.12!T16+RC.PD.12!W16"
+    },
+    {
+      "cell": "G99",
+      "formula": "=+G98+E99-F99"
+    },
+    {
+      "cell": "H99",
+      "formula": "=+RC.PD.12!Z16"
+    },
+    {
+      "cell": "C100",
+      "formula": "=+RC.PD.12!B17"
+    },
+    {
+      "cell": "D100",
+      "formula": "=+RC.PD.12!C17"
+    },
+    {
+      "cell": "E100",
+      "formula": "=+RC.PD.12!D17+RC.PD.12!G17+RC.PD.12!J17+RC.PD.12!P17+RC.PD.12!S17+RC.PD.12!V17"
+    },
+    {
+      "cell": "F100",
+      "formula": "=+RC.PD.12!E17+RC.PD.12!H17+RC.PD.12!K17+RC.PD.12!Q17+RC.PD.12!T17+RC.PD.12!W17"
+    },
+    {
+      "cell": "G100",
+      "formula": "=+G99+E100-F100"
+    },
+    {
+      "cell": "H100",
+      "formula": "=+RC.PD.12!Z17"
+    },
+    {
+      "cell": "C101",
+      "formula": "=+RC.PD.12!B18"
+    },
+    {
+      "cell": "D101",
+      "formula": "=+RC.PD.12!C18"
+    },
+    {
+      "cell": "E101",
+      "formula": "=+RC.PD.12!D18+RC.PD.12!G18+RC.PD.12!J18+RC.PD.12!P18+RC.PD.12!S18+RC.PD.12!V18"
+    },
+    {
+      "cell": "F101",
+      "formula": "=+RC.PD.12!E18+RC.PD.12!H18+RC.PD.12!K18+RC.PD.12!Q18+RC.PD.12!T18+RC.PD.12!W18"
+    },
+    {
+      "cell": "G101",
+      "formula": "=+G100+E101-F101"
+    },
+    {
+      "cell": "H101",
+      "formula": "=+RC.PD.12!Z18"
+    },
+    {
+      "cell": "C102",
+      "formula": "=+RC.PD.12!B19"
+    },
+    {
+      "cell": "D102",
+      "formula": "=+RC.PD.12!C19"
+    },
+    {
+      "cell": "E102",
+      "formula": "=+RC.PD.12!D19+RC.PD.12!G19+RC.PD.12!J19+RC.PD.12!P19+RC.PD.12!S19+RC.PD.12!V19"
+    },
+    {
+      "cell": "F102",
+      "formula": "=+RC.PD.12!E19+RC.PD.12!H19+RC.PD.12!K19+RC.PD.12!Q19+RC.PD.12!T19+RC.PD.12!W19"
+    },
+    {
+      "cell": "G102",
+      "formula": "=+G101+E102-F102"
+    },
+    {
+      "cell": "H102",
+      "formula": "=+RC.PD.12!Z19"
+    },
+    {
+      "cell": "C103",
+      "formula": "=+RC.PD.12!B20"
+    },
+    {
+      "cell": "D103",
+      "formula": "=+RC.PD.12!C20"
+    },
+    {
+      "cell": "E103",
+      "formula": "=+RC.PD.12!D20+RC.PD.12!G20+RC.PD.12!J20+RC.PD.12!P20+RC.PD.12!S20+RC.PD.12!V20"
+    },
+    {
+      "cell": "F103",
+      "formula": "=+RC.PD.12!E20+RC.PD.12!H20+RC.PD.12!K20+RC.PD.12!Q20+RC.PD.12!T20+RC.PD.12!W20"
+    },
+    {
+      "cell": "G103",
+      "formula": "=+G102+E103-F103"
+    },
+    {
+      "cell": "H103",
+      "formula": "=+RC.PD.12!Z20"
+    },
+    {
+      "cell": "C104",
+      "formula": "=+RC.PD.12!B21"
+    },
+    {
+      "cell": "D104",
+      "formula": "=+RC.PD.12!C21"
+    },
+    {
+      "cell": "E104",
+      "formula": "=+RC.PD.12!D21+RC.PD.12!G21+RC.PD.12!J21+RC.PD.12!P21+RC.PD.12!S21+RC.PD.12!V21"
+    },
+    {
+      "cell": "F104",
+      "formula": "=+RC.PD.12!E21+RC.PD.12!H21+RC.PD.12!K21+RC.PD.12!Q21+RC.PD.12!T21+RC.PD.12!W21"
+    },
+    {
+      "cell": "G104",
+      "formula": "=+G103+E104-F104"
+    },
+    {
+      "cell": "H104",
+      "formula": "=+RC.PD.12!Z21"
+    },
+    {
+      "cell": "C105",
+      "formula": "=+RC.PD.12!B22"
+    },
+    {
+      "cell": "D105",
+      "formula": "=+RC.PD.12!C22"
+    },
+    {
+      "cell": "E105",
+      "formula": "=+RC.PD.12!D22+RC.PD.12!G22+RC.PD.12!J22+RC.PD.12!P22+RC.PD.12!S22+RC.PD.12!V22"
+    },
+    {
+      "cell": "F105",
+      "formula": "=+RC.PD.12!E22+RC.PD.12!H22+RC.PD.12!K22+RC.PD.12!Q22+RC.PD.12!T22+RC.PD.12!W22"
+    },
+    {
+      "cell": "G105",
+      "formula": "=+G104+E105-F105"
+    },
+    {
+      "cell": "H105",
+      "formula": "=+RC.PD.12!Z22"
+    },
+    {
+      "cell": "C106",
+      "formula": "=+RC.PD.12!B23"
+    },
+    {
+      "cell": "D106",
+      "formula": "=+RC.PD.12!C23"
+    },
+    {
+      "cell": "E106",
+      "formula": "=+RC.PD.12!D23+RC.PD.12!G23+RC.PD.12!J23+RC.PD.12!P23+RC.PD.12!S23+RC.PD.12!V23"
+    },
+    {
+      "cell": "F106",
+      "formula": "=+RC.PD.12!E23+RC.PD.12!H23+RC.PD.12!K23+RC.PD.12!Q23+RC.PD.12!T23+RC.PD.12!W23"
+    },
+    {
+      "cell": "G106",
+      "formula": "=+G105+E106-F106"
+    },
+    {
+      "cell": "H106",
+      "formula": "=+RC.PD.12!Z23"
+    },
+    {
+      "cell": "G107",
+      "formula": "=+RC.PD.12!Y23"
+    },
+    {
+      "cell": "C111",
+      "formula": "=+'RC.PD.13'!D10"
+    },
+    {
+      "cell": "D111",
+      "formula": "=+'RC.PD.13'!J6"
+    },
+    {
+      "cell": "E111",
+      "formula": "=+'RC.PD.13'!H10"
+    },
+    {
+      "cell": "F111",
+      "formula": "=+'RC.PD.13'!B15"
+    },
+    {
+      "cell": "G111",
+      "formula": "=+'RC.PD.13'!D15"
+    },
+    {
+      "cell": "H111",
+      "formula": "=+'RC.PD.13'!E15"
+    },
+    {
+      "cell": "F112",
+      "formula": "=+'RC.PD.13'!B16"
+    },
+    {
+      "cell": "G112",
+      "formula": "=+'RC.PD.13'!D16"
+    },
+    {
+      "cell": "H112",
+      "formula": "=+'RC.PD.13'!E16"
+    },
+    {
+      "cell": "F116",
+      "formula": "=+C111"
+    }
+  ],
+  "RC.TR.03 CALIDAD": [
+    {
+      "cell": "E10",
+      "formula": "=+RC.PD.11!D22"
+    },
+    {
+      "cell": "H10",
+      "formula": "=+RC.PD.12!U8"
+    },
+    {
+      "cell": "L10",
+      "formula": "=+RC.PD.12!G8"
+    },
+    {
+      "cell": "B16",
+      "formula": "=+RC.PD.02!A46"
+    },
+    {
+      "cell": "C16",
+      "formula": "=+'RC.CC.1.1'!I6"
+    },
+    {
+      "cell": "B17",
+      "formula": "=+RC.PD.02!A47"
+    },
+    {
+      "cell": "C17",
+      "formula": "=+'RC.CC.1.1'!I7"
+    },
+    {
+      "cell": "B18",
+      "formula": "=+RC.PD.02!A48"
+    },
+    {
+      "cell": "C18",
+      "formula": "=+'RC.CC.1.1'!I8"
+    },
+    {
+      "cell": "B19",
+      "formula": "=+RC.PD.02!A49"
+    },
+    {
+      "cell": "C19",
+      "formula": "=+'RC.CC.1.1'!I9"
+    },
+    {
+      "cell": "B20",
+      "formula": "=+RC.PD.02!A50"
+    },
+    {
+      "cell": "C20",
+      "formula": "=+'RC.CC.1.1'!I10"
+    },
+    {
+      "cell": "B21",
+      "formula": "=+RC.PD.02!A51"
+    },
+    {
+      "cell": "C21",
+      "formula": "=+'RC.CC.1.1'!I11"
+    },
+    {
+      "cell": "B22",
+      "formula": "=+RC.PD.02!A52"
+    },
+    {
+      "cell": "C22",
+      "formula": "=+'RC.CC.1.1'!I12"
+    },
+    {
+      "cell": "B23",
+      "formula": "=+RC.PD.02!A53"
+    },
+    {
+      "cell": "C23",
+      "formula": "=+'RC.CC.1.1'!I13"
+    },
+    {
+      "cell": "B27",
+      "formula": "=+B15"
+    },
+    {
+      "cell": "B28",
+      "formula": "=+'RC.CC.14'!J22"
+    },
+    {
+      "cell": "C28",
+      "formula": "=+'RC.CC.14'!K22"
+    },
+    {
+      "cell": "B31",
+      "formula": "=+B27"
+    },
+    {
+      "cell": "B32",
+      "formula": "=+'RC.PD.03'!B16"
+    },
+    {
+      "cell": "B33",
+      "formula": "=+'RC.PD.03'!B17"
+    },
+    {
+      "cell": "B34",
+      "formula": "=+'RC.PD.03'!B18"
+    },
+    {
+      "cell": "B35",
+      "formula": "=+'RC.PD.03'!B19"
+    },
+    {
+      "cell": "B36",
+      "formula": "=+'RC.PD.03'!B20"
+    },
+    {
+      "cell": "B40",
+      "formula": "=+B31"
+    },
+    {
+      "cell": "C40",
+      "formula": "=+C31"
+    },
+    {
+      "cell": "B41",
+      "formula": "=+'RC.TR.02 PRODUCCION'!C44"
+    },
+    {
+      "cell": "B42",
+      "formula": "=+'RC.TR.02 PRODUCCION'!C45"
+    },
+    {
+      "cell": "B43",
+      "formula": "=+'RC.TR.02 PRODUCCION'!C46"
+    },
+    {
+      "cell": "B44",
+      "formula": "=+'RC.TR.02 PRODUCCION'!C47"
+    },
+    {
+      "cell": "B45",
+      "formula": "=+'RC.TR.02 PRODUCCION'!C48"
+    },
+    {
+      "cell": "B50",
+      "formula": "=+B31"
+    },
+    {
+      "cell": "B51",
+      "formula": "=+RC.PD.07!B44"
+    },
+    {
+      "cell": "C51",
+      "formula": "=+RC.CC.01!K44"
+    },
+    {
+      "cell": "D51",
+      "formula": "=+RC.CC.01!L44"
+    },
+    {
+      "cell": "B52",
+      "formula": "=+RC.PD.07!B45"
+    },
+    {
+      "cell": "C52",
+      "formula": "=+RC.CC.01!K45"
+    },
+    {
+      "cell": "D52",
+      "formula": "=+RC.CC.01!L45"
+    },
+    {
+      "cell": "B53",
+      "formula": "=+RC.PD.07!B46"
+    },
+    {
+      "cell": "C53",
+      "formula": "=+RC.CC.01!K46"
+    },
+    {
+      "cell": "D53",
+      "formula": "=+RC.CC.01!L46"
+    },
+    {
+      "cell": "B54",
+      "formula": "=+RC.PD.07!B47"
+    },
+    {
+      "cell": "C54",
+      "formula": "=+RC.CC.01!K47"
+    },
+    {
+      "cell": "D54",
+      "formula": "=+RC.CC.01!L47"
+    },
+    {
+      "cell": "B55",
+      "formula": "=+RC.PD.07!B48"
+    },
+    {
+      "cell": "C55",
+      "formula": "=+RC.CC.01!K48"
+    },
+    {
+      "cell": "D55",
+      "formula": "=+RC.CC.01!L48"
+    },
+    {
+      "cell": "B60",
+      "formula": "=+B50"
+    },
+    {
+      "cell": "C60",
+      "formula": "=+C31"
+    },
+    {
+      "cell": "B61",
+      "formula": "=+RC.PD.07!I49"
+    },
+    {
+      "cell": "C61",
+      "formula": "=+RC.CC.17!I38"
+    },
+    {
+      "cell": "B62",
+      "formula": "=+RC.PD.07!I50"
+    },
+    {
+      "cell": "C62",
+      "formula": "=+RC.CC.17!I39"
+    },
+    {
+      "cell": "B63",
+      "formula": "=+RC.PD.07!I51"
+    },
+    {
+      "cell": "C63",
+      "formula": "=+RC.CC.17!I40"
+    },
+    {
+      "cell": "B64",
+      "formula": "=+RC.PD.07!I52"
+    },
+    {
+      "cell": "C64",
+      "formula": "=+RC.CC.17!I41"
+    },
+    {
+      "cell": "B65",
+      "formula": "=+RC.PD.07!I53"
+    },
+    {
+      "cell": "C65",
+      "formula": "=+RC.CC.17!I42"
+    },
+    {
+      "cell": "B66",
+      "formula": "=+RC.PD.07!I54"
+    },
+    {
+      "cell": "C66",
+      "formula": "=+RC.CC.17!I43"
+    },
+    {
+      "cell": "B67",
+      "formula": "=+RC.PD.07!I55"
+    },
+    {
+      "cell": "C67",
+      "formula": "=+RC.CC.17!I44"
+    },
+    {
+      "cell": "B68",
+      "formula": "=+RC.PD.07!I56"
+    },
+    {
+      "cell": "C68",
+      "formula": "=+RC.CC.17!I45"
+    },
+    {
+      "cell": "B70",
+      "formula": "=+B60"
+    },
+    {
+      "cell": "B71",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H43"
+    },
+    {
+      "cell": "C71",
+      "formula": "=+RC.CC.02!D716"
+    },
+    {
+      "cell": "D71",
+      "formula": "=+RC.CC.02!I716"
+    },
+    {
+      "cell": "B72",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H44"
+    },
+    {
+      "cell": "C72",
+      "formula": "=+RC.CC.02!D717"
+    },
+    {
+      "cell": "D72",
+      "formula": "=+RC.CC.02!I717"
+    },
+    {
+      "cell": "B73",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H45"
+    },
+    {
+      "cell": "C73",
+      "formula": "=+RC.CC.02!D718"
+    },
+    {
+      "cell": "D73",
+      "formula": "=+RC.CC.02!I718"
+    },
+    {
+      "cell": "B74",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H46"
+    },
+    {
+      "cell": "C74",
+      "formula": "=+RC.CC.02!D719"
+    },
+    {
+      "cell": "D74",
+      "formula": "=+RC.CC.02!I719"
+    },
+    {
+      "cell": "B75",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H47"
+    },
+    {
+      "cell": "C75",
+      "formula": "=+RC.CC.02!D720"
+    },
+    {
+      "cell": "D75",
+      "formula": "=+RC.CC.02!I720"
+    },
+    {
+      "cell": "B76",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H48"
+    },
+    {
+      "cell": "C76",
+      "formula": "=+RC.CC.02!D721"
+    },
+    {
+      "cell": "D76",
+      "formula": "=+RC.CC.02!I721"
+    },
+    {
+      "cell": "B77",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H49"
+    },
+    {
+      "cell": "C77",
+      "formula": "=+RC.CC.02!D722"
+    },
+    {
+      "cell": "D77",
+      "formula": "=+RC.CC.02!I722"
+    },
+    {
+      "cell": "B78",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H50"
+    },
+    {
+      "cell": "C78",
+      "formula": "=+RC.CC.02!D723"
+    },
+    {
+      "cell": "D78",
+      "formula": "=+RC.CC.02!I723"
+    },
+    {
+      "cell": "B82",
+      "formula": "=+B71"
+    },
+    {
+      "cell": "C82",
+      "formula": "=RC.PD.09!E18"
+    },
+    {
+      "cell": "D82",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H56"
+    },
+    {
+      "cell": "E82",
+      "formula": "=RC.PD.09!E42"
+    },
+    {
+      "cell": "B83",
+      "formula": "=+B72"
+    },
+    {
+      "cell": "C83",
+      "formula": "=RC.PD.09!L18"
+    },
+    {
+      "cell": "D83",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H57"
+    },
+    {
+      "cell": "E83",
+      "formula": "=RC.PD.09!L42"
+    },
+    {
+      "cell": "B84",
+      "formula": "=+B73"
+    },
+    {
+      "cell": "C84",
+      "formula": "=RC.PD.09!E71"
+    },
+    {
+      "cell": "D84",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H58"
+    },
+    {
+      "cell": "E84",
+      "formula": "=RC.PD.09!E95"
+    },
+    {
+      "cell": "B85",
+      "formula": "=+B74"
+    },
+    {
+      "cell": "C85",
+      "formula": "=RC.PD.09!L71"
+    },
+    {
+      "cell": "D85",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H59"
+    },
+    {
+      "cell": "E85",
+      "formula": "=RC.PD.09!L95"
+    },
+    {
+      "cell": "B86",
+      "formula": "=+B75"
+    },
+    {
+      "cell": "C86",
+      "formula": "=RC.PD.09!E124"
+    },
+    {
+      "cell": "D86",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H60"
+    },
+    {
+      "cell": "E86",
+      "formula": "=RC.PD.09!E148"
+    },
+    {
+      "cell": "B87",
+      "formula": "=+B76"
+    },
+    {
+      "cell": "C87",
+      "formula": "=RC.PD.09!L124"
+    },
+    {
+      "cell": "D87",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H61"
+    },
+    {
+      "cell": "E87",
+      "formula": "=RC.PD.09!L148"
+    },
+    {
+      "cell": "B88",
+      "formula": "=+B77"
+    },
+    {
+      "cell": "C88",
+      "formula": "=RC.PD.09!E177"
+    },
+    {
+      "cell": "D88",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H62"
+    },
+    {
+      "cell": "E88",
+      "formula": "=RC.PD.09!E201"
+    },
+    {
+      "cell": "B89",
+      "formula": "=+B78"
+    },
+    {
+      "cell": "C89",
+      "formula": "=RC.PD.09!L177"
+    },
+    {
+      "cell": "D89",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H63"
+    },
+    {
+      "cell": "E89",
+      "formula": "=RC.PD.09!L201"
+    },
+    {
+      "cell": "B91",
+      "formula": "=+B70"
+    },
+    {
+      "cell": "C91",
+      "formula": "=+C60"
+    },
+    {
+      "cell": "B92",
+      "formula": "=+B103"
+    },
+    {
+      "cell": "B93",
+      "formula": "=+B104"
+    },
+    {
+      "cell": "B94",
+      "formula": "=+B105"
+    },
+    {
+      "cell": "B95",
+      "formula": "=+B106"
+    },
+    {
+      "cell": "B96",
+      "formula": "=+B107"
+    },
+    {
+      "cell": "B97",
+      "formula": "=+B108"
+    },
+    {
+      "cell": "B98",
+      "formula": "=+B109"
+    },
+    {
+      "cell": "B99",
+      "formula": "=+B110"
+    },
+    {
+      "cell": "B102",
+      "formula": "=+B91"
+    },
+    {
+      "cell": "C102",
+      "formula": "=+C91"
+    },
+    {
+      "cell": "B103",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H70"
+    },
+    {
+      "cell": "B104",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H71"
+    },
+    {
+      "cell": "B105",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H72"
+    },
+    {
+      "cell": "B106",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H73"
+    },
+    {
+      "cell": "B107",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H74"
+    },
+    {
+      "cell": "B108",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H75"
+    },
+    {
+      "cell": "B109",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H76"
+    },
+    {
+      "cell": "B110",
+      "formula": "=+'RC.TR.02 PRODUCCION'!H77"
+    },
+    {
+      "cell": "B113",
+      "formula": "=+B102"
+    },
+    {
+      "cell": "B114",
+      "formula": "=+B92"
+    },
+    {
+      "cell": "C114",
+      "formula": "=+'RC.CC.05'!G267"
+    },
+    {
+      "cell": "D114",
+      "formula": "=+'RC.CC.05'!I267"
+    },
+    {
+      "cell": "B115",
+      "formula": "=+B93"
+    },
+    {
+      "cell": "C115",
+      "formula": "=+'RC.CC.05'!G268"
+    },
+    {
+      "cell": "D115",
+      "formula": "=+'RC.CC.05'!I268"
+    },
+    {
+      "cell": "B116",
+      "formula": "=+B94"
+    },
+    {
+      "cell": "C116",
+      "formula": "=+'RC.CC.05'!G269"
+    },
+    {
+      "cell": "D116",
+      "formula": "=+'RC.CC.05'!I269"
+    },
+    {
+      "cell": "B117",
+      "formula": "=+B95"
+    },
+    {
+      "cell": "C117",
+      "formula": "=+'RC.CC.05'!G270"
+    },
+    {
+      "cell": "D117",
+      "formula": "=+'RC.CC.05'!I270"
+    },
+    {
+      "cell": "B118",
+      "formula": "=+B96"
+    },
+    {
+      "cell": "C118",
+      "formula": "=+'RC.CC.05'!G271"
+    },
+    {
+      "cell": "D118",
+      "formula": "=+'RC.CC.05'!I271"
+    },
+    {
+      "cell": "B119",
+      "formula": "=+B97"
+    },
+    {
+      "cell": "C119",
+      "formula": "=+'RC.CC.05'!G272"
+    },
+    {
+      "cell": "D119",
+      "formula": "=+'RC.CC.05'!I272"
+    },
+    {
+      "cell": "B120",
+      "formula": "=+B98"
+    },
+    {
+      "cell": "C120",
+      "formula": "=+'RC.CC.05'!G273"
+    },
+    {
+      "cell": "D120",
+      "formula": "=+'RC.CC.05'!I273"
+    },
+    {
+      "cell": "B121",
+      "formula": "=+B99"
+    },
+    {
+      "cell": "C121",
+      "formula": "=+'RC.CC.05'!G274"
+    },
+    {
+      "cell": "D121",
+      "formula": "=+'RC.CC.05'!I274"
+    },
+    {
+      "cell": "B123",
+      "formula": "=+B113"
+    },
+    {
+      "cell": "C123",
+      "formula": "=+'RC.CC.11'!C43:D43"
+    },
+    {
+      "cell": "D123",
+      "formula": "=+'RC.CC.11'!E43"
+    },
+    {
+      "cell": "E123",
+      "formula": "=+'RC.CC.11'!G43"
+    },
+    {
+      "cell": "B124",
+      "formula": "=+B114"
+    },
+    {
+      "cell": "C124",
+      "formula": "=+'RC.CC.11'!C44:D44"
+    },
+    {
+      "cell": "D124",
+      "formula": "=+'RC.CC.11'!E44"
+    },
+    {
+      "cell": "E124",
+      "formula": "=+'RC.CC.11'!G44"
+    },
+    {
+      "cell": "B125",
+      "formula": "=+B115"
+    },
+    {
+      "cell": "C125",
+      "formula": "=+'RC.CC.11'!C45:D45"
+    },
+    {
+      "cell": "D125",
+      "formula": "=+'RC.CC.11'!E45"
+    },
+    {
+      "cell": "E125",
+      "formula": "=+'RC.CC.11'!G45"
+    },
+    {
+      "cell": "B126",
+      "formula": "=+B116"
+    },
+    {
+      "cell": "C126",
+      "formula": "=+'RC.CC.11'!C46:D46"
+    },
+    {
+      "cell": "D126",
+      "formula": "=+'RC.CC.11'!E46"
+    },
+    {
+      "cell": "E126",
+      "formula": "=+'RC.CC.11'!G46"
+    },
+    {
+      "cell": "B127",
+      "formula": "=+B117"
+    },
+    {
+      "cell": "C127",
+      "formula": "=+'RC.CC.11'!C47:D47"
+    },
+    {
+      "cell": "D127",
+      "formula": "=+'RC.CC.11'!E47"
+    },
+    {
+      "cell": "E127",
+      "formula": "=+'RC.CC.11'!G47"
+    },
+    {
+      "cell": "B128",
+      "formula": "=+B118"
+    },
+    {
+      "cell": "C128",
+      "formula": "=+'RC.CC.11'!C48:D48"
+    },
+    {
+      "cell": "D128",
+      "formula": "=+'RC.CC.11'!E48"
+    },
+    {
+      "cell": "E128",
+      "formula": "=+'RC.CC.11'!G48"
+    },
+    {
+      "cell": "B129",
+      "formula": "=+B119"
+    },
+    {
+      "cell": "C129",
+      "formula": "=+'RC.CC.11'!C49:D49"
+    },
+    {
+      "cell": "D129",
+      "formula": "=+'RC.CC.11'!E49"
+    },
+    {
+      "cell": "E129",
+      "formula": "=+'RC.CC.11'!G49"
+    },
+    {
+      "cell": "B130",
+      "formula": "=+B120"
+    },
+    {
+      "cell": "C130",
+      "formula": "=+'RC.CC.11'!C50:D50"
+    },
+    {
+      "cell": "D130",
+      "formula": "=+'RC.CC.11'!E50"
+    },
+    {
+      "cell": "E130",
+      "formula": "=+'RC.CC.11'!G50"
+    },
+    {
+      "cell": "B131",
+      "formula": "=+B121"
+    },
+    {
+      "cell": "C131",
+      "formula": "=+'RC.CC.11'!C51:D51"
+    },
+    {
+      "cell": "D131",
+      "formula": "=+'RC.CC.11'!E51"
+    },
+    {
+      "cell": "E131",
+      "formula": "=+'RC.CC.11'!G51"
+    },
+    {
+      "cell": "B133",
+      "formula": "=+B113"
+    },
+    {
+      "cell": "C133",
+      "formula": "=+C91"
+    },
+    {
+      "cell": "B134",
+      "formula": "=+B114"
+    },
+    {
+      "cell": "C134",
+      "formula": "='RC.CC.13'!C193"
+    },
+    {
+      "cell": "B135",
+      "formula": "=+B115"
+    },
+    {
+      "cell": "C135",
+      "formula": "='RC.CC.13'!C194"
+    },
+    {
+      "cell": "B136",
+      "formula": "=+B116"
+    },
+    {
+      "cell": "C136",
+      "formula": "='RC.CC.13'!C195"
+    },
+    {
+      "cell": "B137",
+      "formula": "=+B117"
+    },
+    {
+      "cell": "C137",
+      "formula": "='RC.CC.13'!C196"
+    },
+    {
+      "cell": "B138",
+      "formula": "=+B118"
+    },
+    {
+      "cell": "C138",
+      "formula": "='RC.CC.13'!C197"
+    },
+    {
+      "cell": "B139",
+      "formula": "=+B119"
+    },
+    {
+      "cell": "C139",
+      "formula": "='RC.CC.13'!C198"
+    },
+    {
+      "cell": "B140",
+      "formula": "=+B120"
+    },
+    {
+      "cell": "C140",
+      "formula": "='RC.CC.13'!C199"
+    },
+    {
+      "cell": "B143",
+      "formula": "=+B133"
+    },
+    {
+      "cell": "B144",
+      "formula": "=+RC.CC.06!Q8"
+    },
+    {
+      "cell": "C144",
+      "formula": "=+RC.CC.06!V8"
+    },
+    {
+      "cell": "B145",
+      "formula": "=+RC.CC.06!Q9"
+    },
+    {
+      "cell": "C145",
+      "formula": "=+RC.CC.06!V9"
+    },
+    {
+      "cell": "B146",
+      "formula": "=+RC.CC.06!Q10"
+    },
+    {
+      "cell": "C146",
+      "formula": "=+RC.CC.06!V10"
+    },
+    {
+      "cell": "B147",
+      "formula": "=+RC.CC.06!Q11"
+    },
+    {
+      "cell": "C147",
+      "formula": "=+RC.CC.06!V11"
+    },
+    {
+      "cell": "B148",
+      "formula": "=+RC.CC.06!Q12"
+    },
+    {
+      "cell": "C148",
+      "formula": "=+RC.CC.06!V12"
+    },
+    {
+      "cell": "B149",
+      "formula": "=+RC.CC.06!Q13"
+    },
+    {
+      "cell": "C149",
+      "formula": "=+RC.CC.06!V13"
+    },
+    {
+      "cell": "B150",
+      "formula": "=+RC.CC.06!Q14"
+    },
+    {
+      "cell": "C150",
+      "formula": "=+RC.CC.06!V14"
+    },
+    {
+      "cell": "B151",
+      "formula": "=+RC.CC.06!Q15"
+    },
+    {
+      "cell": "C151",
+      "formula": "=+RC.CC.06!V15"
+    },
+    {
+      "cell": "B152",
+      "formula": "=RC.CC.06!Q15"
+    },
+    {
+      "cell": "C152",
+      "formula": "=RC.CC.06!V15"
+    },
+    {
+      "cell": "B154",
+      "formula": "=+B143"
+    },
+    {
+      "cell": "C154",
+      "formula": "=+C133"
+    },
+    {
+      "cell": "B155",
+      "formula": "=+B144"
+    },
+    {
+      "cell": "B156",
+      "formula": "=+B145"
+    },
+    {
+      "cell": "B157",
+      "formula": "=+B146"
+    },
+    {
+      "cell": "B158",
+      "formula": "=+B147"
+    },
+    {
+      "cell": "B159",
+      "formula": "=+B148"
+    },
+    {
+      "cell": "B160",
+      "formula": "=+B149"
+    },
+    {
+      "cell": "B161",
+      "formula": "=+B150"
+    },
+    {
+      "cell": "B164",
+      "formula": "=+B154"
+    },
+    {
+      "cell": "C164",
+      "formula": "=+C154"
+    },
+    {
+      "cell": "B168",
+      "formula": "=+B164"
+    },
+    {
+      "cell": "C168",
+      "formula": "=+C164"
+    }
+  ],
+  "RC.TR.04 ALMACENES": [
+    {
+      "cell": "E9",
+      "formula": "=+RC.PD.11!D22"
+    },
+    {
+      "cell": "H9",
+      "formula": "=+RC.PD.12!U8"
+    },
+    {
+      "cell": "L9",
+      "formula": "=+RC.PD.12!G8"
+    },
+    {
+      "cell": "J11",
+      "formula": "=+H9"
+    },
+    {
+      "cell": "J12",
+      "formula": "=+J11"
+    },
+    {
+      "cell": "E19",
+      "formula": "=+G19+I19"
+    },
+    {
+      "cell": "G19",
+      "formula": "=RC.PD.12!D25"
+    },
+    {
+      "cell": "H19",
+      "formula": "=+RC.PD.10!H13"
+    },
+    {
+      "cell": "I19",
+      "formula": "=RC.PD.12!G25"
+    },
+    {
+      "cell": "J19",
+      "formula": "=+RC.PD.10!K13"
+    },
+    {
+      "cell": "E20",
+      "formula": "=+G20+I20+K20+M20"
+    },
+    {
+      "cell": "G20",
+      "formula": "=RC.PD.12!M25"
+    },
+    {
+      "cell": "H20",
+      "formula": "=RC.PD.10!Q13"
+    },
+    {
+      "cell": "I20",
+      "formula": "=RC.PD.12!P25"
+    },
+    {
+      "cell": "J20",
+      "formula": "=RC.PD.12!P11"
+    },
+    {
+      "cell": "K20",
+      "formula": "=+RC.PD.12!S25+RC.PD.12!S25"
+    },
+    {
+      "cell": "L20",
+      "formula": "=RC.PD.12!S11"
+    },
+    {
+      "cell": "M20",
+      "formula": "=+RC.PD.12!V25"
+    },
+    {
+      "cell": "N20",
+      "formula": "=RC.PD.12!V11"
+    },
+    {
+      "cell": "D22",
+      "formula": "=+RC.CC.06!R19+RC.CC.06!T19"
+    },
+    {
+      "cell": "D23",
+      "formula": "=+RC.CC.06!R19"
+    },
+    {
+      "cell": "D24",
+      "formula": "=+D23/120"
+    }
+  ],
+  "RC.TR.05 COMERCIALIZACIÓN": [
+    {
+      "cell": "E10",
+      "formula": "=+RC.PD.11!D22"
+    },
+    {
+      "cell": "H10",
+      "formula": "=+RC.PD.12!U8"
+    },
+    {
+      "cell": "L10",
+      "formula": "=+RC.PD.12!G8"
+    },
+    {
+      "cell": "G12",
+      "formula": "=+'RC.PD.13'!J6"
+    },
+    {
+      "cell": "E13",
+      "formula": "=+'RC.PD.13'!H10"
+    },
+    {
+      "cell": "F13",
+      "formula": "=+'RC.PD.13'!D10"
+    },
+    {
+      "cell": "D15",
+      "formula": "=+RC.CC.10!C9"
+    },
+    {
+      "cell": "D16",
+      "formula": "=+RC.CC.10!C11"
+    },
+    {
+      "cell": "D17",
+      "formula": "=+RC.CC.10!C13"
+    },
+    {
+      "cell": "D18",
+      "formula": "=+RC.CC.10!I8"
+    },
+    {
+      "cell": "D19",
+      "formula": "=+RC.CC.10!I11"
+    },
+    {
+      "cell": "D20",
+      "formula": "=+RC.CC.10!I13"
+    },
+    {
+      "cell": "D21",
+      "formula": "=+RC.CC.10!H14"
+    },
+    {
+      "cell": "D22",
+      "formula": "=+RC.CC.10!K14"
+    },
+    {
+      "cell": "D24",
+      "formula": "=RC.PD.01!C12"
+    },
+    {
+      "cell": "G24",
+      "formula": "=RC.PD.01!R2"
+    },
+    {
+      "cell": "D28",
+      "formula": "='RC.TR.04 ALMACENES'!E16"
+    },
+    {
+      "cell": "D29",
+      "formula": "='RC.TR.04 ALMACENES'!E17"
+    },
+    {
+      "cell": "D30",
+      "formula": "='RC.TR.04 ALMACENES'!E18"
+    },
+    {
+      "cell": "D31",
+      "formula": "='RC.TR.04 ALMACENES'!E19"
+    },
+    {
+      "cell": "E31",
+      "formula": "='RC.TR.04 ALMACENES'!F19"
+    },
+    {
+      "cell": "F31",
+      "formula": "='RC.TR.04 ALMACENES'!G19"
+    },
+    {
+      "cell": "G31",
+      "formula": "='RC.TR.04 ALMACENES'!H19"
+    },
+    {
+      "cell": "H31",
+      "formula": "='RC.TR.04 ALMACENES'!I19"
+    },
+    {
+      "cell": "I31",
+      "formula": "='RC.TR.04 ALMACENES'!J19"
+    },
+    {
+      "cell": "J31",
+      "formula": "='RC.TR.04 ALMACENES'!K19"
+    },
+    {
+      "cell": "K31",
+      "formula": "='RC.TR.04 ALMACENES'!L19"
+    },
+    {
+      "cell": "L31",
+      "formula": "='RC.TR.04 ALMACENES'!M19"
+    },
+    {
+      "cell": "M31",
+      "formula": "='RC.TR.04 ALMACENES'!N19"
+    },
+    {
+      "cell": "D32",
+      "formula": "='RC.TR.04 ALMACENES'!E20"
+    },
+    {
+      "cell": "E32",
+      "formula": "='RC.TR.04 ALMACENES'!F20"
+    },
+    {
+      "cell": "F32",
+      "formula": "='RC.TR.04 ALMACENES'!G20"
+    },
+    {
+      "cell": "G32",
+      "formula": "='RC.TR.04 ALMACENES'!H20"
+    },
+    {
+      "cell": "H32",
+      "formula": "='RC.TR.04 ALMACENES'!I20"
+    },
+    {
+      "cell": "I32",
+      "formula": "='RC.TR.04 ALMACENES'!J20"
+    },
+    {
+      "cell": "J32",
+      "formula": "='RC.TR.04 ALMACENES'!K20"
+    },
+    {
+      "cell": "K32",
+      "formula": "='RC.TR.04 ALMACENES'!L20"
+    },
+    {
+      "cell": "L32",
+      "formula": "='RC.TR.04 ALMACENES'!M20"
+    },
+    {
+      "cell": "M32",
+      "formula": "='RC.TR.04 ALMACENES'!N20"
+    }
+  ]
+}
