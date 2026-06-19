@@ -84,111 +84,30 @@ function pullSheetToMaster(label, sheetName) {
     const existingMasterSheet = master.getSheetByName(label);
 
     const tempSheet = sourceSheet.copyTo(master);
-
+    // "Copy of [sheetName]" nunca colisiona con label → tmpName intermedio eliminado (−2 API calls/hoja)
     if (existingMasterSheet) {
-      // Actualización IN-PLACE para no romper referencias de fórmulas (#REF!)
-      _copySheetContentInPlace_(tempSheet, existingMasterSheet);
-      master.deleteSheet(tempSheet);
-      
-      try { existingMasterSheet.getRange(CONTROL_TIMESTAMP_CELL).setValue(new Date()); } catch (e) {}
-      try { master.setActiveSheet(existingMasterSheet); SpreadsheetApp.flush(); } catch (_e_) {}
-      
-      return { success: true, message: "Pestaña actualizada in-place en '" + label + "'." };
-    } else {
-      try {
-        tempSheet.setName(label);
-      } catch (e) {
-        return { success: false, error: "No se pudo renombrar la hoja copiada a '" + label + "'. Mensaje: " + e.message };
+      let targetIndex = null;
+      try { targetIndex = existingMasterSheet.getIndex(); } catch (e) { targetIndex = null; }
+      if (targetIndex !== null) {
+        master.setActiveSheet(tempSheet);
+        master.moveActiveSheet(targetIndex);
       }
-      try { tempSheet.getRange(CONTROL_TIMESTAMP_CELL).setValue(new Date()); } catch (e) {}
-      try { master.setActiveSheet(tempSheet); SpreadsheetApp.flush(); } catch (_e_) {}
-      
-      return { success: true, message: "Pestaña copiada en '" + label + "'." };
+      master.deleteSheet(existingMasterSheet);
     }
+
+    try {
+      tempSheet.setName(label);
+    } catch (e) {
+      return { success: false, error: "No se pudo renombrar la hoja copiada a '" + label + "'. Mensaje: " + e.message };
+    }
+
+    // tempSheet ya fue renombrado a label → usarlo directamente (evita getSheetByName extra)
+    try { tempSheet.getRange(CONTROL_TIMESTAMP_CELL).setValue(new Date()); } catch (e) {}
+    try { master.setActiveSheet(tempSheet); SpreadsheetApp.flush(); } catch (_e_) {}
+
+    return { success: true, message: "Pestaña copiada y reemplazada en '" + label + "'." };
   } catch (e) {
     return { success: false, error: e.message || String(e) };
-  }
-}
-
-/**
- * Copia el contenido, formatos, validaciones, anchos y alturas de filas de una hoja a otra
- * sin borrar la hoja de destino para conservar todas las referencias de fórmulas (#REF!).
- */
-function _copySheetContentInPlace_(srcSheet, dstSheet) {
-  // 1. Limpiar completamente la hoja destino
-  dstSheet.clear();
-  dstSheet.clearFormats();
-  dstSheet.clearNotes();
-  
-  // Romper merges anteriores que puedan interferir
-  const merges = dstSheet.getMergedRanges();
-  for (var i = 0; i < merges.length; i++) {
-    try { merges[i].breakApart(); } catch(e) {}
-  }
-  
-  // 2. Dimensiones
-  const maxRows = srcSheet.getMaxRows();
-  const maxCols = srcSheet.getMaxColumns();
-  const dstMaxRows = dstSheet.getMaxRows();
-  const dstMaxCols = dstSheet.getMaxColumns();
-  
-  // Ajustar filas
-  if (maxRows > dstMaxRows) {
-    dstSheet.insertRowsAfter(dstMaxRows, maxRows - dstMaxRows);
-  } else if (maxRows < dstMaxRows) {
-    try { dstSheet.deleteRows(maxRows + 1, dstMaxRows - maxRows); } catch(e) {}
-  }
-  
-  // Ajustar columnas
-  if (maxCols > dstMaxCols) {
-    dstSheet.insertColumnsAfter(dstMaxCols, maxCols - dstMaxCols);
-  } else if (maxCols < dstMaxCols) {
-    try { dstSheet.deleteColumns(maxCols + 1, dstMaxCols - maxCols); } catch(e) {}
-  }
-  
-  // 3. Rangos locales
-  const srcRange = srcSheet.getRange(1, 1, maxRows, maxCols);
-  const dstRange = dstSheet.getRange(1, 1, maxRows, maxCols);
-  
-  // 4. Copiar formatos, valores/fórmulas y validaciones (intra-SS copyTo)
-  srcRange.copyTo(dstRange, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
-  srcRange.copyTo(dstRange, SpreadsheetApp.CopyPasteType.PASTE_NORMAL, false);
-  srcRange.copyTo(dstRange, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
-  
-  // 5. Copiar anchos de columnas
-  for (var c = 1; c <= maxCols; c++) {
-    try {
-      dstSheet.setColumnWidth(c, srcSheet.getColumnWidth(c));
-    } catch(e) {}
-  }
-  
-  // 6. Copiar alturas de filas optimizado
-  if (maxRows > 0) {
-    var heights = [];
-    for (var r = 1; r <= maxRows; r++) {
-      try {
-        heights.push(srcSheet.getRowHeight(r) || 21);
-      } catch(e) {
-        heights.push(21);
-      }
-    }
-    
-    var rIdx = 0;
-    while (rIdx < heights.length) {
-      var hVal = heights[rIdx];
-      var count = 1;
-      while (rIdx + count < heights.length && heights[rIdx + count] === hVal) {
-        count++;
-      }
-      try {
-        dstSheet.setRowHeights(rIdx + 1, count, hVal);
-      } catch(e) {
-        for (var k = 0; k < count; k++) {
-          try { dstSheet.setRowHeight(rIdx + 1 + k, hVal); } catch(err) {}
-        }
-      }
-      rIdx += count;
-    }
   }
 }
 
@@ -652,23 +571,25 @@ function pullCCSheetToMaster(ccLabel, loteName) {
     const master = SpreadsheetApp.getActiveSpreadsheet();
     const existingMasterSheet = master.getSheetByName(ccLabel);
     const tempSheet = sourceSheet.copyTo(master);
-
+    // "Copy of [loteName]" nunca colisiona con ccLabel → tmpName intermedio eliminado (−2 API calls/hoja)
     if (existingMasterSheet) {
-      // Actualización IN-PLACE para no romper referencias de fórmulas (#REF!)
-      _copySheetContentInPlace_(tempSheet, existingMasterSheet);
-      master.deleteSheet(tempSheet);
-      
-      try { master.setActiveSheet(existingMasterSheet); SpreadsheetApp.flush(); } catch (_e_) {}
-      return { success: true, message: "'" + loteName + "' de " + ccLabel + " actualizado in-place en el master." };
-    } else {
-      try {
-        tempSheet.setName(ccLabel);
-      } catch (e) {
-        return { success: false, error: "No se pudo renombrar a '" + ccLabel + "': " + e.message };
+      let targetIndex = null;
+      try { targetIndex = existingMasterSheet.getIndex(); } catch (e) {}
+      if (targetIndex !== null) {
+        master.setActiveSheet(tempSheet);
+        master.moveActiveSheet(targetIndex);
       }
-      try { master.setActiveSheet(tempSheet); SpreadsheetApp.flush(); } catch (_e_) {}
-      return { success: true, message: "'" + loteName + "' de " + ccLabel + " copiado al master." };
+      master.deleteSheet(existingMasterSheet);
     }
+
+    try {
+      tempSheet.setName(ccLabel);
+    } catch (e) {
+      return { success: false, error: "No se pudo renombrar a '" + ccLabel + "': " + e.message };
+    }
+    try { master.setActiveSheet(tempSheet); SpreadsheetApp.flush(); } catch (_e_) {}
+
+    return { success: true, message: "'" + loteName + "' de " + ccLabel + " copiado al master." };
   } catch (e) {
     return { success: false, error: e.message || String(e) };
   }
