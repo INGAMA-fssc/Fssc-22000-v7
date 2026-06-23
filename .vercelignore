@@ -1,0 +1,14 @@
+# Ignorar archivos del backend para evitar que Vercel intente compilar Python/FastAPI
+backend/
+.venv/
+requirements.txt
+sync_sqlite.py
+ingama.db
+FIJAR_VENV.ps1
+ACTUALIZAR_DASHBOARD.ps1
+ACTUALIZAR_DASHBOARD.cmd
+regen_static_agg.py
+sheets_config.py
+__pycache__/
+*.db
+*.py
