@@ -1,3 +1,29 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "INGAMA_Dashboar Oficial.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "Produccion/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "PPRo/**/*",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.json",
+      "use": "@vercel/static"
+    }
+  ]
 }
