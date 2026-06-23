@@ -2863,7 +2863,9 @@ function cerca(c){ if(fuera(c)) return false; return c.op==="max"?typeof c.valor
 function sheetStatus(s){ if(s.noData||s.listadoMaestro) return "nd"; if(s.codigo==="RC.CC.04") return "ok"; if(s.controles.some(fuera)) return "alert"; if(s.controles.some(cerca)) return "warn"; return "ok"; }
 function pct(c){ return typeof c.valor==="number"?Math.min((c.valor/c.limite)*100,100):100; }
 function ptColor(v,l,op){ if((op==="max"&&v>l)||(op==="min"&&v<l)) return COLORS.fail; if((op==="max"&&v>l*0.78)||(op==="min"&&v<l*1.18)) return COLORS.warn; return COLORS.ok; }
-const apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8000' : '';
+const apiBase = (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') 
+  ? 'http://localhost:8000' 
+  : 'https://ingama-backend.onrender.com';
 
 function triggerSyncAll() {
   const syncUrl = apiBase + '/api/sync/all';
@@ -2873,8 +2875,21 @@ function triggerSyncAll() {
     el.style.color = 'var(--sb-cyan)';
   }
   
-  fetch(syncUrl, { method: 'POST' })
+  fetch(syncUrl, { 
+    method: 'POST',
+    headers: {
+      'X-Sync-Token': 'ingama2026'
+    }
+  })
     .then(function(res) {
+      if (res.status === 401) {
+        if (el) {
+          el.textContent = '🔒 Token Inválido';
+          el.style.color = 'var(--fail)';
+        }
+        alert("🔒 Error de Ciberseguridad: Token de sincronización inválido o no autorizado.");
+        return null;
+      }
       if (res.ok) {
         console.log("✅ Sincronización iniciada en segundo plano");
         setTimeout(async function() {

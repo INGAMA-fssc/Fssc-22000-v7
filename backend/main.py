@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -31,6 +31,14 @@ from . import models
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="INGAMA API", version="2.0.0")
+
+# Token de seguridad para sincronización
+SYNC_TOKEN = os.environ.get("SYNC_TOKEN", "ingama2026")
+
+def verify_sync_token(x_sync_token: str = Header(None)):
+    if x_sync_token != SYNC_TOKEN:
+        raise HTTPException(status_code=401, detail="Invalid or missing sync token (X-Sync-Token)")
+    return x_sync_token
 
 # CORS
 app.add_middleware(
@@ -152,19 +160,19 @@ def get_status(db: Session = Depends(get_db)):
 
 
 @app.post("/api/sync/calidad")
-def trigger_sync_calidad(background_tasks: BackgroundTasks):
+def trigger_sync_calidad(background_tasks: BackgroundTasks, token: str = Depends(verify_sync_token)):
     background_tasks.add_task(sync_calidad_background)
     return {"message": "Sincronización de Calidad iniciada en segundo plano."}
 
 
 @app.post("/api/sync/produccion")
-def trigger_sync_produccion(background_tasks: BackgroundTasks):
+def trigger_sync_produccion(background_tasks: BackgroundTasks, token: str = Depends(verify_sync_token)):
     background_tasks.add_task(sync_produccion_background)
     return {"message": "Sincronización de Producción iniciada en segundo plano."}
 
 
 @app.post("/api/sync/all")
-def trigger_sync_all(background_tasks: BackgroundTasks):
+def trigger_sync_all(background_tasks: BackgroundTasks, token: str = Depends(verify_sync_token)):
     background_tasks.add_task(sync_calidad_background)
     background_tasks.add_task(sync_produccion_background)
     return {"message": "Sincronización de todos los módulos iniciada."}
