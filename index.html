@@ -129,6 +129,7 @@ body{min-height:100vh}
 
 /* ── SIDEBAR ─────────────────────────────────────────── */
 .sb-logo{padding:24px 20px 20px;border-bottom:1px solid var(--sb-border);background:linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%)}
+.sb-close-btn{display:none;background:transparent;border:none;color:var(--sb-cyan);font-size:24px;cursor:pointer;padding:4px;line-height:1;margin-left:auto}
 .sb-badge{
   font-family:var(--mono);font-size:9px;font-weight:700;
   letter-spacing:0.15em;color:var(--sb-cyan);
@@ -622,6 +623,7 @@ body.sidebar-collapsed .main-area {
 @media(max-width:900px){
   .sidebar{transform:translateX(-100%);transition:transform 0.3s ease}
   .sidebar.show{transform:translateX(0)}
+  .sb-close-btn{display:block}
   .main-area{margin-left:0}
   .content{padding:20px}
   .hero{grid-template-columns:1fr 1fr}
@@ -1259,8 +1261,13 @@ html[data-theme="light"] .login-error {
 <!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
   <div class="sb-logo">
-    <div class="sb-badge">FSSC 22000 v6</div>
-    <div class="sb-name">INGAMA <em>Beneficiadora</em></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+      <div>
+        <div class="sb-badge">FSSC 22000 v6</div>
+        <div class="sb-name">INGAMA <em>Beneficiadora</em></div>
+      </div>
+      <button class="sb-close-btn" onclick="toggleSidebar()" title="Ocultar panel izquierdo">☰</button>
+    </div>
     <div class="sb-sub">Riberalta · Bolivia</div>
   </div>
 
