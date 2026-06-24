@@ -88753,7 +88753,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               5.0,
               11.0,
               230626.0,
+              2462026.0,
               0.0,
+              4.0,
+              0.0,
+              0.0,
+              4.0,
               2462026.0,
               0.0,
               0.0,
@@ -88800,6 +88805,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M67",
               "M71",
               "M72",
+              "M73",
+              "M78",
+              "M79",
+              "M80",
+              "M81",
               "M85",
               "M86",
               "M92",
@@ -88812,7 +88822,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 2462026.0,
-            "avg": 470050.0889
+            "avg": 472285.76
           },
           "CONV.10": {
             "valor": 0.0,
@@ -88842,10 +88852,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               125.0,
               0.0,
+              100.0,
               0.0,
               0.0,
-              0.0,
-              0.0,
+              100.0,
               0.0,
               0.0,
               0.0,
@@ -88912,7 +88922,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 450.0,
-            "avg": 58.3333
+            "avg": 62.7778
           },
           "Columna 5": {
             "valor": 0.0,
@@ -88954,7 +88964,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               27.0,
               4200.0,
               84.0,
-              0.0,
+              11.0,
+              16.0,
+              20.0,
+              16.0,
+              63.0,
               0.0,
               0.0,
               0.0,
@@ -89004,6 +89018,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M71",
               "M75",
               "M76",
+              "M78",
+              "M79",
+              "M80",
+              "M81",
               "M85",
               "M89",
               "M90",
@@ -89018,7 +89036,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 11200.0,
-            "avg": 882.4583
+            "avg": 817.0
           },
           "REGISTRO RENDIMIENTO DE ALMEDRA PELADA - CLASIFICADA (Tipo y Calidad) - RECORTADA": {
             "valor": 0.0,
@@ -89049,11 +89067,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               132.0,
               302.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              11.0,
+              116.0,
+              20.0,
+              16.0,
+              163.0,
               0.0,
               0.0,
               0.0,
@@ -89110,7 +89128,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 492.0,
-            "avg": 78.878
+            "avg": 86.8293
           },
           "Columna 7": {
             "valor": 0.0,
@@ -89236,7 +89254,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               4.2,
               10.5,
-              0.0,
+              7.3,
+              8.6,
+              5.0,
+              6.2,
+              27.1,
               0.0,
               0.0,
               0.0,
@@ -89271,6 +89293,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M66",
               "M67",
               "M71",
+              "M78",
+              "M79",
+              "M80",
+              "M81",
               "M85",
               "M92",
               "M93",
@@ -89282,7 +89308,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 41200.0,
-            "avg": 1252.7818
+            "avg": 1118.8108
           },
           "Columna 9": {
             "valor": 0.0,
@@ -89332,11 +89358,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               323.5,
               177.5,
               3439.5,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              12.0,
+              95.3,
+              1168.6,
+              205.0,
+              150.2,
+              100.0,
+              183.3,
+              140.7,
+              2043.1,
               15.5,
               0.0,
               0.0,
@@ -89399,10 +89429,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M69",
               "M70",
               "M71",
+              "M74",
               "M78",
               "M79",
               "M80",
               "M81",
+              "M82",
+              "M83",
+              "M84",
               "M85",
               "M88",
               "M92",
@@ -89422,7 +89456,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 5354.0,
-            "avg": 555.6862
+            "avg": 582.8667
           },
           "Firma Firma DA 04-CV": {
             "valor": 1.0,
@@ -89480,8 +89514,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               177.5,
               3289.5,
               4.5,
-              0.0,
-              0.0,
+              1619.1,
+              183.3,
+              140.7,
+              1943.1,
               4.0,
               0.0,
               0.0,
@@ -89520,6 +89556,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M71",
               "M74",
               "M78",
+              "M83",
+              "M84",
               "M85",
               "M88",
               "M92",
@@ -89532,10 +89570,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 5174.0,
-            "avg": 934.3711
+            "avg": 986.1008
           },
           "Columna 12": {
-            "valor": 0.0,
+            "valor": 48.6,
             "hist": [
               39.4,
               1.6,
@@ -89562,11 +89600,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               4.5,
               2.5,
               47.8,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0
+              38.6,
+              2.4,
+              4.4,
+              3.4,
+              48.6
             ],
             "labels": [
               "M8",
@@ -89600,9 +89638,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M84",
               "M85"
             ],
-            "min": 0.0,
+            "min": 1.6,
             "max": 51.1,
-            "avg": 16.2967
+            "avg": 19.5433
           },
           "Columna 13": {
             "valor": 22.0,
@@ -89644,6 +89682,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               100.0,
               105.0,
               23.0,
+              79.2,
+              4.9,
+              9.0,
+              6.9,
+              100.0,
               106.0,
               23.0,
               22.0
@@ -89686,13 +89729,18 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M71",
               "M72",
               "M74",
+              "M78",
+              "M82",
+              "M83",
+              "M84",
+              "M85",
               "M86",
               "M88",
               "M102"
             ],
             "min": 3.4,
             "max": 106.0,
-            "avg": 47.6025
+            "avg": 46.7578
           }
         },
         "latestDate": ""
@@ -90351,8 +90399,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               3064.0,
               -49.1,
               -1.63,
-              0.0,
-              0.0,
+              1759.8,
+              1759.8,
+              100.0,
               0.0,
               0.0
             ],
@@ -90367,12 +90416,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M65",
               "M99",
               "M101",
+              "M102",
               "M132",
               "M134"
             ],
             "min": -2615.6,
             "max": 4435.0,
-            "avg": 793.6008
+            "avg": 1010.9854
           },
           "DA 04-CV": {
             "valor": 65.0,
@@ -90478,6 +90528,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               2262026.0,
               180526.0,
               31.0,
+              24062026.0,
               1822026.0
             ],
             "labels": [
@@ -90488,11 +90539,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M38",
               "M39",
               "17:00",
+              "M74",
               "M111"
             ],
             "min": 2.0,
-            "max": 15052026.0,
-            "avg": 2647341.625
+            "max": 24062026.0,
+            "avg": 5026751.0
           },
           "RC.PD.09 No. Revisión: 02 Vigente a partir del 05/01/26 Org": {
             "valor": 0.0,
@@ -90515,8 +90567,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               9.0,
               0.02,
               50126.0,
-              0.0,
-              0.0,
+              183.3,
+              183.3,
+              100.0,
               9.0,
               0.02,
               50126.0,
@@ -90543,6 +90596,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M66",
               "M67",
               "M68",
+              "M99",
               "M101",
               "M102",
               "M103",
@@ -90554,7 +90608,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": -154.2,
             "max": 50126.0,
-            "avg": 5822.5242
+            "avg": 5624.1567
           },
           "75 °C 75 - 80 °C FT": {
             "valor": 0.0,
@@ -90569,10 +90623,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               68.1,
               2.05,
               75.0,
+              1943.1,
               0.0,
-              0.0,
-              0.0,
-              0.0,
+              1943.1,
+              100.0,
               75.0,
               0.0,
               0.0,
@@ -90602,7 +90656,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": -2769.8,
             "max": 4777.0,
-            "avg": 564.8242
+            "avg": 774.6242
           }
         },
         "latestDate": ""
@@ -91757,7 +91811,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           333.9231,
           0.1,
           6000.3333,
-          882.4583,
+          817.0,
           19.6667
         ],
         "labels": [
@@ -91769,7 +91823,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 0.1,
         "max": 6000.3333,
-        "avg": 1447.2963
+        "avg": 1434.2046
       },
       "Columna 7": {
         "valor": -27.0,
@@ -91865,7 +91919,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           23.3333,
           5181.9,
           5.2,
-          47.6025,
+          46.7578,
           -21.0
         ],
         "labels": [
@@ -91879,7 +91933,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -21.0,
         "max": 5181.9,
-        "avg": 853.8112
+        "avg": 853.6906
       },
       "RC.PD.01 No. Revisión: 01 Vigente a partir del 01-04-24 Firma: _________________ Firma: _________________": {
         "valor": 42.5556,
@@ -91923,8 +91977,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           14376.75,
           5142.8571,
           -1.8182,
-          555.6862,
-          793.6008,
+          582.8667,
+          1010.9854,
           -25.5,
           1109.0
         ],
@@ -91939,7 +91993,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -25.5,
         "max": 14376.75,
-        "avg": 3135.7966
+        "avg": 3170.7344
       },
       "Columna 17": {
         "valor": 0.0,
@@ -91967,7 +92021,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           2.0,
           391.1538,
           967.2,
-          470050.0889,
+          472285.76,
           103.0,
           102.2727,
           103.0
@@ -91982,8 +92036,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.12"
         ],
         "min": 2.0,
-        "max": 470050.0889,
-        "avg": 67388.3879
+        "max": 472285.76,
+        "avg": 67707.7695
       },
       "REGISTRO PRE - LIMPIEZA Y CLASIFICADO": {
         "valor": 617.1429,
@@ -92024,7 +92078,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           8850.0,
           14.0,
           6.04,
-          16.2967,
+          19.5433,
           -22.5,
           239.0
         ],
@@ -92039,7 +92093,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -22.5,
         "max": 8850.0,
-        "avg": 1302.4529
+        "avg": 1302.9167
       },
       "Columna 14": {
         "valor": -6.25,
@@ -92842,40 +92896,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "CONV.10": {
         "valor": 6254.6667,
         "hist": [
-          58.3333,
+          62.7778,
           6254.6667
         ],
         "labels": [
           "RC.PD.08",
           "RC.PD.10"
         ],
-        "min": 58.3333,
+        "min": 62.7778,
         "max": 6254.6667,
-        "avg": 3156.5
+        "avg": 3158.7222
       },
       "REGISTRO RENDIMIENTO DE ALMEDRA PELADA - CLASIFICADA (Tipo y Calidad) - RECORTADA": {
-        "valor": 78.878,
+        "valor": 86.8293,
         "hist": [
-          78.878
+          86.8293
         ],
         "labels": [
           "RC.PD.08"
         ],
-        "min": 78.878,
-        "max": 78.878,
-        "avg": 78.878
+        "min": 86.8293,
+        "max": 86.8293,
+        "avg": 86.8293
       },
       "No. Lote Proveedor": {
-        "valor": 1252.7818,
+        "valor": 1118.8108,
         "hist": [
-          1252.7818
+          1118.8108
         ],
         "labels": [
           "RC.PD.08"
         ],
-        "min": 1252.7818,
-        "max": 1252.7818,
-        "avg": 1252.7818
+        "min": 1118.8108,
+        "max": 1118.8108,
+        "avg": 1118.8108
       },
       "Firma Firma DA 04-CV": {
         "valor": 1.0,
@@ -92890,16 +92944,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 1.0
       },
       "RC.PD.08 No. Revisión: 02 Vigente a partir del 01-04-24": {
-        "valor": 934.3711,
+        "valor": 986.1008,
         "hist": [
-          934.3711
+          986.1008
         ],
         "labels": [
           "RC.PD.08"
         ],
-        "min": 934.3711,
-        "max": 934.3711,
-        "avg": 934.3711
+        "min": 986.1008,
+        "max": 986.1008,
+        "avg": 986.1008
       },
       "BENEFICIADORA Responsable de control dìa Responsable de control noche Responsable de Seguimiento: Lote de Proveedor": {
         "valor": 12823.6842,
@@ -92986,40 +93040,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 60.7
       },
       "Límite crítico: Límite Operacional:": {
-        "valor": 2647341.625,
+        "valor": 5026751.0,
         "hist": [
-          2647341.625
+          5026751.0
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 2647341.625,
-        "max": 2647341.625,
-        "avg": 2647341.625
+        "min": 5026751.0,
+        "max": 5026751.0,
+        "avg": 5026751.0
       },
       "RC.PD.09 No. Revisión: 02 Vigente a partir del 05/01/26 Org": {
-        "valor": 5822.5242,
+        "valor": 5624.1567,
         "hist": [
-          5822.5242
+          5624.1567
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 5822.5242,
-        "max": 5822.5242,
-        "avg": 5822.5242
+        "min": 5624.1567,
+        "max": 5624.1567,
+        "avg": 5624.1567
       },
       "75 °C 75 - 80 °C FT": {
-        "valor": 564.8242,
+        "valor": 774.6242,
         "hist": [
-          564.8242
+          774.6242
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 564.8242,
-        "max": 564.8242,
-        "avg": 564.8242
+        "min": 774.6242,
+        "max": 774.6242,
+        "avg": 774.6242
       },
       "BENEFICIADORA Responsable de Control : BISMARK FORERO SAUCEDO Responsable de Seguimiento : ELMO FELIPE ESPINOZA TRUJILLO No. Lote Trazabilidad": {
         "valor": 16452026.0,
