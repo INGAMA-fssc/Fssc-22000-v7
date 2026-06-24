@@ -6164,10 +6164,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 6,
       "controles": {
         "% Chias": {
-          "valor": 5.85,
+          "valor": 5.74,
           "hist": [
             5.68,
-            7.55,
+            6.85,
             6.28,
             3.67,
             5.6,
@@ -6175,21 +6175,21 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Dannadas": {
-          "valor": 8.1,
+          "valor": 8.11,
           "hist": [
             6.25,
             5.92,
             8.62,
             7.02,
-            10.35,
+            10.4,
             10.43
           ]
         },
         "% Severamente Dannadas": {
-          "valor": 5.85,
+          "valor": 5.74,
           "hist": [
             5.68,
-            7.55,
+            6.85,
             6.28,
             3.67,
             5.6,
@@ -7559,36 +7559,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 7,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 6.1,
+          "valor": 6.0,
           "hist": [
             5.65,
-            6.14,
-            6.14,
-            6.27,
+            5.57,
+            6.0,
+            6.3,
             6.16,
             6.16,
             6.16
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 5.06,
+          "valor": 5.02,
           "hist": [
             4.87,
-            5.02,
-            5.0,
-            5.1,
+            4.94,
+            4.76,
+            5.12,
             5.15,
             5.15,
             5.15
           ]
         },
         "% Primera Banadera": {
-          "valor": 81.26,
+          "valor": 81.45,
           "hist": [
             81.96,
-            81.34,
-            81.16,
-            81.1,
+            82.04,
+            81.91,
+            81.0,
             81.09,
             81.09,
             81.09
