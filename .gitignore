@@ -39,3 +39,7 @@ PPRo/err.txt
 # Bases de datos
 *.db
 !ingama.db
+
+# Temp scratch scripts
+scratch/
+

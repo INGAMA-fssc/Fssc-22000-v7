@@ -265,23 +265,26 @@ def parse_rc_cc_02(rows):
 
 def parse_rc_cc_01(rows):
     ombligo = []
+    ombligo_labels = []
     podrida = []
-    labels = []
+    podrida_labels = []
     for row in rows:
         if len(row) < 32:
             continue
+        date_str = str(row[29] or '').strip()
+        if not DATE_PATTERN.search(date_str):
+            continue
         v_ombligo = to_float(row[30])
         v_podrida = to_float(row[31])
-        label = str(row[29] or row[1] or f'M{len(labels) + 1}').strip()
         if v_ombligo is not None:
             ombligo.append(v_ombligo)
-            if len(labels) < len(ombligo):
-                labels.append(label)
+            ombligo_labels.append(date_str)
         if v_podrida is not None:
             podrida.append(v_podrida)
+            podrida_labels.append(date_str)
     return {
-        '% Ombligo (Lona)': make_series_payload(ombligo, labels[:len(ombligo)], 'last'),
-        '% Podrida (Lona)': make_series_payload(podrida, labels[:len(podrida)], 'last'),
+        '% Ombligo (Lona)': make_series_payload(ombligo, ombligo_labels, 'mean'),
+        '% Podrida (Lona)': make_series_payload(podrida, podrida_labels, 'mean'),
     }
 
 

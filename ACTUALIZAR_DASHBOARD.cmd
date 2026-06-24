@@ -5,7 +5,7 @@ cd /d "%ROOT%"
 
 echo [1/3] Actualizando Calidad (PPRo)...
 pushd "PPRo"
-"%ROOT%backend\.venv\Scripts\python.exe" "scrape_quality.py" build-dashboard
+"%ROOT%.venv\Scripts\python.exe" "scrape_quality.py" build-dashboard
 if errorlevel 1 (
   popd
   echo ERROR: fallo al actualizar Calidad.
@@ -15,7 +15,7 @@ popd
 
 echo [2/3] Actualizando Produccion...
 pushd "Produccion"
-"%ROOT%backend\.venv\Scripts\python.exe" "scrape_produccion.py"
+"%ROOT%.venv\Scripts\python.exe" "scrape_produccion.py"
 if errorlevel 1 (
   popd
   echo ERROR: fallo al actualizar Produccion.
@@ -24,14 +24,14 @@ if errorlevel 1 (
 popd
 
 echo [3/4] Sincronizando base de datos SQLite (ingama.db)...
-"%ROOT%backend\.venv\Scripts\python.exe" "sync_sqlite.py"
+"%ROOT%.venv\Scripts\python.exe" "sync_sqlite.py"
 if errorlevel 1 (
   echo ERROR: fallo al actualizar base de datos SQLite.
   exit /b 1
 )
 
 echo [4/4] Inyectando datos estaticos en HTML...
-"%ROOT%backend\.venv\Scripts\python.exe" "regen_static_agg.py"
+"%ROOT%.venv\Scripts\python.exe" "regen_static_agg.py"
 if errorlevel 1 (
   echo ERROR: fallo al inyectar datos estaticos.
   exit /b 1
