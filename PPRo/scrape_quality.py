@@ -299,7 +299,7 @@ def parse_rc_cc_011(rows):
             corte.append(val)
             labels.append(str(row[0] or f'M{len(corte)}').strip())
     return {
-        '% Corte Chias': make_series_payload(corte, labels, 'last'),
+        '% Corte Chias': make_series_payload(corte, labels, 'mean'),
     }
 
 

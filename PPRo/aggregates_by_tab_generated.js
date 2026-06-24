@@ -43,7 +43,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 3.0,
+          "valor": 4.5,
           "hist": [
             6.0,
             6.0,
@@ -652,7 +652,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 2.5,
+          "valor": 4.07,
           "hist": [
             6.0,
             5.0,
@@ -1216,7 +1216,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 6.0,
+          "valor": 4.57,
           "hist": [
             3.0,
             4.0,
@@ -1783,7 +1783,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 9.0,
+          "valor": 5.57,
           "hist": [
             6.0,
             4.0,
@@ -2295,7 +2295,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 1.0,
+          "valor": 4.38,
           "hist": [
             4.0,
             6.5,
@@ -2749,7 +2749,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 3.0,
+          "valor": 5.29,
           "hist": [
             4.0,
             4.0,
@@ -3180,7 +3180,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 9.0,
+          "valor": 5.57,
           "hist": [
             6.0,
             4.0,
@@ -3691,7 +3691,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 3.0,
+          "valor": 4.56,
           "hist": [
             6.5,
             5.0,
@@ -4230,7 +4230,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 1.5,
+          "valor": 4.06,
           "hist": [
             5.0,
             5.0,
@@ -4735,7 +4735,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 6.0,
+          "valor": 4.93,
           "hist": [
             4.0,
             5.5,
@@ -5226,7 +5226,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 3.5,
+          "valor": 4.86,
           "hist": [
             5.5,
             5.5,
@@ -5670,7 +5670,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 5.0,
+          "valor": 6.0,
           "hist": [
             7.0,
             6.0,
@@ -6100,7 +6100,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 4.0,
+          "valor": 5.21,
           "hist": [
             5.0,
             4.0,
@@ -6501,7 +6501,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 5.0,
+          "valor": 4.93,
           "hist": [
             4.5,
             6.0,
@@ -6865,10 +6865,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 2,
       "controles": {
         "% Corte Chias": {
-          "valor": 5.75,
+          "valor": 5.5,
           "hist": [
-            5.0,
-            6.5
+            4.86,
+            6.14
           ]
         }
       }
@@ -7165,7 +7165,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte Chias": {
-          "valor": 6.5,
+          "valor": 5.58,
           "hist": [
             6.0,
             5.0,
@@ -7559,39 +7559,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 7,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 5.9,
+          "valor": 5.97,
           "hist": [
             5.65,
             5.57,
             6.0,
             5.93,
-            5.8,
-            6.16,
-            6.16
+            5.75,
+            6.0,
+            6.88
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 4.95,
+          "valor": 4.88,
           "hist": [
             4.87,
             4.94,
             4.76,
             5.01,
-            4.74,
-            5.15,
-            5.15
+            4.68,
+            4.92,
+            4.96
           ]
         },
         "% Primera Banadera": {
-          "valor": 81.82,
+          "valor": 81.86,
           "hist": [
             81.96,
             82.04,
             81.91,
             81.96,
-            82.69,
-            81.09,
-            81.09
+            83.07,
+            81.48,
+            80.61
           ]
         }
       }
