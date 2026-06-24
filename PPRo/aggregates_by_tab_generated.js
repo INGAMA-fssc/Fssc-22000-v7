@@ -7559,9 +7559,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 7,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 6.18,
+          "valor": 6.1,
           "hist": [
-            6.23,
+            5.65,
             6.14,
             6.14,
             6.27,
@@ -7571,9 +7571,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 5.08,
+          "valor": 5.06,
           "hist": [
-            4.96,
+            4.87,
             5.02,
             5.0,
             5.1,
@@ -7583,9 +7583,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Primera Banadera": {
-          "valor": 81.14,
+          "valor": 81.26,
           "hist": [
-            81.12,
+            81.96,
             81.34,
             81.16,
             81.1,
