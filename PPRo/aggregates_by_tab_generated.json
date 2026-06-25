@@ -5318,6 +5318,34 @@
         }
       }
     },
+    "RC.CC.05": {
+      "muestras": 5,
+      "controles": {
+        "% Danadas": {
+          "valor": 1.23,
+          "hist": [
+            1.36,
+            1.26,
+            1.23,
+            1.15,
+            1.13
+          ]
+        },
+        "% Sev. Danadas": {
+          "valor": 0.65,
+          "hist": [
+            0.86,
+            0.5,
+            0.58,
+            0.64,
+            0.69
+          ]
+        },
+        "Mat. Extranos": {
+          "valor": "AUSENTE"
+        }
+      }
+    },
     "RC.CC.06": {
       "muestras": 1,
       "controles": {
@@ -5458,6 +5486,29 @@
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
+        }
+      }
+    },
+    "RC.CC.11": {
+      "muestras": 1,
+      "controles": {
+        "% Podrida Broken N": {
+          "valor": null
+        },
+        "Chias Broken": {
+          "valor": 0.6,
+          "hist": [
+            0.6
+          ]
+        },
+        "Mat. Extranos": {
+          "valor": "AUSENTE"
+        },
+        "Punto Cafe": {
+          "valor": 0.62,
+          "hist": [
+            0.62
+          ]
         }
       }
     },

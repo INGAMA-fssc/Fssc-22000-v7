@@ -76,7 +76,7 @@ def fetch_text(url):
 
 
 def get_tabs(sheet_id):
-    text = fetch_text(f'https://docs.google.com/spreadsheets/d/{sheet_id}/htmlview')
+    text = fetch_text(f'https://docs.google.com/spreadsheets/d/{sheet_id}/htmlview?t={int(time.time())}')
     pattern = re.compile(r'items\.push\(\{name: "([^"]+)", pageUrl: "([^"]+)", gid: "([^"]+)"')
     tabs = []
     for name, page_url, gid in pattern.findall(text):
@@ -90,7 +90,7 @@ def get_tabs(sheet_id):
 
 @lru_cache(maxsize=None)
 def get_table(sheet_id, gid):
-    text = fetch_text(f'https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:html&gid={gid}')
+    text = fetch_text(f'https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:html&gid={gid}&t={int(time.time())}')
     parser = TableParser()
     parser.feed(text)
     return parser.tables[0] if parser.tables else []
