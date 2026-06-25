@@ -5351,7 +5351,7 @@ function renderRegistros(sheets){
         return `<div class="ctrl${cs==='ok'?'':' '+cs}">
           <div class="ctrl-row">
             <span class="ctrl-name" title="${c.name}">${c.name}</span>
-            <span class="ctrl-val ${cs}">${isN?c.valor+c.unidad:c.valor}</span>
+            <span class="ctrl-val ${cs}">${isN?c.valor.toFixed(2)+c.unidad:c.valor}</span>
           </div>
           <div class="ctrl-lim">
             <span>Lím: ${c.op==='min'?'≥':c.op==='max'?'<':''}${c.limite}${typeof c.limite==='number'?c.unidad:''}</span>
@@ -5379,7 +5379,7 @@ function renderAlertBanner(sheets){
       <div class="alert-card-code">${s.codigo}</div>
       <div style="font-family:var(--serif);font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px">${s.nombre}</div>
       ${s.controles.filter(fuera).map(c=>`<div style="font-family:var(--mono);font-size:10px;padding:4px 0;border-bottom:1px solid var(--fail-bg);color:var(--fail)">
-        ${c.name}: <strong>${c.valor}${c.unidad}</strong> (lím ${c.op==='max'?'<':'≥'}${c.limite}${typeof c.limite==='number'?c.unidad:''})
+        ${c.name}: <strong>${(typeof c.valor==='number')?c.valor.toFixed(2):c.valor}${c.unidad}</strong> (lím ${c.op==='max'?'<':'≥'}${c.limite}${typeof c.limite==='number'?c.unidad:''})
       </div>`).join('')}
     </div>`).join('')}
     </div>
