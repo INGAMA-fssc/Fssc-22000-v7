@@ -655,12 +655,66 @@ def pll_number(tab_name):
     return int(match.group(1))
 
 
+LOT_MAPPING = {}
+
+def populate_lot_mapping():
+    global LOT_MAPPING
+    # 1. Cargar desde lote_info_pd02.json si existe en la raíz
+    try:
+        root_dir = Path(__file__).parent.parent
+        lote_json_path = root_dir / 'lote_info_pd02.json'
+        if lote_json_path.exists():
+            data = json.loads(lote_json_path.read_text(encoding='utf-8'))
+            for k, v in data.items():
+                prov = v.get('lote_proveedor')
+                traz = v.get('lote_trazabilidad')
+                if prov and traz:
+                    norm_traz = re.sub(r'[^A-Z0-9]', '', str(traz).upper())
+                    if norm_traz:
+                        LOT_MAPPING[norm_traz] = prov
+    except Exception as e:
+        print(f"[WARN] Error loading lote_info_pd02.json in pre-pass: {e}")
+
+    # 2. Escanear registros conocidos con pestañas con nombres reales para registrar mapeos en caliente
+    named_codes = ['RC.CC.06']
+    for code in named_codes:
+        sheet_id = SHEETS[code]
+        try:
+            tabs = get_tabs(sheet_id)
+            for tab in tabs:
+                direct = canonical_tab_name(tab['name'])
+                if direct:
+                    rows = get_table(sheet_id, tab['gid'])
+                    for row in rows[:15]:
+                        for cell in row:
+                            s = str(cell).strip().upper()
+                            # Buscar código de trazabilidad tipo ORG. XX o CONV. XX
+                            m = re.search(r'\b(ORG|CONV)\.?\s*0*(\d+)\b', s)
+                            if m:
+                                traz_code = f"{m.group(1)} {int(m.group(2)):02d}"
+                                norm_traz = re.sub(r'[^A-Z0-9]', '', traz_code.upper())
+                                if norm_traz:
+                                    LOT_MAPPING[norm_traz] = direct
+        except Exception as e:
+            print(f"[WARN] Error in pre-pass for {code}: {e}")
+
+
 def _lot_from_rows(rows):
     """Escanea las primeras 15 filas del tab buscando un identificador de lote en los datos.
     Retorna el nombre canónico del lote o None si no se encuentra."""
     for row in rows[:15]:
         for cell in row:
             s = str(cell).strip().upper()
+            
+            # A. Intento de mapeo dinámico usando LOT_MAPPING pre-cargado
+            m = re.search(r'\b(ORG|CONV)\.?\s*0*(\d+)\b', s)
+            if m:
+                traz_code = f"{m.group(1)} {int(m.group(2)):02d}"
+                norm_traz = re.sub(r'[^A-Z0-9]', '', traz_code.upper())
+                if norm_traz in LOT_MAPPING:
+                    return LOT_MAPPING[norm_traz]
+            
+            # B. Mapeos fijos (compatibilidad hacia atrás y fallbacks de seguridad)
             if 'ORG. 01' in s or 'ORG.01' in s: return 'AA 01-26'
             if 'ORG. 02' in s or 'ORG.02' in s: return 'AA 02-26'
             if 'ORG. 03' in s or 'ORG.03' in s: return 'BSI 01-26'
@@ -685,12 +739,27 @@ def _lot_from_rows(rows):
             if 'CONV. 08' in s or 'CONV.08' in s: return 'RE 01-CV'
             if 'CONV. 09' in s or 'CONV.09' in s: return 'FV 02-CV'
             if 'CONV. 11' in s or 'CONV.11' in s: return 'RG 05-CV'
+            if 'CONV. 10' in s or 'CONV.10' in s: return 'DA 03-CV'
+            if 'DA 03-CV' in s or 'DA.03-CV' in s: return 'DA 03-CV'
     return None
 
 
 def canonical_tab_name(tab_name):
     name = normalize_text(tab_name)
     compact = re.sub(r'[^A-Z0-9]', '', str(tab_name or '').upper())
+    
+    # A. Expresión regular dinámica para cualquier lote estándar (RG, BSI, DA, AA, FV, RE) + número + (CV o 26)
+    match = re.search(r'\b(RG|BSI|DA|AA|FV|RE)\s*0*(\d+)\s*(?:-| )?\s*(CV|26)\b', name)
+    if match:
+        prov = match.group(1)
+        num = int(match.group(2))
+        suffix = match.group(3)
+        if suffix == '26':
+            return f"{prov} {num:02d}-26"
+        else:
+            return f"{prov} {num:02d}-CV"
+
+    # B. Mapeos estáticos heredados (para soporte de nombres raros o sin sufijo CV/26)
     if re.search(r'\bRG\s*01\s*CV\b', name) or 'RG01CV' in compact:
         return 'RG 01-CV'
     if re.search(r'\bRG\s*02\s*CV\b', name) or 'RG02CV' in compact:
@@ -749,6 +818,7 @@ REFERENCE_TAB_ORDER = [
     'BSI 04-26',
     'BSI 05-26',
     'RG 05-CV',
+    'DA 03-CV',
 ]
 
 
@@ -794,7 +864,8 @@ def group_name(code, tab_name, tab_index=0, rows=None):
     if number <= 80:        return 'BSI 04-26'
     if number <= 86:        return 'BSI 05-26'
     if number <= 92:        return 'RG 05-CV'
-    if number <= 97:        return 'FV 02-CV'
+    if number <= 99:        return 'FV 02-CV'
+    if number <= 120:       return 'DA 03-CV'
     return None  # Rangos desconocidos sin identificador: omitir
 
 
@@ -919,6 +990,7 @@ def collect_dashboard_metadata(codes):
 
 
 def build_all():
+    populate_lot_mapping()
     aggregate_codes = [
         'RC.CC.01',
         'RC.CC.1.1',
