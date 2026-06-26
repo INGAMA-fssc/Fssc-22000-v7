@@ -168,5 +168,15 @@ window.LOTE_INFO_PD02 = {
     "cp_min": "000124",
     "cp_max": "000129",
     "exportado": "400 MED -  MID 400"
+  },
+  "DA 04-CV": {
+    "lote_proveedor": "DA 04-CV",
+    "lote_trazabilidad": "CONV.10",
+    "recepcion_mp": 57507.0,
+    "recepciones_count": 7,
+    "cajas_recepcion": 2501,
+    "cp_min": "000096",
+    "cp_max": "000102",
+    "exportado": null
   }
 };
