@@ -96,6 +96,19 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.6
           ]
         },
+        "% Podrida": {
+          "valor": 2.16,
+          "hist": [
+            2.71,
+            2.48,
+            2.28,
+            2.03,
+            1.94,
+            1.63,
+            2.58,
+            1.59
+          ]
+        },
         "% Primera Banadera": {
           "valor": 84.36,
           "hist": [
@@ -727,6 +740,17 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.18
           ]
         },
+        "% Podrida": {
+          "valor": 1.46,
+          "hist": [
+            1.16,
+            1.45,
+            1.52,
+            1.63,
+            1.46,
+            1.56
+          ]
+        },
         "% Primera Banadera": {
           "valor": 88.95,
           "hist": [
@@ -1311,6 +1335,18 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.12,
             4.96,
             5.15
+          ]
+        },
+        "% Podrida": {
+          "valor": 1.61,
+          "hist": [
+            1.68,
+            1.63,
+            1.6,
+            1.6,
+            1.6,
+            1.55,
+            1.61
           ]
         },
         "% Primera Banadera": {
@@ -1900,6 +1936,18 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.8
           ]
         },
+        "% Podrida": {
+          "valor": 1.64,
+          "hist": [
+            1.51,
+            1.67,
+            1.72,
+            1.58,
+            1.62,
+            1.71,
+            1.66
+          ]
+        },
         "% Primera Banadera": {
           "valor": 88.54,
           "hist": [
@@ -2432,6 +2480,17 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.87
           ]
         },
+        "% Podrida": {
+          "valor": 1.98,
+          "hist": [
+            1.87,
+            2.03,
+            1.53,
+            2.0,
+            2.23,
+            2.23
+          ]
+        },
         "% Primera Banadera": {
           "valor": 86.83,
           "hist": [
@@ -2904,6 +2963,17 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.02
           ]
         },
+        "% Podrida": {
+          "valor": 1.6,
+          "hist": [
+            2.15,
+            1.49,
+            1.51,
+            1.53,
+            1.37,
+            1.54
+          ]
+        },
         "% Primera Banadera": {
           "valor": 88.16,
           "hist": [
@@ -3359,6 +3429,17 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.03,
             4.98,
             5.01
+          ]
+        },
+        "% Podrida": {
+          "valor": 1.53,
+          "hist": [
+            1.56,
+            1.52,
+            1.51,
+            1.46,
+            1.57,
+            1.55
           ]
         },
         "% Primera Banadera": {
@@ -3930,6 +4011,16 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.02
           ]
         },
+        "% Podrida": {
+          "valor": 1.95,
+          "hist": [
+            1.45,
+            2.01,
+            3.21,
+            1.47,
+            1.59
+          ]
+        },
         "% Primera Banadera": {
           "valor": 86.71,
           "hist": [
@@ -4481,6 +4572,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.6
           ]
         },
+        "% Podrida": {
+          "valor": 1.84,
+          "hist": [
+            1.77,
+            1.71,
+            1.59,
+            2.27
+          ]
+        },
         "% Primera Banadera": {
           "valor": 85.78,
           "hist": [
@@ -4974,6 +5074,16 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.09
           ]
         },
+        "% Podrida": {
+          "valor": 1.97,
+          "hist": [
+            1.84,
+            2.03,
+            2.14,
+            1.82,
+            2.03
+          ]
+        },
         "% Primera Banadera": {
           "valor": 84.74,
           "hist": [
@@ -5463,6 +5573,16 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.97,
             4.39,
             4.43
+          ]
+        },
+        "% Podrida": {
+          "valor": 2.36,
+          "hist": [
+            2.62,
+            2.01,
+            2.13,
+            2.8,
+            2.22
           ]
         },
         "% Primera Banadera": {
@@ -5960,6 +6080,16 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.76
           ]
         },
+        "% Podrida": {
+          "valor": 2.74,
+          "hist": [
+            2.27,
+            2.27,
+            2.26,
+            3.26,
+            3.66
+          ]
+        },
         "% Primera Banadera": {
           "valor": 83.26,
           "hist": [
@@ -6008,20 +6138,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.05": {
-      "muestras": 2,
+      "muestras": 5,
       "controles": {
         "% Danadas": {
-          "valor": 1.34,
+          "valor": 1.31,
           "hist": [
             1.39,
-            1.29
+            1.29,
+            1.24,
+            1.03,
+            1.58
           ]
         },
         "% Sev. Danadas": {
-          "valor": 0.57,
+          "valor": 0.61,
           "hist": [
             0.58,
-            0.56
+            0.56,
+            0.53,
+            0.58,
+            0.78
           ]
         },
         "Mat. Extranos": {
@@ -6155,6 +6291,29 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
+        }
+      }
+    },
+    "RC.CC.11": {
+      "muestras": 1,
+      "controles": {
+        "% Podrida Broken N": {
+          "valor": null
+        },
+        "Chias Broken": {
+          "valor": 0.6,
+          "hist": [
+            0.6
+          ]
+        },
+        "Mat. Extranos": {
+          "valor": "AUSENTE"
+        },
+        "Punto Cafe": {
+          "valor": 0.6,
+          "hist": [
+            0.6
+          ]
         }
       }
     },
@@ -6412,6 +6571,17 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.04,
             4.85,
             5.03
+          ]
+        },
+        "% Podrida": {
+          "valor": 3.04,
+          "hist": [
+            4.55,
+            2.64,
+            2.99,
+            3.04,
+            2.0,
+            3.0
           ]
         },
         "% Primera Banadera": {
@@ -6809,6 +6979,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.07,
             4.87,
             4.89
+          ]
+        },
+        "% Podrida": {
+          "valor": 3.21,
+          "hist": [
+            2.8,
+            3.95,
+            3.7,
+            2.39
           ]
         },
         "% Primera Banadera": {
@@ -7919,6 +8098,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.15
           ]
         },
+        "% Podrida": {
+          "valor": 3.45,
+          "hist": [
+            4.59,
+            2.56,
+            3.56,
+            4.44,
+            3.65,
+            3.12,
+            3.09,
+            3.24,
+            3.59,
+            3.72,
+            3.2,
+            3.49,
+            3.1,
+            3.36,
+            3.36,
+            3.36,
+            3.36,
+            3.36,
+            3.36
+          ]
+        },
         "% Primera Banadera": {
           "valor": 81.84,
           "hist": [
@@ -8050,7 +8253,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 7,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 5.99,
+          "valor": 5.98,
           "hist": [
             5.65,
             5.57,
@@ -8058,7 +8261,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.93,
             5.75,
             6.0,
-            7.0
+            6.99
           ]
         },
         "% Pedazos Lona 1": {
@@ -8070,11 +8273,23 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.02,
             4.68,
             4.92,
-            4.91
+            4.9
+          ]
+        },
+        "% Podrida": {
+          "valor": 3.64,
+          "hist": [
+            3.67,
+            3.47,
+            3.54,
+            3.57,
+            3.33,
+            4.25,
+            3.62
           ]
         },
         "% Primera Banadera": {
-          "valor": 81.83,
+          "valor": 81.84,
           "hist": [
             81.96,
             82.04,
@@ -8082,7 +8297,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             81.96,
             83.07,
             81.48,
-            80.4
+            80.45
           ]
         }
       }

@@ -251,6 +251,7 @@ def parse_rc_cc_02(rows):
     primera = []
     pedazos = []
     chias = []
+    podrida = []
     for row in rows:
         if len(row) < 4:
             continue
@@ -264,10 +265,13 @@ def parse_rc_cc_02(rows):
             pedazos.append(value)
         elif label in {'CHIAS', 'CHIA'}:
             chias.append(value)
+        elif label == 'PODRIDA':
+            podrida.append(value)
     return {
         '% Primera Banadera': mean(primera),
         '% Pedazos Lona 1': mean(pedazos),
         '% Chias Lona 1': mean(chias),
+        '% Podrida': mean(podrida),
     }
 
 
