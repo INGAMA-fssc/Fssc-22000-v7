@@ -15,9 +15,10 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
 try:
-    from Produccion.scrape_produccion import build_all as build_produccion_all
+    from Produccion.scrape_produccion import build_all as build_produccion_all, build_lote_info_pd02
 except ImportError:
     build_produccion_all = None
+    build_lote_info_pd02 = None
 
 try:
     from PPRo.scrape_quality import build_all as build_calidad_all
@@ -101,6 +102,11 @@ def sync_produccion_background():
         print("[SYNC] Sincronizando Produccion (RC.PD) desde Google Sheets...")
         data = build_produccion_all()
         _upsert_module(db, "produccion", data)
+        
+        if build_lote_info_pd02:
+            print("[SYNC] Sincronizando Lote Info PD02...")
+            lote_data = build_lote_info_pd02()
+            _upsert_module(db, "lote_info_pd02", lote_data)
     except Exception as e:
         print(f"[ERROR] Error sincronizando produccion: {e}")
     finally:
@@ -191,4 +197,19 @@ def get_produccion_data(db: Session = Depends(get_db)):
     record = db.query(models.DashboardData).filter(models.DashboardData.module_name == "produccion").first()
     if not record or not record.json_payload:
         return {"error": "No hay datos de producción disponibles aún. Sincronización en progreso..."}
+    return json.loads(record.json_payload)
+
+
+@app.get("/api/data/lote_info")
+def get_lote_info_data(db: Session = Depends(get_db)):
+    record = db.query(models.DashboardData).filter(models.DashboardData.module_name == "lote_info_pd02").first()
+    if not record or not record.json_payload:
+        try:
+            local_path = os.path.join(PROJECT_ROOT, "Produccion", "lote_info_pd02.json")
+            if os.path.exists(local_path):
+                with open(local_path, "r", encoding="utf-8") as f:
+                    return json.load(f)
+        except Exception:
+            pass
+        return {"error": "No hay datos de información de lotes disponibles aún."}
     return json.loads(record.json_payload)

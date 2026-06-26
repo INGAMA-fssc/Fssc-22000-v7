@@ -71,13 +71,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 8,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 1.98,
+          "valor": 1.99,
           "hist": [
             1.71,
             1.88,
             1.68,
             2.14,
-            2.02,
+            2.03,
             2.2,
             2.48,
             1.76
@@ -87,10 +87,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 5.21,
           "hist": [
             4.85,
-            5.67,
+            5.68,
             4.56,
             4.55,
-            5.62,
+            5.63,
             5.36,
             5.44,
             5.6
@@ -99,7 +99,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Primera Banadera": {
           "valor": 84.36,
           "hist": [
-            84.47,
+            84.48,
             83.04,
             80.98,
             84.03,
@@ -108,6 +108,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             83.94,
             86.19
           ]
+        }
+      }
+    },
+    "RC.CC.2.1": {
+      "muestras": 1,
+      "controles": {
+        "% Corte Chias": {
+          "valor": null
         }
       }
     },
@@ -122,7 +130,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.53,
             5.53,
             3.48,
-            4.47,
+            4.48,
             4.65,
             6.15
           ]
@@ -130,9 +138,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Dannadas": {
           "valor": 8.36,
           "hist": [
-            5.72,
+            5.73,
             15.48,
-            7.17,
+            7.18,
             9.35,
             6.95,
             8.9,
@@ -141,14 +149,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Severamente Dannadas": {
-          "valor": 6.65,
+          "valor": 6.66,
           "hist": [
             6.85,
             15.0,
             6.6,
             6.03,
             3.48,
-            4.47,
+            4.48,
             4.65,
             6.15
           ]
@@ -172,16 +180,16 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Sev. Danadas": {
-          "valor": 0.97,
+          "valor": 0.98,
           "hist": [
             1.02,
             0.98,
-            0.97,
+            0.98,
             0.85,
             1.14,
             1.04,
             0.84,
-            0.94
+            0.95
           ]
         },
         "Mat. Extranos": {
@@ -289,13 +297,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 216.0,
           "hist": [
-            216
+            216.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 676.0,
           "hist": [
-            676
+            676.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -307,7 +315,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 23.0,
           "hist": [
-            23
+            23.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -327,7 +335,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 8.0,
           "hist": [
-            8
+            8.0
           ]
         },
         "Pernos 2cm": {
@@ -367,6 +375,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             2000.0
           ]
+        }
+      }
+    },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
         }
       }
     },
@@ -689,7 +717,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 4.73,
+          "valor": 4.74,
           "hist": [
             3.76,
             4.46,
@@ -704,7 +732,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             91.84,
             89.04,
-            88.45,
+            88.46,
             88.09,
             88.44,
             87.85
@@ -718,7 +746,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Chias": {
           "valor": 4.16,
           "hist": [
-            4.62,
+            4.63,
             2.88,
             2.2,
             5.9,
@@ -727,12 +755,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Dannadas": {
-          "valor": 6.33,
+          "valor": 6.34,
           "hist": [
             4.7,
             2.83,
             6.35,
-            7.47,
+            7.48,
             9.38,
             7.28
           ]
@@ -740,9 +768,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Severamente Dannadas": {
           "valor": 4.39,
           "hist": [
-            4.62,
+            4.63,
             2.88,
-            2.42,
+            2.43,
             6.35,
             7.6,
             2.45
@@ -854,13 +882,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 284.0,
           "hist": [
-            284
+            284.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 513.0,
           "hist": [
-            513
+            513.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -872,7 +900,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 18.0,
           "hist": [
-            18
+            18.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -892,7 +920,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -938,18 +966,38 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": null
+        },
+        "Contenedor Aceptado": {
+          "valor": null
+        },
+        "Prueba de Luz": {
+          "valor": null
+        },
+        "Puertas Int. y Ext.": {
+          "valor": null
+        },
+        "Tren de Rodaje": {
+          "valor": null
+        }
+      }
+    },
     "RC.CC.11": {
       "muestras": 6,
       "controles": {
         "% Podrida Broken N": {
-          "valor": 0.15,
+          "valor": 0.16,
           "hist": [
             0.33,
             0.15,
             0.1,
             0.05,
             0.12,
-            0.17
+            0.18
           ]
         },
         "Chias Broken": {
@@ -1196,7 +1244,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Podrida (Lona)": {
-          "valor": 2.34,
+          "valor": 2.35,
           "hist": [
             2.21,
             2.53,
@@ -1242,10 +1290,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 7,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 2.06,
+          "valor": 2.07,
           "hist": [
             1.93,
-            2.04,
+            2.05,
             2.02,
             2.18,
             2.17,
@@ -1258,7 +1306,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             5.19,
             5.18,
-            5.25,
+            5.26,
             5.03,
             5.12,
             4.96,
@@ -1285,16 +1333,16 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Chias": {
           "valor": 6.73,
           "hist": [
-            6.42,
+            6.43,
             8.03,
-            3.82,
+            3.83,
             5.5,
             10.18,
             7.95,
             8.13,
             10.2,
-            5.62,
-            5.67,
+            5.63,
+            5.68,
             7.1,
             4.6,
             4.25
@@ -1312,25 +1360,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             8.4,
             11.45,
             5.35,
-            7.12,
-            7.47,
+            7.13,
+            7.48,
             5.5,
-            5.12
+            5.13
           ]
         },
         "% Severamente Dannadas": {
-          "valor": 7.02,
+          "valor": 7.03,
           "hist": [
             6.85,
             8.03,
-            3.82,
+            3.83,
             6.83,
             12.18,
             7.95,
             8.13,
             10.2,
-            5.62,
-            5.67,
+            5.63,
+            5.68,
             7.1,
             4.6,
             4.33
@@ -1440,13 +1488,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 301.0,
           "hist": [
-            301
+            301.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 522.0,
           "hist": [
-            522
+            522.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -1458,7 +1506,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 20.0,
           "hist": [
-            20
+            20.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -1478,7 +1526,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 7.0,
           "hist": [
-            7
+            7.0
           ]
         },
         "Pernos 2cm": {
@@ -1515,6 +1563,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Total Bacterias": {
           "valor": null
+        }
+      }
+    },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
         }
       }
     },
@@ -1748,7 +1816,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Ombligo (Lona)": {
-          "valor": 1.55,
+          "valor": 1.56,
           "hist": [
             1.56,
             1.67,
@@ -1826,7 +1894,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.67,
             4.93,
             5.64,
-            4.8,
+            4.81,
             5.03,
             4.91,
             4.8
@@ -1853,7 +1921,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 5.89,
           "hist": [
             5.1,
-            5.17,
+            5.18,
             3.85,
             5.88,
             8.28,
@@ -1864,7 +1932,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Dannadas": {
           "valor": 7.31,
           "hist": [
-            8.32,
+            8.33,
             5.93,
             3.38,
             7.08,
@@ -1877,7 +1945,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 5.89,
           "hist": [
             5.1,
-            5.17,
+            5.18,
             3.85,
             5.88,
             8.28,
@@ -1993,13 +2061,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 301.0,
           "hist": [
-            301
+            301.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 637.0,
           "hist": [
-            637
+            637.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -2011,7 +2079,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 21.0,
           "hist": [
-            21
+            21.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -2031,7 +2099,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 8.0,
           "hist": [
-            8
+            8.0
           ]
         },
         "Pernos 2cm": {
@@ -2068,6 +2136,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Total Bacterias": {
           "valor": null
+        }
+      }
+    },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
         }
       }
     },
@@ -2431,13 +2519,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 300.0,
           "hist": [
-            300
+            300.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 526.0,
           "hist": [
-            526
+            526.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -2449,7 +2537,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 18.0,
           "hist": [
-            18
+            18.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -2469,7 +2557,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -2509,6 +2597,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": null
+        },
+        "Contenedor Aceptado": {
+          "valor": null
+        },
+        "Prueba de Luz": {
+          "valor": null
+        },
+        "Puertas Int. y Ext.": {
+          "valor": null
+        },
+        "Tren de Rodaje": {
+          "valor": null
+        }
+      }
+    },
     "RC.CC.11": {
       "muestras": 1,
       "controles": {
@@ -2516,9 +2624,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": null
         },
         "Chias Broken": {
-          "valor": 0.24,
+          "valor": 0.25,
           "hist": [
-            0.24
+            0.25
           ]
         },
         "Mat. Extranos": {
@@ -2885,13 +2993,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 300.0,
           "hist": [
-            300
+            300.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 580.0,
           "hist": [
-            580
+            580.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -2903,7 +3011,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 19.0,
           "hist": [
-            19
+            19.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -2923,7 +3031,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -2963,6 +3071,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             2000.0
           ]
+        }
+      }
+    },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
         }
       }
     },
@@ -3022,10 +3150,16 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Humedad Salida Proceso": {
-          "valor": null
+          "valor": 24.0,
+          "hist": [
+            24.0
+          ],
+          "labels": [
+            "2026-02-09"
+          ]
         },
         "Ultima Salida a Proceso": {
-          "valor": "SIN FECHA"
+          "valor": "2026-02-09"
         }
       }
     },
@@ -3217,7 +3351,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 5.0,
+          "valor": 5.01,
           "hist": [
             5.02,
             5.07,
@@ -3231,7 +3365,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 88.87,
           "hist": [
             88.86,
-            88.84,
+            88.85,
             89.03,
             88.97,
             88.68,
@@ -3244,36 +3378,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 6,
       "controles": {
         "% Chias": {
-          "valor": 4.68,
+          "valor": 4.69,
           "hist": [
             5.45,
             8.2,
             2.25,
-            3.12,
+            3.13,
             2.8,
-            6.27
+            6.28
           ]
         },
         "% Dannadas": {
-          "valor": 9.14,
+          "valor": 9.15,
           "hist": [
             11.55,
-            17.12,
+            17.13,
             4.25,
             6.5,
-            7.82,
-            7.62
+            7.83,
+            7.63
           ]
         },
         "% Severamente Dannadas": {
-          "valor": 4.68,
+          "valor": 4.69,
           "hist": [
             5.45,
             8.2,
             2.25,
-            3.12,
+            3.13,
             2.8,
-            6.27
+            6.28
           ]
         }
       }
@@ -3410,13 +3544,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 351.0,
           "hist": [
-            351
+            351.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 495.0,
           "hist": [
-            495
+            495.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -3428,7 +3562,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 18.0,
           "hist": [
-            18
+            18.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -3448,7 +3582,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -3488,6 +3622,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             8000.0
           ]
+        }
+      }
+    },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
         }
       }
     },
@@ -3792,37 +3946,37 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 7,
       "controles": {
         "% Chias": {
-          "valor": 5.88,
+          "valor": 5.89,
           "hist": [
-            14.72,
-            4.17,
-            3.47,
+            14.73,
+            4.18,
+            3.48,
             2.8,
-            6.47,
+            6.48,
             4.03,
             5.5
           ]
         },
         "% Dannadas": {
-          "valor": 7.46,
+          "valor": 7.47,
           "hist": [
-            17.57,
-            7.62,
-            5.22,
-            4.72,
-            8.07,
+            17.58,
+            7.63,
+            5.23,
+            4.73,
+            8.08,
             4.3,
             4.75
           ]
         },
         "% Severamente Dannadas": {
-          "valor": 5.88,
+          "valor": 5.89,
           "hist": [
-            14.72,
-            4.17,
-            3.47,
+            14.73,
+            4.18,
+            3.48,
             2.8,
-            6.47,
+            6.48,
             4.03,
             5.5
           ]
@@ -3949,13 +4103,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 301.0,
           "hist": [
-            301
+            301.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 556.0,
           "hist": [
-            556
+            556.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -3967,7 +4121,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 16.0,
           "hist": [
-            16
+            16.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -3987,7 +4141,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -4027,6 +4181,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             46000.0
           ]
+        }
+      }
+    },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
         }
       }
     },
@@ -4103,7 +4277,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte (max aceptable)": {
-          "valor": 6.12,
+          "valor": 6.13,
           "hist": [
             4.0,
             4.0,
@@ -4290,7 +4464,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 4,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 2.56,
+          "valor": 2.57,
           "hist": [
             2.0,
             2.58,
@@ -4302,7 +4476,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 4.86,
           "hist": [
             4.95,
-            5.0,
+            5.01,
             4.87,
             4.6
           ]
@@ -4312,7 +4486,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             86.25,
             84.74,
-            86.22,
+            86.23,
             85.89
           ]
         }
@@ -4322,11 +4496,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 8,
       "controles": {
         "% Chias": {
-          "valor": 2.77,
+          "valor": 2.78,
           "hist": [
-            1.02,
+            1.03,
             4.15,
-            3.22,
+            3.23,
             2.0,
             2.93,
             2.5,
@@ -4340,7 +4514,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.43,
             4.7,
             5.03,
-            2.12,
+            2.13,
             2.23,
             2.37,
             5.5,
@@ -4350,10 +4524,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Severamente Dannadas": {
           "valor": 3.0,
           "hist": [
-            1.02,
+            1.03,
             5.4,
-            3.22,
-            2.02,
+            3.23,
+            2.03,
             2.97,
             2.7,
             3.77,
@@ -4474,13 +4648,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 291.0,
           "hist": [
-            291
+            291.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 565.0,
           "hist": [
-            565
+            565.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -4492,7 +4666,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 16.0,
           "hist": [
-            16
+            16.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -4512,7 +4686,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -4735,7 +4909,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Podrida (Lona)": {
-          "valor": 2.48,
+          "valor": 2.49,
           "hist": [
             2.76,
             2.54,
@@ -4805,7 +4979,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             83.79,
             83.51,
-            86.67,
+            86.68,
             86.52,
             83.21
           ]
@@ -4842,7 +5016,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.93,
             5.3,
             7.3,
-            4.67
+            4.68
           ]
         }
       }
@@ -4967,13 +5141,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 476.0,
           "hist": [
-            476
+            476.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 468.0,
           "hist": [
-            468
+            468.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -4985,7 +5159,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 19.0,
           "hist": [
-            19
+            19.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -5005,7 +5179,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -5226,7 +5400,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Podrida (Lona)": {
-          "valor": 2.06,
+          "valor": 2.07,
           "hist": [
             2.48,
             2.5,
@@ -5313,7 +5487,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.27,
             6.43,
             6.23,
-            4.17
+            4.18
           ]
         },
         "% Dannadas": {
@@ -5333,7 +5507,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.5,
             6.43,
             6.43,
-            4.22
+            4.23
           ]
         }
       }
@@ -5460,13 +5634,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 226.0,
           "hist": [
-            226
+            226.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 569.0,
           "hist": [
-            569
+            569.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -5478,7 +5652,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 16.0,
           "hist": [
-            16
+            16.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -5498,7 +5672,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -5805,18 +5979,18 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 6.03,
           "hist": [
             4.5,
-            4.12,
+            4.13,
             8.78,
             7.85,
             4.9
           ]
         },
         "% Dannadas": {
-          "valor": 6.42,
+          "valor": 6.43,
           "hist": [
             4.97,
             4.55,
-            9.32,
+            9.33,
             7.78,
             5.5
           ]
@@ -5825,7 +5999,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 6.09,
           "hist": [
             4.57,
-            4.22,
+            4.23,
             8.9,
             7.85,
             4.9
@@ -5834,18 +6008,20 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.05": {
-      "muestras": 1,
+      "muestras": 2,
       "controles": {
         "% Danadas": {
-          "valor": 1.39,
+          "valor": 1.34,
           "hist": [
-            1.39
+            1.39,
+            1.29
           ]
         },
         "% Sev. Danadas": {
-          "valor": 0.58,
+          "valor": 0.57,
           "hist": [
-            0.58
+            0.58,
+            0.56
           ]
         },
         "Mat. Extranos": {
@@ -5933,13 +6109,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 399.0,
           "hist": [
-            399
+            399.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 435.0,
           "hist": [
-            435
+            435.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -5951,7 +6127,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 18.0,
           "hist": [
-            18
+            18.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -5971,7 +6147,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -6220,7 +6396,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 4.46,
           "hist": [
             4.1,
-            4.97,
+            4.98,
             4.05,
             4.6,
             3.74,
@@ -6260,7 +6436,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.68,
             6.85,
             6.28,
-            3.67,
+            3.68,
             5.6,
             6.35
           ]
@@ -6269,9 +6445,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 8.11,
           "hist": [
             6.25,
-            5.92,
-            8.62,
-            7.02,
+            5.93,
+            8.63,
+            7.03,
             10.4,
             10.43
           ]
@@ -6282,7 +6458,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.68,
             6.85,
             6.28,
-            3.67,
+            3.68,
             5.6,
             6.35
           ]
@@ -6371,13 +6547,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 226.0,
           "hist": [
-            226
+            226.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 569.0,
           "hist": [
-            569
+            569.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -6389,7 +6565,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 16.0,
           "hist": [
-            16
+            16.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -6409,7 +6585,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pase Patrones Pre OK": {
           "valor": 6.0,
           "hist": [
-            6
+            6.0
           ]
         },
         "Pernos 2cm": {
@@ -6468,7 +6644,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte (max aceptable)": {
-          "valor": 7.12,
+          "valor": 7.13,
           "hist": [
             9.0,
             9.0,
@@ -6618,12 +6794,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 4,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 4.27,
+          "valor": 4.28,
           "hist": [
             4.59,
             5.02,
             3.88,
-            3.6
+            3.61
           ]
         },
         "% Pedazos Lona 1": {
@@ -6636,12 +6812,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Primera Banadera": {
-          "valor": 83.3,
+          "valor": 83.31,
           "hist": [
             83.49,
             82.13,
             82.91,
-            84.69
+            84.7
           ]
         }
       }
@@ -6655,16 +6831,16 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.78,
             5.38,
             4.38,
-            5.97
+            5.98
           ]
         },
         "% Dannadas": {
-          "valor": 8.64,
+          "valor": 8.65,
           "hist": [
             6.65,
             7.6,
             11.85,
-            8.47
+            8.48
           ]
         },
         "% Severamente Dannadas": {
@@ -6673,7 +6849,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.78,
             5.38,
             4.38,
-            5.97
+            5.98
           ]
         }
       }
@@ -6770,13 +6946,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 301.0,
           "hist": [
-            301
+            301.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 549.0,
           "hist": [
-            549
+            549.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -6788,7 +6964,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 17.0,
           "hist": [
-            17
+            17.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -6985,7 +7161,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": 6.97,
           "hist": [
             6.38,
-            5.57,
+            5.58,
             5.9,
             6.03,
             12.05,
@@ -6995,19 +7171,19 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Dannadas": {
           "valor": 8.53,
           "hist": [
-            5.72,
+            5.73,
             6.15,
             10.45,
             7.3,
-            15.12,
-            6.42
+            15.13,
+            6.43
           ]
         },
         "% Severamente Dannadas": {
           "valor": 6.97,
           "hist": [
             6.38,
-            5.57,
+            5.58,
             5.9,
             6.03,
             12.05,
@@ -7122,13 +7298,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 402.0,
           "hist": [
-            402
+            402.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 465.0,
           "hist": [
-            465
+            465.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -7140,7 +7316,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 19.0,
           "hist": [
-            19
+            19.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -7353,7 +7529,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "hist": [
             5.6,
             10.1,
-            5.92,
+            5.93,
             7.55,
             8.03,
             6.9
@@ -7480,13 +7656,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Cajas Almendra 1ra": {
           "valor": 301.0,
           "hist": [
-            301
+            301.0
           ]
         },
         "Cajas Almendra 2da": {
           "valor": 581.0,
           "hist": [
-            581
+            581.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -7498,7 +7674,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Pasajes Verificados": {
           "valor": 18.0,
           "hist": [
-            18
+            18.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -7746,7 +7922,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "% Primera Banadera": {
           "valor": 81.84,
           "hist": [
-            82.42,
+            82.43,
             81.53,
             82.06,
             81.04,
@@ -7759,12 +7935,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             81.91,
             81.16,
             82.78,
-            81.09,
-            81.09,
-            81.09,
-            81.09,
-            81.09,
-            81.09
+            81.1,
+            81.1,
+            81.1,
+            81.1,
+            81.1,
+            81.1
           ]
         }
       }
@@ -7891,7 +8067,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.87,
             4.94,
             4.76,
-            5.01,
+            5.02,
             4.68,
             4.92,
             4.91

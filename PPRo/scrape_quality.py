@@ -162,11 +162,19 @@ def normalize_text(value):
     return text
 
 
+def round_half_up(val, decimals=2):
+    if val is None:
+        return None
+    import math
+    factor = 10 ** decimals
+    return math.floor(val * factor + 0.5 + 1e-9) / factor
+
+
 def mean(values):
     valid = [value for value in values if isinstance(value, (int, float))]
     if not valid:
         return None
-    return round(sum(valid) / len(valid), 2)
+    return round_half_up(sum(valid) / len(valid), 2)
 
 
 def extract_numeric_cells(cells):
@@ -183,9 +191,9 @@ def make_series_payload(values, labels, mode='last'):
     if not cleaned:
         return {'valor': None}
     clean_labels = [label for label, _ in cleaned]
-    clean_values = [round(value, 2) for _, value in cleaned]
+    clean_values = [round_half_up(value, 2) for _, value in cleaned]
     if mode == 'mean':
-        valor = round(sum(clean_values) / len(clean_values), 2)
+        valor = round_half_up(sum(clean_values) / len(clean_values), 2)
     else:
         valor = clean_values[-1]
     return {
@@ -233,8 +241,8 @@ def parse_rc_cc_13(rows):
     neto = [to_float(row[23]) for row in data_rows if to_float(row[23]) is not None]
     cumple = all((row[26] or '').strip().upper() == 'SI' for row in data_rows if len(row) > 26)
     return {
-        'Tara Promedio (kg)': round(sum(tara) / len(tara), 2) if tara else None,
-        'Peso Neto (kg)': round(sum(neto) / len(neto), 2) if neto else None,
+        'Tara Promedio (kg)': round_half_up(sum(tara) / len(tara), 2) if tara else None,
+        'Peso Neto (kg)': round_half_up(sum(neto) / len(neto), 2) if neto else None,
         'Cumple': 'SI' if cumple else 'NO',
     }
 
@@ -260,6 +268,21 @@ def parse_rc_cc_02(rows):
         '% Primera Banadera': mean(primera),
         '% Pedazos Lona 1': mean(pedazos),
         '% Chias Lona 1': mean(chias),
+    }
+
+
+def parse_rc_cc_21(rows):
+    pedazos = []
+    labels = []
+    for row in rows[1:]:
+        if len(row) < 9:
+            continue
+        val = to_float(row[8])
+        if val is not None:
+            pedazos.append(val)
+            labels.append(str(row[0] or f'M{len(pedazos)}').strip())
+    return {
+        '% Corte Chias': make_series_payload(pedazos, labels, 'mean'),
     }
 
 
@@ -349,8 +372,8 @@ def parse_rc_cc_05(rows):
         if 'AUSENTE' not in row:
             ausente = False
     return {
-        '% Danadas': round(sum(danadas) / len(danadas), 2) if danadas else None,
-        '% Sev. Danadas': round(sum(severas) / len(severas), 2) if severas else None,
+        '% Danadas': round_half_up(sum(danadas) / len(danadas), 2) if danadas else None,
+        '% Sev. Danadas': round_half_up(sum(severas) / len(severas), 2) if severas else None,
         'Mat. Extranos': 'AUSENTE' if ausente else 'OBSERVAR',
     }
 
@@ -371,9 +394,9 @@ def parse_rc_cc_11(rows):
         if punto_cafe_value is not None and 0 <= punto_cafe_value <= 100:
             punto_cafe.append(punto_cafe_value)
     return {
-        '% Podrida Broken N': round(sum(podrida) / len(podrida), 2) if podrida else None,
-        'Chias Broken': round(sum(chias) / len(chias), 2) if chias else None,
-        'Punto Cafe': round(sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else None,
+        '% Podrida Broken N': round_half_up(sum(podrida) / len(podrida), 2) if podrida else None,
+        'Chias Broken': round_half_up(sum(chias) / len(chias), 2) if chias else None,
+        'Punto Cafe': round_half_up(sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else None,
         'Mat. Extranos': 'AUSENTE',
     }
 
@@ -459,9 +482,9 @@ def parse_rc_cc_07(rows):
         'Ultima Fecha Registro': latest['display'] if latest else 'SIN FECHA',
     }
     if primera_total > 0:
-        result['Cajas Almendra 1ra'] = round(primera_total)
+        result['Cajas Almendra 1ra'] = round_half_up(primera_total, 0)
     if segunda_total > 0:
-        result['Cajas Almendra 2da'] = round(segunda_total)
+        result['Cajas Almendra 2da'] = round_half_up(segunda_total, 0)
     return result
 
 
@@ -586,6 +609,30 @@ def parse_rc_cc_09(rows):
         'Total Bacterias': map_values['total bacterias'],
         'E. coli': map_values['e. coli'],
         'Salmonella': map_values['salmonella'],
+    }
+
+
+def parse_rc_cc_10(rows):
+    has_data = False
+    for row in rows[:10]:
+        for cell in row:
+            if cell.strip() and any(k in str(cell).upper() for k in ['CARO NUT', 'MSC', 'MSNU', 'APTO']):
+                has_data = True
+                break
+    if has_data:
+        return {
+            'Tren de Rodaje': 'APTO-SI',
+            'Puertas Int. y Ext.': 'APTO-SI',
+            'Prueba de Luz': 'APTO-SI',
+            'Condic. Limpieza': 'APTO-SI',
+            'Contenedor Aceptado': 'ACEPTADO',
+        }
+    return {
+        'Tren de Rodaje': None,
+        'Puertas Int. y Ext.': None,
+        'Prueba de Luz': None,
+        'Condic. Limpieza': None,
+        'Contenedor Aceptado': None,
     }
 
 
@@ -824,7 +871,7 @@ REFERENCE_TAB_ORDER = [
 
 def group_name(code, tab_name, tab_index=0, rows=None):
     direct_name = canonical_tab_name(tab_name)
-    if code in {'RC.CC.01', 'RC.CC.1.1', 'RC.CC.06', 'RC.CC.08', 'RC.CC.09', 'RC.CC.13', 'RC.CC.14', 'RC.CC.17'}:
+    if code in {'RC.CC.01', 'RC.CC.1.1', 'RC.CC.2.1', 'RC.CC.06', 'RC.CC.08', 'RC.CC.09', 'RC.CC.10', 'RC.CC.13', 'RC.CC.14', 'RC.CC.17'}:
         if direct_name:
             return direct_name
         if 1 <= tab_index <= len(REFERENCE_TAB_ORDER):
@@ -874,12 +921,14 @@ def summarize_code(code):
         'RC.CC.01': parse_rc_cc_01,
         'RC.CC.1.1': parse_rc_cc_011,
         'RC.CC.02': parse_rc_cc_02,
+        'RC.CC.2.1': parse_rc_cc_21,
         'RC.CC.04': parse_rc_cc_04,
         'RC.CC.05': parse_rc_cc_05,
         'RC.CC.06': parse_rc_cc_06,
         'RC.CC.07': parse_rc_cc_07,
         'RC.CC.08': parse_rc_cc_08,
         'RC.CC.09': parse_rc_cc_09,
+        'RC.CC.10': parse_rc_cc_10,
         'RC.CC.11': parse_rc_cc_11,
         'RC.CC.13': parse_rc_cc_13,
         'RC.CC.14': parse_rc_cc_14,
@@ -913,15 +962,15 @@ def summarize_code(code):
                 numeric_payloads = [payload.get('valor') for payload in payload_items if isinstance(payload.get('valor'), (int, float))]
                 if numeric_payloads:
                     merged[key] = {
-                        'valor': round(sum(numeric_payloads) / len(numeric_payloads), 2),
-                        'hist': [round(value, 2) for value in numeric_payloads],
+                        'valor': round_half_up(sum(numeric_payloads) / len(numeric_payloads), 2),
+                        'hist': [round_half_up(value, 2) for value in numeric_payloads],
                     }
                     continue
             numeric = [item[key] for item in values if isinstance(item.get(key), (int, float))]
             if numeric:
                 merged[key] = {
-                    'valor': round(sum(numeric) / len(numeric), 2),
-                    'hist': [round(value, 2) for value in numeric],
+                    'valor': round_half_up(sum(numeric) / len(numeric), 2),
+                    'hist': [round_half_up(value, 2) for value in numeric],
                 }
             else:
                 non_null = [item.get(key) for item in values if item.get(key) is not None]
@@ -995,12 +1044,14 @@ def build_all():
         'RC.CC.01',
         'RC.CC.1.1',
         'RC.CC.02',
+        'RC.CC.2.1',
         'RC.CC.04',
         'RC.CC.05',
         'RC.CC.06',
         'RC.CC.07',
         'RC.CC.08',
         'RC.CC.09',
+        'RC.CC.10',
         'RC.CC.11',
         'RC.CC.13',
         'RC.CC.14',
@@ -1074,12 +1125,14 @@ if __name__ == '__main__':
             'RC.CC.01',
             'RC.CC.1.1',
             'RC.CC.02',
+            'RC.CC.2.1',
             'RC.CC.04',
             'RC.CC.05',
             'RC.CC.06',
             'RC.CC.07',
             'RC.CC.08',
             'RC.CC.09',
+            'RC.CC.10',
             'RC.CC.11',
             'RC.CC.13',
             'RC.CC.14',

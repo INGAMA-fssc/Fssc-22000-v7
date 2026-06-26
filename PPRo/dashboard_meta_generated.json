@@ -56,9 +56,9 @@
     },
     {
       "codigo": "RC.CC.05",
-      "ultimaFecha": "02-05-2026",
-      "ultimaHoja": "PLL 66",
-      "timestamp": "2026-05-02"
+      "ultimaFecha": "04-05-2026",
+      "ultimaHoja": "PLL 67",
+      "timestamp": "2026-05-04"
     },
     {
       "codigo": "RC.CC.11",
@@ -411,30 +411,6 @@
       "isComplete": false
     },
     {
-      "tab": "Hoja1",
-      "present": [
-        "RC.CC.2.1"
-      ],
-      "missing": [
-        "RC.CC.01",
-        "RC.CC.1.1",
-        "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05",
-        "RC.CC.06",
-        "RC.CC.07",
-        "RC.CC.08",
-        "RC.CC.09",
-        "RC.CC.10",
-        "RC.CC.11",
-        "RC.CC.13",
-        "RC.CC.14",
-        "RC.CC.17",
-        "Datos_Consolidados_PPRo"
-      ],
-      "isComplete": false
-    },
-    {
       "tab": "LOTE",
       "present": [
         "Datos_Consolidados_PPRo"
@@ -512,6 +488,7 @@
         "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
+        "RC.CC.2.1",
         "RC.CC.04",
         "RC.CC.05",
         "RC.CC.06",
@@ -525,7 +502,6 @@
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.2.1",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
