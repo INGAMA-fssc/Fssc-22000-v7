@@ -31,6 +31,12 @@ window.DASHBOARD_META_GENERATED = {
       "timestamp": "2026-06-05"
     },
     {
+      "codigo": "RC.CC.11",
+      "ultimaFecha": "05-06-2026",
+      "ultimaHoja": "BSI 02-26",
+      "timestamp": "2026-06-05"
+    },
+    {
       "codigo": "RC.CC.04",
       "ultimaFecha": "02-06-2026",
       "ultimaHoja": "PLL 90",
@@ -59,12 +65,6 @@ window.DASHBOARD_META_GENERATED = {
       "ultimaFecha": "07-05-2026",
       "ultimaHoja": "PLL 70",
       "timestamp": "2026-05-07"
-    },
-    {
-      "codigo": "RC.CC.11",
-      "ultimaFecha": "02-05-2026",
-      "ultimaHoja": "BSI 02-26",
-      "timestamp": "2026-05-02"
     },
     {
       "codigo": "RC.CC.10",

@@ -6301,18 +6301,18 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": null
         },
         "Chias Broken": {
-          "valor": 0.6,
+          "valor": 0.7,
           "hist": [
-            0.6
+            0.7
           ]
         },
         "Mat. Extranos": {
           "valor": "AUSENTE"
         },
         "Punto Cafe": {
-          "valor": 0.6,
+          "valor": 0.64,
           "hist": [
-            0.6
+            0.64
           ]
         }
       }
