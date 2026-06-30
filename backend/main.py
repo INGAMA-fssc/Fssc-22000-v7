@@ -25,6 +25,16 @@ try:
 except ImportError:
     build_calidad_all = None
 
+try:
+    from PPRo.scrape_ppr import build_all as build_ppr_all
+except ImportError:
+    build_ppr_all = None
+
+try:
+    from PPRo.scrape_residuos import build_all as build_residuos_all
+except ImportError:
+    build_residuos_all = None
+
 from .database import engine, Base, SessionLocal, get_db
 from . import models
 
@@ -113,11 +123,41 @@ def sync_produccion_background():
         db.close()
 
 
+def sync_ppr_background():
+    if not build_ppr_all:
+        return
+    db = SessionLocal()
+    try:
+        print("[SYNC] Sincronizando PPR desde Google Sheets...")
+        data = build_ppr_all()
+        _upsert_module(db, "ppr", data)
+    except Exception as e:
+        print(f"[ERROR] Error sincronizando PPR: {e}")
+    finally:
+        db.close()
+
+
+def sync_residuos_background():
+    if not build_residuos_all:
+        return
+    db = SessionLocal()
+    try:
+        print("[SYNC] Sincronizando Residuos desde Google Sheets...")
+        data = build_residuos_all()
+        _upsert_module(db, "residuos", data)
+    except Exception as e:
+        print(f"[ERROR] Error sincronizando Residuos: {e}")
+    finally:
+        db.close()
+
+
 def _auto_sync_on_startup():
     """Sincroniza todos los módulos en un hilo separado al arrancar."""
     try:
         sync_calidad_background()
         sync_produccion_background()
+        sync_ppr_background()
+        sync_residuos_background()
         print("[OK] Auto-sync al arranque completado.")
     except Exception as e:
         print(f"[ERROR] Error en auto-sync: {e}")
@@ -148,6 +188,8 @@ def read_root():
 def get_status(db: Session = Depends(get_db)):
     calidad = db.query(models.DashboardData).filter(models.DashboardData.module_name == "calidad").first()
     produccion = db.query(models.DashboardData).filter(models.DashboardData.module_name == "produccion").first()
+    ppr = db.query(models.DashboardData).filter(models.DashboardData.module_name == "ppr").first()
+    residuos = db.query(models.DashboardData).filter(models.DashboardData.module_name == "residuos").first()
     return {
         "status": "ok",
         "database": "conectada",
@@ -160,6 +202,14 @@ def get_status(db: Session = Depends(get_db)):
             "produccion": {
                 "disponible": produccion is not None and produccion.json_payload is not None,
                 "ultima_sync": produccion.last_updated.isoformat() if produccion and produccion.last_updated else None,
+            },
+            "ppr": {
+                "disponible": ppr is not None and ppr.json_payload is not None,
+                "ultima_sync": ppr.last_updated.isoformat() if ppr and ppr.last_updated else None,
+            },
+            "residuos": {
+                "disponible": residuos is not None and residuos.json_payload is not None,
+                "ultima_sync": residuos.last_updated.isoformat() if residuos and residuos.last_updated else None,
             },
         },
     }
@@ -177,10 +227,24 @@ def trigger_sync_produccion(background_tasks: BackgroundTasks, token: str = Depe
     return {"message": "Sincronización de Producción iniciada en segundo plano."}
 
 
+@app.post("/api/sync/ppr")
+def trigger_sync_ppr(background_tasks: BackgroundTasks, token: str = Depends(verify_sync_token)):
+    background_tasks.add_task(sync_ppr_background)
+    return {"message": "Sincronización de PPR iniciada en segundo plano."}
+
+
+@app.post("/api/sync/residuos")
+def trigger_sync_residuos(background_tasks: BackgroundTasks, token: str = Depends(verify_sync_token)):
+    background_tasks.add_task(sync_residuos_background)
+    return {"message": "Sincronización de Residuos iniciada en segundo plano."}
+
+
 @app.post("/api/sync/all")
 def trigger_sync_all(background_tasks: BackgroundTasks, token: str = Depends(verify_sync_token)):
     background_tasks.add_task(sync_calidad_background)
     background_tasks.add_task(sync_produccion_background)
+    background_tasks.add_task(sync_ppr_background)
+    background_tasks.add_task(sync_residuos_background)
     return {"message": "Sincronización de todos los módulos iniciada."}
 
 
@@ -197,6 +261,36 @@ def get_produccion_data(db: Session = Depends(get_db)):
     record = db.query(models.DashboardData).filter(models.DashboardData.module_name == "produccion").first()
     if not record or not record.json_payload:
         return {"error": "No hay datos de producción disponibles aún. Sincronización en progreso..."}
+    return json.loads(record.json_payload)
+
+
+@app.get("/api/data/ppr")
+def get_ppr_data(db: Session = Depends(get_db)):
+    record = db.query(models.DashboardData).filter(models.DashboardData.module_name == "ppr").first()
+    if not record or not record.json_payload:
+        try:
+            local_path = os.path.join(PROJECT_ROOT, "PPRo", "ppr_aggregates_generated.json")
+            if os.path.exists(local_path):
+                with open(local_path, "r", encoding="utf-8") as f:
+                    return json.load(f)
+        except Exception:
+            pass
+        return {"error": "No hay datos de PPR disponibles aún. Sincronización en progreso..."}
+    return json.loads(record.json_payload)
+
+
+@app.get("/api/data/residuos")
+def get_residuos_data(db: Session = Depends(get_db)):
+    record = db.query(models.DashboardData).filter(models.DashboardData.module_name == "residuos").first()
+    if not record or not record.json_payload:
+        try:
+            local_path = os.path.join(PROJECT_ROOT, "PPRo", "residuos_aggregates_generated.json")
+            if os.path.exists(local_path):
+                with open(local_path, "r", encoding="utf-8") as f:
+                    return json.load(f)
+        except Exception:
+            pass
+        return {"error": "No hay datos de residuos disponibles aún. Sincronización en progreso..."}
     return json.loads(record.json_payload)
 
 

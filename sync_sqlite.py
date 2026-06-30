@@ -76,6 +76,60 @@ def main():
     else:
         print("  [WARN] No se encontró el archivo JSON de Producción.")
         
+    # 3. PPR (Programas de Prerrequisitos)
+    ppr_path = os.path.join(root, "PPRo", "ppr_aggregates_generated.json")
+    if os.path.exists(ppr_path):
+        print("  - Cargando datos de PPR...")
+        with open(ppr_path, "r", encoding="utf-8") as f:
+            ppr_payload = json.load(f)
+            
+        json_str = json.dumps(ppr_payload, ensure_ascii=False)
+        now = datetime.datetime.utcnow().isoformat()
+        
+        cursor.execute("SELECT id FROM dashboard_data WHERE module_name = 'ppr'")
+        row = cursor.fetchone()
+        if row:
+            cursor.execute(
+                "UPDATE dashboard_data SET json_payload = ?, last_updated = ? WHERE module_name = 'ppr'",
+                (json_str, now)
+            )
+            print("  [OK] Registro 'ppr' actualizado en SQLite.")
+        else:
+            cursor.execute(
+                "INSERT INTO dashboard_data (module_name, json_payload, last_updated) VALUES (?, ?, ?)",
+                ("ppr", json_str, now)
+            )
+            print("  [OK] Registro 'ppr' insertado en SQLite.")
+    else:
+        print("  [WARN] No se encontró el archivo JSON de PPR.")
+        
+    # 4. Residuos
+    residuos_path = os.path.join(root, "PPRo", "residuos_aggregates_generated.json")
+    if os.path.exists(residuos_path):
+        print("  - Cargando datos de Residuos...")
+        with open(residuos_path, "r", encoding="utf-8") as f:
+            res_payload = json.load(f)
+            
+        json_str = json.dumps(res_payload, ensure_ascii=False)
+        now = datetime.datetime.utcnow().isoformat()
+        
+        cursor.execute("SELECT id FROM dashboard_data WHERE module_name = 'residuos'")
+        row = cursor.fetchone()
+        if row:
+            cursor.execute(
+                "UPDATE dashboard_data SET json_payload = ?, last_updated = ? WHERE module_name = 'residuos'",
+                (json_str, now)
+            )
+            print("  [OK] Registro 'residuos' actualizado en SQLite.")
+        else:
+            cursor.execute(
+                "INSERT INTO dashboard_data (module_name, json_payload, last_updated) VALUES (?, ?, ?)",
+                ("residuos", json_str, now)
+            )
+            print("  [OK] Registro 'residuos' insertado en SQLite.")
+    else:
+        print("  [WARN] No se encontró el archivo JSON de Residuos.")
+        
     conn.commit()
     conn.close()
     print("[SQLITE_SYNC] Sincronización con SQLite finalizada con éxito.")
