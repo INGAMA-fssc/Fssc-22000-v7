@@ -8787,9 +8787,22 @@ function renderTendenciasRCCC() {
         <div style="font-size:11px; color:var(--ink-600); line-height:1.4"><b>Detalle de lotes:</b> ${lotsWithData.join(' · ') || 'Ninguno'}</div>
       </div>
       
+      ${currentRCCC === "RC.CC.02" ? `
+      <div style="display: flex; flex-direction: column; gap: 20px; width: 100%;">
+        <div style="position:relative; width:100%; height:200px;">
+          <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia Selección Lona 1 (Mesa)</h4>
+          <canvas id="chartGeneralRCCC_Lona1"></canvas>
+        </div>
+        <div style="position:relative; width:100%; height:200px;">
+          <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia Selección Lona 2</h4>
+          <canvas id="chartGeneralRCCC_Lona2"></canvas>
+        </div>
+      </div>
+      ` : `
       <div style="position:relative; width:100%; height:380px;">
         <canvas id="chartGeneralRCCC"></canvas>
       </div>
+      `}
     </div>`;
     
     // (Limits cards logic was removed to avoid UI duplication and redundancy)
@@ -8949,6 +8962,82 @@ function renderTendencias() {
 }
 
 function drawGeneralRCCCChart(code) {
+  if (code === "RC.CC.02") {
+    const cv1 = document.getElementById('chartGeneralRCCC_Lona1');
+    const cv2 = document.getElementById('chartGeneralRCCC_Lona2');
+    if (!cv1 || !cv2 || !window.Chart) return;
+    
+    destroyChart('chartGeneralRCCC_Lona1');
+    destroyChart('chartGeneralRCCC_Lona2');
+    
+    const meta = RCCC_METADATA[code];
+    const realLots = (window.TAB_REFERENCE || []).filter(t => t !== "TODAS").filter(lotName => {
+      const val1 = getRCCCValForLot(lotName, code, "% Chias Lona 1 Mesa");
+      const val2 = getRCCCValForLot(lotName, code, "% Chias Lona 2");
+      return (val1 !== null && val1 !== undefined) || (val2 !== null && val2 !== undefined);
+    });
+    
+    const labels = realLots;
+    
+    // ── Lona 1 Chart ──────────────────────────────────────
+    const l1_chias_vals = realLots.map(lotName => getRCCCValueForMetric(lotName, code, "% Chias Lona 1 Mesa", null));
+    const l1_podrida_vals = realLots.map(lotName => getRCCCValueForMetric(lotName, code, "% Podrida Lona 1 Caida", null));
+    
+    charts.chartGeneralRCCC_Lona1 = new Chart(cv1, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: '% Chías L1 (Mesa)', data: l1_chias_vals, borderColor: '#f97316', backgroundColor: '#f97316', borderWidth: 2.5, fill: false, tension: 0.35, pointRadius: 4 },
+          { label: '% Podrida L1 (Caída)', data: l1_podrida_vals, borderColor: '#dc2626', backgroundColor: '#dc2626', borderWidth: 2.5, fill: false, tension: 0.35, pointRadius: 4 },
+          { label: 'Lím. Máx: Chías L1 (3.0%)', data: realLots.map(() => 3.0), borderColor: 'rgba(245, 158, 11, 0.85)', borderWidth: 1.5, borderDash: [6, 4], fill: false, pointRadius: 0 },
+          { label: 'Lím. Máx: Podrida L1 (1.0%)', data: realLots.map(() => 1.0), borderColor: 'rgba(239, 68, 68, 0.85)', borderWidth: 1.5, borderDash: [6, 4], fill: false, pointRadius: 0 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } }
+        },
+        scales: {
+          y: { type: 'linear', display: true, position: 'left', grid: { color: 'rgba(0, 0, 0, 0.04)' }, ticks: { font: { family: 'var(--mono)', size: 10 }, color: 'var(--ink-500)' } },
+          x: { grid: { display: false }, ticks: { font: { family: 'var(--sans)', size: 10, weight: '600' }, color: 'var(--ink-700)' } }
+        }
+      }
+    });
+    
+    // ── Lona 2 Chart ──────────────────────────────────────
+    const l2_chias_vals = realLots.map(lotName => getRCCCValueForMetric(lotName, code, "% Chias Lona 2", null));
+    const l2_podrida_vals = realLots.map(lotName => getRCCCValueForMetric(lotName, code, "% Podrida Lona 1 Caida", null));
+    
+    charts.chartGeneralRCCC_Lona2 = new Chart(cv2, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: '% Chías L2', data: l2_chias_vals, borderColor: '#3b82f6', backgroundColor: '#3b82f6', borderWidth: 2.5, fill: false, tension: 0.35, pointRadius: 4 },
+          { label: '% Podrida L2 (Caída)', data: l2_podrida_vals, borderColor: '#a855f7', backgroundColor: '#a855f7', borderWidth: 2.5, fill: false, tension: 0.35, pointRadius: 4 },
+          { label: 'Lím. Máx: Chías L2 (3.0%)', data: realLots.map(() => 3.0), borderColor: 'rgba(245, 158, 11, 0.85)', borderWidth: 1.5, borderDash: [6, 4], fill: false, pointRadius: 0 },
+          { label: 'Lím. Máx: Podrida L2 (1.0%)', data: realLots.map(() => 1.0), borderColor: 'rgba(239, 68, 68, 0.85)', borderWidth: 1.5, borderDash: [6, 4], fill: false, pointRadius: 0 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } }
+        },
+        scales: {
+          y: { type: 'linear', display: true, position: 'left', grid: { color: 'rgba(0, 0, 0, 0.04)' }, ticks: { font: { family: 'var(--mono)', size: 10 }, color: 'var(--ink-500)' } },
+          x: { grid: { display: false }, ticks: { font: { family: 'var(--sans)', size: 10, weight: '600' }, color: 'var(--ink-700)' } }
+        }
+      }
+    });
+    
+    return;
+  }
+
   const cv = document.getElementById('chartGeneralRCCC');
   if (!cv || !window.Chart) return;
   
