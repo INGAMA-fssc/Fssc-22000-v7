@@ -5303,7 +5303,7 @@ function renderStageSeleccionadoSpecifics(L) {
   if (cvTL1) {
     const sheets = computeSheets(selectedTab);
     const l1_c_h = getHist(sheets, "RC.CC.02", "% Chias Lona 1 Mesa") || { data: [], labels: [] };
-    const l1_p_h = getHist(sheets, "RC.CC.02", "% Podrida Lona 1 Mesa") || { data: [], labels: [] };
+    const l1_p_h = getHist(sheets, "RC.CC.02", "% Podrida Lona 1 Caida") || { data: [], labels: [] };
     
     const maxLen = Math.max((l1_c_h.data || []).length, (l1_p_h.data || []).length);
     const labels = Array.from({ length: maxLen }, (_, i) => "PLL " + (i + 1));
@@ -5314,7 +5314,7 @@ function renderStageSeleccionadoSpecifics(L) {
         labels: labels,
         datasets: [
           { label: 'Chías L1 (Mesa)', data: l1_c_h.data || [], borderColor: '#f97316', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false },
-          { label: 'Podrida L1 (Mesa)', data: l1_p_h.data || [], borderColor: '#dc2626', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false },
+          { label: 'Podrida L1 (Caída)', data: l1_p_h.data || [], borderColor: '#dc2626', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false },
           { label: 'Lím Podrida (1.0%)', data: Array(maxLen).fill(1.0), borderColor: 'rgba(220, 38, 38, 0.4)', borderDash: [4, 4], borderWidth: 1.2, pointRadius: 0, fill: false },
           { label: 'Lím Chías (3.0%)', data: Array(maxLen).fill(3.0), borderColor: 'rgba(249, 115, 22, 0.4)', borderDash: [4, 4], borderWidth: 1.2, pointRadius: 0, fill: false }
         ]
@@ -5340,7 +5340,7 @@ function renderStageSeleccionadoSpecifics(L) {
   if (cvTL2) {
     const sheets = computeSheets(selectedTab);
     const l2_c_h = getHist(sheets, "RC.CC.02", "% Chias Lona 2") || { data: [], labels: [] };
-    const l2_p_h = getHist(sheets, "RC.CC.02", "% Podrida Lona 2") || { data: [], labels: [] };
+    const l2_p_h = getHist(sheets, "RC.CC.02", "% Podrida Lona 1 Caida") || { data: [], labels: [] };
     
     const maxLen = Math.max((l2_c_h.data || []).length, (l2_p_h.data || []).length);
     const labels = Array.from({ length: maxLen }, (_, i) => "PLL " + (i + 1));
@@ -5351,7 +5351,7 @@ function renderStageSeleccionadoSpecifics(L) {
         labels: labels,
         datasets: [
           { label: 'Chías L2', data: l2_c_h.data || [], borderColor: '#3b82f6', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false },
-          { label: 'Podrida L2', data: l2_p_h.data || [], borderColor: '#a855f7', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false },
+          { label: 'Podrida L2 (Caída)', data: l2_p_h.data || [], borderColor: '#a855f7', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false },
           { label: 'Lím Podrida (1.0%)', data: Array(maxLen).fill(1.0), borderColor: 'rgba(220, 38, 38, 0.4)', borderDash: [4, 4], borderWidth: 1.2, pointRadius: 0, fill: false },
           { label: 'Lím Chías (3.0%)', data: Array(maxLen).fill(3.0), borderColor: 'rgba(249, 115, 22, 0.4)', borderDash: [4, 4], borderWidth: 1.2, pointRadius: 0, fill: false }
         ]
