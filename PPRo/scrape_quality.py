@@ -248,31 +248,63 @@ def parse_rc_cc_13(rows):
 
 
 def parse_rc_cc_02(rows):
-    primera = []
-    pedazos = []
-    chias = []
-    podrida = []
+    l1_caida = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
+    l1_mesa = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
+    l2 = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
+    
     for row in rows:
-        if len(row) < 4:
-            continue
-        label = normalize_text(row[1])
-        value = to_float(row[3])
-        if value is None:
-            continue
-        if label == 'PRIMERA':
-            primera.append(value)
-        elif label == 'PEDAZOS':
-            pedazos.append(value)
-        elif label in {'CHIAS', 'CHIA'}:
-            chias.append(value)
-        elif label == 'PODRIDA':
-            podrida.append(value)
-    return {
-        '% Primera Banadera': mean(primera),
-        '% Pedazos Lona 1': mean(pedazos),
-        '% Chias Lona 1': mean(chias),
-        '% Podrida': mean(podrida),
+        # Columna D (index 3): Tolva / Caída de lona 1
+        if len(row) > 3:
+            label1 = normalize_text(row[1])
+            val3 = to_float(row[3])
+            if val3 is not None:
+                if label1 in l1_caida:
+                    l1_caida[label1].append(val3)
+                elif label1 in {'CHIA'}:
+                    l1_caida['CHIAS'].append(val3)
+                    
+        # Columna I (index 8): Lona 1
+        if len(row) > 8:
+            label1 = normalize_text(row[1])
+            val8 = to_float(row[8])
+            if val8 is not None:
+                if label1 in l1_mesa:
+                    l1_mesa[label1].append(val8)
+                elif label1 in {'CHIA'}:
+                    l1_mesa['CHIAS'].append(val8)
+                    
+        # Columna N (index 13): Lona 2
+        if len(row) > 13:
+            label2 = normalize_text(row[10])
+            val13 = to_float(row[13])
+            if val13 is not None:
+                if label2 in l2:
+                    l2[label2].append(val13)
+                elif label2 in {'CHIA'}:
+                    l2['CHIAS'].append(val13)
+                    
+    res = {
+        '% Primera Lona 1 Caida': mean(l1_caida['PRIMERA']),
+        '% Pedazos Lona 1 Caida': mean(l1_caida['PEDAZOS']),
+        '% Chias Lona 1 Caida': mean(l1_caida['CHIAS']),
+        '% Podrida Lona 1 Caida': mean(l1_caida['PODRIDA']),
+        
+        '% Primera Lona 1 Mesa': mean(l1_mesa['PRIMERA']),
+        '% Pedazos Lona 1 Mesa': mean(l1_mesa['PEDAZOS']),
+        '% Chias Lona 1 Mesa': mean(l1_mesa['CHIAS']),
+        '% Podrida Lona 1 Mesa': mean(l1_mesa['PODRIDA']),
+        
+        '% Primera Lona 2': mean(l2['PRIMERA']),
+        '% Pedazos Lona 2': mean(l2['PEDAZOS']),
+        '% Chias Lona 2': mean(l2['CHIAS']),
+        '% Podrida Lona 2': mean(l2['PODRIDA']),
     }
+    # Compatibilidad con variables previas
+    res['% Primera Banadera'] = res['% Primera Lona 1 Caida']
+    res['% Pedazos Lona 1'] = res['% Pedazos Lona 1 Caida']
+    res['% Chias Lona 1'] = res['% Chias Lona 1 Caida']
+    res['% Podrida'] = res['% Podrida Lona 1 Caida']
+    return res
 
 
 def parse_rc_cc_21(rows):
@@ -698,7 +730,7 @@ def parse_rc_cc_17(rows):
 
 def pll_number(tab_name):
     normalized = normalize_text(tab_name)
-    match = re.search(r'PLL\s*0*(\d+)', normalized)
+    match = re.search(r'PLL[A]?\s*0*(\d+)', normalized)
     if not match and re.fullmatch(r'\d+', normalized):
         match = re.match(r'(\d+)', normalized)
     if not match:

@@ -160,13 +160,13 @@
     "exportado": "475 MED - 400 MID"
   },
   "DA 03-CV": {
-    "lote_proveedor": "RG 05-CV",
-    "lote_trazabilidad": "CONV.11",
-    "recepcion_mp": 57848.0,
-    "recepciones_count": 6,
-    "cajas_recepcion": 2516,
-    "cp_min": "000124",
-    "cp_max": "000129",
+    "lote_proveedor": "DA 03-CV",
+    "lote_trazabilidad": "CONV. 09",
+    "recepcion_mp": 60992.0,
+    "recepciones_count": 7,
+    "cajas_recepcion": 2483,
+    "cp_min": "82",
+    "cp_max": "88",
     "exportado": "400 MED -  MID 400"
   },
   "DA 04-CV": {

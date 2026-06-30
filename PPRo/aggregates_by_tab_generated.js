@@ -83,6 +83,45 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.76
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 1.99,
+          "hist": [
+            1.71,
+            1.88,
+            1.68,
+            2.14,
+            2.03,
+            2.2,
+            2.48,
+            1.76
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.06,
+          "hist": [
+            1.19,
+            1.08,
+            1.18,
+            0.63,
+            1.09,
+            1.6,
+            0.91,
+            0.81
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 1.43,
+          "hist": [
+            1.23,
+            1.23,
+            1.84,
+            1.53,
+            1.59,
+            1.66,
+            1.31,
+            1.08
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 5.21,
           "hist": [
@@ -94,6 +133,45 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.36,
             5.44,
             5.6
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 5.21,
+          "hist": [
+            4.85,
+            5.68,
+            4.56,
+            4.55,
+            5.63,
+            5.36,
+            5.44,
+            5.6
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 2.21,
+          "hist": [
+            2.63,
+            2.58,
+            1.91,
+            2.48,
+            1.94,
+            2.88,
+            1.74,
+            1.55
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 2.04,
+          "hist": [
+            1.66,
+            1.71,
+            3.26,
+            2.21,
+            2.08,
+            2.16,
+            1.65,
+            1.58
           ]
         },
         "% Podrida": {
@@ -109,6 +187,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.59
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 2.16,
+          "hist": [
+            2.71,
+            2.48,
+            2.28,
+            2.03,
+            1.94,
+            1.63,
+            2.58,
+            1.59
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 84.36,
           "hist": [
@@ -120,6 +217,45 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             85.85,
             83.94,
             86.19
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 84.36,
+          "hist": [
+            84.48,
+            83.04,
+            80.98,
+            84.03,
+            86.38,
+            85.85,
+            83.94,
+            86.19
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.73,
+          "hist": [
+            96.16,
+            96.36,
+            96.91,
+            96.91,
+            96.96,
+            95.51,
+            97.36,
+            97.65
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 96.54,
+          "hist": [
+            97.15,
+            97.05,
+            94.86,
+            96.28,
+            96.34,
+            96.18,
+            97.04,
+            97.38
           ]
         }
       }
@@ -729,6 +865,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.17
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 1.85,
+          "hist": [
+            1.59,
+            1.8,
+            1.9,
+            1.83,
+            1.83,
+            2.17
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.92,
+          "hist": [
+            1.27,
+            1.99,
+            1.98,
+            2.2,
+            2.03,
+            2.07
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 1.74,
+          "hist": [
+            0.94,
+            1.67,
+            1.69,
+            1.95,
+            2.01,
+            2.17
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.74,
           "hist": [
@@ -738,6 +907,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.22,
             5.02,
             5.18
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.74,
+          "hist": [
+            3.76,
+            4.46,
+            4.77,
+            5.22,
+            5.02,
+            5.18
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 2.74,
+          "hist": [
+            3.04,
+            2.77,
+            2.63,
+            2.69,
+            2.68,
+            2.64
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 2.09,
+          "hist": [
+            1.91,
+            2.07,
+            2.08,
+            2.26,
+            2.11,
+            2.11
           ]
         },
         "% Podrida": {
@@ -751,6 +953,23 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.56
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.46,
+          "hist": [
+            1.16,
+            1.45,
+            1.52,
+            1.63,
+            1.46,
+            1.56
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 88.95,
           "hist": [
@@ -760,6 +979,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             88.09,
             88.44,
             87.85
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 88.95,
+          "hist": [
+            91.84,
+            89.04,
+            88.46,
+            88.09,
+            88.44,
+            87.85
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 95.34,
+          "hist": [
+            95.69,
+            95.24,
+            95.39,
+            95.12,
+            95.29,
+            95.3
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 96.18,
+          "hist": [
+            97.15,
+            96.27,
+            96.24,
+            95.8,
+            95.89,
+            95.72
           ]
         }
       }
@@ -1325,6 +1577,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.08
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 2.07,
+          "hist": [
+            1.93,
+            2.05,
+            2.02,
+            2.18,
+            2.17,
+            2.03,
+            2.08
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 2.03,
+          "hist": [
+            2.02,
+            1.97,
+            2.04,
+            2.09,
+            2.12,
+            2.07,
+            1.9
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 2.1,
+          "hist": [
+            1.93,
+            2.2,
+            2.08,
+            2.15,
+            2.12,
+            2.15,
+            2.1
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 5.13,
           "hist": [
@@ -1335,6 +1623,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.12,
             4.96,
             5.15
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 5.13,
+          "hist": [
+            5.19,
+            5.18,
+            5.26,
+            5.03,
+            5.12,
+            4.96,
+            5.15
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 2.38,
+          "hist": [
+            2.05,
+            2.23,
+            2.47,
+            2.46,
+            2.53,
+            2.53,
+            2.37
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 2.04,
+          "hist": [
+            1.86,
+            1.98,
+            2.12,
+            2.16,
+            2.08,
+            2.11,
+            2.0
           ]
         },
         "% Podrida": {
@@ -1349,6 +1673,24 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.61
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.61,
+          "hist": [
+            1.68,
+            1.63,
+            1.6,
+            1.6,
+            1.6,
+            1.55,
+            1.61
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 88.24,
           "hist": [
@@ -1359,6 +1701,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             88.23,
             88.7,
             88.22
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 88.24,
+          "hist": [
+            88.3,
+            88.01,
+            87.96,
+            88.24,
+            88.23,
+            88.7,
+            88.22
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 95.6,
+          "hist": [
+            95.94,
+            95.8,
+            95.5,
+            95.45,
+            95.36,
+            95.4,
+            95.74
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 95.85,
+          "hist": [
+            96.21,
+            95.82,
+            95.81,
+            95.69,
+            95.8,
+            95.74,
+            95.89
           ]
         }
       }
@@ -1705,9 +2083,9 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Humedad Salida Proceso": {
-          "valor": 25.1,
+          "valor": 25.0,
           "hist": [
-            25.1
+            25.0
           ],
           "labels": [
             "17/1/2026"
@@ -1924,6 +2302,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.06
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 2.11,
+          "hist": [
+            1.78,
+            1.87,
+            2.56,
+            2.01,
+            2.37,
+            2.15,
+            2.06
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.9,
+          "hist": [
+            1.18,
+            1.9,
+            1.82,
+            2.11,
+            2.13,
+            2.21,
+            1.98
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.14,
+          "hist": [
+            0.96,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.83,
           "hist": [
@@ -1934,6 +2348,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.03,
             4.91,
             4.8
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.83,
+          "hist": [
+            3.67,
+            4.93,
+            5.64,
+            4.81,
+            5.03,
+            4.91,
+            4.8
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 2.11,
+          "hist": [
+            3.03,
+            2.07,
+            1.68,
+            2.06,
+            2.15,
+            2.01,
+            1.75
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.31,
+          "hist": [
+            2.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "% Podrida": {
@@ -1948,6 +2398,24 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.66
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.64,
+          "hist": [
+            1.51,
+            1.67,
+            1.72,
+            1.58,
+            1.62,
+            1.71,
+            1.66
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 88.54,
           "hist": [
@@ -1958,6 +2426,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             87.87,
             87.7,
             88.46
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 88.54,
+          "hist": [
+            91.06,
+            88.87,
+            87.21,
+            88.62,
+            87.87,
+            87.7,
+            88.46
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 95.99,
+          "hist": [
+            95.79,
+            96.03,
+            96.5,
+            95.84,
+            95.73,
+            95.78,
+            96.28
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 13.83,
+          "hist": [
+            96.84,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         }
       }
@@ -2469,6 +2973,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.61
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 2.63,
+          "hist": [
+            2.52,
+            2.51,
+            2.7,
+            2.85,
+            2.61,
+            2.61
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 2.31,
+          "hist": [
+            2.33,
+            2.3,
+            2.39,
+            2.32,
+            2.27,
+            2.27
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": null
+        },
         "% Pedazos Lona 1": {
           "valor": 4.68,
           "hist": [
@@ -2479,6 +3008,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.87,
             4.87
           ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.68,
+          "hist": [
+            4.78,
+            4.52,
+            4.63,
+            4.43,
+            4.87,
+            4.87
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 2.26,
+          "hist": [
+            2.18,
+            2.01,
+            2.47,
+            2.41,
+            2.24,
+            2.24
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": null
         },
         "% Podrida": {
           "valor": 1.98,
@@ -2491,6 +3045,23 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.23
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.98,
+          "hist": [
+            1.87,
+            2.03,
+            1.53,
+            2.0,
+            2.23,
+            2.23
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 86.83,
           "hist": [
@@ -2501,6 +3072,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             85.44,
             85.44
           ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 86.83,
+          "hist": [
+            87.71,
+            87.81,
+            87.08,
+            87.47,
+            85.44,
+            85.44
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 95.43,
+          "hist": [
+            95.49,
+            95.69,
+            95.14,
+            95.27,
+            95.49,
+            95.49
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": null
         }
       }
     },
@@ -2952,6 +3548,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.81
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 2.03,
+          "hist": [
+            1.63,
+            2.93,
+            2.17,
+            2.09,
+            1.57,
+            1.81
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.59,
+          "hist": [
+            1.37,
+            1.69,
+            1.54,
+            1.44,
+            1.77,
+            1.73
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.84,
           "hist": [
@@ -2961,6 +3590,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.06,
             4.94,
             5.02
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.84,
+          "hist": [
+            4.24,
+            5.05,
+            4.73,
+            5.06,
+            4.94,
+            5.02
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 2.3,
+          "hist": [
+            2.56,
+            2.27,
+            2.23,
+            2.32,
+            2.2,
+            2.2
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "% Podrida": {
@@ -2974,6 +3636,23 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.54
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.6,
+          "hist": [
+            2.15,
+            1.49,
+            1.51,
+            1.53,
+            1.37,
+            1.54
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 88.16,
           "hist": [
@@ -2983,6 +3662,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             87.62,
             89.15,
             88.07
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 88.16,
+          "hist": [
+            89.23,
+            86.91,
+            87.95,
+            87.62,
+            89.15,
+            88.07
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.12,
+          "hist": [
+            96.07,
+            96.05,
+            96.23,
+            96.24,
+            96.03,
+            96.07
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         }
       }
@@ -3420,6 +4132,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.88
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 1.76,
+          "hist": [
+            1.79,
+            1.63,
+            1.66,
+            1.72,
+            1.87,
+            1.88
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.61,
+          "hist": [
+            1.81,
+            1.84,
+            1.71,
+            1.43,
+            1.49,
+            1.35
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.56,
+          "hist": [
+            0.0,
+            1.82,
+            0.0,
+            1.51,
+            0.0,
+            0.0
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 5.01,
           "hist": [
@@ -3429,6 +4174,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.03,
             4.98,
             5.01
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 5.01,
+          "hist": [
+            5.02,
+            5.07,
+            4.92,
+            5.03,
+            4.98,
+            5.01
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 2.13,
+          "hist": [
+            1.81,
+            2.52,
+            2.34,
+            2.23,
+            2.2,
+            1.67
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.69,
+          "hist": [
+            0.0,
+            2.04,
+            0.0,
+            2.1,
+            0.0,
+            0.0
           ]
         },
         "% Podrida": {
@@ -3442,6 +4220,23 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.55
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.53,
+          "hist": [
+            1.56,
+            1.52,
+            1.51,
+            1.46,
+            1.57,
+            1.55
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 88.87,
           "hist": [
@@ -3451,6 +4246,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             88.97,
             88.68,
             88.83
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 88.87,
+          "hist": [
+            88.86,
+            88.85,
+            89.03,
+            88.97,
+            88.68,
+            88.83
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.27,
+          "hist": [
+            96.38,
+            95.64,
+            95.95,
+            96.34,
+            96.31,
+            96.98
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 32.09,
+          "hist": [
+            0.0,
+            96.13,
+            0.0,
+            96.39,
+            0.0,
+            0.0
           ]
         }
       }
@@ -4001,6 +4829,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.06
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 1.99,
+          "hist": [
+            1.82,
+            2.27,
+            2.09,
+            1.72,
+            2.06
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.45,
+          "hist": [
+            1.49,
+            1.29,
+            1.55,
+            1.43,
+            1.5
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.93,
           "hist": [
@@ -4009,6 +4867,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.97,
             4.92,
             5.02
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.93,
+          "hist": [
+            4.98,
+            4.77,
+            4.97,
+            4.92,
+            5.02
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 1.77,
+          "hist": [
+            1.79,
+            1.62,
+            1.89,
+            1.7,
+            1.86
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "% Podrida": {
@@ -4021,6 +4909,22 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1.59
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.95,
+          "hist": [
+            1.45,
+            2.01,
+            3.21,
+            1.47,
+            1.59
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 86.71,
           "hist": [
@@ -4029,6 +4933,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             84.8,
             87.32,
             86.45
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 86.71,
+          "hist": [
+            89.08,
+            85.92,
+            84.8,
+            87.32,
+            86.45
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.78,
+          "hist": [
+            96.72,
+            97.08,
+            96.56,
+            96.88,
+            96.64
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         }
       }
@@ -4563,6 +5497,33 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.23
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 2.57,
+          "hist": [
+            2.0,
+            2.58,
+            2.45,
+            3.23
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.59,
+          "hist": [
+            1.57,
+            1.82,
+            1.48,
+            1.5
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.86,
           "hist": [
@@ -4570,6 +5531,33 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.01,
             4.87,
             4.6
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.86,
+          "hist": [
+            4.95,
+            5.01,
+            4.87,
+            4.6
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 1.77,
+          "hist": [
+            1.98,
+            1.95,
+            1.41,
+            1.72
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "% Podrida": {
@@ -4581,6 +5569,21 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.27
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.84,
+          "hist": [
+            1.77,
+            1.71,
+            1.59,
+            2.27
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 85.78,
           "hist": [
@@ -4588,6 +5591,33 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             84.74,
             86.23,
             85.89
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 85.78,
+          "hist": [
+            86.25,
+            84.74,
+            86.23,
+            85.89
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.65,
+          "hist": [
+            96.45,
+            96.23,
+            97.12,
+            96.78
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         }
       }
@@ -5064,6 +6094,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.71
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 3.2,
+          "hist": [
+            2.81,
+            3.23,
+            2.87,
+            3.36,
+            3.71
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.75,
+          "hist": [
+            1.45,
+            1.74,
+            1.8,
+            1.89,
+            1.85
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.38,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.89
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 5.02,
           "hist": [
@@ -5072,6 +6132,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.0,
             5.1,
             5.09
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 5.02,
+          "hist": [
+            4.95,
+            4.96,
+            5.0,
+            5.1,
+            5.09
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 1.92,
+          "hist": [
+            1.83,
+            1.9,
+            1.93,
+            1.93,
+            2.03
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.42,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.11
           ]
         },
         "% Podrida": {
@@ -5084,6 +6174,22 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.03
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 1.97,
+          "hist": [
+            1.84,
+            2.03,
+            2.14,
+            1.82,
+            2.03
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 84.74,
           "hist": [
@@ -5092,6 +6198,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             86.68,
             86.52,
             83.21
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 84.74,
+          "hist": [
+            83.79,
+            83.51,
+            86.68,
+            86.52,
+            83.21
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.33,
+          "hist": [
+            96.72,
+            96.37,
+            96.27,
+            96.18,
+            96.13
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 19.2,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            96.0
           ]
         }
       }
@@ -5565,6 +6701,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.87
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 4.45,
+          "hist": [
+            4.84,
+            3.82,
+            3.95,
+            4.79,
+            4.87
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.7,
+          "hist": [
+            1.93,
+            1.96,
+            1.5,
+            1.6,
+            1.51
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.4,
+          "hist": [
+            1.99,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.78,
           "hist": [
@@ -5573,6 +6739,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.97,
             4.39,
             4.43
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.78,
+          "hist": [
+            5.04,
+            5.07,
+            4.97,
+            4.39,
+            4.43
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 2.01,
+          "hist": [
+            2.16,
+            2.14,
+            1.96,
+            1.91,
+            1.9
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.42,
+          "hist": [
+            2.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "% Podrida": {
@@ -5585,6 +6781,22 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.22
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 2.36,
+          "hist": [
+            2.62,
+            2.01,
+            2.13,
+            2.8,
+            2.22
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 83.85,
           "hist": [
@@ -5593,6 +6805,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             83.81,
             83.52,
             84.1
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 83.85,
+          "hist": [
+            83.3,
+            84.51,
+            83.81,
+            83.52,
+            84.1
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.29,
+          "hist": [
+            95.91,
+            95.9,
+            96.53,
+            96.49,
+            96.6
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 19.18,
+          "hist": [
+            95.92,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         }
       }
@@ -6070,6 +7312,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.31
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 4.51,
+          "hist": [
+            5.47,
+            3.74,
+            4.85,
+            4.16,
+            4.31
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.69,
+          "hist": [
+            1.68,
+            1.49,
+            1.7,
+            1.69,
+            1.88
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.84,
           "hist": [
@@ -6078,6 +7350,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.86,
             4.87,
             4.76
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.84,
+          "hist": [
+            4.83,
+            4.88,
+            4.86,
+            4.87,
+            4.76
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 1.78,
+          "hist": [
+            1.79,
+            1.74,
+            1.74,
+            1.83,
+            1.81
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         },
         "% Podrida": {
@@ -6090,6 +7392,22 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.66
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 2.74,
+          "hist": [
+            2.27,
+            2.27,
+            2.26,
+            3.26,
+            3.66
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 83.26,
           "hist": [
@@ -6098,6 +7416,36 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             83.39,
             83.72,
             82.39
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 83.26,
+          "hist": [
+            82.34,
+            84.45,
+            83.39,
+            83.72,
+            82.39
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.53,
+          "hist": [
+            96.53,
+            96.77,
+            96.57,
+            96.48,
+            96.31
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         }
       }
@@ -6562,6 +7910,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.31
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 4.46,
+          "hist": [
+            4.1,
+            4.98,
+            4.05,
+            4.6,
+            3.74,
+            5.31
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.66,
+          "hist": [
+            1.64,
+            1.66,
+            1.66,
+            1.69,
+            1.64,
+            1.66
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.52,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.54,
+            1.58
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.91,
           "hist": [
@@ -6571,6 +7952,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.04,
             4.85,
             5.03
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.91,
+          "hist": [
+            4.82,
+            4.81,
+            4.93,
+            5.04,
+            4.85,
+            5.03
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 1.78,
+          "hist": [
+            1.78,
+            1.83,
+            1.7,
+            1.86,
+            1.72,
+            1.76
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.56,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.64,
+            1.69
           ]
         },
         "% Podrida": {
@@ -6584,6 +7998,23 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.0
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 3.04,
+          "hist": [
+            4.55,
+            2.64,
+            2.99,
+            3.04,
+            2.0,
+            3.0
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 83.33,
           "hist": [
@@ -6593,6 +8024,39 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             83.53,
             84.91,
             83.82
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 83.33,
+          "hist": [
+            82.3,
+            83.47,
+            81.96,
+            83.53,
+            84.91,
+            83.82
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.57,
+          "hist": [
+            96.59,
+            96.51,
+            96.64,
+            96.45,
+            96.64,
+            96.58
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 32.26,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            96.82,
+            96.74
           ]
         }
       }
@@ -6632,6 +8096,34 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.6,
             6.35
           ]
+        }
+      }
+    },
+    "RC.CC.05": {
+      "muestras": 5,
+      "controles": {
+        "% Danadas": {
+          "valor": 1.31,
+          "hist": [
+            1.16,
+            1.16,
+            1.23,
+            1.51,
+            1.49
+          ]
+        },
+        "% Sev. Danadas": {
+          "valor": 0.67,
+          "hist": [
+            0.61,
+            0.64,
+            0.66,
+            0.76,
+            0.68
+          ]
+        },
+        "Mat. Extranos": {
+          "valor": "AUSENTE"
         }
       }
     },
@@ -6763,6 +8255,29 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
+        }
+      }
+    },
+    "RC.CC.11": {
+      "muestras": 1,
+      "controles": {
+        "% Podrida Broken N": {
+          "valor": null
+        },
+        "Chias Broken": {
+          "valor": 0.69,
+          "hist": [
+            0.69
+          ]
+        },
+        "Mat. Extranos": {
+          "valor": "AUSENTE"
+        },
+        "Punto Cafe": {
+          "valor": 0.67,
+          "hist": [
+            0.67
+          ]
         }
       }
     },
@@ -6972,6 +8487,32 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.61
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 4.28,
+          "hist": [
+            4.59,
+            5.02,
+            3.88,
+            3.61
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.45,
+          "hist": [
+            1.29,
+            1.49,
+            1.37,
+            1.64
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 1.4,
+          "hist": [
+            1.25,
+            1.51,
+            1.43
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.99,
           "hist": [
@@ -6979,6 +8520,32 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.07,
             4.87,
             4.89
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.99,
+          "hist": [
+            5.11,
+            5.07,
+            4.87,
+            4.89
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 1.69,
+          "hist": [
+            1.68,
+            1.81,
+            1.54,
+            1.73
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 1.75,
+          "hist": [
+            1.8,
+            1.81,
+            1.65
           ]
         },
         "% Podrida": {
@@ -6990,6 +8557,21 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.39
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 3.21,
+          "hist": [
+            2.8,
+            3.95,
+            3.7,
+            2.39
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 83.31,
           "hist": [
@@ -6997,6 +8579,32 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             82.13,
             82.91,
             84.7
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 83.31,
+          "hist": [
+            83.49,
+            82.13,
+            82.91,
+            84.7
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 96.87,
+          "hist": [
+            97.03,
+            96.7,
+            97.09,
+            96.64
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 96.85,
+          "hist": [
+            96.94,
+            96.68,
+            96.92
           ]
         }
       }
@@ -7148,6 +8756,29 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "20-05-2026"
+        }
+      }
+    },
+    "RC.CC.08": {
+      "muestras": 1,
+      "controles": {
+        "Alambre 1.5cm": {
+          "valor": "DETECTADO"
+        },
+        "Clavos/Clips": {
+          "valor": "DETECTADO"
+        },
+        "Pase Patrones Pre OK": {
+          "valor": 6.0,
+          "hist": [
+            6.0
+          ]
+        },
+        "Pernos 2cm": {
+          "valor": "DETECTADO"
+        },
+        "Ultima Fecha Registro": {
+          "valor": "10-10-2026"
         }
       }
     },
@@ -8048,10 +9679,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.02": {
-      "muestras": 20,
+      "muestras": 21,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 5.7,
+          "valor": 5.85,
           "hist": [
             3.93,
             5.52,
@@ -8066,17 +9697,95 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.89,
             6.14,
             5.92,
-            6.03,
+            6.01,
             6.82,
             6.37,
-            6.56,
-            6.16,
-            6.16,
-            6.33
+            6.72,
+            6.93,
+            6.92,
+            6.33,
+            7.17
+          ]
+        },
+        "% Chias Lona 1 Caida": {
+          "valor": 5.85,
+          "hist": [
+            3.93,
+            5.52,
+            5.34,
+            5.25,
+            5.06,
+            5.28,
+            5.25,
+            5.52,
+            5.33,
+            5.23,
+            5.89,
+            6.14,
+            5.92,
+            6.01,
+            6.82,
+            6.37,
+            6.72,
+            6.93,
+            6.92,
+            6.33,
+            7.17
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 1.33,
+          "hist": [
+            1.78,
+            1.89,
+            1.98,
+            1.96,
+            1.88,
+            1.9,
+            2.0,
+            1.95,
+            1.98,
+            1.95,
+            1.98,
+            1.85,
+            0.53,
+            0.47,
+            0.53,
+            0.58,
+            0.51,
+            0.57,
+            0.56,
+            0.54,
+            0.6
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 1.31,
+          "hist": [
+            1.79,
+            1.93,
+            1.91,
+            1.93,
+            1.84,
+            2.01,
+            1.97,
+            1.96,
+            1.83,
+            1.96,
+            1.94,
+            0.68,
+            0.59,
+            0.59,
+            0.54,
+            0.63,
+            0.57,
+            0.57,
+            0.52,
+            0.53
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 4.98,
+          "valor": 4.95,
           "hist": [
             5.02,
             4.92,
@@ -8091,17 +9800,95 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             5.09,
             5.0,
             4.88,
-            4.89,
+            4.87,
             4.92,
             4.88,
-            4.89,
-            5.15,
-            5.15,
-            4.93
+            4.84,
+            4.87,
+            4.91,
+            4.93,
+            4.94
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.95,
+          "hist": [
+            5.02,
+            4.92,
+            5.02,
+            4.96,
+            5.0,
+            4.93,
+            4.97,
+            5.04,
+            4.82,
+            5.05,
+            5.09,
+            5.0,
+            4.88,
+            4.87,
+            4.92,
+            4.88,
+            4.84,
+            4.87,
+            4.91,
+            4.93,
+            4.94
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 0.94,
+          "hist": [
+            1.68,
+            1.53,
+            1.51,
+            1.61,
+            1.44,
+            1.46,
+            1.4,
+            1.41,
+            1.45,
+            1.39,
+            1.24,
+            1.14,
+            0.27,
+            0.31,
+            0.31,
+            0.27,
+            0.29,
+            0.29,
+            0.28,
+            0.26,
+            0.26
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.92,
+          "hist": [
+            1.56,
+            1.5,
+            1.5,
+            1.56,
+            1.43,
+            1.46,
+            1.53,
+            1.46,
+            1.37,
+            1.29,
+            1.23,
+            0.33,
+            0.27,
+            0.27,
+            0.3,
+            0.29,
+            0.3,
+            0.28,
+            0.27,
+            0.26
           ]
         },
         "% Podrida": {
-          "valor": 3.43,
+          "valor": 3.42,
           "hist": [
             4.59,
             2.56,
@@ -8116,17 +9903,50 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.2,
             3.49,
             3.1,
-            3.43,
+            3.27,
             3.03,
             3.41,
-            3.49,
-            3.36,
-            3.36,
-            3.23
+            3.26,
+            2.94,
+            3.32,
+            3.23,
+            4.03
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 3.42,
+          "hist": [
+            4.59,
+            2.56,
+            3.56,
+            4.44,
+            3.65,
+            3.12,
+            3.09,
+            3.24,
+            3.59,
+            3.72,
+            3.2,
+            3.49,
+            3.1,
+            3.27,
+            3.03,
+            3.41,
+            3.26,
+            2.94,
+            3.32,
+            3.23,
+            4.03
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
-          "valor": 82.02,
+          "valor": 82.0,
           "hist": [
             82.43,
             81.53,
@@ -8141,13 +9961,132 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             81.91,
             81.16,
             82.78,
-            82.18,
+            82.4,
             82.02,
             82.05,
-            81.5,
-            81.1,
-            81.1,
-            81.96
+            81.84,
+            82.2,
+            81.53,
+            81.96,
+            79.64
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 82.0,
+          "hist": [
+            82.43,
+            81.53,
+            82.06,
+            81.04,
+            82.35,
+            83.08,
+            83.14,
+            82.48,
+            82.31,
+            82.12,
+            81.91,
+            81.16,
+            82.78,
+            82.4,
+            82.02,
+            82.05,
+            81.84,
+            82.2,
+            81.53,
+            81.96,
+            79.64
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 97.73,
+          "hist": [
+            96.54,
+            96.58,
+            96.52,
+            96.43,
+            96.69,
+            96.64,
+            96.6,
+            96.64,
+            96.57,
+            96.66,
+            96.79,
+            97.01,
+            99.21,
+            99.22,
+            99.16,
+            99.16,
+            99.2,
+            99.15,
+            99.16,
+            99.19,
+            99.14
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 97.77,
+          "hist": [
+            96.65,
+            96.58,
+            96.59,
+            96.52,
+            96.74,
+            96.53,
+            96.5,
+            96.58,
+            96.8,
+            96.75,
+            96.83,
+            98.99,
+            99.15,
+            99.15,
+            99.16,
+            99.08,
+            99.13,
+            99.15,
+            99.22,
+            99.21
+          ]
+        }
+      }
+    },
+    "RC.CC.04": {
+      "muestras": 7,
+      "controles": {
+        "% Chias": {
+          "valor": 5.59,
+          "hist": [
+            4.1,
+            4.08,
+            4.5,
+            4.48,
+            6.1,
+            10.8,
+            5.1
+          ]
+        },
+        "% Dannadas": {
+          "valor": 7.71,
+          "hist": [
+            5.85,
+            7.93,
+            8.38,
+            8.25,
+            7.1,
+            9.85,
+            6.58
+          ]
+        },
+        "% Severamente Dannadas": {
+          "valor": 5.67,
+          "hist": [
+            4.1,
+            4.08,
+            4.5,
+            4.48,
+            6.1,
+            10.8,
+            5.6
           ]
         }
       }
@@ -8250,6 +10189,120 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "CONTROLADO"
         }
       }
+    },
+    "RC.CC.17": {
+      "muestras": 1,
+      "controles": {
+        "% Corte (max aceptable)": {
+          "valor": 5.13,
+          "hist": [
+            4.7,
+            4.7,
+            4.7,
+            3.5,
+            3.5,
+            3.5,
+            5.0,
+            5.0,
+            5.0,
+            7.0,
+            7.0,
+            8.0
+          ],
+          "labels": [
+            "6-6-26 P93",
+            "6-6-26 P93",
+            "6-6-26 P93",
+            "8-6-26 P94",
+            "8-6-26 P94",
+            "8-6-26 P94",
+            "9-6-26 P95",
+            "9-6-26 P95",
+            "9-6-26 P95",
+            "10-6-26 P96",
+            "10-6-26 P96",
+            "11-6-26 P97"
+          ]
+        },
+        "Manometro Autoclave": {
+          "valor": 4.0,
+          "hist": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "labels": [
+            "6-6-26 P93",
+            "6-6-26 P93",
+            "6-6-26 P93",
+            "8-6-26 P94",
+            "8-6-26 P94",
+            "8-6-26 P94",
+            "9-6-26 P95",
+            "9-6-26 P95",
+            "9-6-26 P95",
+            "10-6-26 P96",
+            "10-6-26 P96",
+            "11-6-26 P97",
+            "M13",
+            "M14",
+            "M15",
+            "M16"
+          ]
+        },
+        "Manometro Distribuidor": {
+          "valor": 7.0,
+          "hist": [
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0
+          ],
+          "labels": [
+            "6-6-26 P93",
+            "6-6-26 P93",
+            "6-6-26 P93",
+            "8-6-26 P94",
+            "8-6-26 P94",
+            "8-6-26 P94",
+            "9-6-26 P95",
+            "9-6-26 P95",
+            "9-6-26 P95",
+            "10-6-26 P96",
+            "10-6-26 P96",
+            "11-6-26 P97",
+            "M13",
+            "M14",
+            "M15",
+            "M16"
+          ]
+        }
+      }
     }
   },
   "FV 02-CV": {
@@ -8268,6 +10321,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             6.99
           ]
         },
+        "% Chias Lona 1 Caida": {
+          "valor": 5.98,
+          "hist": [
+            5.65,
+            5.57,
+            6.0,
+            5.93,
+            5.75,
+            6.0,
+            6.99
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 0.6,
+          "hist": [
+            0.97,
+            0.58,
+            0.55,
+            0.47,
+            0.43,
+            0.52,
+            0.65
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.56,
+          "hist": [
+            0.68,
+            0.61,
+            0.47,
+            0.6,
+            0.51,
+            0.53,
+            0.55
+          ]
+        },
         "% Pedazos Lona 1": {
           "valor": 4.87,
           "hist": [
@@ -8278,6 +10367,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.68,
             4.92,
             4.9
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.87,
+          "hist": [
+            4.87,
+            4.94,
+            4.76,
+            5.02,
+            4.68,
+            4.92,
+            4.9
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 0.43,
+          "hist": [
+            0.85,
+            0.48,
+            0.31,
+            0.3,
+            0.46,
+            0.29,
+            0.29
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.39,
+          "hist": [
+            0.75,
+            0.37,
+            0.32,
+            0.31,
+            0.37,
+            0.28,
+            0.3
           ]
         },
         "% Podrida": {
@@ -8292,6 +10417,24 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             3.62
           ]
         },
+        "% Podrida Lona 1 Caida": {
+          "valor": 3.64,
+          "hist": [
+            3.67,
+            3.47,
+            3.54,
+            3.57,
+            3.33,
+            4.25,
+            3.62
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": null
+        },
+        "% Podrida Lona 2": {
+          "valor": null
+        },
         "% Primera Banadera": {
           "valor": 81.84,
           "hist": [
@@ -8302,6 +10445,83 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             83.07,
             81.48,
             80.45
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 81.84,
+          "hist": [
+            81.96,
+            82.04,
+            81.91,
+            81.96,
+            83.07,
+            81.48,
+            80.45
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 98.98,
+          "hist": [
+            98.18,
+            98.94,
+            99.14,
+            99.24,
+            99.11,
+            99.19,
+            99.05
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 99.05,
+          "hist": [
+            98.57,
+            99.02,
+            99.21,
+            99.09,
+            99.12,
+            99.19,
+            99.15
+          ]
+        }
+      }
+    },
+    "RC.CC.04": {
+      "muestras": 7,
+      "controles": {
+        "% Chias": {
+          "valor": 4.61,
+          "hist": [
+            5.5,
+            5.53,
+            2.9,
+            6.83,
+            3.98,
+            3.13,
+            4.4
+          ]
+        },
+        "% Dannadas": {
+          "valor": 6.74,
+          "hist": [
+            5.58,
+            7.4,
+            5.95,
+            8.85,
+            5.75,
+            5.35,
+            8.3
+          ]
+        },
+        "% Severamente Dannadas": {
+          "valor": 4.61,
+          "hist": [
+            5.5,
+            5.53,
+            2.9,
+            6.83,
+            3.98,
+            3.13,
+            4.4
           ]
         }
       }
