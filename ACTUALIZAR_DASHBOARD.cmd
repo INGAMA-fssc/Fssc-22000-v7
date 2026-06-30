@@ -3,22 +3,22 @@ setlocal
 set "ROOT=%~dp0"
 cd /d "%ROOT%"
 
-echo [1/3] Actualizando Calidad (PPRo)...
-pushd "PPRo"
-"%ROOT%.venv\Scripts\python.exe" "scrape_quality.py" build-dashboard
-if errorlevel 1 (
-  popd
-  echo ERROR: fallo al actualizar Calidad.
-  exit /b 1
-)
-popd
-
-echo [2/3] Actualizando Produccion...
+echo [1/3] Actualizando Produccion...
 pushd "Produccion"
 "%ROOT%.venv\Scripts\python.exe" "scrape_produccion.py"
 if errorlevel 1 (
   popd
   echo ERROR: fallo al actualizar Produccion.
+  exit /b 1
+)
+popd
+
+echo [2/3] Actualizando Calidad (PPRo)...
+pushd "PPRo"
+"%ROOT%.venv\Scripts\python.exe" "scrape_quality.py" build-dashboard
+if errorlevel 1 (
+  popd
+  echo ERROR: fallo al actualizar Calidad.
   exit /b 1
 )
 popd

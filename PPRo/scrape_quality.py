@@ -745,7 +745,7 @@ def populate_lot_mapping():
     # 1. Cargar desde lote_info_pd02.json si existe en la raíz
     try:
         root_dir = Path(__file__).parent.parent
-        lote_json_path = root_dir / 'lote_info_pd02.json'
+        lote_json_path = (root_dir / 'Produccion' / 'lote_info_pd02.json' if (root_dir / 'Produccion' / 'lote_info_pd02.json').exists() else root_dir / 'lote_info_pd02.json')
         if lote_json_path.exists():
             data = json.loads(lote_json_path.read_text(encoding='utf-8'))
             for k, v in data.items():
@@ -948,8 +948,10 @@ def group_name(code, tab_name, tab_index=0, rows=None):
     if number <= 86:        return 'BSI 05-26'
     if number <= 92:        return 'RG 05-CV'
     if number <= 99:        return 'FV 02-CV'
+    if number <= 106:       return 'DA 04-CV'
+    if number <= 109:       return 'RG 05-CV'
     if number <= 120:       return 'DA 03-CV'
-    return None  # Rangos desconocidos sin identificador: omitir
+    return 'DA 04-CV'       # Fallback por defecto para planillas nuevas
 
 
 def summarize_code(code):

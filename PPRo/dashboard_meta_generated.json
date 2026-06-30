@@ -14,33 +14,33 @@
     },
     {
       "codigo": "RC.CC.02",
-      "ultimaFecha": "29-06-2026",
-      "ultimaHoja": "PLL 108",
-      "timestamp": "2026-06-29"
+      "ultimaFecha": "30-06-2026",
+      "ultimaHoja": "PLL 109",
+      "timestamp": "2026-06-30"
+    },
+    {
+      "codigo": "RC.CC.07",
+      "ultimaFecha": "27-06-2026",
+      "ultimaHoja": "DA 04-CV",
+      "timestamp": "2026-06-27"
+    },
+    {
+      "codigo": "RC.CC.06",
+      "ultimaFecha": "25-06-2026",
+      "ultimaHoja": "DA 04-CV",
+      "timestamp": "2026-06-25"
+    },
+    {
+      "codigo": "RC.CC.17",
+      "ultimaFecha": "24-06-2026",
+      "ultimaHoja": "DA 04-CV",
+      "timestamp": "2026-06-24"
     },
     {
       "codigo": "RC.CC.11",
       "ultimaFecha": "12-06-2026",
       "ultimaHoja": "BSI 03-26",
       "timestamp": "2026-06-12"
-    },
-    {
-      "codigo": "RC.CC.17",
-      "ultimaFecha": "11-06-2026",
-      "ultimaHoja": "DA 03-CV",
-      "timestamp": "2026-06-11"
-    },
-    {
-      "codigo": "RC.CC.07",
-      "ultimaFecha": "06-06-2026",
-      "ultimaHoja": "RG 05-CV",
-      "timestamp": "2026-06-06"
-    },
-    {
-      "codigo": "RC.CC.06",
-      "ultimaFecha": "05-06-2026",
-      "ultimaHoja": "RG 05-CV",
-      "timestamp": "2026-06-05"
     },
     {
       "codigo": "RC.CC.04",
@@ -55,16 +55,16 @@
       "timestamp": "2026-05-25"
     },
     {
+      "codigo": "RC.CC.05",
+      "ultimaFecha": "14-05-2026",
+      "ultimaHoja": "PLL 76",
+      "timestamp": "2026-05-14"
+    },
+    {
       "codigo": "RC.CC.13",
       "ultimaFecha": "14-05-2026",
       "ultimaHoja": "BSI 03-26 PLL 75",
       "timestamp": "2026-05-14"
-    },
-    {
-      "codigo": "RC.CC.05",
-      "ultimaFecha": "13-05-2026",
-      "ultimaHoja": "PLL 75",
-      "timestamp": "2026-05-13"
     },
     {
       "codigo": "RC.CC.10",
@@ -273,6 +273,7 @@
         "RC.CC.04",
         "RC.CC.06",
         "RC.CC.07",
+        "RC.CC.08",
         "RC.CC.14",
         "RC.CC.17"
       ],
@@ -281,7 +282,6 @@
         "RC.CC.02",
         "RC.CC.2.1",
         "RC.CC.05",
-        "RC.CC.08",
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.11",
@@ -343,15 +343,39 @@
       "present": [
         "RC.CC.1.1",
         "RC.CC.02",
-        "RC.CC.04",
         "RC.CC.06",
+        "RC.CC.07",
         "RC.CC.17"
       ],
       "missing": [
         "RC.CC.01",
         "RC.CC.2.1",
+        "RC.CC.04",
         "RC.CC.05",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "DA 04-CV",
+      "present": [
+        "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.06",
         "RC.CC.07",
+        "RC.CC.17"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.2.1",
+        "RC.CC.05",
         "RC.CC.08",
         "RC.CC.09",
         "RC.CC.10",
@@ -389,12 +413,12 @@
     {
       "tab": "FV 02-CV",
       "present": [
-        "RC.CC.02",
         "RC.CC.04"
       ],
       "missing": [
         "RC.CC.01",
         "RC.CC.1.1",
+        "RC.CC.02",
         "RC.CC.2.1",
         "RC.CC.05",
         "RC.CC.06",
@@ -582,18 +606,18 @@
       "tab": "RG 05-CV",
       "present": [
         "RC.CC.1.1",
+        "RC.CC.02",
         "RC.CC.04",
         "RC.CC.06",
         "RC.CC.07",
+        "RC.CC.08",
         "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
         "RC.CC.01",
-        "RC.CC.02",
         "RC.CC.2.1",
         "RC.CC.05",
-        "RC.CC.08",
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.11",

@@ -678,6 +678,8 @@ def summarize_record(code, sheet_id):
 
     try:
         tabs = get_tabs(sheet_id)
+        # Filtrar pestañas archivadas con fecha
+        tabs = [t for t in tabs if not re.search(r'\d{8}', t["name"])]
         record["tabs"] = [t["name"] for t in tabs]
         record["tabsCount"] = len(tabs)
         record["latestTab"] = tabs[-1]["name"] if tabs else ""
@@ -861,6 +863,8 @@ def build_lote_info_pd02():
     result = {}
     try:
         tabs = get_tabs(sheet_id)
+        # Filtrar pestañas archivadas con fecha
+        tabs = [t for t in tabs if not re.search(r'\d{8}', t["name"])]
         tabs11 = get_tabs(sheet11_id)
         tabs11_by_name = {t["name"]: t for t in tabs11}
         for tab in tabs:
@@ -896,6 +900,17 @@ def write_lote_info(payload):
         "window.LOTE_INFO_PD02 = " + json_text + ";",
         encoding="utf-8",
     )
+    # Asegurar copia en Produccion si estamos en la raíz, o viceversa
+    try:
+        for p_dir in [Path("Produccion"), Path("..")]:
+            if p_dir.exists():
+                (p_dir / "lote_info_pd02.json").write_text(json_text, encoding="utf-8")
+                (p_dir / "lote_info_pd02.js").write_text(
+                    "window.LOTE_INFO_PD02 = " + json_text + ";",
+                    encoding="utf-8",
+                )
+    except Exception as e:
+        print(f"[WARN] Error writing duplicate lote_info: {e}")
 
 
 if __name__ == "__main__":
