@@ -228,9 +228,9 @@
           "cumplimiento": 74.2
         },
         "AREA CALDERO(Yáskara)": {
-          "total_items": 2935,
-          "cumplen": 1974,
-          "cumplimiento": 67.3
+          "total_items": 3013,
+          "cumplen": 2030,
+          "cumplimiento": 67.4
         }
       },
       "total_areas": 9
@@ -649,13 +649,13 @@
         "cumplimiento": 74.2
       },
       "AREA CALDERO(Yáskara)": {
-        "total_items": 2935,
-        "cumplen": 1974,
-        "cumplimiento": 67.3
+        "total_items": 3013,
+        "cumplen": 2030,
+        "cumplimiento": 67.4
       }
     },
     "total_areas": 9,
     "cumplimiento_general": 55.9
   },
-  "last_updated": "2026-06-29T17:23:38.517949"
+  "last_updated": "2026-06-30T17:40:48.940440"
 }

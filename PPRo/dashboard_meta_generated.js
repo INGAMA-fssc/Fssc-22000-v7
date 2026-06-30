@@ -387,6 +387,30 @@ window.DASHBOARD_META_GENERATED = {
       "isComplete": false
     },
     {
+      "tab": "DA 05-CV",
+      "present": [
+        "RC.CC.07"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.02",
+        "RC.CC.2.1",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
       "tab": "FV 01-CV",
       "present": [
         "RC.CC.01",
