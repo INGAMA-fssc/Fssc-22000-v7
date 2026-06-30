@@ -4358,6 +4358,10 @@ function renderStages(){
                 <div class="chart-wrap" style="height: 180px;"><canvas id="chartTrendLona2"></canvas></div>
               </div>
               <div>
+                <div class="chart-title" style="font-size: 10px; margin-bottom: 6px; color: var(--accent2);">Eficiencia de Depuración de Chías (Flujo Tolva → L1 Mesa → Lona 2)</div>
+                <div class="chart-wrap" style="height: 180px;"><canvas id="chartTrendEficiencia"></canvas></div>
+              </div>
+              <div>
                 <div class="chart-title" style="font-size: 10px; margin-bottom: 6px; color: var(--accent2);">Peso por Libra en Clasificación (Lote Seleccionado)</div>
                 <div class="chart-wrap" style="height: 180px;"><canvas id="chartZarandaWeights"></canvas></div>
               </div>
@@ -5366,6 +5370,47 @@ function renderStageSeleccionadoSpecifics(L) {
         },
         scales: {
           y: { min: 0, max: 5, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8 } } },
+          x: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8 } } }
+        }
+      }
+    });
+  }
+
+  destroyChart('chartTrendEficiencia');
+  const cvTE = document.getElementById('chartTrendEficiencia');
+  if (cvTE) {
+    const sheets = computeSheets(selectedTab);
+    const tolva_chias = getHist(sheets, "RC.CC.02", "% Chias Lona 1 Caida") || { data: [], labels: [] };
+    const l1_mesa_chias = getHist(sheets, "RC.CC.02", "% Chias Lona 1 Mesa") || { data: [], labels: [] };
+    const l2_chias = getHist(sheets, "RC.CC.02", "% Chias Lona 2") || { data: [], labels: [] };
+    
+    const maxLen = Math.max(
+      (tolva_chias.data || []).length,
+      (l1_mesa_chias.data || []).length,
+      (l2_chias.data || []).length
+    );
+    const labels = Array.from({ length: maxLen }, (_, i) => "PLL " + (i + 1));
+    
+    charts.chartTrendEficiencia = new Chart(cvTE, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: '1. Entrada Tolva', data: tolva_chias.data || [], borderColor: '#eab308', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false },
+          { label: '2. Lona 1 (Mesa)', data: l1_mesa_chias.data || [], borderColor: '#f97316', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false },
+          { label: '3. Lona 2', data: l2_chias.data || [], borderColor: '#3b82f6', tension: .35, borderWidth: 1.5, pointRadius: 2, fill: false }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 8 }, boxWidth: 8 }
+          }
+        },
+        scales: {
+          y: { min: 0, max: 6, grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8 } } },
           x: { grid: { color: getColors().grid }, ticks: { color: getColors().ink3, font: { size: 8 } } }
         }
       }
