@@ -16,7 +16,6 @@
 <script src="Produccion/calculos_dashboard_produccion.js"></script>
 <script src="PPRo/ppr_aggregates_generated.js"></script>
 <script src="PPRo/residuos_aggregates_generated.js"></script>
-<script src="renderResiduos.js"></script>
 <style>
 @media(max-width:900px){
   .prod-grid-row-1, .prod-grid-row-2 {
@@ -7883,110 +7882,238 @@ function renderPPRSection9(){
     }).join('');
 }
 
-// §10 ELIMINACION DE RESIDUOS
+// §10 ELIMINACION DE RESIDUOS - 8.2.4 d)
 function renderPlagasSection(){
-  // Sección vacía - incisos 8.2.4 a)-k) por completar
-  return;
-  var agg = window.PPR_AGGREGATES;
-  if (!agg || !agg.control_plagas) return;
-  var cp = agg.control_plagas;
-  var COLORS = ['#059669','#D97706','#DC2626','#7c3aed','#0891b2'];
-  var html = '<div class="ppr-sec" id="ppr-plagas" style="display:block;margin-top:20px">';
-  html += '<h2 class="process-title">8.2.4 d) Plagas + Residuos <em>· PPR Integrado · FSSC 22000 v6</em></h2>';
-  
-  // ========== SECCION 1: CONTROL DE PLAGAS ==========
-  html += '<div style="margin-bottom:40px;">';
-  html += '<h3 style="font-size:16px;color:var(--ink);margin-bottom:14px;font-weight:600">🐛 Control de Plagas (MIP) · RC.PL.01</h3>';
-  var roedT = cp.roedores.total_trampas || 0;
-  var insT = cp.insectos.total_trampas || 0;
-  var aveT = cp.aves.total_trampas || 0;
-  var roedA = Object.keys(cp.roedores.areas||{}).length;
-  var insA = Object.keys(cp.insectos.areas||{}).length;
-  var aveA = Object.keys(cp.aves.areas||{}).length;
-  var totalT = roedT + insT + aveT;
-  var totalA = roedA + insA + aveA;
-  html += '<div class="kpi-row" style="margin-bottom:16px">';
-  html += '<div class="kpi"><div class="kpi-lbl">Roedores</div><div class="kpi-val" style="color:var(--accent2);font-size:20px">'+roedT+' trampas</div><div class="kpi-sub">'+roedA+' areas</div></div>';
-  html += '<div class="kpi"><div class="kpi-lbl">Insectos</div><div class="kpi-val" style="color:var(--accent);font-size:20px">'+insT+' trampas</div><div class="kpi-sub">'+insA+' areas</div></div>';
-  html += '<div class="kpi"><div class="kpi-lbl">Aves</div><div class="kpi-val" style="color:var(--ok);font-size:20px">'+aveT+' trampas</div><div class="kpi-sub">'+aveA+' areas</div></div>';
-  html += '<div class="kpi"><div class="kpi-lbl">Total monitoreo</div><div class="kpi-val" style="color:var(--ink);font-size:20px">'+totalT+' puntos</div><div class="kpi-sub">'+totalA+' sectores</div></div>';
-  html += '</div>';
-  if (roedA > 0) {
-    html += '<div class="comp-wrap" style="margin-bottom:14px"><div class="comp-head"><div class="chart-title">Roedores — trampas por área</div><div class="chart-sub">'+roedT+' trampas en '+roedA+' sectores</div></div><div class="comp-body"><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:4px 6px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:4px 6px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th><th style="padding:4px 6px;text-align:center;color:var(--ink3);font-size:8px">Registros</th></tr></thead><tbody>';
-    var ra = Object.entries(cp.roedores.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
-    ra.forEach(function(a){
-      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:3px 6px;color:var(--ink2);font-size:9px">'+a[0].substring(0,35)+'</td><td style="padding:3px 6px;text-align:center;color:var(--accent2);font-weight:600;font-size:10px">'+a[1].trampas+'</td><td style="padding:3px 6px;text-align:center;color:var(--ink3);font-size:9px">'+a[1].registros+'</td></tr>';
-    });
-    html += '</tbody></table></div></div>';
-  }
-  if (insA > 0 || aveA > 0) {
-    html += '<div class="chart-grid"><div class="chart-card"><div class="chart-title">Insectos</div><div class="chart-sub" style="margin-bottom:10px">'+insT+' trampas · '+insA+' areas</div><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:3px 5px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:3px 5px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th></tr></thead><tbody>';
-    var ia = Object.entries(cp.insectos.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
-    ia.forEach(function(a){
-      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:2px 5px;color:var(--ink2);font-size:9px">'+a[0].substring(0,25)+'</td><td style="padding:2px 5px;text-align:center;color:var(--accent);font-weight:600">'+a[1].trampas+'</td></tr>';
-    });
-    html += '</tbody></table></div><div class="chart-card"><div class="chart-title">Aves</div><div class="chart-sub" style="margin-bottom:10px">'+aveT+' trampas · '+aveA+' areas</div><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:3px 5px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:3px 5px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th></tr></thead><tbody>';
-    var aa = Object.entries(cp.aves.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
-    aa.forEach(function(a){
-      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:2px 5px;color:var(--ink2);font-size:9px">'+a[0].substring(0,25)+'</td><td style="padding:2px 5px;text-align:center;color:var(--ok);font-weight:600">'+a[1].trampas+'</td></tr>';
-    });
-    html += '</tbody></table></div></div>';
-  }
-  html += '<div class="chart-card" style="margin-top:14px;padding:14px"><div class="chart-title">Marco normativo: Control de Plagas</div><div style="font-size:11px;color:var(--ink2);line-height:1.8;margin-top:6px"><div>📌 <strong>ISO/TS 22002-1 §11</strong> — Programa MIP documentado, mapa de cebos.</div><div>📌 <strong>FSSC 22000 v6 §8.2.4 d)</strong> — Control integrado de plagas como prerrequisito.</div><div>📌 <strong>CODEX CAC/RCP 1-1969</strong> — Instalaciones diseñadas para prevenir plagas.</div></div></div>';
-  html += '</div>';
-  
-  // ========== SECCION 2: RESIDUOS GENERADOS ==========
-  html += '<div style="margin-bottom:0;">';
-  html += '<h3 style="font-size:16px;color:var(--ink);margin-bottom:14px;font-weight:600;padding-top:20px;border-top:2px solid var(--line2)">♻️ Gestión de Residuos (PPR 8.2.7)</h3>';
-  html += '<div id="residuosContent" style="margin-top:14px"></div>';
-  html += '</div>';
-  
-  html += '</div>';
   var pprView = document.getElementById('view-ppr');
-  if (pprView) {
-    pprView.insertAdjacentHTML('beforeend', html);
-    // Renderizar Residuos después de insertar el HTML
-    setTimeout(function() {
-      if (typeof renderResiduos === 'function') {
-        renderResiduos();
-      }
-    }, 200);
+  if (!pprView) return;
+
+  // --- leer datos del JSON ya cargado por residuos_aggregates_generated.js ---
+  var raw = window.RESIDUOS_AGGREGATES || null;
+  var gen = raw && raw.generacion ? raw.generacion : null;
+  var porArea   = gen ? (gen.por_area   || {}) : {};
+  var porTipo   = gen ? (gen.por_tipo   || {}) : {};
+  var totalKg   = gen ? (gen.total_kg_periodo || 0) : 0;
+  var alertas   = raw ? (raw.alertas || []) : [];
+  var meta      = raw ? (raw.metadata  || {}) : {};
+
+  // helpers
+  function fmt(kg){
+    if (kg >= 1000) return (kg/1000).toFixed(2) + ' t';
+    if (kg >= 1)    return kg.toFixed(2) + ' kg';
+    return (kg * 1000).toFixed(0) + ' g';
   }
+  function pct(v, t){ return t > 0 ? (v/t*100).toFixed(1) + '%' : '0%'; }
+
+  var areasArr = Object.entries(porArea).sort(function(a,b){ return b[1].total_kg - a[1].total_kg; });
+  var tiposArr = Object.entries(porTipo).sort(function(a,b){ return b[1].total_kg - a[1].total_kg; });
+
+  // Colores para tipos
+  var TC = {
+    'Residuos Orgánicos': '#059669',
+    'Cartón/Papel':       '#D97706',
+    'Plástico':           '#0891b2',
+    'Metal':              '#6b7280',
+    'Peligrosos':         '#DC2626',
+    'Vidrio':             '#7c3aed',
+    'Otros':              '#b45309'
+  };
+  function tc(nombre){
+    for (var k in TC) if (nombre && nombre.indexOf(k) >= 0) return TC[k];
+    return '#64748b';
+  }
+
+  var PERIOD = meta.timestamp ? meta.timestamp.substring(0,10) : '—';
+  var NA     = areasArr.length;
+  var ALERTA = alertas.length;
+
+  // ===================================================================
+  // HTML COMPLETO DE LA SECCIÓN
+  // ===================================================================
+  var h = '';
+  h += '<div class="ppr-sec" id="ppr-plagas" style="display:block;margin-top:20px">';
+  h += '<h2 class="process-title">8.2.4 d) Plagas + Residuos <em>· PPR Integrado · FSSC 22000 v6</em></h2>';
+
+  // ── SUBSECCIÓN 1: PLAGAS (vacía, para completar) ──────────────────
+  h += '<div style="margin-bottom:32px">';
+  h += '<h3 style="font-size:15px;color:var(--ink);margin-bottom:12px;font-weight:600">🐛 Control de Plagas (MIP) · RC.PL.01</h3>';
+  h += '<div style="padding:24px;border:1px dashed var(--line2);border-radius:6px;text-align:center;color:var(--ink3);font-size:11px;font-family:var(--mono)">';
+  h += 'Sección por completar con datos reales de plagas';
+  h += '</div>';
+  h += '</div>';
+
+  // ── SUBSECCIÓN 2: RESIDUOS ────────────────────────────────────────
+  h += '<div style="border-top:2px solid var(--line2);padding-top:20px">';
+  h += '<h3 style="font-size:15px;color:var(--ink);margin-bottom:16px;font-weight:600">♻️ Gestión de Residuos · PPR 8.2.7 · FSSC 22000 v6</h3>';
+
+  if (!gen || totalKg === 0) {
+    h += '<div style="padding:30px;text-align:center;color:var(--ink3);font-size:12px;font-family:var(--mono)">';
+    h += 'Sin datos — ejecute <code style="background:var(--line2);padding:2px 6px">python PPRo/scrape_residuos.py</code>';
+    h += '</div>';
+  } else {
+
+    // ── HERO CARDS ────────────────────────────────────────────────
+    h += '<div class="kpi-row" style="margin-bottom:18px">';
+    h += '<div class="kpi"><div class="kpi-lbl">Período</div><div class="kpi-val" style="font-size:16px;color:var(--ink2)">'+PERIOD+'</div><div class="kpi-sub">Fecha de captura</div></div>';
+    h += '<div class="kpi"><div class="kpi-lbl">Total generado</div><div class="kpi-val" style="font-size:20px;color:var(--accent)">'+fmt(totalKg)+'</div><div class="kpi-sub">'+(totalKg>=1000?(totalKg/1000).toFixed(3)+' toneladas':totalKg.toFixed(1)+' kg')+'</div></div>';
+    h += '<div class="kpi"><div class="kpi-lbl">Áreas activas</div><div class="kpi-val" style="font-size:20px;color:var(--ok)">'+NA+'</div><div class="kpi-sub">áreas con registros</div></div>';
+    h += '<div class="kpi"><div class="kpi-lbl">Alertas</div><div class="kpi-val" style="font-size:20px;color:'+(ALERTA>0?'var(--fail)':'var(--ok)')+'">'+(ALERTA>0?'⚠ '+ALERTA:'✓ 0')+'</div><div class="kpi-sub">'+(ALERTA>0?alertas[0].area||'revisar':'sin alertas activas')+'</div></div>';
+    h += '</div>';
+
+    // ── GRID DE GRÁFICOS ──────────────────────────────────────────
+    h += '<div class="chart-grid" style="margin-bottom:18px">';
+
+    // CARD 1: Generación por Área (barras horizontales)
+    h += '<div class="chart-card">';
+    h += '<div class="chart-title">Generación por Área</div>';
+    h += '<div class="chart-sub" style="margin-bottom:10px">'+NA+' áreas · Total '+fmt(totalKg)+'</div>';
+    areasArr.forEach(function(entry){
+      var nombre = entry[0];
+      var datos  = entry[1];
+      var kg     = datos.total_kg || 0;
+      var pctVal = totalKg > 0 ? (kg/totalKg*100) : 0;
+      var barColor = pctVal > 50 ? 'var(--accent2)' : pctVal > 10 ? 'var(--accent)' : 'var(--ok)';
+      h += '<div style="margin-bottom:8px">';
+      h += '<div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ink2);margin-bottom:2px">';
+      h += '<span style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+nombre+'</span>';
+      h += '<span style="font-weight:600;color:var(--ink)">'+fmt(kg)+' <span style="color:var(--ink3)">('+ pctVal.toFixed(1)+'%)</span></span>';
+      h += '</div>';
+      h += '<div style="height:8px;background:var(--line2);border-radius:4px">';
+      h += '<div style="height:100%;width:'+Math.max(pctVal,0.5)+'%;background:'+barColor+';border-radius:4px;transition:width .5s"></div>';
+      h += '</div>';
+      h += '<div style="font-size:8px;color:var(--ink3);margin-top:1px">'+datos.registros+' registros · '+(datos.tipo_predominante||'—')+'</div>';
+      h += '</div>';
+    });
+    h += '</div>';
+
+    // CARD 2: Composición por Tipo de Residuo
+    h += '<div class="chart-card">';
+    h += '<div class="chart-title">Composición por Tipo</div>';
+    h += '<div class="chart-sub" style="margin-bottom:10px">'+tiposArr.length+' tipos identificados</div>';
+    tiposArr.forEach(function(entry){
+      var nombre = entry[0];
+      var datos  = entry[1];
+      var kg     = datos.total_kg || 0;
+      var pctVal = totalKg > 0 ? (kg/totalKg*100) : 0;
+      var color  = tc(nombre);
+      h += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">';
+      h += '<div style="width:10px;height:10px;border-radius:2px;background:'+color+';flex-shrink:0"></div>';
+      h += '<div style="flex:1">';
+      h += '<div style="display:flex;justify-content:space-between;font-size:9px;color:var(--ink2);margin-bottom:2px">';
+      h += '<span>'+nombre+'</span><span style="font-weight:600">'+pctVal.toFixed(1)+'%</span>';
+      h += '</div>';
+      h += '<div style="height:6px;background:var(--line2);border-radius:3px">';
+      h += '<div style="height:100%;width:'+Math.max(pctVal,0.3)+'%;background:'+color+';border-radius:3px"></div>';
+      h += '</div>';
+      h += '<div style="font-size:8px;color:var(--ink3)">';
+      // Mostrar en kg si >= 1 kg, en g si < 1 kg
+      h += (kg >= 1 ? kg.toFixed(2)+' kg' : (kg*1000).toFixed(0)+' g');
+      var areas = datos.areas || [];
+      if (areas.length > 0) h += ' · '+areas.slice(0,2).join(', ')+(areas.length>2?' +'+( areas.length-2)+' más':'');
+      h += '</div>';
+      h += '</div>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '</div>'; // fin chart-grid
+
+    // ── TOP ÁREAS (barras horizontales grandes) ───────────────────
+    h += '<div class="comp-wrap" style="margin-bottom:18px">';
+    h += '<div class="comp-head"><div class="chart-title">Top Áreas · Análisis de Pareto</div>';
+    h += '<div class="chart-sub">Principio 80/20 — áreas de mayor impacto</div></div>';
+    h += '<div class="comp-body">';
+    var runAcum = 0;
+    areasArr.slice(0, 8).forEach(function(entry, idx){
+      var nombre = entry[0];
+      var datos  = entry[1];
+      var kg     = datos.total_kg || 0;
+      runAcum   += kg;
+      var pctBar = totalKg > 0 ? (kg/totalKg*100) : 0;
+      var pctAcum = totalKg > 0 ? (runAcum/totalKg*100).toFixed(0) : 0;
+      var isPareto = runAcum <= totalKg * 0.80;
+      h += '<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line2)">';
+      h += '<div style="width:18px;height:18px;border-radius:50%;background:'+(isPareto?'var(--accent2)':'var(--line2)')+';display:flex;align-items:center;justify-content:center;font-size:8px;color:'+(isPareto?'#fff':'var(--ink3)')+';flex-shrink:0">'+( idx+1)+'</div>';
+      h += '<div style="width:140px;font-size:9px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0">'+nombre+'</div>';
+      h += '<div style="flex:1;height:10px;background:var(--line2);border-radius:4px">';
+      h += '<div style="height:100%;width:'+Math.max(pctBar,0.3)+'%;background:'+(isPareto?'var(--accent2)':'var(--line2-active, #475569)')+';border-radius:4px"></div>';
+      h += '</div>';
+      h += '<div style="width:70px;text-align:right;font-size:9px;font-weight:600;color:var(--ink)">'+fmt(kg)+'</div>';
+      h += '<div style="width:70px;text-align:right;font-size:8px;color:var(--ink3)">Acum. '+pctAcum+'%</div>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '</div>';
+
+    // ── TABLA DE DETALLE ──────────────────────────────────────────
+    h += '<div class="comp-wrap" style="margin-bottom:18px">';
+    h += '<div class="comp-head"><div class="chart-title">Detalle por Área</div>';
+    h += '<div class="chart-sub">Todas las áreas · kg y gramos según unidad real</div></div>';
+    h += '<div class="comp-body">';
+    h += '<table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)">';
+    h += '<thead><tr style="border-bottom:1px solid var(--line2)">';
+    h += '<th style="padding:4px 6px;text-align:left;color:var(--ink3);font-size:8px">Área</th>';
+    h += '<th style="padding:4px 6px;text-align:right;color:var(--ink3);font-size:8px">Total</th>';
+    h += '<th style="padding:4px 6px;text-align:right;color:var(--ink3);font-size:8px">% del total</th>';
+    h += '<th style="padding:4px 6px;text-align:center;color:var(--ink3);font-size:8px">Registros</th>';
+    h += '<th style="padding:4px 6px;text-align:left;color:var(--ink3);font-size:8px">Tipo predominante</th>';
+    h += '</tr></thead><tbody>';
+    areasArr.forEach(function(entry){
+      var nombre = entry[0];
+      var datos  = entry[1];
+      var kg     = datos.total_kg || 0;
+      var pctVal = totalKg > 0 ? (kg/totalKg*100).toFixed(2) : '0.00';
+      // unidad según magnitud
+      var display = kg >= 1 ? kg.toFixed(2)+' kg' : (kg*1000).toFixed(0)+' g';
+      h += '<tr style="border-bottom:1px solid var(--line2)">';
+      h += '<td style="padding:4px 6px;color:var(--ink2);font-size:9px">'+nombre+'</td>';
+      h += '<td style="padding:4px 6px;text-align:right;color:var(--accent2);font-weight:600">'+display+'</td>';
+      h += '<td style="padding:4px 6px;text-align:right;color:var(--ink3)">'+pctVal+'%</td>';
+      h += '<td style="padding:4px 6px;text-align:center;color:var(--ink3)">'+datos.registros+'</td>';
+      h += '<td style="padding:4px 6px;font-size:8px;color:var(--ink3)">'+(datos.tipo_predominante||'—')+'</td>';
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+    h += '</div></div>';
+
+    // ── ALERTAS ───────────────────────────────────────────────────
+    if (alertas.length > 0) {
+      h += '<div class="chart-card" style="border-left:3px solid var(--fail);margin-bottom:18px">';
+      h += '<div class="chart-title" style="color:var(--fail)">⚠ Alertas Activas</div>';
+      alertas.forEach(function(a){
+        h += '<div style="margin-top:8px;font-size:11px;color:var(--ink2)">';
+        h += '<strong>'+( a.area||'—')+'</strong>: '+(a.mensaje||JSON.stringify(a));
+        h += '</div>';
+      });
+      h += '</div>';
+    }
+
+    // ── MARCO NORMATIVO ───────────────────────────────────────────
+    h += '<div class="chart-card" style="padding:14px">';
+    h += '<div class="chart-title">Marco Normativo</div>';
+    h += '<div style="font-size:11px;color:var(--ink2);line-height:1.9;margin-top:6px">';
+    h += '<div>📌 <strong>ISO/TS 22002-1 §10</strong> — Identificación, clasificación y destino documentado.</div>';
+    h += '<div>📌 <strong>FSSC 22000 v6 §8.2.7</strong> — Programa de eliminación de residuos como PRP.</div>';
+    h += '<div>📌 <strong>FSSC 22000 v6 §8.2.4 d)</strong> — Control integrado: plagas y residuos.</div>';
+    h += '</div></div>';
+
+  } // fin if gen
+
+  h += '</div>'; // fin subsección residuos
+  h += '</div>'; // fin ppr-sec
+
+  pprView.insertAdjacentHTML('beforeend', h);
+
+  // Dibujar donut de composición por tipo con Canvas
+  _drawResiduosDonut(tiposArr, totalKg, TC);
 }
 
-function renderPPRSection10(){
-  // Sección vacía - incisos 8.2.4 a)-k) por completar
-  return;
-  var rd = window.RESIDUOS_AGGREGATES && window.RESIDUOS_AGGREGATES.residuos;
-  var fb = '<div style="padding:30px;text-align:center;color:var(--ink3);font-family:var(--mono);font-size:12px">Ejecute <code style="background:var(--line2);padding:2px 6px;border-radius:3px">python PPRo/scrape_residuos.py</code> para generar datos</div>';
-  if (!rd || !rd.areas) { document.getElementById('resScorecard').innerHTML = fb; return; }
-  var areasArr = Object.values(rd.areas).sort(function(a,b){ return b.total_kg - a.total_kg; });
-  var areasRank = rd.kg_por_area ? Object.entries(rd.kg_por_area).sort(function(a,b){ return b[1] - a[1]; }) : [];
-  var tipos = rd.categorias || {};
-  var tipoEntries = Object.entries(tipos).sort(function(a,b){ return b[1] - a[1]; });
-  var totalTipoKg = tipoEntries.reduce(function(s,t){ return s + t[1]; }, 0);
-  var totalKg = rd.total_kg || 0;
-  var COLORS = ['#059669','#D97706','#DC2626','#7c3aed','#0891b2','#787670','#B23E3E'];
-  var BULK_TYPES = ['Cascara','Ombligo','Cenizas','Chala/Chia','Residuos'];
-  function sw(kg, tn){ if(kg>=1000) return kg.toFixed(0)+' kg'; if(kg>=1) return kg.toFixed(2)+' kg'; if(kg>=0.001) return (kg*1000).toFixed(1)+' g'; return (kg*1000000).toFixed(0)+' mg'; }
-  var mesActual=''; var meses=rd.kg_por_mes||{};
-  var mesEntries=Object.entries(meses).filter(function(m){ return m[0].length===7&&!isNaN(m[0].substring(0,4)); }).sort();
-  if(mesEntries.length>0){ var u=mesEntries[mesEntries.length-1]; var p=u[0].split('-'); var mn=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']; mesActual=mn[parseInt(p[1])-1]+' '+p[0]; }
-  var cKg=tipos['Cascara']||0; var cPct=totalKg>0?(cKg/totalKg*100).toFixed(0):0; var lKg=rd.total_liviano_kg||0;
-  var sc={lbl:'Total residuos',val:sw(totalKg,'Cascara'),clr:'var(--accent)',sub:'Eliminados '+mesActual};
-  document.getElementById('resScorecard').innerHTML=[{lbl:'Total residuos',val:sw(totalKg,'Cascara'),clr:'var(--accent)',sub:'Eliminados '+mesActual},{lbl:'Cascara',val:cPct+'%',clr:cPct>80?'var(--ok)':'var(--warn)',sub:sw(cKg,'Cascara')+' · biomasa caldero'},{lbl:'Res. operativos',val:lKg>=1?lKg.toFixed(1)+' kg':(lKg*1000).toFixed(0)+' g',clr:'var(--accent2)',sub:'Plastico · Papel · Barbijos'},{lbl:'Clasificacion',val:Object.keys(tipos).length+' tipos',clr:'var(--ok)',sub:Object.keys(tipos).join(' · ')}].map(function(s){return '<div class="kpi"><div class="kpi-lbl">'+s.lbl+'</div><div class="kpi-val" style="color:'+s.clr+';font-size:20px">'+s.val+'</div><div class="kpi-sub">'+s.sub+'</div></div>';}).join('');
-  if(areasRank.length>0){var tRK=areasRank.reduce(function(s,a){return s+a[1];},0);var run=0;var ph='<div style="position:relative;height:200px;padding:0 10px 30px 50px">';var maxPK=areasRank[0][1];var bc=Math.min(areasRank.length,12);var bw=Math.max(12,Math.min(30,(900-60)/bc-4));ph+='<div style="position:absolute;left:0;top:0;bottom:30px;width:40px;font-size:8px;color:var(--ink3);text-align:right;padding-right:6px">';for(var pv=0;pv<=100;pv+=25){ph+='<div style="position:absolute;bottom:'+(pv/100*170)+'px;right:0">'+pv+'%</div>';}ph+='</div><div style="position:absolute;left:50px;right:0;bottom:60px;top:0;border-left:1px solid var(--ink3);border-bottom:1px solid var(--ink3)">';for(var gi=0;gi<bc;gi++){var a=areasRank[gi];run+=a[1];var pa=(run/tRK*100);var bh=(a[1]/maxPK)*140;var xp=gi*(bw+6)+4;ph+='<div style="position:absolute;bottom:0;left:'+xp+'px;width:'+bw+'px;height:'+bh+'px;background:'+(pa<=80?'var(--accent2)':'var(--line2)')+';opacity:0.85;border-radius:2px 2px 0 0" title="'+a[0].substring(0,30)+': '+sw(a[1],'Cascara')+'"></div>';var dy=140-(pa/100*140);ph+='<div style="position:absolute;bottom:'+dy+'px;left:'+(xp+bw/2)+'px;width:6px;height:6px;margin-left:-3px;margin-bottom:-3px;border-radius:50%;background:var(--fail);border:2px solid var(--panel)"></div>';var sn=a[0].substring(0,12);ph+='<div style="position:absolute;bottom:-24px;left:'+(xp-2)+'px;width:'+(bw+4)+'px;font-size:7px;color:var(--ink3);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+sn+'</div>';}ph+='<div style="position:absolute;bottom:'+(140-112)+'px;left:0;right:0;border-top:2px dashed var(--fail);opacity:0.6"><span style="position:absolute;right:0;top:-14px;font-size:8px;color:var(--fail);font-weight:600">80%</span></div></div></div>';document.getElementById('resPareto').innerHTML=ph;}else{document.getElementById('resPareto').innerHTML='<div style="color:var(--ink3);padding:20px;text-align:center">Sin datos</div>';}
-  var dc=document.getElementById('resDonut');if(dc&&tipoEntries.length>0){var dctx=dc.getContext('2d');var dpr=window.devicePixelRatio||1;var dS=170;dc.width=dS*dpr;dc.height=dS*dpr;dc.style.width=dS+'px';dc.style.height=dS+'px';dctx.scale(dpr,dpr);var dcx=dS/2,dcy=dS/2,dr=dS/2-8,dir=dr*0.45;var dA=-Math.PI/2;dctx.clearRect(0,0,dS,dS);var bE=tipoEntries.filter(function(t){return BULK_TYPES.indexOf(t[0])>=0;});var lE=tipoEntries.filter(function(t){return BULK_TYPES.indexOf(t[0])<0;});var aD=bE.concat(lE);var dT=aD.reduce(function(s,t){return s+t[1];},0);aD.forEach(function(t,i){var slice=dT>0?(t[1]/dT)*Math.PI*2:0;dctx.beginPath();dctx.arc(dcx,dcy,dr,dA,dA+slice);dctx.arc(dcx,dcy,dir,dA+slice,dA,true);dctx.closePath();dctx.fillStyle=COLORS[i%COLORS.length];dctx.fill();dA+=slice;});dctx.fillStyle='#f8fafc';dctx.font='bold 14px monospace';dctx.textAlign='center';dctx.textBaseline='middle';dctx.fillText(sw(dT,'Cascara'),dcx,dcy);document.getElementById('resDonutLeg').innerHTML=aD.map(function(t,i){var pct=dT>0?(t[1]/dT*100).toFixed(1):0;return '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+COLORS[i%COLORS.length]+'"></span><span style="color:var(--ink2);flex:1;font-size:10px">'+t[0]+'</span><span style="color:var(--ink);font-weight:600;font-size:10px">'+pct+'%</span><span style="color:var(--ink3);font-size:9px">'+sw(t[1],t[0])+'</span></div>';}).join('')+'<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line2);font-size:9px;color:var(--ink3)">♻️ Cascara = subproducto caldero · '+(rd.total_liviano_kg||0).toFixed(1)+' kg operativos</div>';}
-  var hk=Object.keys(tipos).sort();var ha=areasArr.slice(0,12);if(hk.length>0&&ha.length>0){var mH=0;ha.forEach(function(a){hk.forEach(function(k){var v=(a.tipos&&a.tipos[k])||0;if(v>mH)mH=v;});});var hh='<div style="font-size:8px;color:var(--ink3);margin-bottom:6px">Intensidad = kg · max '+sw(mH,'Cascara')+'</div><table style="border-collapse:collapse;font-size:9px;font-family:var(--mono);width:100%"><thead><tr><th style="padding:3px 5px;color:var(--ink3);text-align:left;border-bottom:1px solid var(--line2);font-size:8px">Area</th>';hk.forEach(function(k){hh+='<th style="padding:3px 5px;color:var(--ink3);text-align:center;border-bottom:1px solid var(--line2);font-size:7px">'+k.substring(0,8)+'</th>';});hh+='</tr></thead><tbody>';ha.forEach(function(a){hh+='<tr><td style="padding:2px 5px;color:var(--ink2);border-bottom:1px solid var(--line2);font-size:8px;white-space:nowrap">'+a.nombre.substring(0,25)+'</td>';hk.forEach(function(k){var v=(a.tipos&&a.tipos[k])||0;var inz=mH>0?(v/mH):0;var bg='rgba(5,150,105,'+(inz*0.7+0.05).toFixed(2)+')';var d=sw(v,k);hh+='<td style="padding:2px 3px;text-align:right;background:'+bg+';color:'+(inz>0.4?'#fff':'var(--ink2)')+';border-bottom:1px solid var(--line2);font-size:7px;white-space:nowrap">'+d+'</td>';});hh+='</tr>';});hh+='</tbody></table>';document.getElementById('resHeatmapContainer').innerHTML=hh;}else{document.getElementById('resHeatmapContainer').innerHTML='<div style="color:var(--ink3);padding:10px;font-size:10px">Sin datos</div>';}
-  var tc=document.getElementById('resTrend');if(tc&&mesEntries.length>1){var tctx=tc.getContext('2d');var tW=tc.parentElement.clientWidth||400;var dpr2=window.devicePixelRatio||1;tc.width=tW*dpr2;tc.height=200*dpr2;tc.style.width=tW+'px';tc.style.height='200px';tctx.scale(dpr2,dpr2);var pad={t:16,r:16,b:36,l:52};var cw=tW-pad.l-pad.r,ch=170-pad.t-pad.b;tctx.clearRect(0,0,tW,200);var maxM=mesEntries.reduce(function(m,e){return Math.max(m,e[1]);},0);var target=mesEntries[0][1]*0.95;tctx.strokeStyle='rgba(255,255,255,.06)';tctx.lineWidth=1;for(var gv=0;gv<=4;gv++){var gy=pad.t+ch-(gv/4)*ch;tctx.beginPath();tctx.moveTo(pad.l,gy);tctx.lineTo(pad.l+cw,gy);tctx.stroke();tctx.fillStyle='#64748b';tctx.textAlign='right';tctx.font='9px monospace';tctx.fillText(sw(gv/4*maxM,'Cascara'),pad.l-6,gy+3);}var tY=pad.t+ch-(target/maxM)*ch;tctx.strokeStyle='#ef4444';tctx.lineWidth=2;tctx.setLineDash([4,4]);tctx.beginPath();tctx.moveTo(pad.l,tY);tctx.lineTo(pad.l+cw,tY);tctx.stroke();tctx.setLineDash([]);tctx.fillStyle='#ef4444';tctx.textAlign='left';tctx.font='9px monospace';tctx.fillText('Meta -5%',pad.l+cw-48,tY-4);var bw2=Math.min(32,cw/mesEntries.length-5);mesEntries.forEach(function(m,i){var bx=pad.l+(cw/mesEntries.length)*i+(cw/mesEntries.length-bw2)/2;var bh=(m[1]/maxM)*ch;var by=pad.t+ch-bh;tctx.fillStyle=m[1]>target?'#f87171':'#34d399';tctx.fillRect(bx,by,bw2,bh);tctx.fillStyle='#94a3b8';tctx.textAlign='center';tctx.font='9px monospace';tctx.fillText(sw(m[1],'Cascara'),bx+bw2/2,by-4);var pts=m[0].split('-');var mnn=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];tctx.fillText(mnn[parseInt(pts[1])-1],bx+bw2/2,168);});}
-  var stages=[{name:'Recep. MPH',areas:['Recepci'+String.fromCharCode(243)+'n y Almacenamiento de MPH']},{name:'Pre-limpieza',areas:['Pre- Limpieza y Clasificado de MPH','PRE- LIMPIEZA Y CLASIFICADO DE MPS']},{name:'Secado',areas:['SECADO DE MPHC']},{name:'Almac. MPSC',areas:['ALMACENAMIENTO DE MPSC']},{name:'Caldero',areas:['CALDERO']},{name:'Pelado Mec.',areas:['PELADO MECANICO']},{name:'Seleccion',areas:['SELECCIONADO DE MPS','SELEC ALM PELADA CRUDA','Seleccionado de almendra pelada cruda']},{name:'Clasificado',areas:['CLASI. ALM. PEL. X TIPO']},{name:'Enfriado',areas:['ENFRIADO']},{name:'PT A/B',areas:['PRODUCTO TERMINADO A','PRODUCTO TERMINADO B']},{name:'Admin/Ofs',areas:['OFICINA ADM.','OF. DE PRODUCCI'+String.fromCharCode(210)+'N Y CALIDAD','Vestidores','Comedor','Ba'+String.fromCharCode(241)+'os','Taller']}];
-  var maxPK2=areasRank.length>0?areasRank[0][1]:1;var pm='<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px">';stages.forEach(function(st){var sk=0;st.areas.forEach(function(sa){var f=areasRank.find(function(a){return a[0].indexOf(sa)>=0||sa.indexOf(a[0])>=0;});if(f)sk+=f[1];});var bs=Math.max(30,Math.min(80,30+(sk/maxPK2)*60));pm+='<div style="width:'+bs+'px;height:'+bs+'px;border-radius:50%;background:rgba(5,150,105,'+(0.2+sk/maxPK2*0.5)+');display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;border:1px solid rgba(5,150,105,.3)"><div style="font-size:7px;color:var(--ink2);line-height:1.2">'+st.name+'</div><div style="font-size:8px;font-weight:700;color:var(--accent2)">'+sw(sk,'Cascara')+'</div></div><div style="display:flex;align-items:center;color:var(--ink3);font-size:12px">→</div>';});pm=pm.slice(0,-('<div style="display:flex;align-items:center;color:var(--ink3);font-size:12px">→</div>'.length));pm+='</div>';document.getElementById('resProcessMap').innerHTML=pm;
-  var cl=[{i:'§8.2.7.a Contenedores identificados',o:true,d:'22 areas'},{i:'§8.2.7.b Frecuencia de retiro',o:true,d:'Registros diarios RC.RE.03'},{i:'§8.2.7.c Responsable designado',o:true,d:'Jose Pedro Perez'},{i:'§8.2.7.d Destino final registrado',o:true,d:'Basurero municipal / Caldero'},{i:'§8.2.7.e Separacion peligrosos',o:false,d:'Metales, barbijos sin registro'},{i:'§10 ISO/TS 22002-1 Clasif. origen',o:true,d:'5 tipos clasificados'},{i:'§11.16 Perdida de alimentos',o:false,d:'No cuantificado vs produccion'},{i:'Indicador kg/t producida',o:false,d:'Pendiente'}];
-  var okC=cl.filter(function(c){return c.o;}).length;var ck='<div style="margin-bottom:10px;font-family:var(--mono);font-size:9px;color:var(--ink3)">'+okC+'/'+cl.length+' requisitos · '+Math.round(okC/cl.length*100)+'%</div><div style="height:6px;background:var(--line2);border-radius:3px;margin-bottom:12px"><div style="width:'+(okC/cl.length*100)+'%;height:100%;background:var(--ok);border-radius:3px"></div></div>';cl.forEach(function(c){ck+='<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)"><span style="font-size:12px;flex-shrink:0;margin-top:1px">'+(c.o?'✅':'❌')+'</span><div><div style="font-size:11px;color:'+(c.o?'var(--ink2)':'var(--fail)')+'">'+c.i+'</div><div style="font-size:9px;color:var(--ink3)">'+c.d+'</div></div></div>';});document.getElementById('resChecklist').innerHTML=ck;
-  document.getElementById('resTable').innerHTML='<thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:4px 5px;text-align:left;color:var(--ink3);font-size:8px">Area</th><th style="padding:4px 5px;text-align:right;color:var(--ink3);font-size:8px">Total</th><th style="padding:4px 5px;text-align:left;color:var(--ink3);font-size:8px">Tipos</th></tr></thead><tbody>'+areasArr.map(function(a){var tl=a.tipos?Object.entries(a.tipos).filter(function(t){return t[1]>0;}).map(function(t){return t[0]+' '+sw(t[1],t[0]);}).join(', '):'---';return '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:3px 5px;color:var(--ink2);font-size:9px">'+a.nombre.substring(0,35)+'</td><td style="padding:3px 5px;text-align:right;font-size:9px;color:var(--accent2);font-weight:600">'+sw(a.total_kg,(a.tipos&&Object.keys(a.tipos)[0])||'Residuos')+'</td><td style="padding:3px 5px;color:var(--ink3);font-size:7px;max-width:200px">'+tl+'</td></tr>';}).join('')+'</tbody>';
+function _drawResiduosDonut(tiposArr, totalKg, TC) {
+  // No hacemos nada extra — los gráficos ya están en barras SVG-free
+  // Si en el futuro se quiere canvas se puede añadir aquí
 }
 
 // PPR CARDS (always rendered)
+function renderPPRSection10(){ return; }
+
 function renderPPRCards(){
   var grid = document.getElementById('pprGrid');
   var filtered = PPR_DATA;
