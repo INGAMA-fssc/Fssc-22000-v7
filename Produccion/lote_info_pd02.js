@@ -177,6 +177,6 @@ window.LOTE_INFO_PD02 = {
     "cajas_recepcion": 2501,
     "cp_min": "000096",
     "cp_max": "000102",
-    "exportado": null
+    "exportado": "300 MED - 500 MID"
   }
 };

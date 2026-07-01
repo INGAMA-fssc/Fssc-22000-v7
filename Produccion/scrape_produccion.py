@@ -255,63 +255,158 @@ def _make_metric(pts):
     labels = [p[0] for p in pts]
     hist = [round(p[1], 4) for p in pts]
     return {
-        "valor": hist[-1],
+        "valor": hist[-1] if hist else 0,
         "hist": hist,
         "labels": labels,
-        "min": round(min(hist), 4),
-        "max": round(max(hist), 4),
-        "avg": round(sum(hist) / len(hist), 4),
+        "min": round(min(hist), 4) if hist else 0,
+        "max": round(max(hist), 4) if hist else 0,
+        "avg": round(sum(hist) / len(hist), 4) if hist else 0,
+        "sum": round(sum(hist), 4) if hist else 0,
     }
 
 
 # ── RC.PD.05: Control de Ingreso a Cilindros ──────────────────────────────────
 def parse_rc_pd_05(rows):
-    """Parsea RC.PD.05: extrae Kg Ingreso, %H Entrada, %H Salida por sesion de cilindrado."""
+    """Parsea RC.PD.05: extrae Kg Ingreso, %H Entrada, %H Salida por calibre (tipo) y cilindros."""
     metrics = {}
-    data = rows[1:] if len(rows) > 1 else []
-    # col 5 = fecha ingreso, col 17 o 8 = kg ingreso (varía por depósito)
-    # col 18 = %H entrada, col 19 = %H salida
-    kg_pts, h_ent_pts, h_sal_pts = [], [], []
+    data = rows[3:] if len(rows) > 3 else []
+    
+    # Lists for overall averages and totals
+    h_ent_pts, h_sal_pts, total_kg_pts = [], [], []
+    
+    # Lists for specific calibers/types
+    large_ent_pts, large_sal_pts, large_kg_pts = [], [], []
+    medium_ent_pts, medium_sal_pts, medium_kg_pts = [], [], []
+    mezclada_ent_pts, mezclada_sal_pts, mezclada_kg_pts = [], [], []
+    midget_ent_pts, midget_sal_pts, midget_kg_pts = [], [], []
+    tiny_ent_pts, tiny_sal_pts, tiny_kg_pts = [], [], []
+    
+    # Lists for cylinders
+    cil_1_pts, cil_2_pts, cil_3_pts, cil_4_pts = [], [], [], []
+    
     latest, latest_ts = "", 0
-    for row in data:
+    for r_idx, row in enumerate(data):
         fecha = _cell(row, 5)
-        # Kg ingreso: buscar en col 17, 8, 11, 14, 20 (varía por depósito)
-        kg = None
-        for c in (17, 8, 11, 14, 20):
-            v = _pn(row, c)
-            if v and v > 100:
-                kg = v
-                break
-        # %H entrada y salida: col 18/19, o 12/13, o 15/16, o 21/22
-        h_ent = None
-        for c in (18, 12, 15, 21, 9):
-            v = _pn(row, c)
-            if v and 5 < v < 60:
-                h_ent = v
-                break
-        h_sal = None
-        for c in (19, 13, 16, 22, 10):
-            v = _pn(row, c)
-            if v and 3 < v < 40:
-                h_sal = v
-                break
-        label = fecha if fecha else f"M{len(kg_pts)+1}"
+        label = fecha if fecha else f"M{r_idx+1}"
+        cil_str = _cell(row, 4)
+        
+        # Parse Cylinder Number (can be "1", "2", "3", "4")
+        cil_num = None
+        try:
+            m = re.search(r'\d+', cil_str)
+            if m:
+                cil_num = int(m.group(0))
+        except:
+            pass
+            
         dt = parse_date(fecha)
         if dt and dt.timestamp() > latest_ts:
             latest_ts = dt.timestamp()
             latest = fecha
-        if kg:
-            kg_pts.append((label, kg))
-        if h_ent:
-            h_ent_pts.append((label, h_ent))
-        if h_sal:
-            h_sal_pts.append((label, h_sal))
-    if len(kg_pts) >= 2:
-        metrics["Kg Ingreso Cilindro"] = _make_metric(kg_pts)
-    if len(h_ent_pts) >= 2:
-        metrics["% Humedad Entrada"] = _make_metric(h_ent_pts)
-    if len(h_sal_pts) >= 2:
-        metrics["% Humedad Salida"] = _make_metric(h_sal_pts)
+            
+        # Parse metrics per type
+        # Large: Kg=8, Ent=9, Sal=10
+        l_kg = _pn(row, 8)
+        l_ent = _pn(row, 9)
+        l_sal = _pn(row, 10)
+        
+        # Medium: Kg=11, Ent=12, Sal=13
+        m_kg = _pn(row, 11)
+        m_ent = _pn(row, 12)
+        m_sal = _pn(row, 13)
+        
+        # Mezclada: Kg=14, Ent=15, Sal=16
+        mez_kg = _pn(row, 14)
+        mez_ent = _pn(row, 15)
+        mez_sal = _pn(row, 16)
+        
+        # Midget: Kg=17, Ent=18, Sal=19
+        mid_kg = _pn(row, 17)
+        mid_ent = _pn(row, 18)
+        mid_sal = _pn(row, 19)
+        
+        # Tiny: Kg=20, Ent=21, Sal=22
+        t_kg = _pn(row, 20)
+        t_ent = _pn(row, 21)
+        t_sal = _pn(row, 22)
+        
+        # Horizontal sum of Kilos for this session
+        row_kg_total = sum(k for k in (l_kg, m_kg, mez_kg, mid_kg, t_kg) if k is not None)
+        
+        # Distribute horizontal sum to specific cylinders
+        if row_kg_total > 0:
+            total_kg_pts.append((label, row_kg_total))
+            if cil_num == 1:
+                cil_1_pts.append((label, row_kg_total))
+            elif cil_num == 2:
+                cil_2_pts.append((label, row_kg_total))
+            elif cil_num == 3:
+                cil_3_pts.append((label, row_kg_total))
+            elif cil_num == 4:
+                cil_4_pts.append((label, row_kg_total))
+                
+        # Collect active moistures for session average
+        row_ent_vals = [v for v in (l_ent, m_ent, mez_ent, mid_ent, t_ent) if v is not None and 5 < v < 60]
+        row_sal_vals = [v for v in (l_sal, m_sal, mez_sal, mid_sal, t_sal) if v is not None and 3 < v < 40]
+        
+        if row_ent_vals:
+            h_ent_pts.append((label, sum(row_ent_vals) / len(row_ent_vals)))
+        if row_sal_vals:
+            h_sal_pts.append((label, sum(row_sal_vals) / len(row_sal_vals)))
+            
+        # Collect for individual calibers
+        if l_kg: large_kg_pts.append((label, l_kg))
+        if l_ent and 5 < l_ent < 60: large_ent_pts.append((label, l_ent))
+        if l_sal and 3 < l_sal < 40: large_sal_pts.append((label, l_sal))
+        
+        if m_kg: medium_kg_pts.append((label, m_kg))
+        if m_ent and 5 < m_ent < 60: medium_ent_pts.append((label, m_ent))
+        if m_sal and 3 < m_sal < 40: medium_sal_pts.append((label, m_sal))
+        
+        if mez_kg: mezclada_kg_pts.append((label, mez_kg))
+        if mez_ent and 5 < mez_ent < 60: mezclada_ent_pts.append((label, mez_ent))
+        if mez_sal and 3 < mez_sal < 40: mezclada_sal_pts.append((label, mez_sal))
+        
+        if mid_kg: midget_kg_pts.append((label, mid_kg))
+        if mid_ent and 5 < mid_ent < 60: midget_ent_pts.append((label, mid_ent))
+        if mid_sal and 3 < mid_sal < 40: midget_sal_pts.append((label, mid_sal))
+        
+        if t_kg: tiny_kg_pts.append((label, t_kg))
+        if t_ent and 5 < t_ent < 60: tiny_ent_pts.append((label, t_ent))
+        if t_sal and 3 < t_sal < 40: tiny_sal_pts.append((label, t_sal))
+        
+    # Build series
+    if h_ent_pts: metrics["% Humedad Entrada"] = _make_metric(h_ent_pts)
+    if h_sal_pts: metrics["% Humedad Salida"] = _make_metric(h_sal_pts)
+    if total_kg_pts: metrics["Total Kilos Secado"] = _make_metric(total_kg_pts)
+    
+    # Calibers
+    if large_ent_pts: metrics["Large %H Entrada"] = _make_metric(large_ent_pts)
+    if large_sal_pts: metrics["Large %H Salida"] = _make_metric(large_sal_pts)
+    if large_kg_pts: metrics["Large Kilos"] = _make_metric(large_kg_pts)
+    
+    if medium_ent_pts: metrics["Medium %H Entrada"] = _make_metric(medium_ent_pts)
+    if medium_sal_pts: metrics["Medium %H Salida"] = _make_metric(medium_sal_pts)
+    if medium_kg_pts: metrics["Medium Kilos"] = _make_metric(medium_kg_pts)
+    
+    if mezclada_ent_pts: metrics["Mezclada %H Entrada"] = _make_metric(mezclada_ent_pts)
+    if mezclada_sal_pts: metrics["Mezclada %H Salida"] = _make_metric(mezclada_sal_pts)
+    if mezclada_kg_pts: metrics["Mezclada Kilos"] = _make_metric(mezclada_kg_pts)
+    
+    if midget_ent_pts: metrics["Midget %H Entrada"] = _make_metric(midget_ent_pts)
+    if midget_sal_pts: metrics["Midget %H Salida"] = _make_metric(midget_sal_pts)
+    if midget_kg_pts: metrics["Midget Kilos"] = _make_metric(midget_kg_pts)
+    
+    if tiny_ent_pts: metrics["Tiny %H Entrada"] = _make_metric(tiny_ent_pts)
+    if tiny_sal_pts: metrics["Tiny %H Salida"] = _make_metric(tiny_sal_pts)
+    if tiny_kg_pts: metrics["Tiny Kilos"] = _make_metric(tiny_kg_pts)
+    
+    # Cylinders
+    metrics["Cilindro 1 Kilos"] = _make_metric(cil_1_pts)
+    metrics["Cilindro 2 Kilos"] = _make_metric(cil_2_pts)
+    metrics["Cilindro 3 Kilos"] = _make_metric(cil_3_pts)
+    metrics["Cilindro 4 Kilos"] = _make_metric(cil_4_pts)
+    
     return {"metrics": metrics, "latestDate": latest, "latestDateTs": latest_ts, "rows": len(rows)}
 
 
