@@ -16,6 +16,7 @@
 <script src="Produccion/calculos_dashboard_produccion.js"></script>
 <script src="PPRo/ppr_aggregates_generated.js"></script>
 <script src="PPRo/residuos_aggregates_generated.js"></script>
+<script src="renderResiduos.js"></script>
 <style>
 @media(max-width:900px){
   .prod-grid-row-1, .prod-grid-row-2 {
@@ -1346,11 +1347,6 @@ html[data-theme="light"] .login-error {
       </button>
     </div>
 
-    <!-- ♻️ Gestión Integrada de Residuos → PPR 8.2.7 FSSC 22000 v6 -->
-    <button class="sb-btn" id="sb-residuos" onclick="setView('residuos')">
-      <span>♻️</span> Gestión de Residuos
-    </button>
-
     <!-- 🛡️ Requisitos Adicionales FSSC v6 -->
     <button class="sb-btn" id="sb-parent-reqs" onclick="toggleSubmenu('submenu-reqs')">
       <span>🛡️</span> Requisitos FSSC v6 <span class="arrow" style="margin-left:auto">▼</span>
@@ -2284,10 +2280,6 @@ html[data-theme="light"] .login-error {
       </div>
 
     </div><!-- end view-ppr -->
-
-    <div class="view" id="view-residuos">
-      <div id="residuosContent" style="margin-bottom:40px"></div>
-    </div><!-- end view-residuos -->
 
     <div class="view" id="view-clausulas">
       <div id="clauseContent"></div>
@@ -7891,7 +7883,11 @@ function renderPlagasSection(){
   var cp = agg.control_plagas;
   var COLORS = ['#059669','#D97706','#DC2626','#7c3aed','#0891b2'];
   var html = '<div class="ppr-sec" id="ppr-plagas" style="display:block;margin-top:20px">';
-  html += '<h2 class="process-title">Control de Plagas (MIP) <em>· RC.PL.01 · 8.2.4 d)</em></h2>';
+  html += '<h2 class="process-title">8.2.4 d) Plagas + Residuos <em>· PPR Integrado · FSSC 22000 v6</em></h2>';
+  
+  // ========== SECCION 1: CONTROL DE PLAGAS ==========
+  html += '<div style="margin-bottom:40px;">';
+  html += '<h3 style="font-size:16px;color:var(--ink);margin-bottom:14px;font-weight:600">🐛 Control de Plagas (MIP) · RC.PL.01</h3>';
   var roedT = cp.roedores.total_trampas || 0;
   var insT = cp.insectos.total_trampas || 0;
   var aveT = cp.aves.total_trampas || 0;
@@ -7929,9 +7925,23 @@ function renderPlagasSection(){
   }
   html += '<div class="chart-card" style="margin-top:14px;padding:14px"><div class="chart-title">Marco normativo: Control de Plagas</div><div style="font-size:11px;color:var(--ink2);line-height:1.8;margin-top:6px"><div>📌 <strong>ISO/TS 22002-1 §11</strong> — Programa MIP documentado, mapa de cebos.</div><div>📌 <strong>FSSC 22000 v6 §8.2.4 d)</strong> — Control integrado de plagas como prerrequisito.</div><div>📌 <strong>CODEX CAC/RCP 1-1969</strong> — Instalaciones diseñadas para prevenir plagas.</div></div></div>';
   html += '</div>';
+  
+  // ========== SECCION 2: RESIDUOS GENERADOS ==========
+  html += '<div style="margin-bottom:0;">';
+  html += '<h3 style="font-size:16px;color:var(--ink);margin-bottom:14px;font-weight:600;padding-top:20px;border-top:2px solid var(--line2)">♻️ Gestión de Residuos (PPR 8.2.7)</h3>';
+  html += '<div id="residuosContent" style="margin-top:14px"></div>';
+  html += '</div>';
+  
+  html += '</div>';
   var pprView = document.getElementById('view-ppr');
   if (pprView) {
     pprView.insertAdjacentHTML('beforeend', html);
+    // Renderizar Residuos después de insertar el HTML
+    setTimeout(function() {
+      if (typeof renderResiduos === 'function') {
+        renderResiduos();
+      }
+    }, 200);
   }
 }
 
@@ -9665,8 +9675,6 @@ if(document.readyState==='loading'){
   init();
 }
 </script>
-
-<script src="renderResiduos.js"></script>
 
 <div class="chat-panel" id="chatPanel" style="display:none">
   <div class="chat-head"><div><div class="title">Asistente SGIA</div><div class="sub">FSSC 22000 v6 · INGAMA</div></div><button onclick="toggleChat()" style="color:white;margin-left:auto;font-size:18px">✕</button></div>
