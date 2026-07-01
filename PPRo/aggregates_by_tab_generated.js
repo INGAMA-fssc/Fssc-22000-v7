@@ -260,14 +260,6 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
-    "RC.CC.2.1": {
-      "muestras": 1,
-      "controles": {
-        "% Corte Chias": {
-          "valor": null
-        }
-      }
-    },
     "RC.CC.04": {
       "muestras": 8,
       "controles": {

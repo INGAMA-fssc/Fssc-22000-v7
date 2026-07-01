@@ -657,5 +657,5 @@ window.PPR_AGGREGATES = {
     "total_areas": 9,
     "cumplimiento_general": 55.9
   },
-  "last_updated": "2026-06-30T17:40:48.940440"
+  "last_updated": "2026-07-01T09:16:44.477206"
 };
