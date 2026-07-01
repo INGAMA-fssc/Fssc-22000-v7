@@ -307,21 +307,6 @@ def parse_rc_cc_02(rows):
     return res
 
 
-def parse_rc_cc_21(rows):
-    pedazos = []
-    labels = []
-    for row in rows[1:]:
-        if len(row) < 9:
-            continue
-        val = to_float(row[8])
-        if val is not None:
-            pedazos.append(val)
-            labels.append(str(row[0] or f'M{len(pedazos)}').strip())
-    return {
-        '% Corte Chias': make_series_payload(pedazos, labels, 'mean'),
-    }
-
-
 def parse_rc_cc_01(rows):
     ombligo = []
     ombligo_labels = []
@@ -907,7 +892,7 @@ REFERENCE_TAB_ORDER = [
 
 def group_name(code, tab_name, tab_index=0, rows=None):
     direct_name = canonical_tab_name(tab_name)
-    if code in {'RC.CC.01', 'RC.CC.1.1', 'RC.CC.2.1', 'RC.CC.06', 'RC.CC.08', 'RC.CC.09', 'RC.CC.10', 'RC.CC.13', 'RC.CC.14', 'RC.CC.17'}:
+    if code in {'RC.CC.01', 'RC.CC.1.1', 'RC.CC.06', 'RC.CC.08', 'RC.CC.09', 'RC.CC.10', 'RC.CC.13', 'RC.CC.14', 'RC.CC.17'}:
         if direct_name:
             return direct_name
         if 1 <= tab_index <= len(REFERENCE_TAB_ORDER):
@@ -959,8 +944,7 @@ def summarize_code(code):
         'RC.CC.01': parse_rc_cc_01,
         'RC.CC.1.1': parse_rc_cc_011,
         'RC.CC.02': parse_rc_cc_02,
-        'RC.CC.2.1': parse_rc_cc_21,
-        'RC.CC.04': parse_rc_cc_04,
+            'RC.CC.04': parse_rc_cc_04,
         'RC.CC.05': parse_rc_cc_05,
         'RC.CC.06': parse_rc_cc_06,
         'RC.CC.07': parse_rc_cc_07,
@@ -1082,7 +1066,6 @@ def build_all():
         'RC.CC.01',
         'RC.CC.1.1',
         'RC.CC.02',
-        'RC.CC.2.1',
         'RC.CC.04',
         'RC.CC.05',
         'RC.CC.06',
@@ -1163,8 +1146,7 @@ if __name__ == '__main__':
             'RC.CC.01',
             'RC.CC.1.1',
             'RC.CC.02',
-            'RC.CC.2.1',
-            'RC.CC.04',
+                'RC.CC.04',
             'RC.CC.05',
             'RC.CC.06',
             'RC.CC.07',

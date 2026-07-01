@@ -55,7 +55,6 @@ RC_CC_SHEETS: dict[str, str] = {
     "RC.CC.01":  "1d0prT3LWszhEhg4zvmgBxQf4bxrLz_e7kF8AAhNijcE",
     "RC.CC.1.1": "1YhGfSrQ3YtOL535wnerlmCYNxPni8ThzX41WDfy-Fs4",
     "RC.CC.02":  "180CSHCjVKgng9xKAYFTthUfNr_qhNKeGuEXjIPF7tLU",
-    "RC.CC.2.1": "1pS2egPZM_IuEFj33iyMkkXOkMt1uUJL0XrJz0pE1hNU",
     "RC.CC.04":  "1HHW21Eql5j_AlgWrEg92hquBqkEo6t7wCiqpZ2fO_8g",
     "RC.CC.05":  "19tAPT8hR8gUziLQNxVL5V0eo866C4IUr9ljzXWI5mnA",
     "RC.CC.06":  "1Azuyxj2TNKLmNzqx6QvYCLHTlF9v7xr3CJkK0_mt0uI",
