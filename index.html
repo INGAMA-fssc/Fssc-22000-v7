@@ -2066,6 +2066,9 @@ html[data-theme="light"] .login-error {
     <!-- ═══════════ PPR ═══════════ -->
     <div class="view" id="view-ppr">
 
+      <!-- PPR Content (Main Grid of 11 Clauses) -->
+      <div id="pprContent" style="margin-bottom:40px"></div>
+
       <!-- PPR Section selector (like lote tabs in Calidad) -->
       <div class="section-label">Programas de Prerrequisitos · FSSC 22000 v6 · Cláusula 8.2.4</div>
       <div class="tab-row" id="pprTabRow" style="margin-bottom:20px"></div>
@@ -3866,10 +3869,25 @@ function toggleSubmenu(id) {
   }
 }
 
+// Definición de 11 Cláusulas PPR FSSC 22000 v6 § 8.2.4
+const PPR_CLAUSES = [
+  {id:'ppr01', num:'8.2.4_a', name:'Infraestructuras', desc:'Localización, diseño, construcción y mantenimiento', sheet:'1CqMlL6QoA9wGanTfxMO4tuZ5Nm7o_aDC'},
+  {id:'ppr02', num:'8.2.4_b', name:'Servicios (Aire, Agua, Energía)', desc:'Disponibilidad y control de servicios esenciales', sheet:'1Lw-ijZ_-tX3ev-T1iDFbsrpP5mzjbmAv'},
+  {id:'ppr03', num:'8.2.4_c', name:'Control de Plagas y Residuos', desc:'Plan integrado de plagas y gestión de residuos', sheet:'1KC_7lW_0bVC50n_SO1tp2ja65GGhEJl8'},
+  {id:'ppr04', num:'8.2.4_d', name:'Mantenimiento y Equipos', desc:'Validación de equipos y procedimientos', sheet:'1n9ylyLGgUFhYKalgMgv_b6RESMAw8DMX'},
+  {id:'ppr05', num:'8.2.4_e', name:'Gestión de Proveedores', desc:'Selección, evaluación y control', sheet:'1u-4TuZshjuxdYpCzeEpQLOI68bN_HvnM'},
+  {id:'ppr06', num:'8.2.4_f', name:'Materiales Comprados', desc:'Control de especificación e ingredientes', sheet:'1UaVEp4FGgVTCDPAVJCjK8s7yMHOG_NzS'},
+  {id:'ppr07', num:'8.2.4_g', name:'Prevención Contaminación Cruzada', desc:'Diseño y procedimientos de separación', sheet:'1T6PNKk6TBl3cmxpguVMTzeEW7_xM_rfN'},
+  {id:'ppr08', num:'8.2.4_h', name:'Sanitización', desc:'Limpieza y desinfección efectiva', sheet:'1mtlAM2ScbzRYjNUA3so7ltkkQSUAWfZJ'},
+  {id:'ppr09', num:'8.2.4_i', name:'Higiene del Personal', desc:'Capacitación, equipo y salud', sheet:'1RVvVPejRZSonvtkfLkFueuZq-diFXKYp'},
+  {id:'ppr10', num:'8.2.4_j', name:'Información del Producto', desc:'Trazabilidad y etiquetado', sheet:'1s9RTgG0474_ig4K0VBWu_wFtih9kKBCw'},
+  {id:'ppr11', num:'8.2.4_k', name:'Otros Aspectos', desc:'Transporte, almacenamiento y complementarios', sheet:'1SGCMllVypdEb7EUtY3-BlG6BKA8VQAVs'},
+];
+
 function selectPPRFilter(filterType, btnId) {
   activePPRFilterType = filterType || 'all';
-  var map = {'ppr01':['PPR-01'],'ppr02':['PPR-02'],'ppr03':['PPR-03'],'ppr04':['PPR-04'],'ppr05':['PPR-05'],'ppr06':['PPR-06'],'ppr07':['PPR-07'],'ppr08':['PPR-08'],'ppr09':['PPR-09'],'ppr10':['PPR-10'],'ppr11':['PPR-11'],'higiene':['PPR-08','PPR-09'],'plagas':['PPR-03'],'cruzada':['PPR-07'],'recepcion':['PPR-05','PPR-06']};
-  pprFilterNums = map[filterType] || null;
+  document.querySelectorAll('.sb-ppr-btn, .sb-sub-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(btnId)?.classList.add('active');
   setView('ppr');
 }
 
@@ -7485,19 +7503,44 @@ function enrichPPRData(){
 }
 
 function renderPPR(){
-  enrichPPRData();
-  document.querySelectorAll('.ppr-sec').forEach(function(el){ el.style.display='none'; });
+  // Mostrar todas las 11 cláusulas PPR FSSC 22000 v6 § 8.2.4
+  const content = document.getElementById('pprContent');
+  if (!content) return;
   
-  if (activePPRFilterType === 'ppr03') {
-    var oldPlagas = document.getElementById('ppr-plagas');
-    if (oldPlagas) oldPlagas.remove();
-    var sec = document.getElementById('ppr-s10');
-    if (sec) sec.style.display = 'block';
-    renderPPRSection10();
-    renderPlagasSection();
-    return;
-  }
+  let html = `
+    <div class="section-head" style="margin-bottom:24px">
+      <div>
+        <div class="eyebrow">PROGRAMAS PRERREQUISITOS</div>
+        <div class="h2 serif" style="color:var(--green-700)">11 Cláusulas FSSC 22000 v6 § 8.2.4</div>
+        <div class="muted" style="margin-top:8px">ISO/TS 22002-1 — Sistemas de Gestión de Seguridad</div>
+      </div>
+    </div>
+    
+    <div class="ppr-grid" style="grid-template-columns:repeat(auto-fit,minmax(350px,1fr));">
+  `;
   
+  PPR_CLAUSES.forEach((clause, idx) => {
+    const status = 'activo';
+    html += `
+      <div class="ppr-card ${status}" onclick="selectPPRFilter('${clause.id}','sb-${clause.id}')">
+        <div class="ppr-num">${(idx+1).toString().padStart(2,'0')}</div>
+        <div class="ppr-ref">${clause.num}</div>
+        <div class="ppr-name">${clause.name}</div>
+        <div class="ppr-norm" style="font-size:12px;color:var(--ink2)">${clause.desc}</div>
+        <div class="ppr-docs-lbl">Recursos</div>
+        <div class="ppr-doc">
+          <a href="https://docs.google.com/spreadsheets/d/${clause.sheet}/edit?usp=sharing" target="_blank" style="color:var(--green-600);text-decoration:none;font-weight:500">
+            📊 Ver Google Sheet →
+          </a>
+        </div>
+      </div>
+    `;
+  });
+  
+  html += `</div>`;
+  content.innerHTML = html;
+  
+  // Renderizar secciones adicionales si está en 'all'
   if (activePPRFilterType !== 'all') {
     return;
   }

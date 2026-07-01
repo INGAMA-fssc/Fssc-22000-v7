@@ -1,242 +1,175 @@
 # PRE-REQUISITOS INGAMA DASHBOARD 2026
+## 11 Cláusulas FSSC 22000 v6 § 8.2.4 (ISO/TS 22002-1)
 
-## 📋 Tabla de Contenidos
-- [Requisitos del Sistema](#requisitos-del-sistema)
-- [Instalación](#instalación)
-- [Configuración](#configuración)
-- [Estructura de Carpetas](#estructura-de-carpetas)
-- [Datos y Google Sheets](#datos-y-google-sheets)
-- [Ejecución del Dashboard](#ejecución-del-dashboard)
-- [Verificación](#verificación)
-- [Solución de Problemas](#solución-de-problemas)
-
----
-
-## Requisitos del Sistema
-
-### Hardware Mínimo
-- **CPU**: Intel i5 / AMD Ryzen 5 (2 cores mínimo)
-- **RAM**: 8 GB
-- **Almacenamiento**: 2 GB libres
-- **Red**: Conexión a internet para Google Sheets
-
-### Sistema Operativo
-- Windows 10/11 (recomendado)
-- macOS 10.14+
-- Linux (Ubuntu 18.04+)
-
-### Software Requerido
-- **Python**: 3.12+ (recomendado: 3.12.10)
-- **Git**: 2.30+
-- **VS Code**: Latest (opcional pero recomendado)
-
----
-
-## Instalación
-
-### 1. Clonar Repositorio
+### Instalación Rápida
 ```bash
 git clone https://github.com/moronever21-dot/INGAMA.git
 cd INGAMA
-```
-
-### 2. Crear Entorno Virtual
-```bash
-# Windows
 python -m venv .venv
 .venv\Scripts\activate
-
-# macOS/Linux
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3. Instalar Dependencias
-```bash
 pip install -r requirements.txt
-```
-
-#### Paquetes Principales
-- **FastAPI**: 0.138.2 (backend ASGI)
-- **Uvicorn**: 0.49.0 (servidor)
-- **SQLAlchemy**: 2.0.51 (ORM)
-- **Pandas**: 2.2.3 (procesamiento datos)
-- **Requests**: 2.31.0 (HTTP)
-
----
-
-## Configuración
-
-### Google Sheets
-No se requiere API key. El dashboard usa Google Sheets públicos (acceso vía `gviz/tq`).
-
-Los IDs de hojas están en `sheets_config.py`:
-
-```python
-PPR_SHEETS = {
-    "CONTROL_PLAGAS": "1Lrs4UFXJSEmTyuyGMwFMf78bpbjxvZNf",
-    "LIMPIEZA_DESINFECCION": "19lKYweHbMm0hD_ADeTGFA6cDKnYH2a9kijJ6LFU1obI",
-    "HIGIENE_PERSONAL": "1m7TWDl9dxK4betTK4n1667m-_QFD5m-VnbQR-18GbRg",
-    "8.2.4_a_Infraestructuras": "1CqMlL6QoA9wGanTfxMO4tuZ5Nm7o_aDC",
-    # ... 11 cláusulas ISO/TS 22002-1
-}
-```
-
-### Base de Datos
-- **SQLite**: `ingama.db` (auto-creada en raíz)
-- **Tablas**: `dashboard_data`, `cache`, `logs`
-- **Ubicación**: `/c/VS code/INGAMA/ingama.db`
-
----
-
-## Estructura de Carpetas
-
-```
-INGAMA/
-├── backend/
-│   ├── __init__.py
-│   ├── main.py          # FastAPI principal
-│   ├── database.py      # SQLAlchemy config
-│   ├── models.py        # Modelos ORM
-│   └── ...
-├── PPRo/
-│   ├── scrape_ppr.py    # Scraper datos PPR
-│   ├── scrape_quality.py
-│   ├── ppr_aggregates_generated.json
-│   └── ppr_aggregates_generated.js
-├── Produccion/
-├── TRAZABILIDAD/
-├── scratch/             # Scripts de análisis
-├── sheets_config.py     # IDs Google Sheets
-├── sync_sqlite.py       # Sincronización BD
-├── index.html           # Dashboard frontend
-├── requirements.txt
-├── .env (opcional)
-└── ingama.db           # BD local (generada)
+python quickstart.py
 ```
 
 ---
 
-## Datos y Google Sheets
+## 1. Infraestructuras (8.2.4_a)
+**Localización, diseño, construcción y mantenimiento de instalaciones**
 
-### Módulos PPR Disponibles
-
-#### 3 Consolidados
-1. **Control de Plagas** (Roedores, Insectos, Aves)
-2. **Limpieza y Desinfección** (31 áreas)
-3. **Higiene Personal** (9 áreas)
-4. **Eliminación de Residuos** (Cumplimiento § 8.2.7)
-
-#### 11 Cláusulas FSSC 22000 v6 § 8.2.4
-1. **Infraestructuras** (Localización, diseño, construcción)
-2. **Servicios** (Aire, agua, energía)
-3. **Control de Plagas y Residuos** (Plan, monitoreo)
-4. **Mantenimiento y Equipos** (Idoneidad, validación)
-5. **Gestión de Proveedores** (Calificación, auditoría)
-6. **Materiales Comprados** (Especificación, control)
-7. **Prevención Contaminación Cruzada** (Layout, procesos)
-8. **Sanitización** (Frecuencia, productos, procedimientos)
-9. **Higiene del Personal** (Capacitación, equipos, salud)
-10. **Información del Producto** (Trazabilidad, etiquetado)
-11. **Otros Aspectos** (Transporte, almacenamiento)
+- Layout de planta según flujo operacional
+- Separación de áreas según riesgo
+- Accesos y flujo de personal controlado
+- Validación de construcción y reparaciones
+- ID Sheet: `1CqMlL6QoA9wGanTfxMO4tuZ5Nm7o_aDC`
 
 ---
 
-## Ejecución del Dashboard
+## 2. Servicios - Aire, Agua, Energía (8.2.4_b)
+**Disponibilidad y control de servicios esenciales**
 
-### 1. Activar Entorno Virtual
+- Aire comprimido sin contaminantes
+- Agua potable y no potable segregadas
+- Tratamiento de efluentes
+- Energía eléctrica con protección
+- Monitoreo continuo de disponibilidad
+- ID Sheet: `1Lw-ijZ_-tX3ev-T1iDFbsrpP5mzjbmAv`
+
+---
+
+## 3. Control de Plagas y Residuos (8.2.4_c)
+**Plan de control integrado de plagas y gestión de residuos**
+
+- Roedores: 45 trampas, 26 áreas
+- Insectos: 13 trampas, 7 áreas  
+- Aves: 2 trampas, 2 áreas
+- Gestión de residuos cumplimiento: § 8.2.7
+- Monitoreo y registros
+- ID Sheet: `1KC_7lW_0bVC50n_SO1tp2ja65GGhEJl8`
+
+---
+
+## 4. Idoneidad de Mantenimiento y Equipos (8.2.4_d)
+**Validación de equipos y procedimientos de mantenimiento**
+
+- Calibración periódica
+- Idoneidad de equipos para productos
+- Mantenimiento preventivo y correctivo
+- Registros de validación
+- Personal calificado
+- ID Sheet: `1n9ylyLGgUFhYKalgMgv_b6RESMAw8DMX`
+
+---
+
+## 5. Gestión de Proveedores (8.2.4_e)
+**Selección, evaluación y control de proveedores**
+
+- Especificación de requerimientos
+- Auditoría de proveedores
+- Certificados y conformidades
+- Reclamos y seguimiento
+- Reevaluación periódica
+- ID Sheet: `1u-4TuZshjuxdYpCzeEpQLOI68bN_HvnM`
+
+---
+
+## 6. Gestión de Materiales Comprados (8.2.4_f)
+**Control de especificación de materiales e ingredientes**
+
+- Especificación técnica clara
+- Certificados de análisis
+- Inspección de recepción
+- Almacenamiento seguro
+- Trazabilidad completa
+- ID Sheet: `1UaVEp4FGgVTCDPAVJCjK8s7yMHOG_NzS`
+
+---
+
+## 7. Prevención Contaminación Cruzada (8.2.4_g)
+**Diseño y procedimientos para evitar contaminación**
+
+- Segregación de productos
+- Flujos de trabajo separados
+- Materiales de contacto adecuados
+- Cambios de ropa y equipos
+- Cleaning validation
+- ID Sheet: `1T6PNKk6TBl3cmxpguVMTzeEW7_xM_rfN`
+
+---
+
+## 8. Sanitización (8.2.4_h)
+**Limpieza y desinfección efectiva de áreas y equipos**
+
+- Programa de sanitización
+- Productos y concentraciones validadas
+- Frecuencia según riesgo
+- Cumplimiento general: 21.0%
+- Auditoría de limpieza
+- ID Sheet: `1mtlAM2ScbzRYjNUA3so7ltkkQSUAWfZJ`
+
+---
+
+## 9. Higiene del Personal (8.2.4_i)
+**Capacitación, equipo y salud de personal**
+
+- Cumplimiento general: 55.9%
+- Entrenamiento en HACCP y buenas prácticas
+- Equipos de protección personal
+- Salud e higiene
+- Capacitación de nuevas prácticas
+- ID Sheet: `1RVvVPejRZSonvtkfLkFueuZq-diFXKYp`
+
+---
+
+## 10. Información del Producto (8.2.4_j)
+**Trazabilidad y etiquetado del producto**
+
+- Identificación clara del producto
+- Etiquetado correcto y legible
+- Declaraciones nutricionales
+- Alertas de alérgenos
+- Trazabilidad lote a lote
+- ID Sheet: `1s9RTgG0474_ig4K0VBWu_wFtih9kKBCw`
+
+---
+
+## 11. Otros Aspectos (8.2.4_k)
+**Transporte, almacenamiento y aspectos complementarios**
+
+- Vehículos y condiciones de transporte
+- Almacenamiento en condiciones controladas
+- Protección contra adulteración
+- Gestión de devoluciones
+- Procedimientos de crisis
+- ID Sheet: `1SGCMllVypdEb7EUtY3-BlG6BKA8VQAVs`
+
+---
+
+## Requisitos Mínimos
+
+| Componente | Requisito |
+|-----------|-----------|
+| Python | 3.12+ |
+| RAM | 8 GB |
+| Almacenamiento | 2 GB libres |
+| SO | Windows 10+, macOS 10.14+, Linux |
+| Internet | Conexión para Google Sheets |
+
+## Ejecución
+
 ```bash
-# Windows
-.venv\Scripts\activate
+# Opción 1: Menú interactivo
+python quickstart.py
 
-# macOS/Linux
-source .venv/bin/activate
-```
-
-### 2. Iniciar Backend (FastAPI)
-```bash
+# Opción 2: Directo
 python -m uvicorn backend.main:app --reload --port 8000
 ```
 
-**Salida esperada:**
-```
-INFO:     Uvicorn running on http://127.0.0.1:8000
-INFO:     Application startup complete
-```
-
-### 3. Abrir Dashboard
-- **URL**: http://localhost:8000
-- **Puerto**: 8000 (configurable)
-
----
+**Dashboard**: http://localhost:8000
 
 ## Verificación
 
-### Test de Requisitos
 ```bash
 python verify_prerequisites.py
 ```
 
-**Checklist**
-- [OK] Python 3.12+
-- [OK] Entorno virtual activado
-- [OK] Paquetes instalados
-- [OK] BD existe y accesible
-- [OK] sheets_config.py válido
-- [OK] Conectividad internet
-- [OK] Puerto 8000 disponible
-
-### Validar Datos PPR
-```bash
-curl http://localhost:8000/api/data/ppr
-```
-
-Respuesta esperada:
-```json
-{
-  "analytics": [...],
-  "control_plagas": {...},
-  "limpieza": {...},
-  "higiene": {...},
-  "8.2.4_a_infraestructuras": {...},
-  "last_updated": "2026-07-01T..."
-}
-```
-
----
-
-## Solución de Problemas
-
-### Puerto 8000 Ocupado
-```bash
-# Cambiar puerto
-uvicorn backend.main:app --port 8001
-```
-
-### BD Bloqueada
-```bash
-# Windows
-taskkill /F /IM python.exe
-rm ingama.db
-# Reiniciar servidor
-```
-
-### Conexión Google Sheets Falla
-- Verificar internet: `ping google.com`
-- Verificar ID hoja en sheets_config.py
-- Confirmar hoja pública (no requiere auth)
-
-### Python No Encontrado
-```bash
-# Usar ruta completa
-C:\Users\HP\AppData\Local\Programs\Python\Python312\python.exe -m venv .venv
-```
-
----
-
-## Contacto y Soporte
-
-**Empresa**: INGAMA  
-**Normas**: FSSC 22000 v6, ISO/TS 22002-1, HACCP  
-**Repositorio**: https://github.com/moronever21-dot/INGAMA  
-**Última actualización**: 2026-07-01
+**Contacto**: INGAMA | FSSC 22000 v6 | https://github.com/moronever21-dot/INGAMA
