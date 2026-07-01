@@ -114,10 +114,24 @@ PPR_FOLDERS_8_2_4: dict[str, str] = {
 ELIMINACION_RESIDUOS_FOLDER: str = "1ZDNHBSh29Bnw7giJQhQhQYNl5X4o2QaB"
 
 PPR_SHEETS: dict[str, str] = {
+    # ── 3 Módulos Consolidados ──────────────────────────────────────────────
     "CONTROL_PLAGAS": "1Lrs4UFXJSEmTyuyGMwFMf78bpbjxvZNf",
     "LIMPIEZA_DESINFECCION": "19lKYweHbMm0hD_ADeTGFA6cDKnYH2a9kijJ6LFU1obI",
     "HIGIENE_PERSONAL": "1m7TWDl9dxK4betTK4n1667m-_QFD5m-VnbQR-18GbRg",
     "ELIMINACION_RESIDUOS": "1OTwlLj5j6TBdhW9LzEHJTeJESgWl1ImU5Xwp5H-k-Lw",
+    
+    # ── 11 Cláusulas FSSC 22000 v6 § 8.2.4 (ISO/TS 22002-1) ────────────────
+    "8.2.4_a_Infraestructuras": "1CqMlL6QoA9wGanTfxMO4tuZ5Nm7o_aDC",
+    "8.2.4_b_Servicios_Aire_Agua_Energia": "1Lw-ijZ_-tX3ev-T1iDFbsrpP5mzjbmAv",
+    "8.2.4_c_Servicios_Plagas_Residuos": "1KC_7lW_0bVC50n_SO1tp2ja65GGhEJl8",
+    "8.2.4_d_Idoneidad_Mantenimiento_Equipos": "1n9ylyLGgUFhYKalgMgv_b6RESMAw8DMX",
+    "8.2.4_e_Gestion_Proveedores": "1u-4TuZshjuxdYpCzeEpQLOI68bN_HvnM",
+    "8.2.4_f_Gestion_Materiales_Comprados": "1UaVEp4FGgVTCDPAVJCjK8s7yMHOG_NzS",
+    "8.2.4_g_Prevencion_Contaminacion_Cruzada": "1T6PNKk6TBl3cmxpguVMTzeEW7_xM_rfN",
+    "8.2.4_h_Sanitizacion": "1mtlAM2ScbzRYjNUA3so7ltkkQSUAWfZJ",
+    "8.2.4_i_Higiene_del_Personal": "1RVvVPejRZSonvtkfLkFueuZq-diFXKYp",
+    "8.2.4_j_Informacion_del_Producto": "1s9RTgG0474_ig4K0VBWu_wFtih9kKBCw",
+    "8.2.4_k_Otros_Aspectos": "1SGCMllVypdEb7EUtY3-BlG6BKA8VQAVs",
 }
 
 # ═══════════════════════════════════════════════════════════════════════════════
