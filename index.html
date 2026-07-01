@@ -1346,6 +1346,11 @@ html[data-theme="light"] .login-error {
       </button>
     </div>
 
+    <!-- ♻️ Gestión Integrada de Residuos →PPR 8.2.7 FSSC 22000 v6 -->
+    <button class="sb-btn" id="sb-residuos" onclick="setView('residuos')">
+      <span>♻️</span> Gestión de Residuos
+    </button>
+
     <!-- 🛡️ Requisitos Adicionales FSSC v6 -->
     <button class="sb-btn" id="sb-parent-reqs" onclick="toggleSubmenu('submenu-reqs')">
       <span>🛡️</span> Requisitos FSSC v6 <span class="arrow" style="margin-left:auto">▼</span>
@@ -2279,6 +2284,10 @@ html[data-theme="light"] .login-error {
       </div>
 
     </div><!-- end view-ppr -->
+
+    <div class="view" id="view-residuos">
+      <div id="residuosContent" style="margin-bottom:40px"></div>
+    </div><!-- end view-residuos -->
 
     <div class="view" id="view-clausulas">
       <div id="clauseContent"></div>
@@ -9804,6 +9813,8 @@ if(document.readyState==='loading'){
   init();
 }
 </script>
+
+<script src="renderResiduos.js"></script>
 
 <div class="chat-panel" id="chatPanel" style="display:none">
   <div class="chat-head"><div><div class="title">Asistente SGIA</div><div class="sub">FSSC 22000 v6 · INGAMA</div></div><button onclick="toggleChat()" style="color:white;margin-left:auto;font-size:18px">✕</button></div>
