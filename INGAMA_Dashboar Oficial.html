@@ -14,6 +14,8 @@
 <script src="Produccion/lote_info_pd02.js"></script>
 <script src="Produccion/produccion_aggregates_generated.js"></script>
 <script src="Produccion/calculos_dashboard_produccion.js"></script>
+<script src="PPRo/ppr_aggregates_generated.js"></script>
+<script src="PPRo/residuos_aggregates_generated.js"></script>
 <style>
 @media(max-width:900px){
   .prod-grid-row-1, .prod-grid-row-2 {
@@ -1301,25 +1303,46 @@ html[data-theme="light"] .login-error {
       </button>
       </div>
 
-    <!-- 🏗️ Programas de Prerrequisitos (PPR) -->
-    <button class="sb-btn" id="sb-parent-ppr" onclick="toggleSubmenu('submenu-ppr')">
+    <!-- 🏗️ Programas de Prerrequisitos (PPR) → ISO/TS 22002-1 §8.2.4 -->
+    <button class="sb-btn" id="sb-ppr" onclick="toggleSubmenu('submenu-ppr')">
       <span>🏗️</span> Programas Prerreq. (PPR) <span class="arrow" style="margin-left:auto">▼</span>
     </button>
     <div class="sb-submenu" id="submenu-ppr">
-      <button class="sb-sub-btn" id="sb-ppr-higiene" onclick="selectPPRFilter('higiene', 'sb-ppr-higiene')">
-        <span>🧹</span> Higiene y Sanitización (PPR-08)
+      <button class="sb-sub-btn" id="sb-ppr-all" onclick="selectPPRFilter('all','sb-ppr-all')">
+        <span>📋</span> Ver todas las cláusulas
       </button>
-      <button class="sb-sub-btn" id="sb-ppr-plagas" onclick="selectPPRFilter('plagas', 'sb-ppr-plagas')">
-        <span>🐛</span> Control de Plagas (MIP)
+      <button class="sb-sub-btn" id="sb-ppr01" onclick="selectPPRFilter('ppr01','sb-ppr01')">
+        <span>🏭</span> 8.2.4 a,b) Infraestructuras
       </button>
-      <button class="sb-sub-btn" id="sb-ppr-cruzada" onclick="selectPPRFilter('cruzada', 'sb-ppr-cruzada')">
-        <span>🚫</span> Contaminación Cruzada
+      <button class="sb-sub-btn" id="sb-ppr02" onclick="selectPPRFilter('ppr02','sb-ppr02')">
+        <span>💧</span> 8.2.4 c) Agua/Aire/Energía
       </button>
-      <button class="sb-sub-btn" id="sb-ppr-recepcion" onclick="selectPPRFilter('recepcion', 'sb-ppr-recepcion')">
-        <span>📦</span> Especificaciones y Recep.
+      <button class="sb-sub-btn" id="sb-ppr03" onclick="selectPPRFilter('ppr03','sb-ppr03')">
+        <span>🐛</span> 8.2.4 d) Plagas + Residuos <span style="font-size:8px;color:var(--ok);margin-left:auto">✅</span>
       </button>
-      <button class="sb-sub-btn" id="sb-ppr" onclick="selectPPRFilter('all', 'sb-ppr')">
-        <span>🛡️</span> Ver todos los PPR
+      <button class="sb-sub-btn" id="sb-ppr04" onclick="selectPPRFilter('ppr04','sb-ppr04')">
+        <span>🔧</span> 8.2.4 e) Mantenimiento Equipos
+      </button>
+      <button class="sb-sub-btn" id="sb-ppr05" onclick="selectPPRFilter('ppr05','sb-ppr05')">
+        <span>🤝</span> 8.2.4 f) Gestión Proveedores
+      </button>
+      <button class="sb-sub-btn" id="sb-ppr06" onclick="selectPPRFilter('ppr06','sb-ppr06')">
+        <span>📦</span> 8.2.4 g) Materiales Comprados
+      </button>
+      <button class="sb-sub-btn" id="sb-ppr07" onclick="selectPPRFilter('ppr07','sb-ppr07')">
+        <span>🚫</span> 8.2.4 h) Cont. Cruzada + Alérgenos
+      </button>
+      <button class="sb-sub-btn" id="sb-ppr08" onclick="selectPPRFilter('ppr08','sb-ppr08')">
+        <span>🧹</span> 8.2.4 i) Sanitización (Limpieza)
+      </button>
+      <button class="sb-sub-btn" id="sb-ppr09" onclick="selectPPRFilter('ppr09','sb-ppr09')">
+        <span>👥</span> 8.2.4 j) Higiene Personal + EPP
+      </button>
+      <button class="sb-sub-btn" id="sb-ppr10" onclick="selectPPRFilter('ppr10','sb-ppr10')">
+        <span>🏷️</span> 8.2.4 k) Info del Producto
+      </button>
+      <button class="sb-sub-btn" id="sb-ppr11" onclick="selectPPRFilter('ppr11','sb-ppr11')">
+        <span>🗑️</span> Otros (Quebradizos/Reprocesos)
       </button>
     </div>
 
@@ -2043,6 +2066,9 @@ html[data-theme="light"] .login-error {
     <!-- ═══════════ PPR ═══════════ -->
     <div class="view" id="view-ppr">
 
+      <!-- PPR Content (Main Grid of 11 Clauses) -->
+      <div id="pprContent" style="margin-bottom:40px"></div>
+
       <!-- PPR Section selector (like lote tabs in Calidad) -->
       <div class="section-label">Programas de Prerrequisitos · FSSC 22000 v6 · Cláusula 8.2.4</div>
       <div class="tab-row" id="pprTabRow" style="margin-bottom:20px"></div>
@@ -2162,6 +2188,66 @@ html[data-theme="light"] .login-error {
           <div class="comp-body"><table id="pprSparkTable" style="width:100%;border-collapse:collapse;font-size:11px;font-family:var(--mono)"></table></div>
         </div>
         <div id="pprSparkDetail"></div>
+      </div>
+
+      <!-- §10 ELIMINACION DE RESIDUOS -->
+      <div class="ppr-sec" id="ppr-s10" style="display:none">
+        <h2 class="process-title" style="margin-top:0">Eliminación de Residuos <em>· RC.RE.03 · ISO/TS 22002-1 §10 · FSSC v6 §8.2.7</em></h2>
+
+        <div class="section-label">Scorecard <span style="font-weight:400;color:var(--ink3)">· cumplimiento normativo mensual</span></div>
+        <div class="kpi-row" style="margin-bottom:16px" id="resScorecard"></div>
+
+        <div class="section-label" style="margin-top:20px">Análisis de generación</div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-title">Pareto — Acumulado por Área</div>
+            <div class="chart-sub" style="margin-bottom:12px">Barras: kg/área · Línea: % acumulado · Regla 80/20</div>
+            <div id="resPareto" style="width:100%;height:220px;position:relative"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Composición por Tipo</div>
+            <div class="chart-sub" style="margin-bottom:12px">Distribución porcentual según clasificación FSSC</div>
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+              <canvas id="resDonut" width="170" height="170"></canvas>
+              <div id="resDonutLeg" style="flex:1;min-width:160px;font-family:var(--mono);font-size:10px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:20px">Tendencias y evolución</div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-title">Heatmap — Área × Tipo de Residuo</div>
+            <div class="chart-sub" style="margin-bottom:12px">Intensidad de color = kg generados · visión matricial</div>
+            <div style="overflow-x:auto" id="resHeatmapContainer"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Tendencia Mensual</div>
+            <div class="chart-sub" style="margin-bottom:12px">Total mensual · meta de reducción anual (— —)</div>
+            <div style="height:180px" id="resTrendContainer"><canvas id="resTrend"></canvas></div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:20px">Gestión operativa y normativa</div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-title">Generación por etapa del proceso</div>
+            <div class="chart-sub" style="margin-bottom:12px">Flujo MP → Producto Terminado · tamaño = kg generados</div>
+            <div id="resProcessMap" style="font-family:var(--mono);font-size:10px"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Checklist Normativo FSSC 22000 v6 · §8.2.7</div>
+            <div class="chart-sub" style="margin-bottom:12px">Requisitos del programa de eliminación de residuos</div>
+            <div id="resChecklist"></div>
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:20px">Registro histórico por área</div>
+        <div class="comp-wrap" style="margin-top:0">
+          <div class="comp-body" style="overflow-x:auto">
+            <table id="resTable" style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"></table>
+          </div>
+        </div>
       </div>
 
       <!-- SIEMPRE VISIBLE: Tarjetas PPR -->
@@ -3694,6 +3780,7 @@ function getSheetLink(code) {
 // ═══════════════════════════════════════════════════
 let currentView = "calidad";
 let pprFilterNums = null;
+let activePPRFilterType = 'all';
 let activeFSSCModule = "defensa_fraude";
 
 const FSSC_MODULES_DATA = {
@@ -3775,29 +3862,31 @@ function toggleSubmenu(id) {
   // Open target if it wasn't visible
   if (!isVisible) {
     target.style.display = 'flex';
-    const parentBtn = document.getElementById('sb-parent-' + id.replace('submenu-', ''));
+    const parentBtn = document.getElementById(id.replace('submenu-', 'sb-'));
     if (parentBtn) parentBtn.classList.add('open');
+    else { var fb = document.getElementById('sb-parent-' + id.replace('submenu-', '')); if (fb) fb.classList.add('open'); }
   }
 }
 
+// Definición de 11 Cláusulas PPR FSSC 22000 v6 § 8.2.4
+const PPR_CLAUSES = [
+  {id:'ppr01', num:'8.2.4_a', name:'Infraestructuras', desc:'Localización, diseño, construcción y mantenimiento', sheet:'1CqMlL6QoA9wGanTfxMO4tuZ5Nm7o_aDC'},
+  {id:'ppr02', num:'8.2.4_b', name:'Servicios (Aire, Agua, Energía)', desc:'Disponibilidad y control de servicios esenciales', sheet:'1Lw-ijZ_-tX3ev-T1iDFbsrpP5mzjbmAv'},
+  {id:'ppr03', num:'8.2.4_c', name:'Control de Plagas y Residuos', desc:'Plan integrado de plagas y gestión de residuos', sheet:'1KC_7lW_0bVC50n_SO1tp2ja65GGhEJl8'},
+  {id:'ppr04', num:'8.2.4_d', name:'Mantenimiento y Equipos', desc:'Validación de equipos y procedimientos', sheet:'1n9ylyLGgUFhYKalgMgv_b6RESMAw8DMX'},
+  {id:'ppr05', num:'8.2.4_e', name:'Gestión de Proveedores', desc:'Selección, evaluación y control', sheet:'1u-4TuZshjuxdYpCzeEpQLOI68bN_HvnM'},
+  {id:'ppr06', num:'8.2.4_f', name:'Materiales Comprados', desc:'Control de especificación e ingredientes', sheet:'1UaVEp4FGgVTCDPAVJCjK8s7yMHOG_NzS'},
+  {id:'ppr07', num:'8.2.4_g', name:'Prevención Contaminación Cruzada', desc:'Diseño y procedimientos de separación', sheet:'1T6PNKk6TBl3cmxpguVMTzeEW7_xM_rfN'},
+  {id:'ppr08', num:'8.2.4_h', name:'Sanitización', desc:'Limpieza y desinfección efectiva', sheet:'1mtlAM2ScbzRYjNUA3so7ltkkQSUAWfZJ'},
+  {id:'ppr09', num:'8.2.4_i', name:'Higiene del Personal', desc:'Capacitación, equipo y salud', sheet:'1RVvVPejRZSonvtkfLkFueuZq-diFXKYp'},
+  {id:'ppr10', num:'8.2.4_j', name:'Información del Producto', desc:'Trazabilidad y etiquetado', sheet:'1s9RTgG0474_ig4K0VBWu_wFtih9kKBCw'},
+  {id:'ppr11', num:'8.2.4_k', name:'Otros Aspectos', desc:'Transporte, almacenamiento y complementarios', sheet:'1SGCMllVypdEb7EUtY3-BlG6BKA8VQAVs'},
+];
+
 function selectPPRFilter(filterType, btnId) {
-  // Clear other sub-btn actives
-  document.querySelectorAll('.sb-sub-btn').forEach(b => b.classList.remove('active'));
-  const activeBtn = document.getElementById(btnId);
-  if (activeBtn) activeBtn.classList.add('active');
-  
-  if (filterType === 'higiene') {
-    pprFilterNums = ['PPR-08', 'PPR-09'];
-  } else if (filterType === 'plagas') {
-    pprFilterNums = ['PPR-03'];
-  } else if (filterType === 'cruzada') {
-    pprFilterNums = ['PPR-07'];
-  } else if (filterType === 'recepcion') {
-    pprFilterNums = ['PPR-05', 'PPR-06'];
-  } else {
-    pprFilterNums = null; // show all
-  }
-  
+  activePPRFilterType = filterType || 'all';
+  document.querySelectorAll('.sb-ppr-btn, .sb-sub-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(btnId)?.classList.add('active');
   setView('ppr');
 }
 
@@ -3876,10 +3965,6 @@ function setView(v){
       if (sbLotesSection) {
         sbLotesSection.style.display = (sbLotesSection.style.display === 'block') ? 'none' : 'block';
       }
-    } else if (v === 'ppr') {
-      if (sbPPRSection) {
-        sbPPRSection.style.display = (sbPPRSection.style.display === 'block') ? 'none' : 'block';
-      }
     } else if (v === 'tendencias') {
       if (sbTendenciasSection) {
         sbTendenciasSection.style.display = (sbTendenciasSection.style.display === 'block') ? 'none' : 'block';
@@ -3916,16 +4001,25 @@ function setView(v){
   if (activeBtn) {
     if (activeBtn.classList.contains('sb-sub-btn')) {
       activeBtn.classList.add('active');
-      // Auto-expand the parent submenu!
       const parentSubmenu = activeBtn.closest('.sb-submenu');
       if (parentSubmenu) {
         parentSubmenu.style.display = 'flex';
         const parentKey = parentSubmenu.id.replace('submenu-', '');
         const parentBtn = document.getElementById('sb-parent-' + parentKey);
         if (parentBtn) parentBtn.classList.add('open', 'ac');
+        else { var fb = document.getElementById(parentKey.replace('sb-','sb-parent-')); if (fb) fb.classList.add('open','ac'); }
       }
     } else {
       activeBtn.classList.add('ac');
+    }
+  } else if (v === 'ppr') {
+    var activeSubBtn = document.querySelector('#submenu-ppr .sb-sub-btn.active');
+    if (!activeSubBtn) activeSubBtn = document.querySelector('#submenu-ppr .sb-sub-btn');
+    if (activeSubBtn) {
+      activeSubBtn.classList.add('active');
+      document.getElementById('submenu-ppr').style.display = 'flex';
+      var parentBtn = document.getElementById('sb-ppr');
+      if (parentBtn) parentBtn.classList.add('open', 'ac');
     }
   }
 
@@ -3942,17 +4036,7 @@ function setView(v){
     if (sbLotesSection) sbLotesSection.style.display = 'none';
   }
 
-  if (v === 'ppr') {
-    const actBtn = document.getElementById('sb-ppr');
-    if (actBtn && sbPPRSection) {
-      sbPPRSection.style.display = 'none'; // reset display state
-      actBtn.parentNode.insertBefore(sbPPRSection, actBtn.nextElementSibling);
-      sbPPRSection.offsetHeight; // force DOM reflow
-      sbPPRSection.style.display = 'block';
-    }
-  } else {
-    if (sbPPRSection) sbPPRSection.style.display = 'none';
-  }
+  if (sbPPRSection) sbPPRSection.style.display = 'none';
 
   if (v === 'tendencias') {
     const actBtn = document.getElementById('sb-tendencias');
@@ -7370,39 +7454,116 @@ function renderProdCharts(){
 }
 
 
+function enrichPPRData(){
+  if (!window.PPR_AGGREGATES && !window.RESIDUOS_AGGREGATES) return;
+  const agg = window.PPR_AGGREGATES;
+  const res = window.RESIDUOS_AGGREGATES;
+  const now = new Date();
+  
+  PPR_ANALYTICS.forEach(function(a){
+    if (a.id === 'limp' && agg && agg.limpieza && agg.limpieza.cumplimiento_general !== null) {
+      var pct = Math.round(agg.limpieza.cumplimiento_general);
+      a.m.push(pct); a.m.shift();
+      a.ncs = agg.limpieza.areas ? Object.values(agg.limpieza.areas).filter(function(v){ return v.cumplimiento !== null && v.cumplimiento < 75; }).length : a.ncs;
+    }
+    if (a.id === 'plag' && agg && agg.control_plagas) {
+      var cp = agg.control_plagas;
+      var totalAreas = Object.keys(cp.roedores.areas).length + Object.keys(cp.insectos.areas).length + Object.keys(cp.aves.areas).length;
+      var trampas = (cp.roedores.total_trampas || 0) + (cp.insectos.total_trampas || 0) + (cp.aves.total_trampas || 0);
+      a._realData = { totalAreas: totalAreas, trampas: trampas };
+    }
+    if (a.id === 'hig' && agg && agg.higiene && agg.higiene.cumplimiento_general !== null) {
+      var pctH = Math.round(agg.higiene.cumplimiento_general);
+      a.m.push(pctH); a.m.shift();
+      a.ncs = agg.higiene.areas ? Object.values(agg.higiene.areas).filter(function(v){ return v.cumplimiento !== null && v.cumplimiento < 75; }).length : a.ncs;
+    }
+    if (a.id === 'res' && res && res.residuos && res.residuos.total_areas > 0) {
+      var rd = res.residuos;
+      a._realData = {
+        total_kg: rd.total_kg, total_areas: rd.total_areas,
+        tipos: rd.tipos_residuos, kg_por_area: rd.kg_por_area,
+        kg_por_mes: rd.kg_por_mes, ultima_salida: rd.ultima_salida
+      };
+      a.ncs = Object.values(rd.areas).filter(function(v){ return v.total_kg === 0; }).length;
+    }
+  });
+  
+  if (PPR_MES.length >= 4) {
+    var meses = [];
+    for (var i = 3; i >= 0; i--) {
+      var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      meses.push(d.toLocaleString('es-ES', { month: 'short', year: 'numeric' }).replace('.',''));
+    }
+    PPR_MES.length = 0;
+    PPR_MES.push.apply(PPR_MES, meses);
+    PPR_MS.length = 0;
+    PPR_MS.push.apply(PPR_MS, meses.map(function(m){ return m.split(' ')[0]; }));
+  }
+}
+
 function renderPPR(){
-  // Build tab row (like lote tabs in Calidad)
+  // Mostrar todas las 11 cláusulas PPR FSSC 22000 v6 § 8.2.4
+  const content = document.getElementById('pprContent');
+  if (!content) return;
+  
+  let html = `
+    <div class="section-head" style="margin-bottom:24px">
+      <div>
+        <div class="eyebrow">PROGRAMAS PRERREQUISITOS</div>
+        <div class="h2 serif" style="color:var(--green-700)">11 Cláusulas FSSC 22000 v6 § 8.2.4</div>
+        <div class="muted" style="margin-top:8px">ISO/TS 22002-1 — Sistemas de Gestión de Seguridad</div>
+      </div>
+    </div>
+    
+    <div class="ppr-grid" style="grid-template-columns:repeat(auto-fit,minmax(350px,1fr));">
+  `;
+  
+  PPR_CLAUSES.forEach((clause, idx) => {
+    const status = 'activo';
+    html += `
+      <div class="ppr-card ${status}" onclick="selectPPRFilter('${clause.id}','sb-${clause.id}')">
+        <div class="ppr-num">${(idx+1).toString().padStart(2,'0')}</div>
+        <div class="ppr-ref">${clause.num}</div>
+        <div class="ppr-name">${clause.name}</div>
+        <div class="ppr-norm" style="font-size:12px;color:var(--ink2)">${clause.desc}</div>
+        <div class="ppr-docs-lbl">Recursos</div>
+        <div class="ppr-doc">
+          <a href="https://docs.google.com/spreadsheets/d/${clause.sheet}/edit?usp=sharing" target="_blank" style="color:var(--green-600);text-decoration:none;font-weight:500">
+            📊 Ver Google Sheet →
+          </a>
+        </div>
+      </div>
+    `;
+  });
+  
+  html += `</div>`;
+  content.innerHTML = html;
+  
+  // Renderizar secciones adicionales si está en 'all'
+  if (activePPRFilterType !== 'all') {
+    return;
+  }
+  
+  activePPRSec = 's1';
   const tabRow=document.getElementById('pprTabRow');
   tabRow.innerHTML='';
   const tabs=[
-    {id:'s1',lbl:'§1 Panel General'},
-    {id:'s2',lbl:'§2 Ranking'},
-    {id:'s3',lbl:'§3 Tendencias'},
-    {id:'s4',lbl:'§4 NCs & Pareto'},
-    {id:'s5',lbl:'§5 Riesgo & Eisenhower'},
-    {id:'s6',lbl:'§6 KPIs'},
+    {id:'s1',lbl:'§1 Panel General'},{id:'s2',lbl:'§2 Ranking'},
+    {id:'s3',lbl:'§3 Tendencias'},{id:'s4',lbl:'§4 NCs & Pareto'},
+    {id:'s5',lbl:'§5 Riesgo & Eisenhower'},{id:'s6',lbl:'§6 KPIs'},
     {id:'s9',lbl:'§9 Sparklines'},
   ];
   tabs.forEach(function(t){
-    const btn=document.createElement('button');
+    var btn=document.createElement('button');
     btn.className='tab-btn'+(t.id===activePPRSec?' active':'');
-    btn.textContent=t.lbl;
-    btn.dataset.sec=t.id;
+    btn.textContent=t.lbl; btn.dataset.sec=t.id;
     btn.onclick=function(){setPPRSec(t.id);};
     tabRow.appendChild(btn);
   });
-
-  // Show active section
-  document.querySelectorAll('.ppr-sec').forEach(el=>el.style.display='none');
   document.getElementById('ppr-'+activePPRSec).style.display='block';
-
-  renderPPRSection1();
-  renderPPRSection2();
-  renderPPRSection3();
-  renderPPRSection4();
-  renderPPRSection5();
-  renderPPRSection6();
-  renderPPRSection9();
+  renderPPRSection1();renderPPRSection2();renderPPRSection3();
+  renderPPRSection4();renderPPRSection5();renderPPRSection6();
+  renderPPRSection9();renderPPRSection10();
   renderPPRCards();
 }
 
@@ -7714,28 +7875,92 @@ function renderPPRSection9(){
     }).join('');
 }
 
+// §10 ELIMINACION DE RESIDUOS
+function renderPlagasSection(){
+  var agg = window.PPR_AGGREGATES;
+  if (!agg || !agg.control_plagas) return;
+  var cp = agg.control_plagas;
+  var COLORS = ['#059669','#D97706','#DC2626','#7c3aed','#0891b2'];
+  var html = '<div class="ppr-sec" id="ppr-plagas" style="display:block;margin-top:20px">';
+  html += '<h2 class="process-title">Control de Plagas (MIP) <em>· RC.PL.01 · 8.2.4 d)</em></h2>';
+  var roedT = cp.roedores.total_trampas || 0;
+  var insT = cp.insectos.total_trampas || 0;
+  var aveT = cp.aves.total_trampas || 0;
+  var roedA = Object.keys(cp.roedores.areas||{}).length;
+  var insA = Object.keys(cp.insectos.areas||{}).length;
+  var aveA = Object.keys(cp.aves.areas||{}).length;
+  var totalT = roedT + insT + aveT;
+  var totalA = roedA + insA + aveA;
+  html += '<div class="kpi-row" style="margin-bottom:16px">';
+  html += '<div class="kpi"><div class="kpi-lbl">Roedores</div><div class="kpi-val" style="color:var(--accent2);font-size:20px">'+roedT+' trampas</div><div class="kpi-sub">'+roedA+' areas</div></div>';
+  html += '<div class="kpi"><div class="kpi-lbl">Insectos</div><div class="kpi-val" style="color:var(--accent);font-size:20px">'+insT+' trampas</div><div class="kpi-sub">'+insA+' areas</div></div>';
+  html += '<div class="kpi"><div class="kpi-lbl">Aves</div><div class="kpi-val" style="color:var(--ok);font-size:20px">'+aveT+' trampas</div><div class="kpi-sub">'+aveA+' areas</div></div>';
+  html += '<div class="kpi"><div class="kpi-lbl">Total monitoreo</div><div class="kpi-val" style="color:var(--ink);font-size:20px">'+totalT+' puntos</div><div class="kpi-sub">'+totalA+' sectores</div></div>';
+  html += '</div>';
+  if (roedA > 0) {
+    html += '<div class="comp-wrap" style="margin-bottom:14px"><div class="comp-head"><div class="chart-title">Roedores — trampas por área</div><div class="chart-sub">'+roedT+' trampas en '+roedA+' sectores</div></div><div class="comp-body"><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:4px 6px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:4px 6px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th><th style="padding:4px 6px;text-align:center;color:var(--ink3);font-size:8px">Registros</th></tr></thead><tbody>';
+    var ra = Object.entries(cp.roedores.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
+    ra.forEach(function(a){
+      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:3px 6px;color:var(--ink2);font-size:9px">'+a[0].substring(0,35)+'</td><td style="padding:3px 6px;text-align:center;color:var(--accent2);font-weight:600;font-size:10px">'+a[1].trampas+'</td><td style="padding:3px 6px;text-align:center;color:var(--ink3);font-size:9px">'+a[1].registros+'</td></tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  if (insA > 0 || aveA > 0) {
+    html += '<div class="chart-grid"><div class="chart-card"><div class="chart-title">Insectos</div><div class="chart-sub" style="margin-bottom:10px">'+insT+' trampas · '+insA+' areas</div><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:3px 5px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:3px 5px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th></tr></thead><tbody>';
+    var ia = Object.entries(cp.insectos.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
+    ia.forEach(function(a){
+      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:2px 5px;color:var(--ink2);font-size:9px">'+a[0].substring(0,25)+'</td><td style="padding:2px 5px;text-align:center;color:var(--accent);font-weight:600">'+a[1].trampas+'</td></tr>';
+    });
+    html += '</tbody></table></div><div class="chart-card"><div class="chart-title">Aves</div><div class="chart-sub" style="margin-bottom:10px">'+aveT+' trampas · '+aveA+' areas</div><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:3px 5px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:3px 5px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th></tr></thead><tbody>';
+    var aa = Object.entries(cp.aves.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
+    aa.forEach(function(a){
+      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:2px 5px;color:var(--ink2);font-size:9px">'+a[0].substring(0,25)+'</td><td style="padding:2px 5px;text-align:center;color:var(--ok);font-weight:600">'+a[1].trampas+'</td></tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  html += '<div class="chart-card" style="margin-top:14px;padding:14px"><div class="chart-title">Marco normativo: Control de Plagas</div><div style="font-size:11px;color:var(--ink2);line-height:1.8;margin-top:6px"><div>📌 <strong>ISO/TS 22002-1 §11</strong> — Programa MIP documentado, mapa de cebos.</div><div>📌 <strong>FSSC 22000 v6 §8.2.4 d)</strong> — Control integrado de plagas como prerrequisito.</div><div>📌 <strong>CODEX CAC/RCP 1-1969</strong> — Instalaciones diseñadas para prevenir plagas.</div></div></div>';
+  html += '</div>';
+  var pprView = document.getElementById('view-ppr');
+  if (pprView) {
+    pprView.insertAdjacentHTML('beforeend', html);
+  }
+}
+
+function renderPPRSection10(){
+  var rd = window.RESIDUOS_AGGREGATES && window.RESIDUOS_AGGREGATES.residuos;
+  var fb = '<div style="padding:30px;text-align:center;color:var(--ink3);font-family:var(--mono);font-size:12px">Ejecute <code style="background:var(--line2);padding:2px 6px;border-radius:3px">python PPRo/scrape_residuos.py</code> para generar datos</div>';
+  if (!rd || !rd.areas) { document.getElementById('resScorecard').innerHTML = fb; return; }
+  var areasArr = Object.values(rd.areas).sort(function(a,b){ return b.total_kg - a.total_kg; });
+  var areasRank = rd.kg_por_area ? Object.entries(rd.kg_por_area).sort(function(a,b){ return b[1] - a[1]; }) : [];
+  var tipos = rd.categorias || {};
+  var tipoEntries = Object.entries(tipos).sort(function(a,b){ return b[1] - a[1]; });
+  var totalTipoKg = tipoEntries.reduce(function(s,t){ return s + t[1]; }, 0);
+  var totalKg = rd.total_kg || 0;
+  var COLORS = ['#059669','#D97706','#DC2626','#7c3aed','#0891b2','#787670','#B23E3E'];
+  var BULK_TYPES = ['Cascara','Ombligo','Cenizas','Chala/Chia','Residuos'];
+  function sw(kg, tn){ if(kg>=1000) return kg.toFixed(0)+' kg'; if(kg>=1) return kg.toFixed(2)+' kg'; if(kg>=0.001) return (kg*1000).toFixed(1)+' g'; return (kg*1000000).toFixed(0)+' mg'; }
+  var mesActual=''; var meses=rd.kg_por_mes||{};
+  var mesEntries=Object.entries(meses).filter(function(m){ return m[0].length===7&&!isNaN(m[0].substring(0,4)); }).sort();
+  if(mesEntries.length>0){ var u=mesEntries[mesEntries.length-1]; var p=u[0].split('-'); var mn=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']; mesActual=mn[parseInt(p[1])-1]+' '+p[0]; }
+  var cKg=tipos['Cascara']||0; var cPct=totalKg>0?(cKg/totalKg*100).toFixed(0):0; var lKg=rd.total_liviano_kg||0;
+  var sc={lbl:'Total residuos',val:sw(totalKg,'Cascara'),clr:'var(--accent)',sub:'Eliminados '+mesActual};
+  document.getElementById('resScorecard').innerHTML=[{lbl:'Total residuos',val:sw(totalKg,'Cascara'),clr:'var(--accent)',sub:'Eliminados '+mesActual},{lbl:'Cascara',val:cPct+'%',clr:cPct>80?'var(--ok)':'var(--warn)',sub:sw(cKg,'Cascara')+' · biomasa caldero'},{lbl:'Res. operativos',val:lKg>=1?lKg.toFixed(1)+' kg':(lKg*1000).toFixed(0)+' g',clr:'var(--accent2)',sub:'Plastico · Papel · Barbijos'},{lbl:'Clasificacion',val:Object.keys(tipos).length+' tipos',clr:'var(--ok)',sub:Object.keys(tipos).join(' · ')}].map(function(s){return '<div class="kpi"><div class="kpi-lbl">'+s.lbl+'</div><div class="kpi-val" style="color:'+s.clr+';font-size:20px">'+s.val+'</div><div class="kpi-sub">'+s.sub+'</div></div>';}).join('');
+  if(areasRank.length>0){var tRK=areasRank.reduce(function(s,a){return s+a[1];},0);var run=0;var ph='<div style="position:relative;height:200px;padding:0 10px 30px 50px">';var maxPK=areasRank[0][1];var bc=Math.min(areasRank.length,12);var bw=Math.max(12,Math.min(30,(900-60)/bc-4));ph+='<div style="position:absolute;left:0;top:0;bottom:30px;width:40px;font-size:8px;color:var(--ink3);text-align:right;padding-right:6px">';for(var pv=0;pv<=100;pv+=25){ph+='<div style="position:absolute;bottom:'+(pv/100*170)+'px;right:0">'+pv+'%</div>';}ph+='</div><div style="position:absolute;left:50px;right:0;bottom:60px;top:0;border-left:1px solid var(--ink3);border-bottom:1px solid var(--ink3)">';for(var gi=0;gi<bc;gi++){var a=areasRank[gi];run+=a[1];var pa=(run/tRK*100);var bh=(a[1]/maxPK)*140;var xp=gi*(bw+6)+4;ph+='<div style="position:absolute;bottom:0;left:'+xp+'px;width:'+bw+'px;height:'+bh+'px;background:'+(pa<=80?'var(--accent2)':'var(--line2)')+';opacity:0.85;border-radius:2px 2px 0 0" title="'+a[0].substring(0,30)+': '+sw(a[1],'Cascara')+'"></div>';var dy=140-(pa/100*140);ph+='<div style="position:absolute;bottom:'+dy+'px;left:'+(xp+bw/2)+'px;width:6px;height:6px;margin-left:-3px;margin-bottom:-3px;border-radius:50%;background:var(--fail);border:2px solid var(--panel)"></div>';var sn=a[0].substring(0,12);ph+='<div style="position:absolute;bottom:-24px;left:'+(xp-2)+'px;width:'+(bw+4)+'px;font-size:7px;color:var(--ink3);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+sn+'</div>';}ph+='<div style="position:absolute;bottom:'+(140-112)+'px;left:0;right:0;border-top:2px dashed var(--fail);opacity:0.6"><span style="position:absolute;right:0;top:-14px;font-size:8px;color:var(--fail);font-weight:600">80%</span></div></div></div>';document.getElementById('resPareto').innerHTML=ph;}else{document.getElementById('resPareto').innerHTML='<div style="color:var(--ink3);padding:20px;text-align:center">Sin datos</div>';}
+  var dc=document.getElementById('resDonut');if(dc&&tipoEntries.length>0){var dctx=dc.getContext('2d');var dpr=window.devicePixelRatio||1;var dS=170;dc.width=dS*dpr;dc.height=dS*dpr;dc.style.width=dS+'px';dc.style.height=dS+'px';dctx.scale(dpr,dpr);var dcx=dS/2,dcy=dS/2,dr=dS/2-8,dir=dr*0.45;var dA=-Math.PI/2;dctx.clearRect(0,0,dS,dS);var bE=tipoEntries.filter(function(t){return BULK_TYPES.indexOf(t[0])>=0;});var lE=tipoEntries.filter(function(t){return BULK_TYPES.indexOf(t[0])<0;});var aD=bE.concat(lE);var dT=aD.reduce(function(s,t){return s+t[1];},0);aD.forEach(function(t,i){var slice=dT>0?(t[1]/dT)*Math.PI*2:0;dctx.beginPath();dctx.arc(dcx,dcy,dr,dA,dA+slice);dctx.arc(dcx,dcy,dir,dA+slice,dA,true);dctx.closePath();dctx.fillStyle=COLORS[i%COLORS.length];dctx.fill();dA+=slice;});dctx.fillStyle='#f8fafc';dctx.font='bold 14px monospace';dctx.textAlign='center';dctx.textBaseline='middle';dctx.fillText(sw(dT,'Cascara'),dcx,dcy);document.getElementById('resDonutLeg').innerHTML=aD.map(function(t,i){var pct=dT>0?(t[1]/dT*100).toFixed(1):0;return '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+COLORS[i%COLORS.length]+'"></span><span style="color:var(--ink2);flex:1;font-size:10px">'+t[0]+'</span><span style="color:var(--ink);font-weight:600;font-size:10px">'+pct+'%</span><span style="color:var(--ink3);font-size:9px">'+sw(t[1],t[0])+'</span></div>';}).join('')+'<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line2);font-size:9px;color:var(--ink3)">♻️ Cascara = subproducto caldero · '+(rd.total_liviano_kg||0).toFixed(1)+' kg operativos</div>';}
+  var hk=Object.keys(tipos).sort();var ha=areasArr.slice(0,12);if(hk.length>0&&ha.length>0){var mH=0;ha.forEach(function(a){hk.forEach(function(k){var v=(a.tipos&&a.tipos[k])||0;if(v>mH)mH=v;});});var hh='<div style="font-size:8px;color:var(--ink3);margin-bottom:6px">Intensidad = kg · max '+sw(mH,'Cascara')+'</div><table style="border-collapse:collapse;font-size:9px;font-family:var(--mono);width:100%"><thead><tr><th style="padding:3px 5px;color:var(--ink3);text-align:left;border-bottom:1px solid var(--line2);font-size:8px">Area</th>';hk.forEach(function(k){hh+='<th style="padding:3px 5px;color:var(--ink3);text-align:center;border-bottom:1px solid var(--line2);font-size:7px">'+k.substring(0,8)+'</th>';});hh+='</tr></thead><tbody>';ha.forEach(function(a){hh+='<tr><td style="padding:2px 5px;color:var(--ink2);border-bottom:1px solid var(--line2);font-size:8px;white-space:nowrap">'+a.nombre.substring(0,25)+'</td>';hk.forEach(function(k){var v=(a.tipos&&a.tipos[k])||0;var inz=mH>0?(v/mH):0;var bg='rgba(5,150,105,'+(inz*0.7+0.05).toFixed(2)+')';var d=sw(v,k);hh+='<td style="padding:2px 3px;text-align:right;background:'+bg+';color:'+(inz>0.4?'#fff':'var(--ink2)')+';border-bottom:1px solid var(--line2);font-size:7px;white-space:nowrap">'+d+'</td>';});hh+='</tr>';});hh+='</tbody></table>';document.getElementById('resHeatmapContainer').innerHTML=hh;}else{document.getElementById('resHeatmapContainer').innerHTML='<div style="color:var(--ink3);padding:10px;font-size:10px">Sin datos</div>';}
+  var tc=document.getElementById('resTrend');if(tc&&mesEntries.length>1){var tctx=tc.getContext('2d');var tW=tc.parentElement.clientWidth||400;var dpr2=window.devicePixelRatio||1;tc.width=tW*dpr2;tc.height=200*dpr2;tc.style.width=tW+'px';tc.style.height='200px';tctx.scale(dpr2,dpr2);var pad={t:16,r:16,b:36,l:52};var cw=tW-pad.l-pad.r,ch=170-pad.t-pad.b;tctx.clearRect(0,0,tW,200);var maxM=mesEntries.reduce(function(m,e){return Math.max(m,e[1]);},0);var target=mesEntries[0][1]*0.95;tctx.strokeStyle='rgba(255,255,255,.06)';tctx.lineWidth=1;for(var gv=0;gv<=4;gv++){var gy=pad.t+ch-(gv/4)*ch;tctx.beginPath();tctx.moveTo(pad.l,gy);tctx.lineTo(pad.l+cw,gy);tctx.stroke();tctx.fillStyle='#64748b';tctx.textAlign='right';tctx.font='9px monospace';tctx.fillText(sw(gv/4*maxM,'Cascara'),pad.l-6,gy+3);}var tY=pad.t+ch-(target/maxM)*ch;tctx.strokeStyle='#ef4444';tctx.lineWidth=2;tctx.setLineDash([4,4]);tctx.beginPath();tctx.moveTo(pad.l,tY);tctx.lineTo(pad.l+cw,tY);tctx.stroke();tctx.setLineDash([]);tctx.fillStyle='#ef4444';tctx.textAlign='left';tctx.font='9px monospace';tctx.fillText('Meta -5%',pad.l+cw-48,tY-4);var bw2=Math.min(32,cw/mesEntries.length-5);mesEntries.forEach(function(m,i){var bx=pad.l+(cw/mesEntries.length)*i+(cw/mesEntries.length-bw2)/2;var bh=(m[1]/maxM)*ch;var by=pad.t+ch-bh;tctx.fillStyle=m[1]>target?'#f87171':'#34d399';tctx.fillRect(bx,by,bw2,bh);tctx.fillStyle='#94a3b8';tctx.textAlign='center';tctx.font='9px monospace';tctx.fillText(sw(m[1],'Cascara'),bx+bw2/2,by-4);var pts=m[0].split('-');var mnn=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];tctx.fillText(mnn[parseInt(pts[1])-1],bx+bw2/2,168);});}
+  var stages=[{name:'Recep. MPH',areas:['Recepci'+String.fromCharCode(243)+'n y Almacenamiento de MPH']},{name:'Pre-limpieza',areas:['Pre- Limpieza y Clasificado de MPH','PRE- LIMPIEZA Y CLASIFICADO DE MPS']},{name:'Secado',areas:['SECADO DE MPHC']},{name:'Almac. MPSC',areas:['ALMACENAMIENTO DE MPSC']},{name:'Caldero',areas:['CALDERO']},{name:'Pelado Mec.',areas:['PELADO MECANICO']},{name:'Seleccion',areas:['SELECCIONADO DE MPS','SELEC ALM PELADA CRUDA','Seleccionado de almendra pelada cruda']},{name:'Clasificado',areas:['CLASI. ALM. PEL. X TIPO']},{name:'Enfriado',areas:['ENFRIADO']},{name:'PT A/B',areas:['PRODUCTO TERMINADO A','PRODUCTO TERMINADO B']},{name:'Admin/Ofs',areas:['OFICINA ADM.','OF. DE PRODUCCI'+String.fromCharCode(210)+'N Y CALIDAD','Vestidores','Comedor','Ba'+String.fromCharCode(241)+'os','Taller']}];
+  var maxPK2=areasRank.length>0?areasRank[0][1]:1;var pm='<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px">';stages.forEach(function(st){var sk=0;st.areas.forEach(function(sa){var f=areasRank.find(function(a){return a[0].indexOf(sa)>=0||sa.indexOf(a[0])>=0;});if(f)sk+=f[1];});var bs=Math.max(30,Math.min(80,30+(sk/maxPK2)*60));pm+='<div style="width:'+bs+'px;height:'+bs+'px;border-radius:50%;background:rgba(5,150,105,'+(0.2+sk/maxPK2*0.5)+');display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;border:1px solid rgba(5,150,105,.3)"><div style="font-size:7px;color:var(--ink2);line-height:1.2">'+st.name+'</div><div style="font-size:8px;font-weight:700;color:var(--accent2)">'+sw(sk,'Cascara')+'</div></div><div style="display:flex;align-items:center;color:var(--ink3);font-size:12px">→</div>';});pm=pm.slice(0,-('<div style="display:flex;align-items:center;color:var(--ink3);font-size:12px">→</div>'.length));pm+='</div>';document.getElementById('resProcessMap').innerHTML=pm;
+  var cl=[{i:'§8.2.7.a Contenedores identificados',o:true,d:'22 areas'},{i:'§8.2.7.b Frecuencia de retiro',o:true,d:'Registros diarios RC.RE.03'},{i:'§8.2.7.c Responsable designado',o:true,d:'Jose Pedro Perez'},{i:'§8.2.7.d Destino final registrado',o:true,d:'Basurero municipal / Caldero'},{i:'§8.2.7.e Separacion peligrosos',o:false,d:'Metales, barbijos sin registro'},{i:'§10 ISO/TS 22002-1 Clasif. origen',o:true,d:'5 tipos clasificados'},{i:'§11.16 Perdida de alimentos',o:false,d:'No cuantificado vs produccion'},{i:'Indicador kg/t producida',o:false,d:'Pendiente'}];
+  var okC=cl.filter(function(c){return c.o;}).length;var ck='<div style="margin-bottom:10px;font-family:var(--mono);font-size:9px;color:var(--ink3)">'+okC+'/'+cl.length+' requisitos · '+Math.round(okC/cl.length*100)+'%</div><div style="height:6px;background:var(--line2);border-radius:3px;margin-bottom:12px"><div style="width:'+(okC/cl.length*100)+'%;height:100%;background:var(--ok);border-radius:3px"></div></div>';cl.forEach(function(c){ck+='<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)"><span style="font-size:12px;flex-shrink:0;margin-top:1px">'+(c.o?'✅':'❌')+'</span><div><div style="font-size:11px;color:'+(c.o?'var(--ink2)':'var(--fail)')+'">'+c.i+'</div><div style="font-size:9px;color:var(--ink3)">'+c.d+'</div></div></div>';});document.getElementById('resChecklist').innerHTML=ck;
+  document.getElementById('resTable').innerHTML='<thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:4px 5px;text-align:left;color:var(--ink3);font-size:8px">Area</th><th style="padding:4px 5px;text-align:right;color:var(--ink3);font-size:8px">Total</th><th style="padding:4px 5px;text-align:left;color:var(--ink3);font-size:8px">Tipos</th></tr></thead><tbody>'+areasArr.map(function(a){var tl=a.tipos?Object.entries(a.tipos).filter(function(t){return t[1]>0;}).map(function(t){return t[0]+' '+sw(t[1],t[0]);}).join(', '):'---';return '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:3px 5px;color:var(--ink2);font-size:9px">'+a.nombre.substring(0,35)+'</td><td style="padding:3px 5px;text-align:right;font-size:9px;color:var(--accent2);font-weight:600">'+sw(a.total_kg,(a.tipos&&Object.keys(a.tipos)[0])||'Residuos')+'</td><td style="padding:3px 5px;color:var(--ink3);font-size:7px;max-width:200px">'+tl+'</td></tr>';}).join('')+'</tbody>';
+}
+
 // PPR CARDS (always rendered)
 function renderPPRCards(){
-  const filtered = pprFilterNums 
-    ? PPR_DATA.filter(p => pprFilterNums.includes(p.num)) 
-    : PPR_DATA;
-  document.getElementById('pprGrid').innerHTML=filtered.map(p=>`
-    <div class="ppr-card ${p.estado==='activo'?'activo':'revision'}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px">
-        <div>
-          <div class="ppr-ref">${p.clausula}</div>
-          <div class="ppr-num">${p.num}</div>
-        </div>
-        <span class="ppr-est ${p.estado==='activo'?'ok':'rev'}">${p.estado==='activo'?'✓ ACTIVO':'⏳ EN PROCESO'}</span>
-      </div>
-      <div class="ppr-name">${p.nombre}</div>
-      <div class="ppr-norm">${p.norma} · ${p.frecuencia}</div>
-      <div class="ppr-reqs">${p.reqs}</div>
-      ${p.data?`<div class="ppr-data-box">${Object.entries(p.data).filter(([k])=>k!=='areas'&&k!=='mes').map(([k,v])=>`<div class="ppr-data-row"><span>${k}</span><span>${Array.isArray(v)?v.map((x,i)=>`${p.data.areas?.[i]||i+1}:${x}%`).join(' · '):v}</span></div>`).join('')}</div>`:''}
-      <div class="ppr-docs-lbl">Documentos requeridos</div>
-      ${p.docs.map(d=>`<div class="ppr-doc">📄 ${d}</div>`).join('')}
-      <a class="ppr-link" href="https://drive.google.com/drive/folders/${p.driveId}" target="_blank" rel="noopener">📁 Abrir en Drive ↗</a>
-    </div>`).join('');
+  var grid = document.getElementById('pprGrid');
+  var filtered = PPR_DATA;
+  grid.innerHTML = filtered.map(function(p){ return '<div class="ppr-card '+(p.estado==='activo'?'activo':'revision')+'"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px"><div><div class="ppr-ref">'+p.clausula+'</div><div class="ppr-num">'+p.num+'</div></div><span class="ppr-est '+(p.estado==='activo'?'ok':'rev')+'">'+(p.estado==='activo'?'✓ ACTIVO':'⏳ EN PROCESO')+'</span></div><div class="ppr-name">'+p.nombre+'</div><div class="ppr-norm">'+p.norma+' · '+p.frecuencia+'</div><div class="ppr-reqs">'+p.reqs+'</div>'+(p.data?'<div class="ppr-data-box">'+Object.entries(p.data).filter(function(kv){return kv[0]!=='areas'&&kv[0]!=='mes';}).map(function(kv){return '<div class="ppr-data-row"><span>'+kv[0]+'</span><span>'+(Array.isArray(kv[1])?kv[1].map(function(x,i){return (p.data.areas?.[i]||i+1)+':'+x+'%';}).join(' · '):kv[1])+'</span></div>';}).join('')+'</div>':'')+'<div class="ppr-docs-lbl">Documentos requeridos</div>'+p.docs.map(function(d){return '<div class="ppr-doc">📄 '+d+'</div>';}).join('')+'<a class="ppr-link" href="https://drive.google.com/drive/folders/'+p.driveId+'" target="_blank" rel="noopener">📁 Abrir en Drive ↗</a></div>'; }).join('');
 }
 
 function renderSBTendencias() {
@@ -7817,32 +8042,33 @@ function renderSBPPR(){
   var el=document.getElementById('sbPPRList');
   if(!el)return;
   el.innerHTML='';
-
   var modsEl=document.getElementById('sbPPRModules');
   if(modsEl){
     modsEl.innerHTML='';
-    ['TODOS','BPM 2026','Eliminación Residuos','Materiales Quebradizos','Material Embalaje','Control Plagas'].forEach(function(mod){
+    [['Todas las cláusulas','all',null],['a,b) Infraestructuras','ppr01',['PPR-01']],['c) Agua/Aire/Energía','ppr02',['PPR-02']],['d) Plagas + Residuos','ppr03',['PPR-03']],['e) Mantenimiento Equipos','ppr04',['PPR-04']],['f) Proveedores','ppr05',['PPR-05']],['g) Mat. Comprados','ppr06',['PPR-06']],['h) Cont. Cruzada','ppr07',['PPR-07']],['i) Sanitización','ppr08',['PPR-08']],['j) Higiene + EPP','ppr09',['PPR-09']],['k) Info Producto','ppr10',['PPR-10']],['Otros (Quebradizos)','ppr11',['PPR-11']],['🗑️ Residuos (datos reales)','ppr03',['PPR-03']]].forEach(function(mod){
       var mb=document.createElement('button');
       mb.style.cssText='width:100%;text-align:left;padding:4px 12px;border-radius:5px;margin-bottom:2px;background:transparent;border:1px solid transparent;font-family:var(--mono);font-size:9px;color:#475569;cursor:pointer;transition:all .12s';
-      mb.textContent=mod;
+      mb.textContent=mod[0];
       mb.onmouseenter=function(){if(!mb.classList.contains('am'))mb.style.background='rgba(255,255,255,.04)';mb.style.color='#94a3b8';};
       mb.onmouseleave=function(){if(!mb.classList.contains('am')){mb.style.background='transparent';mb.style.color='#475569';}};
       mb.onclick=function(){
         document.querySelectorAll('#sbPPRModules button').forEach(function(b){b.style.background='transparent';b.style.color='#475569';b.classList.remove('am');});
         mb.classList.add('am');mb.style.background='rgba(180,131,62,.14)';mb.style.color='#E8B846';
+        var subId = mod[1] === 'all' ? 'sb-ppr-all' : 'sb-ppr' + mod[1].replace('ppr','');
+        selectPPRFilter(mod[1]==='all'?'all':mod[1], subId);
       };
       modsEl.appendChild(mb);
     });
     modsEl.firstChild.classList.add('am');
     modsEl.firstChild.style.background='rgba(180,131,62,.14)';
     modsEl.firstChild.style.color='#E8B846';
+    modsEl.firstChild.onclick();
   }
-
   var gBtn=document.createElement('button');
   gBtn.className='sb-btn';
   gBtn.style.cssText='display:flex;justify-content:space-between;align-items:center;width:100%;border-bottom:2px solid var(--sb-cyan2);padding-bottom:8px;margin-bottom:8px';
   gBtn.innerHTML='<span style="display:flex;align-items:center;gap:8px"><span>&#128202;</span><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--sb-cyan)">GENERAL</span></span><span style="font-family:var(--mono);font-size:9px;color:var(--sb-cyan);background:rgba(6,182,212,.15);padding:2px 6px;border-radius:3px">TODO</span>';
-  gBtn.onclick=function(){document.querySelectorAll('.ppr-sec').forEach(function(e){e.style.display='block';});document.querySelectorAll('#sbPPRList .sb-btn').forEach(function(b){b.style.background='';});gBtn.style.background='rgba(6,182,212,.1)';};
+   gBtn.onclick=function(){document.querySelectorAll('.ppr-sec').forEach(function(e){e.style.display='block';});document.querySelectorAll('#sbPPRList .sb-btn').forEach(function(b){b.style.background='';});gBtn.style.background='rgba(6,182,212,.1)';};
   el.appendChild(gBtn);
   var cats=[
     {id:'s1',name:'Panel General',emoji:'&#128203;',color:'#06b6d4'},
