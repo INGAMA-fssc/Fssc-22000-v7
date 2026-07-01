@@ -5,10 +5,23 @@
 
 async function renderResiduos(){
   try {
-    // Obtener datos del backend
-    const resp = await fetch('/api/data/residuos');
-    if (!resp.ok) throw new Error('No hay datos de residuos disponibles');
-    const data = await resp.json();
+    // Obtener datos del backend o archivo local
+    let data;
+    try {
+      const resp = await fetch('/api/data/residuos');
+      if (resp.ok) {
+        data = await resp.json();
+      } else {
+        // Fallback a archivo local
+        throw new Error('Intentando fallback a JSON local');
+      }
+    } catch(e) {
+      // Fallback: cargar desde archivo local
+      console.log('[RESIDUOS] Cargando desde JSON local...');
+      const localResp = await fetch('./residuos_aggregates_generated.json');
+      if (!localResp.ok) throw new Error('No se puede cargar JSON local');
+      data = await localResp.json();
+    }
     
     if (!data || !data.generacion) {
       throw new Error('Estructura de datos inválida');
