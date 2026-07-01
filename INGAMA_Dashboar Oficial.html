@@ -7570,14 +7570,8 @@ function renderPPR(){
 }
 
 function renderPPRSection1(){
-  const t=document.getElementById('pprHeatmap');
-  t.innerHTML=`<thead><tr>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:left">Categoría PPR</th>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2)">Cláusula</th>
-    ${PPR_MES.map(m=>`<th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">${m}</th>`).join('')}
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">Tendencia</th>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2)">Estado</th>
-  </tr></thead>`;
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   const tb=document.createElement('tbody');
   PPR_ANALYTICS.forEach(p=>{
     const tr=pprTI(p.m);
@@ -7596,6 +7590,8 @@ function renderPPRSection1(){
 }
 
 function renderPPRSection2(){
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   const el=document.getElementById('pprRanking');
   const sorted=[...PPR_ANALYTICS].sort((a,b)=>b.m[3]-a.m[3]);
   el.innerHTML=sorted.map(p=>{
@@ -7619,6 +7615,8 @@ function renderPPRSection2(){
 
 // §3 TENDENCIAS ASCII
 function renderPPRSection3(){
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   const container=document.getElementById('pprTrends');
   if(container.innerHTML!=='') return; // already rendered
   const targets=PPR_ANALYTICS.filter(p=>['plag','limp','ale'].includes(p.id));
@@ -7669,6 +7667,8 @@ function renderPPRSection3(){
 
 // §4 DONUT + PARETO
 function renderPPRSection4(){
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   if(document.getElementById('pprDonut').innerHTML!=='') return;
   const data=[...PPR_ANALYTICS].sort((a,b)=>b.ncs-a.ncs);
   const total=data.reduce((s,d)=>s+d.ncs,0);
@@ -7728,6 +7728,8 @@ function renderPPRSection4(){
 
 // §5 RISK MATRIX + EISENHOWER
 function renderPPRSection5(){
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   if(document.getElementById('pprRiskMatrix').innerHTML!=='') return;
   const prps=[
     {n:'Plagas',p:3,s:3,col:'#B23E3E'},{n:'Limpieza',p:2,s:3,col:'#92400e'},
@@ -7802,6 +7804,8 @@ function renderPPRSection5(){
 
 // §6 KPIs BULLET GRAPH
 function renderPPRSection6(){
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   const el=document.getElementById('pprBullet');
   if(el.innerHTML!=='') return;
   const kpis=[
@@ -7832,6 +7836,8 @@ function renderPPRSection6(){
 
 // §9 SPARKLINES
 function renderPPRSection9(){
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   if(document.getElementById('pprSparkTable').innerHTML!=='') return;
   const targets=PPR_ANALYTICS.filter(p=>['plag','limp','ale'].includes(p.id));
   const BLKS='▁▂▃▄▅▆▇█';
@@ -7879,6 +7885,8 @@ function renderPPRSection9(){
 
 // §10 ELIMINACION DE RESIDUOS
 function renderPlagasSection(){
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   var agg = window.PPR_AGGREGATES;
   if (!agg || !agg.control_plagas) return;
   var cp = agg.control_plagas;
@@ -7947,6 +7955,8 @@ function renderPlagasSection(){
 }
 
 function renderPPRSection10(){
+  // Sección vacía - incisos 8.2.4 a)-k) por completar
+  return;
   var rd = window.RESIDUOS_AGGREGATES && window.RESIDUOS_AGGREGATES.residuos;
   var fb = '<div style="padding:30px;text-align:center;color:var(--ink3);font-family:var(--mono);font-size:12px">Ejecute <code style="background:var(--line2);padding:2px 6px;border-radius:3px">python PPRo/scrape_residuos.py</code> para generar datos</div>';
   if (!rd || !rd.areas) { document.getElementById('resScorecard').innerHTML = fb; return; }
