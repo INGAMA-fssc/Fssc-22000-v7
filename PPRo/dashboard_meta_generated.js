@@ -239,6 +239,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
       ],
@@ -248,7 +249,6 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.11",
-        "RC.CC.13",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
