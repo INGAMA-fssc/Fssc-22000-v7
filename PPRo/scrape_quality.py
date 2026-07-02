@@ -256,38 +256,44 @@ def parse_rc_cc_02(rows):
     l2 = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
     
     for row in rows:
-        if len(row) > 1:
-            label = normalize_text(row[1])
-            if not label:
-                continue
+        # 1. Tolva / Caída de lona 1
+        if len(row) > 3:
+            label_caida = normalize_text(row[1])
+            val3 = to_float(row[3])
+            if val3 is not None:
+                if label_caida in l1_caida:
+                    l1_caida[label_caida].append(val3)
+                elif label_caida in {'CHIA'}:
+                    l1_caida['CHIAS'].append(val3)
+                    
+        # 2. Lona 1 Mesa
+        if len(row) > 8:
+            raw_label_g = row[6] if len(row) > 6 else ""
+            label_g = normalize_text(raw_label_g)
+            if not label_g or label_g not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+                label_g = normalize_text(row[1])
                 
-            # Columna D (index 3): Tolva / Caída de lona 1
-            if len(row) > 3:
-                val3 = to_float(row[3])
-                if val3 is not None:
-                    if label in l1_caida:
-                        l1_caida[label].append(val3)
-                    elif label in {'CHIA'}:
-                        l1_caida['CHIAS'].append(val3)
-                        
-            # Columna I (index 8): Lona 1 Mesa
-            if len(row) > 8:
-                val8 = to_float(row[8])
-                if val8 is not None:
-                    if label in l1_mesa:
-                        l1_mesa[label].append(val8)
-                    elif label in {'CHIA'}:
-                        l1_mesa['CHIAS'].append(val8)
-                        
-            # Columna N (index 13): Lona 2
-            if len(row) > 13:
-                val13 = to_float(row[13])
-                if val13 is not None:
-                    if label in l2:
-                        l2[label].append(val13)
-                    elif label in {'CHIA'}:
-                        l2['CHIAS'].append(val13)
-                        
+            val8 = to_float(row[8])
+            if val8 is not None:
+                if label_g in l1_mesa:
+                    l1_mesa[label_g].append(val8)
+                elif label_g in {'CHIA'}:
+                    l1_mesa['CHIAS'].append(val8)
+                    
+        # 3. Lona 2
+        if len(row) > 13:
+            raw_label_k = row[10] if len(row) > 10 else ""
+            label_k = normalize_text(raw_label_k)
+            if not label_k or label_k not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+                label_k = normalize_text(row[1])
+                
+            val13 = to_float(row[13])
+            if val13 is not None:
+                if label_k in l2:
+                    l2[label_k].append(val13)
+                elif label_k in {'CHIA'}:
+                    l2['CHIAS'].append(val13)
+                    
     res = {
         '% Primera Lona 1 Caida': mean(l1_caida['PRIMERA']),
         '% Pedazos Lona 1 Caida': mean(l1_caida['PEDAZOS']),
