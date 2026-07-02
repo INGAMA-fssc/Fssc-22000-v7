@@ -80,8 +80,11 @@ def get_tabs(sheet_id):
     pattern = re.compile(r'items\.push\(\{name: "([^"]+)", pageUrl: "([^"]+)", gid: "([^"]+)"')
     tabs = []
     for name, page_url, gid in pattern.findall(text):
+        name_clean = name.strip()
+        if re.search(r'\d{8}', name_clean):
+            continue
         tabs.append({
-            'name': name,
+            'name': name_clean,
             'gid': gid,
             'pageUrl': page_url.replace('\\/', '/').replace('\\x3d', '='),
         })
