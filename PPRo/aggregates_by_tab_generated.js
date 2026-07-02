@@ -9373,7 +9373,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             7.7,
             6.14,
             7.14,
-            7.74
+            7.71
           ]
         },
         "% Chias Lona 1 Caida": {
@@ -9395,7 +9395,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             7.7,
             6.14,
             7.14,
-            7.74
+            7.71
           ]
         },
         "% Chias Lona 1 Mesa": {
@@ -9460,7 +9460,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.89,
             5.05,
             4.78,
-            4.47
+            4.53
           ]
         },
         "% Pedazos Lona 1 Caida": {
@@ -9482,7 +9482,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.89,
             5.05,
             4.78,
-            4.47
+            4.53
           ]
         },
         "% Pedazos Lona 1 Mesa": {
@@ -9529,7 +9529,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Podrida": {
-          "valor": 3.62,
+          "valor": 3.64,
           "hist": [
             4.59,
             2.56,
@@ -9547,11 +9547,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.09,
             3.9,
             3.95,
-            4.05
+            4.42
           ]
         },
         "% Podrida Lona 1 Caida": {
-          "valor": 3.62,
+          "valor": 3.64,
           "hist": [
             4.59,
             2.56,
@@ -9569,7 +9569,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             4.09,
             3.9,
             3.95,
-            4.05
+            4.42
           ]
         },
         "% Podrida Lona 1 Mesa": {
@@ -9579,7 +9579,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": null
         },
         "% Primera Banadera": {
-          "valor": 81.47,
+          "valor": 81.45,
           "hist": [
             82.43,
             81.53,
@@ -9597,11 +9597,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             77.97,
             80.22,
             79.9,
-            79.35
+            79.07
           ]
         },
         "% Primera Lona 1 Caida": {
-          "valor": 81.47,
+          "valor": 81.45,
           "hist": [
             82.43,
             81.53,
@@ -9619,7 +9619,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             77.97,
             80.22,
             79.9,
-            79.35
+            79.07
           ]
         },
         "% Primera Lona 1 Mesa": {
