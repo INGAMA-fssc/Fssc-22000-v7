@@ -9061,15 +9061,15 @@ function renderTendenciasRCCC() {
       </div>
       ` : currentRCCC === "RC.PD.05" ? `
       <div style="display: flex; flex-direction: column; gap: 24px; width: 100%;">
-        <div style="position:relative; width:100%; height:200px;">
+        <div style="position:relative; width:100%; height:320px;">
           <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 1: Tendencia de Humedad Entrada vs Salida (Promedio Lote)</h4>
           <canvas id="chartGeneralRCCC"></canvas>
         </div>
-        <div style="position:relative; width:100%; height:200px;">
+        <div style="position:relative; width:100%; height:250px;">
           <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 2: Perfil de Humedad por Tipo/Calibre (Entrada vs Salida Promedio)</h4>
           <canvas id="chartGeneralRCCC_PD05_Tipos"></canvas>
         </div>
-        <div style="position:relative; width:100%; height:200px;">
+        <div style="position:relative; width:100%; height:250px;">
           <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 3: Volumen Total Procesado por Cilindro (Kilos)</h4>
           <canvas id="chartGeneralRCCC_PD05_Cilindros"></canvas>
         </div>
@@ -9414,7 +9414,7 @@ function drawGeneralRCCCChart(code) {
     });
     
     // ── Grafico 3: Volumen por Cilindro ───────────────────
-    const cylinders = ['Cilindro 1', 'Cilindro 2', 'Cilindro 3', 'Cilindro 4'];
+    const cylinders = ['Cilindro 1', 'Cilindro 2', 'Cilindro 3'];
     const cylinder_kilos = cylinders.map(c => {
       const obj = getProdMetricObj(targetTabForAverages, `${c} Kilos`);
       return obj ? obj.sum : 0.0;
