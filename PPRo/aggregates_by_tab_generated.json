@@ -201,10 +201,30 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 84.36,
@@ -957,10 +977,26 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 88.95,
@@ -1678,10 +1714,28 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 88.24,
@@ -2319,13 +2373,13 @@
           ]
         },
         "% Chias Lona 2": {
-          "valor": 0.14,
+          "valor": 1.64,
           "hist": [
             0.96,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
+            2.63,
+            2.63,
+            2.63,
+            2.63,
             0.0,
             0.0
           ]
@@ -2367,13 +2421,13 @@
           ]
         },
         "% Pedazos Lona 2": {
-          "valor": 0.31,
+          "valor": 2.31,
           "hist": [
             2.2,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
+            3.5,
+            3.5,
+            3.5,
+            3.5,
             0.0,
             0.0
           ]
@@ -2403,10 +2457,28 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 88.54,
@@ -2445,13 +2517,13 @@
           ]
         },
         "% Primera Lona 2": {
-          "valor": 13.83,
+          "valor": 58.83,
           "hist": [
             96.84,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
+            78.75,
+            78.75,
+            78.75,
+            78.75,
             0.0,
             0.0
           ]
@@ -2988,7 +3060,15 @@
           ]
         },
         "% Chias Lona 2": {
-          "valor": null
+          "valor": 3.0,
+          "hist": [
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ]
         },
         "% Pedazos Lona 1": {
           "valor": 4.68,
@@ -3024,7 +3104,15 @@
           ]
         },
         "% Pedazos Lona 2": {
-          "valor": null
+          "valor": 4.0,
+          "hist": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ]
         },
         "% Podrida": {
           "valor": 1.98,
@@ -3049,10 +3137,26 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 86.83,
@@ -3088,7 +3192,15 @@
           ]
         },
         "% Primera Lona 2": {
-          "valor": null
+          "valor": 90.0,
+          "hist": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+          ]
         }
       }
     },
@@ -3640,10 +3752,26 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 88.16,
@@ -4224,10 +4352,26 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 88.87,
@@ -4912,10 +5056,24 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 86.71,
@@ -5571,10 +5729,22 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 85.78,
@@ -6177,10 +6347,24 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 84.74,
@@ -6784,10 +6968,24 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 83.85,
@@ -7395,10 +7593,24 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 83.26,
@@ -8002,10 +8214,26 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 83.33,
@@ -8500,11 +8728,12 @@
           ]
         },
         "% Chias Lona 2": {
-          "valor": 1.4,
+          "valor": 1.8,
           "hist": [
             1.25,
             1.51,
-            1.43
+            1.43,
+            3.0
           ]
         },
         "% Pedazos Lona 1": {
@@ -8535,11 +8764,12 @@
           ]
         },
         "% Pedazos Lona 2": {
-          "valor": 1.75,
+          "valor": 2.32,
           "hist": [
             1.8,
             1.81,
-            1.65
+            1.65,
+            4.0
           ]
         },
         "% Podrida": {
@@ -8561,10 +8791,22 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 83.31,
@@ -8594,11 +8836,12 @@
           ]
         },
         "% Primera Lona 2": {
-          "valor": 96.85,
+          "valor": 95.14,
           "hist": [
             96.94,
             96.68,
-            96.92
+            96.92,
+            90.0
           ]
         }
       }
@@ -9417,17 +9660,18 @@
             0.62,
             0.62,
             0.62,
-            0.64
+            0.63
           ]
         },
         "% Chias Lona 2": {
-          "valor": 1.48,
+          "valor": 1.57,
           "hist": [
             1.79,
             1.93,
             1.91,
             1.93,
             1.84,
+            3.0,
             2.01,
             1.97,
             1.96,
@@ -9438,7 +9682,7 @@
             0.49,
             0.51,
             0.55,
-            0.56
+            0.57
           ]
         },
         "% Pedazos Lona 1": {
@@ -9486,7 +9730,7 @@
           ]
         },
         "% Pedazos Lona 1 Mesa": {
-          "valor": 1.09,
+          "valor": 1.1,
           "hist": [
             1.68,
             1.53,
@@ -9504,17 +9748,18 @@
             0.27,
             0.27,
             0.26,
-            0.29
+            0.3
           ]
         },
         "% Pedazos Lona 2": {
-          "valor": 1.08,
+          "valor": 1.25,
           "hist": [
             1.56,
             1.5,
             1.5,
             1.56,
             1.43,
+            4.0,
             1.46,
             1.53,
             1.46,
@@ -9525,7 +9770,7 @@
             0.24,
             0.27,
             0.3,
-            0.3
+            0.29
           ]
         },
         "% Podrida": {
@@ -9573,10 +9818,48 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 81.45,
@@ -9645,13 +9928,14 @@
           ]
         },
         "% Primera Lona 2": {
-          "valor": 97.44,
+          "valor": 97.0,
           "hist": [
             96.65,
             96.58,
             96.59,
             96.52,
             96.74,
+            90.0,
             96.53,
             96.5,
             96.58,
@@ -10172,10 +10456,28 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 81.84,
@@ -10647,10 +10949,28 @@
           ]
         },
         "% Podrida Lona 1 Mesa": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Podrida Lona 2": {
-          "valor": null
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
         },
         "% Primera Banadera": {
           "valor": 82.12,

@@ -274,6 +274,9 @@ def parse_rc_cc_02(rows):
                 label_g = normalize_text(row[1])
                 
             val8 = to_float(row[8])
+            if val8 is None and label_g in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+                val8 = to_float(row[7]) if len(row) > 7 else None
+                
             if val8 is not None:
                 if label_g in l1_mesa:
                     l1_mesa[label_g].append(val8)
@@ -288,6 +291,9 @@ def parse_rc_cc_02(rows):
                 label_k = normalize_text(row[1])
                 
             val13 = to_float(row[13])
+            if val13 is None and label_k in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+                val13 = to_float(row[12]) if len(row) > 12 else None
+                
             if val13 is not None:
                 if label_k in l2:
                     l2[label_k].append(val13)
