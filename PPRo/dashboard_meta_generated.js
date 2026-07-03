@@ -50,9 +50,9 @@ window.DASHBOARD_META_GENERATED = {
     },
     {
       "codigo": "RC.CC.13",
-      "ultimaFecha": "15-05-2026",
-      "ultimaHoja": "BSI 04-26 PLLA 77",
-      "timestamp": "2026-05-15"
+      "ultimaFecha": "18-05-2026",
+      "ultimaHoja": "BSI 05-26 PLLA 80",
+      "timestamp": "2026-05-18"
     },
     {
       "codigo": "RC.CC.05",
@@ -261,6 +261,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
       ],
@@ -271,7 +272,6 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.11",
-        "RC.CC.13",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
