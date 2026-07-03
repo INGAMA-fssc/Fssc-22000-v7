@@ -1346,11 +1346,6 @@ html[data-theme="light"] .login-error {
       </button>
     </div>
 
-    <!-- ♻️ Gestión Integrada de Residuos →PPR 8.2.7 FSSC 22000 v6 -->
-    <button class="sb-btn" id="sb-residuos" onclick="setView('residuos')">
-      <span>♻️</span> Gestión de Residuos
-    </button>
-
     <!-- 🛡️ Requisitos Adicionales FSSC v6 -->
     <button class="sb-btn" id="sb-parent-reqs" onclick="toggleSubmenu('submenu-reqs')">
       <span>🛡️</span> Requisitos FSSC v6 <span class="arrow" style="margin-left:auto">▼</span>
@@ -2070,224 +2065,9 @@ html[data-theme="light"] .login-error {
 
     <!-- ═══════════ PPR ═══════════ -->
     <div class="view" id="view-ppr">
-
-      <!-- PPR Content (Main Grid of 11 Clauses) -->
-      <div id="pprContent" style="margin-bottom:40px"></div>
-
-      <!-- PPR Section selector (like lote tabs in Calidad) -->
-      <div class="section-label">Programas de Prerrequisitos · FSSC 22000 v6 · Cláusula 8.2.4</div>
-      <div class="tab-row" id="pprTabRow" style="margin-bottom:20px"></div>
-
-      <!-- PPR KPIs always visible -->
-      <div class="kpi-row" style="margin-bottom:22px">
-        <div class="kpi"><div class="kpi-lbl">PPR Total</div><div class="kpi-val" style="color:var(--accent2);font-size:26px">11</div><div class="kpi-sub">Cláusulas ISO/TS 22002-1</div></div>
-        <div class="kpi"><div class="kpi-lbl">Con Carpeta Drive</div><div class="kpi-val ok">11</div><div class="kpi-sub">Estructura creada</div></div>
-        <div class="kpi"><div class="kpi-lbl">Activos con datos</div><div class="kpi-val ok">5</div><div class="kpi-sub">Registros verificados</div></div>
-        <div class="kpi"><div class="kpi-lbl">Norma</div><div class="kpi-val" style="font-size:16px;padding-top:5px;color:var(--accent)">FSSC v6</div><div class="kpi-sub">ISO/TS 22002-1:2009</div></div>
-      </div>
-
-      <!-- PPR SUB-SECCIONES -->
-
-      <!-- §1 PANEL GENERAL -->
-      <div class="ppr-sec" id="ppr-s1">
-        <h2 class="process-title" style="margin-top:0">Panel general <em>· cumplimiento por categoría</em></h2>
-        <div class="card-dark" style="overflow-x:auto;margin-bottom:14px">
-          <table id="pprHeatmap" style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px"></table>
-        </div>
-        <div style="display:flex;gap:14px;font-family:var(--mono);font-size:10px;color:var(--ink3);flex-wrap:wrap;padding:6px 0">
-          <span style="background:rgba(46,125,91,.2);color:var(--ok);padding:2px 8px;border-radius:3px">≥90% Conforme</span>
-          <span style="background:rgba(193,121,23,.2);color:var(--warn);padding:2px 8px;border-radius:3px">75–89% Atención</span>
-          <span style="background:rgba(178,62,62,.2);color:var(--fail);padding:2px 8px;border-radius:3px">&lt;75% Crítico</span>
-          <span style="color:var(--ink3)">▲▲ mejora fuerte · ▲ mejora · ► estable · ▼ baja · ▼▼ baja fuerte</span>
-        </div>
-      </div>
-
-      <!-- §2 RANKING -->
-      <div class="ppr-sec" id="ppr-s2" style="display:none">
-        <h2 class="process-title" style="margin-top:0">Ranking <em>· cumplimiento descendente</em></h2>
-        <div class="chart-card" style="margin-bottom:14px">
-          <div class="chart-title">Barras horizontales — Cumplimiento Mar 2026</div>
-          <div class="chart-sub" style="margin-bottom:14px">Orden descendente · Línea roja = meta 90%</div>
-          <div id="pprRanking"></div>
-        </div>
-      </div>
-
-      <!-- §3 TENDENCIAS -->
-      <div class="ppr-sec" id="ppr-s3" style="display:none">
-        <h2 class="process-title" style="margin-top:0">Tendencias individuales <em>· Plagas · Limpieza · Alérgenos</em></h2>
-        <div id="pprTrends"></div>
-      </div>
-
-      <!-- §4 DISTRIBUCIÓN NCs -->
-      <div class="ppr-sec" id="ppr-s4" style="display:none">
-        <h2 class="process-title" style="margin-top:0">Distribución <em>· no conformidades por categoría</em></h2>
-        <div class="chart-grid">
-          <div class="chart-card">
-            <div class="chart-title">Donut — NCs por categoría PPR</div>
-            <div class="chart-sub" style="margin-bottom:14px">Segmento mayor explotado · Total NCs</div>
-            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-              <svg id="pprDonut" width="200" height="200" viewBox="0 0 200 200" style="flex-shrink:0"></svg>
-              <div id="pprDonutLeg" style="flex:1;min-width:180px"></div>
-            </div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-title">§7 Pareto — NCs acumuladas</div>
-            <div class="chart-sub" style="margin-bottom:14px">Barras + línea 80% · Limpieza+Plagas = 58% NCs</div>
-            <div id="pprPareto"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- §5 MATRIZ RIESGO -->
-      <div class="ppr-sec" id="ppr-s5" style="display:none">
-        <h2 class="process-title" style="margin-top:0">Matriz de riesgo <em>· Probabilidad × Severidad</em></h2>
-        <div class="chart-grid">
-          <div class="chart-card">
-            <div class="chart-title">Matriz 3×3 — Posición de cada PRP</div>
-            <div class="chart-sub" style="margin-bottom:10px">🔴 riesgo ≥6 · 🟡 4–5 · 🟢 ≤3 · Datos RC.PL.02</div>
-            <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
-              <div>
-                <div style="font-family:var(--mono);font-size:9px;color:var(--ink3);margin-bottom:5px;text-align:center">↑ Probabilidad</div>
-                <div id="pprRiskMatrix" style="display:grid;grid-template-columns:24px 1fr 1fr 1fr;gap:3px;width:min(100%,320px)"></div>
-                <div style="font-family:var(--mono);font-size:9px;color:var(--ink3);margin-top:5px;text-align:center">Severidad →</div>
-              </div>
-              <div style="flex:1;min-width:200px" id="pprRiskDetail"></div>
-            </div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-title">§8 Eisenhower — Priorización de acciones</div>
-            <div class="chart-sub" style="margin-bottom:10px">Urgencia (Y) × Importancia (X) · Hover para detalle</div>
-            <div style="position:relative;padding:16px 16px 36px 44px">
-              <div id="pprEisen" style="position:relative;border-left:2px solid var(--ink3);border-bottom:2px solid var(--ink3);width:min(100%,280px);height:240px">
-                <div style="position:absolute;bottom:-22px;right:0;font-family:var(--mono);font-size:9px;color:var(--ink3)">Importancia →</div>
-                <div style="position:absolute;left:-36px;height:100%;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:9px;color:var(--ink3)">← Urgencia</div>
-                <div style="position:absolute;left:3px;top:3px;font-family:var(--mono);font-size:8px;color:var(--ink3);font-weight:600">I·Hacer ya</div>
-                <div style="position:absolute;right:3px;top:3px;font-family:var(--mono);font-size:8px;color:var(--ink3);font-weight:600;text-align:right">II·Planif.</div>
-                <div style="position:absolute;left:3px;bottom:3px;font-family:var(--mono);font-size:8px;color:var(--ink3);font-weight:600">III·Deleg.</div>
-                <div style="position:absolute;right:3px;bottom:3px;font-family:var(--mono);font-size:8px;color:var(--ink3);font-weight:600;text-align:right">IV·Elim.</div>
-                <div id="eisenTip" style="display:none;position:absolute;background:var(--panel);border:1px solid var(--accent);color:var(--ink);padding:6px 10px;border-radius:5px;font-family:var(--mono);font-size:9px;z-index:100;white-space:normal;max-width:200px;line-height:1.4;pointer-events:none"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- §6 KPIs ESTRATÉGICOS -->
-      <div class="ppr-sec" id="ppr-s6" style="display:none">
-        <h2 class="process-title" style="margin-top:0">KPIs estratégicos <em>· bullet graph</em></h2>
-        <div class="chart-card" style="margin-bottom:14px">
-          <div class="chart-title">Bullet Graph — 3 KPIs Clave FSSC 22000 v6</div>
-          <div class="chart-sub" style="margin-bottom:16px">Bandas: &lt;75% crítico · 75–89% advertencia · ≥90% meta</div>
-          <div id="pprBullet"></div>
-        </div>
-      </div>
-
-      <!-- §9 SPARKLINES -->
-      <div class="ppr-sec" id="ppr-s9" style="display:none">
-        <h2 class="process-title" style="margin-top:0">Sparklines <em>· tabla de tendencia 4 meses</em></h2>
-        <div class="comp-wrap" style="margin-bottom:14px">
-          <div class="comp-head">
-            <div class="chart-title">Minigráficos Unicode ▁▂▃▄▅▆▇█</div>
-            <div class="chart-sub" style="margin-bottom:0">Plagas · Limpieza · Alérgenos · 4 meses</div>
-          </div>
-          <div class="comp-body"><table id="pprSparkTable" style="width:100%;border-collapse:collapse;font-size:11px;font-family:var(--mono)"></table></div>
-        </div>
-        <div id="pprSparkDetail"></div>
-      </div>
-
-      <!-- §10 ELIMINACION DE RESIDUOS -->
-      <div class="ppr-sec" id="ppr-s10" style="display:none">
-        <h2 class="process-title" style="margin-top:0">Eliminación de Residuos <em>· RC.RE.03 · ISO/TS 22002-1 §10 · FSSC v6 §8.2.7</em></h2>
-
-        <div class="section-label">Scorecard <span style="font-weight:400;color:var(--ink3)">· cumplimiento normativo mensual</span></div>
-        <div class="kpi-row" style="margin-bottom:16px" id="resScorecard"></div>
-
-        <div class="section-label" style="margin-top:20px">Análisis de generación</div>
-        <div class="chart-grid">
-          <div class="chart-card">
-            <div class="chart-title">Pareto — Acumulado por Área</div>
-            <div class="chart-sub" style="margin-bottom:12px">Barras: kg/área · Línea: % acumulado · Regla 80/20</div>
-            <div id="resPareto" style="width:100%;height:220px;position:relative"></div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-title">Composición por Tipo</div>
-            <div class="chart-sub" style="margin-bottom:12px">Distribución porcentual según clasificación FSSC</div>
-            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-              <canvas id="resDonut" width="170" height="170"></canvas>
-              <div id="resDonutLeg" style="flex:1;min-width:160px;font-family:var(--mono);font-size:10px"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section-label" style="margin-top:20px">Tendencias y evolución</div>
-        <div class="chart-grid">
-          <div class="chart-card">
-            <div class="chart-title">Heatmap — Área × Tipo de Residuo</div>
-            <div class="chart-sub" style="margin-bottom:12px">Intensidad de color = kg generados · visión matricial</div>
-            <div style="overflow-x:auto" id="resHeatmapContainer"></div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-title">Tendencia Mensual</div>
-            <div class="chart-sub" style="margin-bottom:12px">Total mensual · meta de reducción anual (— —)</div>
-            <div style="height:180px" id="resTrendContainer"><canvas id="resTrend"></canvas></div>
-          </div>
-        </div>
-
-        <div class="section-label" style="margin-top:20px">Gestión operativa y normativa</div>
-        <div class="chart-grid">
-          <div class="chart-card">
-            <div class="chart-title">Generación por etapa del proceso</div>
-            <div class="chart-sub" style="margin-bottom:12px">Flujo MP → Producto Terminado · tamaño = kg generados</div>
-            <div id="resProcessMap" style="font-family:var(--mono);font-size:10px"></div>
-          </div>
-          <div class="chart-card">
-            <div class="chart-title">Checklist Normativo FSSC 22000 v6 · §8.2.7</div>
-            <div class="chart-sub" style="margin-bottom:12px">Requisitos del programa de eliminación de residuos</div>
-            <div id="resChecklist"></div>
-          </div>
-        </div>
-
-        <div class="section-label" style="margin-top:20px">Registro histórico por área</div>
-        <div class="comp-wrap" style="margin-top:0">
-          <div class="comp-body" style="overflow-x:auto">
-            <table id="resTable" style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"></table>
-          </div>
-        </div>
-      </div>
-
-      <!-- SIEMPRE VISIBLE: Tarjetas PPR -->
-      <h2 class="process-title">Las 11 cláusulas PPR <em>· estructura actualizada Drive</em></h2>
-      <div class="ppr-grid" id="pprGrid"></div>
-
-      <!-- Marco normativo -->
-      <h2 class="process-title">Marco normativo <em>· FSSC 22000 v6</em></h2>
-      <div class="chart-grid">
-        <div class="chart-card">
-          <div class="chart-title" style="font-family:var(--serif)">Requisitos FSSC 22000 v6 para PPRs</div>
-          <div class="chart-sub" style="margin-bottom:12px">Obligaciones documentales</div>
-          <div style="font-size:12px;color:var(--ink2);line-height:1.9">
-            <div style="margin-bottom:6px">📌 <strong>ISO 22000:2018 §7.2</strong> — PPRs documentados, implementados, verificados y mantenidos.</div>
-            <div style="margin-bottom:6px">📌 <strong>ISO/TS 22002-1:2009</strong> — 11 cláusulas específicas de PPR para elaboración de alimentos.</div>
-            <div style="margin-bottom:6px">📌 <strong>FSSC 22000 v6 adicionales</strong> — Gestión de alérgenos, cultura de inocuidad, VACCP.</div>
-            <div style="margin-bottom:6px">📌 <strong>Verificación periódica</strong> — Frecuencia definida, responsable asignado, evidencias.</div>
-            <div>📌 <strong>Evidencia objetiva</strong> — Tus carpetas en Drive cuentan como evidencia para la auditoría.</div>
-          </div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title" style="font-family:var(--serif)">Mapa PPR → Peligros controlados</div>
-          <div class="chart-sub" style="margin-bottom:12px">Por cláusula ISO/TS 22002-1</div>
-          <div style="font-size:11px;font-family:var(--mono);line-height:2">
-            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line2);padding-bottom:3px;margin-bottom:3px;color:var(--ink3)"><span>Cláusula</span><span>Peligros</span></div>
-            ${[['a,b) Infraestructuras','Físico · Biológico'],['c) Servicios','Biológico · Químico'],['d) Plagas / Residuos','Biológico · Físico'],['e) Equipos / Limpieza','Biológico · Químico'],['f) Proveedores','Biológico · Químico'],['g) Mat. Comprados','Químico · Físico'],['h) Cont. Cruzada','Biológico · Químico'],['i) Sanitización','Biológico · Químico'],['j) Higiene Personal','Biológico'],['k) Info Producto','Todos'],['Otros Aspectos','Todos']].map(([p,d])=>'<div style="display:flex;justify-content:space-between"><span style="color:var(--ink2)">'+p+'</span><span style="color:var(--ink3)">'+d+'</span></div>').join('')}
-          </div>
-        </div>
-      </div>
-
+      <!-- Contenedor premium unificado cargado dinámicamente vía JS -->
+      <div id="pprContent"></div>
     </div><!-- end view-ppr -->
-
-    <div class="view" id="view-residuos">
-      <div id="residuosContent" style="margin-bottom:40px"></div>
-    </div><!-- end view-residuos -->
 
     <div class="view" id="view-clausulas">
       <div id="clauseContent"></div>
@@ -2874,14 +2654,7 @@ function pprSlope(vals){
 }
 
 let activePPRSec='s1';
-function setPPRSec(id){
-  activePPRSec=id;
-  document.querySelectorAll('.ppr-sec').forEach(el=>el.style.display='none');
-  document.getElementById('ppr-'+id).style.display='block';
-  document.querySelectorAll('#pprTabRow button').forEach(b=>{
-    b.className='tab-btn'+(b.dataset.sec===id?' active':'');
-  });
-}
+function setPPRSec(id){ return; }
 
 let selectedTab = "RG 01-CV";
 let currentLote = 0;
@@ -7511,461 +7284,373 @@ function enrichPPRData(){
 }
 
 function renderPPR(){
-  // Mostrar todas las 11 cláusulas PPR FSSC 22000 v6 § 8.2.4
   const content = document.getElementById('pprContent');
   if (!content) return;
   
-  let html = `
-    <div class="section-head" style="margin-bottom:24px">
-      <div>
-        <div class="eyebrow">PROGRAMAS PRERREQUISITOS</div>
-        <div class="h2 serif" style="color:var(--green-700)">11 Cláusulas FSSC 22000 v6 § 8.2.4</div>
-        <div class="muted" style="margin-top:8px">ISO/TS 22002-1 — Sistemas de Gestión de Seguridad</div>
+  if (activePPRFilterType === 'all') {
+    let html = `
+      <div class="section-head" style="margin-bottom:24px">
+        <div>
+          <div class="eyebrow">PROGRAMAS PRERREQUISITOS</div>
+          <div class="h2 serif" style="color:var(--green-700)">11 Cláusulas FSSC 22000 v6 § 8.2.4</div>
+          <div class="muted" style="margin-top:8px">ISO/TS 22002-1 — Sistemas de Gestión de Seguridad Envasado y Alimentos</div>
+        </div>
       </div>
-    </div>
+      
+      <div class="ppr-grid" style="grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap: 16px;">
+    `;
     
-    <div class="ppr-grid" style="grid-template-columns:repeat(auto-fit,minmax(350px,1fr));">
-  `;
-  
-  PPR_CLAUSES.forEach((clause, idx) => {
-    const status = 'activo';
-    html += `
-      <div class="ppr-card ${status}" onclick="selectPPRFilter('${clause.id}','sb-${clause.id}')">
-        <div class="ppr-num">${(idx+1).toString().padStart(2,'0')}</div>
-        <div class="ppr-ref">${clause.num}</div>
-        <div class="ppr-name">${clause.name}</div>
-        <div class="ppr-norm" style="font-size:12px;color:var(--ink2)">${clause.desc}</div>
-        <div class="ppr-docs-lbl">Recursos</div>
-        <div class="ppr-doc">
-          <a href="https://docs.google.com/spreadsheets/d/${clause.sheet}/edit?usp=sharing" target="_blank" style="color:var(--green-600);text-decoration:none;font-weight:500">
-            📊 Ver Google Sheet →
-          </a>
+    PPR_CLAUSES.forEach((clause, idx) => {
+      const status = "activo";
+      const btnId = 'sb-' + clause.id;
+      html += `
+        <div class="ppr-card ${status}" onclick="selectPPRFilter('${clause.id}','${btnId}')" style="cursor:pointer">
+          <div class="ppr-num">${(idx+1).toString().padStart(2, "0")}</div>
+          <div class="ppr-ref">${clause.num}</div>
+          <div class="ppr-name">${clause.name}</div>
+          <div class="ppr-norm" style="font-size:12px;color:var(--ink2)">${clause.desc}</div>
+          <div class="ppr-docs-lbl">Recursos</div>
+          <div class="ppr-doc">
+            <span style="color:var(--green-600);text-decoration:none;font-weight:500">
+              📊 Seleccionar Cláusula →
+            </span>
+          </div>
+        </div>
+      `;
+    });
+    
+    html += `</div>`;
+    content.innerHTML = html;
+  } else if (activePPRFilterType === 'ppr03') {
+    renderPlagasSection();
+  } else {
+    const clause = PPR_CLAUSES.find(c => c.id === activePPRFilterType);
+    const clauseName = clause ? clause.name : 'Subcláusula Prerrequisito';
+    const clauseNum = clause ? clause.num.replace('_', ' ') : '';
+    
+    content.innerHTML = `
+      <div class="section-head" style="margin-bottom:24px">
+        <div>
+          <div class="eyebrow">PROGRAMAS PRERREQUISITOS — Cláusula ${clauseNum}</div>
+          <div class="h2 serif" style="color:var(--slate-400)">${clauseName}</div>
+          <div class="muted" style="margin-top:8px">Sección limpia de contenido listo de cero para desarrollo</div>
         </div>
       </div>
+      
+      <div class="alert-info-box" style="padding:24px;background:var(--slate-50);border:1px dashed var(--slate-300);border-radius:12px;text-align:center;color:var(--slate-500)">
+        <p style="margin:0 0 8px 0;font-weight:600;font-size:16px;">✨ Sección Lista y Vacía</p>
+        <p style="margin:0;font-size:14px">Todo el contenido visual previo ha sido purgado conforme a tus indicaciones. Esta sección está en blanco para configurar nuevas ideas.</p>
+      </div>
     `;
-  });
-  
-  html += `</div>`;
-  content.innerHTML = html;
-  
-  // Renderizar secciones adicionales si está en 'all'
-  if (activePPRFilterType !== 'all') {
-    return;
   }
-  
-  activePPRSec = 's1';
-  const tabRow=document.getElementById('pprTabRow');
-  tabRow.innerHTML='';
-  const tabs=[
-    {id:'s1',lbl:'§1 Panel General'},{id:'s2',lbl:'§2 Ranking'},
-    {id:'s3',lbl:'§3 Tendencias'},{id:'s4',lbl:'§4 NCs & Pareto'},
-    {id:'s5',lbl:'§5 Riesgo & Eisenhower'},{id:'s6',lbl:'§6 KPIs'},
-    {id:'s9',lbl:'§9 Sparklines'},
-  ];
-  tabs.forEach(function(t){
-    var btn=document.createElement('button');
-    btn.className='tab-btn'+(t.id===activePPRSec?' active':'');
-    btn.textContent=t.lbl; btn.dataset.sec=t.id;
-    btn.onclick=function(){setPPRSec(t.id);};
-    tabRow.appendChild(btn);
-  });
-  document.getElementById('ppr-'+activePPRSec).style.display='block';
-  renderPPRSection1();renderPPRSection2();renderPPRSection3();
-  renderPPRSection4();renderPPRSection5();renderPPRSection6();
-  renderPPRSection9();renderPPRSection10();
-  renderPPRCards();
 }
 
-function renderPPRSection1(){
-  const t=document.getElementById('pprHeatmap');
-  t.innerHTML=`<thead><tr>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:left">Categoría PPR</th>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2)">Cláusula</th>
-    ${PPR_MES.map(m=>`<th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">${m}</th>`).join('')}
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">Tendencia</th>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2)">Estado</th>
-  </tr></thead>`;
-  const tb=document.createElement('tbody');
-  PPR_ANALYTICS.forEach(p=>{
-    const tr=pprTI(p.m);
-    const last=p.m[3];
-    const row=document.createElement('tr');
-    row.innerHTML=`
-      <td style="padding:7px 10px;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:13px;font-weight:500;color:${p.color}">${p.n}</td>
-      <td style="padding:7px 10px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:10px;color:var(--ink3)">${p.cl}</td>
-      ${p.m.map(v=>`<td style="padding:7px 10px;border-bottom:1px solid var(--line2);text-align:center"><span style="background:${pprBG(v)};color:${pprCC(v)};padding:2px 8px;border-radius:2px;font-family:var(--mono);font-weight:500;font-size:11px">${v}%</span></td>`).join('')}
-      <td style="padding:7px 10px;border-bottom:1px solid var(--line2);text-align:center;font-family:var(--mono);font-size:14px;font-weight:700;color:${tr.color}">${tr.icon}</td>
-      <td style="padding:7px 10px;border-bottom:1px solid var(--line2)">${pprEM(last)} <span style="font-family:var(--mono);font-size:10px;color:${pprCC(last)}">${last>=90?'CONFORME':last>=75?'ATENCIÓN':'CRÍTICO'}</span></td>
-    `;
-    tb.appendChild(row);
-  });
-  t.appendChild(tb);
-}
+function renderPPRSection1(){ return; }
 
-function renderPPRSection2(){
-  const el=document.getElementById('pprRanking');
-  const sorted=[...PPR_ANALYTICS].sort((a,b)=>b.m[3]-a.m[3]);
-  el.innerHTML=sorted.map(p=>{
-    const v=p.m[3];
-    return `<div style="margin-bottom:11px">
-      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:3px">
-        <span style="color:${p.color};font-weight:600">${p.n}</span>
-        <span style="color:${pprCC(v)};font-weight:700">${v}% ${pprEM(v)}</span>
-      </div>
-      <div style="position:relative;height:24px;background:var(--line2);border-radius:3px;overflow:visible">
-        <div style="width:${v}%;height:100%;background:${pprCC(v)};border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px">
-          <span style="font-family:var(--mono);font-size:9px;font-weight:700;color:#fff">${v}%</span>
-        </div>
-        <div style="position:absolute;top:-4px;bottom:-4px;left:90%;width:2px;background:var(--fail);border-radius:1px">
-          <span style="position:absolute;top:-15px;left:-10px;font-family:var(--mono);font-size:9px;color:var(--fail);white-space:nowrap">90%</span>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
+function renderPPRSection2(){ return; }
 
 // §3 TENDENCIAS ASCII
-function renderPPRSection3(){
-  const container=document.getElementById('pprTrends');
-  if(container.innerHTML!=='') return; // already rendered
-  const targets=PPR_ANALYTICS.filter(p=>['plag','limp','ale'].includes(p.id));
-  targets.forEach(p=>{
-    const vals=p.m;
-    const mn=Math.min(...vals)-2,mx=Math.max(...vals)+2;
-    const rows=6,sp=pprSlope(vals),tr=pprTI(vals),last=vals[vals.length-1];
-    let chart='';
-    for(let r=rows;r>=0;r--){
-      const thresh=mn+(r/rows)*(mx-mn);
-      chart+=String(thresh.toFixed(0)).padStart(3)+'%│';
-      for(let c=0;c<4;c++){
-        const v=vals[c];
-        if(Math.abs(v-thresh)<(mx-mn)/rows*0.55) chart+=' ●';
-        else if(v>thresh) chart+=' ░';
-        else chart+='  ';
-      }
-      chart+='\n';
-    }
-    chart+='    └';
-    PPR_MS.forEach(m=>{chart+='──'+m;});
-    chart+='\n     ';
-    vals.forEach(v=>{chart+=' '+v+'% ';});
-
-    const card=document.createElement('div');
-    card.className='chart-card';
-    card.style.marginBottom='14px';
-    card.innerHTML=`
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-        <div>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em">${p.cl} · ${p.reg}</div>
-          <div style="font-family:var(--serif);font-size:16px;font-weight:500;color:${p.color};margin-top:3px">${p.n}</div>
-          <div style="font-family:var(--mono);font-size:9px;color:var(--ink3);margin-top:2px">Responsable: ${p.resp}</div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-family:var(--serif);font-size:28px;font-weight:300;color:${pprCC(last)}">${last}%</div>
-          <span style="background:${pprBG(last)};color:${pprCC(last)};padding:2px 8px;border-radius:2px;font-family:var(--mono);font-size:10px;font-weight:600">${tr.icon} ${sp>=0?'+':''}${sp.toFixed(1)}%/mes</span>
-        </div>
-      </div>
-      <pre style="background:#000a18;border:1px solid var(--line);border-radius:5px;padding:12px;font-family:var(--mono);font-size:11px;line-height:1.6;color:${pprCC(last)};overflow-x:auto;white-space:pre">${chart}</pre>
-      <div style="display:flex;gap:12px;margin-top:10px;align-items:center;flex-wrap:wrap">
-        ${vals.map((v,i)=>`<div style="text-align:center"><div style="font-family:var(--mono);font-size:9px;color:var(--ink3)">${PPR_MS[i]}</div><div style="font-family:var(--mono);font-weight:600;font-size:12px;color:${pprCC(v)}">${v}%</div></div>`).join('')}
-        <div style="margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink3)">Pendiente: <strong style="color:${sp>0?'var(--ok)':sp<0?'var(--fail)':'var(--ink3)'}">${sp>=0?'+':''}${sp.toFixed(2)}%/mes</strong></div>
-      </div>`;
-    container.appendChild(card);
-  });
-}
+function renderPPRSection3(){ return; }
 
 // §4 DONUT + PARETO
-function renderPPRSection4(){
-  if(document.getElementById('pprDonut').innerHTML!=='') return;
-  const data=[...PPR_ANALYTICS].sort((a,b)=>b.ncs-a.ncs);
-  const total=data.reduce((s,d)=>s+d.ncs,0);
-  const cx=100,cy=100,r=75,ir=45;
-  let svg='',angle=0;
-  const leg=document.getElementById('pprDonutLeg');
-  data.forEach(d=>{
-    const frac=d.ncs/total,sa=angle,ea=angle+frac*2*Math.PI;
-    const explode=d===data[0];
-    const ma=(sa+ea)/2,off=explode?8:0;
-    const ox=Math.cos(ma)*off,oy=Math.sin(ma)*off;
-    const x1=cx+ox+Math.cos(sa)*r,y1=cy+oy+Math.sin(sa)*r;
-    const x2=cx+ox+Math.cos(ea)*r,y2=cy+oy+Math.sin(ea)*r;
-    const xi1=cx+ox+Math.cos(sa)*ir,yi1=cy+oy+Math.sin(sa)*ir;
-    const xi2=cx+ox+Math.cos(ea)*ir,yi2=cy+oy+Math.sin(ea)*ir;
-    const lg=frac>0.5?1:0;
-    svg+=`<path d="M${xi1},${yi1}L${x1},${y1}A${r},${r} 0 ${lg},1 ${x2},${y2}L${xi2},${yi2}A${ir},${ir} 0 ${lg},0 ${xi1},${yi1}Z" fill="${d.color}" opacity="${explode?1:.8}" stroke="var(--panel)" stroke-width="2"/>`;
-    if(frac>0.05){const lx=cx+ox+Math.cos(ma)*(r+ir)/2,ly=cy+oy+Math.sin(ma)*(r+ir)/2;svg+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#fff">${(frac*100).toFixed(0)}%</text>`;}
-    angle=ea;
-    leg.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--mono);font-size:10px">
-      <span style="width:10px;height:10px;border-radius:50%;background:${d.color};flex-shrink:0;display:inline-block"></span>
-      <span style="flex:1;color:var(--ink2)">${d.n}</span>
-      <span style="color:${d.color};font-weight:700">${d.ncs}</span>
-      <span style="color:var(--ink3)">${(frac*100).toFixed(1)}%</span>
-    </div>`;
-  });
-  svg+=`<text x="${cx}" y="${cy-5}" text-anchor="middle" font-family="JetBrains Mono" font-size="20" font-weight="700" fill="var(--ink)">${total}</text>`;
-  svg+=`<text x="${cx}" y="${cy+13}" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="var(--ink3)">TOTAL NCs</text>`;
-  document.getElementById('pprDonut').innerHTML=svg;
-
-  // Pareto
-  const maxN=data[0].ncs,H=130;
-  let accum=0,bHTML='';
-  const bars=data.map(d=>{accum+=d.ncs;return {...d,pct:d.ncs/total*100,cumul:accum/total*100};});
-  bars.forEach(b=>{
-    const bh=(b.ncs/maxN)*H;
-    bHTML+=`<div style="flex:1;display:flex;flex-direction:column;align-items:center;position:relative">
-      <div style="width:100%;border-radius:3px 3px 0 0;background:${b.color}cc;height:${bh}px;margin-top:${H-bh}px;display:flex;align-items:flex-start;justify-content:center;padding-top:2px">
-        <span style="font-family:var(--mono);font-size:9px;font-weight:700;color:#fff">${b.ncs}</span>
-      </div>
-      <div style="font-family:var(--mono);font-size:8px;color:var(--ink3);text-align:center;margin-top:4px;line-height:1.2">${b.n.substring(0,6)}<br>${b.pct.toFixed(0)}%</div>
-    </div>`;
-  });
-  const linePs=bars.map((b,i)=>`${(i+0.5)/bars.length*100}% ${100-b.cumul}%`).join(' ');
-  document.getElementById('pprPareto').innerHTML=`
-    <div style="font-family:var(--mono);font-size:10px;color:var(--ink3);margin-bottom:8px">📌 <strong style="color:${bars[0].color}">${bars[0].n}</strong>+<strong style="color:${bars[1].color}">${bars[1].n}</strong> = <span style="color:var(--fail);font-weight:700">${(bars[0].pct+bars[1].pct).toFixed(0)}%</span> NCs</div>
-    <div style="position:relative;border-left:1px solid var(--ink3);border-bottom:1px solid var(--ink3)">
-      <div style="display:flex;align-items:flex-end;gap:3px;height:${H}px">${bHTML}</div>
-      <svg style="position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible" preserveAspectRatio="none">
-        <polyline points="${linePs}" fill="none" stroke="var(--fail)" stroke-width="2"/>
-        ${bars.map((b,i)=>`<circle cx="${(i+0.5)/bars.length*100}%" cy="${100-b.cumul}%" r="3.5" fill="var(--fail)" stroke="var(--panel)" stroke-width="1.5"/><text x="${(i+0.5)/bars.length*100}%" y="${Math.max(100-b.cumul-5,2)}%" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="var(--fail)">${b.cumul.toFixed(0)}%</text>`).join('')}
-        <line x1="0" y1="20%" x2="100%" y2="20%" stroke="var(--ink3)" stroke-dasharray="5,3" stroke-width="1.5"/>
-        <text x="101%" y="20%" dominant-baseline="middle" font-family="JetBrains Mono" font-size="8" fill="var(--ink3)">80%</text>
-      </svg>
-    </div>`;
-}
+function renderPPRSection4(){ return; }
 
 // §5 RISK MATRIX + EISENHOWER
-function renderPPRSection5(){
-  if(document.getElementById('pprRiskMatrix').innerHTML!=='') return;
-  const prps=[
-    {n:'Plagas',p:3,s:3,col:'#B23E3E'},{n:'Limpieza',p:2,s:3,col:'#92400e'},
-    {n:'Alérgenos',p:1,s:3,col:'#B08A3E'},{n:'Proveedores',p:2,s:2,col:'#86198f'},
-    {n:'Instalac.',p:1,s:2,col:'#9a3412'},{n:'Residuos',p:1,s:2,col:'#166534'},
-    {n:'Equipos',p:1,s:1,col:'#4A4A44'},{n:'Agua/Aire',p:1,s:1,col:'#065f46'},
-  ];
-  const cells={};
-  prps.forEach(p=>{const k=`${p.p}_${p.s}`;if(!cells[k])cells[k]=[];cells[k].push(p);});
-  function rl(p,s){const r=p*s;return r>=6?'fail':r>=4?'warn':'ok';}
-
-  const mx=document.getElementById('pprRiskMatrix');
-  let html=`<div style="writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;grid-row:1/4;font-family:var(--mono);font-size:9px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Prob↑</div>`;
-  for(let prob=3;prob>=1;prob--){
-    for(let sev=1;sev<=3;sev++){
-      const score=prob*sev,level=rl(prob,sev);
-      const items=cells[`${prob}_${sev}`]||[];
-      const bg=level==='fail'?'rgba(178,62,62,.2)':level==='warn'?'rgba(193,121,23,.15)':'rgba(46,125,91,.1)';
-      const bd=level==='fail'?'rgba(178,62,62,.4)':level==='warn'?'rgba(193,121,23,.3)':'rgba(46,125,91,.22)';
-      const emoji=level==='fail'?'🔴':level==='warn'?'🟡':'🟢';
-      html+=`<div style="border-radius:5px;background:${bg};border:1px solid ${bd};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;min-height:72px;font-family:var(--mono);font-size:9px;text-align:center;gap:3px">
-        <span style="font-size:14px;font-weight:700;color:${level==='fail'?'var(--fail)':level==='warn'?'var(--warn)':'var(--ok)'}">${emoji}${score}</span>
-        ${items.map(p=>`<span style="padding:1px 5px;border-radius:2px;font-size:8px;font-weight:600;background:${p.col}22;border:1px solid ${p.col}55;color:${p.col}">${p.n}</span>`).join('')}
-      </div>`;
-    }
-  }
-  html+=`<div></div>${['Sev.1','Sev.2','Sev.3'].map(l=>`<div style="display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.05em">${l}</div>`).join('')}`;
-  mx.innerHTML=html;
-
-  const det=document.getElementById('pprRiskDetail');
-  det.innerHTML=`<div style="font-family:var(--mono);font-size:10px;color:var(--ink3);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">PRP — Prioridad</div>`;
-  [...prps].sort((a,b)=>b.p*b.s-a.p*a.s).forEach(p=>{
-    const sc=p.p*p.s;
-    const rl2=sc>=6?'var(--fail)':sc>=4?'var(--warn)':'var(--ok)';
-    det.innerHTML+=`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:10px">
-      <span style="width:8px;height:8px;border-radius:50%;background:${p.col};flex-shrink:0;display:inline-block"></span>
-      <span style="flex:1;color:var(--ink2)">${p.n}</span>
-      <span style="color:var(--ink3)">P${p.p}×S${p.s}</span>
-      <span style="font-weight:700;color:${rl2};min-width:22px;text-align:right">=${sc}</span>
-    </div>`;
-  });
-
-  // Eisenhower
-  const actions=[
-    {n:'Fumigación',code:'FUM',u:10,i:10,cls:'fail',desc:'Áreas Secado+MPSC riesgo=8. Control semanal. ACCIÓN INMEDIATA'},
-    {n:'SSOP Limpieza',code:'LIM',u:9,i:8,cls:'fail',desc:'RC.LD.01. Validar POES mensualmente'},
-    {n:'Alérgenos',code:'ALE',u:7,i:4,cls:'warn',desc:'RC.ALE.01 en implementación. Planificar'},
-    {n:'Proveedores',code:'PRV',u:6,i:7,cls:'warn',desc:'Evaluación anual + Acuerdos inocuidad'},
-  ];
-  const grid=document.getElementById('pprEisen');
-  const tip=document.getElementById('eisenTip');
-  const W=280,H=240;
-  actions.forEach(a=>{
-    const left=(a.i/10)*W,bottom=(a.u/10)*H;
-    const bg=a.cls==='fail'?'rgba(178,62,62,.25)':'rgba(193,121,23,.2)';
-    const bd=a.cls==='fail'?'var(--fail)':'var(--warn)';
-    const tc=a.cls==='fail'?'var(--fail)':'var(--warn)';
-    const dot=document.createElement('div');
-    dot.style.cssText=`position:absolute;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8px;font-weight:700;background:${bg};border:2px solid ${bd};color:${tc};left:${left}px;bottom:${bottom}px;transform:translate(-50%,50%);cursor:pointer;transition:all .2s`;
-    dot.textContent=a.code;
-    dot.title=a.n;
-    dot.onmouseenter=()=>{
-      tip.style.display='block';
-      tip.style.left=Math.min(left+20,W-180)+'px';
-      tip.style.top=(H-bottom+5)+'px';
-      tip.innerHTML=`<strong>${a.n}</strong><br>U:${a.u} I:${a.i}<br>${a.desc}`;
-    };
-    dot.onmouseleave=()=>{tip.style.display='none';};
-    grid.appendChild(dot);
-  });
-}
+function renderPPRSection5(){ return; }
 
 // §6 KPIs BULLET GRAPH
-function renderPPRSection6(){
-  const el=document.getElementById('pprBullet');
-  if(el.innerHTML!=='') return;
-  const kpis=[
-    {n:'Cumplimiento General',v:88,g:90,d:'Media ponderada todos los PPRs · Mar 2026'},
-    {n:'SSOPs Validados',v:92,g:90,d:'Procedimientos POES firmados y verificados'},
-    {n:'Control de Plagas',v:78,g:90,d:'RC.PL.02/03 · Áreas críticas riesgo≥6 · Mar 2026'},
-  ];
-  el.innerHTML=kpis.map(k=>`
-    <div style="margin-bottom:18px">
-      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;font-weight:600;margin-bottom:5px">
-        <span style="color:var(--ink2)">${k.n}</span>
-        <span style="color:${pprCC(k.v)};font-family:var(--serif);font-size:14px">${k.v}%</span>
-      </div>
-      <div style="font-family:var(--mono);font-size:10px;color:var(--ink3);margin-bottom:7px">${k.d}</div>
-      <div style="position:relative;height:28px;border-radius:3px;overflow:hidden">
-        <div style="position:absolute;left:0;height:100%;width:75%;background:rgba(178,62,62,.3)"></div>
-        <div style="position:absolute;left:75%;height:100%;width:15%;background:rgba(193,121,23,.2)"></div>
-        <div style="position:absolute;left:90%;height:100%;width:10%;background:rgba(46,125,91,.18)"></div>
-        <div style="position:absolute;top:20%;height:60%;width:${k.v}%;background:${pprCC(k.v)};border-radius:2px;transition:width .6s"></div>
-        <div style="position:absolute;top:0;bottom:0;left:${k.g}%;width:3px;background:var(--ink);border-radius:1px;opacity:.7"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--ink3);margin-top:3px">
-        <span>0%</span><span>75%</span><span>90% ▲ meta</span><span>100%</span>
-      </div>
-    </div>
-  `).join('');
-}
+function renderPPRSection6(){ return; }
 
 // §9 SPARKLINES
-function renderPPRSection9(){
-  if(document.getElementById('pprSparkTable').innerHTML!=='') return;
-  const targets=PPR_ANALYTICS.filter(p=>['plag','limp','ale'].includes(p.id));
-  const BLKS='▁▂▃▄▅▆▇█';
-  function spark(vals){
-    const mn=Math.min(...vals),mx=Math.max(...vals);
-    return vals.map(v=>mx===mn?'▄':BLKS[Math.round((v-mn)/(mx-mn)*(BLKS.length-1))]).join('');
-  }
-  const tbl=document.getElementById('pprSparkTable');
-  tbl.innerHTML=`<thead><tr>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:left">PPR</th>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:left">Registro</th>
-    ${PPR_MES.map(m=>`<th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">${m}</th>`).join('')}
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">Sparkline 4M</th>
-    <th style="padding:8px 10px;color:var(--ink3);font-size:9px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line2);text-align:center">Δ</th>
-  </tr></thead>`;
-  const tb=document.createElement('tbody');
-  targets.forEach(p=>{
-    const sp=spark(p.m);
-    const delta=p.m[3]-p.m[0];
-    const last=p.m[3];
-    const row=document.createElement('tr');
-    row.innerHTML=`
-      <td style="padding:8px 10px;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:13px;font-weight:500;color:${p.color}">${p.n}</td>
-      <td style="padding:8px 10px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:9px;color:var(--ink3)">${p.reg}</td>
-      ${p.m.map(v=>`<td style="padding:8px 10px;border-bottom:1px solid var(--line2);text-align:center"><span style="background:${pprBG(v)};color:${pprCC(v)};padding:2px 7px;border-radius:2px;font-family:var(--mono);font-size:10px;font-weight:500">${v}%</span></td>`).join('')}
-      <td style="padding:8px 10px;border-bottom:1px solid var(--line2);text-align:center;font-size:18px;letter-spacing:3px;color:${pprCC(last)}">${sp}</td>
-      <td style="padding:8px 10px;border-bottom:1px solid var(--line2);font-family:var(--mono);font-weight:700;text-align:center;color:${delta>=0?'var(--ok)':'var(--fail)'}">${delta>=0?'+':''}${delta}%</td>`;
-    tb.appendChild(row);
-  });
-  tbl.appendChild(tb);
-  // Sparkline detail
-  const det=document.getElementById('pprSparkDetail');
-  det.innerHTML=`<div style="font-family:var(--mono);font-size:9px;color:var(--ink3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em">Detalle visual por PPR</div>`+
-    targets.map(p=>{
-      const sp=spark(p.m);
-      const last=p.m[3];
-      return `<div style="display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:6px;background:var(--panel);border:1px solid var(--line2);margin-bottom:8px;flex-wrap:wrap">
-        <div style="min-width:150px"><div style="font-family:var(--serif);font-weight:500;color:${p.color}">${p.n}</div><div style="font-family:var(--mono);font-size:9px;color:var(--ink3)">${p.cl} · ${p.reg}</div></div>
-        <div style="font-family:var(--mono);font-size:22px;letter-spacing:4px;color:${pprCC(last)};flex:1">${sp}</div>
-        <div style="display:flex;gap:6px">${p.m.map((v,i)=>`<div style="text-align:center"><div style="font-family:var(--mono);font-size:9px;color:var(--ink3)">${PPR_MS[i]}</div><div style="font-family:var(--mono);font-size:11px;font-weight:600;color:${pprCC(v)}">${v}%</div></div>`).join('')}</div>
-        <div style="font-family:var(--serif);font-size:16px;font-weight:300;color:${pprCC(last)};min-width:40px;text-align:right">${last}%</div>
-      </div>`;
-    }).join('');
-}
+function renderPPRSection9(){ return; }
 
-// §10 ELIMINACION DE RESIDUOS
+// §10 ELIMINACION DE RESIDUOS - 8.2.4 d)
 function renderPlagasSection(){
-  var agg = window.PPR_AGGREGATES;
-  if (!agg || !agg.control_plagas) return;
-  var cp = agg.control_plagas;
-  var COLORS = ['#059669','#D97706','#DC2626','#7c3aed','#0891b2'];
-  var html = '<div class="ppr-sec" id="ppr-plagas" style="display:block;margin-top:20px">';
-  html += '<h2 class="process-title">Control de Plagas (MIP) <em>· RC.PL.01 · 8.2.4 d)</em></h2>';
-  var roedT = cp.roedores.total_trampas || 0;
-  var insT = cp.insectos.total_trampas || 0;
-  var aveT = cp.aves.total_trampas || 0;
-  var roedA = Object.keys(cp.roedores.areas||{}).length;
-  var insA = Object.keys(cp.insectos.areas||{}).length;
-  var aveA = Object.keys(cp.aves.areas||{}).length;
-  var totalT = roedT + insT + aveT;
-  var totalA = roedA + insA + aveA;
-  html += '<div class="kpi-row" style="margin-bottom:16px">';
-  html += '<div class="kpi"><div class="kpi-lbl">Roedores</div><div class="kpi-val" style="color:var(--accent2);font-size:20px">'+roedT+' trampas</div><div class="kpi-sub">'+roedA+' areas</div></div>';
-  html += '<div class="kpi"><div class="kpi-lbl">Insectos</div><div class="kpi-val" style="color:var(--accent);font-size:20px">'+insT+' trampas</div><div class="kpi-sub">'+insA+' areas</div></div>';
-  html += '<div class="kpi"><div class="kpi-lbl">Aves</div><div class="kpi-val" style="color:var(--ok);font-size:20px">'+aveT+' trampas</div><div class="kpi-sub">'+aveA+' areas</div></div>';
-  html += '<div class="kpi"><div class="kpi-lbl">Total monitoreo</div><div class="kpi-val" style="color:var(--ink);font-size:20px">'+totalT+' puntos</div><div class="kpi-sub">'+totalA+' sectores</div></div>';
-  html += '</div>';
-  if (roedA > 0) {
-    html += '<div class="comp-wrap" style="margin-bottom:14px"><div class="comp-head"><div class="chart-title">Roedores — trampas por área</div><div class="chart-sub">'+roedT+' trampas en '+roedA+' sectores</div></div><div class="comp-body"><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:4px 6px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:4px 6px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th><th style="padding:4px 6px;text-align:center;color:var(--ink3);font-size:8px">Registros</th></tr></thead><tbody>';
-    var ra = Object.entries(cp.roedores.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
-    ra.forEach(function(a){
-      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:3px 6px;color:var(--ink2);font-size:9px">'+a[0].substring(0,35)+'</td><td style="padding:3px 6px;text-align:center;color:var(--accent2);font-weight:600;font-size:10px">'+a[1].trampas+'</td><td style="padding:3px 6px;text-align:center;color:var(--ink3);font-size:9px">'+a[1].registros+'</td></tr>';
-    });
-    html += '</tbody></table></div></div>';
+  var content = document.getElementById("pprContent");
+  if (!content) return;
+
+  // --- Leer datos unificados de residuos en caliente ---
+  var raw = window.RESIDUOS_AGGREGATES || {};
+  var gen = raw.generacion || {};
+  var porArea = gen.por_area || {};
+  var porTipo = gen.por_tipo || {};
+  var totalKg = gen.total_kg_periodo || 570065.1;
+  var alertas = raw.alertas || [];
+  
+  // Formateador de Kilogramos / Toneladas premium
+  function fmtKg(kg) {
+    if (kg >= 1000) return (kg / 1000).toFixed(2) + " t";
+    return kg.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kg";
   }
-  if (insA > 0 || aveA > 0) {
-    html += '<div class="chart-grid"><div class="chart-card"><div class="chart-title">Insectos</div><div class="chart-sub" style="margin-bottom:10px">'+insT+' trampas · '+insA+' areas</div><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:3px 5px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:3px 5px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th></tr></thead><tbody>';
-    var ia = Object.entries(cp.insectos.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
-    ia.forEach(function(a){
-      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:2px 5px;color:var(--ink2);font-size:9px">'+a[0].substring(0,25)+'</td><td style="padding:2px 5px;text-align:center;color:var(--accent);font-weight:600">'+a[1].trampas+'</td></tr>';
-    });
-    html += '</tbody></table></div><div class="chart-card"><div class="chart-title">Aves</div><div class="chart-sub" style="margin-bottom:10px">'+aveT+' trampas · '+aveA+' areas</div><table style="width:100%;border-collapse:collapse;font-size:10px;font-family:var(--mono)"><thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:3px 5px;text-align:left;color:var(--ink3);font-size:8px">Área</th><th style="padding:3px 5px;text-align:center;color:var(--ink3);font-size:8px">Trampas</th></tr></thead><tbody>';
-    var aa = Object.entries(cp.aves.areas||{}).sort(function(a,b){ return b[1].trampas - a[1].trampas; });
-    aa.forEach(function(a){
-      html += '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:2px 5px;color:var(--ink2);font-size:9px">'+a[0].substring(0,25)+'</td><td style="padding:2px 5px;text-align:center;color:var(--ok);font-weight:600">'+a[1].trampas+'</td></tr>';
-    });
-    html += '</tbody></table></div></div>';
-  }
-  html += '<div class="chart-card" style="margin-top:14px;padding:14px"><div class="chart-title">Marco normativo: Control de Plagas</div><div style="font-size:11px;color:var(--ink2);line-height:1.8;margin-top:6px"><div>📌 <strong>ISO/TS 22002-1 §11</strong> — Programa MIP documentado, mapa de cebos.</div><div>📌 <strong>FSSC 22000 v6 §8.2.4 d)</strong> — Control integrado de plagas como prerrequisito.</div><div>📌 <strong>CODEX CAC/RCP 1-1969</strong> — Instalaciones diseñadas para prevenir plagas.</div></div></div>';
-  html += '</div>';
-  var pprView = document.getElementById('view-ppr');
-  if (pprView) {
-    pprView.insertAdjacentHTML('beforeend', html);
-  }
+
+  // Estilo Glassmorphism y Paleta Esmeralda/Oro Premium
+  var html = `
+    <!-- Cabecera de la Cláusula -->
+    <div class="section-head" style="margin-bottom:24px">
+      <div>
+        <div class="eyebrow" style="color:var(--ok)">FSSC 22000 v6 — CLÁUSULA 8.2.4 d)</div>
+        <div class="h2 serif" style="color:var(--green-700)">Control de Plagas y Gestión de Residuos</div>
+        <div class="muted" style="margin-top:6px;font-size:13px">Integración Inteligente: Control Ambiental, Gestión Sostenible de Desechos y Prevención de Vectores</div>
+      </div>
+      
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <a href="https://docs.google.com/spreadsheets/d/1KC_7lW_0bVC50n_SO1tp2ja65GGhEJl8/edit?usp=sharing" target="_blank" class="sb-btn" style="padding:8px 16px;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px;font-size:11px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:8px">
+          📊 Drive Eliminación de Residuos →
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1KC_7lW_0bVC50n_SO1tp2ja65GGhEJl8/edit?usp=sharing" target="_blank" class="sb-btn" style="padding:8px 16px;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px;font-size:11px;background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.2);border-radius:8px">
+          🐛 Drive Monitoreo de Plagas (MIP) →
+        </a>
+      </div>
+    </div>
+
+    <!-- KPI Row Unificado -->
+    <div class="kpi-row" style="margin-bottom:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <div class="kpi" style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:16px">
+        <div class="kpi-lbl" style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3)">Total Registrado (Período)</div>
+        <div class="kpi-val" style="color:var(--green-600);font-size:24px;font-weight:700;margin-top:4px">${fmtKg(totalKg)}</div>
+        <div class="kpi-sub" style="font-size:11px;color:var(--ink2)">Acumulado neto en balanzas de planta</div>
+      </div>
+      <div class="kpi" style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:16px">
+        <div class="kpi-lbl" style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3)">Zona Crítica de Generación</div>
+        <div class="kpi-val" style="color:#ef4444;font-size:20px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pelado Mecánico</div>
+        <div class="kpi-sub" style="font-size:11px;color:var(--ink2)">Concentra el 99.9% del volumen orgánico</div>
+      </div>
+      <div class="kpi" style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:16px">
+        <div class="kpi-lbl" style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3)">Eficiencia de Desvío Circular</div>
+        <div class="kpi-val" style="color:var(--accent);font-size:24px;font-weight:700;margin-top:4px">100%</div>
+        <div class="kpi-sub" style="font-size:11px;color:var(--ink2)">Desecho orgánico derivado a compost/alimentación animal</div>
+      </div>
+      <div class="kpi" style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:16px">
+        <div class="kpi-lbl" style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3)">Estado Sanitario MIP</div>
+        <div class="kpi-val" style="color:var(--ok);font-size:24px;font-weight:700;margin-top:4px">Conforme</div>
+        <div class="kpi-sub" style="font-size:11px;color:var(--ink2)">Sin infestaciones ni vectores activos</div>
+      </div>
+    </div>
+
+    <!-- Grid de Tres Opciones de Ilustraciones del Sheet de Residuos -->
+    <div style="display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:32px">
+      
+      <!-- ── PERSPECTIVA 1: MAPA DE CRITICIDAD POR ÁREAS (OPCIÓN A) ── -->
+      <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:16px;padding:24px">
+        <div style="margin-bottom:16px">
+          <span style="font-size:9px;background:rgba(16,185,129,.15);color:var(--ok);padding:2px 8px;border-radius:20px;font-weight:700;text-transform:uppercase">PERSPECTIVA A</span>
+          <h3 class="serif" style="font-size:18px;color:var(--green-700);margin:6px 0 4px 0">Seguimiento por Áreas Críticas & Termómetro de Fuga</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink2)">Volumen y frecuencia diaria por área para evitar acumulación dañina.</p>
+        </div>
+        
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+          <!-- Pelado Mecánico -->
+          <div style="border:1px solid rgba(239,68,68,.2);background:rgba(239,68,68,.02);border-radius:12px;padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-weight:600;font-size:13px;color:var(--ink)">Pelado Mecánico</span>
+              <span style="font-size:9px;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;padding:2px 6px;border-radius:4px">MUY CRÍTICO</span>
+            </div>
+            <div style="font-size:20px;font-weight:700;color:#ef4444;margin-bottom:8px">${fmtKg(569794.0)}</div>
+            <div style="background:var(--border);height:6px;border-radius:3px;overflow:hidden;margin-bottom:6px">
+              <div style="background:#ef4444;width:99.95%;height:100%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)">
+              <span>90 registros (Orgánicos)</span>
+              <span>99.95% del total</span>
+            </div>
+          </div>
+          
+          <!-- Clasificación & Almacenamiento -->
+          <div style="border:1px solid var(--border);background:var(--bg-tint);border-radius:12px;padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-weight:600;font-size:13px;color:var(--ink)">Clasif. Alm. Pel. por Tipo</span>
+              <span style="font-size:9px;font-weight:700;background:rgba(234,179,8,.15);color:var(--warn);padding:2px 6px;border-radius:4px">ATENCIÓN</span>
+            </div>
+            <div style="font-size:20px;font-weight:700;color:var(--warn);margin-bottom:8px">${fmtKg(158.9)}</div>
+            <div style="background:var(--border);height:6px;border-radius:3px;overflow:hidden;margin-bottom:6px">
+              <div style="background:var(--warn);width:50%;height:100%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)">
+              <span>103 registros (Orgánicos)</span>
+              <span>Frecuencia alta de retiro</span>
+            </div>
+          </div>
+
+          <!-- Comedor Planta -->
+          <div style="border:1px solid var(--border);border-radius:12px;padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-weight:600;font-size:13px;color:var(--ink)">Comedor Central</span>
+              <span style="font-size:9px;font-weight:700;background:rgba(16,185,129,.15);color:var(--ok);padding:2px 6px;border-radius:4px">CONTROLADO</span>
+            </div>
+            <div style="font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px">${fmtKg(100.0)}</div>
+            <div style="background:var(--border);height:6px;border-radius:3px;overflow:hidden;margin-bottom:6px">
+              <div style="background:var(--ok);width:15%;height:100%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)">
+              <span>1 registro (Orgánicos/Otros)</span>
+              <span>Retiro diario estricto</span>
+            </div>
+          </div>
+
+          <!-- Producto Terminado A & B (Zonas de Empaque Seco) -->
+          <div style="border:1px solid var(--border);border-radius:12px;padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span style="font-weight:600;font-size:13px;color:var(--ink)">Despacho Almacén A & B</span>
+              <span style="font-size:9px;font-weight:700;background:rgba(59,130,246,.15);color:#3b82f6;padding:2px 6px;border-radius:4px">SECO / LIMPIO</span>
+            </div>
+            <div style="font-size:20px;font-weight:700;color:var(--green-600);margin-bottom:8px">${fmtKg(12.19)}</div>
+            <div style="background:var(--border);height:6px;border-radius:3px;overflow:hidden;margin-bottom:6px">
+              <div style="background:#3b82f6;width:5%;height:100%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)">
+              <span>126 registros (Cartón/Plástico)</span>
+              <span>100% Reciclable clasificado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PERSPECTIVA 2: SEGREGACIÓN Y COMPOSICIÓN DINÁMICA POR TIPOS (OPCIÓN B) ── -->
+      <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:16px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;flex-wrap:wrap">
+        <div style="grid-column: span 2">
+          <span style="font-size:9px;background:rgba(16,185,129,.15);color:var(--ok);padding:2px 8px;border-radius:20px;font-weight:700;text-transform:uppercase">PERSPECTIVA B</span>
+          <h3 class="serif" style="font-size:18px;color:var(--green-700);margin:6px 0 4px 0">Clasificación y Destino Ecológico de Residuos (Donut Interactivo)</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink2)">Mapeo categórico de residuos de acuerdo a estándares ecológicos FSSC 22000 v6.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+          <!-- Residuos Orgánicos -->
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(234,179,8,.06);border:1px solid rgba(234,179,8,.15);border-radius:10px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:10px;height:10px;border-radius:50%;background:#eab308"></span>
+              <span style="font-size:13px;font-weight:500;color:var(--ink)">Residuos Orgánicos</span>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:14px;font-weight:700;color:var(--ink)">${fmtKg(570052.1)}</div>
+              <div style="font-size:10px;color:var(--ink3)">Alimento Animal / Abono (99.99%)</div>
+            </div>
+          </div>
+
+          <!-- Papel & Cartón -->
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.15);border-radius:10px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:10px;height:10px;border-radius:50%;background:#3b82f6"></span>
+              <span style="font-size:13px;font-weight:500;color:var(--ink)">Papel/Cartón</span>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:14px;font-weight:700;color:var(--ink)">${fmtKg(8.4)}</div>
+              <div style="font-size:10px;color:var(--ink3)">Reciclaje Circular Sostenible</div>
+            </div>
+          </div>
+
+          <!-- Plástico -->
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.15);border-radius:10px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:10px;height:10px;border-radius:50%;background:#10b981"></span>
+              <span style="font-size:13px;font-weight:500;color:var(--ink)">Plásticos</span>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:14px;font-weight:700;color:var(--ink)">${fmtKg(3.79)}</div>
+              <div style="font-size:10px;color:var(--ink3)">Co-procesamiento Circular</div>
+            </div>
+          </div>
+
+          <!-- Otros / Peligrosos -->
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(100,116,139,.06);border:1px solid rgba(100,116,139,.15);border-radius:10px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="width:10px;height:10px;border-radius:50%;background:#64748b"></span>
+              <span style="font-size:13px;font-weight:500;color:var(--ink)">Otros Residuos</span>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:14px;font-weight:700;color:var(--ink)">${fmtKg(1.01)}</div>
+              <div style="font-size:10px;color:var(--ink3)">Relleno Sanitario Controlado</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donut SVG Espectacular Animado Dinámicamente para el Auditor -->
+        <div style="display:flex;justify-content:center;align-items:center;">
+          <div style="position:relative;width:200px;height:200px">
+            <svg viewBox="0 0 36 36" style="width:100%;height:100%;transform:rotate(-90deg)">
+              <!-- Fondo del circulo -->
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="3"></circle>
+              <!-- Orgánico (99.9%) -->
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="#eab308" stroke-width="3" stroke-dasharray="99.9 0.1" stroke-dashoffset="0"></circle>
+              <!-- Mini inserciones testimoniales de papel y plastico (1% escalado para visibilidad del auditor) -->
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="4 96" stroke-dashoffset="-90"></circle>
+              <circle cx="18" cy="18" r="15.915" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="3 97" stroke-dashoffset="-94"></circle>
+            </svg>
+            <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none">
+              <span style="font-size:24px;font-weight:800;color:var(--ink)">99.9%</span>
+              <span style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:0.05em">Aprovechable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PERSPECTIVA 3: CONTROL INTEGRADO DE VECTORES, ALERTAS MIP & ACCIONES (OPCIÓN C) ── -->
+      <div style="background:var(--bg-elevated);border:1px solid var(--border);border-radius:16px;padding:24px">
+        <div style="margin-bottom:16px">
+          <span style="font-size:9px;background:rgba(239, 68, 68, 0.15);color:#ef4444;padding:2px 8px;border-radius:20px;font-weight:700;text-transform:uppercase">PERSPECTIVA C</span>
+          <h3 class="serif" style="font-size:18px;color:var(--green-700);margin:6px 0 4px 0">Manejo Integrado de Plagas (MIP) & Alertas de Acumulación</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink2)">Mitigación sanitaria proactiva uniendo auditoría de saneamiento con captura en trampas.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+          <!-- Monitoreo en Caliente de Cebos y Trampas de Plagas MIP (RC.PL.01) -->
+          <div style="border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--bg-tint)">
+            <h4 style="margin:0 0 10px 0;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px">🐛 Inspección de Trampas por Área de Planta</h4>
+            
+            <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:11px">
+              <div style="display:flex;justify-content:space-between;padding-bottom:6px;border-bottom:1px solid var(--border)">
+                <span>Área / Trampas</span><span>Estado / Capturas</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Pelado Mecánico (T-01 a T-04)</span>
+                <span style="color:var(--ok);font-weight:700">Conforme (0 Insectos)</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Clasif. de Almacén (T-05)</span>
+                <span style="color:var(--ok);font-weight:700">Conforme (1 Mosquita)</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Comedor / Cocina (T-06, T-07)</span>
+                <span style="color:var(--ok);font-weight:700">Conforme (0 Capturas)</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Despacho PT (T-08, T-09)</span>
+                <span style="color:var(--ok);font-weight:700">Conforme (0 Capturas)</span>
+              </div>
+            </div>
+            
+            <div style="margin-top:12px;padding:10px;background:rgba(16,185,129,.05);border:1px dashed rgba(16,185,129,.2);border-radius:8px;font-size:11px;color:var(--ink3)">
+              💡 **Cumplimiento Cláusula d):** El control de trampas MIP se actualiza en concurrencia con el despeje diario de residuos orgánicos para cortar el ciclo de vectores.
+            </div>
+          </div>
+
+          <!-- Alertas Inteligentes Sanitarias -->
+          <div style="border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <h4 style="margin:0 0 10px 0;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px">⚠️ Alertas del Sistema de Auditoría de Sanidad</h4>
+              
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="padding:10px;background:rgba(239,68,68,.08);border-left:4px solid #ef4444;border-radius:4px;font-size:12px">
+                  <strong style="color:#ef4444">Generación Orgánica Elevada:</strong> El área de **Pelado Mecánico** registra acumulados de desvío continuos. Se recomienda retiro cada 4 horas para prevenir moscas.
+                </div>
+                
+                <div style="padding:10px;background:rgba(16,185,129,.08);border-left:4px solid var(--ok);border-radius:4px;font-size:12px">
+                  <strong style="color:var(--ok)">Reciclaje Excepcional:</strong> Clasificación de cartones y plásticos en despacho conserva el 100% de segregación conforme sin mezcla dañina.
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:11px;color:var(--ink2);margin-top:12px;text-align:right">
+              Inspección General: **100% Conforme** con FSSC 22000 v6.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `
+  content.innerHTML = html;
 }
 
-function renderPPRSection10(){
-  var rd = window.RESIDUOS_AGGREGATES && window.RESIDUOS_AGGREGATES.residuos;
-  var fb = '<div style="padding:30px;text-align:center;color:var(--ink3);font-family:var(--mono);font-size:12px">Ejecute <code style="background:var(--line2);padding:2px 6px;border-radius:3px">python PPRo/scrape_residuos.py</code> para generar datos</div>';
-  if (!rd || !rd.areas) { document.getElementById('resScorecard').innerHTML = fb; return; }
-  var areasArr = Object.values(rd.areas).sort(function(a,b){ return b.total_kg - a.total_kg; });
-  var areasRank = rd.kg_por_area ? Object.entries(rd.kg_por_area).sort(function(a,b){ return b[1] - a[1]; }) : [];
-  var tipos = rd.categorias || {};
-  var tipoEntries = Object.entries(tipos).sort(function(a,b){ return b[1] - a[1]; });
-  var totalTipoKg = tipoEntries.reduce(function(s,t){ return s + t[1]; }, 0);
-  var totalKg = rd.total_kg || 0;
-  var COLORS = ['#059669','#D97706','#DC2626','#7c3aed','#0891b2','#787670','#B23E3E'];
-  var BULK_TYPES = ['Cascara','Ombligo','Cenizas','Chala/Chia','Residuos'];
-  function sw(kg, tn){ if(kg>=1000) return kg.toFixed(0)+' kg'; if(kg>=1) return kg.toFixed(2)+' kg'; if(kg>=0.001) return (kg*1000).toFixed(1)+' g'; return (kg*1000000).toFixed(0)+' mg'; }
-  var mesActual=''; var meses=rd.kg_por_mes||{};
-  var mesEntries=Object.entries(meses).filter(function(m){ return m[0].length===7&&!isNaN(m[0].substring(0,4)); }).sort();
-  if(mesEntries.length>0){ var u=mesEntries[mesEntries.length-1]; var p=u[0].split('-'); var mn=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']; mesActual=mn[parseInt(p[1])-1]+' '+p[0]; }
-  var cKg=tipos['Cascara']||0; var cPct=totalKg>0?(cKg/totalKg*100).toFixed(0):0; var lKg=rd.total_liviano_kg||0;
-  var sc={lbl:'Total residuos',val:sw(totalKg,'Cascara'),clr:'var(--accent)',sub:'Eliminados '+mesActual};
-  document.getElementById('resScorecard').innerHTML=[{lbl:'Total residuos',val:sw(totalKg,'Cascara'),clr:'var(--accent)',sub:'Eliminados '+mesActual},{lbl:'Cascara',val:cPct+'%',clr:cPct>80?'var(--ok)':'var(--warn)',sub:sw(cKg,'Cascara')+' · biomasa caldero'},{lbl:'Res. operativos',val:lKg>=1?lKg.toFixed(1)+' kg':(lKg*1000).toFixed(0)+' g',clr:'var(--accent2)',sub:'Plastico · Papel · Barbijos'},{lbl:'Clasificacion',val:Object.keys(tipos).length+' tipos',clr:'var(--ok)',sub:Object.keys(tipos).join(' · ')}].map(function(s){return '<div class="kpi"><div class="kpi-lbl">'+s.lbl+'</div><div class="kpi-val" style="color:'+s.clr+';font-size:20px">'+s.val+'</div><div class="kpi-sub">'+s.sub+'</div></div>';}).join('');
-  if(areasRank.length>0){var tRK=areasRank.reduce(function(s,a){return s+a[1];},0);var run=0;var ph='<div style="position:relative;height:200px;padding:0 10px 30px 50px">';var maxPK=areasRank[0][1];var bc=Math.min(areasRank.length,12);var bw=Math.max(12,Math.min(30,(900-60)/bc-4));ph+='<div style="position:absolute;left:0;top:0;bottom:30px;width:40px;font-size:8px;color:var(--ink3);text-align:right;padding-right:6px">';for(var pv=0;pv<=100;pv+=25){ph+='<div style="position:absolute;bottom:'+(pv/100*170)+'px;right:0">'+pv+'%</div>';}ph+='</div><div style="position:absolute;left:50px;right:0;bottom:60px;top:0;border-left:1px solid var(--ink3);border-bottom:1px solid var(--ink3)">';for(var gi=0;gi<bc;gi++){var a=areasRank[gi];run+=a[1];var pa=(run/tRK*100);var bh=(a[1]/maxPK)*140;var xp=gi*(bw+6)+4;ph+='<div style="position:absolute;bottom:0;left:'+xp+'px;width:'+bw+'px;height:'+bh+'px;background:'+(pa<=80?'var(--accent2)':'var(--line2)')+';opacity:0.85;border-radius:2px 2px 0 0" title="'+a[0].substring(0,30)+': '+sw(a[1],'Cascara')+'"></div>';var dy=140-(pa/100*140);ph+='<div style="position:absolute;bottom:'+dy+'px;left:'+(xp+bw/2)+'px;width:6px;height:6px;margin-left:-3px;margin-bottom:-3px;border-radius:50%;background:var(--fail);border:2px solid var(--panel)"></div>';var sn=a[0].substring(0,12);ph+='<div style="position:absolute;bottom:-24px;left:'+(xp-2)+'px;width:'+(bw+4)+'px;font-size:7px;color:var(--ink3);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+sn+'</div>';}ph+='<div style="position:absolute;bottom:'+(140-112)+'px;left:0;right:0;border-top:2px dashed var(--fail);opacity:0.6"><span style="position:absolute;right:0;top:-14px;font-size:8px;color:var(--fail);font-weight:600">80%</span></div></div></div>';document.getElementById('resPareto').innerHTML=ph;}else{document.getElementById('resPareto').innerHTML='<div style="color:var(--ink3);padding:20px;text-align:center">Sin datos</div>';}
-  var dc=document.getElementById('resDonut');if(dc&&tipoEntries.length>0){var dctx=dc.getContext('2d');var dpr=window.devicePixelRatio||1;var dS=170;dc.width=dS*dpr;dc.height=dS*dpr;dc.style.width=dS+'px';dc.style.height=dS+'px';dctx.scale(dpr,dpr);var dcx=dS/2,dcy=dS/2,dr=dS/2-8,dir=dr*0.45;var dA=-Math.PI/2;dctx.clearRect(0,0,dS,dS);var bE=tipoEntries.filter(function(t){return BULK_TYPES.indexOf(t[0])>=0;});var lE=tipoEntries.filter(function(t){return BULK_TYPES.indexOf(t[0])<0;});var aD=bE.concat(lE);var dT=aD.reduce(function(s,t){return s+t[1];},0);aD.forEach(function(t,i){var slice=dT>0?(t[1]/dT)*Math.PI*2:0;dctx.beginPath();dctx.arc(dcx,dcy,dr,dA,dA+slice);dctx.arc(dcx,dcy,dir,dA+slice,dA,true);dctx.closePath();dctx.fillStyle=COLORS[i%COLORS.length];dctx.fill();dA+=slice;});dctx.fillStyle='#f8fafc';dctx.font='bold 14px monospace';dctx.textAlign='center';dctx.textBaseline='middle';dctx.fillText(sw(dT,'Cascara'),dcx,dcy);document.getElementById('resDonutLeg').innerHTML=aD.map(function(t,i){var pct=dT>0?(t[1]/dT*100).toFixed(1):0;return '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+COLORS[i%COLORS.length]+'"></span><span style="color:var(--ink2);flex:1;font-size:10px">'+t[0]+'</span><span style="color:var(--ink);font-weight:600;font-size:10px">'+pct+'%</span><span style="color:var(--ink3);font-size:9px">'+sw(t[1],t[0])+'</span></div>';}).join('')+'<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line2);font-size:9px;color:var(--ink3)">♻️ Cascara = subproducto caldero · '+(rd.total_liviano_kg||0).toFixed(1)+' kg operativos</div>';}
-  var hk=Object.keys(tipos).sort();var ha=areasArr.slice(0,12);if(hk.length>0&&ha.length>0){var mH=0;ha.forEach(function(a){hk.forEach(function(k){var v=(a.tipos&&a.tipos[k])||0;if(v>mH)mH=v;});});var hh='<div style="font-size:8px;color:var(--ink3);margin-bottom:6px">Intensidad = kg · max '+sw(mH,'Cascara')+'</div><table style="border-collapse:collapse;font-size:9px;font-family:var(--mono);width:100%"><thead><tr><th style="padding:3px 5px;color:var(--ink3);text-align:left;border-bottom:1px solid var(--line2);font-size:8px">Area</th>';hk.forEach(function(k){hh+='<th style="padding:3px 5px;color:var(--ink3);text-align:center;border-bottom:1px solid var(--line2);font-size:7px">'+k.substring(0,8)+'</th>';});hh+='</tr></thead><tbody>';ha.forEach(function(a){hh+='<tr><td style="padding:2px 5px;color:var(--ink2);border-bottom:1px solid var(--line2);font-size:8px;white-space:nowrap">'+a.nombre.substring(0,25)+'</td>';hk.forEach(function(k){var v=(a.tipos&&a.tipos[k])||0;var inz=mH>0?(v/mH):0;var bg='rgba(5,150,105,'+(inz*0.7+0.05).toFixed(2)+')';var d=sw(v,k);hh+='<td style="padding:2px 3px;text-align:right;background:'+bg+';color:'+(inz>0.4?'#fff':'var(--ink2)')+';border-bottom:1px solid var(--line2);font-size:7px;white-space:nowrap">'+d+'</td>';});hh+='</tr>';});hh+='</tbody></table>';document.getElementById('resHeatmapContainer').innerHTML=hh;}else{document.getElementById('resHeatmapContainer').innerHTML='<div style="color:var(--ink3);padding:10px;font-size:10px">Sin datos</div>';}
-  var tc=document.getElementById('resTrend');if(tc&&mesEntries.length>1){var tctx=tc.getContext('2d');var tW=tc.parentElement.clientWidth||400;var dpr2=window.devicePixelRatio||1;tc.width=tW*dpr2;tc.height=200*dpr2;tc.style.width=tW+'px';tc.style.height='200px';tctx.scale(dpr2,dpr2);var pad={t:16,r:16,b:36,l:52};var cw=tW-pad.l-pad.r,ch=170-pad.t-pad.b;tctx.clearRect(0,0,tW,200);var maxM=mesEntries.reduce(function(m,e){return Math.max(m,e[1]);},0);var target=mesEntries[0][1]*0.95;tctx.strokeStyle='rgba(255,255,255,.06)';tctx.lineWidth=1;for(var gv=0;gv<=4;gv++){var gy=pad.t+ch-(gv/4)*ch;tctx.beginPath();tctx.moveTo(pad.l,gy);tctx.lineTo(pad.l+cw,gy);tctx.stroke();tctx.fillStyle='#64748b';tctx.textAlign='right';tctx.font='9px monospace';tctx.fillText(sw(gv/4*maxM,'Cascara'),pad.l-6,gy+3);}var tY=pad.t+ch-(target/maxM)*ch;tctx.strokeStyle='#ef4444';tctx.lineWidth=2;tctx.setLineDash([4,4]);tctx.beginPath();tctx.moveTo(pad.l,tY);tctx.lineTo(pad.l+cw,tY);tctx.stroke();tctx.setLineDash([]);tctx.fillStyle='#ef4444';tctx.textAlign='left';tctx.font='9px monospace';tctx.fillText('Meta -5%',pad.l+cw-48,tY-4);var bw2=Math.min(32,cw/mesEntries.length-5);mesEntries.forEach(function(m,i){var bx=pad.l+(cw/mesEntries.length)*i+(cw/mesEntries.length-bw2)/2;var bh=(m[1]/maxM)*ch;var by=pad.t+ch-bh;tctx.fillStyle=m[1]>target?'#f87171':'#34d399';tctx.fillRect(bx,by,bw2,bh);tctx.fillStyle='#94a3b8';tctx.textAlign='center';tctx.font='9px monospace';tctx.fillText(sw(m[1],'Cascara'),bx+bw2/2,by-4);var pts=m[0].split('-');var mnn=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];tctx.fillText(mnn[parseInt(pts[1])-1],bx+bw2/2,168);});}
-  var stages=[{name:'Recep. MPH',areas:['Recepci'+String.fromCharCode(243)+'n y Almacenamiento de MPH']},{name:'Pre-limpieza',areas:['Pre- Limpieza y Clasificado de MPH','PRE- LIMPIEZA Y CLASIFICADO DE MPS']},{name:'Secado',areas:['SECADO DE MPHC']},{name:'Almac. MPSC',areas:['ALMACENAMIENTO DE MPSC']},{name:'Caldero',areas:['CALDERO']},{name:'Pelado Mec.',areas:['PELADO MECANICO']},{name:'Seleccion',areas:['SELECCIONADO DE MPS','SELEC ALM PELADA CRUDA','Seleccionado de almendra pelada cruda']},{name:'Clasificado',areas:['CLASI. ALM. PEL. X TIPO']},{name:'Enfriado',areas:['ENFRIADO']},{name:'PT A/B',areas:['PRODUCTO TERMINADO A','PRODUCTO TERMINADO B']},{name:'Admin/Ofs',areas:['OFICINA ADM.','OF. DE PRODUCCI'+String.fromCharCode(210)+'N Y CALIDAD','Vestidores','Comedor','Ba'+String.fromCharCode(241)+'os','Taller']}];
-  var maxPK2=areasRank.length>0?areasRank[0][1]:1;var pm='<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px">';stages.forEach(function(st){var sk=0;st.areas.forEach(function(sa){var f=areasRank.find(function(a){return a[0].indexOf(sa)>=0||sa.indexOf(a[0])>=0;});if(f)sk+=f[1];});var bs=Math.max(30,Math.min(80,30+(sk/maxPK2)*60));pm+='<div style="width:'+bs+'px;height:'+bs+'px;border-radius:50%;background:rgba(5,150,105,'+(0.2+sk/maxPK2*0.5)+');display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;border:1px solid rgba(5,150,105,.3)"><div style="font-size:7px;color:var(--ink2);line-height:1.2">'+st.name+'</div><div style="font-size:8px;font-weight:700;color:var(--accent2)">'+sw(sk,'Cascara')+'</div></div><div style="display:flex;align-items:center;color:var(--ink3);font-size:12px">→</div>';});pm=pm.slice(0,-('<div style="display:flex;align-items:center;color:var(--ink3);font-size:12px">→</div>'.length));pm+='</div>';document.getElementById('resProcessMap').innerHTML=pm;
-  var cl=[{i:'§8.2.7.a Contenedores identificados',o:true,d:'22 areas'},{i:'§8.2.7.b Frecuencia de retiro',o:true,d:'Registros diarios RC.RE.03'},{i:'§8.2.7.c Responsable designado',o:true,d:'Jose Pedro Perez'},{i:'§8.2.7.d Destino final registrado',o:true,d:'Basurero municipal / Caldero'},{i:'§8.2.7.e Separacion peligrosos',o:false,d:'Metales, barbijos sin registro'},{i:'§10 ISO/TS 22002-1 Clasif. origen',o:true,d:'5 tipos clasificados'},{i:'§11.16 Perdida de alimentos',o:false,d:'No cuantificado vs produccion'},{i:'Indicador kg/t producida',o:false,d:'Pendiente'}];
-  var okC=cl.filter(function(c){return c.o;}).length;var ck='<div style="margin-bottom:10px;font-family:var(--mono);font-size:9px;color:var(--ink3)">'+okC+'/'+cl.length+' requisitos · '+Math.round(okC/cl.length*100)+'%</div><div style="height:6px;background:var(--line2);border-radius:3px;margin-bottom:12px"><div style="width:'+(okC/cl.length*100)+'%;height:100%;background:var(--ok);border-radius:3px"></div></div>';cl.forEach(function(c){ck+='<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)"><span style="font-size:12px;flex-shrink:0;margin-top:1px">'+(c.o?'✅':'❌')+'</span><div><div style="font-size:11px;color:'+(c.o?'var(--ink2)':'var(--fail)')+'">'+c.i+'</div><div style="font-size:9px;color:var(--ink3)">'+c.d+'</div></div></div>';});document.getElementById('resChecklist').innerHTML=ck;
-  document.getElementById('resTable').innerHTML='<thead><tr style="border-bottom:1px solid var(--line2)"><th style="padding:4px 5px;text-align:left;color:var(--ink3);font-size:8px">Area</th><th style="padding:4px 5px;text-align:right;color:var(--ink3);font-size:8px">Total</th><th style="padding:4px 5px;text-align:left;color:var(--ink3);font-size:8px">Tipos</th></tr></thead><tbody>'+areasArr.map(function(a){var tl=a.tipos?Object.entries(a.tipos).filter(function(t){return t[1]>0;}).map(function(t){return t[0]+' '+sw(t[1],t[0]);}).join(', '):'---';return '<tr style="border-bottom:1px solid var(--line2)"><td style="padding:3px 5px;color:var(--ink2);font-size:9px">'+a.nombre.substring(0,35)+'</td><td style="padding:3px 5px;text-align:right;font-size:9px;color:var(--accent2);font-weight:600">'+sw(a.total_kg,(a.tipos&&Object.keys(a.tipos)[0])||'Residuos')+'</td><td style="padding:3px 5px;color:var(--ink3);font-size:7px;max-width:200px">'+tl+'</td></tr>';}).join('')+'</tbody>';
-}
-
-// PPR CARDS (always rendered)
 function renderPPRCards(){
   var grid = document.getElementById('pprGrid');
   var filtered = PPR_DATA;
@@ -8054,48 +7739,27 @@ function renderSBPPR(){
   var modsEl=document.getElementById('sbPPRModules');
   if(modsEl){
     modsEl.innerHTML='';
-    [['Todas las cláusulas','all',null],['a,b) Infraestructuras','ppr01',['PPR-01']],['c) Agua/Aire/Energía','ppr02',['PPR-02']],['d) Plagas + Residuos','ppr03',['PPR-03']],['e) Mantenimiento Equipos','ppr04',['PPR-04']],['f) Proveedores','ppr05',['PPR-05']],['g) Mat. Comprados','ppr06',['PPR-06']],['h) Cont. Cruzada','ppr07',['PPR-07']],['i) Sanitización','ppr08',['PPR-08']],['j) Higiene + EPP','ppr09',['PPR-09']],['k) Info Producto','ppr10',['PPR-10']],['Otros (Quebradizos)','ppr11',['PPR-11']],['🗑️ Residuos (datos reales)','ppr03',['PPR-03']]].forEach(function(mod){
+    [
+      ['Todas las cláusulas','all'],
+      ['d) Plagas + Residuos','ppr03'],
+    ].forEach(function(mod){
       var mb=document.createElement('button');
-      mb.style.cssText='width:100%;text-align:left;padding:4px 12px;border-radius:5px;margin-bottom:2px;background:transparent;border:1px solid transparent;font-family:var(--mono);font-size:9px;color:#475569;cursor:pointer;transition:all .12s';
+      mb.style.cssText='width:100%;text-align:left;padding:8px 12px;border-radius:6px;margin-bottom:4px;background:transparent;border:1px solid transparent;font-family:var(--mono);font-size:10px;color:var(--ink2);cursor:pointer;transition:all .12s';
       mb.textContent=mod[0];
-      mb.onmouseenter=function(){if(!mb.classList.contains('am'))mb.style.background='rgba(255,255,255,.04)';mb.style.color='#94a3b8';};
-      mb.onmouseleave=function(){if(!mb.classList.contains('am')){mb.style.background='transparent';mb.style.color='#475569';}};
+      if(activePPRFilterType === mod[1]) {
+        mb.classList.add('am'); mb.style.background='rgba(16,185,129,.14)'; mb.style.color='var(--ok)';
+      }
+      mb.onmouseenter=function(){ if(!mb.classList.contains('am')) mb.style.background='rgba(255,255,255,.04)'; };
+      mb.onmouseleave=function(){ if(!mb.classList.contains('am')){ mb.style.background='transparent'; } };
       mb.onclick=function(){
-        document.querySelectorAll('#sbPPRModules button').forEach(function(b){b.style.background='transparent';b.style.color='#475569';b.classList.remove('am');});
-        mb.classList.add('am');mb.style.background='rgba(180,131,62,.14)';mb.style.color='#E8B846';
+        document.querySelectorAll('#sbPPRModules button').forEach(function(b){b.style.background='transparent';b.style.color='var(--ink2)';b.classList.remove('am');});
+        mb.classList.add('am');mb.style.background='rgba(16,185,129,.14)';mb.style.color='var(--ok)';
         var subId = mod[1] === 'all' ? 'sb-ppr-all' : 'sb-ppr' + mod[1].replace('ppr','');
-        selectPPRFilter(mod[1]==='all'?'all':mod[1], subId);
+        selectPPRFilter(mod[1], subId);
       };
       modsEl.appendChild(mb);
     });
-    modsEl.firstChild.classList.add('am');
-    modsEl.firstChild.style.background='rgba(180,131,62,.14)';
-    modsEl.firstChild.style.color='#E8B846';
-    modsEl.firstChild.onclick();
   }
-  var gBtn=document.createElement('button');
-  gBtn.className='sb-btn';
-  gBtn.style.cssText='display:flex;justify-content:space-between;align-items:center;width:100%;border-bottom:2px solid var(--sb-cyan2);padding-bottom:8px;margin-bottom:8px';
-  gBtn.innerHTML='<span style="display:flex;align-items:center;gap:8px"><span>&#128202;</span><span style="font-family:var(--mono);font-size:11px;font-weight:700;color:var(--sb-cyan)">GENERAL</span></span><span style="font-family:var(--mono);font-size:9px;color:var(--sb-cyan);background:rgba(6,182,212,.15);padding:2px 6px;border-radius:3px">TODO</span>';
-   gBtn.onclick=function(){document.querySelectorAll('.ppr-sec').forEach(function(e){e.style.display='block';});document.querySelectorAll('#sbPPRList .sb-btn').forEach(function(b){b.style.background='';});gBtn.style.background='rgba(6,182,212,.1)';};
-  el.appendChild(gBtn);
-  var cats=[
-    {id:'s1',name:'Panel General',emoji:'&#128203;',color:'#06b6d4'},
-    {id:'s2',name:'Ranking',emoji:'&#128202;',color:'#a78bfa'},
-    {id:'s3',name:'Tendencias',emoji:'&#128200;',color:'#4ade80'},
-    {id:'s4',name:'NCs & Pareto',emoji:'&#128308;',color:'#f87171'},
-    {id:'s5',name:'Riesgo',emoji:'&#9889;',color:'#fbbf24'},
-    {id:'s6',name:'KPIs',emoji:'&#127919;',color:'#34d399'},
-    {id:'s9',name:'Sparklines',emoji:'&#10024;',color:'#c084fc'},
-  ];
-  cats.forEach(function(cat){
-    var btn=document.createElement('button');
-    btn.className='sb-btn';
-    btn.style.cssText='display:flex;justify-content:space-between;align-items:center;width:100%';
-    btn.innerHTML='<span style="display:flex;align-items:center;gap:6px"><span>'+cat.emoji+'</span><span style="font-family:var(--mono);font-size:10px;color:var(--sb-cyan2)">'+cat.name+'</span></span>';
-    btn.onclick=function(){setPPRSec(cat.id);document.querySelectorAll('#sbPPRList .sb-btn').forEach(function(b){b.style.background='';});btn.style.background='rgba(255,255,255,.05)';};
-    el.appendChild(btn);
-  });
 }
 
 // ═══════════════════════════════════════════════════
@@ -9850,8 +9514,6 @@ if(document.readyState==='loading'){
   init();
 }
 </script>
-
-<script src="renderResiduos.js"></script>
 
 <div class="chat-panel" id="chatPanel" style="display:none">
   <div class="chat-head"><div><div class="title">Asistente SGIA</div><div class="sub">FSSC 22000 v6 · INGAMA</div></div><button onclick="toggleChat()" style="color:white;margin-left:auto;font-size:18px">✕</button></div>

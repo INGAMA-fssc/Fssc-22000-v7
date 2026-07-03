@@ -7284,70 +7284,65 @@ function enrichPPRData(){
 }
 
 function renderPPR(){
-  // Mostrar todas las 11 cláusulas PPR FSSC 22000 v6 § 8.2.4
   const content = document.getElementById('pprContent');
   if (!content) return;
   
-  let html = `
-    <div class="section-head" style="margin-bottom:24px">
-      <div>
-        <div class="eyebrow">PROGRAMAS PRERREQUISITOS</div>
-        <div class="h2 serif" style="color:var(--green-700)">11 Cláusulas FSSC 22000 v6 § 8.2.4</div>
-        <div class="muted" style="margin-top:8px">ISO/TS 22002-1 — Sistemas de Gestión de Seguridad</div>
-      </div>
-    </div>
-    
-    <div class="ppr-grid" style="grid-template-columns:repeat(auto-fit,minmax(350px,1fr));">
-  `;
-  
-  PPR_CLAUSES.forEach((clause, idx) => {
-    const status = 'activo';
-    html += `
-      <div class="ppr-card ${status}" onclick="selectPPRFilter('${clause.id}','sb-${clause.id}')">
-        <div class="ppr-num">${(idx+1).toString().padStart(2,'0')}</div>
-        <div class="ppr-ref">${clause.num}</div>
-        <div class="ppr-name">${clause.name}</div>
-        <div class="ppr-norm" style="font-size:12px;color:var(--ink2)">${clause.desc}</div>
-        <div class="ppr-docs-lbl">Recursos</div>
-        <div class="ppr-doc">
-          <a href="https://docs.google.com/spreadsheets/d/${clause.sheet}/edit?usp=sharing" target="_blank" style="color:var(--green-600);text-decoration:none;font-weight:500">
-            📊 Ver Google Sheet →
-          </a>
+  if (activePPRFilterType === 'all') {
+    let html = `
+      <div class="section-head" style="margin-bottom:24px">
+        <div>
+          <div class="eyebrow">PROGRAMAS PRERREQUISITOS</div>
+          <div class="h2 serif" style="color:var(--green-700)">11 Cláusulas FSSC 22000 v6 § 8.2.4</div>
+          <div class="muted" style="margin-top:8px">ISO/TS 22002-1 — Sistemas de Gestión de Seguridad Envasado y Alimentos</div>
         </div>
       </div>
+      
+      <div class="ppr-grid" style="grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap: 16px;">
     `;
-  });
-  
-  html += `</div>`;
-  content.innerHTML = html;
-  
-  // Renderizar secciones adicionales si está en 'all'
-  if (activePPRFilterType !== 'all') {
-    return;
+    
+    PPR_CLAUSES.forEach((clause, idx) => {
+      const status = "activo";
+      const btnId = 'sb-' + clause.id;
+      html += `
+        <div class="ppr-card ${status}" onclick="selectPPRFilter('${clause.id}','${btnId}')" style="cursor:pointer">
+          <div class="ppr-num">${(idx+1).toString().padStart(2, "0")}</div>
+          <div class="ppr-ref">${clause.num}</div>
+          <div class="ppr-name">${clause.name}</div>
+          <div class="ppr-norm" style="font-size:12px;color:var(--ink2)">${clause.desc}</div>
+          <div class="ppr-docs-lbl">Recursos</div>
+          <div class="ppr-doc">
+            <span style="color:var(--green-600);text-decoration:none;font-weight:500">
+              📊 Seleccionar Cláusula →
+            </span>
+          </div>
+        </div>
+      `;
+    });
+    
+    html += `</div>`;
+    content.innerHTML = html;
+  } else if (activePPRFilterType === 'ppr03') {
+    renderPlagasSection();
+  } else {
+    const clause = PPR_CLAUSES.find(c => c.id === activePPRFilterType);
+    const clauseName = clause ? clause.name : 'Subcláusula Prerrequisito';
+    const clauseNum = clause ? clause.num.replace('_', ' ') : '';
+    
+    content.innerHTML = `
+      <div class="section-head" style="margin-bottom:24px">
+        <div>
+          <div class="eyebrow">PROGRAMAS PRERREQUISITOS — Cláusula ${clauseNum}</div>
+          <div class="h2 serif" style="color:var(--slate-400)">${clauseName}</div>
+          <div class="muted" style="margin-top:8px">Sección limpia de contenido listo de cero para desarrollo</div>
+        </div>
+      </div>
+      
+      <div class="alert-info-box" style="padding:24px;background:var(--slate-50);border:1px dashed var(--slate-300);border-radius:12px;text-align:center;color:var(--slate-500)">
+        <p style="margin:0 0 8px 0;font-weight:600;font-size:16px;">✨ Sección Lista y Vacía</p>
+        <p style="margin:0;font-size:14px">Todo el contenido visual previo ha sido purgado conforme a tus indicaciones. Esta sección está en blanco para configurar nuevas ideas.</p>
+      </div>
+    `;
   }
-  
-  activePPRSec = 's1';
-  const tabRow=document.getElementById('pprTabRow');
-  tabRow.innerHTML='';
-  const tabs=[
-    {id:'s1',lbl:'§1 Panel General'},{id:'s2',lbl:'§2 Ranking'},
-    {id:'s3',lbl:'§3 Tendencias'},{id:'s4',lbl:'§4 NCs & Pareto'},
-    {id:'s5',lbl:'§5 Riesgo & Eisenhower'},{id:'s6',lbl:'§6 KPIs'},
-    {id:'s9',lbl:'§9 Sparklines'},
-  ];
-  tabs.forEach(function(t){
-    var btn=document.createElement('button');
-    btn.className='tab-btn'+(t.id===activePPRSec?' active':'');
-    btn.textContent=t.lbl; btn.dataset.sec=t.id;
-    btn.onclick=function(){setPPRSec(t.id);};
-    tabRow.appendChild(btn);
-  });
-  document.getElementById('ppr-'+activePPRSec).style.display='block';
-  renderPPRSection1();renderPPRSection2();renderPPRSection3();
-  renderPPRSection4();renderPPRSection5();renderPPRSection6();
-  renderPPRSection9();renderPPRSection10();
-  renderPlagasSection();
-  renderPPRCards();
 }
 
 function renderPPRSection1(){ return; }
