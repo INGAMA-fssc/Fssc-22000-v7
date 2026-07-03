@@ -135,7 +135,10 @@ def list_tabs(code):
 
 
 def to_float(value):
-    text = str(value).strip().replace('%', '').replace(',', '.')
+    val_str = str(value).strip().upper()
+    if not val_str or val_str.startswith('#') or 'DIV' in val_str or 'VALUE' in val_str or 'REF' in val_str or 'NAME' in val_str or 'N/A' in val_str:
+        return None
+    text = val_str.replace('%', '').replace(',', '.')
     text = text.replace('<', '').replace('>', '').replace('~', '')
     if not text:
         return None
@@ -274,7 +277,7 @@ def parse_rc_cc_02(rows):
                 label_g = normalize_text(row[1])
                 
             val8 = to_float(row[8])
-            if val8 is None and label_g in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+            if val8 is None and label_g in {'PODRIDA'}:
                 val8 = to_float(row[7]) if len(row) > 7 else None
                 
             if val8 is not None:
@@ -291,7 +294,7 @@ def parse_rc_cc_02(rows):
                 label_k = normalize_text(row[1])
                 
             val13 = to_float(row[13])
-            if val13 is None and label_k in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+            if val13 is None and label_k in {'PODRIDA'}:
                 val13 = to_float(row[12]) if len(row) > 12 else None
                 
             if val13 is not None:
