@@ -5934,23 +5934,23 @@ function renderExcelControlPanel(L) {
   if (elTemp) elTemp.textContent = tempVal.toFixed(1) + '°C';
 
   const compVal = getProdVal('RC.PD.09', '% Cumplimiento PCC-01', 100.0);
-  const elStatus = document.getElementById('panel_pcc1_status');
-  if (elStatus) {
+  const elPccStatus = document.getElementById('panel_pcc1_status');
+  if (elPccStatus) {
     if (compVal >= 100.0) {
-      elStatus.textContent = "CUMPLE 100%";
-      elStatus.style.background = "rgba(46,125,91,0.15)";
-      elStatus.style.color = "var(--ok)";
-      elStatus.style.borderColor = "rgba(46,125,91,0.3)";
+      elPccStatus.textContent = "CUMPLE 100%";
+      elPccStatus.style.background = "rgba(46,125,91,0.15)";
+      elPccStatus.style.color = "var(--ok)";
+      elPccStatus.style.borderColor = "rgba(46,125,91,0.3)";
     } else if (compVal === null || compVal === undefined) {
-      elStatus.textContent = "SIN DATOS";
-      elStatus.style.background = "rgba(100,116,139,0.15)";
-      elStatus.style.color = "var(--ink2)";
-      elStatus.style.borderColor = "rgba(100,116,139,0.3)";
+      elPccStatus.textContent = "SIN DATOS";
+      elPccStatus.style.background = "rgba(100,116,139,0.15)";
+      elPccStatus.style.color = "var(--ink2)";
+      elPccStatus.style.borderColor = "rgba(100,116,139,0.3)";
     } else {
-      elStatus.textContent = "REVISAR (" + compVal.toFixed(0) + "%)";
-      elStatus.style.background = "rgba(220,38,38,0.15)";
-      elStatus.style.color = "var(--danger)";
-      elStatus.style.borderColor = "rgba(220,38,38,0.3)";
+      elPccStatus.textContent = "REVISAR (" + compVal.toFixed(0) + "%)";
+      elPccStatus.style.background = "rgba(220,38,38,0.15)";
+      elPccStatus.style.color = "var(--danger)";
+      elPccStatus.style.borderColor = "rgba(220,38,38,0.3)";
     }
   }
 
