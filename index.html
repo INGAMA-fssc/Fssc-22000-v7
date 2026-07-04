@@ -9242,7 +9242,7 @@ function drawGeneralRCCCChart(code) {
         const rowBorder = isSelected ? 'border: 1.5px solid rgba(59,130,246,0.55); font-weight: 700;' : 'border-bottom: 1px solid var(--border-soft);';
         
         tableRowsHtml += `
-          <tr style="background: ${rowBg}; ${rowBorder} cursor: pointer;" onclick="selectTabRCCC('${lotName}')">
+          <tr style="background: ${rowBg}; ${rowBorder} cursor: pointer;" onclick="setTab('${lotName}')">
             <td style="padding:8px; color:${isSelected ? 'var(--accent2)' : 'var(--ink-700)'};">
               <strong>${lotName}</strong> ${isSelected ? ' <span style="font-size:8px; color:var(--accent2); font-weight:normal; font-style:italic;">(Seleccionado)</span>' : ''}
             </td>
