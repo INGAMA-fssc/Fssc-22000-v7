@@ -7893,12 +7893,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Ombligo (Lona)": {
-          "valor": 1.43,
+          "valor": 1.46,
           "hist": [
             1.6,
-            1.45,
-            1.37,
-            1.29
+            1.21,
+            1.38,
+            1.64
           ],
           "labels": [
             "3/27/2026",
@@ -7908,12 +7908,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           ]
         },
         "% Podrida (Lona)": {
-          "valor": 2.27,
+          "valor": 1.92,
           "hist": [
             1.96,
-            2.5,
-            2.33,
-            2.28
+            1.4,
+            2.02,
+            2.29
           ],
           "labels": [
             "3/27/2026",
@@ -8509,6 +8509,41 @@ window.AGGREGATES_BY_TAB_GENERATED = {
     }
   },
   "BSI 04-26": {
+    "RC.CC.01": {
+      "muestras": 1,
+      "controles": {
+        "% Ombligo (Lona)": {
+          "valor": 1.36,
+          "hist": [
+            1.24,
+            1.36,
+            1.58,
+            1.24
+          ],
+          "labels": [
+            "4/1/2026",
+            "4/2/2026",
+            "4/6/2026",
+            "4/7/2026"
+          ]
+        },
+        "% Podrida (Lona)": {
+          "valor": 1.94,
+          "hist": [
+            2.33,
+            1.72,
+            2.28,
+            1.41
+          ],
+          "labels": [
+            "4/1/2026",
+            "4/2/2026",
+            "4/6/2026",
+            "4/7/2026"
+          ]
+        }
+      }
+    },
     "RC.CC.1.1": {
       "muestras": 1,
       "controles": {
@@ -8855,7 +8890,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.13": {
-      "muestras": 2,
+      "muestras": 5,
       "controles": {
         "Cumple": {
           "valor": "SI"
@@ -9244,7 +9279,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.13": {
-      "muestras": 3,
+      "muestras": 2,
       "controles": {
         "Cumple": {
           "valor": "SI"

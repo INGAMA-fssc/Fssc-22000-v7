@@ -461,35 +461,154 @@ def parse_rc_pd_08(rows):
 
 # ── RC.PD.09: Deshidratación – Temp y Humedad ────────────────────────────────
 def parse_rc_pd_09(rows):
-    """Parsea RC.PD.09: extrae temperatura y % humedad por hora de la primera planilla."""
-    metrics = {}
-    latest, latest_ts = "", 0
-    # filas 5+ : col 0 = hora, col 1 = temp_texto "47º", col 4 = % humedad
-    temp_pts, hum_pts = [], []
-    for row in rows[5:]:
-        hora = _cell(row, 0)
-        temp_raw = _cell(row, 1).replace("°", "").replace("º", "").replace("C", "").strip()
-        temp = parse_number(temp_raw)
-        hum = _pn(row, 4)
-        if not hora:
+    """Parsea RC.PD.09: extrae temperatura y % humedad por hora de todas las planillas del lote."""
+    def check_2h_75c_compliance(temps):
+        consecutive = 0
+        for t in temps:
+            if t is not None and t >= 75.0:
+                consecutive += 1
+                if consecutive >= 2:
+                    return True
+            else:
+                consecutive = 0
+        return False
+
+    def get_max_consecutive_75c(temps):
+        max_consec = 0
+        consec = 0
+        for t in temps:
+            if t is not None and t >= 75.0:
+                consec += 1
+                if consec > max_consec:
+                    max_consec = consec
+            else:
+                consec = 0
+        return max_consec
+
+    templates_data = []
+    in_data = False
+    current_run = None
+    
+    for r_idx, row in enumerate(rows):
+        row_str_1 = _cell(row, 1).upper()
+        row_str_9 = _cell(row, 9).upper() if len(row) > 9 else ""
+        row_str_2 = _cell(row, 2).upper() if len(row) > 2 else ""
+        
+        # Check if we hit a header row
+        if "TEMP DE H" in row_str_1 or "TEMP." in row_str_1 or "TEMP DE H" in row_str_9 or "TEMP." in row_str_9:
+            in_data = True
+            current_run = {
+                'plla1_temps': [],
+                'plla1_hums': [],
+                'plla2_temps': [],
+                'plla2_hums': []
+            }
+            templates_data.append(current_run)
             continue
-        label = hora
-        if temp and 20 < temp < 120:
-            temp_pts.append((label, temp))
-        if hum and 0 < hum < 100:
-            hum_pts.append((label, hum))
-    # Latest date: fila 2 col 2 or fila 3
+            
+        # Check if we hit the end of a template data block
+        if "KILOGRAMOS" in row_str_2 or "TOTAL" in row_str_2 or "REGISTRO" in row_str_2 or "CONTROL DE" in row_str_2:
+            in_data = False
+            current_run = None
+            continue
+            
+        if in_data and current_run is not None:
+            # 1. PLLA 1
+            hora_1 = _cell(row, 0)
+            if hora_1 and ":" in hora_1:
+                t_raw_1 = _cell(row, 1).replace("°", "").replace("º", "").replace("C", "").strip()
+                t_val_1 = parse_number(t_raw_1)
+                if t_val_1 is not None and 20 < t_val_1 < 120:
+                    current_run['plla1_temps'].append(t_val_1)
+                h_val_1 = _pn(row, 4)
+                if h_val_1 is not None and 0 < h_val_1 < 100:
+                    current_run['plla1_hums'].append(h_val_1)
+                    
+            # 2. PLLA 2
+            hora_2 = _cell(row, 7) if len(row) > 7 else ""
+            if hora_2 and ":" in hora_2:
+                t_raw_2 = _cell(row, 9) if len(row) > 9 else ""
+                t_raw_2 = t_raw_2.replace("°", "").replace("º", "").replace("C", "").strip()
+                t_val_2 = parse_number(t_raw_2)
+                if t_val_2 is not None and 20 < t_val_2 < 120:
+                    current_run['plla2_temps'].append(t_val_2)
+                h_val_2 = _pn(row, 11) if len(row) > 11 else None
+                if h_val_2 is not None and 0 < h_val_2 < 100:
+                    current_run['plla2_hums'].append(h_val_2)
+
+    all_temps = []
+    final_hums = []
+    runs_detail = []
+    runs_checked = 0
+    runs_compliant = 0
+    
+    for idx, run in enumerate(templates_data):
+        # PLLA 1
+        if len(run['plla1_temps']) >= 2:
+            all_temps.extend(run['plla1_temps'])
+            f_hum_1 = run['plla1_hums'][-1] if run['plla1_hums'] else None
+            if f_hum_1 is not None:
+                final_hums.append(f_hum_1)
+            runs_checked += 1
+            is_comp = check_2h_75c_compliance(run['plla1_temps'])
+            if is_comp:
+                runs_compliant += 1
+            runs_detail.append({
+                'nombre': f"Planilla {idx+1} - PLLA 1 (Día)",
+                'temp_max': max(run['plla1_temps']),
+                'temp_avg': round(sum(run['plla1_temps'])/len(run['plla1_temps']), 2),
+                'hum_final': f_hum_1,
+                'consec_75c': get_max_consecutive_75c(run['plla1_temps']),
+                'cumple_2h_75c': is_comp
+            })
+            
+        # PLLA 2
+        if len(run['plla2_temps']) >= 2:
+            all_temps.extend(run['plla2_temps'])
+            f_hum_2 = run['plla2_hums'][-1] if run['plla2_hums'] else None
+            if f_hum_2 is not None:
+                final_hums.append(f_hum_2)
+            runs_checked += 1
+            is_comp = check_2h_75c_compliance(run['plla2_temps'])
+            if is_comp:
+                runs_compliant += 1
+            runs_detail.append({
+                'nombre': f"Planilla {idx+1} - PLLA 2 (Noche)",
+                'temp_max': max(run['plla2_temps']),
+                'temp_avg': round(sum(run['plla2_temps'])/len(run['plla2_temps']), 2),
+                'hum_final': f_hum_2,
+                'consec_75c': get_max_consecutive_75c(run['plla2_temps']),
+                'cumple_2h_75c': is_comp
+            })
+            
+    avg_temp = sum(all_temps)/len(all_temps) if all_temps else None
+    avg_hum = sum(final_hums)/len(final_hums) if final_hums else None
+    compliance_pct = (runs_compliant / runs_checked * 100) if runs_checked > 0 else None
+    
+    # Latest date
+    latest, latest_ts = "", 0
     for r_idx in (2, 3):
         if r_idx < len(rows):
             dt = parse_date(_cell(rows[r_idx], 2))
             if dt and dt.timestamp() > latest_ts:
                 latest_ts = dt.timestamp()
                 latest = _cell(rows[r_idx], 2)
-    if len(temp_pts) >= 2:
-        metrics["Temp Deshidratacion C"] = _make_metric(temp_pts)
-    if len(hum_pts) >= 2:
-        metrics["% Humedad Final"] = _make_metric(hum_pts)
-    return {"metrics": metrics, "latestDate": latest, "latestDateTs": latest_ts, "rows": len(rows)}
+                
+    metrics = {}
+    if avg_temp is not None:
+        metrics["Temp Deshidratacion C"] = _make_metric([("Proceso", avg_temp)])
+    if avg_hum is not None:
+        metrics["% Humedad Final"] = _make_metric([("Proceso", avg_hum)])
+    if compliance_pct is not None:
+        metrics["% Cumplimiento PCC-01"] = _make_metric([("Proceso", compliance_pct)])
+        
+    return {
+        "metrics": metrics,
+        "runs_detail": runs_detail,
+        "latestDate": latest,
+        "latestDateTs": latest_ts,
+        "rows": len(rows)
+    }
 
 
 # ── RC.PD.11: Control de Sellado ─────────────────────────────────────────────
@@ -790,6 +909,7 @@ def summarize_record(code, sheet_id):
                     "rows": info["rows"],
                     "metrics": info["metrics"],
                     "latestDate": info["latestDate"],
+                    "runs_detail": info.get("runs_detail", []),
                 }
                 if info["latestDateTs"] > best_date_ts:
                     best_date_ts = info["latestDateTs"]

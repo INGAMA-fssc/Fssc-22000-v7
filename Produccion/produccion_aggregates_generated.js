@@ -299,7 +299,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 4.5
           }
         },
-        "latestDate": "11/12/2025"
+        "latestDate": "11/12/2025",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 12,
@@ -551,7 +552,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 20.0
           }
         },
-        "latestDate": "24/12/2025"
+        "latestDate": "24/12/2025",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 12,
@@ -779,7 +781,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 48.0
           }
         },
-        "latestDate": "16/01/2026"
+        "latestDate": "16/01/2026",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 12,
@@ -1031,7 +1034,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 34.0
           }
         },
-        "latestDate": "10/01/2026"
+        "latestDate": "10/01/2026",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 13,
@@ -1303,7 +1307,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 12.5
           }
         },
-        "latestDate": "22/12/2025"
+        "latestDate": "22/12/2025",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 12,
@@ -1553,7 +1558,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 61.5
           }
         },
-        "latestDate": "8/1/2026"
+        "latestDate": "8/1/2026",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 13,
@@ -1807,7 +1813,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 34.0
           }
         },
-        "latestDate": "12/01/2026"
+        "latestDate": "12/01/2026",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 13,
@@ -2079,7 +2086,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 62.5
           }
         },
-        "latestDate": "17/02/2026"
+        "latestDate": "17/02/2026",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 13,
@@ -2351,7 +2359,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 70.5
           }
         },
-        "latestDate": "19/02/2026"
+        "latestDate": "19/02/2026",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 12,
@@ -2579,7 +2588,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 78.0
           }
         },
-        "latestDate": "21/02/2026"
+        "latestDate": "21/02/2026",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 12,
@@ -2807,7 +2817,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 92.0
           }
         },
-        "latestDate": "28/02/2026"
+        "latestDate": "28/02/2026",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 12,
@@ -3035,7 +3046,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 106.0
           }
         },
-        "latestDate": "14/03/2026"
+        "latestDate": "14/03/2026",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 12,
@@ -3263,7 +3275,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 120.0
           }
         },
-        "latestDate": "18/03/2026"
+        "latestDate": "18/03/2026",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 12,
@@ -3491,7 +3504,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 133.0
           }
         },
-        "latestDate": "29/03/2026"
+        "latestDate": "29/03/2026",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 12,
@@ -3719,7 +3733,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 140.0
           }
         },
-        "latestDate": "09/04/2026"
+        "latestDate": "09/04/2026",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 11,
@@ -3929,7 +3944,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 126.5
           }
         },
-        "latestDate": "18/03/2026"
+        "latestDate": "18/03/2026",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 12,
@@ -4157,7 +4173,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 85.0
           }
         },
-        "latestDate": "21/02/2026"
+        "latestDate": "21/02/2026",
+        "runs_detail": []
       },
       "DA 04-CV": {
         "rows": 12,
@@ -4385,7 +4402,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 99.0
           }
         },
-        "latestDate": "03/03/2026"
+        "latestDate": "03/03/2026",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -5277,7 +5295,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 13476.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 17,
@@ -5681,7 +5700,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 10930.2857
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 17,
@@ -6085,7 +6105,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 10837.7143
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 18,
@@ -6505,7 +6526,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 16180.2857
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 17,
@@ -6907,7 +6929,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 12660.8571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 17,
@@ -7327,7 +7350,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 15900.8571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 17,
@@ -7745,7 +7769,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 16467.4286
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 17,
@@ -8151,7 +8176,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 13284.8571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 17,
@@ -8569,7 +8595,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 17671.7143
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 17,
@@ -8987,7 +9014,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 16463.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 17,
@@ -9381,7 +9409,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 13243.7143
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 17,
@@ -9783,7 +9812,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 14078.5714
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 17,
@@ -10201,7 +10231,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 16878.8571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 17,
@@ -10603,7 +10634,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 12912.8571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 17,
@@ -11021,7 +11053,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 15930.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 17,
@@ -11439,7 +11472,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 16404.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 17,
@@ -11857,7 +11891,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 18593.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 04-CV": {
         "rows": 17,
@@ -12275,7 +12310,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 16248.8571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -13302,11 +13338,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "BSI 04-26",
       "BSI 05-26",
       "RG 05-CV",
-      "DA 04-CV",
-      "DA 03-CV"
+      "DA 03-CV",
+      "DA 04-CV"
     ],
     "tabsCount": 18,
-    "latestTab": "DA 03-CV",
+    "latestTab": "DA 04-CV",
     "latestDate": "",
     "byTab": {
       "RG 01-CV": {
@@ -13953,7 +13989,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 220.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 17,
@@ -14571,7 +14608,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 181.2143
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 17,
@@ -15189,7 +15227,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 258.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 17,
@@ -15823,7 +15862,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 232.3571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 17,
@@ -16439,7 +16479,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 328.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 19,
@@ -17075,7 +17116,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 169.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 17,
@@ -17707,7 +17749,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 430.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 19,
@@ -18329,7 +18372,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 390.9286
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 16,
@@ -18957,7 +19001,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 429.3571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 17,
@@ -19589,7 +19634,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 283.3571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 17,
@@ -20211,7 +20257,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 221.3571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 16,
@@ -20829,7 +20876,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 402.5
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 17,
@@ -21463,7 +21511,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 327.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 16,
@@ -22081,7 +22130,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 291.7857
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 17,
@@ -22717,7 +22767,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 195.6429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 17,
@@ -23351,635 +23402,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 272.5
           }
         },
-        "latestDate": ""
-      },
-      "DA 04-CV": {
-        "rows": 16,
-        "metrics": {
-          "No. Zaranda": {
-            "valor": 2.0,
-            "hist": [
-              2.0,
-              2.0,
-              2.0,
-              2.0,
-              2.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M5",
-              "M7"
-            ],
-            "min": 2.0,
-            "max": 2.0,
-            "avg": 2.0
-          },
-          "ALMENDRAPRE-LIMPIEZA Y CLASIFICADA POR DIA RC.PD.03 LARGE BOLSAS": {
-            "valor": 5.0,
-            "hist": [
-              10.0,
-              6.0,
-              8.0,
-              7.0,
-              5.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5"
-            ],
-            "min": 5.0,
-            "max": 10.0,
-            "avg": 7.2
-          },
-          "Kg": {
-            "valor": 56762.0,
-            "hist": [
-              12720.0,
-              11340.0,
-              11760.0,
-              11040.0,
-              9060.0,
-              0.0,
-              0.0,
-              55920.0,
-              56762.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M9",
-              "M11",
-              "M14",
-              "M15"
-            ],
-            "min": 0.0,
-            "max": 56762.0,
-            "avg": 18733.5556
-          },
-          "MEDIUM BOLSAS": {
-            "valor": 295.0,
-            "hist": [
-              68.0,
-              66.0,
-              59.0,
-              60.0,
-              42.0,
-              295.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M14"
-            ],
-            "min": 42.0,
-            "max": 295.0,
-            "avg": 98.3333
-          },
-          "MEZCLADA BOLSAS": {
-            "valor": 300.0,
-            "hist": [
-              60.0,
-              58.0,
-              64.0,
-              61.0,
-              57.0,
-              300.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M14"
-            ],
-            "min": 57.0,
-            "max": 300.0,
-            "avg": 100.0
-          },
-          "MIDGET BOLSAS": {
-            "valor": 258.0,
-            "hist": [
-              66.0,
-              52.0,
-              55.0,
-              47.0,
-              38.0,
-              258.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M14"
-            ],
-            "min": 38.0,
-            "max": 258.0,
-            "avg": 86.0
-          },
-          "TINY BOLSAS": {
-            "valor": 43.0,
-            "hist": [
-              8.0,
-              7.0,
-              10.0,
-              9.0,
-              9.0,
-              43.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M14"
-            ],
-            "min": 7.0,
-            "max": 43.0,
-            "avg": 14.3333
-          },
-          "TIERRA Kg": {
-            "valor": 842.0,
-            "hist": [
-              180.0,
-              188.0,
-              190.0,
-              170.0,
-              114.0,
-              842.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M14"
-            ],
-            "min": 114.0,
-            "max": 842.0,
-            "avg": 280.6667
-          },
-          "HUMEDAD Kg": {
-            "valor": 745.0,
-            "hist": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              745.0,
-              0.0,
-              0.0,
-              0.0,
-              745.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M9",
-              "M11",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 745.0,
-            "avg": 165.5556
-          },
-          "TOTAL (LAR-MED-MID-TIN) Bolsas": {
-            "valor": 932.0,
-            "hist": [
-              212.0,
-              189.0,
-              196.0,
-              184.0,
-              151.0,
-              0.0,
-              0.0,
-              932.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M9",
-              "M11",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 932.0,
-            "avg": 233.0
-          },
-          "ALMENDRA CLASIFICADA ACUMULADA [Kg] LARGE": {
-            "valor": 2160.0,
-            "hist": [
-              600.0,
-              960.0,
-              1440.0,
-              1860.0,
-              2160.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5"
-            ],
-            "min": 600.0,
-            "max": 2160.0,
-            "avg": 1404.0
-          },
-          "MEDIUM": {
-            "valor": 17700.0,
-            "hist": [
-              4080.0,
-              8040.0,
-              11580.0,
-              9080.0,
-              11600.0,
-              5500.0,
-              5500.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              17700.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11",
-              "M12",
-              "M13",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 17700.0,
-            "avg": 5220.0
-          },
-          "MEZCLADA": {
-            "valor": 18000.0,
-            "hist": [
-              3600.0,
-              7080.0,
-              10920.0,
-              8280.0,
-              11700.0,
-              5400.0,
-              5400.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              18000.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11",
-              "M12",
-              "M13",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 18000.0,
-            "avg": 5027.1429
-          },
-          "MIDGET": {
-            "valor": 15480.0,
-            "hist": [
-              3960.0,
-              7080.0,
-              10380.0,
-              8100.0,
-              10380.0,
-              10380.0,
-              10380.0,
-              4080.0,
-              4080.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              15480.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11",
-              "M12",
-              "M13",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 15480.0,
-            "avg": 6021.4286
-          },
-          "TINY": {
-            "valor": 2580.0,
-            "hist": [
-              480.0,
-              900.0,
-              1500.0,
-              2040.0,
-              2580.0,
-              2580.0,
-              2580.0,
-              2580.0,
-              2580.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              2580.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11",
-              "M12",
-              "M13",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 2580.0,
-            "avg": 1457.1429
-          },
-          "TIERRA": {
-            "valor": 842.0,
-            "hist": [
-              180.0,
-              368.0,
-              558.0,
-              728.0,
-              842.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5"
-            ],
-            "min": 180.0,
-            "max": 842.0,
-            "avg": 535.2
-          },
-          "Humedad": {
-            "valor": 0.0,
-            "hist": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              745.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10"
-            ],
-            "min": 0.0,
-            "max": 745.0,
-            "avg": 74.5
-          },
-          "TOTAL LAR-MED-MID-TIN": {
-            "valor": 55920.0,
-            "hist": [
-              12720.0,
-              24060.0,
-              35820.0,
-              29360.0,
-              38420.0,
-              26020.0,
-              26020.0,
-              8820.0,
-              8820.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              55920.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11",
-              "M12",
-              "M13",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 55920.0,
-            "avg": 18998.5714
-          },
-          "INGRESO MPHC A CILINDROS [Kg] LARGE": {
-            "valor": 2160.0,
-            "hist": [
-              0.0,
-              2160.0,
-              0.0,
-              0.0,
-              0.0,
-              2160.0
-            ],
-            "labels": [
-              "M1",
-              "M10",
-              "M11",
-              "M13",
-              "M14",
-              "M15"
-            ],
-            "min": 0.0,
-            "max": 2160.0,
-            "avg": 720.0
-          },
-          "% H - Ingreso": {
-            "valor": 22.0,
-            "hist": [
-              22.0,
-              22.0,
-              22.0
-            ],
-            "labels": [
-              "M4",
-              "M8",
-              "M10"
-            ],
-            "min": 22.0,
-            "max": 22.0,
-            "avg": 22.0
-          },
-          "% H - Salida": {
-            "valor": 13.0,
-            "hist": [
-              14.0,
-              14.0,
-              13.0
-            ],
-            "labels": [
-              "M4",
-              "M8",
-              "M10"
-            ],
-            "min": 13.0,
-            "max": 14.0,
-            "avg": 13.6667
-          },
-          "SALDO DE MPHC [Kg] LARGE": {
-            "valor": 2160.0,
-            "hist": [
-              600.0,
-              960.0,
-              1440.0,
-              1860.0,
-              2160.0,
-              2160.0,
-              2160.0,
-              2160.0,
-              2160.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              2160.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11",
-              "M12",
-              "M13",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 2160.0,
-            "avg": 1272.8571
-          },
-          "Merma tierra /Humedad": {
-            "valor": 0.0,
-            "hist": [
-              180.0,
-              368.0,
-              558.0,
-              728.0,
-              1587.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            "labels": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11",
-              "M12",
-              "M13",
-              "M14"
-            ],
-            "min": 0.0,
-            "max": 1587.0,
-            "avg": 244.3571
-          }
-        },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 17,
@@ -24615,7 +24039,637 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 206.3571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
+      },
+      "DA 04-CV": {
+        "rows": 16,
+        "metrics": {
+          "No. Zaranda": {
+            "valor": 2.0,
+            "hist": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M5",
+              "M7"
+            ],
+            "min": 2.0,
+            "max": 2.0,
+            "avg": 2.0
+          },
+          "ALMENDRAPRE-LIMPIEZA Y CLASIFICADA POR DIA RC.PD.03 LARGE BOLSAS": {
+            "valor": 5.0,
+            "hist": [
+              10.0,
+              6.0,
+              8.0,
+              7.0,
+              5.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5"
+            ],
+            "min": 5.0,
+            "max": 10.0,
+            "avg": 7.2
+          },
+          "Kg": {
+            "valor": 56762.0,
+            "hist": [
+              12720.0,
+              11340.0,
+              11760.0,
+              11040.0,
+              9060.0,
+              0.0,
+              0.0,
+              55920.0,
+              56762.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M9",
+              "M11",
+              "M14",
+              "M15"
+            ],
+            "min": 0.0,
+            "max": 56762.0,
+            "avg": 18733.5556
+          },
+          "MEDIUM BOLSAS": {
+            "valor": 295.0,
+            "hist": [
+              68.0,
+              66.0,
+              59.0,
+              60.0,
+              42.0,
+              295.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M14"
+            ],
+            "min": 42.0,
+            "max": 295.0,
+            "avg": 98.3333
+          },
+          "MEZCLADA BOLSAS": {
+            "valor": 300.0,
+            "hist": [
+              60.0,
+              58.0,
+              64.0,
+              61.0,
+              57.0,
+              300.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M14"
+            ],
+            "min": 57.0,
+            "max": 300.0,
+            "avg": 100.0
+          },
+          "MIDGET BOLSAS": {
+            "valor": 258.0,
+            "hist": [
+              66.0,
+              52.0,
+              55.0,
+              47.0,
+              38.0,
+              258.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M14"
+            ],
+            "min": 38.0,
+            "max": 258.0,
+            "avg": 86.0
+          },
+          "TINY BOLSAS": {
+            "valor": 43.0,
+            "hist": [
+              8.0,
+              7.0,
+              10.0,
+              9.0,
+              9.0,
+              43.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M14"
+            ],
+            "min": 7.0,
+            "max": 43.0,
+            "avg": 14.3333
+          },
+          "TIERRA Kg": {
+            "valor": 842.0,
+            "hist": [
+              180.0,
+              188.0,
+              190.0,
+              170.0,
+              114.0,
+              842.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M14"
+            ],
+            "min": 114.0,
+            "max": 842.0,
+            "avg": 280.6667
+          },
+          "HUMEDAD Kg": {
+            "valor": 745.0,
+            "hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              745.0,
+              0.0,
+              0.0,
+              0.0,
+              745.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M9",
+              "M11",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 745.0,
+            "avg": 165.5556
+          },
+          "TOTAL (LAR-MED-MID-TIN) Bolsas": {
+            "valor": 932.0,
+            "hist": [
+              212.0,
+              189.0,
+              196.0,
+              184.0,
+              151.0,
+              0.0,
+              0.0,
+              932.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M9",
+              "M11",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 932.0,
+            "avg": 233.0
+          },
+          "ALMENDRA CLASIFICADA ACUMULADA [Kg] LARGE": {
+            "valor": 2160.0,
+            "hist": [
+              600.0,
+              960.0,
+              1440.0,
+              1860.0,
+              2160.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5"
+            ],
+            "min": 600.0,
+            "max": 2160.0,
+            "avg": 1404.0
+          },
+          "MEDIUM": {
+            "valor": 17700.0,
+            "hist": [
+              4080.0,
+              8040.0,
+              11580.0,
+              9080.0,
+              11600.0,
+              5500.0,
+              5500.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              17700.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10",
+              "M11",
+              "M12",
+              "M13",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 17700.0,
+            "avg": 5220.0
+          },
+          "MEZCLADA": {
+            "valor": 18000.0,
+            "hist": [
+              3600.0,
+              7080.0,
+              10920.0,
+              8280.0,
+              11700.0,
+              5400.0,
+              5400.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              18000.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10",
+              "M11",
+              "M12",
+              "M13",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 18000.0,
+            "avg": 5027.1429
+          },
+          "MIDGET": {
+            "valor": 15480.0,
+            "hist": [
+              3960.0,
+              7080.0,
+              10380.0,
+              8100.0,
+              10380.0,
+              10380.0,
+              10380.0,
+              4080.0,
+              4080.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              15480.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10",
+              "M11",
+              "M12",
+              "M13",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 15480.0,
+            "avg": 6021.4286
+          },
+          "TINY": {
+            "valor": 2580.0,
+            "hist": [
+              480.0,
+              900.0,
+              1500.0,
+              2040.0,
+              2580.0,
+              2580.0,
+              2580.0,
+              2580.0,
+              2580.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2580.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10",
+              "M11",
+              "M12",
+              "M13",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 2580.0,
+            "avg": 1457.1429
+          },
+          "TIERRA": {
+            "valor": 842.0,
+            "hist": [
+              180.0,
+              368.0,
+              558.0,
+              728.0,
+              842.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5"
+            ],
+            "min": 180.0,
+            "max": 842.0,
+            "avg": 535.2
+          },
+          "Humedad": {
+            "valor": 0.0,
+            "hist": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              745.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10"
+            ],
+            "min": 0.0,
+            "max": 745.0,
+            "avg": 74.5
+          },
+          "TOTAL LAR-MED-MID-TIN": {
+            "valor": 55920.0,
+            "hist": [
+              12720.0,
+              24060.0,
+              35820.0,
+              29360.0,
+              38420.0,
+              26020.0,
+              26020.0,
+              8820.0,
+              8820.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              55920.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10",
+              "M11",
+              "M12",
+              "M13",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 55920.0,
+            "avg": 18998.5714
+          },
+          "INGRESO MPHC A CILINDROS [Kg] LARGE": {
+            "valor": 2160.0,
+            "hist": [
+              0.0,
+              2160.0,
+              0.0,
+              0.0,
+              0.0,
+              2160.0
+            ],
+            "labels": [
+              "M1",
+              "M10",
+              "M11",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "min": 0.0,
+            "max": 2160.0,
+            "avg": 720.0
+          },
+          "% H - Ingreso": {
+            "valor": 22.0,
+            "hist": [
+              22.0,
+              22.0,
+              22.0
+            ],
+            "labels": [
+              "M4",
+              "M8",
+              "M10"
+            ],
+            "min": 22.0,
+            "max": 22.0,
+            "avg": 22.0
+          },
+          "% H - Salida": {
+            "valor": 13.0,
+            "hist": [
+              14.0,
+              14.0,
+              13.0
+            ],
+            "labels": [
+              "M4",
+              "M8",
+              "M10"
+            ],
+            "min": 13.0,
+            "max": 14.0,
+            "avg": 13.6667
+          },
+          "SALDO DE MPHC [Kg] LARGE": {
+            "valor": 2160.0,
+            "hist": [
+              600.0,
+              960.0,
+              1440.0,
+              1860.0,
+              2160.0,
+              2160.0,
+              2160.0,
+              2160.0,
+              2160.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2160.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10",
+              "M11",
+              "M12",
+              "M13",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 2160.0,
+            "avg": 1272.8571
+          },
+          "Merma tierra /Humedad": {
+            "valor": 0.0,
+            "hist": [
+              180.0,
+              368.0,
+              558.0,
+              728.0,
+              1587.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "labels": [
+              "M1",
+              "M2",
+              "M3",
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10",
+              "M11",
+              "M12",
+              "M13",
+              "M14"
+            ],
+            "min": 0.0,
+            "max": 1587.0,
+            "avg": 244.3571
+          }
+        },
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -24658,15 +24712,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 2.0,
         "max": 2.0,
         "avg": 2.0
       },
       "ALMENDRAPRE-LIMPIEZA Y CLASIFICADA POR DIA RC.PD.03 LARGE BOLSAS": {
-        "valor": 9.4,
+        "valor": 7.2,
         "hist": [
           16.2,
           22.75,
@@ -24684,8 +24738,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           9.25,
           6.4,
           11.8,
-          7.2,
-          9.4
+          9.4,
+          7.2
         ],
         "labels": [
           "RG 01-CV",
@@ -24704,15 +24758,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 5.5,
         "max": 33.0,
         "avg": 14.8833
       },
       "Kg": {
-        "valor": 20030.2222,
+        "valor": 18733.5556,
         "hist": [
           18750.6667,
           18937.6667,
@@ -24730,8 +24784,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           18336.1111,
           18540.5556,
           18806.7778,
-          18733.5556,
-          20030.2222
+          20030.2222,
+          18733.5556
         ],
         "labels": [
           "RG 01-CV",
@@ -24750,15 +24804,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 18336.1111,
         "max": 20030.2222,
         "avg": 18937.7716
       },
       "MEDIUM BOLSAS": {
-        "valor": 97.0,
+        "valor": 98.3333,
         "hist": [
           50.3333,
           84.8,
@@ -24776,8 +24830,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           109.2,
           96.6667,
           91.0,
-          98.3333,
-          97.0
+          97.0,
+          98.3333
         ],
         "labels": [
           "RG 01-CV",
@@ -24796,15 +24850,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 50.3333,
         "max": 109.6,
         "avg": 87.3778
       },
       "MEZCLADA BOLSAS": {
-        "valor": 98.6667,
+        "valor": 100.0,
         "hist": [
           98.0,
           139.2,
@@ -24822,8 +24876,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           112.8,
           90.0,
           90.0,
-          100.0,
-          98.6667
+          98.6667,
+          100.0
         ],
         "labels": [
           "RG 01-CV",
@@ -24842,15 +24896,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 86.0,
         "max": 139.2,
         "avg": 104.7963
       },
       "MIDGET BOLSAS": {
-        "valor": 104.3333,
+        "valor": 86.0,
         "hist": [
           114.3333,
           100.0,
@@ -24868,8 +24922,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           105.6,
           95.0,
           88.6667,
-          86.0,
-          104.3333
+          104.3333,
+          86.0
         ],
         "labels": [
           "RG 01-CV",
@@ -24888,15 +24942,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 83.3333,
         "max": 122.8,
         "avg": 100.3778
       },
       "TINY BOLSAS": {
-        "valor": 15.6667,
+        "valor": 14.3333,
         "hist": [
           21.0,
           16.8,
@@ -24914,8 +24968,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           22.8,
           14.3333,
           22.3333,
-          14.3333,
-          15.6667
+          15.6667,
+          14.3333
         ],
         "labels": [
           "RG 01-CV",
@@ -24934,15 +24988,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 14.3333,
         "max": 36.4,
         "avg": 20.837
       },
       "TIERRA Kg": {
-        "valor": 418.8571,
+        "valor": 280.6667,
         "hist": [
           569.1429,
           466.0,
@@ -24960,8 +25014,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           274.0,
           406.8571,
           549.1429,
-          280.6667,
-          418.8571
+          418.8571,
+          280.6667
         ],
         "labels": [
           "RG 01-CV",
@@ -24980,15 +25034,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 274.0,
         "max": 806.2857,
         "avg": 502.7736
       },
       "HUMEDAD Kg": {
-        "valor": 137.5556,
+        "valor": 165.5556,
         "hist": [
           8.0,
           8.0,
@@ -25006,8 +25060,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           197.5,
           122.8889,
           174.8889,
-          165.5556,
-          137.5556
+          137.5556,
+          165.5556
         ],
         "labels": [
           "RG 01-CV",
@@ -25026,15 +25080,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 0.0,
         "max": 452.6667,
         "avg": 170.5123
       },
       "TOTAL (LAR-MED-MID-TIN) Bolsas": {
-        "valor": 248.5,
+        "valor": 233.0,
         "hist": [
           233.0,
           235.75,
@@ -25052,8 +25106,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           228.25,
           230.0,
           233.75,
-          233.0,
-          248.5
+          248.5,
+          233.0
         ],
         "labels": [
           "RG 01-CV",
@@ -25072,15 +25126,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 228.25,
         "max": 248.5,
         "avg": 235.2361
       },
       "ALMENDRA CLASIFICADA ACUMULADA [Kg] LARGE": {
-        "valor": 1632.0,
+        "valor": 1404.0,
         "hist": [
           3060.0,
           4020.0,
@@ -25098,8 +25152,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           1584.0,
           1140.0,
           2280.0,
-          1404.0,
-          1632.0
+          1632.0,
+          1404.0
         ],
         "labels": [
           "RG 01-CV",
@@ -25118,15 +25172,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 972.0,
         "max": 6540.0,
         "avg": 2780.0
       },
       "MEDIUM": {
-        "valor": 4707.1429,
+        "valor": 5220.0,
         "hist": [
           2048.5714,
           5254.2857,
@@ -25144,8 +25198,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           5485.7143,
           5665.7143,
           4881.4286,
-          5220.0,
-          4707.1429
+          4707.1429,
+          5220.0
         ],
         "labels": [
           "RG 01-CV",
@@ -25164,15 +25218,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 2048.5714,
         "max": 6150.0,
         "avg": 4765.7143
       },
       "MEZCLADA": {
-        "valor": 4891.4286,
+        "valor": 5027.1429,
         "hist": [
           3531.4286,
           8417.1429,
@@ -25190,8 +25244,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           5130.0,
           4388.5714,
           4422.8571,
-          5027.1429,
-          4891.4286
+          4891.4286,
+          5027.1429
         ],
         "labels": [
           "RG 01-CV",
@@ -25210,15 +25264,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 3531.4286,
         "max": 8445.7143,
         "avg": 5568.254
       },
       "MIDGET": {
-        "valor": 6327.1429,
+        "valor": 6021.4286,
         "hist": [
           3312.8571,
           6904.2857,
@@ -25236,8 +25290,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           7320.0,
           5125.7143,
           4705.7143,
-          6021.4286,
-          6327.1429
+          6327.1429,
+          6021.4286
         ],
         "labels": [
           "RG 01-CV",
@@ -25256,15 +25310,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 3312.8571,
         "max": 8417.1429,
         "avg": 6017.7778
       },
       "TINY": {
-        "valor": 1572.8571,
+        "valor": 1457.1429,
         "hist": [
           1105.7143,
           1585.7143,
@@ -25282,8 +25336,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           2057.1429,
           1465.7143,
           2250.0,
-          1457.1429,
-          1572.8571
+          1572.8571,
+          1457.1429
         ],
         "labels": [
           "RG 01-CV",
@@ -25302,15 +25356,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 1105.7143,
         "max": 2618.5714,
         "avg": 1928.3333
       },
       "TIERRA": {
-        "valor": 454.0,
+        "valor": 535.2,
         "hist": [
           609.2,
           494.6,
@@ -25328,8 +25382,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           501.0,
           437.2,
           605.6,
-          535.2,
-          454.0
+          454.0,
+          535.2
         ],
         "labels": [
           "RG 01-CV",
@@ -25348,15 +25402,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 431.6,
         "max": 864.2,
         "avg": 594.3
       },
       "Humedad": {
-        "valor": 61.9,
+        "valor": 74.5,
         "hist": [
           3.6,
           6.4,
@@ -25374,8 +25428,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           158.0,
           55.3,
           78.7,
-          74.5,
-          61.9
+          61.9,
+          74.5
         ],
         "labels": [
           "RG 01-CV",
@@ -25394,15 +25448,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 0.0,
         "max": 275.8,
         "avg": 98.2944
       },
       "TOTAL LAR-MED-MID-TIN": {
-        "valor": 19088.5714,
+        "valor": 18998.5714,
         "hist": [
           11438.5714,
           25110.0,
@@ -25420,8 +25474,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           21351.4286,
           17738.5714,
           18338.5714,
-          18998.5714,
-          19088.5714
+          19088.5714,
+          18998.5714
         ],
         "labels": [
           "RG 01-CV",
@@ -25440,15 +25494,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 11438.5714,
         "max": 26921.4286,
         "avg": 20125.0
       },
       "INGRESO MPHC A CILINDROS [Kg] LARGE": {
-        "valor": 940.0,
+        "valor": 720.0,
         "hist": [
           810.0,
           1560.0,
@@ -25466,8 +25520,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           740.0,
           640.0,
           885.0,
-          720.0,
-          940.0
+          940.0,
+          720.0
         ],
         "labels": [
           "RG 01-CV",
@@ -25486,15 +25540,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 440.0,
         "max": 2828.5714,
         "avg": 1199.8413
       },
       "% H - Ingreso": {
-        "valor": 21.75,
+        "valor": 22.0,
         "hist": [
           16.75,
           23.0,
@@ -25512,8 +25566,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           22.5,
           21.75,
           22.0,
-          22.0,
-          21.75
+          21.75,
+          22.0
         ],
         "labels": [
           "RG 01-CV",
@@ -25532,15 +25586,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 16.75,
         "max": 24.3333,
         "avg": 22.5509
       },
       "% H - Salida": {
-        "valor": 14.25,
+        "valor": 13.6667,
         "hist": [
           12.25,
           15.3333,
@@ -25558,8 +25612,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           13.75,
           14.25,
           13.0,
-          13.6667,
-          14.25
+          14.25,
+          13.6667
         ],
         "labels": [
           "RG 01-CV",
@@ -25578,15 +25632,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 12.25,
         "max": 16.0,
         "avg": 14.1713
       },
       "SALDO DE MPHC [Kg] LARGE": {
-        "valor": 1590.0,
+        "valor": 1272.8571,
         "hist": [
           1440.0,
           2948.5714,
@@ -25604,8 +25658,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           1358.5714,
           1092.8571,
           2078.5714,
-          1272.8571,
-          1590.0
+          1590.0,
+          1272.8571
         ],
         "labels": [
           "RG 01-CV",
@@ -25624,15 +25678,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 818.5714,
         "max": 2948.5714,
         "avg": 1844.9206
       },
       "Merma tierra /Humedad": {
-        "valor": 206.3571,
+        "valor": 244.3571,
         "hist": [
           220.1429,
           181.2143,
@@ -25650,8 +25704,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           291.7857,
           195.6429,
           272.5,
-          244.3571,
-          206.3571
+          206.3571,
+          244.3571
         ],
         "labels": [
           "RG 01-CV",
@@ -25670,8 +25724,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "BSI 04-26",
           "BSI 05-26",
           "RG 05-CV",
-          "DA 04-CV",
-          "DA 03-CV"
+          "DA 03-CV",
+          "DA 04-CV"
         ],
         "min": 169.0,
         "max": 430.1429,
@@ -26115,7 +26169,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "12/01/2026"
+        "latestDate": "12/01/2026",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 21,
@@ -26389,7 +26444,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "19/01/2026"
+        "latestDate": "19/01/2026",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 21,
@@ -26805,7 +26861,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "26/01/2026"
+        "latestDate": "26/01/2026",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 21,
@@ -27085,7 +27142,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "31/01/2026"
+        "latestDate": "31/01/2026",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 20,
@@ -27489,7 +27547,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "6/02/2026"
+        "latestDate": "6/02/2026",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 20,
@@ -27795,7 +27854,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "11/02/2026"
+        "latestDate": "11/02/2026",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 19,
@@ -28056,7 +28116,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "25/02/2026"
+        "latestDate": "25/02/2026",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 20,
@@ -28298,7 +28359,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "2/03/2026"
+        "latestDate": "2/03/2026",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 21,
@@ -28602,7 +28664,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "6/03/2026"
+        "latestDate": "6/03/2026",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 19,
@@ -28878,7 +28941,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "12/03/2026"
+        "latestDate": "12/03/2026",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 20,
@@ -29174,7 +29238,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "18/03/2026"
+        "latestDate": "18/03/2026",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 21,
@@ -29474,7 +29539,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "24/03/2026"
+        "latestDate": "24/03/2026",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 19,
@@ -29772,7 +29838,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "30/03/2026"
+        "latestDate": "30/03/2026",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 21,
@@ -30072,7 +30139,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "6/04/2026"
+        "latestDate": "6/04/2026",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 20,
@@ -30372,7 +30440,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "17/04/2026"
+        "latestDate": "17/04/2026",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 19,
@@ -30670,7 +30739,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "23/04/2026"
+        "latestDate": "23/04/2026",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 20,
@@ -30976,14 +31046,23 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "29/04/2026"
+        "latestDate": "29/04/2026",
+        "runs_detail": []
       },
       "DA 04-CV": {
-        "rows": 21,
+        "rows": 20,
         "metrics": {
           "% Humedad Entrada": {
             "valor": 22.0,
             "hist": [
+              23.0,
+              22.0,
+              22.0,
+              23.0,
+              23.0,
+              23.0,
+              22.0,
+              22.0,
               23.0,
               22.0,
               22.0
@@ -30991,29 +31070,53 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "labels": [
               "2/05/2026",
               "2/05/2026",
-              "2/05/2026"
+              "2/05/2026",
+              "4/05/2026",
+              "4/05/2026",
+              "5/05/2026",
+              "5/05/2026",
+              "5/05/2026",
+              "6/04/2026",
+              "6/04/2026",
+              "6/04/2026"
             ],
             "min": 22.0,
             "max": 23.0,
-            "avg": 22.3333,
-            "sum": 67.0
+            "avg": 22.4545,
+            "sum": 247.0
           },
           "% Humedad Salida": {
             "valor": 14.0,
             "hist": [
               14.0,
               14.0,
+              14.0,
+              14.0,
+              14.0,
+              14.0,
+              13.0,
+              14.0,
+              14.0,
+              13.0,
               14.0
             ],
             "labels": [
               "2/05/2026",
               "2/05/2026",
-              "2/05/2026"
+              "2/05/2026",
+              "4/05/2026",
+              "4/05/2026",
+              "5/05/2026",
+              "5/05/2026",
+              "5/05/2026",
+              "6/04/2026",
+              "6/04/2026",
+              "6/04/2026"
             ],
-            "min": 14.0,
+            "min": 13.0,
             "max": 14.0,
-            "avg": 14.0,
-            "sum": 42.0
+            "avg": 13.8182,
+            "sum": 152.0
           },
           "Total Kilos Secado": {
             "valor": 55920.0,
@@ -31050,6 +31153,32 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 9320.0,
             "sum": 111840.0
           },
+          "Large %H Entrada": {
+            "valor": 23.0,
+            "hist": [
+              23.0
+            ],
+            "labels": [
+              "6/04/2026"
+            ],
+            "min": 23.0,
+            "max": 23.0,
+            "avg": 23.0,
+            "sum": 23.0
+          },
+          "Large %H Salida": {
+            "valor": 14.0,
+            "hist": [
+              14.0
+            ],
+            "labels": [
+              "6/04/2026"
+            ],
+            "min": 14.0,
+            "max": 14.0,
+            "avg": 14.0,
+            "sum": 14.0
+          },
           "Large Kilos": {
             "valor": 2160.0,
             "hist": [
@@ -31068,28 +31197,36 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Medium %H Entrada": {
             "valor": 23.0,
             "hist": [
+              23.0,
+              23.0,
               23.0
             ],
             "labels": [
-              "2/05/2026"
+              "2/05/2026",
+              "4/05/2026",
+              "5/05/2026"
             ],
             "min": 23.0,
             "max": 23.0,
             "avg": 23.0,
-            "sum": 23.0
+            "sum": 69.0
           },
           "Medium %H Salida": {
             "valor": 14.0,
             "hist": [
+              14.0,
+              14.0,
               14.0
             ],
             "labels": [
-              "2/05/2026"
+              "2/05/2026",
+              "4/05/2026",
+              "5/05/2026"
             ],
             "min": 14.0,
             "max": 14.0,
             "avg": 14.0,
-            "sum": 14.0
+            "sum": 42.0
           },
           "Medium Kilos": {
             "valor": 17700.0,
@@ -31113,28 +31250,36 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Mezclada %H Entrada": {
             "valor": 22.0,
             "hist": [
+              22.0,
+              23.0,
               22.0
             ],
             "labels": [
-              "2/05/2026"
+              "2/05/2026",
+              "4/05/2026",
+              "5/05/2026"
             ],
             "min": 22.0,
-            "max": 22.0,
-            "avg": 22.0,
-            "sum": 22.0
+            "max": 23.0,
+            "avg": 22.3333,
+            "sum": 67.0
           },
           "Mezclada %H Salida": {
-            "valor": 14.0,
+            "valor": 13.0,
             "hist": [
-              14.0
+              14.0,
+              14.0,
+              13.0
             ],
             "labels": [
-              "2/05/2026"
+              "2/05/2026",
+              "4/05/2026",
+              "5/05/2026"
             ],
-            "min": 14.0,
+            "min": 13.0,
             "max": 14.0,
-            "avg": 14.0,
-            "sum": 14.0
+            "avg": 13.6667,
+            "sum": 41.0
           },
           "Mezclada Kilos": {
             "valor": 18000.0,
@@ -31158,28 +31303,36 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Midget %H Entrada": {
             "valor": 22.0,
             "hist": [
+              22.0,
+              22.0,
               22.0
             ],
             "labels": [
-              "2/05/2026"
+              "2/05/2026",
+              "5/05/2026",
+              "6/04/2026"
             ],
             "min": 22.0,
             "max": 22.0,
             "avg": 22.0,
-            "sum": 22.0
+            "sum": 66.0
           },
           "Midget %H Salida": {
             "valor": 14.0,
             "hist": [
+              14.0,
+              14.0,
               14.0
             ],
             "labels": [
-              "2/05/2026"
+              "2/05/2026",
+              "5/05/2026",
+              "6/04/2026"
             ],
             "min": 14.0,
             "max": 14.0,
             "avg": 14.0,
-            "sum": 14.0
+            "sum": 42.0
           },
           "Midget Kilos": {
             "valor": 15480.0,
@@ -31199,6 +31352,32 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "max": 15480.0,
             "avg": 7740.0,
             "sum": 30960.0
+          },
+          "Tiny %H Entrada": {
+            "valor": 22.0,
+            "hist": [
+              22.0
+            ],
+            "labels": [
+              "6/04/2026"
+            ],
+            "min": 22.0,
+            "max": 22.0,
+            "avg": 22.0,
+            "sum": 22.0
+          },
+          "Tiny %H Salida": {
+            "valor": 13.0,
+            "hist": [
+              13.0
+            ],
+            "labels": [
+              "6/04/2026"
+            ],
+            "min": 13.0,
+            "max": 13.0,
+            "avg": 13.0,
+            "sum": 13.0
           },
           "Tiny Kilos": {
             "valor": 2580.0,
@@ -31280,12 +31459,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 0
           }
         },
-        "latestDate": "6/04/2026"
+        "latestDate": "6/04/2026",
+        "runs_detail": []
       }
     },
     "metrics": {
       "% Humedad Entrada": {
-        "valor": 22.3333,
+        "valor": 22.4545,
         "hist": [
           22.1111,
           27.0,
@@ -31304,7 +31484,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           22.3333,
           21.3333,
           22.3333,
-          22.3333
+          22.4545
         ],
         "labels": [
           "RG 01-CV",
@@ -31328,10 +31508,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 21.3333,
         "max": 27.0,
-        "avg": 23.2821
+        "avg": 23.2888
       },
       "% Humedad Salida": {
-        "valor": 14.0,
+        "valor": 13.8182,
         "hist": [
           15.5556,
           16.5,
@@ -31350,7 +31530,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           14.3333,
           13.0,
           14.3333,
-          14.0
+          13.8182
         ],
         "labels": [
           "RG 01-CV",
@@ -31374,7 +31554,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 13.0,
         "max": 17.5,
-        "avg": 14.7975
+        "avg": 14.7874
       },
       "Total Kilos Secado": {
         "valor": 9320.0,
@@ -31423,40 +31603,44 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 9912.3098
       },
       "Large %H Entrada": {
-        "valor": 24.0,
+        "valor": 23.0,
         "hist": [
           22.0,
           26.0,
           23.5,
-          24.0
+          24.0,
+          23.0
         ],
         "labels": [
           "RG 01-CV",
           "RG 02-CV",
           "BSI 01-26",
-          "AA 01-26"
+          "AA 01-26",
+          "DA 04-CV"
         ],
         "min": 22.0,
         "max": 26.0,
-        "avg": 23.875
+        "avg": 23.7
       },
       "Large %H Salida": {
-        "valor": 16.0,
+        "valor": 14.0,
         "hist": [
           17.0,
           16.0,
           15.5,
-          16.0
+          16.0,
+          14.0
         ],
         "labels": [
           "RG 01-CV",
           "RG 02-CV",
           "BSI 01-26",
-          "AA 01-26"
+          "AA 01-26",
+          "DA 04-CV"
         ],
-        "min": 15.5,
+        "min": 14.0,
         "max": 17.0,
-        "avg": 16.125
+        "avg": 15.7
       },
       "Large Kilos": {
         "valor": 2160.0,
@@ -31633,7 +31817,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 7332.4444
       },
       "Mezclada %H Entrada": {
-        "valor": 22.0,
+        "valor": 22.3333,
         "hist": [
           21.75,
           24.5,
@@ -31650,7 +31834,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           22.0,
           22.0,
           22.0,
-          22.0
+          22.3333
         ],
         "labels": [
           "RG 01-CV",
@@ -31672,10 +31856,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 21.75,
         "max": 25.0,
-        "avg": 22.974
+        "avg": 22.9948
       },
       "Mezclada %H Salida": {
-        "valor": 14.0,
+        "valor": 13.6667,
         "hist": [
           15.0,
           16.25,
@@ -31692,7 +31876,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           14.0,
           14.0,
           14.0,
-          14.0
+          13.6667
         ],
         "labels": [
           "RG 01-CV",
@@ -31712,9 +31896,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 03-CV",
           "DA 04-CV"
         ],
-        "min": 14.0,
+        "min": 13.6667,
         "max": 17.0,
-        "avg": 14.6615
+        "avg": 14.6406
       },
       "Mezclada Kilos": {
         "valor": 9000.0,
@@ -31881,44 +32065,48 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 7985.6667
       },
       "Tiny %H Entrada": {
-        "valor": 20.0,
+        "valor": 22.0,
         "hist": [
           23.0,
           24.0,
           24.0,
           20.0,
-          20.0
+          20.0,
+          22.0
         ],
         "labels": [
           "RG 01-CV",
           "BSI 01-26",
           "AA 01-26",
           "BSI 03-26",
-          "RG 05-CV"
+          "RG 05-CV",
+          "DA 04-CV"
         ],
         "min": 20.0,
         "max": 24.0,
-        "avg": 22.2
+        "avg": 22.1667
       },
       "Tiny %H Salida": {
-        "valor": 12.0,
+        "valor": 13.0,
         "hist": [
           14.0,
           18.0,
           16.0,
           12.0,
-          12.0
+          12.0,
+          13.0
         ],
         "labels": [
           "RG 01-CV",
           "BSI 01-26",
           "AA 01-26",
           "BSI 03-26",
-          "RG 05-CV"
+          "RG 05-CV",
+          "DA 04-CV"
         ],
         "min": 12.0,
         "max": 18.0,
-        "avg": 14.4
+        "avg": 14.1667
       },
       "Tiny Kilos": {
         "valor": 2580.0,
@@ -32874,7 +33062,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 7016.3333
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 65,
@@ -33554,7 +33743,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 6497.3333
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 65,
@@ -34236,7 +34426,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 6245.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 65,
@@ -34916,7 +35107,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 7853.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 65,
@@ -35596,7 +35788,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 7353.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 63,
@@ -36278,7 +36471,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 6892.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 65,
@@ -36958,7 +37152,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 7485.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 63,
@@ -37658,7 +37853,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2506.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 68,
@@ -38350,7 +38546,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 8012.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 66,
@@ -39038,7 +39235,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 8032.3333
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 63,
@@ -39738,7 +39936,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 5048.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 67,
@@ -40460,7 +40659,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 8776.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 66,
@@ -41146,7 +41346,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 8121.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 67,
@@ -41868,7 +42069,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 7597.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 63,
@@ -42568,7 +42770,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 6085.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 66,
@@ -43256,7 +43459,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 8189.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 63,
@@ -43956,7 +44160,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 6029.4
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 04-CV": {
         "rows": 67,
@@ -44676,7 +44881,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 6921.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -46294,7 +46500,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 24505.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 18,
@@ -46824,7 +47031,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 20452.8462
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 18,
@@ -47414,7 +47622,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 23284.6923
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 16,
@@ -47932,7 +48141,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 24163.3846
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 18,
@@ -48450,7 +48660,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 21458.4615
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 17,
@@ -48988,7 +49199,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 20638.6429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 15,
@@ -49522,7 +49734,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 20988.1538
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 17,
@@ -50002,7 +50215,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 16183.0714
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 16,
@@ -50566,7 +50780,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 18898.8462
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 15,
@@ -51140,7 +51355,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 22579.8462
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 17,
@@ -51580,7 +51796,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 24018.6364
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 20,
@@ -52082,7 +52299,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 21830.0769
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 15,
@@ -52614,7 +52832,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 19968.5385
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 21,
@@ -53206,7 +53425,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 18492.9231
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 19,
@@ -53710,7 +53930,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 21506.3077
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 17,
@@ -54214,7 +54435,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 22231.9231
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 17,
@@ -54774,7 +54996,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 25081.8462
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 04-CV": {
         "rows": 18,
@@ -55436,7 +55659,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 24033.4615
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -56645,7 +56869,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 5.7
           }
         },
-        "latestDate": "14/1/2026"
+        "latestDate": "14/1/2026",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 115,
@@ -56664,7 +56889,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 3.5
           }
         },
-        "latestDate": "29/1/2026"
+        "latestDate": "29/1/2026",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 114,
@@ -56683,7 +56909,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 7.0
           }
         },
-        "latestDate": "13/2/2026"
+        "latestDate": "13/2/2026",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 115,
@@ -56702,7 +56929,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 5.1
           }
         },
-        "latestDate": "27/2/2026"
+        "latestDate": "27/2/2026",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 115,
@@ -56721,22 +56949,26 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 3.5
           }
         },
-        "latestDate": "11/3/2026"
+        "latestDate": "11/3/2026",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 114,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 115,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 114,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 123,
@@ -56755,17 +56987,20 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 3.5
           }
         },
-        "latestDate": "11/4/2026"
+        "latestDate": "11/4/2026",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 115,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 76,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 115,
@@ -56784,12 +57019,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 3.5
           }
         },
-        "latestDate": "29/4/2026"
+        "latestDate": "29/4/2026",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 115,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 115,
@@ -56808,22 +57045,26 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 3.5
           }
         },
-        "latestDate": "12/5/2026"
+        "latestDate": "12/5/2026",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 114,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 115,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 114,
         "metrics": {},
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 04-CV": {
         "rows": 115,
@@ -56842,7 +57083,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 3.5
           }
         },
-        "latestDate": "17/6/2026"
+        "latestDate": "17/6/2026",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -56958,3351 +57200,1807 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "rows": 130,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 56.0,
+            "valor": 66.8112,
             "hist": [
-              47.0,
-              53.0,
-              57.0,
-              62.0,
-              68.0,
-              71.0,
-              75.0,
-              76.0,
-              78.0,
-              76.0,
-              75.0,
-              70.0,
-              68.0,
-              64.0,
-              63.0,
-              60.0,
-              59.0,
-              45.0,
-              49.0,
-              53.0,
-              57.0,
-              61.0,
-              66.0,
-              70.0,
-              73.0,
-              76.0,
-              76.0,
-              75.0,
-              77.0,
-              74.0,
-              71.0,
-              68.0,
-              66.0,
-              63.0,
-              60.0,
-              49.0,
-              54.0,
-              58.0,
-              61.0,
-              65.0,
-              71.0,
-              74.0,
-              77.0,
-              78.0,
-              78.0,
-              79.0,
-              80.0,
-              79.0,
-              78.0,
-              80.0,
-              72.0,
-              67.0,
-              42.0,
-              47.0,
-              53.0,
-              58.0,
-              63.0,
-              68.0,
-              72.0,
-              75.0,
-              76.0,
-              77.0,
-              76.0,
-              76.0,
-              75.0,
-              72.0,
-              68.0,
-              66.0,
-              61.0,
-              58.0,
-              56.0
+              66.8112
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "18:00",
-              "19:10",
-              "20:00",
-              "21:00",
-              "22:05",
-              "23:10",
-              "0:00",
-              "1:00",
-              "2:05",
-              "3:10",
-              "4:00",
-              "5:00",
-              "6:15",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00",
-              "12:00:00"
+              "Proceso"
             ],
-            "min": 42.0,
-            "max": 80.0,
-            "avg": 66.7746,
-            "sum": 4741.0
+            "min": 66.8112,
+            "max": 66.8112,
+            "avg": 66.8112,
+            "sum": 66.8112
           },
           "% Humedad Final": {
-            "valor": 3.1,
+            "valor": 3.35,
             "hist": [
-              18.6,
-              5.1,
-              4.8,
-              4.5,
-              3.9,
-              19.5,
-              4.2,
-              3.8,
-              3.5,
-              3.3,
-              15.8,
-              3.9,
-              3.6,
-              3.4,
-              4.8,
-              4.4,
-              3.8,
-              3.1
+              3.35
             ],
             "labels": [
-              "18:00",
-              "5:00",
-              "7:00",
-              "9:00",
-              "10:00",
-              "17:00",
-              "6:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "18:00",
-              "6:15",
-              "8:00",
-              "10:00",
-              "6:00:00",
-              "8:00:00",
-              "10:00:00",
-              "12:00:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 19.5,
-            "avg": 6.3333,
-            "sum": 114.0
+            "min": 3.35,
+            "max": 3.35,
+            "avg": 3.35,
+            "sum": 3.35
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "16/01/2026"
+        "latestDate": "16/01/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.0,
+            "hum_final": 3.9,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 67.0,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 65.56,
+            "hum_final": 3.3,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 66.16,
+            "hum_final": 3.5,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 80.0,
+            "temp_avg": 70.59,
+            "hum_final": 3.4,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 80.0,
+            "temp_avg": 69.24,
+            "hum_final": 3.3,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 65.21,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.26,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "RG 02-CV": {
         "rows": 117,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 60.0,
+            "valor": 64.1579,
             "hist": [
-              36.0,
-              39.0,
-              43.0,
-              48.0,
-              55.0,
-              59.0,
-              62.0,
-              68.0,
-              72.0,
-              75.0,
-              76.0,
-              78.0,
-              76.0,
-              75.0,
-              72.0,
-              68.0,
-              63.0,
-              66.0,
-              60.0,
-              45.0,
-              46.0,
-              52.0,
-              56.0,
-              58.0,
-              64.0,
-              68.0,
-              72.0,
-              75.0,
-              75.0,
-              77.0,
-              78.0,
-              76.0,
-              75.0,
-              73.0,
-              70.0,
-              65.0,
-              62.0,
-              60.0,
-              36.0,
-              39.0,
-              43.0,
-              48.0,
-              55.0,
-              59.0,
-              62.0,
-              68.0,
-              72.0,
-              75.0,
-              76.0,
-              78.0,
-              76.0,
-              75.0,
-              72.0,
-              68.0,
-              63.0,
-              66.0,
-              60.0
+              64.1579
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00"
+              "Proceso"
             ],
-            "min": 36.0,
-            "max": 78.0,
-            "avg": 63.6667,
-            "sum": 3629.0
+            "min": 64.1579,
+            "max": 64.1579,
+            "avg": 64.1579,
+            "sum": 64.1579
           },
           "% Humedad Final": {
-            "valor": 3.8,
+            "valor": 3.3,
             "hist": [
-              16.3,
-              6.3,
-              5.2,
-              4.2,
-              3.2,
-              3.1,
-              14.8,
-              4.5,
-              3.6,
-              3.1,
-              18.8,
-              6.3,
-              5.5,
-              4.6,
-              4.2,
-              3.8
+              3.3
             ],
             "labels": [
-              "18:00",
-              "4:00",
-              "8:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "7:00",
-              "10:00",
-              "12:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "11:00",
-              "12:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 18.8,
-            "avg": 6.7188,
-            "sum": 107.5
+            "min": 3.3,
+            "max": 3.3,
+            "avg": 3.3,
+            "sum": 3.3
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "30/01/2026"
+        "latestDate": "30/01/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 62.68,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.26,
+            "hum_final": 3.3,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.63,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.16,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 62.68,
+            "hum_final": 3.8,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 62.53,
+            "hum_final": 3.5,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "BSI 01-26": {
         "rows": 135,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 58.0,
+            "valor": 65.7424,
             "hist": [
-              47.0,
-              53.0,
-              57.0,
-              62.0,
-              68.0,
-              71.0,
-              75.0,
-              75.0,
-              76.0,
-              78.0,
-              76.0,
-              75.0,
-              70.0,
-              68.0,
-              64.0,
-              63.0,
-              60.0,
-              59.0,
-              57.0,
-              42.0,
-              47.0,
-              49.0,
-              51.0,
-              58.0,
-              60.0,
-              64.0,
-              68.0,
-              70.0,
-              75.0,
-              77.0,
-              78.0,
-              76.0,
-              74.0,
-              75.0,
-              75.0,
-              67.0,
-              63.0,
-              44.0,
-              52.0,
-              51.0,
-              58.0,
-              60.0,
-              64.0,
-              67.0,
-              70.0,
-              73.0,
-              75.0,
-              77.0,
-              76.0,
-              77.0,
-              76.0,
-              73.0,
-              71.0,
-              68.0,
-              65.0,
-              63.0,
-              49.0,
-              55.0,
-              58.0,
-              60.0,
-              64.0,
-              68.0,
-              70.0,
-              73.0,
-              75.0,
-              77.0,
-              76.0,
-              77.0,
-              75.0,
-              73.0,
-              71.0,
-              68.0,
-              65.0,
-              62.0,
-              58.0
+              65.7424
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00"
+              "Proceso"
             ],
-            "min": 42.0,
-            "max": 78.0,
-            "avg": 66.0933,
-            "sum": 4957.0
+            "min": 65.7424,
+            "max": 65.7424,
+            "avg": 65.7424,
+            "sum": 65.7424
           },
           "% Humedad Final": {
-            "valor": 3.3,
+            "valor": 3.1571,
             "hist": [
-              15.6,
-              4.9,
-              4.2,
-              3.7,
-              3.3,
-              18.5,
-              4.3,
-              3.5,
-              3.2,
-              16.5,
-              3.8,
-              3.5,
-              3.2,
-              3.0,
-              16.1,
-              3.9,
-              3.5,
-              3.3
+              3.1571
             ],
             "labels": [
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "12:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "11:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "12:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00"
+              "Proceso"
             ],
-            "min": 3.0,
-            "max": 18.5,
-            "avg": 6.5556,
-            "sum": 118.0
+            "min": 3.1571,
+            "max": 3.1571,
+            "avg": 3.1571,
+            "sum": 3.1571
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "14/02/2026"
+        "latestDate": "14/02/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.0,
+            "hum_final": 3.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.42,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.94,
+            "hum_final": 3.2,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.89,
+            "hum_final": 3.0,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 66.32,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 64.53,
+            "hum_final": 3.1,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 67.05,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "DA 01-CV": {
         "rows": 128,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 61.0,
+            "valor": 64.4309,
             "hist": [
-              36.0,
-              39.0,
-              43.0,
-              48.0,
-              55.0,
-              59.0,
-              62.0,
-              68.0,
-              72.0,
-              75.0,
-              76.0,
-              78.0,
-              76.0,
-              75.0,
-              72.0,
-              68.0,
-              63.0,
-              66.0,
-              60.0,
-              56.0,
-              41.0,
-              46.0,
-              51.0,
-              55.0,
-              59.0,
-              64.0,
-              69.0,
-              72.0,
-              76.0,
-              77.0,
-              78.0,
-              76.0,
-              75.0,
-              73.0,
-              69.0,
-              63.0,
-              59.0,
-              39.0,
-              43.0,
-              48.0,
-              52.0,
-              57.0,
-              63.0,
-              71.0,
-              75.0,
-              76.0,
-              76.0,
-              75.0,
-              74.0,
-              70.0,
-              67.0,
-              63.0,
-              61.0,
-              58.0,
-              53.0,
-              59.0,
-              62.0,
-              65.0,
-              71.0,
-              74.0,
-              76.0,
-              75.0,
-              75.0,
-              73.0,
-              72.0,
-              70.0,
-              68.0,
-              64.0,
-              61.0
+              64.4309
             ],
             "labels": [
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00"
+              "Proceso"
             ],
-            "min": 36.0,
-            "max": 78.0,
-            "avg": 64.2899,
-            "sum": 4436.0
+            "min": 64.4309,
+            "max": 64.4309,
+            "avg": 64.4309,
+            "sum": 64.4309
           },
           "% Humedad Final": {
-            "valor": 3.0,
+            "valor": 3.1714,
             "hist": [
-              20.7,
-              6.3,
-              4.2,
-              3.1,
-              13.9,
-              4.2,
-              3.1,
-              16.0,
-              4.8,
-              4.2,
-              3.7,
-              3.5,
-              13.0,
-              3.5,
-              3.0
+              3.1714
             ],
             "labels": [
-              "17:00",
-              "5:00",
-              "8:00",
-              "12:00",
-              "17:00",
-              "5:00",
-              "9:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "11:00",
-              "19:00",
-              "6:00",
-              "9:00"
+              "Proceso"
             ],
-            "min": 3.0,
-            "max": 20.7,
-            "avg": 7.1467,
-            "sum": 107.2
+            "min": 3.1714,
+            "max": 3.1714,
+            "avg": 3.1714,
+            "sum": 3.1714
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "27/02/2026"
+        "latestDate": "27/02/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 62.35,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 64.11,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.88,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.41,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 62.82,
+            "hum_final": 3.5,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 63.44,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 67.87,
+            "hum_final": 3.0,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "AA 01-26": {
         "rows": 108,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 59.0,
+            "valor": 65.5333,
             "hist": [
-              42.0,
-              47.0,
-              53.0,
-              58.0,
-              70.0,
-              70.0,
-              76.0,
-              76.0,
-              76.0,
-              67.0,
-              63.0,
-              60.0,
-              55.0,
-              50.0,
-              50.0,
-              49.0,
-              40.0,
-              47.0,
-              53.0,
-              68.0,
-              70.0,
-              76.0,
-              76.0,
-              76.0,
-              75.0,
-              76.0,
-              75.0,
-              78.0,
-              76.0,
-              74.0,
-              71.0,
-              67.0,
-              64.0,
-              61.0,
-              47.0,
-              51.0,
-              55.0,
-              58.0,
-              63.0,
-              68.0,
-              72.0,
-              75.0,
-              76.0,
-              76.0,
-              77.0,
-              78.0,
-              75.0,
-              73.0,
-              69.0,
-              67.0,
-              65.0,
-              62.0,
-              59.0
+              65.5333
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00"
+              "Proceso"
             ],
-            "min": 40.0,
-            "max": 78.0,
-            "avg": 65.1132,
-            "sum": 3451.0
+            "min": 65.5333,
+            "max": 65.5333,
+            "avg": 65.5333,
+            "sum": 65.5333
           },
           "% Humedad Final": {
-            "valor": 3.1,
+            "valor": 3.2333,
             "hist": [
-              15.0,
-              3.5,
-              16.0,
-              3.8,
-              3.3,
-              15.0,
-              3.8,
-              3.1
+              3.2333
             ],
             "labels": [
-              "18:00",
-              "7:00",
-              "18:00",
-              "6:00",
-              "9:00",
-              "18:00",
-              "8:00",
-              "12:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 16.0,
-            "avg": 7.9375,
-            "sum": 63.5
+            "min": 3.2333,
+            "max": 3.2333,
+            "avg": 3.2333,
+            "sum": 3.2333
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "11/03/2026"
+        "latestDate": "11/03/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 60.12,
+            "hum_final": 3.5,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 63.41,
+            "hum_final": 3.2,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.94,
+            "hum_final": 3.3,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 68.06,
+            "hum_final": 3.3,
+            "consec_75c": 7,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.63,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "AA 02-26": {
         "rows": 131,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 62.0,
+            "valor": 65.4286,
             "hist": [
-              41.0,
-              45.0,
-              53.0,
-              58.0,
-              62.0,
-              65.0,
-              65.0,
-              68.0,
-              71.0,
-              74.0,
-              76.0,
-              77.0,
-              78.0,
-              77.0,
-              74.0,
-              72.0,
-              68.0,
-              65.0,
-              62.0,
-              36.0,
-              39.0,
-              43.0,
-              48.0,
-              55.0,
-              59.0,
-              68.0,
-              72.0,
-              75.0,
-              76.0,
-              78.0,
-              76.0,
-              75.0,
-              72.0,
-              68.0,
-              63.0,
-              66.0,
-              60.0,
-              47.0,
-              55.0,
-              58.0,
-              62.0,
-              70.0,
-              72.0,
-              75.0,
-              75.0,
-              78.0,
-              74.0,
-              76.0,
-              79.0,
-              77.0,
-              78.0,
-              76.0,
-              77.0,
-              68.0,
-              62.0
+              65.4286
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00"
+              "Proceso"
             ],
-            "min": 36.0,
-            "max": 79.0,
-            "avg": 66.1636,
-            "sum": 3639.0
+            "min": 65.4286,
+            "max": 65.4286,
+            "avg": 65.4286,
+            "sum": 65.4286
           },
           "% Humedad Final": {
-            "valor": 3.1,
+            "valor": 3.25,
             "hist": [
-              15.5,
-              4.8,
-              4.2,
-              3.7,
-              3.3,
-              18.0,
-              5.2,
-              3.7,
-              3.1,
-              16.7,
-              4.9,
-              3.8,
-              3.1
+              3.25
             ],
             "labels": [
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "12:00",
-              "18:00",
-              "6:00",
-              "9:00",
-              "12:00",
-              "18:00",
-              "8:00",
-              "10:00",
-              "12:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 18.0,
-            "avg": 6.9231,
-            "sum": 90.0
+            "min": 3.25,
+            "max": 3.25,
+            "avg": 3.25,
+            "sum": 3.25
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "18/03/2026"
+        "latestDate": "18/03/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.84,
+            "hum_final": 3.3,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.58,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 62.72,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 62.32,
+            "hum_final": 3.5,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 79.0,
+            "temp_avg": 69.94,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 66.26,
+            "hum_final": 3.2,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "RG 03-CV": {
         "rows": 128,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 61.0,
+            "valor": 65.3629,
             "hist": [
-              38.0,
-              41.0,
-              49.0,
-              54.0,
-              59.0,
-              62.0,
-              67.0,
-              68.0,
-              72.0,
-              76.0,
-              76.0,
-              78.0,
-              77.0,
-              75.0,
-              71.0,
-              68.0,
-              64.0,
-              62.0,
-              61.0,
-              60.0,
-              41.0,
-              46.0,
-              51.0,
-              55.0,
-              59.0,
-              64.0,
-              69.0,
-              72.0,
-              76.0,
-              77.0,
-              78.0,
-              76.0,
-              75.0,
-              73.0,
-              69.0,
-              63.0,
-              59.0,
-              39.0,
-              43.0,
-              48.0,
-              52.0,
-              57.0,
-              63.0,
-              71.0,
-              75.0,
-              76.0,
-              76.0,
-              75.0,
-              74.0,
-              70.0,
-              67.0,
-              63.0,
-              61.0,
-              58.0,
-              53.0,
-              59.0,
-              62.0,
-              65.0,
-              71.0,
-              74.0,
-              76.0,
-              75.0,
-              75.0,
-              73.0,
-              72.0,
-              70.0,
-              68.0,
-              64.0,
-              61.0
+              65.3629
             ],
             "labels": [
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00"
+              "Proceso"
             ],
-            "min": 38.0,
-            "max": 78.0,
-            "avg": 64.7391,
-            "sum": 4467.0
+            "min": 65.3629,
+            "max": 65.3629,
+            "avg": 65.3629,
+            "sum": 65.3629
           },
           "% Humedad Final": {
-            "valor": 0.13,
+            "valor": 2.8471,
             "hist": [
-              15.4,
-              5.2,
-              4.9,
-              3.6,
-              3.5,
-              3.1,
-              20.0,
-              4.8,
-              4.2,
-              3.7,
-              3.5,
-              0.13
+              2.8471
             ],
             "labels": [
-              "17:00",
-              "6:00",
-              "8:00",
-              "12:00",
-              "5:00",
-              "9:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "11:00",
-              "19:00"
+              "Proceso"
             ],
-            "min": 0.13,
-            "max": 20.0,
-            "avg": 6.0025,
-            "sum": 72.03
+            "min": 2.8471,
+            "max": 2.8471,
+            "avg": 2.8471,
+            "sum": 2.8471
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "27/03/2026"
+        "latestDate": "27/03/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 63.9,
+            "hum_final": 3.6,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.0,
+            "hum_final": 3.5,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.88,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.41,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 62.82,
+            "hum_final": 3.5,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 65.05,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 67.87,
+            "hum_final": 0.13,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "RG 04-CV": {
         "rows": 116,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 57.0,
+            "valor": 66.0538,
             "hist": [
-              44.0,
-              48.0,
-              52.0,
-              58.0,
-              62.0,
-              65.0,
-              72.0,
-              74.0,
-              75.0,
-              77.0,
-              76.0,
-              77.0,
-              76.0,
-              74.0,
-              72.0,
-              68.0,
-              64.0,
-              60.0,
-              48.0,
-              55.0,
-              59.0,
-              63.0,
-              64.0,
-              66.0,
-              72.0,
-              76.0,
-              77.0,
-              77.0,
-              76.0,
-              75.0,
-              72.0,
-              68.0,
-              64.0,
-              60.0,
-              59.0,
-              58.0,
-              57.0,
-              43.0,
-              51.0,
-              56.0,
-              61.0,
-              64.0,
-              66.0,
-              72.0,
-              75.0,
-              77.0,
-              78.0,
-              76.0,
-              75.0,
-              71.0,
-              69.0,
-              64.0,
-              60.0,
-              58.0,
-              57.0
+              66.0538
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 43.0,
-            "max": 78.0,
-            "avg": 65.6909,
-            "sum": 3613.0
+            "min": 66.0538,
+            "max": 66.0538,
+            "avg": 66.0538,
+            "sum": 66.0538
           },
           "% Humedad Final": {
-            "valor": 3.2,
+            "valor": 3.32,
             "hist": [
-              21.6,
-              4.8,
-              4.2,
-              3.7,
-              3.3,
-              18.9,
-              4.6,
-              4.4,
-              3.8,
-              3.3,
-              18.8,
-              4.2,
-              3.8,
-              3.2
+              3.32
             ],
             "labels": [
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "12:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "12:00",
-              "18:00",
-              "6:00:00",
-              "8:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 3.2,
-            "max": 21.6,
-            "avg": 7.3286,
-            "sum": 102.6
+            "min": 3.32,
+            "max": 3.32,
+            "avg": 3.32,
+            "sum": 3.32
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "6/04/2026"
+        "latestDate": "6/04/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 66.33,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.05,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 65.58,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.11,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.17,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "FV 01-CV": {
         "rows": 132,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 62.0,
+            "valor": 66.0541,
             "hist": [
-              44.0,
-              41.0,
-              53.0,
-              56.0,
-              61.0,
-              70.0,
-              73.0,
-              74.0,
-              76.0,
-              77.0,
-              78.0,
-              77.0,
-              76.0,
-              74.0,
-              73.0,
-              70.0,
-              67.0,
-              64.0,
-              40.0,
-              47.0,
-              53.0,
-              58.0,
-              66.0,
-              69.0,
-              72.0,
-              75.0,
-              76.0,
-              77.0,
-              78.0,
-              78.0,
-              76.0,
-              74.0,
-              71.0,
-              67.0,
-              64.0,
-              61.0,
-              47.0,
-              51.0,
-              55.0,
-              58.0,
-              63.0,
-              68.0,
-              72.0,
-              75.0,
-              77.0,
-              78.0,
-              77.0,
-              78.0,
-              76.0,
-              74.0,
-              69.0,
-              67.0,
-              65.0,
-              62.0,
-              59.0,
-              40.0,
-              45.0,
-              52.0,
-              57.0,
-              62.0,
-              67.0,
-              72.0,
-              78.0,
-              77.0,
-              77.0,
-              76.0,
-              77.0,
-              74.0,
-              75.0,
-              72.0,
-              68.0,
-              64.0,
-              62.0
+              66.0541
             ],
             "labels": [
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 40.0,
-            "max": 78.0,
-            "avg": 66.7397,
-            "sum": 4872.0
+            "min": 66.0541,
+            "max": 66.0541,
+            "avg": 66.0541,
+            "sum": 66.0541
           },
           "% Humedad Final": {
-            "valor": 21.6,
+            "valor": 7.55,
             "hist": [
-              18.8,
-              5.2,
-              4.7,
-              3.1,
-              18.0,
-              3.8,
-              3.4,
-              3.2,
-              25.0,
-              4.1,
-              3.8,
-              3.4,
-              3.2,
-              3.1,
-              21.6
+              7.55
             ],
             "labels": [
-              "19:00",
-              "7:00",
-              "9:00",
-              "12:00",
-              "18:00",
-              "8:00",
-              "10:00",
-              "11:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 25.0,
-            "avg": 8.2933,
-            "sum": 124.4
+            "min": 7.55,
+            "max": 7.55,
+            "avg": 7.55,
+            "sum": 7.55
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "11/04/2026"
+        "latestDate": "11/04/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.89,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.89,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.78,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 64.79,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.89,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": 21.6,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 64.53,
+            "hum_final": 20.0,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "DA 02-CV": {
         "rows": 143,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 62.0,
+            "valor": 67.7143,
             "hist": [
-              44.0,
-              60.0,
-              64.0,
-              69.0,
-              71.0,
-              73.0,
-              75.0,
-              74.0,
-              73.0,
-              76.0,
-              72.0,
-              75.0,
-              75.0,
-              76.0,
-              72.0,
-              70.0,
-              65.0,
-              61.0,
-              52.0,
-              55.0,
-              63.0,
-              69.0,
-              73.0,
-              76.0,
-              76.0,
-              75.0,
-              73.0,
-              77.0,
-              79.0,
-              74.0,
-              75.0,
-              71.0,
-              63.0,
-              45.0,
-              57.0,
-              61.0,
-              67.0,
-              74.0,
-              73.0,
-              79.0,
-              77.0,
-              78.0,
-              75.0,
-              77.0,
-              75.0,
-              74.0,
-              75.0,
-              72.0,
-              63.0,
-              40.0,
-              45.0,
-              52.0,
-              57.0,
-              62.0,
-              67.0,
-              72.0,
-              78.0,
-              77.0,
-              77.0,
-              76.0,
-              77.0,
-              74.0,
-              75.0,
-              72.0,
-              68.0,
-              64.0,
-              62.0
+              67.7143
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 40.0,
-            "max": 79.0,
-            "avg": 68.8507,
-            "sum": 4613.0
+            "min": 67.7143,
+            "max": 67.7143,
+            "avg": 67.7143,
+            "sum": 67.7143
           },
           "% Humedad Final": {
-            "valor": 21.6,
+            "valor": 8.2286,
             "hist": [
-              25.0,
-              3.9,
-              3.5,
-              3.4,
-              21.6,
-              3.2,
-              3.1,
-              18.1,
-              3.9,
-              3.1,
-              21.6
+              8.2286
             ],
             "labels": [
-              "18:00",
-              "8:00",
-              "10:00",
-              "11:00",
-              "19:00",
-              "8:00",
-              "9:00",
-              "21:00",
-              "8:00",
-              "12:00",
-              "18:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 25.0,
-            "avg": 10.0364,
-            "sum": 110.4
+            "min": 8.2286,
+            "max": 8.2286,
+            "avg": 8.2286,
+            "sum": 8.2286
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "17/04/2026"
+        "latestDate": "17/04/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 69.17,
+            "hum_final": 3.4,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 67.67,
+            "hum_final": 3.2,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 79.0,
+            "temp_avg": 70.07,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.73,
+            "hum_final": 3.2,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 79.0,
+            "temp_avg": 70.12,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": 21.6,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 64.53,
+            "hum_final": 20.0,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "RE 01-CV": {
         "rows": 133,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 57.0,
+            "valor": 66.7283,
             "hist": [
-              44.0,
-              48.0,
-              52.0,
-              58.0,
-              62.0,
-              65.0,
-              68.0,
-              72.0,
-              74.0,
-              75.0,
-              77.0,
-              76.0,
-              77.0,
-              76.0,
-              74.0,
-              72.0,
-              68.0,
-              64.0,
-              48.0,
-              55.0,
-              59.0,
-              63.0,
-              64.0,
-              68.0,
-              73.0,
-              75.0,
-              77.0,
-              77.0,
-              78.0,
-              76.0,
-              74.0,
-              72.0,
-              70.0,
-              66.0,
-              63.0,
-              59.0,
-              56.0,
-              46.0,
-              53.0,
-              56.0,
-              61.0,
-              64.0,
-              68.0,
-              73.0,
-              75.0,
-              77.0,
-              78.0,
-              76.0,
-              75.0,
-              72.0,
-              69.0,
-              64.0,
-              60.0,
-              58.0,
-              57.0
+              66.7283
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 44.0,
-            "max": 78.0,
-            "avg": 66.4909,
-            "sum": 3657.0
+            "min": 66.7283,
+            "max": 66.7283,
+            "avg": 66.7283,
+            "sum": 66.7283
           },
           "% Humedad Final": {
             "valor": 3.4,
             "hist": [
-              21.6,
-              4.2,
-              3.8,
-              3.4,
-              18.9,
-              4.5,
-              3.7,
-              3.3,
-              20.0,
-              4.3,
-              3.7,
               3.4
             ],
             "labels": [
-              "18:00",
-              "7:00:00",
-              "9:00:00",
-              "11:00:00",
-              "18:00",
-              "7:00:00",
-              "10:00:00",
-              "12:00",
-              "18:00",
-              "6:00:00",
-              "9:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 3.3,
-            "max": 21.6,
-            "avg": 7.9,
-            "sum": 94.8
+            "min": 3.4,
+            "max": 3.4,
+            "avg": 3.4,
+            "sum": 3.4
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "25/04/2026"
+        "latestDate": "25/04/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 66.78,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.63,
+            "hum_final": 3.6,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.0,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.56,
+            "hum_final": 3.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.67,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "BSI 02-26": {
         "rows": 136,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 62.0,
+            "valor": 66.8682,
             "hist": [
-              35.0,
-              44.0,
-              55.0,
-              65.0,
-              70.0,
-              76.0,
-              76.0,
-              66.0,
-              70.0,
-              76.0,
-              76.0,
-              76.0,
-              74.0,
-              77.0,
-              75.0,
-              75.0,
-              73.0,
-              40.0,
-              47.0,
-              53.0,
-              58.0,
-              66.0,
-              69.0,
-              75.0,
-              76.0,
-              77.0,
-              77.0,
-              78.0,
-              76.0,
-              74.0,
-              71.0,
-              67.0,
-              64.0,
-              61.0,
-              45.0,
-              63.0,
-              70.0,
-              76.0,
-              76.0,
-              76.0,
-              66.0,
-              70.0,
-              76.0,
-              76.0,
-              75.0,
-              74.0,
-              77.0,
-              76.0,
-              73.0,
-              75.0,
-              74.0,
-              71.0,
-              69.0,
-              63.0,
-              53.0,
-              40.0,
-              45.0,
-              52.0,
-              57.0,
-              62.0,
-              67.0,
-              72.0,
-              78.0,
-              77.0,
-              77.0,
-              76.0,
-              77.0,
-              74.0,
-              75.0,
-              72.0,
-              68.0,
-              64.0,
-              62.0
+              66.8682
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "13:00",
-              "14:00",
-              "15:00",
-              "16:00",
-              "17:00",
-              "18:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 35.0,
-            "max": 78.0,
-            "avg": 67.9041,
-            "sum": 4957.0
+            "min": 66.8682,
+            "max": 66.8682,
+            "avg": 66.8682,
+            "sum": 66.8682
           },
           "% Humedad Final": {
-            "valor": 15.5,
+            "valor": 6.8,
             "hist": [
-              24.2,
-              3.8,
-              3.1,
-              18.5,
-              3.8,
-              3.2,
-              19.3,
-              3.7,
-              3.1,
-              15.5
+              6.8
             ],
             "labels": [
-              "18:00",
-              "7:00",
-              "10:00",
-              "18:00",
-              "8:00",
-              "11:00",
-              "22:00",
-              "15:00",
-              "18:00",
-              "18:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 24.2,
-            "avg": 9.82,
-            "sum": 98.2
+            "min": 6.8,
+            "max": 6.8,
+            "avg": 6.8,
+            "sum": 6.8
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "2/05/2026"
+        "latestDate": "2/05/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 68.18,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 64.84,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.41,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.89,
+            "hum_final": 3.3,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 70.19,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": 15.5,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 64.78,
+            "hum_final": 16.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "BSI 03-26": {
         "rows": 131,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 61.0,
+            "valor": 65.1057,
             "hist": [
-              42.0,
-              46.0,
-              50.0,
-              54.0,
-              59.0,
-              64.0,
-              70.0,
-              71.0,
-              72.0,
-              75.0,
-              77.0,
-              78.0,
-              77.0,
-              76.0,
-              72.0,
-              70.0,
-              66.0,
-              64.0,
-              63.0,
-              60.0,
-              58.0,
-              41.0,
-              46.0,
-              51.0,
-              55.0,
-              59.0,
-              64.0,
-              69.0,
-              72.0,
-              76.0,
-              77.0,
-              78.0,
-              76.0,
-              75.0,
-              73.0,
-              69.0,
-              63.0,
-              59.0,
-              39.0,
-              43.0,
-              48.0,
-              52.0,
-              57.0,
-              63.0,
-              71.0,
-              75.0,
-              76.0,
-              76.0,
-              75.0,
-              74.0,
-              70.0,
-              67.0,
-              63.0,
-              61.0,
-              58.0,
-              58.0,
-              53.0,
-              59.0,
-              62.0,
-              65.0,
-              71.0,
-              74.0,
-              76.0,
-              75.0,
-              75.0,
-              73.0,
-              72.0,
-              70.0,
-              68.0,
-              64.0,
-              61.0
+              65.1057
             ],
             "labels": [
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "14:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00"
+              "Proceso"
             ],
-            "min": 39.0,
-            "max": 78.0,
-            "avg": 64.9437,
-            "sum": 4611.0
+            "min": 65.1057,
+            "max": 65.1057,
+            "avg": 65.1057,
+            "sum": 65.1057
           },
           "% Humedad Final": {
-            "valor": 0.13,
+            "valor": 2.8186,
             "hist": [
-              4.7,
-              4.7,
-              3.7,
-              3.4,
-              3.8,
-              3.5,
-              3.1,
-              0.15,
-              4.8,
-              4.4,
-              3.6,
-              3.4,
-              3.3,
-              0.13
+              2.8186
             ],
             "labels": [
-              "6:00",
-              "8:00",
-              "12:00",
-              "14:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "18:00",
-              "6:00",
-              "8:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "19:00"
+              "Proceso"
             ],
-            "min": 0.13,
-            "max": 4.8,
-            "avg": 3.3343,
-            "sum": 46.68
+            "min": 2.8186,
+            "max": 2.8186,
+            "avg": 2.8186,
+            "sum": 2.8186
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "6/05/2026"
+        "latestDate": "6/05/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.95,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.78,
+            "hum_final": 3.4,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.88,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.81,
+            "hum_final": 3.2,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 62.56,
+            "hum_final": 3.3,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 63.56,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 67.87,
+            "hum_final": 0.13,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "BSI 04-26": {
         "rows": 136,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 62.0,
+            "valor": 68.7876,
             "hist": [
-              44.0,
-              56.0,
-              68.0,
-              73.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              74.0,
-              71.0,
-              70.0,
-              71.0,
-              72.0,
-              70.0,
-              66.0,
-              45.0,
-              58.0,
-              67.0,
-              74.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              74.0,
-              72.0,
-              70.0,
-              70.0,
-              70.0,
-              69.0,
-              67.0,
-              65.0,
-              45.0,
-              63.0,
-              70.0,
-              76.0,
-              76.0,
-              76.0,
-              66.0,
-              70.0,
-              76.0,
-              76.0,
-              75.0,
-              74.0,
-              77.0,
-              76.0,
-              73.0,
-              75.0,
-              74.0,
-              71.0,
-              69.0,
-              63.0,
-              53.0,
-              40.0,
-              45.0,
-              52.0,
-              57.0,
-              62.0,
-              67.0,
-              72.0,
-              78.0,
-              77.0,
-              77.0,
-              76.0,
-              77.0,
-              74.0,
-              75.0,
-              72.0,
-              68.0,
-              64.0,
-              62.0
+              68.7876
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "13:00",
-              "14:00",
-              "15:00",
-              "16:00",
-              "17:00",
-              "18:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 40.0,
-            "max": 78.0,
-            "avg": 69.1447,
-            "sum": 5255.0
+            "min": 68.7876,
+            "max": 68.7876,
+            "avg": 68.7876,
+            "sum": 68.7876
           },
           "% Humedad Final": {
-            "valor": 15.5,
+            "valor": 7.4,
             "hist": [
-              15.0,
-              3.7,
-              3.2,
-              17.5,
-              3.5,
-              3.2,
-              18.6,
-              3.1,
-              3.1,
-              15.5
+              7.4
             ],
             "labels": [
-              "18:00",
-              "8:00",
-              "10:00",
-              "17:00",
-              "10:00",
-              "12:00",
-              "22:00",
-              "15:00",
-              "18:00",
-              "18:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 18.6,
-            "avg": 8.64,
-            "sum": 86.4
+            "min": 7.4,
+            "max": 7.4,
+            "avg": 7.4,
+            "sum": 7.4
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "12/05/2026"
+        "latestDate": "12/05/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 75.0,
+            "temp_avg": 69.71,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 75.0,
+            "temp_avg": 71.16,
+            "hum_final": 3.1,
+            "consec_75c": 10,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 75.0,
+            "temp_avg": 70.05,
+            "hum_final": 3.2,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 70.19,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": 15.5,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 64.78,
+            "hum_final": 16.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "BSI 05-26": {
         "rows": 133,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 57.0,
+            "valor": 66.8043,
             "hist": [
-              44.0,
-              48.0,
-              52.0,
-              58.0,
-              62.0,
-              65.0,
-              68.0,
-              72.0,
-              74.0,
-              75.0,
-              77.0,
-              76.0,
-              77.0,
-              76.0,
-              74.0,
-              72.0,
-              68.0,
-              64.0,
-              51.0,
-              58.0,
-              59.0,
-              63.0,
-              64.0,
-              68.0,
-              73.0,
-              75.0,
-              77.0,
-              77.0,
-              77.0,
-              77.0,
-              75.0,
-              74.0,
-              70.0,
-              66.0,
-              63.0,
-              59.0,
-              58.0,
-              48.0,
-              52.0,
-              56.0,
-              61.0,
-              64.0,
-              68.0,
-              73.0,
-              75.0,
-              77.0,
-              78.0,
-              76.0,
-              75.0,
-              72.0,
-              69.0,
-              66.0,
-              60.0,
-              58.0,
-              57.0
+              66.8043
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 44.0,
-            "max": 78.0,
-            "avg": 66.7455,
-            "sum": 3671.0
+            "min": 66.8043,
+            "max": 66.8043,
+            "avg": 66.8043,
+            "sum": 66.8043
           },
           "% Humedad Final": {
-            "valor": 3.3,
+            "valor": 3.34,
             "hist": [
-              21.6,
-              4.2,
-              3.8,
-              3.4,
-              18.9,
-              4.2,
-              3.5,
-              3.1,
-              20.0,
-              4.1,
-              3.9,
-              3.3
+              3.34
             ],
             "labels": [
-              "18:00",
-              "7:00:00",
-              "9:00:00",
-              "11:00:00",
-              "18:00",
-              "7:00",
-              "10:00",
-              "12:00",
-              "18:00",
-              "6:00:00",
-              "9:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 21.6,
-            "avg": 7.8333,
-            "sum": 94.0
+            "min": 3.34,
+            "max": 3.34,
+            "avg": 3.34,
+            "sum": 3.34
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "18/05/2026"
+        "latestDate": "18/05/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 66.78,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.63,
+            "hum_final": 3.6,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 67.58,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.17,
+            "hum_final": 3.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.83,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "RG 05-CV": {
         "rows": 119,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 56.0,
+            "valor": 68.9035,
             "hist": [
-              45.0,
-              53.0,
-              63.0,
-              65.0,
-              69.0,
-              72.0,
-              75.0,
-              76.0,
-              77.0,
-              78.0,
-              77.0,
-              75.0,
-              73.0,
-              71.0,
-              69.0,
-              70.0,
-              70.0,
-              71.0,
-              70.0,
-              71.0,
-              70.0,
-              68.0,
-              67.0,
-              64.0,
-              38.0,
-              78.0,
-              76.0,
-              77.0,
-              75.0,
-              76.0,
-              76.0,
-              77.0,
-              75.0,
-              74.0,
-              75.0,
-              76.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              72.0,
-              67.0,
-              61.0,
-              46.0,
-              48.0,
-              48.0,
-              52.0,
-              57.0,
-              62.0,
-              67.0,
-              70.0,
-              75.0,
-              76.0,
-              77.0,
-              76.0,
-              75.0,
-              73.0,
-              70.0,
-              65.0,
-              64.0,
-              59.0,
-              56.0
+              68.9035
             ],
             "labels": [
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "13:00",
-              "14:00",
-              "15:00",
-              "16:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "16:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00"
+              "Proceso"
             ],
-            "min": 38.0,
-            "max": 78.0,
-            "avg": 68.5161,
-            "sum": 4248.0
+            "min": 68.9035,
+            "max": 68.9035,
+            "avg": 68.9035,
+            "sum": 68.9035
           },
           "% Humedad Final": {
-            "valor": 3.2,
+            "valor": 3.16,
             "hist": [
-              13.5,
-              5.8,
-              4.2,
-              3.1,
-              15.2,
-              3.5,
-              3.2
+              3.16
             ],
             "labels": [
-              "20:00",
-              "8:00",
-              "14:00",
-              "18:00",
-              "17:00",
-              "9:00",
-              "11:00"
+              "Proceso"
             ],
-            "min": 3.1,
-            "max": 15.2,
-            "avg": 6.9286,
-            "sum": 48.5
+            "min": 3.16,
+            "max": 3.16,
+            "avg": 3.16,
+            "sum": 3.16
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "25/05/2026"
+        "latestDate": "25/05/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 69.12,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 80.0,
+            "temp_avg": 69.74,
+            "hum_final": 3.1,
+            "consec_75c": 7,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 72.26,
+            "hum_final": null,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.62,
+            "hum_final": 3.3,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 64.0,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 71.53,
+            "hum_final": 3.1,
+            "consec_75c": 9,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "DA 03-CV": {
         "rows": 130,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 60.0,
+            "valor": 67.1855,
             "hist": [
-              44.0,
-              50.0,
-              52.0,
-              58.0,
-              62.0,
-              66.0,
-              71.0,
-              75.0,
-              76.0,
-              77.0,
-              77.0,
-              78.0,
-              76.0,
-              74.0,
-              72.0,
-              68.0,
-              66.0,
-              51.0,
-              58.0,
-              60.0,
-              63.0,
-              67.0,
-              70.0,
-              73.0,
-              75.0,
-              77.0,
-              76.0,
-              76.0,
-              77.0,
-              75.0,
-              74.0,
-              70.0,
-              66.0,
-              63.0,
-              59.0,
-              58.0,
-              46.0,
-              58.0,
-              60.0,
-              62.0,
-              64.0,
-              68.0,
-              73.0,
-              75.0,
-              77.0,
-              78.0,
-              76.0,
-              75.0,
-              72.0,
-              69.0,
-              65.0,
-              60.0,
-              58.0,
-              57.0,
-              46.0,
-              51.0,
-              58.0,
-              62.0,
-              70.0,
-              74.0,
-              76.0,
-              77.0,
-              78.0,
-              78.0,
-              77.0,
-              74.0,
-              70.0,
-              67.0,
-              64.0,
-              62.0,
-              60.0
+              67.1855
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 44.0,
-            "max": 78.0,
-            "avg": 67.1408,
-            "sum": 4767.0
+            "min": 67.1855,
+            "max": 67.1855,
+            "avg": 67.1855,
+            "sum": 67.1855
           },
           "% Humedad Final": {
-            "valor": 19.7,
+            "valor": 7.3571,
             "hist": [
-              14.8,
-              4.2,
-              3.8,
-              3.4,
-              15.5,
-              12.3,
-              4.1,
-              3.2,
-              19.7
+              7.3571
             ],
             "labels": [
-              "18:00",
-              "7:00",
-              "9:00",
-              "11:00",
-              "18:00",
-              "18:00",
-              "8:00",
-              "11:00",
-              "18:00"
+              "Proceso"
             ],
-            "min": 3.2,
-            "max": 19.7,
-            "avg": 9.0,
-            "sum": 81.0
+            "min": 7.3571,
+            "max": 7.3571,
+            "avg": 7.3571,
+            "sum": 7.3571
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "8/06/2026"
+        "latestDate": "8/06/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.18,
+            "hum_final": 3.4,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.0,
+            "hum_final": 3.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 67.79,
+            "hum_final": 15.5,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.78,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.28,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.94,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.29,
+            "hum_final": 19.7,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ]
       },
       "DA 04-CV": {
         "rows": 134,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 62.0,
+            "valor": 68.7405,
             "hist": [
-              44.0,
-              56.0,
-              68.0,
-              73.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              75.0,
-              74.0,
-              71.0,
-              70.0,
-              71.0,
-              72.0,
-              70.0,
-              66.0,
-              45.0,
-              58.0,
-              67.0,
-              74.0,
-              75.0,
-              75.0,
-              76.0,
-              77.0,
-              77.0,
-              78.0,
-              77.0,
-              76.0,
-              74.0,
-              72.0,
-              70.0,
-              70.0,
-              70.0,
-              69.0,
-              67.0,
-              65.0,
-              45.0,
-              63.0,
-              70.0,
-              76.0,
-              76.0,
-              76.0,
-              66.0,
-              70.0,
-              76.0,
-              76.0,
-              75.0,
-              74.0,
-              77.0,
-              76.0,
-              73.0,
-              75.0,
-              74.0,
-              71.0,
-              69.0,
-              63.0,
-              53.0,
-              34.0,
-              45.0,
-              52.0,
-              60.0,
-              65.0,
-              68.0,
-              72.0,
-              77.0,
-              77.0,
-              78.0,
-              77.0,
-              77.0,
-              74.0,
-              75.0,
-              72.0,
-              68.0,
-              64.0,
-              62.0
+              68.7405
             ],
             "labels": [
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "17:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "11:00",
-              "12:00",
-              "13:00",
-              "14:00",
-              "15:00",
-              "16:00",
-              "17:00",
-              "18:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "24:00:00",
-              "1:00:00",
-              "2:00:00",
-              "3:00:00",
-              "4:00:00",
-              "5:00:00",
-              "6:00:00",
-              "7:00:00",
-              "8:00:00",
-              "9:00:00",
-              "10:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 34.0,
-            "max": 78.0,
-            "avg": 69.3158,
-            "sum": 5268.0
+            "min": 68.7405,
+            "max": 68.7405,
+            "avg": 68.7405,
+            "sum": 68.7405
           },
           "% Humedad Final": {
-            "valor": 3.1,
+            "valor": 3.1143,
             "hist": [
-              12.5,
-              3.7,
-              3.2,
-              10.1,
-              3.8,
-              3.5,
-              3.0,
-              18.6,
-              3.1,
-              3.1,
-              12.0,
-              3.8,
-              3.3,
-              3.1
+              3.1143
             ],
             "labels": [
-              "18:00",
-              "8:00",
-              "10:00",
-              "17:00",
-              "8:00",
-              "10:00",
-              "12:00",
-              "22:00",
-              "15:00",
-              "18:00",
-              "18:00",
-              "6:00:00",
-              "9:00:00",
-              "11:00:00"
+              "Proceso"
             ],
-            "min": 3.0,
-            "max": 18.6,
-            "avg": 6.2,
-            "sum": 86.8
+            "min": 3.1143,
+            "max": 3.1143,
+            "avg": 3.1143,
+            "sum": 3.1143
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
           }
         },
-        "latestDate": "19/06/2026"
+        "latestDate": "19/06/2026",
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 75.0,
+            "temp_avg": 69.71,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 75.0,
+            "temp_avg": 71.16,
+            "hum_final": 3.1,
+            "consec_75c": 10,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 70.6,
+            "hum_final": 3.0,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.84,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 70.19,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.5,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 66.71,
+            "hum_final": 3.2,
+            "consec_75c": 7,
+            "cumple_2h_75c": true
+          }
+        ]
       }
     },
     "metrics": {
       "Temp Deshidratacion C": {
-        "valor": 69.3158,
+        "valor": 68.7405,
         "hist": [
-          66.7746,
-          63.6667,
-          66.0933,
-          64.2899,
-          65.1132,
-          66.1636,
-          64.7391,
-          65.6909,
-          66.7397,
-          68.8507,
-          66.4909,
-          67.9041,
-          64.9437,
-          69.1447,
-          66.7455,
-          68.5161,
-          67.1408,
-          69.3158
+          66.8112,
+          64.1579,
+          65.7424,
+          64.4309,
+          65.5333,
+          65.4286,
+          65.3629,
+          66.0538,
+          66.0541,
+          67.7143,
+          66.7283,
+          66.8682,
+          65.1057,
+          68.7876,
+          66.8043,
+          68.9035,
+          67.1855,
+          68.7405
         ],
         "labels": [
           "RG 01-CV",
@@ -60324,31 +59022,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 03-CV",
           "DA 04-CV"
         ],
-        "min": 63.6667,
-        "max": 69.3158,
-        "avg": 66.5735
+        "min": 64.1579,
+        "max": 68.9035,
+        "avg": 66.4674
       },
       "% Humedad Final": {
-        "valor": 6.2,
+        "valor": 3.1143,
         "hist": [
-          6.3333,
-          6.7188,
-          6.5556,
-          7.1467,
-          7.9375,
-          6.9231,
-          6.0025,
-          7.3286,
-          8.2933,
-          10.0364,
-          7.9,
-          9.82,
-          3.3343,
-          8.64,
-          7.8333,
-          6.9286,
-          9.0,
-          6.2
+          3.35,
+          3.3,
+          3.1571,
+          3.1714,
+          3.2333,
+          3.25,
+          2.8471,
+          3.32,
+          7.55,
+          8.2286,
+          3.4,
+          6.8,
+          2.8186,
+          7.4,
+          3.34,
+          3.16,
+          7.3571,
+          3.1143
         ],
         "labels": [
           "RG 01-CV",
@@ -60370,9 +59068,55 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 03-CV",
           "DA 04-CV"
         ],
-        "min": 3.3343,
-        "max": 10.0364,
-        "avg": 7.3851
+        "min": 2.8186,
+        "max": 8.2286,
+        "avg": 4.3776
+      },
+      "% Cumplimiento PCC-01": {
+        "valor": 100.0,
+        "hist": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "labels": [
+          "RG 01-CV",
+          "RG 02-CV",
+          "BSI 01-26",
+          "DA 01-CV",
+          "AA 01-26",
+          "AA 02-26",
+          "RG 03-CV",
+          "RG 04-CV",
+          "FV 01-CV",
+          "DA 02-CV",
+          "RE 01-CV",
+          "BSI 02-26",
+          "BSI 03-26",
+          "BSI 04-26",
+          "BSI 05-26",
+          "RG 05-CV",
+          "DA 03-CV",
+          "DA 04-CV"
+        ],
+        "min": 100.0,
+        "max": 100.0,
+        "avg": 100.0
       }
     }
   },
@@ -60854,7 +59598,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 951.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 12,
@@ -61228,7 +59973,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 854.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 12,
@@ -61634,7 +60380,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 918.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 12,
@@ -62040,7 +60787,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 1015.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 11,
@@ -62414,7 +61162,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 879.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 12,
@@ -62788,7 +61537,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 979.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 12,
@@ -63162,7 +61912,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 874.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 12,
@@ -63504,7 +62255,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 892.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 12,
@@ -63814,7 +62566,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 894.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 13,
@@ -64156,7 +62909,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 1036.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 11,
@@ -64498,7 +63252,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 856.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 13,
@@ -64840,7 +63595,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 957.0
           }
         },
-        "latestDate": "7/05/2026"
+        "latestDate": "7/05/2026",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 13,
@@ -65182,7 +63938,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 903.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 9,
@@ -65524,7 +64281,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 927.0
           }
         },
-        "latestDate": "19/05/2026"
+        "latestDate": "19/05/2026",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 11,
@@ -65898,7 +64656,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 954.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 12,
@@ -66272,7 +65031,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 931.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 11,
@@ -66678,7 +65438,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 994.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 04-CV": {
         "rows": 12,
@@ -67084,7 +65845,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 984.0
           }
         },
-        "latestDate": "25/06/2026"
+        "latestDate": "25/06/2026",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -68080,7 +66842,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1118.82
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 24,
@@ -68256,7 +67019,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1423.33
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 25,
@@ -68452,7 +67216,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1311.43
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 25,
@@ -68648,7 +67413,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1450.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 27,
@@ -68824,7 +67590,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1465.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 24,
@@ -69000,7 +67767,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1631.67
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 25,
@@ -69164,7 +67932,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 11.5
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 26,
@@ -69310,7 +68079,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 14.2
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 20,
@@ -69438,7 +68208,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 17.25
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 25,
@@ -69584,7 +68355,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 26.2
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 22,
@@ -69738,7 +68510,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 15.2
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 20,
@@ -69824,7 +68597,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 3.8
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 25,
@@ -69970,7 +68744,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 19.8
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 20,
@@ -70056,7 +68831,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 0.6
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 22,
@@ -70150,7 +68926,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2.17
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 25,
@@ -70244,7 +69021,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 3.83
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 22,
@@ -70346,7 +69124,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 7.43
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 04-CV": {
         "rows": 25,
@@ -70528,7 +69307,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 19.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -71252,7 +70032,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 4996.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 14,
@@ -71658,7 +70439,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 5011.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 16,
@@ -72096,7 +70878,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 6180.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 15,
@@ -72566,7 +71349,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 9733.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 15,
@@ -72940,7 +71724,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 10727.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 15,
@@ -73314,7 +72099,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 11064.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 03-CV": {
         "rows": 15,
@@ -73720,7 +72506,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 10645.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 15,
@@ -74062,7 +72849,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 5159.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 11,
@@ -74372,7 +73160,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 3866.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 15,
@@ -74714,7 +73503,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 5528.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RE 01-CV": {
         "rows": 13,
@@ -75056,7 +73846,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 5879.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 02-26": {
         "rows": 15,
@@ -75398,7 +74189,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 10468.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 03-26": {
         "rows": 11,
@@ -75740,7 +74532,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 14940.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 04-26": {
         "rows": 15,
@@ -76082,7 +74875,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 17031.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 05-26": {
         "rows": 13,
@@ -76456,7 +75250,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 16461.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 05-CV": {
         "rows": 12,
@@ -76830,7 +75625,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 17643.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 03-CV": {
         "rows": 13,
@@ -77236,7 +76032,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 27309.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 04-CV": {
         "rows": 14,
@@ -77642,7 +76439,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 34522.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -78494,7 +77292,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 800
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 02-CV": {
         "rows": 30,
@@ -78584,7 +77383,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 800
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "BSI 01-26": {
         "rows": 53,
@@ -78674,7 +77474,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1600
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 01-CV": {
         "rows": 30,
@@ -78764,7 +77565,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 900
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 01-26": {
         "rows": 53,
@@ -78854,7 +77656,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1800
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "AA 02-26": {
         "rows": 53,
@@ -78944,7 +77747,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1600
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RA 03-CVC": {
         "rows": 53,
@@ -79034,7 +77838,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1800
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RG 04-CV": {
         "rows": 53,
@@ -79124,7 +77929,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1800
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "FV 01-CV": {
         "rows": 53,
@@ -79214,7 +78020,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1600
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "DA 02-CV": {
         "rows": 53,
@@ -79304,7 +78111,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1700
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -79891,7 +78699,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2546.7
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.02": {
         "rows": 12,
@@ -80119,7 +78928,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 85.0
           }
         },
-        "latestDate": "21/02/2026"
+        "latestDate": "21/02/2026",
+        "runs_detail": []
       },
       "RC.PD.03": {
         "rows": 17,
@@ -80537,7 +79347,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 18593.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.04": {
         "rows": 17,
@@ -81173,7 +79984,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 206.3571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.05": {
         "rows": 20,
@@ -81797,7 +80609,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 8.925
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.06": {
         "rows": 63,
@@ -82497,7 +81310,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 6029.4
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.07": {
         "rows": 17,
@@ -83057,7 +81871,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 25081.8462
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.08": {
         "rows": 114,
@@ -84147,7 +82962,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1519.2125
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.09": {
         "rows": 131,
@@ -85133,7 +83949,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1392.4173
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.10": {
         "rows": 11,
@@ -85927,7 +84744,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 0.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.11": {
         "rows": 22,
@@ -86495,7 +85313,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2485.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.12": {
         "rows": 12,
@@ -86911,7 +85730,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 4977.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.13": {
         "rows": 53,
@@ -87129,7 +85949,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 42270485.9
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -88998,7 +87819,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2508.42
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.02": {
         "rows": 14,
@@ -89262,7 +88084,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 155.0
           }
         },
-        "latestDate": "24/04/2026"
+        "latestDate": "24/04/2026",
+        "runs_detail": []
       },
       "RC.PD.03": {
         "rows": 17,
@@ -89696,7 +88519,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 22680.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.04": {
         "rows": 17,
@@ -90356,7 +89180,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 354.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.05": {
         "rows": 19,
@@ -90436,20 +89261,20 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 11052026.0
           },
           "Fecha y Hora salida de Cilindro": {
-            "valor": 6052026.0,
+            "valor": 14052026.0,
             "hist": [
-              2052026.0,
-              2052026.0,
-              2052026.0,
-              4052026.0,
-              4052026.0,
-              4052026.0,
-              5052026.0,
-              5052026.0,
-              5052026.0,
-              6052026.0,
-              6052026.0,
-              6052026.0
+              9052026.0,
+              9052026.0,
+              9052026.0,
+              12052026.0,
+              12052026.0,
+              12052026.0,
+              13052026.0,
+              13052026.0,
+              13052026.0,
+              14052026.0,
+              14052026.0,
+              14052026.0
             ],
             "labels": [
               "M2",
@@ -90465,9 +89290,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M12",
               "M13"
             ],
-            "min": 2052026.0,
-            "max": 6052026.0,
-            "avg": 4302026.0
+            "min": 9052026.0,
+            "max": 14052026.0,
+            "avg": 12052026.0
           },
           "Columna 12": {
             "valor": 19020.0,
@@ -90716,13 +89541,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 350.4
           },
           "Columna 27": {
-            "valor": 3204.0,
+            "valor": 3004.0,
             "hist": [
               890.0,
               915.0,
               772.0,
-              627.0,
-              3204.0
+              427.0,
+              3004.0
             ],
             "labels": [
               "M2",
@@ -90731,18 +89556,18 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M11",
               "M17"
             ],
-            "min": 627.0,
-            "max": 3204.0,
-            "avg": 1281.6
+            "min": 427.0,
+            "max": 3004.0,
+            "avg": 1201.6
           },
           "Columna 28": {
-            "valor": 1237.0,
+            "valor": 1526.0,
             "hist": [
               441.0,
               580.0,
               216.0,
-              0.0,
-              1237.0
+              289.0,
+              1526.0
             ],
             "labels": [
               "M2",
@@ -90751,19 +89576,19 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M11",
               "M17"
             ],
-            "min": 0.0,
-            "max": 1237.0,
-            "avg": 494.8
+            "min": 216.0,
+            "max": 1526.0,
+            "avg": 610.4
           },
           "Columna 29": {
-            "valor": 64891.0,
+            "valor": 64980.0,
             "hist": [
               17500.0,
               17700.0,
               15840.0,
-              13851.0,
+              13940.0,
               0.0,
-              64891.0
+              64980.0
             ],
             "labels": [
               "M2",
@@ -90774,18 +89599,18 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M17"
             ],
             "min": 0.0,
-            "max": 64891.0,
-            "avg": 21630.3333
+            "max": 64980.0,
+            "avg": 21660.0
           },
           "MERMA Kg": {
-            "valor": 5317.0,
+            "valor": 5406.0,
             "hist": [
               1611.0,
               1736.0,
               1133.0,
-              837.0,
+              926.0,
               0.0,
-              5317.0
+              5406.0
             ],
             "labels": [
               "M2",
@@ -90796,16 +89621,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M17"
             ],
             "min": 0.0,
-            "max": 5317.0,
-            "avg": 1772.3333
+            "max": 5406.0,
+            "avg": 1802.0
           },
           "Columna 31": {
-            "valor": 6.0,
+            "valor": 6.6,
             "hist": [
               9.2,
               9.8,
               7.2,
-              6.0
+              6.6
             ],
             "labels": [
               "M2",
@@ -90813,9 +89638,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M8",
               "M11"
             ],
-            "min": 6.0,
+            "min": 6.6,
             "max": 9.8,
-            "avg": 8.05
+            "avg": 8.2
           },
           "Columna 32": {
             "valor": 64980.0,
@@ -90882,7 +89707,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 5507.4256
           },
           "Columna 34": {
-            "valor": 0.0,
+            "valor": 2.07,
             "hist": [
               1.6,
               5.09,
@@ -90894,8 +89719,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               4.87,
               1.36,
               1.51,
-              4.5,
-              0.0
+              3.06,
+              2.07
             ],
             "labels": [
               "M2",
@@ -90911,17 +89736,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M12",
               "M13"
             ],
-            "min": 0.0,
+            "min": 0.92,
             "max": 5.17,
-            "avg": 2.6817
+            "avg": 2.7342
           },
           "Columna 35": {
-            "valor": 6.0,
+            "valor": 6.6,
             "hist": [
               9.2,
               9.8,
               7.2,
-              6.0
+              6.6
             ],
             "labels": [
               "M3",
@@ -90929,9 +89754,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M9",
               "M12"
             ],
-            "min": 6.0,
+            "min": 6.6,
             "max": 9.8,
-            "avg": 8.05
+            "avg": 8.2
           },
           "Columna 36": {
             "valor": 0.0,
@@ -90939,7 +89764,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               0.0,
               0.0,
-              89.0,
+              0.0,
               0.0
             ],
             "labels": [
@@ -90950,8 +89775,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M14"
             ],
             "min": 0.0,
-            "max": 89.0,
-            "avg": 17.8
+            "max": 0.0,
+            "avg": 0.0
           },
           "Columna 37": {
             "valor": 6.6,
@@ -90962,7 +89787,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               9.8,
               0.0,
               7.2,
-              0.64,
+              0.0,
               6.6
             ],
             "labels": [
@@ -90977,29 +89802,30 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 9.8,
-            "avg": 4.18
+            "avg": 4.1
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.06": {
         "rows": 66,
         "metrics": {
           "BENEFICIADORA Responsable de Control: ________________________________________________________________________ Responsable de Seguimiento: ____________________________________________________________________": {
-            "valor": 6052026.0,
+            "valor": 14052026.0,
             "hist": [
-              2526.0,
-              5052026.0,
-              6052026.0
+              9526.0,
+              13052026.0,
+              14052026.0
             ],
             "labels": [
               "M3",
               "M29",
               "M41"
             ],
-            "min": 2526.0,
-            "max": 6052026.0,
-            "avg": 3702192.6667
+            "min": 9526.0,
+            "max": 14052026.0,
+            "avg": 9037859.3333
           },
           "Columna 3": {
             "valor": 4436.0,
@@ -91316,12 +90142,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": -2.7273
           },
           "Columna 14": {
-            "valor": 652026.0,
+            "valor": 1452026.0,
             "hist": [
-              252026.0,
-              452026.0,
-              552026.0,
-              652026.0
+              952026.0,
+              1252026.0,
+              1352026.0,
+              1452026.0
             ],
             "labels": [
               "M1",
@@ -91329,9 +90155,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M27",
               "M39"
             ],
-            "min": 252026.0,
-            "max": 652026.0,
-            "avg": 477026.0
+            "min": 952026.0,
+            "max": 1452026.0,
+            "avg": 1252026.0
           },
           "Columna 15": {
             "valor": 0.0,
@@ -91460,7 +90286,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 262.8
           },
           "Columna 22": {
-            "valor": 3204.0,
+            "valor": 3004.0,
             "hist": [
               110.0,
               780.0,
@@ -91472,10 +90298,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               682.0,
               772.0,
               74.0,
-              553.0,
-              627.0,
+              353.0,
+              427.0,
               0.0,
-              3204.0
+              3004.0
             ],
             "labels": [
               "M9",
@@ -91494,20 +90320,21 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M64"
             ],
             "min": 0.0,
-            "max": 3204.0,
-            "avg": 686.5714
+            "max": 3004.0,
+            "avg": 643.7143
           },
           "Columna 23": {
-            "valor": 796.0,
+            "valor": 1085.0,
             "hist": [
               441.0,
               580.0,
               580.0,
               216.0,
               216.0,
+              289.0,
+              289.0,
               0.0,
-              0.0,
-              796.0
+              1085.0
             ],
             "labels": [
               "M11",
@@ -91515,13 +90342,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M26",
               "M37",
               "M38",
+              "M49",
               "M50",
               "M63",
               "M64"
             ],
             "min": 0.0,
-            "max": 796.0,
-            "avg": 353.625
+            "max": 1085.0,
+            "avg": 410.6667
           },
           "Columna 24": {
             "valor": 57500.0,
@@ -91559,11 +90387,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               1854.0,
               210.0,
               74.0,
-              553.0,
-              0.0,
-              13851.0,
-              0.0,
-              0.0,
+              353.0,
+              289.0,
+              13940.0,
               0.0,
               0.0,
               0.0,
@@ -91571,7 +90397,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               0.0,
               0.0,
-              64891.0,
+              0.0,
+              0.0,
+              64980.0,
               57500.0
             ],
             "labels": [
@@ -91624,8 +90452,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M65"
             ],
             "min": 0.0,
-            "max": 64891.0,
-            "avg": 5365.383
+            "max": 64980.0,
+            "avg": 5371.0638
           },
           "Columna 25": {
             "valor": 0.0,
@@ -91664,7 +90492,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 8474.3333
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.07": {
         "rows": 18,
@@ -92140,7 +90969,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 30849.3846
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.08": {
         "rows": 115,
@@ -93134,7 +91964,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2284.175
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.09": {
         "rows": 119,
@@ -94012,7 +92843,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 855.5653
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.10": {
         "rows": 14,
@@ -94392,7 +93224,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": -2476.2
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.11": {
         "rows": 25,
@@ -94878,7 +93711,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 328.4211
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.12": {
         "rows": 13,
@@ -95102,7 +93936,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 4775.125
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.13": {
         "rows": 28,
@@ -95198,7 +94033,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 40639148.5
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -95547,7 +94383,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "hist": [
           425.4286,
           13.5,
-          477026.0,
+          1252026.0,
           2284.175,
           14.1429
         ],
@@ -95559,8 +94395,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.11"
         ],
         "min": 13.5,
-        "max": 477026.0,
-        "avg": 95952.6493
+        "max": 1252026.0,
+        "avg": 250952.6493
       },
       "Lote Proveedor: Lote Trazabilidad:": {
         "valor": 257.7143,
@@ -95929,16 +94765,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 11052026.0
       },
       "Fecha y Hora salida de Cilindro": {
-        "valor": 4302026.0,
+        "valor": 12052026.0,
         "hist": [
-          4302026.0
+          12052026.0
         ],
         "labels": [
           "RC.PD.05"
         ],
-        "min": 4302026.0,
-        "max": 4302026.0,
-        "avg": 4302026.0
+        "min": 12052026.0,
+        "max": 12052026.0,
+        "avg": 12052026.0
       },
       "Columna 15": {
         "valor": 241.1429,
@@ -96000,7 +94836,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "valor": 4.7143,
         "hist": [
           8122.5,
-          5365.383,
+          5371.0638,
           4.7143
         ],
         "labels": [
@@ -96010,7 +94846,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 4.7143,
         "max": 8122.5,
-        "avg": 4497.5324
+        "avg": 4499.426
       },
       "SALIDA DE CILINDRO": {
         "valor": 19858.0,
@@ -96039,35 +94875,35 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 4412.3666
       },
       "Columna 27": {
-        "valor": 1281.6,
+        "valor": 1201.6,
         "hist": [
-          1281.6
+          1201.6
         ],
         "labels": [
           "RC.PD.05"
         ],
-        "min": 1281.6,
-        "max": 1281.6,
-        "avg": 1281.6
+        "min": 1201.6,
+        "max": 1201.6,
+        "avg": 1201.6
       },
       "Columna 28": {
         "valor": 1192.0,
         "hist": [
-          494.8,
+          610.4,
           1192.0
         ],
         "labels": [
           "RC.PD.05",
           "RC.PD.07"
         ],
-        "min": 494.8,
+        "min": 610.4,
         "max": 1192.0,
-        "avg": 843.4
+        "avg": 901.2
       },
       "Columna 29": {
         "valor": 17.4286,
         "hist": [
-          21630.3333,
+          21660.0,
           9738.3077,
           17.4286
         ],
@@ -96077,25 +94913,25 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.10"
         ],
         "min": 17.4286,
-        "max": 21630.3333,
-        "avg": 10462.0232
+        "max": 21660.0,
+        "avg": 10471.9121
       },
       "MERMA Kg": {
-        "valor": 1772.3333,
+        "valor": 1802.0,
         "hist": [
-          1772.3333
+          1802.0
         ],
         "labels": [
           "RC.PD.05"
         ],
-        "min": 1772.3333,
-        "max": 1772.3333,
-        "avg": 1772.3333
+        "min": 1802.0,
+        "max": 1802.0,
+        "avg": 1802.0
       },
       "Columna 31": {
         "valor": 39.0,
         "hist": [
-          8.05,
+          8.2,
           4641.0769,
           39.0
         ],
@@ -96104,9 +94940,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.07",
           "RC.PD.10"
         ],
-        "min": 8.05,
+        "min": 8.2,
         "max": 4641.0769,
-        "avg": 1562.709
+        "avg": 1562.759
       },
       "Columna 32": {
         "valor": 800.425,
@@ -96139,64 +94975,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 1515.6128
       },
       "Columna 34": {
-        "valor": 2.6817,
+        "valor": 2.7342,
         "hist": [
-          2.6817
+          2.7342
         ],
         "labels": [
           "RC.PD.05"
         ],
-        "min": 2.6817,
-        "max": 2.6817,
-        "avg": 2.6817
+        "min": 2.7342,
+        "max": 2.7342,
+        "avg": 2.7342
       },
       "Columna 35": {
-        "valor": 8.05,
+        "valor": 8.2,
         "hist": [
-          8.05
+          8.2
         ],
         "labels": [
           "RC.PD.05"
         ],
-        "min": 8.05,
-        "max": 8.05,
-        "avg": 8.05
+        "min": 8.2,
+        "max": 8.2,
+        "avg": 8.2
       },
       "Columna 36": {
-        "valor": 17.8,
+        "valor": 0.0,
         "hist": [
-          17.8
+          0.0
         ],
         "labels": [
           "RC.PD.05"
         ],
-        "min": 17.8,
-        "max": 17.8,
-        "avg": 17.8
+        "min": 0.0,
+        "max": 0.0,
+        "avg": 0.0
       },
       "Columna 37": {
-        "valor": 4.18,
+        "valor": 4.1,
         "hist": [
-          4.18
+          4.1
         ],
         "labels": [
           "RC.PD.05"
         ],
-        "min": 4.18,
-        "max": 4.18,
-        "avg": 4.18
+        "min": 4.1,
+        "max": 4.1,
+        "avg": 4.1
       },
       "BENEFICIADORA Responsable de Control: ________________________________________________________________________ Responsable de Seguimiento: ____________________________________________________________________": {
-        "valor": 3702192.6667,
+        "valor": 9037859.3333,
         "hist": [
-          3702192.6667
+          9037859.3333
         ],
         "labels": [
           "RC.PD.06"
         ],
-        "min": 3702192.6667,
-        "max": 3702192.6667,
-        "avg": 3702192.6667
+        "min": 9037859.3333,
+        "max": 9037859.3333,
+        "avg": 9037859.3333
       },
       "REGISTRO SALIDA DE CILINDROS - INGRESO A DEPOSITOS DE MPS": {
         "valor": 6738.1818,
@@ -96251,7 +95087,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "Columna 22": {
         "valor": -14.0,
         "hist": [
-          686.5714,
+          643.7143,
           -14.0
         ],
         "labels": [
@@ -96259,22 +95095,22 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.10"
         ],
         "min": -14.0,
-        "max": 686.5714,
-        "avg": 336.2857
+        "max": 643.7143,
+        "avg": 314.8571
       },
       "Columna 23": {
         "valor": 3680.0,
         "hist": [
-          353.625,
+          410.6667,
           3680.0
         ],
         "labels": [
           "RC.PD.06",
           "RC.PD.07"
         ],
-        "min": 353.625,
+        "min": 410.6667,
         "max": 3680.0,
-        "avg": 2016.8125
+        "avg": 2045.3333
       },
       "Columna 25": {
         "valor": 4775.125,
@@ -96967,7 +95803,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2588.1
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.02": {
         "rows": 12,
@@ -97195,7 +96032,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 99.0
           }
         },
-        "latestDate": "03/03/2026"
+        "latestDate": "03/03/2026",
+        "runs_detail": []
       },
       "RC.PD.03": {
         "rows": 17,
@@ -97613,7 +96451,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 16248.8571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.04": {
         "rows": 16,
@@ -98241,7 +97080,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 244.3571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.05": {
         "rows": 21,
@@ -98823,7 +97663,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 4163.1776
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.06": {
         "rows": 67,
@@ -99543,7 +98384,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 6921.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.07": {
         "rows": 18,
@@ -100205,7 +99047,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 24033.4615
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.08": {
         "rows": 115,
@@ -101259,7 +100102,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 46.082
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.09": {
         "rows": 134,
@@ -102225,7 +101069,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 778.02
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.10": {
         "rows": 12,
@@ -103043,7 +101888,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": -0.3
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.11": {
         "rows": 25,
@@ -103617,7 +102463,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2071.5789
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.12": {
         "rows": 14,
@@ -104073,7 +102920,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 5480.2727
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.13": {
         "rows": 30,
@@ -104193,7 +103041,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 33843836.8571
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -107581,7 +106430,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2147.89
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.02": {
         "rows": 13,
@@ -107853,7 +106703,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 4.5
           }
         },
-        "latestDate": "11/12/2025"
+        "latestDate": "11/12/2025",
+        "runs_detail": []
       },
       "RC.PD.03": {
         "rows": 17,
@@ -108271,7 +107122,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 13476.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.04": {
         "rows": 17,
@@ -108917,7 +107769,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 220.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.05": {
         "rows": 21,
@@ -109557,7 +108410,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 5.47
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.06": {
         "rows": 65,
@@ -110251,7 +109105,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 7016.3333
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.07": {
         "rows": 16,
@@ -110809,7 +109664,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 24505.1429
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.08": {
         "rows": 116,
@@ -111979,7 +110835,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 181972.7636
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.09": {
         "rows": 130,
@@ -113027,7 +111884,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1250.1647
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.10": {
         "rows": 16,
@@ -113909,7 +112767,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 0.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.11": {
         "rows": 28,
@@ -114553,7 +113412,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1811.4286
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.12": {
         "rows": 14,
@@ -115015,7 +113875,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 540.6364
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.PD.13": {
         "rows": 30,
@@ -115135,7 +113996,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 33829871.5714
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.TR.01": {
         "rows": 13,
@@ -115157,7 +114019,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1118.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.TR.02 PRODUCCION": {
         "rows": 76,
@@ -115693,7 +114556,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 12992.6667
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.TR.03 CALIDAD": {
         "rows": 118,
@@ -115799,7 +114663,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1.7714
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.TR.04 ALMACENES": {
         "rows": 15,
@@ -115825,7 +114690,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 0.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.TR.05 COMERCIALIZACIÓN": {
         "rows": 22,
@@ -115855,7 +114721,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 4182512.5714
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.1.1": {
         "rows": 13,
@@ -116095,7 +114962,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": -5.5
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.14": {
         "rows": 13,
@@ -116239,7 +115107,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 22122025.0
           }
         },
-        "latestDate": "11/12/2025"
+        "latestDate": "11/12/2025",
+        "runs_detail": []
       },
       "RC.CC.01": {
         "rows": 77,
@@ -117469,7 +116338,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2.2583
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.17": {
         "rows": 19,
@@ -118047,7 +116917,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 5.5294
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.02": {
         "rows": 693,
@@ -124403,7 +123274,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 2.311
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.04": {
         "rows": 255,
@@ -126169,7 +125041,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 157.25
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.05": {
         "rows": 144,
@@ -130453,7 +129326,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 58.8125
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.06": {
         "rows": 52,
@@ -131417,7 +130291,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 118.875
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.07": {
         "rows": 41,
@@ -131871,7 +130746,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 3367344.0067
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.08": {
         "rows": 45,
@@ -132087,7 +130963,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 3.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.09": {
         "rows": 57,
@@ -132293,7 +131170,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 558757164.0265
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.10": {
         "rows": 19,
@@ -132339,7 +131217,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 5.0
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.11": {
         "rows": 182,
@@ -133673,7 +132552,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 0.5625
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "RC.CC.13": {
         "rows": 178,
@@ -136009,7 +134889,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 44.0
           }
         },
-        "latestDate": "Responsable de Seguimiento:_Tania Rojas Quette________________________Fecha:_______29-01-2026________Firma:________________Fecha:___________________Firma:________________________9"
+        "latestDate": "Responsable de Seguimiento:_Tania Rojas Quette________________________Fecha:_______29-01-2026________Firma:________________Fecha:___________________Firma:________________________9",
+        "runs_detail": []
       }
     },
     "metrics": {
@@ -140023,7 +138904,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 0.0
           }
         },
-        "latestDate": "7/10/2023"
+        "latestDate": "7/10/2023",
+        "runs_detail": []
       },
       "ZAFRA 2024": {
         "rows": 65,
@@ -141335,7 +140217,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 5.4545
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "ZAFRA 2025": {
         "rows": 168,
@@ -144269,7 +143152,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 37.8
           }
         },
-        "latestDate": ""
+        "latestDate": "",
+        "runs_detail": []
       },
       "ZAFRA 2026.": {
         "rows": 0,
