@@ -547,18 +547,25 @@ def parse_rc_pd_09(rows):
         if len(run['plla1_temps']) >= 2:
             all_temps.extend(run['plla1_temps'])
             f_hum_1 = run['plla1_hums'][-1] if run['plla1_hums'] else None
+            # Filter out initial raw moisture or uncompleted/empty run default values (>= 8.0%)
+            if f_hum_1 is not None and f_hum_1 >= 8.0:
+                f_hum_1 = None
+                
+            is_comp = check_2h_75c_compliance(run['plla1_temps'])
+            
+            # A run is only checked for compliance if it actually operated (meaning it has a valid final moisture)
             if f_hum_1 is not None:
                 final_hums.append(f_hum_1)
-            runs_checked += 1
-            is_comp = check_2h_75c_compliance(run['plla1_temps'])
-            if is_comp:
-                runs_compliant += 1
+                runs_checked += 1
+                if is_comp:
+                    runs_compliant += 1
+                    
             runs_detail.append({
                 'nombre': f"Planilla {idx+1} - PLLA 1 (Día)",
-                'temp_max': max(run['plla1_temps']),
-                'temp_avg': round(sum(run['plla1_temps'])/len(run['plla1_temps']), 2),
+                'temp_max': max(run['plla1_temps']) if run['plla1_temps'] else None,
+                'temp_avg': round(sum(run['plla1_temps'])/len(run['plla1_temps']), 2) if run['plla1_temps'] else None,
                 'hum_final': f_hum_1,
-                'consec_75c': get_max_consecutive_75c(run['plla1_temps']),
+                'consec_75c': get_max_consecutive_75c(run['plla1_temps']) if run['plla1_temps'] else 0,
                 'cumple_2h_75c': is_comp
             })
             
@@ -566,18 +573,25 @@ def parse_rc_pd_09(rows):
         if len(run['plla2_temps']) >= 2:
             all_temps.extend(run['plla2_temps'])
             f_hum_2 = run['plla2_hums'][-1] if run['plla2_hums'] else None
+            # Filter out initial raw moisture or uncompleted/empty run default values (>= 8.0%)
+            if f_hum_2 is not None and f_hum_2 >= 8.0:
+                f_hum_2 = None
+                
+            is_comp = check_2h_75c_compliance(run['plla2_temps'])
+            
+            # A run is only checked for compliance if it actually operated (meaning it has a valid final moisture)
             if f_hum_2 is not None:
                 final_hums.append(f_hum_2)
-            runs_checked += 1
-            is_comp = check_2h_75c_compliance(run['plla2_temps'])
-            if is_comp:
-                runs_compliant += 1
+                runs_checked += 1
+                if is_comp:
+                    runs_compliant += 1
+                    
             runs_detail.append({
                 'nombre': f"Planilla {idx+1} - PLLA 2 (Noche)",
-                'temp_max': max(run['plla2_temps']),
-                'temp_avg': round(sum(run['plla2_temps'])/len(run['plla2_temps']), 2),
+                'temp_max': max(run['plla2_temps']) if run['plla2_temps'] else None,
+                'temp_avg': round(sum(run['plla2_temps'])/len(run['plla2_temps']), 2) if run['plla2_temps'] else None,
                 'hum_final': f_hum_2,
-                'consec_75c': get_max_consecutive_75c(run['plla2_temps']),
+                'consec_75c': get_max_consecutive_75c(run['plla2_temps']) if run['plla2_temps'] else 0,
                 'cumple_2h_75c': is_comp
             })
             

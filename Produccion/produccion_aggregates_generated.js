@@ -58005,17 +58005,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 66.0541
           },
           "% Humedad Final": {
-            "valor": 7.55,
+            "valor": 3.1333,
             "hist": [
-              7.55
+              3.1333
             ],
             "labels": [
               "Proceso"
             ],
-            "min": 7.55,
-            "max": 7.55,
-            "avg": 7.55,
-            "sum": 7.55
+            "min": 3.1333,
+            "max": 3.1333,
+            "avg": 3.1333,
+            "sum": 3.1333
           },
           "% Cumplimiento PCC-01": {
             "valor": 100.0,
@@ -58085,7 +58085,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 1 (Día)",
             "temp_max": 78.0,
             "temp_avg": 66.39,
-            "hum_final": 21.6,
+            "hum_final": null,
             "consec_75c": 5,
             "cumple_2h_75c": true
           },
@@ -58093,7 +58093,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 2 (Noche)",
             "temp_max": 79.0,
             "temp_avg": 64.53,
-            "hum_final": 20.0,
+            "hum_final": null,
             "consec_75c": 6,
             "cumple_2h_75c": true
           }
@@ -58116,17 +58116,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 67.7143
           },
           "% Humedad Final": {
-            "valor": 8.2286,
+            "valor": 3.2,
             "hist": [
-              8.2286
+              3.2
             ],
             "labels": [
               "Proceso"
             ],
-            "min": 8.2286,
-            "max": 8.2286,
-            "avg": 8.2286,
-            "sum": 8.2286
+            "min": 3.2,
+            "max": 3.2,
+            "avg": 3.2,
+            "sum": 3.2
           },
           "% Cumplimiento PCC-01": {
             "valor": 100.0,
@@ -58188,7 +58188,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 1 (Día)",
             "temp_max": 78.0,
             "temp_avg": 66.39,
-            "hum_final": 21.6,
+            "hum_final": null,
             "consec_75c": 5,
             "cumple_2h_75c": true
           },
@@ -58196,7 +58196,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 2 (Noche)",
             "temp_max": 79.0,
             "temp_avg": 64.53,
-            "hum_final": 20.0,
+            "hum_final": null,
             "consec_75c": 6,
             "cumple_2h_75c": true
           }
@@ -58306,17 +58306,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 66.8682
           },
           "% Humedad Final": {
-            "valor": 6.8,
+            "valor": 3.16,
             "hist": [
-              6.8
+              3.16
             ],
             "labels": [
               "Proceso"
             ],
-            "min": 6.8,
-            "max": 6.8,
-            "avg": 6.8,
-            "sum": 6.8
+            "min": 3.16,
+            "max": 3.16,
+            "avg": 3.16,
+            "sum": 3.16
           },
           "% Cumplimiento PCC-01": {
             "valor": 100.0,
@@ -58378,7 +58378,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 1 (Día)",
             "temp_max": 78.0,
             "temp_avg": 66.39,
-            "hum_final": 15.5,
+            "hum_final": null,
             "consec_75c": 5,
             "cumple_2h_75c": true
           },
@@ -58386,7 +58386,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 2 (Noche)",
             "temp_max": 79.0,
             "temp_avg": 64.78,
-            "hum_final": 16.3,
+            "hum_final": null,
             "consec_75c": 6,
             "cumple_2h_75c": true
           }
@@ -58512,17 +58512,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 68.7876
           },
           "% Humedad Final": {
-            "valor": 7.4,
+            "valor": 3.15,
             "hist": [
-              7.4
+              3.15
             ],
             "labels": [
               "Proceso"
             ],
-            "min": 7.4,
-            "max": 7.4,
-            "avg": 7.4,
-            "sum": 7.4
+            "min": 3.15,
+            "max": 3.15,
+            "avg": 3.15,
+            "sum": 3.15
           },
           "% Cumplimiento PCC-01": {
             "valor": 100.0,
@@ -58576,7 +58576,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 1 (Día)",
             "temp_max": 78.0,
             "temp_avg": 66.39,
-            "hum_final": 15.5,
+            "hum_final": null,
             "consec_75c": 5,
             "cumple_2h_75c": true
           },
@@ -58584,7 +58584,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 2 (Noche)",
             "temp_max": 79.0,
             "temp_avg": 64.78,
-            "hum_final": 16.3,
+            "hum_final": null,
             "consec_75c": 6,
             "cumple_2h_75c": true
           }
@@ -58789,17 +58789,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "sum": 67.1855
           },
           "% Humedad Final": {
-            "valor": 7.3571,
+            "valor": 3.26,
             "hist": [
-              7.3571
+              3.26
             ],
             "labels": [
               "Proceso"
             ],
-            "min": 7.3571,
-            "max": 7.3571,
-            "avg": 7.3571,
-            "sum": 7.3571
+            "min": 3.26,
+            "max": 3.26,
+            "avg": 3.26,
+            "sum": 3.26
           },
           "% Cumplimiento PCC-01": {
             "valor": 100.0,
@@ -58837,7 +58837,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 2 - PLLA 1 (Día)",
             "temp_max": 77.0,
             "temp_avg": 67.79,
-            "hum_final": 15.5,
+            "hum_final": null,
             "consec_75c": 6,
             "cumple_2h_75c": true
           },
@@ -58869,7 +58869,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "nombre": "Planilla 4 - PLLA 1 (Día)",
             "temp_max": 78.0,
             "temp_avg": 67.29,
-            "hum_final": 19.7,
+            "hum_final": null,
             "consec_75c": 5,
             "cumple_2h_75c": true
           }
@@ -59037,15 +59037,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           3.25,
           2.8471,
           3.32,
-          7.55,
-          8.2286,
+          3.1333,
+          3.2,
           3.4,
-          6.8,
+          3.16,
           2.8186,
-          7.4,
+          3.15,
           3.34,
           3.16,
-          7.3571,
+          3.26,
           3.1143
         ],
         "labels": [
@@ -59069,8 +59069,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 04-CV"
         ],
         "min": 2.8186,
-        "max": 8.2286,
-        "avg": 4.3776
+        "max": 3.4,
+        "avg": 3.1869
       },
       "% Cumplimiento PCC-01": {
         "valor": 100.0,
@@ -68945,7 +68945,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "labels": [
               "29-5",
               "30-5",
-              "1-5",
+              "1-6",
               "2-6",
               "3-6",
               "5-6"
@@ -68967,7 +68967,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "labels": [
               "29-5",
               "30-5",
-              "1-5",
+              "1-6",
               "2-6",
               "3-6",
               "5-6"
@@ -68989,7 +68989,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "labels": [
               "29-5",
               "30-5",
-              "1-5",
+              "1-6",
               "2-6",
               "3-6",
               "5-6"
@@ -69011,7 +69011,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "labels": [
               "29-5",
               "30-5",
-              "1-5",
+              "1-6",
               "2-6",
               "3-6",
               "5-6"
