@@ -392,10 +392,28 @@ def parse_rc_cc_04(rows):
             danadas.extend(row_values)
         elif 'CHIA' in active_label:
             chias.extend(row_values)
+            
+    # Parsear calibres de la fila 30 (Muestra Final) si están disponibles
+    cal_m = None
+    cal_mi1 = None
+    cal_mi2 = None
+    cal_t = None
+    if len(rows) > 30:
+        row30 = rows[30]
+        if len(row30) > 12:
+            cal_m = to_float(row30[4])
+            cal_mi1 = to_float(row30[6])
+            cal_mi2 = to_float(row30[8])
+            cal_t = to_float(row30[12])
+            
     return {
         '% Dannadas': mean(danadas),
         '% Severamente Dannadas': mean(severas),
         '% Chias': mean(chias),
+        'Calibre Medium (110-129)': cal_m,
+        'Calibre Midget (140-160)': cal_mi1,
+        'Calibre Midget (160-180)': cal_mi2,
+        'Calibre Super/Tiny (181-220)': cal_t,
     }
 
 
