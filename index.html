@@ -8767,15 +8767,13 @@ function renderTendenciasRCCC() {
       </div>
       ` : currentRCCC === "RC.PD.09" ? `
       <div style="display: flex; flex-direction: column; gap: 24px; width: 100%;">
-        <div style="display: flex; flex-wrap: wrap; gap: 20px; width: 100%;">
-          <div style="position:relative; flex: 1; min-width: 300px; height:320px;">
-            <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Humedad Final (%)</h4>
-            <canvas id="chartGeneralRCCC_PD09_Humedad"></canvas>
-          </div>
-          <div style="position:relative; flex: 1; min-width: 300px; height:320px;">
-            <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Temperatura de Pasteurización (°C)</h4>
-            <canvas id="chartGeneralRCCC_PD09_Temp"></canvas>
-          </div>
+        <div style="position:relative; width:100%; height:320px;">
+          <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Humedad Final (%)</h4>
+          <canvas id="chartGeneralRCCC_PD09_Humedad"></canvas>
+        </div>
+        <div style="position:relative; width:100%; height:320px;">
+          <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Temperatura de Pasteurización (°C)</h4>
+          <canvas id="chartGeneralRCCC_PD09_Temp"></canvas>
         </div>
         <div id="pcc01_compliance_panel" style="width: 100%;"></div>
       </div>
@@ -9241,7 +9239,7 @@ function drawGeneralRCCCChart(code) {
       }
     });
     
-    // 3. Renderizar Panel de Cumplimiento de Pasteurización
+    // 3. Renderizar Panel de Cumplimiento de Pasteurización (Por Lote)
     const compPanel = document.getElementById('pcc01_compliance_panel');
     if (compPanel) {
       const getPD09TabName = function(lotName) {
@@ -9251,83 +9249,126 @@ function drawGeneralRCCCChart(code) {
         const keys = Object.keys(sheetData.byTab);
         return keys.find(k => k.replace(/\s+/g, "").toUpperCase() === cleanTarget || k.replace(/\s+/g, "").toUpperCase().includes(cleanTarget));
       };
-      
-      let targetLot = selectedTab;
-      if (targetLot === "TODAS") {
-        const validLots = realLots;
-        targetLot = validLots.length > 0 ? validLots[validLots.length - 1] : "TODAS";
-      }
-      
-      const tabKey = getPD09TabName(targetLot);
-      const tabData = tabKey ? window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.09'].byTab[tabKey] : null;
-      const runsDetail = tabData ? tabData.runs_detail : null;
-      
+
       let tableRowsHtml = '';
-      if (runsDetail && runsDetail.length > 0) {
-        runsDetail.forEach(run => {
-          const isMoistureOk = run.hum_final !== null && run.hum_final <= 4.5;
-          const isTempOk = run.cumple_2h_75c;
-          const complies = isMoistureOk && isTempOk;
-          
-          let humText = '—';
-          if (run.hum_final !== null) {
-            const humColor = run.hum_final <= 4.2 ? '#059669' : run.hum_final <= 4.5 ? '#d97706' : '#dc2626';
-            humText = `<span style="color:${humColor}; font-weight:700; font-family:var(--mono);">${run.hum_final.toFixed(2)}%</span>`;
+      realLots.forEach(lotName => {
+        const tabKey = getPD09TabName(lotName);
+        const tabData = tabKey ? window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.09'].byTab[tabKey] : null;
+        const runsDetail = tabData ? tabData.runs_detail : null;
+        
+        let activeRuns = [];
+        if (runsDetail && runsDetail.length > 0) {
+          activeRuns = runsDetail.filter(r => r.hum_final !== null || r.temp_avg !== null || r.consec_75c !== null);
+        }
+        
+        let complies = true;
+        let avgHum = null;
+        let maxHum = null;
+        let activeTempCount = 0;
+        let compliantTempCount = 0;
+        
+        if (activeRuns.length > 0) {
+          let sumHum = 0;
+          let countHum = 0;
+          activeRuns.forEach(run => {
+            if (run.hum_final !== null) {
+              sumHum += run.hum_final;
+              countHum++;
+              if (maxHum === null || run.hum_final > maxHum) {
+                maxHum = run.hum_final;
+              }
+              if (run.hum_final > 4.5) {
+                complies = false;
+              }
+            }
+            if (run.consec_75c !== null && run.consec_75c !== undefined) {
+              activeTempCount++;
+              if (run.cumple_2h_75c) {
+                compliantTempCount++;
+              } else {
+                complies = false;
+              }
+            }
+          });
+          if (countHum > 0) {
+            avgHum = sumHum / countHum;
           }
-          
-          const tempAvgText = run.temp_avg !== null ? `${run.temp_avg.toFixed(1)}°C` : '—';
-          const tempMaxText = run.temp_max !== null ? `${run.temp_max.toFixed(1)}°C` : '—';
-          
-          let consecText = '—';
-          if (run.consec_75c !== null && run.consec_75c !== undefined) {
-            const consecColor = run.consec_75c >= 2 ? '#059669' : '#dc2626';
-            consecText = `<span style="color:${consecColor}; font-weight:700; font-family:var(--mono);">${run.consec_75c} ${run.consec_75c === 1 ? 'hora' : 'horas'}</span>`;
-            if (run.consec_75c < 2) {
-              consecText += ' <span style="font-size:8px; color:#dc2626;">(Mín. 2h)</span>';
+        } else {
+          // Fallback a los valores globales del lote
+          const globHum = getRCCCValueForMetric(lotName, code, "% Humedad Final");
+          const globTemp = getRCCCValueForMetric(lotName, code, "Temp Deshidratacion C");
+          if (globHum !== null && globHum !== undefined) {
+            avgHum = globHum;
+            maxHum = globHum;
+            if (globHum > 4.5) complies = false;
+          }
+          if (globTemp !== null && globTemp !== undefined) {
+            activeTempCount = 1;
+            if (globTemp >= 75.0) {
+              compliantTempCount = 1;
+            } else {
+              compliantTempCount = 0;
+              complies = false;
             }
           }
+        }
+        
+        // Renderizar valores de Humedad
+        let humText = '—';
+        if (maxHum !== null) {
+          const humColor = maxHum <= 4.2 ? '#059669' : maxHum <= 4.5 ? '#d97706' : '#dc2626';
+          humText = `<span style="color:${humColor}; font-weight:700; font-family:var(--mono);">${maxHum.toFixed(2)}%</span>`;
+          if (avgHum !== null && Math.abs(avgHum - maxHum) > 0.01) {
+            humText += ` <span style="font-size:8.5px; color:var(--ink-400); font-family:var(--mono);">(Prom: ${avgHum.toFixed(2)}%)</span>`;
+          }
+        }
+        
+        // Renderizar Pasteurización
+        let tempText = '—';
+        if (activeTempCount > 0) {
+          const tempColor = compliantTempCount === activeTempCount ? '#059669' : '#dc2626';
+          tempText = `<span style="color:${tempColor}; font-weight:700; font-family:var(--mono);">${compliantTempCount}/${activeTempCount} Hornos</span>`;
+          if (compliantTempCount < activeTempCount) {
+            tempText += ` <span style="font-size:8px; color:#dc2626;">(Falta t≥2h)</span>`;
+          }
+        } else {
+          tempText = `<span style="color:#059669; font-weight:700; font-family:var(--mono);">1/1 Horno</span>`;
+        }
+        
+        const isSelected = (selectedTab === lotName) || (selectedTab === "TODAS" && lotName === realLots[realLots.length - 1]);
+        const rowBg = isSelected ? 'rgba(59,130,246,0.1)' : 'rgba(255,255,255,0.01)';
+        const rowBorder = isSelected ? 'border: 1.5px solid rgba(59,130,246,0.55); font-weight: 700;' : 'border-bottom: 1px solid var(--border-soft);';
+        
+        const badge = complies ? 
+          `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:8px; font-weight:800; padding:2px 5px; border-radius:3px; font-family:var(--mono);">CUMPLE</span>` :
+          `<span style="background:rgba(239,68,68,0.12); color:#dc2626; border:1px solid rgba(239,68,68,0.25); font-size:8px; font-weight:800; padding:2px 5px; border-radius:3px; font-family:var(--mono);">DESVIACIÓN</span>`;
           
-          const badge = complies ? 
-            `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:8px; font-weight:800; padding:2px 5px; border-radius:3px; font-family:var(--mono);">CUMPLE</span>` :
-            `<span style="background:rgba(239,68,68,0.12); color:#dc2626; border:1px solid rgba(239,68,68,0.25); font-size:8px; font-weight:800; padding:2px 5px; border-radius:3px; font-family:var(--mono);">DESVIACIÓN</span>`;
-            
-          tableRowsHtml += `
-            <tr style="border-bottom: 1px solid var(--border-soft); background: rgba(255,255,255,0.01);">
-              <td style="padding:6px 8px; font-weight:600; color:var(--ink-700);">${run.nombre}</td>
-              <td style="padding:6px 8px; text-align:right;">${humText}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-500);">${tempAvgText}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-600);">${tempMaxText}</td>
-              <td style="padding:6px 8px; text-align:right;">${consecText}</td>
-              <td style="padding:6px 8px; text-align:center;">${badge}</td>
-            </tr>
-          `;
-        });
-      } else {
-        tableRowsHtml = `
-          <tr>
-            <td colspan="6" style="padding:16px; text-align:center; color:var(--ink-400); font-style:italic;">
-              No hay datos registrados de corridas de hornos individuales para el lote ${targetLot}.
+        tableRowsHtml += `
+          <tr style="background: ${rowBg}; ${rowBorder}">
+            <td style="padding:6px 8px; color:${isSelected ? 'var(--accent2)' : 'var(--ink-700)'};">
+              <strong>${lotName}</strong> ${isSelected ? ' <span style="font-size:8px; color:var(--accent2); font-weight:normal; font-style:italic;">(Seleccionado)</span>' : ''}
             </td>
+            <td style="padding:6px 8px; text-align:right;">${humText}</td>
+            <td style="padding:6px 8px; text-align:right;">${tempText}</td>
+            <td style="padding:6px 8px; text-align:center;">${badge}</td>
           </tr>
         `;
-      }
+      });
       
       compPanel.innerHTML = `
         <div class="glass-card" style="padding:14px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
-            <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">🔥 Control de Pasteurización y Humedad Final (PCC-01)</h3>
-            <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Lote: ${targetLot}</span>
+            <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">🔥 Resumen por Lote: Control de Pasteurización y Humedad (PCC-01)</h3>
+            <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Monitoreo Continuo</span>
           </div>
           
           <div style="overflow-x:auto;">
             <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px; min-width:550px;">
               <thead>
                 <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
-                  <th style="padding:4px 8px;">Horno / Turno</th>
-                  <th style="padding:4px 8px; text-align:right;">Humedad Final (Lím ≤4.5%)</th>
-                  <th style="padding:4px 8px; text-align:right;">Temp Promedio</th>
-                  <th style="padding:4px 8px; text-align:right;">Temp Máxima</th>
-                  <th style="padding:4px 8px; text-align:right;">Tiempo ≥75°C (Mín 2h)</th>
+                  <th style="padding:4px 8px;">Lote</th>
+                  <th style="padding:4px 8px; text-align:right;">Humedad Final Máxima (Lím ≤4.5%)</th>
+                  <th style="padding:4px 8px; text-align:right;">Pasteurización (≥75°C por Mín 2h)</th>
                   <th style="padding:4px 8px; text-align:center;">Estado PCC-01</th>
                 </tr>
               </thead>
