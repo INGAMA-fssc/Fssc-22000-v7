@@ -6074,12 +6074,12 @@ function renderExcelControlPanel(L) {
   // 12. Control de Peso PT (RC.13) text
   const elTara = document.getElementById('panel_peso_tara');
   const elNeto = document.getElementById('panel_peso_neto');
-  const elStatus = document.getElementById('panel_peso_status');
+  const elPesoStatus = document.getElementById('panel_peso_status');
   if (elTara) elTara.textContent = L.peso.tara + ' kg';
   if (elNeto) elNeto.textContent = L.peso.pesoNeto + ' kg';
-  if (elStatus) {
-    elStatus.textContent = L.peso.pesoNeto >= 19.80 ? 'CUMPLE' : 'REVISAR';
-    elStatus.style.color = L.peso.pesoNeto >= 19.80 ? COLORS.ok : COLORS.fail;
+  if (elPesoStatus) {
+    elPesoStatus.textContent = L.peso.pesoNeto >= 19.80 ? 'CUMPLE' : 'REVISAR';
+    elPesoStatus.style.color = L.peso.pesoNeto >= 19.80 ? COLORS.ok : COLORS.fail;
   }
 
   // 13. Cajas pinchadas PT (RC.06)
