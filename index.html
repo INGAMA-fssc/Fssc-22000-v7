@@ -8244,7 +8244,8 @@ const RCCC_METADATA = {
     ],
     graficoMetricas: [
       { key: "% Dannadas", label: "% Dañadas (Hornos)", color: "#fb923c", limit: null, op: "max", type: "Calidad" },
-      { key: "% Severamente Dannadas", label: "% Sev. Dañadas (Hornos)", color: "#ef4444", limit: null, op: "max", type: "Calidad" }
+      { key: "% Severamente Dannadas", label: "% Sev. Dañadas (Hornos)", color: "#ef4444", limit: null, op: "max", type: "Calidad" },
+      { key: "% Chias", label: "% Chías (Hornos)", color: "#eab308", limit: null, op: "max", type: "Calidad" }
     ],
     justificacion: "RENDIMIENTO Y CALIDAD — Evaluar daño térmico en hornos. Las almendras quemadas sufren oxidación acelerada y pierden estabilidad comercial."
   },
@@ -8767,6 +8768,13 @@ function renderTendenciasRCCC() {
         </div>
         <div id="pcc01_compliance_panel" style="width: 100%;"></div>
       </div>
+      ` : currentRCCC === "RC.CC.04" ? `
+      <div style="display: flex; flex-direction: column; gap: 24px; width: 100%;">
+        <div style="position:relative; width:100%; height:320px;">
+          <canvas id="chartGeneralRCCC"></canvas>
+        </div>
+        <div id="cc04_audit_panel" style="width: 100%;"></div>
+      </div>
       ` : `
       <div style="position:relative; width:100%; height:380px;">
         <canvas id="chartGeneralRCCC"></canvas>
@@ -9164,6 +9172,123 @@ function drawGeneralRCCCChart(code) {
     return;
   }
 
+  if (code === "RC.CC.04") {
+    const cv = document.getElementById('chartGeneralRCCC');
+    if (!cv || !window.Chart) return;
+    
+    destroyChart('chartGeneralRCCC');
+    
+    const realLots = (window.TAB_REFERENCE || []).filter(t => t !== "TODAS").filter(lotName => {
+      const val = getRCCCValForLot(lotName, code, "% Dannadas");
+      return val !== null && val !== undefined;
+    });
+    const labels = realLots;
+    
+    const danadasVals = realLots.map(lot => getRCCCValForLot(lot, code, "% Dannadas"));
+    const severasVals = realLots.map(lot => getRCCCValForLot(lot, code, "% Severamente Dannadas"));
+    const chiasVals = realLots.map(lot => getRCCCValForLot(lot, code, "% Chias"));
+    
+    charts.chartGeneralRCCC = new Chart(cv, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: '% Dañadas (Hornos)', data: danadasVals, borderColor: '#f97316', backgroundColor: '#f97316', borderWidth: 2, fill: false, tension: 0.35, pointRadius: 4 },
+          { label: '% Severamente Dañadas', data: severasVals, borderColor: '#ef4444', backgroundColor: '#ef4444', borderWidth: 2, fill: false, tension: 0.35, pointRadius: 4 },
+          { label: '% Chías (Hornos)', data: chiasVals, borderColor: '#eab308', backgroundColor: '#eab308', borderWidth: 2, fill: false, tension: 0.35, pointRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } }
+        },
+        scales: {
+          y: { min: 0.0, max: 20.0, ticks: { font: { family: 'var(--mono)', size: 9 }, color: 'var(--ink-500)' } },
+          x: { ticks: { font: { family: 'var(--sans)', size: 9, weight: '600' }, color: 'var(--ink-700)' } }
+        }
+      }
+    });
+    
+    const auditPanel = document.getElementById('cc04_audit_panel');
+    if (auditPanel) {
+      let tableRowsHtml = '';
+      realLots.forEach(lotName => {
+        const dVal = getRCCCValForLot(lotName, code, "% Dannadas") || 0;
+        const sVal = getRCCCValForLot(lotName, code, "% Severamente Dannadas") || 0;
+        const cVal = getRCCCValForLot(lotName, code, "% Chias") || 0;
+        const totalDefect = dVal + sVal + cVal;
+        
+        let riskColor = '#059669';
+        let riskBg = 'rgba(16,185,129,0.12)';
+        let riskText = 'BAJO';
+        let actionText = 'Línea de selección fluida.';
+        
+        if (totalDefect > 18.0) {
+          riskColor = '#dc2626';
+          riskBg = 'rgba(239,68,68,0.12)';
+          riskText = 'ALTO (Saturación)';
+          actionText = '🚨 Alertar a Selección PT (PPRo-06). Reducir velocidad de cinta.';
+        } else if (totalDefect > 10.0) {
+          riskColor = '#d97706';
+          riskBg = 'rgba(245,158,11,0.12)';
+          riskText = 'MODERADO';
+          actionText = 'Reforzar monitoreo de defectos en mesa.';
+        }
+        
+        const isSelected = (selectedTab === lotName) || (selectedTab === "TODAS" && lotName === realLots[realLots.length - 1]);
+        const rowBg = isSelected ? 'rgba(59,130,246,0.1)' : 'rgba(255,255,255,0.01)';
+        const rowBorder = isSelected ? 'border: 1.5px solid rgba(59,130,246,0.55); font-weight: 700;' : 'border-bottom: 1px solid var(--border-soft);';
+        
+        tableRowsHtml += `
+          <tr style="background: ${rowBg}; ${rowBorder} cursor: pointer;" onclick="selectTabRCCC('${lotName}')">
+            <td style="padding:8px; color:${isSelected ? 'var(--accent2)' : 'var(--ink-700)'};">
+              <strong>${lotName}</strong> ${isSelected ? ' <span style="font-size:8px; color:var(--accent2); font-weight:normal; font-style:italic;">(Seleccionado)</span>' : ''}
+            </td>
+            <td style="padding:8px; text-align:right; font-family:var(--mono);">${dVal.toFixed(2)}%</td>
+            <td style="padding:8px; text-align:right; font-family:var(--mono); color:#ef4444;">${sVal.toFixed(2)}%</td>
+            <td style="padding:8px; text-align:right; font-family:var(--mono); color:#d97706;">${cVal.toFixed(2)}%</td>
+            <td style="padding:8px; text-align:right; font-family:var(--mono); font-weight:700;">${totalDefect.toFixed(2)}%</td>
+            <td style="padding:8px; text-align:center;">
+              <span style="background:${riskBg}; color:${riskColor}; border:1px solid ${riskColor}33; font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px; font-family:var(--mono);">${riskText}</span>
+            </td>
+            <td style="padding:8px; color:var(--ink-500); font-size:9.5px; font-style:italic;">${actionText}</td>
+          </tr>
+        `;
+      });
+      
+      auditPanel.innerHTML = `
+        <div class="glass-card" style="padding:14px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
+            <h3 style="font-size:11.5px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">⚠️ Evaluación de Carga de Defectos para Selección PT (Precursor de PPRo-06)</h3>
+            <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Auditoría Preventiva FSSC 22000</span>
+          </div>
+          
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px; min-width:650px;">
+              <thead>
+                <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
+                  <th style="padding:6px 8px;">Lote</th>
+                  <th style="padding:6px 8px; text-align:right;">% Dañadas</th>
+                  <th style="padding:6px 8px; text-align:right; color:#ef4444;">% Sev. Dañadas</th>
+                  <th style="padding:6px 8px; text-align:right; color:#d97706;">% Chías</th>
+                  <th style="padding:6px 8px; text-align:right;">Carga Total Defectos</th>
+                  <th style="padding:6px 8px; text-align:center;">Riesgo de Saturación</th>
+                  <th style="padding:6px 8px;">Acción Correctiva Preventiva</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+    
+    return;
+  }
 
   if (code === "RC.PD.09") {
     const cvHum = document.getElementById('chartGeneralRCCC_PD09_Humedad');
