@@ -422,18 +422,49 @@ def parse_rc_cc_05(rows):
     danadas = []
     severas = []
     ausente = True
+    muestras_detalle = []
     for row in data_rows:
-        pct_vals = [to_float(cell) for cell in row if '%' in cell]
-        pct_vals = [value for value in pct_vals if value is not None]
-        if len(pct_vals) >= 2:
-            danadas.append(pct_vals[-2])
-            severas.append(pct_vals[-1])
-        if 'AUSENTE' not in row:
+        # pad row to len 25
+        c = [cell if cell is not None else '' for cell in row]
+        while len(c) < 25:
+            c.append('')
+            
+        num = c[0].strip()
+        hora = c[1].strip()
+        tipo = c[2].strip()
+        calibre = to_float(c[6])
+        pct_dan = to_float(c[8])
+        pct_sev = to_float(c[10])
+        
+        if pct_dan is not None:
+            danadas.append(pct_dan)
+        if pct_sev is not None:
+            severas.append(pct_sev)
+            
+        mat_ext = c[20].strip().upper()
+        if mat_ext != 'AUSENTE':
             ausente = False
+            
+        estado = "RECH" if c[23].strip().upper() == 'X' else "APROB"
+        observaciones = c[24].strip()
+        
+        muestras_detalle.append({
+            'num': num,
+            'hora': hora,
+            'tipo': tipo,
+            'calibre': calibre,
+            'pct_dan': pct_dan,
+            'pct_sev': pct_sev,
+            'mat_ext': mat_ext,
+            'estado': estado,
+            'observaciones': observaciones
+        })
+        
     return {
         '% Danadas': round_half_up(sum(danadas) / len(danadas), 2) if danadas else None,
         '% Sev. Danadas': round_half_up(sum(severas) / len(severas), 2) if severas else None,
         'Mat. Extranos': 'AUSENTE' if ausente else 'OBSERVAR',
+        'muestras_detalle': muestras_detalle
     }
 
 
@@ -1026,6 +1057,16 @@ def summarize_code(code):
                         'hist': [round_half_up(value, 2) for value in numeric_payloads],
                     }
                     continue
+            list_items = [item[key] for item in values if isinstance(item.get(key), list)]
+            if list_items:
+                flat_list = []
+                for lst in list_items:
+                    flat_list.extend(lst)
+                merged[key] = {
+                    'valor': flat_list
+                }
+                continue
+                
             numeric = [item[key] for item in values if isinstance(item.get(key), (int, float))]
             if numeric:
                 merged[key] = {
