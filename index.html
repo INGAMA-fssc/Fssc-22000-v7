@@ -9240,22 +9240,52 @@ function drawGeneralRCCCChart(code) {
         `;
       };
       
-      const lotForCalibres = (selectedTab === "TODAS") ? realLots[realLots.length - 1] : selectedTab;
-      const mVal = getRCCCValForLot(lotForCalibres, code, "Calibre Medium (110-129)");
-      const mi1Val = getRCCCValForLot(lotForCalibres, code, "Calibre Midget (140-160)");
-      const mi2Val = getRCCCValForLot(lotForCalibres, code, "Calibre Midget (160-180)");
-      const tVal = getRCCCValForLot(lotForCalibres, code, "Calibre Super/Tiny (181-220)");
+      let mVal = null;
+      let mi1Val = null;
+      let mi2Val = null;
+      let tVal = null;
+      let titleSuffix = selectedTab;
+      
+      if (selectedTab === "TODAS") {
+        titleSuffix = "Promedio General (Todos los Lotes)";
+        let mSum = 0, mCount = 0;
+        let mi1Sum = 0, mi1Count = 0;
+        let mi2Sum = 0, mi2Count = 0;
+        let tSum = 0, tCount = 0;
+        
+        realLots.forEach(lot => {
+          const m = getRCCCValForLot(lot, code, "Calibre Medium (110-129)");
+          const mi1 = getRCCCValForLot(lot, code, "Calibre Midget (140-160)");
+          const mi2 = getRCCCValForLot(lot, code, "Calibre Midget (160-180)");
+          const t = getRCCCValForLot(lot, code, "Calibre Super/Tiny (181-220)");
+          
+          if (m !== null && m !== undefined) { mSum += m; mCount++; }
+          if (mi1 !== null && mi1 !== undefined) { mi1Sum += mi1; mi1Count++; }
+          if (mi2 !== null && mi2 !== undefined) { mi2Sum += mi2; mi2Count++; }
+          if (t !== null && t !== undefined) { tSum += t; tCount++; }
+        });
+        
+        if (mCount > 0) mVal = mSum / mCount;
+        if (mi1Count > 0) mi1Val = mi1Sum / mi1Count;
+        if (mi2Count > 0) mi2Val = mi2Sum / mi2Count;
+        if (tCount > 0) tVal = tSum / tCount;
+      } else {
+        mVal = getRCCCValForLot(selectedTab, code, "Calibre Medium (110-129)");
+        mi1Val = getRCCCValForLot(selectedTab, code, "Calibre Midget (140-160)");
+        mi2Val = getRCCCValForLot(selectedTab, code, "Calibre Midget (160-180)");
+        tVal = getRCCCValForLot(selectedTab, code, "Calibre Super/Tiny (181-220)");
+      }
       
       calibresPanel.innerHTML = `
         <div style="display:flex; flex-direction:column; gap:8px;">
           <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:4px;">
-            <h4 style="font-size:11px; font-weight:700; margin:0; color:var(--accent2);">⚖️ Calibres y Peso de Muestra: ${lotForCalibres}</h4>
+            <h4 style="font-size:11px; font-weight:700; margin:0; color:var(--accent2);">⚖️ Calibres y Peso de Muestra: ${titleSuffix}</h4>
             <span style="font-size:9.5px; font-family:var(--mono); color:var(--ink-500);">Estándar Técnico Comercial</span>
           </div>
           <div style="display: flex; gap: 12px; width: 100%; flex-wrap: wrap;">
             ${getCalibreHtml("MEDIUM", "110-129", mVal, 110, 129, "Dentro del límite para medium")}
-            ${getCalibreHtml("MIDGET (I)", "140-160", mi1Val, 140, 160, "Se convierte a Midget")}
-            ${getCalibreHtml("MIDGET (II)", "160-180", mi2Val, 160, 180, "Dentro del límite de Midget")}
+            ${getCalibreHtml("MEZCLADA", "140-160", mi1Val, 140, 160, "Se convierte a Midget")}
+            ${getCalibreHtml("MIDGET", "160-180", mi2Val, 160, 180, "Dentro del límite de Midget")}
             ${getCalibreHtml("SUPER / TINY", "181-220", tVal, 181, 220, "Se convierte Super/Tiny")}
           </div>
         </div>
