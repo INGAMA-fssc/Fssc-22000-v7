@@ -421,8 +421,16 @@ def parse_rc_cc_05(rows):
     data_rows = [row for row in rows[7:] if len(row) > 23 and row[0].strip().isdigit() and row[1].strip()]
     danadas = []
     severas = []
+    chipped = []
+    pedazos = []
+    chias = []
+    podrida = []
+    cascarilla = []
+    c_prod = []
+    c_muest = []
     ausente = True
     muestras_detalle = []
+    
     for row in data_rows:
         # pad row to len 25
         c = [cell if cell is not None else '' for cell in row]
@@ -432,14 +440,35 @@ def parse_rc_cc_05(rows):
         num = c[0].strip()
         hora = c[1].strip()
         tipo = c[2].strip()
+        cajas_prod = to_float(c[3])
+        cajas_muest = to_float(c[4])
         calibre = to_float(c[6])
         pct_dan = to_float(c[8])
         pct_sev = to_float(c[10])
+        pct_chipped = to_float(c[12])
+        pct_pedazos = to_float(c[14])
+        pct_chias = to_float(c[16])
+        pct_podrida = to_float(c[18])
+        pct_cascarilla = to_float(c[19])
         
         if pct_dan is not None:
             danadas.append(pct_dan)
         if pct_sev is not None:
             severas.append(pct_sev)
+        if pct_chipped is not None:
+            chipped.append(pct_chipped)
+        if pct_pedazos is not None:
+            pedazos.append(pct_pedazos)
+        if pct_chias is not None:
+            chias.append(pct_chias)
+        if pct_podrida is not None:
+            podrida.append(pct_podrida)
+        if pct_cascarilla is not None:
+            cascarilla.append(pct_cascarilla)
+        if cajas_prod is not None:
+            c_prod.append(cajas_prod)
+        if cajas_muest is not None:
+            c_muest.append(cajas_muest)
             
         mat_ext = c[20].strip().upper()
         if mat_ext != 'AUSENTE':
@@ -452,9 +481,16 @@ def parse_rc_cc_05(rows):
             'num': num,
             'hora': hora,
             'tipo': tipo,
+            'cajas_prod': cajas_prod,
+            'cajas_muest': cajas_muest,
             'calibre': calibre,
             'pct_dan': pct_dan,
             'pct_sev': pct_sev,
+            'pct_chipped': pct_chipped,
+            'pct_pedazos': pct_pedazos,
+            'pct_chias': pct_chias,
+            'pct_podrida': pct_podrida,
+            'pct_cascarilla': pct_cascarilla,
             'mat_ext': mat_ext,
             'estado': estado,
             'observaciones': observaciones
@@ -463,6 +499,13 @@ def parse_rc_cc_05(rows):
     return {
         '% Danadas': round_half_up(sum(danadas) / len(danadas), 2) if danadas else None,
         '% Sev. Danadas': round_half_up(sum(severas) / len(severas), 2) if severas else None,
+        '% Chipped': round_half_up(sum(chipped) / len(chipped), 2) if chipped else None,
+        '% Pedazos': round_half_up(sum(pedazos) / len(pedazos), 2) if pedazos else None,
+        '% Chias PT': round_half_up(sum(chias) / len(chias), 2) if chias else None,
+        '% Podrida PT': round_half_up(sum(podrida) / len(podrida), 2) if podrida else None,
+        '% Cascarilla PT': round_half_up(sum(cascarilla) / len(cascarilla), 2) if cascarilla else None,
+        'Cajas Producidas': sum(c_prod) if c_prod else 0,
+        'Cajas Muestreadas': sum(c_muest) if c_muest else 0,
         'Mat. Extranos': 'AUSENTE' if ausente else 'OBSERVAR',
         'muestras_detalle': muestras_detalle
     }
