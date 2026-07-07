@@ -418,6 +418,16 @@ def parse_rc_cc_04(rows):
 
 
 def parse_rc_cc_05(rows):
+    planilla = ""
+    for r in rows:
+        if len(r) > 1 and r[0] == '__tab_name__':
+            planilla = r[1]
+            break
+            
+    fecha = ""
+    if len(rows) > 4 and len(rows[4]) > 15 and rows[4][15] is not None:
+        fecha = str(rows[4][15]).strip()
+        
     data_rows = [row for row in rows[7:] if len(row) > 23 and row[0].strip().isdigit() and row[1].strip()]
     danadas = []
     severas = []
@@ -480,6 +490,8 @@ def parse_rc_cc_05(rows):
         muestras_detalle.append({
             'num': num,
             'hora': hora,
+            'fecha': fecha,
+            'planilla': planilla,
             'tipo': tipo,
             'cajas_prod': cajas_prod,
             'cajas_muest': cajas_muest,
@@ -1077,6 +1089,8 @@ def summarize_code(code):
         bucket = group_name(code, tab['name'], index, rows=rows)
         if not bucket:
             continue
+        if code == 'RC.CC.05':
+            rows.append(['__tab_name__', tab['name']])
         summary = parser(rows)
         buckets[bucket].append(summary)
         samples[bucket] += 1
