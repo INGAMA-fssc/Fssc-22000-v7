@@ -9375,7 +9375,7 @@ function drawGeneralRCCCChart(code) {
     return;
   }
   
-      if (code === "RC.CC.05") {
+        if (code === "RC.CC.05") {
     const cv = document.getElementById('chartGeneralRCCC');
     if (!cv || !window.Chart) return;
     
@@ -9767,9 +9767,15 @@ function drawGeneralRCCCChart(code) {
 
           <!-- ROW 3: DETAILED TABLE -->
           <div class="glass-card" style="padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px; flex-wrap:wrap; gap:8px;">
               <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">${bitacoraTitulo}</h3>
-              <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Monitoreo FSSC 22000</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-size:9.5px; font-weight:700; color:var(--ink-500);">Filtrar por Lote:</span>
+                <select id="bitacora_lote_select" onchange="setTab(this.value)" style="background:rgba(30,41,59,0.5); border:1px solid var(--border-soft); color:var(--ink-800); font-size:9.5px; font-family:var(--sans); padding:3px 8px; border-radius:4px; font-weight:700; cursor:pointer;">
+                  <option value="TODAS" ${selectedTab === "TODAS" ? "selected" : ""}>TODAS (Histórico General)</option>
+                  ${realLots.map(lot => `<option value="${lot}" ${selectedTab === lot ? "selected" : ""}>${lot}</option>`).join('')}
+                </select>
+              </div>
             </div>
             
             <div style="display:flex; gap:16px; margin-bottom:12px; flex-wrap:wrap;">
