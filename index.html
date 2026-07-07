@@ -9375,7 +9375,7 @@ function drawGeneralRCCCChart(code) {
     return;
   }
   
-        if (code === "RC.CC.05") {
+          if (code === "RC.CC.05") {
     const cv = document.getElementById('chartGeneralRCCC');
     if (!cv || !window.Chart) return;
     
@@ -9517,20 +9517,7 @@ function drawGeneralRCCCChart(code) {
 
     const reprocessPanel = document.getElementById('cc05_reprocess_panel');
     if (reprocessPanel) {
-      let allSamples = [];
       const targetLots = (selectedTab === "TODAS") ? realLots : [selectedTab];
-      
-      targetLots.forEach(lotName => {
-        const lotData = window.AGGREGATES_BY_TAB_GENERATED ? window.AGGREGATES_BY_TAB_GENERATED[lotName] : null;
-        const lotCC05 = lotData ? lotData['RC.CC.05'] : null;
-        const samples = (lotCC05 && lotCC05.controles && lotCC05.controles.muestras_detalle && lotCC05.controles.muestras_detalle.valor) ? lotCC05.controles.muestras_detalle.valor : [];
-        samples.forEach(s => {
-          allSamples.push({
-            lot: lotName,
-            ...s
-          });
-        });
-      });
       
       const getCalibreLimitForType = (tipo) => {
         const t = String(tipo || "").toUpperCase();
@@ -9542,102 +9529,114 @@ function drawGeneralRCCCChart(code) {
         return null;
       };
       
-      let tableRowsHtml = '';
-      let anomaliesCount = 0;
-      let reprocessedCount = 0;
-      let matExtComplies = true;
-      let estadoLiberacion = 'APROBADO';
+      const lotSummaryData = [];
+      let totalProdBoxes = 0;
+      const typeBreakdown = {
+        "Medium": 0,
+        "Mezclada": 0,
+        "Midget": 0,
+        "Tiny": 0,
+        "Super/Tiny": 0,
+        "Chipped": 0,
+        "Otros": 0
+      };
       
-      // Calculate boxes directly from unique planillas to avoid double-counting
-      const uniquePlanillas = {};
-      allSamples.forEach(s => {
-        if (s.planilla) {
-          uniquePlanillas[s.planilla] = {
-            prod: s.cajas_prod || 0,
-            muest: s.cajas_muest || 0
-          };
-        }
-      });
-      
-      let totalCajasProd = 0;
-      let totalCajasMuest = 0;
-      Object.values(uniquePlanillas).forEach(p => {
-        totalCajasProd += p.prod;
-        totalCajasMuest += p.muest;
-      });
-      
-      allSamples.forEach((s) => {
-        const calibreLimit = getCalibreLimitForType(s.tipo);
-        let calibreComplies = true;
-        let calibreLimitStr = '-';
-        if (calibreLimit && s.calibre !== null && s.calibre > 0) {
-          calibreLimitStr = `${calibreLimit.min}-${calibreLimit.max}`;
-          if (s.calibre < calibreLimit.min || s.calibre > calibreLimit.max) {
-            calibreComplies = false;
+      targetLots.forEach(lotName => {
+        const lotData = window.AGGREGATES_BY_TAB_GENERATED ? window.AGGREGATES_BY_TAB_GENERATED[lotName] : null;
+        const lotCC05 = lotData ? lotData['RC.CC.05'] : null;
+        const samples = (lotCC05 && lotCC05.controles && lotCC05.controles.muestras_detalle && lotCC05.controles.muestras_detalle.valor) ? lotCC05.controles.muestras_detalle.valor : [];
+        
+        let sumDan = 0, countDan = 0;
+        let sumSev = 0, countSev = 0;
+        let hasMatExt = false;
+        let hasViolations = false;
+        let hasReprocess = false;
+        
+        samples.forEach(s => {
+          if (s.pct_dan !== null && s.pct_dan !== undefined) { sumDan += s.pct_dan; countDan++; }
+          if (s.pct_sev !== null && s.pct_sev !== undefined) { sumSev += s.pct_sev; countSev++; }
+          if (s.mat_ext && s.mat_ext !== 'AUSENTE') { hasMatExt = true; }
+          
+          const calibreLimit = getCalibreLimitForType(s.tipo);
+          if (calibreLimit && s.calibre !== null && s.calibre > 0) {
+            if (s.calibre < calibreLimit.min || s.calibre > calibreLimit.max) {
+              hasViolations = true;
+            }
           }
-        }
+          if (s.estado === 'RECH') {
+            hasViolations = true;
+          }
+          if ((s.observaciones || "").toLowerCase().includes("reproce") || (s.observaciones || "").toLowerCase().includes("revisada")) {
+            hasReprocess = true;
+          }
+          
+          // Boxes production
+          const boxes = s.cajas_prod || 0;
+          totalProdBoxes += boxes;
+          
+          const tipo = String(s.tipo || "").toUpperCase();
+          if (tipo.includes("MEDIUM")) {
+            typeBreakdown["Medium"] += boxes;
+          } else if (tipo.includes("MEZCLADA")) {
+            typeBreakdown["Mezclada"] += boxes;
+          } else if (tipo.includes("MIDGET")) {
+            typeBreakdown["Midget"] += boxes;
+          } else if (tipo.includes("TINY") && !tipo.includes("SUPER")) {
+            typeBreakdown["Tiny"] += boxes;
+          } else if (tipo.includes("SUPER")) {
+            typeBreakdown["Super/Tiny"] += boxes;
+          } else if (tipo.includes("CHIP")) {
+            typeBreakdown["Chipped"] += boxes;
+          } else {
+            typeBreakdown["Otros"] += boxes;
+          }
+        });
         
-        const isRejected = (s.estado === 'RECH');
-        const isReprocessed = (s.observaciones || "").toLowerCase().includes("reproce") || (s.observaciones || "").toLowerCase().includes("revisada");
-        const isDefectViolation = (s.pct_dan > 5.0 || s.pct_sev > 4.0);
-        const hasCalibreViolation = (!calibreComplies && s.calibre !== null && s.calibre > 0 && s.tipo && getCalibreLimitForType(s.tipo) !== null);
+        const avgDan = countDan > 0 ? sumDan / countDan : 0;
+        const avgSev = countSev > 0 ? sumSev / countSev : 0;
         
-        if (s.mat_ext && s.mat_ext !== 'AUSENTE') {
-          matExtComplies = false;
+        if (samples.length > 0) {
+          lotSummaryData.push({
+            lot: lotName,
+            avgDan,
+            avgSev,
+            hasMatExt,
+            hasViolations,
+            hasReprocess
+          });
         }
-        
-        if (isRejected || hasCalibreViolation || isDefectViolation) {
-          estadoLiberacion = 'REPROCESADO';
-        }
-        
-        if (selectedTab === "TODAS" && !isRejected && !isReprocessed && !hasCalibreViolation && !isDefectViolation) {
-          return; 
-        }
-        
-        if (isRejected || hasCalibreViolation || isDefectViolation) {
-          anomaliesCount++;
-        }
-        if (isReprocessed) {
-          reprocessedCount++;
-        }
-        
-        let statusBadge = '';
-        if (isRejected) {
-          statusBadge = `<span style="background:rgba(239,68,68,0.12); color:#dc2626; border:1px solid rgba(239,68,68,0.25); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px; font-family:var(--mono);">RECHAZADO</span>`;
-        } else if (hasCalibreViolation) {
-          statusBadge = `<span style="background:rgba(245,158,11,0.12); color:#d97706; border:1px solid rgba(245,158,11,0.25); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px; font-family:var(--mono);">FUERA RANGO</span>`;
+      });
+      
+      let tableRowsHtml = '';
+      lotSummaryData.forEach(row => {
+        let matExtBadge = row.hasMatExt ? 
+          `<span style="background:rgba(239,68,68,0.12); color:#dc2626; border:1px solid rgba(239,68,68,0.25); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px;">PRESENCIA</span>` :
+          `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px;">AUSENTE</span>`;
+          
+        let calibreBadge = '';
+        if (!row.hasViolations) {
+          calibreBadge = `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px;">CONFORME</span>`;
+        } else if (row.hasReprocess) {
+          calibreBadge = `<span style="background:rgba(245,158,11,0.12); color:#d97706; border:1px solid rgba(245,158,11,0.25); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px;">REPROCESADO</span>`;
         } else {
-          statusBadge = `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px; font-family:var(--mono);">✅ CONFORME</span>`;
+          calibreBadge = `<span style="background:rgba(239,68,68,0.12); color:#dc2626; border:1px solid rgba(239,68,68,0.25); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px;">DESVIACIÓN</span>`;
         }
         
-        const calibreText = (s.calibre !== null && s.calibre > 0) ? 
-          `<span style="font-weight:700; color:${calibreComplies ? 'var(--ink-700)' : '#dc2626'}; font-family:var(--mono);">${s.calibre}</span>` : '-';
-          
-        const danText = (s.pct_dan !== null) ? `<span style="color:${s.pct_dan > 5.0 ? '#dc2626' : 'var(--ink-700)'}; font-family:var(--mono);">${s.pct_dan.toFixed(2)}%</span>` : '-';
-        const sevText = (s.pct_sev !== null) ? `<span style="color:${s.pct_sev > 4.0 ? '#dc2626' : 'var(--ink-700)'}; font-family:var(--mono);">${s.pct_sev.toFixed(2)}%</span>` : '-';
-        
-        const cajasText = (s.cajas_prod !== null && s.cajas_muest !== null) ? 
-          `<span style="font-family:var(--mono); color:var(--ink-700);">${s.cajas_prod} / ${s.cajas_muest}</span>` : '-';
-          
-        let obsStyle = '';
-        if (isReprocessed) {
-          obsStyle = 'color:#059669; font-weight:700; background:rgba(16,185,129,0.06); padding:2px 6px; border-radius:3px; border:1px dashed rgba(16,185,129,0.3);';
-        } else if (isRejected) {
-          obsStyle = 'color:#dc2626; font-weight:700; background:rgba(239,68,68,0.06); padding:2px 6px; border-radius:3px; border:1px dashed rgba(239,68,68,0.3);';
+        let libBadge = '';
+        if (!row.hasViolations && !row.hasMatExt) {
+          libBadge = `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:9px; font-weight:800; padding:3px 8px; border-radius:4px;">LOTE LIBERADO</span>`;
+        } else {
+          libBadge = `<span style="background:rgba(245,158,11,0.12); color:#d97706; border:1px solid rgba(245,158,11,0.25); font-size:9px; font-weight:800; padding:3px 8px; border-radius:4px;">APROBADO C/ REPROCESO</span>`;
         }
         
         tableRowsHtml += `
-          <tr style="border-bottom:1px solid var(--border-soft); background:rgba(255,255,255,0.015);">
-            <td style="padding:8px; color:var(--ink-500); font-family:var(--mono);">${s.lot}</td>
-            <td style="padding:8px; color:var(--ink-600); font-family:var(--mono);">${s.fecha || '-'}</td>
-            <td style="padding:8px; color:var(--ink-600); font-family:var(--mono);">${s.planilla || '-'} / Mues ${s.num} (${s.hora})</td>
-            <td style="padding:8px; text-align:right;">${cajasText}</td>
-            <td style="padding:8px;"><strong>${s.tipo}</strong></td>
-            <td style="padding:8px; text-align:right;">${calibreText} <span style="font-size:8.5px; color:var(--ink-400);">(${calibreLimitStr})</span></td>
-            <td style="padding:8px; text-align:right;">${danText}</td>
-            <td style="padding:8px; text-align:right;">${sevText}</td>
-            <td style="padding:8px; text-align:center;">${statusBadge}</td>
-            <td style="padding:8px;"><span style="${obsStyle}">${s.observaciones || '-'}</span></td>
+          <tr style="border-bottom:1px solid var(--border-soft); background:rgba(255,255,255,0.015); cursor:pointer;" onclick="setTab('${row.lot}')">
+            <td style="padding:8px; font-weight:700; color:var(--ink-800); font-family:var(--mono);">${row.lot}</td>
+            <td style="padding:8px; text-align:right; font-family:var(--mono); color:${row.avgDan > 5.0 ? '#dc2626' : 'var(--ink-700)'};">${row.avgDan.toFixed(2)}%</td>
+            <td style="padding:8px; text-align:right; font-family:var(--mono); color:${row.avgSev > 4.0 ? '#dc2626' : 'var(--ink-700)'};">${row.avgSev.toFixed(2)}%</td>
+            <td style="padding:8px; text-align:center;">${matExtBadge}</td>
+            <td style="padding:8px; text-align:center;">${calibreBadge}</td>
+            <td style="padding:8px; text-align:center;">${libBadge}</td>
           </tr>
         `;
       });
@@ -9645,165 +9644,102 @@ function drawGeneralRCCCChart(code) {
       if (!tableRowsHtml) {
         tableRowsHtml = `
           <tr>
-            <td colspan="10" style="padding:20px; text-align:center; color:var(--ink-400); font-style:italic;">
-              No se registran desviaciones de calibres ni cajas reprocesadas en el lote seleccionado.
+            <td colspan="6" style="padding:20px; text-align:center; color:var(--ink-400); font-style:italic;">
+              No se registran datos para los lotes seleccionados.
             </td>
           </tr>
         `;
       }
       
-      const tasaMuestreo = totalCajasProd > 0 ? (totalCajasMuest / totalCajasProd) * 100 : 0;
-      
-      // Calculate commercial averages directly from allSamples
-      let chipSum = 0, chipCount = 0;
-      let pedSum = 0, pedCount = 0;
-      let chiasSum = 0, chiasCount = 0;
-      let podSum = 0, podCount = 0;
-      let cascSum = 0, cascCount = 0;
-      
-      allSamples.forEach(s => {
-        if (s.pct_chipped !== null && s.pct_chipped !== undefined) { chipSum += s.pct_chipped; chipCount++; }
-        if (s.pct_pedazos !== null && s.pct_pedazos !== undefined) { pedSum += s.pct_pedazos; pedCount++; }
-        if (s.pct_chias !== null && s.pct_chias !== undefined) { chiasSum += s.pct_chias; chiasCount++; }
-        if (s.pct_podrida !== null && s.pct_podrida !== undefined) { podSum += s.pct_podrida; podCount++; }
-        if (s.pct_cascarilla !== null && s.pct_cascarilla !== undefined) { cascSum += s.pct_cascarilla; cascCount++; }
-      });
-      
-      const avgChipped = chipCount > 0 ? chipSum / chipCount : 0;
-      const avgPedazos = pedCount > 0 ? pedSum / pedCount : 0;
-      const avgChias = chiasCount > 0 ? chiasSum / chiasCount : 0;
-      const avgPodrida = podCount > 0 ? podSum / podCount : 0;
-      const avgCascarilla = cascCount > 0 ? cascSum / cascCount : 0;
-      
-      const renderCommercialDefectBar = (label, val, limit = 5.0) => {
-        const valNum = val || 0;
-        const pctWidth = Math.min(100, (valNum / limit) * 100);
-        const barColor = (valNum >= limit) ? '#dc2626' : (valNum >= limit * 0.8) ? '#d97706' : 'var(--accent)';
+      const renderTypeBreakdownBar = (label, val, total) => {
+        if (total === 0) return '';
+        const pctWidth = (val / total) * 100;
+        if (val === 0) return '';
         return `
           <div style="display: flex; flex-direction: column; gap: 3px; font-size: 9.5px; width: 100%;">
             <div style="display: flex; justify-content: space-between; font-weight: 600;">
               <span style="color: var(--ink-700);">${label}</span>
-              <span style="font-family: var(--mono); color: ${barColor};">${valNum.toFixed(2)}% <span style="font-weight:normal; color:var(--ink-400);"> (Lm: ${limit.toFixed(1)}%)</span></span>
+              <span style="font-family: var(--mono); color: var(--accent);">${val.toLocaleString('en-US', {maximumFractionDigits:0})} <span style="font-weight:normal; color:var(--ink-400);">cajas (${pctWidth.toFixed(1)}%)</span></span>
             </div>
             <div style="width: 100%; height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; position: relative;">
-              <div style="width: ${pctWidth}%; height: 100%; background: ${barColor}; border-radius: 3px; transition: width 0.3s ease;"></div>
+              <div style="width: ${pctWidth}%; height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s ease;"></div>
             </div>
           </div>
         `;
       };
       
+      let breakdownHtml = '';
+      Object.keys(typeBreakdown).forEach(t => {
+        breakdownHtml += renderTypeBreakdownBar(t, typeBreakdown[t], totalProdBoxes);
+      });
+      if (!breakdownHtml) {
+        breakdownHtml = '<div style="font-size:10px; color:var(--ink-400); font-style:italic; text-align:center; padding:10px;">Sin datos de producción.</div>';
+      }
+      
       const bitacoraTitulo = (selectedTab === "TODAS") ? 
-        "🛡️ Bitácora Consolidada de Desviaciones y Reprocesos (Monitoreo General de Campaña)" : 
-        `🛡️ Bitácora de Desviaciones y Reprocesos: Lote ${selectedTab}`;
+        "🛡️ Resumen General de Calidad y Liberación (Toda la Campaña)" : 
+        `🛡️ Resumen de Calidad y Liberación: Lote ${selectedTab}`;
       
       reprocessPanel.innerHTML = `
-        <div style="display: flex; flex-direction: column; gap: 16px; width: 100%; margin-top: 10px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; width: 100%; margin-top: 10px; align-items: stretch;">
           
-          <!-- ROW 1: KPIs & CUMPLIMIENTO -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; width: 100%;">
-            
-            <!-- KPI 1: Volumen y Tasa de Muestreo -->
-            <div class="glass-card" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; border-left: 4px solid var(--accent); background:rgba(30,41,59,0.15);">
-              <div style="font-size: 9px; font-weight: 800; color: var(--ink-500); text-transform: uppercase; letter-spacing:0.3px;">📦 Volumen y Liberación de Cajas</div>
-              <div style="display: flex; align-items: baseline; gap: 8px; margin: 8px 0 4px 0;">
-                <span style="font-size: 20px; font-weight: 800; font-family: var(--mono); color: var(--ink-800);">${totalCajasProd}</span>
-                <span style="font-size: 10px; color: var(--ink-500);">Cajas Producidas</span>
-              </div>
-              <div style="font-size: 9.5px; color: var(--ink-600); display: flex; justify-content: space-between;">
-                <span>Muestreadas: <strong>${totalCajasMuest} cajas</strong></span>
-                <span>Tasa: <strong style="font-family:var(--mono); color:var(--accent);">${tasaMuestreo.toFixed(1)}%</strong></span>
-              </div>
+          <!-- CARD 1: ESPECIFICACIÓN DE CALIBRES (REF) -->
+          <div class="glass-card" style="flex: 1 1 240px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column;">
+            <div style="border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; margin-bottom: 10px;">
+              <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">📏 Especificación de Calibres</h3>
+              <span style="font-size: 9px; color: var(--ink-500); font-family: var(--sans);">Rango oficial de peso (pepas / libra)</span>
             </div>
-            
-            <!-- KPI 2: Control de Materias Extrañas (PPRO-06) -->
-            <div class="glass-card" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; border-left: 4px solid ${matExtComplies ? '#059669' : '#dc2626'}; background:rgba(30,41,59,0.15);">
-              <div style="font-size: 9px; font-weight: 800; color: var(--ink-500); text-transform: uppercase; letter-spacing:0.3px;">🛡️ Materias Extrañas (PPRo-06)</div>
-              <div style="margin: 8px 0 4px 0; display: flex; align-items: center; gap: 8px;">
-                ${matExtComplies ? 
-                  `<span style="font-size: 20px;">🛡️</span><span style="font-size: 13px; font-weight: 800; color: #059669; letter-spacing: 0.2px;">100% AUSENTE</span>` :
-                  `<span style="font-size: 20px;">🚨</span><span style="font-size: 13px; font-weight: 800; color: #dc2626; letter-spacing: 0.2px;">OBSERVAR PRESENCIA</span>`
-                }
-              </div>
-              <div style="font-size: 9.5px; color: var(--ink-600);">
-                ${matExtComplies ? 
-                  'Vidrio, madera, plástico y metales ausentes en PT.' : 
-                  `Se reportó presencia de materias extrañas en muestras.`
-                }
-              </div>
+            <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px;">
+                <tbody>
+                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                    <td style="padding: 5px 0; font-weight: 700; color: var(--ink-800);">1. Medium</td>
+                    <td style="padding: 5px 0; text-align: right; font-family: var(--mono); color: var(--accent);">110 a 130</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                    <td style="padding: 5px 0; font-weight: 700; color: var(--ink-800);">2. Mezclada</td>
+                    <td style="padding: 5px 0; text-align: right; font-family: var(--mono); color: var(--accent);">140 a 160</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                    <td style="padding: 5px 0; font-weight: 700; color: var(--ink-800);">3. Midget</td>
+                    <td style="padding: 5px 0; text-align: right; font-family: var(--mono); color: var(--accent);">160 a 180</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                    <td style="padding: 5px 0; font-weight: 700; color: var(--ink-800);">4. Tiny</td>
+                    <td style="padding: 5px 0; text-align: right; font-family: var(--mono); color: var(--accent);">181 a 220</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 5px 0; font-weight: 700; color: var(--ink-800);">5. Super/Tiny</td>
+                    <td style="padding: 5px 0; text-align: right; font-family: var(--mono); color: var(--accent);">Mayor a 220</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            
-            <!-- KPI 3: Desviaciones HACCP y Liberación -->
-            <div class="glass-card" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between; border-left: 4px solid ${estadoLiberacion === 'APROBADO' ? '#059669' : '#d97706'}; background:rgba(30,41,59,0.15);">
-              <div style="font-size: 9px; font-weight: 800; color: var(--ink-500); text-transform: uppercase; letter-spacing:0.3px;">🚦 Decisión de Liberación del Lote</div>
-              <div style="margin: 8px 0 4px 0;">
-                ${estadoLiberacion === 'APROBADO' ? 
-                  `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:11px; font-weight:800; padding:4px 8px; border-radius:4px; font-family:var(--mono);">LOTE LIBERADO</span>` :
-                  `<span style="background:rgba(245,158,11,0.12); color:#d97706; border:1px solid rgba(245,158,11,0.25); font-size:11px; font-weight:800; padding:4px 8px; border-radius:4px; font-family:var(--mono);">APROBADO C/ REPROCESO</span>`
-                }
-              </div>
-              <div style="font-size: 9.5px; color: var(--ink-600);">
-                ${estadoLiberacion === 'APROBADO' ? 
-                  'Todos los parámetros cumplen límites críticos.' : 
-                  `Desviación corregida: ${reprocessedCount} muestras reprocesadas.`
-                }
-              </div>
-            </div>
-
           </div>
           
-          <!-- ROW 2: BAR CHART PARETO DE DEFECTOS COMERCIALES -->
-          <div class="glass-card" style="padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
-              <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">📊 Desglose de Defectos Comerciales (Calidad Secundaria en PT)</h3>
-              <span style="font-size:9.5px; font-family:var(--mono); color:var(--ink-500);">Evaluación de Pérdida de Valor Comercial</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              ${renderCommercialDefectBar("Chipped (Raspadas / Peladas)", avgChipped, 5.0)}
-              ${renderCommercialDefectBar("Pedazos (Partidas / Rotas)", avgPedazos, 5.0)}
-              ${renderCommercialDefectBar("Chías (Vanas / Inmaduras)", avgChias, 3.0)}
-              ${renderCommercialDefectBar("Podrida (Moho / Hongos)", avgPodrida, 1.0)}
-              ${renderCommercialDefectBar("Cascarilla", avgCascarilla, 0.5)}
-            </div>
-          </div>
-
-          <!-- ROW 3: DETAILED TABLE -->
-          <div class="glass-card" style="padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px; flex-wrap:wrap; gap:8px;">
-              <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">${bitacoraTitulo}</h3>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span style="font-size:9.5px; font-weight:700; color:var(--ink-500);">Filtrar por Lote:</span>
-                <select id="bitacora_lote_select" onchange="setTab(this.value)" style="background:rgba(30,41,59,0.5); border:1px solid var(--border-soft); color:var(--ink-800); font-size:9.5px; font-family:var(--sans); padding:3px 8px; border-radius:4px; font-weight:700; cursor:pointer;">
-                  <option value="TODAS" ${selectedTab === "TODAS" ? "selected" : ""}>TODAS (Histórico General)</option>
+          <!-- CARD 2: RESUMEN CONSOLIDADO DEL LOTE -->
+          <div class="glass-card" style="flex: 2 1 450px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+              <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">${bitacoraTitulo}</h3>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="font-size: 9.5px; font-weight: 700; color: var(--ink-500);">Filtrar por Lote:</span>
+                <select id="bitacora_lote_select" onchange="setTab(this.value)" style="background: rgba(30,41,59,0.5); border: 1px solid var(--border-soft); color: var(--ink-800); font-size: 9.5px; font-family: var(--sans); padding: 3px 8px; border-radius: 4px; font-weight: 700; cursor: pointer;">
+                  <option value="TODAS" ${selectedTab === "TODAS" ? "selected" : ""}>TODAS (Ver todos)</option>
                   ${realLots.map(lot => `<option value="${lot}" ${selectedTab === lot ? "selected" : ""}>${lot}</option>`).join('')}
                 </select>
               </div>
             </div>
             
-            <div style="display:flex; gap:16px; margin-bottom:12px; flex-wrap:wrap;">
-              <div style="flex:1; min-width:140px; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2); padding:8px 12px; border-radius:4px; display:flex; flex-direction:column; gap:2px;">
-                <span style="font-size:9px; font-weight:700; color:#ef4444; text-transform:uppercase;">Desviaciones de Calibre / Defectos</span>
-                <span style="font-size:16px; font-weight:800; font-family:var(--mono); color:#ef4444;">${anomaliesCount} Eventos</span>
-              </div>
-              <div style="flex:1; min-width:140px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2); padding:8px 12px; border-radius:4px; display:flex; flex-direction:column; gap:2px;">
-                <span style="font-size:9px; font-weight:700; color:#059669; text-transform:uppercase;">Cajas Reprocesadas y Liberadas</span>
-                <span style="font-size:16px; font-weight:800; font-family:var(--mono); color:#059669;">${reprocessedCount} Reprocesos</span>
-              </div>
-            </div>
-            
-            <div style="overflow-x:auto;">
-              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px; min-width:850px;">
+            <div style="overflow-x: auto; flex-grow: 1;">
+              <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 10px; min-width: 420px;">
                 <thead>
-                  <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
-                    <th style="padding:6px 8px;">Lote</th>
-                    <th style="padding:6px 8px;">Fecha</th>
-                    <th style="padding:6px 8px;">Planilla / Muestra</th>
-                    <th style="padding:6px 8px; text-align:right;">Cajas (Prod/Muest)</th>
-                    <th style="padding:6px 8px;">Tipo Almendra</th>
-                    <th style="padding:6px 8px; text-align:right;">Calibre (pepas/lb)</th>
-                    <th style="padding:6px 8px; text-align:right;">% Dañadas (Lm 5.0%)</th>
-                    <th style="padding:6px 8px; text-align:right;">% Severas (Lm 4.0%)</th>
-                    <th style="padding:6px 8px; text-align:center;">Evaluación Calibre</th>
-                    <th style="padding:6px 8px;">Acción Correctiva (Observaciones)</th>
+                  <tr style="border-bottom: 1.5px solid var(--border-soft); color: var(--ink-400); font-weight: 700;">
+                    <th style="padding: 6px 8px;">Lote</th>
+                    <th style="padding: 6px 8px; text-align: right;">% Dañadas</th>
+                    <th style="padding: 6px 8px; text-align: right;">% Severas</th>
+                    <th style="padding: 6px 8px; text-align: center;">Mat. Extrañas</th>
+                    <th style="padding: 6px 8px; text-align: center;">Calibres</th>
+                    <th style="padding: 6px 8px; text-align: center;">Liberación</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -9812,7 +9748,24 @@ function drawGeneralRCCCChart(code) {
               </table>
             </div>
           </div>
-
+          
+          <!-- CARD 3: CAJAS PRODUCIDAS & BREAKDOWN POR TIPO -->
+          <div class="glass-card" style="flex: 1 1 260px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; margin-bottom: 10px;">
+                <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">📦 Volumen del Lote</h3>
+                <span style="font-size: 9px; color: var(--ink-500); font-family: var(--sans);">Cajas totales y clasificación producida</span>
+              </div>
+              <div style="display: flex; align-items: baseline; gap: 8px; margin: 8px 0 12px 0;">
+                <span style="font-size: 22px; font-weight: 800; font-family: var(--mono); color: var(--ink-800);">${totalProdBoxes.toLocaleString()}</span>
+                <span style="font-size: 10.5px; color: var(--ink-500); font-weight: 600;">Cajas Producidas</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; flex-grow: 1; justify-content: center;">
+              ${breakdownHtml}
+            </div>
+          </div>
+          
         </div>
       `;
     }
