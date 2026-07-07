@@ -9375,7 +9375,7 @@ function drawGeneralRCCCChart(code) {
     return;
   }
   
-    if (code === "RC.CC.05") {
+      if (code === "RC.CC.05") {
     const cv = document.getElementById('chartGeneralRCCC');
     if (!cv || !window.Chart) return;
     
@@ -9523,7 +9523,7 @@ function drawGeneralRCCCChart(code) {
       targetLots.forEach(lotName => {
         const lotData = window.AGGREGATES_BY_TAB_GENERATED ? window.AGGREGATES_BY_TAB_GENERATED[lotName] : null;
         const lotCC05 = lotData ? lotData['RC.CC.05'] : null;
-        const samples = (lotCC05 && lotCC05.muestras_detalle && lotCC05.muestras_detalle.valor) ? lotCC05.muestras_detalle.valor : [];
+        const samples = (lotCC05 && lotCC05.controles && lotCC05.controles.muestras_detalle && lotCC05.controles.muestras_detalle.valor) ? lotCC05.controles.muestras_detalle.valor : [];
         samples.forEach(s => {
           allSamples.push({
             lot: lotName,
@@ -9615,6 +9615,9 @@ function drawGeneralRCCCChart(code) {
         const danText = (s.pct_dan !== null) ? `<span style="color:${s.pct_dan > 5.0 ? '#dc2626' : 'var(--ink-700)'}; font-family:var(--mono);">${s.pct_dan.toFixed(2)}%</span>` : '-';
         const sevText = (s.pct_sev !== null) ? `<span style="color:${s.pct_sev > 4.0 ? '#dc2626' : 'var(--ink-700)'}; font-family:var(--mono);">${s.pct_sev.toFixed(2)}%</span>` : '-';
         
+        const cajasText = (s.cajas_prod !== null && s.cajas_muest !== null) ? 
+          `<span style="font-family:var(--mono); color:var(--ink-700);">${s.cajas_prod} / ${s.cajas_muest}</span>` : '-';
+          
         let obsStyle = '';
         if (isReprocessed) {
           obsStyle = 'color:#059669; font-weight:700; background:rgba(16,185,129,0.06); padding:2px 6px; border-radius:3px; border:1px dashed rgba(16,185,129,0.3);';
@@ -9627,6 +9630,7 @@ function drawGeneralRCCCChart(code) {
             <td style="padding:8px; color:var(--ink-500); font-family:var(--mono);">${s.lot}</td>
             <td style="padding:8px; color:var(--ink-600); font-family:var(--mono);">${s.fecha || '-'}</td>
             <td style="padding:8px; color:var(--ink-600); font-family:var(--mono);">${s.planilla || '-'} / Mues ${s.num} (${s.hora})</td>
+            <td style="padding:8px; text-align:right;">${cajasText}</td>
             <td style="padding:8px;"><strong>${s.tipo}</strong></td>
             <td style="padding:8px; text-align:right;">${calibreText} <span style="font-size:8.5px; color:var(--ink-400);">(${calibreLimitStr})</span></td>
             <td style="padding:8px; text-align:right;">${danText}</td>
@@ -9640,7 +9644,7 @@ function drawGeneralRCCCChart(code) {
       if (!tableRowsHtml) {
         tableRowsHtml = `
           <tr>
-            <td colspan="9" style="padding:20px; text-align:center; color:var(--ink-400); font-style:italic;">
+            <td colspan="10" style="padding:20px; text-align:center; color:var(--ink-400); font-style:italic;">
               No se registran desviaciones de calibres ni cajas reprocesadas en el lote seleccionado.
             </td>
           </tr>
@@ -9786,6 +9790,7 @@ function drawGeneralRCCCChart(code) {
                     <th style="padding:6px 8px;">Lote</th>
                     <th style="padding:6px 8px;">Fecha</th>
                     <th style="padding:6px 8px;">Planilla / Muestra</th>
+                    <th style="padding:6px 8px; text-align:right;">Cajas (Prod/Muest)</th>
                     <th style="padding:6px 8px;">Tipo Almendra</th>
                     <th style="padding:6px 8px; text-align:right;">Calibre (pepas/lb)</th>
                     <th style="padding:6px 8px; text-align:right;">% Dañadas (Lm 5.0%)</th>
@@ -9805,9 +9810,7 @@ function drawGeneralRCCCChart(code) {
       `;
     }
     return;
-  }
-
-  if (code === "RC.PD.09") {
+  }\n\n  if (code === "RC.PD.09") {
     const cvHum = document.getElementById('chartGeneralRCCC_PD09_Humedad');
     if (!cvHum || !window.Chart) return;
     
