@@ -9537,7 +9537,8 @@ function drawGeneralRCCCChart(code) {
         if (t.includes("MEDIUM")) return { min: 110, max: 130, label: "110-130" };
         if (t.includes("MEZCLADA")) return { min: 140, max: 160, label: "140-160" };
         if (t.includes("MIDGET")) return { min: 160, max: 180, label: "160-180" };
-        if (t.includes("TINY") || t.includes("SUPER")) return { min: 181, max: 220, label: "181-220" };
+        if (t.includes("TINY") && !t.includes("SUPER")) return { min: 181, max: 220, label: "181-220" };
+        if (t.includes("SUPER")) return { min: 221, max: 999, label: ">220" };
         return null;
       };
       
