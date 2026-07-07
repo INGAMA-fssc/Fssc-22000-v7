@@ -9810,7 +9810,9 @@ function drawGeneralRCCCChart(code) {
       `;
     }
     return;
-  }\n\n  if (code === "RC.PD.09") {
+  }
+
+  if (code === "RC.PD.09") {
     const cvHum = document.getElementById('chartGeneralRCCC_PD09_Humedad');
     if (!cvHum || !window.Chart) return;
     
