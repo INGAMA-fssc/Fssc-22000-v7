@@ -6375,121 +6375,125 @@ function renderProdTabHACCP(L) {
   let html = `
     <tr style="border-bottom:1px solid var(--border);color:var(--ink3)">
       <th style="text-align:left;padding:8px 0">Lote Industrial</th>
-      <th style="text-align:center">PCC-1: Sancochado<br><span style="font-size:9px;font-weight:400">(6-7 bar / 2h05-15)</span></th>
-      <th style="text-align:center">PCC-2: Secado Cil.<br><span style="font-size:9px;font-weight:400">(Aire caliente)</span></th>
-      <th style="text-align:center">PCC-3: Daño / Corte<br><span style="font-size:9px;font-weight:400">(Límite: &le; 5%)</span></th>
-      <th style="text-align:center">PCC-4: Horno Temp.<br><span style="font-size:9px;font-weight:400">(Límite: &ge; 75°C)</span></th>
-      <th style="text-align:center">PCC-5: Humedad PT<br><span style="font-size:9px;font-weight:400">(Límite: &le; 7.0%)</span></th>
+      <th style="text-align:center">PCC-01: Humedad Final<br><span style="font-size:9px;font-weight:400">(Límite: &le;4.5%)</span></th>
+      <th style="text-align:center">PCC-02: Det. Metales<br><span style="font-size:9px;font-weight:400">(Pases Patrón OK)</span></th>
+      <th style="text-align:center">PPRO-02: Humedad MP<br><span style="font-size:9px;font-weight:400">(Límite: &le;25.0%)</span></th>
+      <th style="text-align:center">PPRO-03: Humedad Secado<br><span style="font-size:9px;font-weight:400">(Rango: 12.0%-18.0%)</span></th>
+      <th style="text-align:center">PPRO-06: Selección PT<br><span style="font-size:9px;font-weight:400">(Dañadas &le;5.0%)</span></th>
     </tr>
   `;
 
   const alerts = [];
 
   allLots.forEach(l => {
-    // 1. Sancochado
-    const pDist = l.sancochado.presionDist;
-    let sSanc = '🟢 CONFORME';
-    let sSancCl = 'ok';
-    if (pDist === null || pDist === undefined) {
-      sSanc = '➖ SIN DATOS';
-      sSancCl = 'nd';
-    } else if (pDist < 6 || pDist > 7) {
-      sSanc = '🟡 CONTROL';
-      sSancCl = 'warn';
-    }
-
-    // 2. Secado Cil
-    const humSal = getProdValForTab(l.proveedorCorto, 'RC.PD.05', '% Humedad Salida', null);
-    let sSec = '🟢 CONFORME';
-    let sSecCl = 'ok';
-    if (humSal === null || humSal === undefined) {
-      sSec = '➖ SIN DATOS';
-      sSecCl = 'nd';
-    } else if (humSal > 15) {
-      sSec = '🟡 FUERA RANGO';
-      sSecCl = 'warn';
-    }
-
-    // 3. Pelado (% Corte)
-    const corte = getProdValForTab(l.proveedorCorto, 'RC.PD.08', '% Corte', null) || l.recepcion.corte;
-    let sCorte = '➖ SIN DATOS';
-    let sCorteCl = 'nd';
-    if (corte !== null && corte !== undefined) {
-      sCorte = '🟢 ' + corte.toFixed(1) + '%';
-      sCorteCl = 'ok';
-      if (corte > 8) {
-        sCorte = '🔴 ' + corte.toFixed(1) + '%';
-        sCorteCl = 'fail';
-        alerts.push({
-          lote: l.proveedorCorto,
-          codigo: l.codigo,
-          pcc: 'PCC-3: Pelado (% Corte)',
-          desc: `El porcentaje de daño por corte fue de ${corte.toFixed(2)}%, superando el límite crítico del 8.0%.`,
-          accion: 'Suspender operaciones de pelado, recalibrar rodillos mecánicos y capacitar al personal de pelado manual.'
-        });
-      } else if (corte > 5) {
-        sCorte = '🟡 ' + corte.toFixed(1) + '%';
-        sCorteCl = 'warn';
-        alerts.push({
-          lote: l.proveedorCorto,
-          codigo: l.codigo,
-          pcc: 'PCC-3: Pelado (% Corte)',
-          desc: `El porcentaje de daño por corte fue de ${corte.toFixed(2)}%, excediendo el límite óptimo del 5.0%.`,
-          accion: 'Monitorear estrechamente la calibración de rodillos de pelado.'
-        });
-      }
-    }
-
-    // 4. Hornos (Temp)
-    const temp = getProdValForTab(l.proveedorCorto, 'RC.PD.09', 'Temp Deshidratacion C', null);
-    let sTemp = '➖ SIN DATOS';
-    let sTempCl = 'nd';
-    if (temp !== null && temp !== undefined) {
-      sTemp = '🟢 ' + temp.toFixed(1) + '°C';
-      sTempCl = 'ok';
-      if (temp < 60) {
-        sTemp = '🔴 ' + temp.toFixed(1) + '°C';
-        sTempCl = 'fail';
-        alerts.push({
-          lote: l.proveedorCorto,
-          codigo: l.codigo,
-          pcc: 'PCC-4: Hornos (Temperatura)',
-          desc: `La temperatura del horno de deshidratación promedió ${temp.toFixed(1)}°C, por debajo del límite operacional de seguridad (60.0°C).`,
-          accion: 'Aumentar el flujo de vapor en tuberías, verificar quemadores y extender el tiempo de deshidratación por 1 hora.'
-        });
-      } else if (temp < 75) {
-        sTemp = '🟡 ' + temp.toFixed(1) + '°C';
-        sTempCl = 'warn';
-        alerts.push({
-          lote: l.proveedorCorto,
-          codigo: l.codigo,
-          pcc: 'PCC-4: Hornos (Temperatura)',
-          desc: `La temperatura del horno promedió ${temp.toFixed(1)}°C, por debajo del límite crítico estándar de 75.0°C.`,
-          accion: 'Ajustar quemadores de gas para elevar la temperatura sobre los 75°C mínimos regulados por FSSC v6.'
-        });
-      }
-    }
-
-    // 5. Humedad PT
+    // 1. PCC-01: Humedad Final (RC.PD.09)
     const humFin = getProdValForTab(l.proveedorCorto, 'RC.PD.09', '% Humedad Final', null);
-    let sHum = '➖ SIN DATOS';
-    let sHumCl = 'nd';
-    if (humFin !== null && humFin !== undefined) {
-      sHum = '🟢 ' + humFin.toFixed(2) + '%';
-      sHumCl = 'ok';
-      if (humFin > 7.0) {
-        sHum = '🔴 ' + humFin.toFixed(2) + '%';
-        sHumCl = 'fail';
+    let sPcc01 = '🟢 ' + (humFin !== null ? humFin.toFixed(2) + '%' : 'CONFORME');
+    let sPcc01Cl = 'ok';
+    if (humFin === null || humFin === undefined) {
+      sPcc01 = '➖ SIN DATOS';
+      sPcc01Cl = 'nd';
+    } else if (humFin > 4.5) {
+      sPcc01 = '🔴 ' + humFin.toFixed(2) + '%';
+      sPcc01Cl = 'fail';
+      alerts.push({
+        lote: l.proveedorCorto,
+        codigo: l.codigo,
+        pcc: 'PCC-01: Humedad Final (Deshidratado)',
+        desc: `La humedad final del producto terminado fue de ${humFin.toFixed(2)}%, excediendo el límite crítico del 4.5%.`,
+        accion: 'Rechazar embalaje del sub-lote, retornar a hornos para deshidratación adicional e incrementar frecuencia de muestreo.'
+      });
+    } else if (humFin > 4.2) {
+      sPcc01 = '🟡 ' + humFin.toFixed(2) + '%';
+      sPcc01Cl = 'warn';
+    }
+
+    // 2. PCC-02: Detector de Metales (RC.CC.07)
+    const metales = getRCCCValForLot(l.proveedorCorto, 'RC.CC.07', 'Pasajes Verificados');
+    let sPcc02 = '🟢 CONFORME';
+    let sPcc02Cl = 'ok';
+    if (metales === null || metales === undefined) {
+      sPcc02 = '➖ SIN DATOS';
+      sPcc02Cl = 'nd';
+    } else if (metales < 3) {
+      sPcc02 = '🔴 DESVIACIÓN';
+      sPcc02Cl = 'fail';
+      alerts.push({
+        lote: l.proveedorCorto,
+        codigo: l.codigo,
+        pcc: 'PCC-02: Detector de Metales',
+        desc: 'Falla en la verificación pre-operativa o pase de patrones en el detector de metales.',
+        accion: 'Detener la línea de empaque, retener producto desde el último test conforme, calibrar equipo y pasar por detector de metales nuevamente.'
+      });
+    }
+
+    // 3. PPRO-02: Humedad Materia Prima (RC.CC.14)
+    const humMP = getRCCCValForLot(l.proveedorCorto, 'RC.CC.14', '% Humedad Salida Proceso');
+    let sPpro02 = '🟢 ' + (humMP !== null ? humMP.toFixed(2) + '%' : 'CONFORME');
+    let sPpro02Cl = 'ok';
+    if (humMP === null || humMP === undefined) {
+      sPpro02 = '➖ SIN DATOS';
+      sPpro02Cl = 'nd';
+    } else if (humMP > 25.0) {
+      sPpro02 = '🔴 ' + humMP.toFixed(2) + '%';
+      sPpro02Cl = 'fail';
+      alerts.push({
+        lote: l.proveedorCorto,
+        codigo: l.codigo,
+        pcc: 'PPRO-02: Humedad Materia Prima',
+        desc: `La humedad de la castaña en cáscara saliendo a proceso fue de ${humMP.toFixed(2)}%, superando el límite preventivo del 25.0%.`,
+        accion: 'Priorizar secado del lote, regular temperatura de secadores y realizar re-muestreo.'
+      });
+    } else if (humMP > 23.0) {
+      sPpro02 = '🟡 ' + humMP.toFixed(2) + '%';
+      sPpro02Cl = 'warn';
+    }
+
+    // 4. PPRO-03: Humedad Secado (RC.PD.05)
+    const humSec = getProdValForTab(l.proveedorCorto, 'RC.PD.05', '% Humedad Salida', null);
+    let sPpro03 = '🟢 ' + (humSec !== null ? humSec.toFixed(2) + '%' : 'CONFORME');
+    let sPpro03Cl = 'ok';
+    if (humSec === null || humSec === undefined) {
+      sPpro03 = '➖ SIN DATOS';
+      sPpro03Cl = 'nd';
+    } else if (humSec > 18.0 || humSec < 12.0) {
+      sPpro03 = '🔴 ' + humSec.toFixed(2) + '%';
+      sPpro03Cl = 'fail';
+      alerts.push({
+        lote: l.proveedorCorto,
+        codigo: l.codigo,
+        pcc: 'PPRO-03: Humedad de Secado',
+        desc: `La humedad de la castaña a la salida de secadoras fue de ${humSec.toFixed(2)}%, fuera del rango operacional regulado (12.0% - 18.0%).`,
+        accion: 'Ajustar el tiempo de secado en cilindros, verificar quemadores y re-muestrear.'
+      });
+    } else if (humSec > 16.0) {
+      sPpro03 = '🟡 ' + humSec.toFixed(2) + '%';
+      sPpro03Cl = 'warn';
+    }
+
+    // 5. PPRO-06: Selección PT (RC.CC.05)
+    const danadas = getRCCCValForLot(l.proveedorCorto, 'RC.CC.05', '% Danadas');
+    const severas = getRCCCValForLot(l.proveedorCorto, 'RC.CC.05', '% Sev. Danadas');
+    let sPpro06 = '🟢 ' + (danadas !== null ? danadas.toFixed(2) + '%' : 'CONFORME');
+    let sPpro06Cl = 'ok';
+    if (danadas === null || danadas === undefined) {
+      sPpro06 = '➖ SIN DATOS';
+      sPpro06Cl = 'nd';
+    } else {
+      const isSevFail = (severas !== null && severas > 4.0);
+      if (danadas > 5.0 || isSevFail) {
+        sPpro06 = `🔴 D:${danadas.toFixed(1)}% / S:${(severas||0).toFixed(1)}%`;
+        sPpro06Cl = 'fail';
         alerts.push({
           lote: l.proveedorCorto,
           codigo: l.codigo,
-          pcc: 'PCC-5: Humedad de PT',
-          desc: `La humedad final del producto terminado fue de ${humFin.toFixed(2)}%, excediendo el límite crítico del 7.0%.`,
-          accion: 'Rechazar embalaje del sub-lote, retornar a hornos para deshidratación adicional e incrementar frecuencia de muestreo.'
+          pcc: 'PPRO-06: Selección Producto Terminado',
+          desc: `El lote superó el límite crítico de defectos con ${danadas.toFixed(2)}% dañadas y/o ${(severas||0).toFixed(2)}% severamente dañadas.`,
+          accion: 'Proceder al reproceso del lote en mesa de selección, volver a inspeccionar y registrar la acción correctiva.'
         });
-      } else if (humFin > 6.0) {
-        sHum = '🟡 ' + humFin.toFixed(2) + '%';
-        sHumCl = 'warn';
+      } else if (danadas > 4.5 || (severas !== null && severas > 3.5)) {
+        sPpro06 = `🟡 D:${danadas.toFixed(1)}% / S:${(severas||0).toFixed(1)}%`;
+        sPpro06Cl = 'warn';
       }
     }
 
@@ -6499,32 +6503,29 @@ function renderProdTabHACCP(L) {
           <span style="cursor:pointer;text-decoration:underline" onclick="setTab('${l.proveedorCorto}')">${l.proveedorCorto}</span>
           <span style="font-size:10px;font-weight:400;color:var(--ink3)"> (${l.codigo})</span>
         </td>
-        <td style="text-align:center"><span class="kpi-val-span ${sSancCl}">${sSanc}</span></td>
-        <td style="text-align:center"><span class="kpi-val-span ${sSecCl}">${sSec}</span></td>
-        <td style="text-align:center"><span class="kpi-val-span ${sCorteCl}">${sCorte}</span></td>
-        <td style="text-align:center"><span class="kpi-val-span ${sTempCl}">${sTemp}</span></td>
-        <td style="text-align:center"><span class="kpi-val-span ${sHumCl}">${sHum}</span></td>
+        <td style="text-align:center"><span class="kpi-val-span ${sPcc01Cl}">${sPcc01}</span></td>
+        <td style="text-align:center"><span class="kpi-val-span ${sPcc02Cl}">${sPcc02}</span></td>
+        <td style="text-align:center"><span class="kpi-val-span ${sPpro02Cl}">${sPpro02}</span></td>
+        <td style="text-align:center"><span class="kpi-val-span ${sPpro03Cl}">${sPpro03}</span></td>
+        <td style="text-align:center"><span class="kpi-val-span ${sPpro06Cl}">${sPpro06}</span></td>
       </tr>
     `;
   });
 
   tbl.innerHTML = html;
 
+  // Renderizar alertas
   if (alerts.length === 0) {
-    alertList.innerHTML = `
-      <div style="text-align:center;padding:20px;color:var(--ok);font-weight:600;font-size:13px">
-        ✅ Inocuidad 100% Conforme. No se registran alertas operativas de PCC en los lotes activos.
-      </div>
-    `;
+    alertList.innerHTML = `<div style="padding:12px;text-align:center;color:var(--ok);font-style:italic;font-size:12.5px;font-weight:600">🟢 Inocuidad 100% Conforme. No se registran alertas operativas de PCC/PPRO en ningún lote de la campaña activa.</div>`;
   } else {
     alertList.innerHTML = alerts.map(a => `
-      <div style="border-left:4px solid ${a.desc.includes('superando') || a.desc.includes('excediendo') || a.desc.includes('por debajo del límite operacional') ? 'var(--fail)' : 'var(--warn)'};background:rgba(255,255,255,0.01);padding:10px 14px;border-radius:4px;margin-bottom:8px">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-          <strong style="color:var(--ink);font-size:12px">${a.pcc} — Lote ${a.lote} (${a.codigo})</strong>
-          <span style="font-size:9px;font-family:var(--mono);background:rgba(0,0,0,0.2);padding:2px 6px;border-radius:3px;color:var(--ink3)">ACTIVA</span>
+      <div class="pcc-alert-card" style="border-left:4px solid var(--fail);background:var(--fail-bg);padding:10px;border-radius:6px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <strong style="color:var(--fail);font-size:12px">${a.pcc}</strong>
+          <span style="font-size:9.5px;background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:4px;color:var(--ink);font-family:var(--mono);font-weight:700">${a.lote} (${a.codigo})</span>
         </div>
-        <div style="font-size:11px;color:var(--ink2);margin-top:4px">${a.desc}</div>
-        <div style="font-size:11px;color:var(--ok);margin-top:4px;font-family:var(--mono)"><strong>Acción Correctiva:</strong> ${a.accion}</div>
+        <div style="font-size:11.5px;color:var(--ink2);margin-bottom:4px">${a.desc}</div>
+        <div style="font-size:11px;color:var(--ok);font-weight:700;font-family:var(--mono)">🛠️ ACCIÓN CORRECTIVA INMEDIATA: ${a.accion}</div>
       </div>
     `).join('');
   }
@@ -7686,6 +7687,7 @@ function renderSBTendencias() {
     { code: "RC.CC.14", icon: "🌾", name: "Humedad Materia Prima" },
     { code: "RC.CC.01", icon: "🍂", name: "Calidad Materia Prima" },
     { code: "RC.CC.1.1", icon: "✂️", name: "Corte de Chías" },
+    { code: "RC.CC.08", icon: "🧲", name: "Trampas Magnéticas" },
     { code: "RC.CC.17", icon: "💨", name: "Sancochado Autoclave" },
     { code: "RC.PD.05", icon: "☀️", name: "Humedad Secado" },
     { code: "RC.CC.02", icon: "🔍", name: "Calidad Selección Pelada" },
@@ -7693,7 +7695,11 @@ function renderSBTendencias() {
     { code: "RC.PD.09", icon: "🧪", name: "Humedad Final (Horno)" },
     { code: "RC.CC.05", icon: "🛡️", name: "Calidad Selección PT" },
     { code: "RC.CC.11", icon: "📦", name: "Calidad Broken PT" },
-    { code: "RC.CC.09", icon: "🔬", name: "Análisis Aflatoxinas" }
+    { code: "RC.CC.07", icon: "🛡️", name: "Detector de Metales" },
+    { code: "RC.CC.13", icon: "⚖️", name: "Peso Cajas Exportación" },
+    { code: "RC.CC.06", icon: "🔄", name: "Reenvasado PT" },
+    { code: "RC.CC.09", icon: "🔬", name: "Análisis Aflatoxinas" },
+    { code: "RC.CC.10", icon: "🚢", name: "Inspección Contenedores" }
   ];
 
   let html = '<div style="display:flex; flex-direction:column; gap:4px; padding:8px 0;">';
