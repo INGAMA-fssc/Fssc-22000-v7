@@ -9542,11 +9542,11 @@ function drawGeneralRCCCChart(code) {
       };
       
       const typeObserved = {
-        "Medium": { min: 999, max: -999 },
-        "Mezclada": { min: 999, max: -999 },
-        "Midget": { min: 999, max: -999 },
-        "Tiny": { min: 999, max: -999 },
-        "Super/Tiny": { min: 999, max: -999 }
+        "Medium": { sum: 0, count: 0 },
+        "Mezclada": { sum: 0, count: 0 },
+        "Midget": { sum: 0, count: 0 },
+        "Tiny": { sum: 0, count: 0 },
+        "Super/Tiny": { sum: 0, count: 0 }
       };
       
       targetLots.forEach(lotName => {
@@ -9578,7 +9578,7 @@ function drawGeneralRCCCChart(code) {
             hasReprocess = true;
           }
           
-          // Observed calibre min/max
+          // Observed calibre sum/count
           if (s.calibre !== null && s.calibre > 0) {
             const tipo = String(s.tipo || "").toUpperCase();
             let key = null;
@@ -9589,8 +9589,8 @@ function drawGeneralRCCCChart(code) {
             else if (tipo.includes("SUPER")) key = "Super/Tiny";
             
             if (key) {
-              if (s.calibre < typeObserved[key].min) typeObserved[key].min = s.calibre;
-              if (s.calibre > typeObserved[key].max) typeObserved[key].max = s.calibre;
+              typeObserved[key].sum += s.calibre;
+              typeObserved[key].count++;
             }
           }
           
@@ -9647,10 +9647,10 @@ function drawGeneralRCCCChart(code) {
         }
         
         let libBadge = '';
-        if (!row.hasViolations && !row.hasMatExt) {
-          libBadge = `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:9px; font-weight:800; padding:3px 8px; border-radius:4px;">LOTE LIBERADO</span>`;
-        } else {
+        if (row.hasReprocess) {
           libBadge = `<span style="background:rgba(245,158,11,0.12); color:#d97706; border:1px solid rgba(245,158,11,0.25); font-size:9px; font-weight:800; padding:3px 8px; border-radius:4px;">APROBADO C/ REPROCESO</span>`;
+        } else {
+          libBadge = `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:9px; font-weight:800; padding:3px 8px; border-radius:4px;">LOTE LIBERADO</span>`;
         }
         
         tableRowsHtml += `
@@ -9677,10 +9677,11 @@ function drawGeneralRCCCChart(code) {
       
       const formatObservedRange = (key) => {
         const obs = typeObserved[key];
-        if (obs.min === 999 || obs.max === -999) {
+        if (obs.count === 0) {
           return `<span style="color:var(--ink-400); font-style:italic;">-</span>`;
         }
-        return `<span style="font-family:var(--mono); font-weight:700; color:var(--accent2);">${obs.min} - ${obs.max}</span>`;
+        const avg = obs.sum / obs.count;
+        return `<span style="font-family:var(--mono); font-weight:700; color:var(--accent2);">${avg.toFixed(1)}</span>`;
       };
       
       const renderTypeBreakdownBar = (label, val, total) => {
@@ -9727,7 +9728,7 @@ function drawGeneralRCCCChart(code) {
                   <tr style="border-bottom: 1.5px solid var(--border-soft); color: var(--ink-400); font-weight: 700; font-size: 9px;">
                     <th style="padding: 4px 0;">Tipo Almendra</th>
                     <th style="padding: 4px 0; text-align: center;">Especificación</th>
-                    <th style="padding: 4px 0; text-align: right;">Real (Obs.)</th>
+                    <th style="padding: 4px 0; text-align: right;">Real (Obs. Prom)</th>
                   </tr>
                 </thead>
                 <tbody>
