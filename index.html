@@ -9375,7 +9375,7 @@ function drawGeneralRCCCChart(code) {
     return;
   }
   
-              if (code === "RC.CC.05") {
+                if (code === "RC.CC.05") {
     const cv = document.getElementById('chartGeneralRCCC');
     if (!cv || !window.Chart) return;
     
@@ -9549,6 +9549,8 @@ function drawGeneralRCCCChart(code) {
         "Super/Tiny": { sum: 0, count: 0 }
       };
       
+      const allDetailSamples = [];
+      
       targetLots.forEach(lotName => {
         const lotData = window.AGGREGATES_BY_TAB_GENERATED ? window.AGGREGATES_BY_TAB_GENERATED[lotName] : null;
         const lotCC05 = lotData ? lotData['RC.CC.05'] : null;
@@ -9561,6 +9563,11 @@ function drawGeneralRCCCChart(code) {
         let hasReprocess = false;
         
         samples.forEach(s => {
+          allDetailSamples.push({
+            lot: lotName,
+            ...s
+          });
+          
           if (s.pct_dan !== null && s.pct_dan !== undefined) { sumDan += s.pct_dan; countDan++; }
           if (s.pct_sev !== null && s.pct_sev !== undefined) { sumSev += s.pct_sev; countSev++; }
           if (s.mat_ext && s.mat_ext !== 'AUSENTE') { hasMatExt = true; }
@@ -9709,105 +9716,246 @@ function drawGeneralRCCCChart(code) {
         breakdownHtml = '<div style="font-size:10px; color:var(--ink-400); font-style:italic; text-align:center; padding:10px;">Sin datos de producción.</div>';
       }
       
+      // Algorithm to build detailed events and resolutions
+      let eventsHtml = '';
+      // Group samples by planilla
+      const samplesByPlanilla = {};
+      allDetailSamples.forEach(s => {
+        if (!samplesByPlanilla[s.planilla]) {
+          samplesByPlanilla[s.planilla] = [];
+        }
+        samplesByPlanilla[s.planilla].push(s);
+      });
+      
+      Object.keys(samplesByPlanilla).forEach(planillaName => {
+        const pSamples = samplesByPlanilla[planillaName];
+        pSamples.forEach((s, idx) => {
+          const calibreLimit = getCalibreLimitForType(s.tipo);
+          let calibreComplies = true;
+          if (calibreLimit && s.calibre !== null && s.calibre > 0) {
+            if (s.calibre < calibreLimit.min || s.calibre > calibreLimit.max) {
+              calibreComplies = false;
+            }
+          }
+          
+          const isRejected = (s.estado === 'RECH');
+          const isDefectViolation = (s.pct_dan > 5.0 || s.pct_sev > 4.0);
+          const hasCalibreViolation = (!calibreComplies && s.calibre !== null && s.calibre > 0 && calibreLimit !== null);
+          
+          if (isRejected || hasCalibreViolation || isDefectViolation) {
+            // Find resolution j > idx
+            let resolution = null;
+            for (let j = idx + 1; j < pSamples.length; j++) {
+              const rs = pSamples[j];
+              const rsCalibreLimit = getCalibreLimitForType(rs.tipo);
+              let rsCalibreComplies = true;
+              if (rsCalibreLimit && rs.calibre !== null && rs.calibre > 0) {
+                if (rs.calibre < rsCalibreLimit.min || rs.calibre > rsCalibreLimit.max) {
+                  rsCalibreComplies = false;
+                }
+              }
+              const rsIsReprocess = (rs.observaciones || "").toLowerCase().includes("reproce") || (rs.observaciones || "").toLowerCase().includes("revisada");
+              if (rs.tipo === s.tipo && (rsIsReprocess || (rs.estado !== 'RECH' && rsCalibreComplies && rs.pct_dan <= 5.0 && rs.pct_sev <= 4.0))) {
+                resolution = rs;
+                break;
+              }
+            }
+            
+            let deviationText = '';
+            if (hasCalibreViolation) {
+              deviationText += `Calibre ${s.calibre} (Límite ${calibreLimit.min}-${calibreLimit.max})`;
+            }
+            if (isDefectViolation) {
+              if (deviationText) deviationText += ' + ';
+              deviationText += `Defectos: ${s.pct_dan > 5.0 ? 'Dañadas ' + s.pct_dan.toFixed(2) + '%' : ''} ${s.pct_sev > 4.0 ? 'Severas ' + s.pct_sev.toFixed(2) + '%' : ''}`;
+            }
+            if (isRejected && !hasCalibreViolation && !isDefectViolation) {
+              deviationText = `Muestra Rechazada`;
+            }
+            
+            let resBadge = '';
+            if (resolution) {
+              const resCalibreStr = resolution.calibre ? ` con Calibre ${resolution.calibre}` : '';
+              resBadge = `
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="background:rgba(16,185,129,0.15); color:#059669; border:1px solid rgba(16,185,129,0.3); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px; font-family:var(--mono);">SOLUCIONADO</span>
+                  <span style="font-size:9.5px; color:var(--ink-600);">Reprocesado en Muestra ${resolution.num} (${resolution.hora})${resCalibreStr}</span>
+                </div>
+              `;
+            } else {
+              if (s.estado === 'APROB') {
+                resBadge = `
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="background:rgba(59,130,246,0.15); color:#2563eb; border:1px solid rgba(59,130,246,0.3); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px; font-family:var(--mono);">LIBERADO DIRECTO</span>
+                    <span style="font-size:9.5px; color:var(--ink-500);">Liberado sin reproceso por calidad</span>
+                  </div>
+                `;
+              } else {
+                resBadge = `
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="background:rgba(239,68,68,0.15); color:#dc2626; border:1px solid rgba(239,68,68,0.3); font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px; font-family:var(--mono);">PENDIENTE</span>
+                    <span style="font-size:9.5px; color:var(--ink-500);">Sin registro de re-muestreo</span>
+                  </div>
+                `;
+              }
+            }
+            
+            eventsHtml += `
+              <tr style="border-bottom:1px solid var(--border-soft); background:rgba(255,255,255,0.015);">
+                <td style="padding:8px; font-weight:700; color:var(--ink-800); font-family:var(--mono);">${s.lot}</td>
+                <td style="padding:8px; color:var(--ink-700); font-family:var(--mono);">${s.planilla || '-'}</td>
+                <td style="padding:8px; color:var(--ink-600); font-family:var(--mono);">${s.fecha || '-'} (${s.hora})</td>
+                <td style="padding:8px; color:var(--ink-600);">Muestra ${s.num}</td>
+                <td style="padding:8px;"><strong>${s.tipo}</strong></td>
+                <td style="padding:8px; color:#dc2626; font-weight:700;">${deviationText}</td>
+                <td style="padding:8px;">${resBadge}</td>
+              </tr>
+            `;
+          }
+        });
+      });
+      
+      if (!eventsHtml) {
+        eventsHtml = `
+          <tr>
+            <td colspan="7" style="padding:20px; text-align:center; color:var(--ink-400); font-style:italic;">
+              No se registran desviaciones ni rechazos en el lote seleccionado.
+            </td>
+          </tr>
+        `;
+      }
+      
       const bitacoraTitulo = (selectedTab === "TODAS") ? 
         "🛡️ Resumen General de Calidad y Liberación (Toda la Campaña)" : 
         `🛡️ Resumen de Calidad y Liberación: Lote ${selectedTab}`;
       
       reprocessPanel.innerHTML = `
-        <div style="display: flex; flex-wrap: wrap; gap: 16px; width: 100%; margin-top: 10px; align-items: stretch;">
+        <div style="display: flex; flex-direction: column; gap: 16px; width: 100%; margin-top: 10px;">
           
-          <!-- CARD 1: ESPECIFICACIÓN DE CALIBRES (REF) -->
-          <div class="glass-card" style="flex: 1 1 280px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column;">
-            <div style="border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; margin-bottom: 10px;">
-              <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">📏 Especificación de Calibres</h3>
-              <span style="font-size: 9px; color: var(--ink-500); font-family: var(--sans);">Rango de peso en libras (Límite vs Real)</span>
-            </div>
-            <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
-              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px;">
-                <thead>
-                  <tr style="border-bottom: 1.5px solid var(--border-soft); color: var(--ink-400); font-weight: 700; font-size: 9px;">
-                    <th style="padding: 4px 0;">Tipo Almendra</th>
-                    <th style="padding: 4px 0; text-align: center;">Especificación</th>
-                    <th style="padding: 4px 0; text-align: right;">Real (Obs. Prom)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-                    <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Medium</td>
-                    <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">110 a 130</td>
-                    <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Medium")}</td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-                    <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Mezclada</td>
-                    <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">140 a 160</td>
-                    <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Mezclada")}</td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-                    <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Midget</td>
-                    <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">160 a 180</td>
-                    <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Midget")}</td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-                    <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Tiny</td>
-                    <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">181 a 220</td>
-                    <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Tiny")}</td>
-                  </tr>
-                  <tr>
-                    <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Super/Tiny</td>
-                    <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">&gt; 220</td>
-                    <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Super/Tiny")}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          
-          <!-- CARD 2: RESUMEN CONSOLIDADO DEL LOTE -->
-          <div class="glass-card" style="flex: 2 1 450px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; flex-wrap: wrap; gap: 8px;">
-              <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">${bitacoraTitulo}</h3>
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="font-size: 9.5px; font-weight: 700; color: var(--ink-500);">Filtrar por Lote:</span>
-                <select id="bitacora_lote_select" onchange="setTab(this.value)" style="background: rgba(30,41,59,0.5); border: 1px solid var(--border-soft); color: var(--ink-800); font-size: 9.5px; font-family: var(--sans); padding: 3px 8px; border-radius: 4px; font-weight: 700; cursor: pointer;">
-                  <option value="TODAS" ${selectedTab === "TODAS" ? "selected" : ""}>TODAS (Ver todos)</option>
-                  ${realLots.map(lot => `<option value="${lot}" ${selectedTab === lot ? "selected" : ""}>${lot}</option>`).join('')}
-                </select>
+          <!-- ROW 1: 3-COLUMN FLEXBOX -->
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; width: 100%; align-items: stretch;">
+            
+            <!-- CARD 1: ESPECIFICACIÓN DE CALIBRES (REF) -->
+            <div class="glass-card" style="flex: 1 1 280px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column;">
+              <div style="border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; margin-bottom: 10px;">
+                <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">📏 Especificación de Calibres</h3>
+                <span style="font-size: 9px; color: var(--ink-500); font-family: var(--sans);">Rango de peso en libras (Límite vs Real Promedio)</span>
+              </div>
+              <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px;">
+                  <thead>
+                    <tr style="border-bottom: 1.5px solid var(--border-soft); color: var(--ink-400); font-weight: 700; font-size: 9px;">
+                      <th style="padding: 4px 0;">Tipo Almendra</th>
+                      <th style="padding: 4px 0; text-align: center;">Especificación</th>
+                      <th style="padding: 4px 0; text-align: right;">Real (Obs. Prom)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                      <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Medium</td>
+                      <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">110 a 130</td>
+                      <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Medium")}</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                      <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Mezclada</td>
+                      <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">140 a 160</td>
+                      <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Mezclada")}</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                      <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Midget</td>
+                      <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">160 a 180</td>
+                      <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Midget")}</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                      <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Tiny</td>
+                      <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">181 a 220</td>
+                      <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Tiny")}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 6px 0; font-weight: 700; color: var(--ink-800);">Super/Tiny</td>
+                      <td style="padding: 6px 0; text-align: center; font-family: var(--mono); color: var(--accent);">&gt; 220</td>
+                      <td style="padding: 6px 0; text-align: right;">${formatObservedRange("Super/Tiny")}</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
             
-            <div style="overflow-x: auto; flex-grow: 1;">
-              <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 10px; min-width: 420px;">
+            <!-- CARD 2: RESUMEN CONSOLIDADO DEL LOTE -->
+            <div class="glass-card" style="flex: 2 1 450px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+                <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">${bitacoraTitulo}</h3>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span style="font-size: 9.5px; font-weight: 700; color: var(--ink-500);">Filtrar por Lote:</span>
+                  <select id="bitacora_lote_select" onchange="setTab(this.value)" style="background: rgba(30,41,59,0.5); border: 1px solid var(--border-soft); color: var(--ink-800); font-size: 9.5px; font-family: var(--sans); padding: 3px 8px; border-radius: 4px; font-weight: 700; cursor: pointer;">
+                    <option value="TODAS" ${selectedTab === "TODAS" ? "selected" : ""}>TODAS (Ver todos)</option>
+                    ${realLots.map(lot => `<option value="${lot}" ${selectedTab === lot ? "selected" : ""}>${lot}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              
+              <div style="overflow-x: auto; flex-grow: 1;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 10px; min-width: 420px;">
+                  <thead>
+                    <tr style="border-bottom: 1.5px solid var(--border-soft); color: var(--ink-400); font-weight: 700;">
+                      <th style="padding: 6px 8px;">Lote</th>
+                      <th style="padding: 6px 8px; text-align: right;">% Dañadas</th>
+                      <th style="padding: 6px 8px; text-align: right;">% Severas</th>
+                      <th style="padding: 6px 8px; text-align: center;">Mat. Extrañas</th>
+                      <th style="padding: 6px 8px; text-align: center;">Calibres</th>
+                      <th style="padding: 6px 8px; text-align: center;">Liberación</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${tableRowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <!-- CARD 3: CAJAS PRODUCIDAS & BREAKDOWN POR TIPO -->
+            <div class="glass-card" style="flex: 1 1 260px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; margin-bottom: 10px;">
+                  <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">📦 Volumen del Lote</h3>
+                  <span style="font-size: 9px; color: var(--ink-500); font-family: var(--sans);">Cajas totales y clasificación producida</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 8px; margin: 8px 0 12px 0;">
+                  <span style="font-size: 22px; font-weight: 800; font-family: var(--mono); color: var(--ink-800);">${totalProdBoxes.toLocaleString()}</span>
+                  <span style="font-size: 10.5px; color: var(--ink-500); font-weight: 600;">Cajas Producidas</span>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px; flex-grow: 1; justify-content: center;">
+                ${breakdownHtml}
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- ROW 2: DETAILED DEVIATION & RESOLUTION LOG -->
+          <div class="glass-card" style="padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
+              <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">📋 Historial de Desviaciones y Acciones Correctivas (Resolución FSSC 22000)</h3>
+              <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Auditoría de Inocuidad</span>
+            </div>
+            
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px; min-width:800px;">
                 <thead>
-                  <tr style="border-bottom: 1.5px solid var(--border-soft); color: var(--ink-400); font-weight: 700;">
-                    <th style="padding: 6px 8px;">Lote</th>
-                    <th style="padding: 6px 8px; text-align: right;">% Dañadas</th>
-                    <th style="padding: 6px 8px; text-align: right;">% Severas</th>
-                    <th style="padding: 6px 8px; text-align: center;">Mat. Extrañas</th>
-                    <th style="padding: 6px 8px; text-align: center;">Calibres</th>
-                    <th style="padding: 6px 8px; text-align: center;">Liberación</th>
+                  <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
+                    <th style="padding:6px 8px;">Lote</th>
+                    <th style="padding:6px 8px;">Planilla</th>
+                    <th style="padding:6px 8px;">Fecha / Hora</th>
+                    <th style="padding:6px 8px;">Muestra</th>
+                    <th style="padding:6px 8px;">Tipo Almendra</th>
+                    <th style="padding:6px 8px;">Desviación Registrada</th>
+                    <th style="padding:6px 8px;">Estado / Acción Correctiva (Resolución)</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${tableRowsHtml}
+                  ${eventsHtml}
                 </tbody>
               </table>
-            </div>
-          </div>
-          
-          <!-- CARD 3: CAJAS PRODUCIDAS & BREAKDOWN POR TIPO -->
-          <div class="glass-card" style="flex: 1 1 260px; padding: 14px; background: rgba(30,41,59,0.25); border: 1px solid var(--border-soft); display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div style="border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 6px; margin-bottom: 10px;">
-                <h3 style="font-size: 11px; font-weight: 800; margin: 0; color: var(--ink-800); letter-spacing: 0.5px; text-transform: uppercase;">📦 Volumen del Lote</h3>
-                <span style="font-size: 9px; color: var(--ink-500); font-family: var(--sans);">Cajas totales y clasificación producida</span>
-              </div>
-              <div style="display: flex; align-items: baseline; gap: 8px; margin: 8px 0 12px 0;">
-                <span style="font-size: 22px; font-weight: 800; font-family: var(--mono); color: var(--ink-800);">${totalProdBoxes.toLocaleString()}</span>
-                <span style="font-size: 10.5px; color: var(--ink-500); font-weight: 600;">Cajas Producidas</span>
-              </div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px; flex-grow: 1; justify-content: center;">
-              ${breakdownHtml}
             </div>
           </div>
           
