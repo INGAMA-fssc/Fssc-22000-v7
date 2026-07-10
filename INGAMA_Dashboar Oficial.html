@@ -18508,6 +18508,159 @@ function renderTendenciasRCCC() {
 
 
 
+
+function renderCC07Panel() {
+  const panel = document.getElementById('cc07_trap_panel');
+  if (!panel) return;
+
+  const lotName = selectedTab === "TODAS" ? ((window.TAB_REFERENCE || TAB_REFERENCE || []).filter(t => t !== "TODAS")[0] || "") : selectedTab;
+  
+  const ferroso = getRCCCValForLot(lotName, "RC.CC.07", "Ferroso Fe 3mm") || "SIN REGISTRO";
+  const noFerroso = getRCCCValForLot(lotName, "RC.CC.07", "No Ferroso 3.5mm") || "SIN REGISTRO";
+  const inox = getRCCCValForLot(lotName, "RC.CC.07", "Acero Inox 4mm") || "SIN REGISTRO";
+  const pasajes = getRCCCValForLot(lotName, "RC.CC.07", "Pasajes Verificados") || 0;
+  const fecha = getRCCCValForLot(lotName, "RC.CC.07", "Ultima Fecha Registro") || "SIN REGISTRO";
+
+  const hasDeviation = (ferroso !== "ATRAPA ok" || noFerroso !== "ATRAPA ok" || inox !== "ATRAPA ok") && (ferroso !== "SIN REGISTRO");
+  
+  let html = `
+    <div style="display:flex; flex-direction:column; gap:20px; width:100%;">
+      
+      <!-- LOTE ACTIVO SELECTION INFO -->
+      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.02); padding:10px 14px; border-radius:8px; border:1px solid var(--border-soft);">
+        <span style="font-size:12px; color:var(--ink-600);">Lote seleccionado: <strong>	ext_lotName_replace</strong> (√∫ltimo control: 	ext_fecha_replace)</span>
+        <span style="font-size:10px; font-family:var(--mono); background:	ext_bg_replace; color:	ext_color_replace; padding:2px 8px; border-radius:4px; font-weight:700;">
+          	ext_status_replace
+        </span>
+      </div>
+
+      <!-- GRID DE 3 TARJETAS DE PATRONES DE PRUEBA -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+        
+        <!-- CARD 1: FERROSO -->
+        <div class="glass-card" style="padding:15px; border-top: 3px solid 	ext_col1_replace; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Patr√≥n Ferroso (Fe 3.0mm)</span>
+            <span style="font-size:16px;">Ì†æÌ∑≤</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:	ext_cf1_replace; font-family:var(--mono);">
+            ${ferroso}
+          </div>
+          <div style="font-size:10.5px; color:var(--ink-500); line-height:1.4;">
+            	ext_desc1_replace
+          </div>
+        </div>
+
+        <!-- CARD 2: NO FERROSO -->
+        <div class="glass-card" style="padding:15px; border-top: 3px solid 	ext_col2_replace; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Patr√≥n No Ferroso (3.5mm)</span>
+            <span style="font-size:16px;">Ì†æÌ∫ô</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:	ext_cf2_replace; font-family:var(--mono);">
+            ${noFerroso}
+          </div>
+          <div style="font-size:10.5px; color:var(--ink-500); line-height:1.4;">
+            	ext_desc2_replace
+          </div>
+        </div>
+
+        <!-- CARD 3: ACERO INOXIDABLE -->
+        <div class="glass-card" style="padding:15px; border-top: 3px solid 	ext_col3_replace; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Acero Inox (SS 4.0mm)</span>
+            <span style="font-size:16px;">Ì†ΩÌª°Ô∏è</span>
+          </div>
+          <div style="font-size:18px; font-weight:800; color:	ext_cf3_replace; font-family:var(--mono);">
+            ${inox}
+          </div>
+          <div style="font-size:10.5px; color:var(--ink-500); line-height:1.4;">
+            	ext_desc3_replace
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RESUMEN DE PASAJES VERIFICADOS -->
+      <div class="glass-card" style="padding:14px; background:rgba(16,185,129,0.05); border:1px solid rgba(16,185,129,0.2); border-radius:8px; display:flex; align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:20px;">Ì†ΩÌ¥ç</span>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--ok);">Pasajes y Frecuencia de Verificaci√≥n (PCC-02)</div>
+            <div style="font-size:11px; color:var(--ink-500); margin-top:2px;">Inspecci√≥n operacional realizada de forma horaria y al final de cada turno</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:18px; font-weight:800; font-family:var(--mono); color:var(--ok);">${pasajes} pases</span>
+          <div style="font-size:9.5px; color:var(--ink-400); margin-top:1px;">Frecuencia Conforme</div>
+        </div>
+      </div>
+
+      <!-- AUDIT LOG COMPLETO DE DETECTOR DE METALES -->
+      <div class="glass-card" style="padding:16px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
+          <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">Ì†ΩÌ≥° Consolidado de Desviaciones del Detector de Metales (PCC-02)</h3>
+          <span style="font-size:9px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Monitoreo de PCC</span>
+        </div>
+        
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px; min-width:600px;">
+            <thead>
+              <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
+                <th style="padding:6px 8px;">Lote</th>
+                <th style="padding:6px 8px;">Fecha Inspecci√≥n</th>
+                <th style="padding:6px 8px; text-align:center;">Ferroso Fe 3mm</th>
+                <th style="padding:6px 8px; text-align:center;">No Ferroso 3.5mm</th>
+                <th style="padding:6px 8px; text-align:center;">Acero Inox 4mm</th>
+                <th style="padding:6px 8px; text-align:center;">Pasajes</th>
+                <th style="padding:6px 8px; text-align:center;">Estado Final</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(window.TAB_REFERENCE || []).filter(t => t !== "TODAS").map(lot => {
+                const lFerroso = getRCCCValForLot(lot, "RC.CC.07", "Ferroso Fe 3mm") || "SIN REGISTRO";
+                const lNoFerroso = getRCCCValForLot(lot, "RC.CC.07", "No Ferroso 3.5mm") || "SIN REGISTRO";
+                const lInox = getRCCCValForLot(lot, "RC.CC.07", "Acero Inox 4mm") || "SIN REGISTRO";
+                const lPasajes = getRCCCValForLot(lot, "RC.CC.07", "Pasajes Verificados") || 0;
+                const lFecha = getRCCCValForLot(lot, "RC.CC.07", "Ultima Fecha Registro") || "‚Äî";
+                
+                const lHasDev = (lFerroso !== "ATRAPA ok" || lNoFerroso !== "ATRAPA ok" || lInox !== "ATRAPA ok") && (lFerroso !== "SIN REGISTRO");
+                const rowBg = lot === lotName ? 'rgba(59,130,246,0.1)' : 'rgba(255,255,255,0.01)';
+                const rowBorder = lot === lotName ? 'border:1.5px solid rgba(59,130,246,0.45); font-weight:700;' : 'border-bottom:1px solid var(--border-soft);';
+                
+                return `
+                  <tr style="background:${rowBg}; ${rowBorder} cursor:pointer;" onclick="setTab('${lot}')">
+                    <td style="padding:8px; color:${lot === lotName ? 'var(--accent2)' : 'var(--ink-700)'};"><strong>${lot}</strong></td>
+                    <td style="padding:8px; color:var(--ink-600);">${lFecha}</td>
+                    <td style="padding:8px; text-align:center;">
+                      <span class="kpi-val-span ${lFerroso === 'ATRAPA ok' ? 'ok' : 'fail'}" style="font-size:8px;">${lFerroso}</span>
+                    </td>
+                    <td style="padding:8px; text-align:center;">
+                      <span class="kpi-val-span ${lNoFerroso === 'ATRAPA ok' ? 'ok' : 'fail'}" style="font-size:8px;">${lNoFerroso}</span>
+                    </td>
+                    <td style="padding:8px; text-align:center;">
+                      <span class="kpi-val-span ${lInox === 'ATRAPA ok' ? 'ok' : 'fail'}" style="font-size:8px;">${lInox}</span>
+                    </td>
+                    <td style="padding:8px; text-align:center; font-family:var(--mono);">${lPasajes} pases</td>
+                    <td style="padding:8px; text-align:center;">
+                      <span style="background:${lHasDev ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)'}; color:${lHasDev ? 'var(--danger)' : 'var(--ok)'}; font-size:8.5px; font-weight:800; padding:2px 6px; border-radius:3px; border:1px solid ${lHasDev ? 'rgba(239,68,68,0.2)' : 'rgba(16,185,129,0.2)'};">
+                        ${lHasDev ? 'DESVIACI√ìN' : 'CONFORME'}
+                      </span>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  `;
+  panel.innerHTML = html;
+}
+
+
 function renderCC08Panel() {
 
 
@@ -19153,6 +19306,10 @@ function renderTendencias() {
 
 
 function drawGeneralRCCCChart(code) {
+  if (code === "RC.CC.07") {
+    renderCC07Panel();
+    return;
+  }
 
   if (code === "RC.CC.02") {
 
