@@ -21241,6 +21241,81 @@ function drawGeneralRCCCChart(code) {
 
 
 
+
+async function syncBackendData() {
+  var statusEl = document.querySelector('.status-live');
+  var backendOk = false;
+  var retries = 0;
+  var maxRetries = 5;
+  
+  while (!backendOk && retries < maxRetries) {
+    try {
+      var [resCalidad, resProd, resLoteInfo] = await Promise.all([
+        fetch(apiBase + '/api/data/calidad').catch(function(e){ return null; }),
+        fetch(apiBase + '/api/data/produccion').catch(function(e){ return null; }),
+        fetch(apiBase + '/api/data/lote_info').catch(function(e){ return null; })
+      ]);
+      
+      if (resCalidad && resCalidad.ok) {
+        var calData = await resCalidad.json();
+        if (!calData.error && calData.aggregates) {
+           window.AGGREGATES_BY_TAB_GENERATED = calData.aggregates;
+           if (calData.meta) window.DASHBOARD_META_GENERATED = calData.meta;
+           backendOk = true;
+           console.log("? Datos reales de Calidad (RC.CC) inyectados desde Backend SQLite");
+           if (typeof updateLotsList === 'function') updateLotsList();
+           if (typeof setView === 'function') setView(currentView || 'calidad');
+        }
+      }
+      
+      if (resProd && resProd.ok) {
+        var prodData = await resProd.json();
+        if (!prodData.error) {
+           window.PRODUCCION_AGGREGATES_GENERATED = prodData;
+           console.log("? Datos reales de Producción inyectados desde Backend SQLite");
+           if (typeof updateLotsList === 'function') updateLotsList();
+           if (typeof setView === 'function') setView(currentView || 'calidad');
+        }
+      }
+      
+      if (resLoteInfo && resLoteInfo.ok) {
+        var loteInfoData = await resLoteInfo.json();
+        if (loteInfoData && !loteInfoData.error) {
+           window.LOTE_INFO_PD02 = loteInfoData;
+           console.log("? Datos reales de Información de Lotes inyectados desde Backend SQLite");
+           if (typeof updateLotsList === 'function') updateLotsList();
+           if (typeof setView === 'function') setView(currentView || 'calidad');
+        }
+      }
+      
+      if (!backendOk) {
+        retries++;
+        if (retries < maxRetries) {
+          console.log("? Backend sincronizando... reintento " + retries + "/" + maxRetries);
+          await new Promise(function(r){ setTimeout(r, 3000); });
+        }
+      }
+    } catch(e) {
+      retries++;
+      if (retries < maxRetries) await new Promise(function(r){ setTimeout(r, 2000); });
+    }
+  }
+  
+  if (statusEl) {
+    if (backendOk) {
+      statusEl.textContent = 'DATOS EN VIVO';
+      statusEl.style.color = '#10b981';
+      statusEl.title = 'Conectado al backend local/producción. Datos sincronizados.';
+    } else {
+      statusEl.textContent = 'MODO ESTÁTICO';
+      statusEl.style.color = 'var(--warn)';
+      statusEl.title = 'No se pudo conectar al backend. Usando datos embebidos.';
+      console.warn("No se pudo conectar al Backend. Se usarán datos estáticos por defecto.");
+    }
+  }
+}
+
+
 async function init(){
 
   checkAuth();
@@ -21373,142 +21448,8 @@ async function init(){
 
   
 
-  // -- CONEXION AL BACKEND (Datos en Tiempo Real) --
-
-  var backendOk = false;
-
-  var retries = 0;
-
-  var maxRetries = 5;
-
-  
-
-  while (!backendOk && retries < maxRetries) {
-
-    try {
-
-      var [resCalidad, resProd, resLoteInfo] = await Promise.all([
-
-        fetch(apiBase + '/api/data/calidad').catch(function(e){ return null; }),
-
-        fetch(apiBase + '/api/data/produccion').catch(function(e){ return null; }),
-
-        fetch(apiBase + '/api/data/lote_info').catch(function(e){ return null; })
-
-      ]);
-
-      
-
-      if (resCalidad && resCalidad.ok) {
-
-        var calData = await resCalidad.json();
-
-        if (!calData.error && calData.aggregates) {
-
-           window.AGGREGATES_BY_TAB_GENERATED = calData.aggregates;
-
-           if (calData.meta) window.DASHBOARD_META_GENERATED = calData.meta;
-
-           backendOk = true;
-
-           console.log("✅ Datos reales de Calidad (RC.CC) inyectados desde Backend SQLite");
-
-           if (typeof updateLotsList === 'function') updateLotsList();
-
-        }
-
-      }
-
-      
-
-      if (resProd && resProd.ok) {
-
-        var prodData = await resProd.json();
-
-        if (!prodData.error) {
-
-           window.PRODUCCION_AGGREGATES_GENERATED = prodData;
-
-           console.log("✅ Datos reales de Producción inyectados desde Backend SQLite");
-
-           if (typeof updateLotsList === 'function') updateLotsList();
-
-        }
-
-      }
-
-      
-
-      if (resLoteInfo && resLoteInfo.ok) {
-
-        var loteInfoData = await resLoteInfo.json();
-
-        if (loteInfoData && !loteInfoData.error) {
-
-           window.LOTE_INFO_PD02 = loteInfoData;
-
-           console.log("✅ Datos reales de Información de Lotes inyectados desde Backend SQLite");
-
-           if (typeof updateLotsList === 'function') updateLotsList();
-
-        }
-
-      }
-
-      
-
-      if (!backendOk) {
-
-        retries++;
-
-        if (retries < maxRetries) {
-
-          console.log("⏳ Backend sincronizando... reintento " + retries + "/" + maxRetries);
-
-          await new Promise(function(r){ setTimeout(r, 3000); });
-
-        }
-
-      }
-
-    } catch(e) {
-
-      retries++;
-
-      if (retries < maxRetries) await new Promise(function(r){ setTimeout(r, 2000); });
-
-    }
-
-  }
-
-  
-
-  // Actualizar indicador de conexión en el topbar
-
-  var statusEl = document.querySelector('.status-live');
-
-  if (statusEl) {
-
-    if (backendOk) {
-
-      statusEl.textContent = 'DATOS EN VIVO';
-
-      statusEl.title = 'Conectado al Backend SQLite — datos reales de Google Sheets';
-
-    } else {
-
-      statusEl.textContent = 'MODO ESTÁTICO';
-
-      statusEl.style.color = 'var(--warn)';
-
-      statusEl.title = 'No se pudo conectar al backend. Usando datos embebidos.';
-
-      console.warn("No se pudo conectar al Backend. Se usarán datos estáticos por defecto.");
-
-    }
-
-  }
-
+  // -- CONEXION AL BACKEND (Asíncrona en segundo plano) --
+  syncBackendData();
   // ------------------------------------------------
 
   
