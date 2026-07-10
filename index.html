@@ -3,6 +3,54 @@
 <html lang="es">
 
 <head>
+<script>
+window.onerror = function(message, source, lineno, colno, error) {
+  var errDiv = document.createElement('div');
+  errDiv.style.position = 'fixed';
+  errDiv.style.top = '0';
+  errDiv.style.left = '0';
+  errDiv.style.width = '100%';
+  errDiv.style.backgroundColor = '#ef4444';
+  errDiv.style.color = '#ffffff';
+  errDiv.style.padding = '14px 20px';
+  errDiv.style.fontSize = '14px';
+  errDiv.style.fontFamily = 'monospace';
+  errDiv.style.zIndex = '999999';
+  errDiv.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.1)';
+  errDiv.style.display = 'flex';
+  errDiv.style.justifyContent = 'space-between';
+  errDiv.style.alignItems = 'center';
+  
+  var msgSpan = document.createElement('span');
+  msgSpan.innerHTML = '<strong>⚠️ Error de JavaScript detectado:</strong> ' + message + '<br><small>Archivo: ' + source + ' | Línea: ' + lineno + ':' + colno + '</small>';
+  errDiv.appendChild(msgSpan);
+  
+  var closeBtn = document.createElement('button');
+  closeBtn.textContent = '✕';
+  closeBtn.style.background = 'none';
+  closeBtn.style.border = 'none';
+  closeBtn.style.color = '#ffffff';
+  closeBtn.style.cursor = 'pointer';
+  closeBtn.style.fontSize = '18px';
+  closeBtn.style.fontWeight = 'bold';
+  closeBtn.onclick = function() { errDiv.remove(); };
+  errDiv.appendChild(closeBtn);
+  
+  if (document.body) {
+    document.body.appendChild(errDiv);
+  } else {
+    window.addEventListener('DOMContentLoaded', function() {
+      document.body.appendChild(errDiv);
+    });
+  }
+  return false;
+};
+window.onunhandledrejection = function(event) {
+  var message = event.reason ? (event.reason.message || String(event.reason)) : 'Rechazo de promesa no controlado';
+  window.onerror(message, 'PromiseRejection', 0, 0, event.reason);
+};
+</script>
+
 
 <meta charset="UTF-8">
 
@@ -17876,7 +17924,7 @@ function renderCC08Panel() {
 
 
 
-  const lotName = selectedTab === "TODAS" ? (TAB_REFERENCE.filter(t => t !== "TODAS")[0] || "") : selectedTab;
+  const lotName = selectedTab === "TODAS" ? ((window.TAB_REFERENCE || TAB_REFERENCE || []).filter(t => t !== "TODAS")[0] || "") : selectedTab;
 
   
 
