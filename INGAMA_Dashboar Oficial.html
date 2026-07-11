@@ -19315,6 +19315,11 @@ function drawGeneralRCCCChart(code) {
     return;
   }
 
+  if (code === "RC.CC.08") {
+    renderCC08Panel();
+    return;
+  }
+
   if (code === "RC.CC.02") {
 
     const cv0 = document.getElementById('chartGeneralRCCC_Tolva');
