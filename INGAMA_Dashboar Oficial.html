@@ -292,7 +292,7 @@ body{min-height:100vh}
 
 .sidebar{
 
-  position:fixed;left:0;top:0;bottom:0;width:240px;
+  position:fixed;left:0;top:0;bottom:0;width:280px;
 
   background:var(--sb-bg);
 
@@ -304,7 +304,7 @@ body{min-height:100vh}
 
 }
 
-.main-area{margin-left:240px;min-height:100vh;display:flex;flex-direction:column}
+.main-area{margin-left:280px;min-height:100vh;display:flex;flex-direction:column}
 
 
 
@@ -736,7 +736,7 @@ body{min-height:100vh}
 
 body.sidebar-collapsed .sidebar {
 
-  transform: translateX(-240px);
+  transform: translateX(-280px);
 
 }
 
@@ -2622,7 +2622,7 @@ html[data-theme="light"] .login-error {
 
     <div class="sb-submenu" id="submenu-control">
 
-      <button class="sb-sub-btn" id="sb-calidad" onclick="setView('calidad')">
+      <button class="sb-sub-btn" id="sb-calidad" onclick="setView('calidad')" style="display:none;">
 
         <span>🖥️</span> Control Room (Registros)
 
@@ -22379,7 +22379,7 @@ async function init(){
 
   renderSBLotes();
 
-  setView('calidad');
+  setView('tendencias');
 
 }
 
