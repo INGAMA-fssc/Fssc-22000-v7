@@ -644,26 +644,27 @@ def parse_rc_cc_08(rows):
         if len(row) < 16:
             continue
         periodo = normalize_text(row[4])
-        # Verificar pase de patrones antes de iniciar el proceso
+        
+        # 1. Pre-operational check: Pase de patrones antes de iniciar el proceso
         if 'PASE' in periodo and 'ANTES' in periodo:
             # SI columns [8,10,12,14]: checkmark = detector atrapa patron OK
             si_ok = all(not _is_fail_cell(row[idx]) for idx in [8, 10, 12, 14] if len(row) > idx)
             if si_ok:
                 pre_pases_ok += 1
-        if 'PASE' not in periodo and 'POST' not in periodo:
-            continue
-        alambre_no = normalize_text(row[9])
-        pernos_no = normalize_text(row[11])
-        clavos_no = normalize_text(row[13])
-        clips_no = normalize_text(row[15])
-        if alambre_no == 'X':
-            alambre_detectado = True
-        if pernos_no == 'X':
-            pernos_detectado = True
-        if clavos_no == 'X':
-            clavos_detectado = True
-        if clips_no == 'X':
-            clips_detectado = True
+                
+        # 2. Operational / Post-process check: Verificacion o revision post-proceso
+        elif 'POST' in periodo or 'REVISION' in periodo or 'POST-PROCESO' in periodo or 'VERIFICACION O REVISION' in periodo:
+            # If any value is marked in the SI columns [8, 10, 12, 14], it means a physical contaminant WAS caught.
+            # Empty '' or dash '-' means no contaminant was caught.
+            if len(row) > 8 and row[8] not in {'', '-'}:
+                alambre_detectado = True
+            if len(row) > 10 and row[10] not in {'', '-'}:
+                pernos_detectado = True
+            if len(row) > 12 and row[12] not in {'', '-'}:
+                clavos_detectado = True
+            if len(row) > 14 and row[14] not in {'', '-'}:
+                clips_detectado = True
+                
     return {
         'Alambre 1.5cm': 'DETECTADO' if alambre_detectado else 'AUSENTE',
         'Pernos 2cm': 'DETECTADO' if pernos_detectado else 'AUSENTE',

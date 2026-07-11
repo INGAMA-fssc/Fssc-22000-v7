@@ -609,7 +609,7 @@
               "pct_cascarilla": null,
               "mat_ext": "AUSENTE",
               "estado": "APROB",
-              "observaciones": ""
+              "observaciones": "75"
             },
             {
               "num": "7",
@@ -749,7 +749,7 @@
               "pct_cascarilla": null,
               "mat_ext": "AUSENTE",
               "estado": "APROB",
-              "observaciones": ""
+              "observaciones": "115"
             },
             {
               "num": "6",
@@ -2465,10 +2465,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 8.0,
@@ -2477,7 +2477,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -2553,10 +2553,10 @@
           ]
         },
         "Chias Broken": {
-          "valor": 0.06,
+          "valor": 0.07,
           "hist": [
             0.0,
-            0.04,
+            0.05,
             0.17,
             0.0,
             0.1,
@@ -4976,10 +4976,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -4988,7 +4988,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -9128,9 +9128,9 @@
             "27/2/2026 IA-022",
             "27/2/2026 IA-024",
             "27/2/2026 IA-024",
-            "28/3/2026 IA-003",
-            "28/3/2026 IA-022",
-            "28/3/2026 IA-024"
+            "28/2/2026 IA-003",
+            "28/2/2026 IA-022",
+            "28/2/2026 IA-024"
           ]
         },
         "Estado Reemplazo": {
@@ -9151,9 +9151,9 @@
           ]
         },
         "Cajas Almendra 2da": {
-          "valor": 522.0,
+          "valor": 519.0,
           "hist": [
-            522.0
+            519.0
           ]
         },
         "Ferroso Fe 3mm": {
@@ -9177,10 +9177,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 7.0,
@@ -9189,7 +9189,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -11985,10 +11985,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 8.0,
@@ -11997,7 +11997,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -12562,10 +12562,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -12574,7 +12574,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -13155,10 +13155,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -13167,7 +13167,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -15644,10 +15644,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -15656,7 +15656,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -18677,10 +18677,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -18689,7 +18689,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -23112,9 +23112,9 @@
           "valor": "ATRAPA ok"
         },
         "Pasajes Verificados": {
-          "valor": 16.0,
+          "valor": 17.0,
           "hist": [
-            16.0
+            17.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -23126,10 +23126,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -23138,7 +23138,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -25786,9 +25786,9 @@
           "valor": "ATRAPA ok"
         },
         "Pasajes Verificados": {
-          "valor": 19.0,
+          "valor": 20.0,
           "hist": [
-            19.0
+            20.0
           ]
         },
         "Ultima Fecha Registro": {
@@ -25800,10 +25800,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -25812,7 +25812,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -28495,10 +28495,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -28507,7 +28507,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -30948,10 +30948,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -30960,7 +30960,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -33794,10 +33794,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -33806,7 +33806,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -34280,60 +34280,87 @@
       }
     },
     "RC.CC.05": {
-      "muestras": 1,
+      "muestras": 4,
       "controles": {
         "% Cascarilla PT": {
           "valor": 1.0,
           "hist": [
+            1.0,
+            1.0,
+            1.0,
             1.0
           ]
         },
         "% Chias PT": {
-          "valor": 0.1,
+          "valor": 0.11,
           "hist": [
-            0.1
+            0.11,
+            0.2,
+            0.04,
+            0.09
           ]
         },
         "% Chipped": {
-          "valor": 0.4,
+          "valor": 0.55,
           "hist": [
-            0.4
+            0.5,
+            0.73,
+            0.45,
+            0.52
           ]
         },
         "% Danadas": {
-          "valor": 0.48,
+          "valor": 0.6,
           "hist": [
-            0.48
+            0.5,
+            0.74,
+            0.58,
+            0.59
           ]
         },
         "% Pedazos": {
-          "valor": 0.55,
+          "valor": 0.61,
           "hist": [
-            0.55
+            0.59,
+            0.78,
+            0.47,
+            0.59
           ]
         },
         "% Podrida PT": {
           "valor": 0.0,
           "hist": [
+            0.0,
+            0.0,
+            0.0,
             0.0
           ]
         },
         "% Sev. Danadas": {
-          "valor": 0.28,
+          "valor": 0.27,
           "hist": [
-            0.28
+            0.24,
+            0.36,
+            0.23,
+            0.26
           ]
         },
         "Cajas Muestreadas": {
-          "valor": 23.0,
+          "valor": 18.5,
           "hist": [
-            23.0
+            23.0,
+            27.0,
+            16.0,
+            8.0
           ]
         },
         "Cajas Producidas": {
-          "valor": 214.0,
+          "valor": 170.75,
           "hist": [
-            214.0
+            214.0,
+            255.0,
+            151.0,
+            63.0
           ]
         },
         "Mat. Extranos": {
@@ -34363,37 +34390,37 @@
             },
             {
               "num": "3",
-              "hora": "11:50",
+              "hora": "10:56",
               "fecha": "15-05-26",
               "planilla": "PLL 77",
               "tipo": "Medium",
               "cajas_prod": 10.0,
               "cajas_muest": 1.0,
-              "calibre": 121.0,
-              "pct_dan": 0.47,
-              "pct_sev": 0.31,
-              "pct_chipped": 0.47,
-              "pct_pedazos": 0.47,
+              "calibre": 119.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.64,
+              "pct_pedazos": 0.46,
               "pct_chias": 0.0,
               "pct_podrida": 0.0,
-              "pct_cascarilla": 1.0,
+              "pct_cascarilla": null,
               "mat_ext": "AUSENTE",
               "estado": "APROB",
               "observaciones": ""
             },
             {
               "num": "4",
-              "hora": "12:40",
+              "hora": "11:15",
               "fecha": "15-05-26",
               "planilla": "PLL 77",
               "tipo": "Medium",
               "cajas_prod": 10.0,
               "cajas_muest": 1.0,
-              "calibre": 117.0,
-              "pct_dan": 0.59,
-              "pct_sev": 0.32,
-              "pct_chipped": 0.43,
-              "pct_pedazos": 0.45,
+              "calibre": 126.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.48,
+              "pct_pedazos": 0.48,
               "pct_chias": 0.0,
               "pct_podrida": 0.0,
               "pct_cascarilla": null,
@@ -34403,17 +34430,17 @@
             },
             {
               "num": "5",
-              "hora": "12:50",
+              "hora": "11:30",
               "fecha": "15-05-26",
               "planilla": "PLL 77",
               "tipo": "Medium",
               "cajas_prod": 10.0,
               "cajas_muest": 1.0,
-              "calibre": 119.0,
+              "calibre": 124.0,
               "pct_dan": 0.64,
-              "pct_sev": 0.27,
-              "pct_chipped": 0.42,
-              "pct_pedazos": 0.42,
+              "pct_sev": 0.18,
+              "pct_chipped": 0.59,
+              "pct_pedazos": 0.67,
               "pct_chias": 0.0,
               "pct_podrida": 0.0,
               "pct_cascarilla": null,
@@ -34423,17 +34450,17 @@
             },
             {
               "num": "6",
-              "hora": "13:10",
+              "hora": "11:40",
               "fecha": "15-05-26",
               "planilla": "PLL 77",
               "tipo": "Medium",
               "cajas_prod": 10.0,
               "cajas_muest": 1.0,
-              "calibre": 123.0,
-              "pct_dan": 0.6,
-              "pct_sev": 0.34,
-              "pct_chipped": 0.47,
-              "pct_pedazos": 0.47,
+              "calibre": 127.0,
+              "pct_dan": 0.65,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.6,
+              "pct_pedazos": 0.43,
               "pct_chias": 0.0,
               "pct_podrida": 0.0,
               "pct_cascarilla": null,
@@ -34443,17 +34470,477 @@
             },
             {
               "num": "7",
-              "hora": "13:35",
+              "hora": "11:55",
               "fecha": "15-05-26",
               "planilla": "PLL 77",
               "tipo": "Medium",
               "cajas_prod": 10.0,
               "cajas_muest": 1.0,
-              "calibre": 177.0,
+              "calibre": 119.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.62,
+              "pct_pedazos": 0.41,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "12:35",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 126.0,
               "pct_dan": 0.49,
-              "pct_sev": 0.29,
+              "pct_sev": 0.26,
+              "pct_chipped": 0.66,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "12:50",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 129.0,
+              "pct_dan": 0.48,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.59,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "10",
+              "hora": "13:10",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 171.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.88,
+              "pct_chias": 0.19,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "13:20",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.44,
+              "pct_sev": 0.22,
               "pct_chipped": 0.43,
+              "pct_pedazos": 0.59,
+              "pct_chias": 0.17,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "13:40",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 177.0,
+              "pct_dan": 0.42,
+              "pct_sev": 0.31,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.68,
+              "pct_chias": 0.23,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "13",
+              "hora": "13:50",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 179.0,
+              "pct_dan": 0.4,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.48,
               "pct_pedazos": 0.63,
+              "pct_chias": 0.22,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "14",
+              "hora": "14:05",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 167.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.44,
+              "pct_pedazos": 0.65,
+              "pct_chias": 0.2,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 1.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "15",
+              "hora": "14:20",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 178.0,
+              "pct_dan": 0.43,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.69,
+              "pct_chias": 0.14,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "16",
+              "hora": "14:40",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.42,
+              "pct_sev": 0.26,
+              "pct_chipped": 0.43,
+              "pct_pedazos": 0.67,
+              "pct_chias": 0.18,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "17",
+              "hora": "14:50",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 166.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.73,
+              "pct_chias": 0.2,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "18",
+              "hora": "15:15",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 163.0,
+              "pct_dan": 0.48,
+              "pct_sev": 0.28,
+              "pct_chipped": 0.48,
+              "pct_pedazos": 0.69,
+              "pct_chias": 0.22,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "19",
+              "hora": "15:30",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 168.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.45,
+              "pct_pedazos": 0.61,
+              "pct_chias": 0.24,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "20",
+              "hora": "15:40",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 175.0,
+              "pct_dan": 0.89,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.62,
+              "pct_pedazos": 0.69,
+              "pct_chias": 0.19,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "21",
+              "hora": "15:55",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Midget",
+              "cajas_prod": 7.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.48,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.68,
+              "pct_chias": 0.19,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "22",
+              "hora": "16:10",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Tiny",
+              "cajas_prod": 3.0,
+              "cajas_muest": 1.0,
+              "calibre": 217.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.48,
+              "pct_pedazos": 0.84,
+              "pct_chias": 0.23,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "23",
+              "hora": "16:30",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Chipped",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.19,
+              "pct_chipped": 0.24,
+              "pct_pedazos": 0.28,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "24",
+              "hora": "16:47",
+              "fecha": "15-05-26",
+              "planilla": "PLL 77",
+              "tipo": "Chipped",
+              "cajas_prod": 4.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.27,
+              "pct_pedazos": 0.39,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "2",
+              "hora": "10:50",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Medium",
+              "cajas_prod": 9.0,
+              "cajas_muest": 1.0,
+              "calibre": 128.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.49,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "11:03",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.61,
+              "pct_sev": 0.26,
+              "pct_chipped": 0.84,
+              "pct_pedazos": 0.68,
+              "pct_chias": 0.22,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "11:20",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.87,
+              "pct_pedazos": 0.7,
+              "pct_chias": 0.18,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "5",
+              "hora": "11:40",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 179.0,
+              "pct_dan": 0.6,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.71,
+              "pct_chias": 0.24,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "6",
+              "hora": "11:55",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 171.0,
+              "pct_dan": 0.64,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.49,
+              "pct_pedazos": 0.63,
+              "pct_chias": 0.17,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "12:36",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 174.0,
+              "pct_dan": 0.6,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.61,
+              "pct_pedazos": 0.67,
               "pct_chias": 0.12,
               "pct_podrida": 0.0,
               "pct_cascarilla": null,
@@ -34463,317 +34950,17 @@
             },
             {
               "num": "8",
-              "hora": "13:55",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Medium",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 173.0,
-              "pct_dan": 0.47,
-              "pct_sev": 0.28,
-              "pct_chipped": 0.42,
-              "pct_pedazos": 0.62,
-              "pct_chias": 0.09,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "9",
-              "hora": "14:10",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Medium",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 171.0,
-              "pct_dan": 0.59,
-              "pct_sev": 0.31,
-              "pct_chipped": 0.39,
-              "pct_pedazos": 0.89,
-              "pct_chias": 0.13,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "10",
-              "hora": "14:30",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
+              "hora": "12:45",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
               "tipo": "Midget",
               "cajas_prod": 10.0,
               "cajas_muest": 1.0,
               "calibre": 177.0,
-              "pct_dan": 0.48,
-              "pct_sev": 0.36,
-              "pct_chipped": 0.35,
-              "pct_pedazos": 0.66,
-              "pct_chias": 0.17,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "11",
-              "hora": "14:50",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 173.0,
               "pct_dan": 0.63,
-              "pct_sev": 0.22,
-              "pct_chipped": 0.36,
-              "pct_pedazos": 0.84,
-              "pct_chias": 0.12,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "12",
-              "hora": "15:10",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 177.0,
-              "pct_dan": 0.61,
-              "pct_sev": 0.31,
-              "pct_chipped": 0.37,
-              "pct_pedazos": 0.97,
-              "pct_chias": 0.19,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "13",
-              "hora": "15:35",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 167.0,
-              "pct_dan": 0.59,
-              "pct_sev": 0.38,
-              "pct_chipped": 0.43,
-              "pct_pedazos": 0.71,
-              "pct_chias": 0.22,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": 1.0,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "14",
-              "hora": "15:50",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 178.0,
-              "pct_dan": 0.49,
-              "pct_sev": 0.27,
-              "pct_chipped": 0.44,
-              "pct_pedazos": 0.49,
-              "pct_chias": 0.21,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "15",
-              "hora": "16:03",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 171.0,
-              "pct_dan": 0.46,
-              "pct_sev": 0.26,
-              "pct_chipped": 0.46,
-              "pct_pedazos": 0.46,
-              "pct_chias": 0.2,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "16",
-              "hora": "16:20",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 0.0,
-              "pct_dan": 0.0,
-              "pct_sev": 0.18,
-              "pct_chipped": 0.19,
-              "pct_pedazos": 0.34,
-              "pct_chias": 0.09,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "17",
-              "hora": "16:41",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 0.0,
-              "pct_dan": 0.0,
-              "pct_sev": 0.25,
-              "pct_chipped": 0.28,
-              "pct_pedazos": 0.37,
-              "pct_chias": 0.0,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "18",
-              "hora": "17:41",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 178.0,
-              "pct_dan": 0.47,
-              "pct_sev": 0.26,
-              "pct_chipped": 0.47,
-              "pct_pedazos": 0.47,
-              "pct_chias": 0.17,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "19",
-              "hora": "18:41",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 173.0,
-              "pct_dan": 0.48,
-              "pct_sev": 0.24,
-              "pct_chipped": 0.48,
-              "pct_pedazos": 0.49,
-              "pct_chias": 0.14,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "20",
-              "hora": "19:41",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 176.0,
-              "pct_dan": 0.49,
-              "pct_sev": 0.22,
-              "pct_chipped": 0.42,
-              "pct_pedazos": 0.67,
-              "pct_chias": 0.16,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "21",
-              "hora": "20:41",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Midget",
-              "cajas_prod": 7.0,
-              "cajas_muest": 1.0,
-              "calibre": 0.0,
-              "pct_dan": 0.0,
-              "pct_sev": 0.22,
-              "pct_chipped": 0.27,
-              "pct_pedazos": 0.24,
-              "pct_chias": 0.0,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": ""
-            },
-            {
-              "num": "22",
-              "hora": "21:41",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Tiny",
-              "cajas_prod": 3.0,
-              "cajas_muest": 1.0,
-              "calibre": 177.0,
-              "pct_dan": 0.47,
               "pct_sev": 0.21,
-              "pct_chipped": 0.47,
-              "pct_pedazos": 0.63,
-              "pct_chias": 0.12,
-              "pct_podrida": 0.0,
-              "pct_cascarilla": null,
-              "mat_ext": "AUSENTE",
-              "estado": "APROB",
-              "observaciones": "Cajas reprocesadas"
-            },
-            {
-              "num": "23",
-              "hora": "22:41",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
-              "tipo": "Chipped",
-              "cajas_prod": 10.0,
-              "cajas_muest": 1.0,
-              "calibre": 177.0,
-              "pct_dan": 0.72,
-              "pct_sev": 0.28,
-              "pct_chipped": 0.31,
-              "pct_pedazos": 0.49,
+              "pct_chipped": 0.63,
+              "pct_pedazos": 0.7,
               "pct_chias": 0.11,
               "pct_podrida": 0.0,
               "pct_cascarilla": null,
@@ -34782,19 +34969,879 @@
               "observaciones": ""
             },
             {
+              "num": "9",
+              "hora": "13:03",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 168.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.19,
+              "pct_chipped": 0.59,
+              "pct_pedazos": 0.69,
+              "pct_chias": 0.19,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "10",
+              "hora": "13:10",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 163.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.55,
+              "pct_pedazos": 0.72,
+              "pct_chias": 0.23,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "13:20",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.48,
+              "pct_sev": 0.32,
+              "pct_chipped": 0.48,
+              "pct_pedazos": 0.69,
+              "pct_chias": 0.22,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "13:30",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.82,
+              "pct_chias": 0.18,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "13",
+              "hora": "13:45",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 174.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.62,
+              "pct_pedazos": 0.74,
+              "pct_chias": 0.24,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "14",
+              "hora": "13:55",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 170.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.28,
+              "pct_chipped": 0.61,
+              "pct_pedazos": 0.68,
+              "pct_chias": 0.2,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "15",
+              "hora": "14:10",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 2.39,
+              "pct_sev": 1.42,
+              "pct_chipped": 1.9,
+              "pct_pedazos": 1.4,
+              "pct_chias": 0.39,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "RECH",
+              "observaciones": "Sobrepasa los limites"
+            },
+            {
+              "num": "16",
+              "hora": "14:20",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.7,
+              "pct_sev": 0.29,
+              "pct_chipped": 0.64,
+              "pct_pedazos": 0.75,
+              "pct_chias": 0.23,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "17",
+              "hora": "14:30",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 169.0,
+              "pct_dan": 0.73,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.67,
+              "pct_pedazos": 0.69,
+              "pct_chias": 0.27,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 1.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "18",
+              "hora": "14:40",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 171.0,
+              "pct_dan": 0.87,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.63,
+              "pct_pedazos": 0.82,
+              "pct_chias": 0.26,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "19",
+              "hora": "14:55",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 177.0,
+              "pct_dan": 0.84,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.69,
+              "pct_pedazos": 0.77,
+              "pct_chias": 0.25,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "20",
+              "hora": "15:05",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 174.0,
+              "pct_dan": 0.65,
+              "pct_sev": 0.29,
+              "pct_chipped": 0.68,
+              "pct_pedazos": 0.69,
+              "pct_chias": 0.22,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "21",
+              "hora": "15:55",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.32,
+              "pct_chipped": 0.68,
+              "pct_pedazos": 0.84,
+              "pct_chias": 0.17,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "22",
+              "hora": "15:30",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.29,
+              "pct_chipped": 0.93,
+              "pct_pedazos": 0.79,
+              "pct_chias": 0.23,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "23",
+              "hora": "15:40",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 179.0,
+              "pct_dan": 2.34,
+              "pct_sev": 1.39,
+              "pct_chipped": 1.82,
+              "pct_pedazos": 1.44,
+              "pct_chias": 0.39,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "RECH",
+              "observaciones": "Sobrepasa los limites"
+            },
+            {
               "num": "24",
-              "hora": "23:41",
-              "fecha": "15-05-26",
-              "planilla": "PLL 77",
+              "hora": "15:50",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 5.0,
+              "cajas_muest": 1.0,
+              "calibre": 163.0,
+              "pct_dan": 0.69,
+              "pct_sev": 0.31,
+              "pct_chipped": 0.92,
+              "pct_pedazos": 0.77,
+              "pct_chias": 0.25,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "25",
+              "hora": "16:05",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Chipped",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.34,
+              "pct_chipped": 0.25,
+              "pct_pedazos": 0.82,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "26",
+              "hora": "16:20",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Chipped",
+              "cajas_prod": 1.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.27,
+              "pct_pedazos": 0.49,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "27",
+              "hora": "16:35",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.88,
+              "pct_sev": 0.38,
+              "pct_chipped": 0.93,
+              "pct_pedazos": 0.89,
+              "pct_chias": 0.27,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": "Cajas reprocesadas"
+            },
+            {
+              "num": "28",
+              "hora": "16:48",
+              "fecha": "16-05-26",
+              "planilla": "PLL 78",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 179.0,
+              "pct_dan": 0.92,
+              "pct_sev": 0.42,
+              "pct_chipped": 0.87,
+              "pct_pedazos": 0.92,
+              "pct_chias": 0.2,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": "Cajas reprocesadas"
+            },
+            {
+              "num": "2",
+              "hora": "12:50",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 9.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.59,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "13:15",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 128.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.44,
+              "pct_pedazos": 0.6,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 1.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "13:40",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 0.61,
+              "pct_sev": 0.29,
+              "pct_chipped": 0.4,
+              "pct_pedazos": 0.48,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "5",
+              "hora": "13:50",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 139.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.0,
+              "pct_chipped": 0.0,
+              "pct_pedazos": 0.0,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "RECH",
+              "observaciones": "Sobrepasa los limites"
+            },
+            {
+              "num": "6",
+              "hora": "14:05",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 126.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.17,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.44,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "14:20",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 117.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.18,
+              "pct_chipped": 0.46,
+              "pct_pedazos": 0.67,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "14:35",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 119.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.42,
+              "pct_pedazos": 0.43,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "14:50",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 0.65,
+              "pct_sev": 0.26,
+              "pct_chipped": 0.43,
+              "pct_pedazos": 0.4,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "10",
+              "hora": "15:10",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 121.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.49,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "15:30",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 126.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.49,
+              "pct_pedazos": 0.5,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "15:40",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.83,
+              "pct_sev": 0.31,
+              "pct_chipped": 0.62,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "13",
+              "hora": "13:50",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 174.0,
+              "pct_dan": 0.87,
+              "pct_sev": 0.32,
+              "pct_chipped": 0.61,
+              "pct_pedazos": 0.43,
+              "pct_chias": 0.23,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "14",
+              "hora": "16:03",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 171.0,
+              "pct_dan": 0.82,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.68,
+              "pct_chias": 0.17,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "15",
+              "hora": "16:15",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Midget",
+              "cajas_prod": 7.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.59,
+              "pct_pedazos": 0.61,
+              "pct_chias": 0.15,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "16",
+              "hora": "16:30",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Chipped",
+              "cajas_prod": 5.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.17,
+              "pct_chipped": 0.24,
+              "pct_pedazos": 0.32,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "17",
+              "hora": "16:45",
+              "fecha": "18-05-26",
+              "planilla": "PLL 79",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 130.0,
+              "pct_dan": 0.68,
+              "pct_sev": 0.32,
+              "pct_chipped": 0.55,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": "Cajas reprocesadas"
+            },
+            {
+              "num": "2",
+              "hora": "12:50",
+              "fecha": "19-05-26",
+              "planilla": "PLL 80",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 129.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.49,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "13:30",
+              "fecha": "19-05-26",
+              "planilla": "PLL 80",
+              "tipo": "Medium",
+              "cajas_prod": 3.0,
+              "cajas_muest": 1.0,
+              "calibre": 124.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.67,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 1.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "13:50",
+              "fecha": "19-05-26",
+              "planilla": "PLL 80",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.87,
+              "pct_sev": 0.32,
+              "pct_chipped": 0.67,
+              "pct_pedazos": 0.74,
+              "pct_chias": 0.17,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "5",
+              "hora": "14:10",
+              "fecha": "19-05-26",
+              "planilla": "PLL 80",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.69,
+              "pct_sev": 0.34,
+              "pct_chipped": 0.61,
+              "pct_pedazos": 0.61,
+              "pct_chias": 0.13,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "6",
+              "hora": "14:40",
+              "fecha": "19-05-26",
+              "planilla": "PLL 80",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 178.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.31,
+              "pct_chipped": 0.63,
+              "pct_pedazos": 0.59,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "15:10",
+              "fecha": "19-05-26",
+              "planilla": "PLL 80",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.49,
+              "pct_pedazos": 0.64,
+              "pct_chias": 0.16,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "15:30",
+              "fecha": "19-05-26",
+              "planilla": "PLL 80",
+              "tipo": "Midget",
+              "cajas_prod": 6.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.62,
+              "pct_chias": 0.14,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "16:30",
+              "fecha": "19-05-26",
+              "planilla": "PLL 80",
               "tipo": "Chipped",
               "cajas_prod": 4.0,
               "cajas_muest": 1.0,
-              "calibre": 220.0,
-              "pct_dan": 0.68,
-              "pct_sev": 0.29,
-              "pct_chipped": 0.23,
-              "pct_pedazos": 0.47,
-              "pct_chias": 0.09,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.17,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.39,
+              "pct_chias": 0.0,
               "pct_podrida": 0.0,
               "pct_cascarilla": null,
               "mat_ext": "AUSENTE",
@@ -34927,10 +35974,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -34939,10 +35986,33 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
+        }
+      }
+    },
+    "RC.CC.11": {
+      "muestras": 1,
+      "controles": {
+        "% Podrida Broken N": {
+          "valor": null
+        },
+        "Chias Broken": {
+          "valor": 0.67,
+          "hist": [
+            0.67
+          ]
+        },
+        "Mat. Extranos": {
+          "valor": "AUSENTE"
+        },
+        "Punto Cafe": {
+          "valor": 0.34,
+          "hist": [
+            0.34
+          ]
         }
       }
     },
@@ -35437,6 +36507,1917 @@
         }
       }
     },
+    "RC.CC.05": {
+      "muestras": 6,
+      "controles": {
+        "% Cascarilla PT": {
+          "valor": 1.83,
+          "hist": [
+            2.0,
+            2.0,
+            2.0,
+            1.0,
+            2.0,
+            2.0
+          ]
+        },
+        "% Chias PT": {
+          "valor": 0.04,
+          "hist": [
+            0.09,
+            0.01,
+            0.03,
+            0.0,
+            0.06,
+            0.03
+          ]
+        },
+        "% Chipped": {
+          "valor": 0.36,
+          "hist": [
+            0.34,
+            0.36,
+            0.35,
+            0.4,
+            0.35,
+            0.34
+          ]
+        },
+        "% Danadas": {
+          "valor": 0.52,
+          "hist": [
+            0.62,
+            0.5,
+            0.55,
+            0.6,
+            0.47,
+            0.4
+          ]
+        },
+        "% Pedazos": {
+          "valor": 0.54,
+          "hist": [
+            0.52,
+            0.5,
+            0.56,
+            0.53,
+            0.59,
+            0.52
+          ]
+        },
+        "% Podrida PT": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "% Sev. Danadas": {
+          "valor": 0.25,
+          "hist": [
+            0.22,
+            0.23,
+            0.25,
+            0.3,
+            0.24,
+            0.25
+          ]
+        },
+        "Cajas Muestreadas": {
+          "valor": 15.0,
+          "hist": [
+            18.0,
+            16.0,
+            14.0,
+            16.0,
+            11.0,
+            15.0
+          ]
+        },
+        "Cajas Producidas": {
+          "valor": 134.83,
+          "hist": [
+            167.0,
+            137.0,
+            131.0,
+            151.0,
+            90.0,
+            133.0
+          ]
+        },
+        "Mat. Extranos": {
+          "valor": "AUSENTE"
+        },
+        "muestras_detalle": {
+          "valor": [
+            {
+              "num": "2",
+              "hora": "11:25",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 117.0,
+              "pct_dan": 0.68,
+              "pct_sev": 0.28,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "11:40",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 128.0,
+              "pct_dan": 0.69,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.44,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "11:55",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 113.0,
+              "pct_dan": 0.72,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.46,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "5",
+              "hora": "12:40",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Medium",
+              "cajas_prod": 5.0,
+              "cajas_muest": 1.0,
+              "calibre": 117.0,
+              "pct_dan": 0.68,
+              "pct_sev": 0.19,
+              "pct_chipped": 0.38,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "6",
+              "hora": "12:55",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 163.0,
+              "pct_dan": 0.72,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.63,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "13:20",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 169.0,
+              "pct_dan": 0.65,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.5,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "13:35",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.28,
+              "pct_pedazos": 0.48,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "13:50",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.64,
+              "pct_sev": 0.19,
+              "pct_chipped": 0.29,
+              "pct_pedazos": 0.67,
+              "pct_chias": 0.13,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "10",
+              "hora": "14:05",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 179.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.21,
+              "pct_chipped": 0.28,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "14:25",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 178.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.43,
+              "pct_pedazos": 0.63,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "14:40",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 177.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.44,
+              "pct_pedazos": 0.64,
+              "pct_chias": 0.13,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "13",
+              "hora": "14:55",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.64,
+              "pct_sev": 0.14,
+              "pct_chipped": 0.38,
+              "pct_pedazos": 0.49,
+              "pct_chias": 0.17,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 2.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "14",
+              "hora": "15:20",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 169.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.48,
+              "pct_chias": 0.1,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "15",
+              "hora": "15:35",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 163.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.17,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.45,
+              "pct_chias": 0.18,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "16",
+              "hora": "15:50",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 168.0,
+              "pct_dan": 0.65,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.35,
+              "pct_pedazos": 0.44,
+              "pct_chias": 0.2,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "17",
+              "hora": "16:05",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 166.0,
+              "pct_dan": 0.61,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "19",
+              "hora": "16:35",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Tiny",
+              "cajas_prod": 4.0,
+              "cajas_muest": 1.0,
+              "calibre": 217.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.17,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.49,
+              "pct_chias": 0.17,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "20",
+              "hora": "16:47",
+              "fecha": "20-05-26",
+              "planilla": "PLL 81",
+              "tipo": "Chipped",
+              "cajas_prod": 8.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.17,
+              "pct_pedazos": 0.69,
+              "pct_chias": 0.22,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "2",
+              "hora": "11:30",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 126.0,
+              "pct_dan": 0.44,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.38,
+              "pct_pedazos": 0.44,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "12:30",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 129.0,
+              "pct_dan": 0.48,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "12:50",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 117.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.48,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "5",
+              "hora": "13:10",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 5.0,
+              "cajas_muest": 1.0,
+              "calibre": 119.0,
+              "pct_dan": 0.48,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.5,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "6",
+              "hora": "13:35",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 121.0,
+              "pct_dan": 0.5,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.44,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "13:50",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 116.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.45,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "14:05",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 124.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.38,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "14:25",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 126.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.49,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "10",
+              "hora": "14:40",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 120.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.26,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.62,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "14:55",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 124.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.48,
+              "pct_pedazos": 0.44,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "15:15",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 129.0,
+              "pct_dan": 0.49,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.5,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "13",
+              "hora": "15:30",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Medium",
+              "cajas_prod": 5.0,
+              "cajas_muest": 1.0,
+              "calibre": 126.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.21,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.38,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 2.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "14",
+              "hora": "15:40",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 163.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.19,
+              "pct_chipped": 0.36,
+              "pct_pedazos": 0.64,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "15",
+              "hora": "15:55",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Midget",
+              "cajas_prod": 4.0,
+              "cajas_muest": 1.0,
+              "calibre": 167.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.18,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.67,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "16",
+              "hora": "15:50",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Tiny",
+              "cajas_prod": 3.0,
+              "cajas_muest": 1.0,
+              "calibre": 217.0,
+              "pct_dan": 0.5,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.63,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "17",
+              "hora": "16:05",
+              "fecha": "21-05-26",
+              "planilla": "PLL 82",
+              "tipo": "Chipped",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.17,
+              "pct_chipped": 0.15,
+              "pct_pedazos": 0.38,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "2",
+              "hora": "11:38",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 129.0,
+              "pct_dan": 0.43,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "12:48",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 117.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.35,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "13:10",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 119.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.44,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "5",
+              "hora": "13:45",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 115.0,
+              "pct_dan": 0.49,
+              "pct_sev": 0.34,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.48,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "6",
+              "hora": "14:07",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.62,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "14:25",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 169.0,
+              "pct_dan": 0.67,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.33,
+              "pct_pedazos": 0.61,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "14:40",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 163.0,
+              "pct_dan": 0.7,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.64,
+              "pct_chias": 0.09,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "15:05",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 177.0,
+              "pct_dan": 0.64,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.36,
+              "pct_pedazos": 0.6,
+              "pct_chias": 0.09,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "10",
+              "hora": "15:20",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 174.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.26,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.63,
+              "pct_chias": 0.1,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "15:40",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 167.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.65,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "15:55",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.28,
+              "pct_chipped": 0.35,
+              "pct_pedazos": 0.74,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "13",
+              "hora": "16:15",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.5,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.72,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 2.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "14",
+              "hora": "16:30",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Tiny",
+              "cajas_prod": 1.0,
+              "cajas_muest": 1.0,
+              "calibre": 218.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.2,
+              "pct_chipped": 0.43,
+              "pct_pedazos": 0.5,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "15",
+              "hora": "16:43",
+              "fecha": "22-05-26",
+              "planilla": "PLL 83",
+              "tipo": "Chipped",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.2,
+              "pct_pedazos": 0.29,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "2",
+              "hora": "11:47",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 0.43,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.4,
+              "pct_pedazos": 0.44,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "12:40",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 126.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.18,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.49,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "13:10",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 2.3,
+              "pct_sev": 1.35,
+              "pct_chipped": 1.82,
+              "pct_pedazos": 1.35,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "RECH",
+              "observaciones": "Sobrepasa los limites"
+            },
+            {
+              "num": "5",
+              "hora": "13:30",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 117.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.42,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "6",
+              "hora": "13:48",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 119.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "14:10",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 120.0,
+              "pct_dan": 0.6,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.38,
+              "pct_pedazos": 0.48,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "14:35",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 121.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.29,
+              "pct_chipped": 0.4,
+              "pct_pedazos": 0.45,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "14:50",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 138.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.0,
+              "pct_chipped": 0.0,
+              "pct_pedazos": 0.0,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "RECH",
+              "observaciones": "Sobrepasa los limites"
+            },
+            {
+              "num": "10",
+              "hora": "15:03",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.5,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "15:15",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 0.48,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.43,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "15:25",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 126.0,
+              "pct_dan": 0.44,
+              "pct_sev": 0.23,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.62,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 1.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "13",
+              "hora": "15:40",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 167.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.73,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "14",
+              "hora": "16:03",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Tiny",
+              "cajas_prod": 1.0,
+              "cajas_muest": 1.0,
+              "calibre": 217.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.17,
+              "pct_chipped": 0.36,
+              "pct_pedazos": 0.67,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "15",
+              "hora": "16:17",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Chipped",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.16,
+              "pct_pedazos": 0.28,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "16",
+              "hora": "16:30",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 0.68,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.2,
+              "pct_pedazos": 0.48,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": "Cajas reprocesadas"
+            },
+            {
+              "num": "17",
+              "hora": "16:43",
+              "fecha": "23-05-26",
+              "planilla": "PLL 84",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 130.0,
+              "pct_dan": 0.72,
+              "pct_sev": 0.29,
+              "pct_chipped": 0.22,
+              "pct_pedazos": 0.62,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": "Cajas reprocesadas"
+            },
+            {
+              "num": "2",
+              "hora": "11:48",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.63,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "12:47",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 163.0,
+              "pct_dan": 0.45,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.65,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 2.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "13:15",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 177.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.67,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "5",
+              "hora": "13:55",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 171.0,
+              "pct_dan": 0.59,
+              "pct_sev": 0.19,
+              "pct_chipped": 0.38,
+              "pct_pedazos": 0.72,
+              "pct_chias": 0.14,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "6",
+              "hora": "14:20",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 169.0,
+              "pct_dan": 0.43,
+              "pct_sev": 0.26,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.62,
+              "pct_chias": 0.13,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "14:45",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.28,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.65,
+              "pct_chias": 0.15,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "15:10",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 177.0,
+              "pct_dan": 0.44,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.35,
+              "pct_pedazos": 0.49,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "15:40",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 168.0,
+              "pct_dan": 0.63,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "10",
+              "hora": "15:55",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Midget",
+              "cajas_prod": 5.0,
+              "cajas_muest": 1.0,
+              "calibre": 174.0,
+              "pct_dan": 0.62,
+              "pct_sev": 0.21,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.6,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "16:20",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Tiny",
+              "cajas_prod": 1.0,
+              "cajas_muest": 1.0,
+              "calibre": 215.0,
+              "pct_dan": 0.49,
+              "pct_sev": 0.37,
+              "pct_chipped": 0.47,
+              "pct_pedazos": 0.73,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "16:38",
+              "fecha": "24-05-26",
+              "planilla": "PLL 85",
+              "tipo": "Chipped",
+              "cajas_prod": 4.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.17,
+              "pct_pedazos": 0.29,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "2",
+              "hora": "12:40",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 129.0,
+              "pct_dan": 0.35,
+              "pct_sev": 0.29,
+              "pct_chipped": 0.4,
+              "pct_pedazos": 0.43,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "3",
+              "hora": "13:10",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 124.0,
+              "pct_dan": 0.49,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.39,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "4",
+              "hora": "13:40",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 123.0,
+              "pct_dan": 0.5,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.37,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "5",
+              "hora": "14:10",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Medium",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 124.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.35,
+              "pct_pedazos": 0.45,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 2.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "6",
+              "hora": "14:30",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 177.0,
+              "pct_dan": 0.39,
+              "pct_sev": 0.24,
+              "pct_chipped": 0.35,
+              "pct_pedazos": 0.62,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "7",
+              "hora": "14:50",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.45,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.48,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "8",
+              "hora": "15:10",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 169.0,
+              "pct_dan": 0.44,
+              "pct_sev": 0.29,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.6,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "9",
+              "hora": "15:30",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 178.0,
+              "pct_dan": 0.4,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.5,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "10",
+              "hora": "15:40",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 174.0,
+              "pct_dan": 0.4,
+              "pct_sev": 0.25,
+              "pct_chipped": 0.35,
+              "pct_pedazos": 0.64,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "11",
+              "hora": "15:05",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 173.0,
+              "pct_dan": 0.47,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.35,
+              "pct_pedazos": 0.63,
+              "pct_chias": 0.12,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "12",
+              "hora": "15:30",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 169.0,
+              "pct_dan": 0.44,
+              "pct_sev": 0.18,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.67,
+              "pct_chias": 0.17,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": 2.0,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "13",
+              "hora": "15:45",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 10.0,
+              "cajas_muest": 1.0,
+              "calibre": 176.0,
+              "pct_dan": 0.38,
+              "pct_sev": 0.22,
+              "pct_chipped": 0.39,
+              "pct_pedazos": 0.62,
+              "pct_chias": 0.1,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "14",
+              "hora": "16:10",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Midget",
+              "cajas_prod": 6.0,
+              "cajas_muest": 1.0,
+              "calibre": 174.0,
+              "pct_dan": 0.4,
+              "pct_sev": 0.2,
+              "pct_chipped": 0.34,
+              "pct_pedazos": 0.6,
+              "pct_chias": 0.09,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "15",
+              "hora": "16:30",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Tiny",
+              "cajas_prod": 3.0,
+              "cajas_muest": 1.0,
+              "calibre": 216.0,
+              "pct_dan": 0.44,
+              "pct_sev": 0.28,
+              "pct_chipped": 0.32,
+              "pct_pedazos": 0.47,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            },
+            {
+              "num": "16",
+              "hora": "16:44",
+              "fecha": "28-05-26",
+              "planilla": "PLL 86",
+              "tipo": "Chipped",
+              "cajas_prod": 4.0,
+              "cajas_muest": 1.0,
+              "calibre": 0.0,
+              "pct_dan": 0.0,
+              "pct_sev": 0.27,
+              "pct_chipped": 0.17,
+              "pct_pedazos": 0.24,
+              "pct_chias": 0.0,
+              "pct_podrida": 0.0,
+              "pct_cascarilla": null,
+              "mat_ext": "AUSENTE",
+              "estado": "APROB",
+              "observaciones": ""
+            }
+          ]
+        }
+      }
+    },
     "RC.CC.06": {
       "muestras": 1,
       "controles": {
@@ -35573,10 +38554,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -35585,10 +38566,33 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
+        }
+      }
+    },
+    "RC.CC.11": {
+      "muestras": 1,
+      "controles": {
+        "% Podrida Broken N": {
+          "valor": null
+        },
+        "Chias Broken": {
+          "valor": 0.32,
+          "hist": [
+            0.32
+          ]
+        },
+        "Mat. Extranos": {
+          "valor": "AUSENTE"
+        },
+        "Punto Cafe": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ]
         }
       }
     },
@@ -35772,33 +38776,33 @@
       "muestras": 1,
       "controles": {
         "% Ombligo (Lona)": {
-          "valor": 1.04,
+          "valor": 1.09,
           "hist": [
             1.01,
             0.84,
             1.13,
-            1.18
+            1.36
           ],
           "labels": [
             "4/21/2026",
             "4/22/2026",
             "4/23/2026",
-            "4/18/2026"
+            "4/24/2026"
           ]
         },
         "% Podrida (Lona)": {
-          "valor": 2.01,
+          "valor": 2.05,
           "hist": [
             1.87,
             1.97,
             2.18,
-            2.03
+            2.19
           ],
           "labels": [
             "4/21/2026",
             "4/22/2026",
             "4/23/2026",
-            "4/18/2026"
+            "4/24/2026"
           ]
         }
       }
@@ -35828,10 +38832,10 @@
       }
     },
     "RC.CC.02": {
-      "muestras": 12,
+      "muestras": 9,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 6.33,
+          "valor": 5.95,
           "hist": [
             5.25,
             5.52,
@@ -35841,14 +38845,11 @@
             6.14,
             6.33,
             7.7,
-            6.14,
-            7.14,
-            7.69,
-            7.58
+            6.14
           ]
         },
         "% Chias Lona 1 Caida": {
-          "valor": 6.33,
+          "valor": 5.95,
           "hist": [
             5.25,
             5.52,
@@ -35858,14 +38859,11 @@
             6.14,
             6.33,
             7.7,
-            6.14,
-            7.14,
-            7.69,
-            7.58
+            6.14
           ]
         },
         "% Chias Lona 1 Mesa": {
-          "valor": 1.28,
+          "valor": 1.5,
           "hist": [
             2.0,
             1.95,
@@ -35875,14 +38873,11 @@
             1.85,
             0.54,
             0.62,
-            0.62,
-            0.62,
-            0.65,
-            0.61
+            0.62
           ]
         },
         "% Chias Lona 2": {
-          "valor": 1.24,
+          "valor": 1.47,
           "hist": [
             2.01,
             1.97,
@@ -35892,14 +38887,11 @@
             1.94,
             0.52,
             0.49,
-            0.51,
-            0.55,
-            0.57,
-            0.56
+            0.51
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 4.9,
+          "valor": 4.98,
           "hist": [
             4.97,
             5.04,
@@ -35909,14 +38901,11 @@
             5.0,
             4.93,
             4.89,
-            5.05,
-            4.78,
-            4.52,
-            4.66
+            5.05
           ]
         },
         "% Pedazos Lona 1 Caida": {
-          "valor": 4.9,
+          "valor": 4.98,
           "hist": [
             4.97,
             5.04,
@@ -35926,14 +38915,11 @@
             5.0,
             4.93,
             4.89,
-            5.05,
-            4.78,
-            4.52,
-            4.66
+            5.05
           ]
         },
         "% Pedazos Lona 1 Mesa": {
-          "valor": 0.81,
+          "valor": 0.98,
           "hist": [
             1.4,
             1.41,
@@ -35943,14 +38929,11 @@
             1.14,
             0.26,
             0.27,
-            0.27,
-            0.26,
-            0.31,
-            0.29
+            0.27
           ]
         },
         "% Pedazos Lona 2": {
-          "valor": 0.83,
+          "valor": 1.01,
           "hist": [
             1.46,
             1.53,
@@ -35960,14 +38943,11 @@
             1.23,
             0.27,
             0.24,
-            0.27,
-            0.3,
-            0.3,
-            0.29
+            0.27
           ]
         },
         "% Podrida": {
-          "valor": 3.7,
+          "valor": 3.51,
           "hist": [
             3.09,
             3.24,
@@ -35977,14 +38957,11 @@
             3.49,
             3.23,
             4.09,
-            3.9,
-            3.95,
-            4.41,
-            4.48
+            3.9
           ]
         },
         "% Podrida Lona 1 Caida": {
-          "valor": 3.7,
+          "valor": 3.51,
           "hist": [
             3.09,
             3.24,
@@ -35994,18 +38971,12 @@
             3.49,
             3.23,
             4.09,
-            3.9,
-            3.95,
-            4.41,
-            4.48
+            3.9
           ]
         },
         "% Podrida Lona 1 Mesa": {
           "valor": 0.0,
           "hist": [
-            0.0,
-            0.0,
-            0.0,
             0.0,
             0.0,
             0.0,
@@ -36028,14 +38999,11 @@
             0.0,
             0.0,
             0.0,
-            0.0,
-            0.0,
-            0.0,
             0.0
           ]
         },
         "% Primera Banadera": {
-          "valor": 80.91,
+          "valor": 81.47,
           "hist": [
             83.14,
             82.48,
@@ -36045,14 +39013,11 @@
             81.16,
             81.96,
             77.97,
-            80.22,
-            79.9,
-            79.54,
-            78.22
+            80.22
           ]
         },
         "% Primera Lona 1 Caida": {
-          "valor": 80.91,
+          "valor": 81.47,
           "hist": [
             83.14,
             82.48,
@@ -36062,14 +39027,11 @@
             81.16,
             81.96,
             77.97,
-            80.22,
-            79.9,
-            79.54,
-            78.22
+            80.22
           ]
         },
         "% Primera Lona 1 Mesa": {
-          "valor": 97.91,
+          "valor": 97.52,
           "hist": [
             96.6,
             96.64,
@@ -36079,14 +39041,11 @@
             97.01,
             99.19,
             99.11,
-            99.12,
-            99.12,
-            99.05,
-            99.11
+            99.12
           ]
         },
         "% Primera Lona 2": {
-          "valor": 97.93,
+          "valor": 97.52,
           "hist": [
             96.53,
             96.5,
@@ -36096,92 +39055,110 @@
             96.83,
             99.22,
             99.27,
-            99.22,
-            99.16,
-            99.13,
-            99.16
+            99.22
           ]
         }
       }
     },
     "RC.CC.04": {
-      "muestras": 6,
+      "muestras": 9,
       "controles": {
         "% Chias": {
-          "valor": 5.17,
+          "valor": 4.76,
           "hist": [
             3.75,
             7.9,
             3.58,
             4.03,
             6.28,
-            5.45
+            5.45,
+            4.3,
+            3.05,
+            4.48
           ]
         },
         "% Dannadas": {
-          "valor": 7.35,
+          "valor": 7.33,
           "hist": [
             5.6,
             10.1,
             5.93,
             7.55,
             8.03,
-            6.9
+            6.9,
+            7.55,
+            6.6,
+            7.73
           ]
         },
         "% Severamente Dannadas": {
-          "valor": 5.17,
+          "valor": 4.76,
           "hist": [
             3.75,
             7.9,
             3.58,
             4.03,
             6.28,
-            5.45
+            5.45,
+            4.3,
+            3.05,
+            4.48
           ]
         },
         "Calibre Medium (110-129)": {
-          "valor": 126.33,
+          "valor": 126.78,
           "hist": [
             127.0,
             127.0,
             127.0,
             127.0,
             122.0,
-            128.0
+            128.0,
+            129.0,
+            125.0,
+            129.0
           ]
         },
         "Calibre Midget (140-160)": {
-          "valor": 146.33,
+          "valor": 146.67,
           "hist": [
             140.0,
             151.0,
             143.0,
             147.0,
             151.0,
-            146.0
+            146.0,
+            142.0,
+            152.0,
+            148.0
           ]
         },
         "Calibre Midget (160-180)": {
-          "valor": 170.83,
+          "valor": 172.44,
           "hist": [
             167.0,
             167.0,
             171.0,
             170.0,
             171.0,
-            179.0
+            179.0,
+            174.0,
+            175.0,
+            178.0
           ]
         },
         "Calibre Super/Tiny (181-220)": {
-          "valor": 102.67,
+          "valor": 113.44,
           "hist": [
             0.0,
             197.0,
             0.0,
             0.0,
             215.0,
-            204.0
+            204.0,
+            205.0,
+            0.0,
+            200.0
           ]
         }
       }
@@ -36324,10 +39301,10 @@
       "muestras": 1,
       "controles": {
         "Alambre 1.5cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Clavos/Clips": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Pase Patrones Pre OK": {
           "valor": 6.0,
@@ -36336,7 +39313,7 @@
           ]
         },
         "Pernos 2cm": {
-          "valor": "DETECTADO"
+          "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
           "valor": "10-10-2026"
@@ -36517,6 +39494,41 @@
     }
   },
   "DA 03-CV": {
+    "RC.CC.01": {
+      "muestras": 1,
+      "controles": {
+        "% Ombligo (Lona)": {
+          "valor": 1.22,
+          "hist": [
+            1.34,
+            1.03,
+            1.27,
+            1.23
+          ],
+          "labels": [
+            "4/27/2026",
+            "4/28/2026",
+            "4/29/2026",
+            "4/30/2026"
+          ]
+        },
+        "% Podrida (Lona)": {
+          "valor": 1.65,
+          "hist": [
+            1.62,
+            1.39,
+            1.56,
+            2.03
+          ],
+          "labels": [
+            "4/27/2026",
+            "4/28/2026",
+            "4/29/2026",
+            "4/30/2026"
+          ]
+        }
+      }
+    },
     "RC.CC.1.1": {
       "muestras": 1,
       "controles": {
@@ -36544,10 +39556,10 @@
       }
     },
     "RC.CC.02": {
-      "muestras": 7,
+      "muestras": 11,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 6.53,
+          "valor": 6.83,
           "hist": [
             5.92,
             6.01,
@@ -36555,11 +39567,15 @@
             6.37,
             6.72,
             6.93,
-            6.92
+            6.92,
+            7.14,
+            7.69,
+            7.58,
+            6.99
           ]
         },
         "% Chias Lona 1 Caida": {
-          "valor": 6.53,
+          "valor": 6.83,
           "hist": [
             5.92,
             6.01,
@@ -36567,11 +39583,15 @@
             6.37,
             6.72,
             6.93,
-            6.92
+            6.92,
+            7.14,
+            7.69,
+            7.58,
+            6.99
           ]
         },
         "% Chias Lona 1 Mesa": {
-          "valor": 0.54,
+          "valor": 0.56,
           "hist": [
             0.53,
             0.47,
@@ -36579,11 +39599,15 @@
             0.58,
             0.51,
             0.57,
-            0.56
+            0.56,
+            0.62,
+            0.65,
+            0.61,
+            0.55
           ]
         },
         "% Chias Lona 2": {
-          "valor": 0.6,
+          "valor": 0.59,
           "hist": [
             0.68,
             0.59,
@@ -36591,11 +39615,15 @@
             0.54,
             0.63,
             0.57,
-            0.57
+            0.57,
+            0.55,
+            0.57,
+            0.56,
+            0.62
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 4.88,
+          "valor": 4.8,
           "hist": [
             4.88,
             4.87,
@@ -36603,11 +39631,15 @@
             4.88,
             4.84,
             4.87,
-            4.91
+            4.91,
+            4.78,
+            4.52,
+            4.66,
+            4.66
           ]
         },
         "% Pedazos Lona 1 Caida": {
-          "valor": 4.88,
+          "valor": 4.8,
           "hist": [
             4.88,
             4.87,
@@ -36615,7 +39647,11 @@
             4.88,
             4.84,
             4.87,
-            4.91
+            4.91,
+            4.78,
+            4.52,
+            4.66,
+            4.66
           ]
         },
         "% Pedazos Lona 1 Mesa": {
@@ -36627,7 +39663,11 @@
             0.27,
             0.29,
             0.29,
-            0.28
+            0.28,
+            0.26,
+            0.31,
+            0.29,
+            0.27
           ]
         },
         "% Pedazos Lona 2": {
@@ -36639,11 +39679,15 @@
             0.3,
             0.29,
             0.3,
-            0.28
+            0.28,
+            0.3,
+            0.3,
+            0.29,
+            0.27
           ]
         },
         "% Podrida": {
-          "valor": 3.19,
+          "valor": 3.63,
           "hist": [
             3.1,
             3.27,
@@ -36651,11 +39695,15 @@
             3.41,
             3.26,
             2.94,
-            3.32
+            3.32,
+            3.95,
+            4.41,
+            4.48,
+            4.79
           ]
         },
         "% Podrida Lona 1 Caida": {
-          "valor": 3.19,
+          "valor": 3.63,
           "hist": [
             3.1,
             3.27,
@@ -36663,12 +39711,20 @@
             3.41,
             3.26,
             2.94,
-            3.32
+            3.32,
+            3.95,
+            4.41,
+            4.48,
+            4.79
           ]
         },
         "% Podrida Lona 1 Mesa": {
           "valor": 0.0,
           "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             0.0,
             0.0,
             0.0,
@@ -36687,11 +39743,15 @@
             0.0,
             0.0,
             0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             0.0
           ]
         },
         "% Primera Banadera": {
-          "valor": 82.12,
+          "valor": 81.09,
           "hist": [
             82.78,
             82.4,
@@ -36699,11 +39759,15 @@
             82.05,
             81.84,
             82.2,
-            81.53
+            81.53,
+            79.9,
+            79.54,
+            78.22,
+            79.46
           ]
         },
         "% Primera Lona 1 Caida": {
-          "valor": 82.12,
+          "valor": 81.09,
           "hist": [
             82.78,
             82.4,
@@ -36711,11 +39775,15 @@
             82.05,
             81.84,
             82.2,
-            81.53
+            81.53,
+            79.9,
+            79.54,
+            78.22,
+            79.46
           ]
         },
         "% Primera Lona 1 Mesa": {
-          "valor": 99.18,
+          "valor": 99.16,
           "hist": [
             99.21,
             99.22,
@@ -36723,7 +39791,11 @@
             99.16,
             99.2,
             99.15,
-            99.16
+            99.16,
+            99.12,
+            99.05,
+            99.11,
+            99.19
           ]
         },
         "% Primera Lona 2": {
@@ -36735,7 +39807,79 @@
             99.16,
             99.08,
             99.13,
-            99.15
+            99.15,
+            99.16,
+            99.13,
+            99.16,
+            99.11
+          ]
+        }
+      }
+    },
+    "RC.CC.04": {
+      "muestras": 4,
+      "controles": {
+        "% Chias": {
+          "valor": 6.49,
+          "hist": [
+            8.43,
+            4.55,
+            8.38,
+            4.58
+          ]
+        },
+        "% Dannadas": {
+          "valor": 9.88,
+          "hist": [
+            10.43,
+            10.15,
+            9.93,
+            9.0
+          ]
+        },
+        "% Severamente Dannadas": {
+          "valor": 6.49,
+          "hist": [
+            8.43,
+            4.55,
+            8.38,
+            4.58
+          ]
+        },
+        "Calibre Medium (110-129)": {
+          "valor": 118.5,
+          "hist": [
+            128.0,
+            124.0,
+            110.0,
+            112.0
+          ]
+        },
+        "Calibre Midget (140-160)": {
+          "valor": 147.75,
+          "hist": [
+            148.0,
+            139.0,
+            150.0,
+            154.0
+          ]
+        },
+        "Calibre Midget (160-180)": {
+          "valor": 163.5,
+          "hist": [
+            165.0,
+            162.0,
+            167.0,
+            160.0
+          ]
+        },
+        "Calibre Super/Tiny (181-220)": {
+          "valor": 152.75,
+          "hist": [
+            209.0,
+            0.0,
+            192.0,
+            210.0
           ]
         }
       }
@@ -36888,6 +40032,29 @@
         }
       }
     },
+    "RC.CC.08": {
+      "muestras": 1,
+      "controles": {
+        "Alambre 1.5cm": {
+          "valor": "AUSENTE"
+        },
+        "Clavos/Clips": {
+          "valor": "AUSENTE"
+        },
+        "Pase Patrones Pre OK": {
+          "valor": 7.0,
+          "hist": [
+            7.0
+          ]
+        },
+        "Pernos 2cm": {
+          "valor": "AUSENTE"
+        },
+        "Ultima Fecha Registro": {
+          "valor": "10-10-2026"
+        }
+      }
+    },
     "RC.CC.13": {
       "muestras": 7,
       "controles": {
@@ -36899,6 +40066,40 @@
         },
         "Tara Promedio (kg)": {
           "valor": null
+        }
+      }
+    },
+    "RC.CC.14": {
+      "muestras": 1,
+      "controles": {
+        "% Humedad Recepcion": {
+          "valor": 28.9,
+          "hist": [
+            28.9
+          ],
+          "labels": [
+            "21/2/2026"
+          ]
+        },
+        "% Humedad Salida Proceso": {
+          "valor": 23.1,
+          "hist": [
+            27.9,
+            26.4,
+            25.1,
+            24.2,
+            23.1
+          ],
+          "labels": [
+            "28/2/26",
+            "11/3/26",
+            "28/3/26",
+            "15/4/26",
+            "23/4/26"
+          ]
+        },
+        "Ultima Salida a Proceso": {
+          "valor": "23/4/26"
         }
       }
     },
@@ -37045,6 +40246,1163 @@
             "15-6-26 P99",
             "15-6-26 P99"
           ]
+        }
+      }
+    }
+  },
+  "DA 04-CV": {
+    "RC.CC.01": {
+      "muestras": 1,
+      "controles": {
+        "% Ombligo (Lona)": {
+          "valor": 1.05,
+          "hist": [
+            1.13,
+            0.93,
+            1.28,
+            0.86
+          ],
+          "labels": [
+            "5/4/2026",
+            "5/5/2026",
+            "5/6/2026",
+            "5/7/2026"
+          ]
+        },
+        "% Podrida (Lona)": {
+          "valor": 1.58,
+          "hist": [
+            1.51,
+            1.54,
+            1.89,
+            1.39
+          ],
+          "labels": [
+            "5/4/2026",
+            "5/5/2026",
+            "5/6/2026",
+            "5/7/2026"
+          ]
+        }
+      }
+    },
+    "RC.CC.1.1": {
+      "muestras": 1,
+      "controles": {
+        "% Corte Chias": {
+          "valor": 6.14,
+          "hist": [
+            5.5,
+            7.5,
+            6.5,
+            4.5,
+            5.0,
+            7.5,
+            6.5
+          ],
+          "labels": [
+            "3-3-26",
+            "3-3-26",
+            "3-3-26",
+            "3-3-26",
+            "3-3-26",
+            "3-3-26",
+            "3-3-26"
+          ]
+        }
+      }
+    },
+    "RC.CC.04": {
+      "muestras": 7,
+      "controles": {
+        "% Chias": {
+          "valor": 5.59,
+          "hist": [
+            4.1,
+            4.08,
+            4.5,
+            4.48,
+            6.1,
+            10.8,
+            5.1
+          ]
+        },
+        "% Dannadas": {
+          "valor": 7.71,
+          "hist": [
+            5.85,
+            7.93,
+            8.38,
+            8.25,
+            7.1,
+            9.85,
+            6.58
+          ]
+        },
+        "% Severamente Dannadas": {
+          "valor": 5.67,
+          "hist": [
+            4.1,
+            4.08,
+            4.5,
+            4.48,
+            6.1,
+            10.8,
+            5.6
+          ]
+        },
+        "Calibre Medium (110-129)": {
+          "valor": 126.14,
+          "hist": [
+            125.0,
+            127.0,
+            125.0,
+            128.0,
+            125.0,
+            126.0,
+            127.0
+          ]
+        },
+        "Calibre Midget (140-160)": {
+          "valor": 152.43,
+          "hist": [
+            152.0,
+            155.0,
+            151.0,
+            152.0,
+            154.0,
+            152.0,
+            151.0
+          ]
+        },
+        "Calibre Midget (160-180)": {
+          "valor": 168.14,
+          "hist": [
+            164.0,
+            161.0,
+            167.0,
+            173.0,
+            165.0,
+            172.0,
+            175.0
+          ]
+        },
+        "Calibre Super/Tiny (181-220)": {
+          "valor": 59.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            205.0,
+            208.0
+          ]
+        }
+      }
+    },
+    "RC.CC.06": {
+      "muestras": 1,
+      "controles": {
+        "Cajas Reembazadas (Promedio)": {
+          "valor": 1.04,
+          "hist": [
+            8.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            4.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            2.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            4.0,
+            4.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            4.0,
+            2.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "labels": [
+            "19/6/2026 IA-027",
+            "19/6/2026 IA-027",
+            "19/6/2026 IA-012",
+            "19/6/2026 IA-011",
+            "19/6/2026 IA-013",
+            "19/6/2026 IA-014",
+            "19/6/2026 IA-015",
+            "22/6/2026 IA-027",
+            "22/6/2026 IA-027",
+            "22/6/2026 IA-012",
+            "22/6/2026 IA-011",
+            "22/6/2026 IA-013",
+            "22/6/2026 IA-014",
+            "22/6/2026 IA-015",
+            "23/6/2026 IA-027",
+            "23/6/2026 IA-027",
+            "23/6/2026 IA-012",
+            "23/6/2026 IA-011",
+            "23/6/2026 IA-013",
+            "23/6/2026 IA-014",
+            "23/6/2026 IA-015",
+            "24/6/2026 IA-027",
+            "24/6/2026 IA-027",
+            "24/6/2026 IA-012",
+            "24/6/2026 IA-011",
+            "24/6/2026 IA-013",
+            "24/6/2026 IA-014",
+            "24/6/2026 IA-015",
+            "25/6/2026 IA-027",
+            "25/6/2026 IA-027",
+            "25/6/2026 IA-012",
+            "25/6/2026 IA-011",
+            "25/6/2026 IA-013",
+            "25/6/2026 IA-014",
+            "25/6/2026 IA-015",
+            "26/06 IA-027",
+            "26/06 IA-027",
+            "26/06 IA-012",
+            "26/06 IA-011",
+            "26/06 IA-013",
+            "26/06 IA-014",
+            "26/06 IA-015",
+            "27/06 IA-027",
+            "27/06 IA-027",
+            "27/06 IA-012",
+            "27/06 IA-011",
+            "27/06 IA-013",
+            "27/06 IA-014",
+            "27/06 IA-015"
+          ]
+        },
+        "Estado Reemplazo": {
+          "valor": "CONTROLADO"
+        }
+      }
+    },
+    "RC.CC.07": {
+      "muestras": 1,
+      "controles": {
+        "Acero Inox 4mm": {
+          "valor": "ATRAPA ok"
+        },
+        "Cajas Almendra 1ra": {
+          "valor": 645.0,
+          "hist": [
+            645.0
+          ]
+        },
+        "Cajas Almendra 2da": {
+          "valor": 262.0,
+          "hist": [
+            262.0
+          ]
+        },
+        "Ferroso Fe 3mm": {
+          "valor": "ATRAPA ok"
+        },
+        "No Ferroso 3.5mm": {
+          "valor": "ATRAPA ok"
+        },
+        "Pasajes Verificados": {
+          "valor": 21.0,
+          "hist": [
+            21.0
+          ]
+        },
+        "Ultima Fecha Registro": {
+          "valor": "27-06-2026"
+        }
+      }
+    },
+    "RC.CC.08": {
+      "muestras": 1,
+      "controles": {
+        "Alambre 1.5cm": {
+          "valor": "AUSENTE"
+        },
+        "Clavos/Clips": {
+          "valor": "AUSENTE"
+        },
+        "Pase Patrones Pre OK": {
+          "valor": 7.0,
+          "hist": [
+            7.0
+          ]
+        },
+        "Pernos 2cm": {
+          "valor": "AUSENTE"
+        },
+        "Ultima Fecha Registro": {
+          "valor": "10-10-2026"
+        }
+      }
+    },
+    "RC.CC.13": {
+      "muestras": 5,
+      "controles": {
+        "Cumple": {
+          "valor": "SI"
+        },
+        "Peso Neto (kg)": {
+          "valor": null
+        },
+        "Tara Promedio (kg)": {
+          "valor": null
+        }
+      }
+    },
+    "RC.CC.14": {
+      "muestras": 1,
+      "controles": {
+        "% Humedad Recepcion": {
+          "valor": 27.4,
+          "hist": [
+            27.4
+          ],
+          "labels": [
+            "3/3/2026"
+          ]
+        },
+        "% Humedad Salida Proceso": {
+          "valor": 23.3,
+          "hist": [
+            26.1,
+            25.4,
+            24.1,
+            23.3
+          ],
+          "labels": [
+            "20/3/26",
+            "9/4/26",
+            "23/4/26",
+            "29/4/26"
+          ]
+        },
+        "Ultima Salida a Proceso": {
+          "valor": "29/4/26"
+        }
+      }
+    },
+    "RC.CC.17": {
+      "muestras": 1,
+      "controles": {
+        "% Corte (max aceptable)": {
+          "valor": 6.6,
+          "hist": [
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+          ],
+          "labels": [
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "17-6-26 P101",
+            "17-6-26 P101",
+            "18-6-26 P102",
+            "18-6-26 P102",
+            "18-6-26 P102",
+            "20-6-26 P103",
+            "20-6-26 P103",
+            "20-6-26 P103",
+            "22-6-26 P104",
+            "22-6-26 P104",
+            "22-6-26 P104",
+            "23-6-26 P105",
+            "23-6-26 P105",
+            "24-6-26 P106",
+            "24-6-26 P106",
+            "24-6-26 P106"
+          ]
+        },
+        "Manometro Autoclave": {
+          "valor": 4.0,
+          "hist": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "labels": [
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "17-6-26 P101",
+            "17-6-26 P101",
+            "18-6-26 P102",
+            "18-6-26 P102",
+            "18-6-26 P102",
+            "20-6-26 P103",
+            "20-6-26 P103",
+            "20-6-26 P103",
+            "22-6-26 P104",
+            "22-6-26 P104",
+            "22-6-26 P104",
+            "23-6-26 P105",
+            "23-6-26 P105",
+            "24-6-26 P106",
+            "24-6-26 P106",
+            "24-6-26 P106"
+          ]
+        },
+        "Manometro Distribuidor": {
+          "valor": 7.0,
+          "hist": [
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0
+          ],
+          "labels": [
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "16-6-26 P100",
+            "17-6-26 P101",
+            "17-6-26 P101",
+            "18-6-26 P102",
+            "18-6-26 P102",
+            "18-6-26 P102",
+            "20-6-26 P103",
+            "20-6-26 P103",
+            "20-6-26 P103",
+            "22-6-26 P104",
+            "22-6-26 P104",
+            "22-6-26 P104",
+            "23-6-26 P105",
+            "23-6-26 P105",
+            "24-6-26 P106",
+            "24-6-26 P106",
+            "24-6-26 P106"
+          ]
+        }
+      }
+    }
+  },
+  "DA 05-CV": {
+    "RC.CC.01": {
+      "muestras": 1,
+      "controles": {
+        "% Ombligo (Lona)": {
+          "valor": 0.89,
+          "hist": [
+            0.72,
+            0.67,
+            1.19,
+            0.98
+          ],
+          "labels": [
+            "5/9/2026",
+            "5/12/2026",
+            "5/13/2026",
+            "5/14/2026"
+          ]
+        },
+        "% Podrida (Lona)": {
+          "valor": 1.66,
+          "hist": [
+            1.73,
+            1.26,
+            1.81,
+            1.84
+          ],
+          "labels": [
+            "5/9/2026",
+            "5/12/2026",
+            "5/13/2026",
+            "5/14/2026"
+          ]
+        }
+      }
+    },
+    "RC.CC.1.1": {
+      "muestras": 1,
+      "controles": {
+        "% Corte Chias": {
+          "valor": 4.78,
+          "hist": [
+            5.0,
+            1.0,
+            6.0,
+            5.0,
+            5.5,
+            5.5,
+            5.0,
+            5.5,
+            4.5
+          ],
+          "labels": [
+            "25-4-26",
+            "25-4-26",
+            "25-4-26",
+            "25-4-26",
+            "25-4-26",
+            "25-4-26",
+            "25-4-26",
+            "25-4-26",
+            "25-4-26"
+          ]
+        }
+      }
+    },
+    "RC.CC.06": {
+      "muestras": 1,
+      "controles": {
+        "Cajas Reembazadas (Promedio)": {
+          "valor": 1.04,
+          "hist": [
+            8.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            4.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.0,
+            2.0,
+            1.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            4.0,
+            4.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            4.0,
+            2.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "labels": [
+            "29/6/2026 IA-028",
+            "29/6/2026 IA-028",
+            "29/6/2026 IA-012",
+            "29/6/2026 IA-011",
+            "29/6/2026 IA-013",
+            "29/6/2026 IA-014",
+            "29/6/2026 IA-015",
+            "1/7/2026 IA-028",
+            "1/7/2026 IA-028",
+            "1/7/2026 IA-012",
+            "1/7/2026 IA-011",
+            "1/7/2026 IA-013",
+            "1/7/2026 IA-014",
+            "1/7/2026 IA-015",
+            "2/7/2026 IA-028",
+            "2/7/2026 IA-028",
+            "2/7/2026 IA-012",
+            "2/7/2026 IA-011",
+            "2/7/2026 IA-013",
+            "2/7/2026 IA-014",
+            "2/7/2026 IA-015",
+            "3/7/2026 IA-027",
+            "3/7/2026 IA-027",
+            "3/7/2026 IA-012",
+            "3/7/2026 IA-011",
+            "3/7/2026 IA-013",
+            "3/7/2026 IA-014",
+            "3/7/2026 IA-015",
+            "4/7/2026 IA-028",
+            "4/7/2026 IA-028",
+            "4/7/2026 IA-012",
+            "4/7/2026 IA-011",
+            "4/7/2026 IA-013",
+            "4/7/2026 IA-014",
+            "4/7/2026 IA-015",
+            "4/7/2026 IA-028",
+            "4/7/2026 IA-028",
+            "4/7/2026 IA-012",
+            "4/7/2026 IA-011",
+            "4/7/2026 IA-013",
+            "4/7/2026 IA-014",
+            "4/7/2026 IA-015",
+            "7/7/2026 IA-028",
+            "7/7/2026 IA-028",
+            "7/7/2026 IA-012",
+            "7/7/2026 IA-011",
+            "7/7/2026 IA-013",
+            "7/7/2026 IA-014",
+            "7/7/2026 IA-015"
+          ]
+        },
+        "Estado Reemplazo": {
+          "valor": "CONTROLADO"
+        }
+      }
+    },
+    "RC.CC.07": {
+      "muestras": 1,
+      "controles": {
+        "Acero Inox 4mm": {
+          "valor": "ATRAPA ok"
+        },
+        "Cajas Almendra 1ra": {
+          "valor": 645.0,
+          "hist": [
+            645.0
+          ]
+        },
+        "Cajas Almendra 2da": {
+          "valor": 262.0,
+          "hist": [
+            262.0
+          ]
+        },
+        "Ferroso Fe 3mm": {
+          "valor": "ATRAPA ok"
+        },
+        "No Ferroso 3.5mm": {
+          "valor": "ATRAPA ok"
+        },
+        "Pasajes Verificados": {
+          "valor": 21.0,
+          "hist": [
+            21.0
+          ]
+        },
+        "Ultima Fecha Registro": {
+          "valor": "27-06-2026"
+        }
+      }
+    },
+    "RC.CC.14": {
+      "muestras": 1,
+      "controles": {
+        "% Humedad Recepcion": {
+          "valor": 25.2,
+          "hist": [
+            25.2
+          ],
+          "labels": [
+            "25/4/2026"
+          ]
+        },
+        "% Humedad Salida Proceso": {
+          "valor": 23.1,
+          "hist": [
+            24.5,
+            23.3,
+            23.1
+          ],
+          "labels": [
+            "30/4/26",
+            "5/5/26",
+            "6/5/26"
+          ]
+        },
+        "Ultima Salida a Proceso": {
+          "valor": "6/5/26"
+        }
+      }
+    },
+    "RC.CC.17": {
+      "muestras": 1,
+      "controles": {
+        "% Corte (max aceptable)": {
+          "valor": 6.61,
+          "hist": [
+            5.0,
+            5.0,
+            5.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            5.5,
+            5.5,
+            5.5,
+            7.5,
+            7.5,
+            7.5,
+            8.0,
+            8.0,
+            8.0,
+            8.0
+          ],
+          "labels": [
+            "25-6-26 P107",
+            "25-6-26 P107",
+            "25-6-26 P107",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "29-6-26 P109",
+            "29-6-26 P109",
+            "29-6-26 P109",
+            "30-6-26 P110",
+            "30-6-26 P110",
+            "30-6-26 P110",
+            "1-7-26 P111",
+            "1-7-26 P111",
+            "1-7-26 P111",
+            "3-7-26 P112",
+            "3-7-26 P112",
+            "3-7-26 P112",
+            "4-7-26 P113",
+            "4-7-26 P113",
+            "4-7-26 P113",
+            "4-7-26 P113"
+          ]
+        },
+        "Manometro Autoclave": {
+          "valor": 4.0,
+          "hist": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "labels": [
+            "25-6-26 P107",
+            "25-6-26 P107",
+            "25-6-26 P107",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "29-6-26 P109",
+            "29-6-26 P109",
+            "29-6-26 P109",
+            "30-6-26 P110",
+            "30-6-26 P110",
+            "30-6-26 P110",
+            "1-7-26 P111",
+            "1-7-26 P111",
+            "1-7-26 P111",
+            "3-7-26 P112",
+            "3-7-26 P112",
+            "3-7-26 P112",
+            "4-7-26 P113",
+            "4-7-26 P113",
+            "4-7-26 P113",
+            "4-7-26 P113"
+          ]
+        },
+        "Manometro Distribuidor": {
+          "valor": 7.0,
+          "hist": [
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0,
+            7.0
+          ],
+          "labels": [
+            "25-6-26 P107",
+            "25-6-26 P107",
+            "25-6-26 P107",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "27-6-26 P108",
+            "29-6-26 P109",
+            "29-6-26 P109",
+            "29-6-26 P109",
+            "30-6-26 P110",
+            "30-6-26 P110",
+            "30-6-26 P110",
+            "1-7-26 P111",
+            "1-7-26 P111",
+            "1-7-26 P111",
+            "3-7-26 P112",
+            "3-7-26 P112",
+            "3-7-26 P112",
+            "4-7-26 P113",
+            "4-7-26 P113",
+            "4-7-26 P113",
+            "4-7-26 P113"
+          ]
+        }
+      }
+    }
+  },
+  "AA 03-26": {
+    "RC.CC.1.1": {
+      "muestras": 1,
+      "controles": {
+        "% Corte Chias": {
+          "valor": 5.36,
+          "hist": [
+            4.5,
+            4.0,
+            5.0,
+            6.0,
+            5.0,
+            7.0,
+            6.0
+          ],
+          "labels": [
+            "10-2-26",
+            "10-2-26",
+            "10-2-26",
+            "10-2-26",
+            "10-2-26",
+            "10-2-26",
+            "10-2-26"
+          ]
+        }
+      }
+    },
+    "RC.CC.02": {
+      "muestras": 4,
+      "controles": {
+        "% Chias Lona 1": {
+          "valor": 7.18,
+          "hist": [
+            7.8,
+            6.97,
+            6.79,
+            7.16
+          ]
+        },
+        "% Chias Lona 1 Caida": {
+          "valor": 7.18,
+          "hist": [
+            7.8,
+            6.97,
+            6.79,
+            7.16
+          ]
+        },
+        "% Chias Lona 1 Mesa": {
+          "valor": 0.49,
+          "hist": [
+            0.55,
+            0.49,
+            0.44,
+            0.48
+          ]
+        },
+        "% Chias Lona 2": {
+          "valor": 0.56,
+          "hist": [
+            0.52,
+            0.62,
+            0.53,
+            0.57
+          ]
+        },
+        "% Pedazos Lona 1": {
+          "valor": 4.64,
+          "hist": [
+            4.67,
+            4.42,
+            4.65,
+            4.82
+          ]
+        },
+        "% Pedazos Lona 1 Caida": {
+          "valor": 4.64,
+          "hist": [
+            4.67,
+            4.42,
+            4.65,
+            4.82
+          ]
+        },
+        "% Pedazos Lona 1 Mesa": {
+          "valor": 0.25,
+          "hist": [
+            0.23,
+            0.27,
+            0.25,
+            0.26
+          ]
+        },
+        "% Pedazos Lona 2": {
+          "valor": 0.26,
+          "hist": [
+            0.26,
+            0.27,
+            0.26,
+            0.25
+          ]
+        },
+        "% Podrida": {
+          "valor": 4.75,
+          "hist": [
+            4.61,
+            4.67,
+            4.55,
+            5.17
+          ]
+        },
+        "% Podrida Lona 1 Caida": {
+          "valor": 4.75,
+          "hist": [
+            4.61,
+            4.67,
+            4.55,
+            5.17
+          ]
+        },
+        "% Podrida Lona 1 Mesa": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "% Podrida Lona 2": {
+          "valor": 0.0,
+          "hist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "% Primera Banadera": {
+          "valor": 79.11,
+          "hist": [
+            79.28,
+            79.88,
+            79.62,
+            77.65
+          ]
+        },
+        "% Primera Lona 1 Caida": {
+          "valor": 79.11,
+          "hist": [
+            79.28,
+            79.88,
+            79.62,
+            77.65
+          ]
+        },
+        "% Primera Lona 1 Mesa": {
+          "valor": 99.26,
+          "hist": [
+            99.22,
+            99.25,
+            99.31,
+            99.26
+          ]
+        },
+        "% Primera Lona 2": {
+          "valor": 99.18,
+          "hist": [
+            99.23,
+            99.11,
+            99.2,
+            99.18
+          ]
+        }
+      }
+    },
+    "RC.CC.13": {
+      "muestras": 1,
+      "controles": {
+        "Cumple": {
+          "valor": "SI"
+        },
+        "Peso Neto (kg)": {
+          "valor": 19.96,
+          "hist": [
+            19.96
+          ]
+        },
+        "Tara Promedio (kg)": {
+          "valor": 0.68,
+          "hist": [
+            0.68
+          ]
+        }
+      }
+    },
+    "RC.CC.14": {
+      "muestras": 1,
+      "controles": {
+        "% Humedad Recepcion": {
+          "valor": 25.8,
+          "hist": [
+            25.8
+          ],
+          "labels": [
+            "10/2/2026"
+          ]
+        },
+        "% Humedad Salida Proceso": {
+          "valor": 20.4,
+          "hist": [
+            25.4,
+            24.6,
+            23.8,
+            22.5,
+            21.3,
+            20.4
+          ],
+          "labels": [
+            "28/2/26",
+            "14/3/26",
+            "18/4/26",
+            "16/5/26",
+            "20/6/26",
+            "01-07-26"
+          ]
+        },
+        "Ultima Salida a Proceso": {
+          "valor": "01-07-26"
         }
       }
     }
@@ -37333,597 +41691,6 @@
             0.0,
             0.0
           ]
-        }
-      }
-    }
-  },
-  "DA 04-CV": {
-    "RC.CC.04": {
-      "muestras": 7,
-      "controles": {
-        "% Chias": {
-          "valor": 5.59,
-          "hist": [
-            4.1,
-            4.08,
-            4.5,
-            4.48,
-            6.1,
-            10.8,
-            5.1
-          ]
-        },
-        "% Dannadas": {
-          "valor": 7.71,
-          "hist": [
-            5.85,
-            7.93,
-            8.38,
-            8.25,
-            7.1,
-            9.85,
-            6.58
-          ]
-        },
-        "% Severamente Dannadas": {
-          "valor": 5.67,
-          "hist": [
-            4.1,
-            4.08,
-            4.5,
-            4.48,
-            6.1,
-            10.8,
-            5.6
-          ]
-        },
-        "Calibre Medium (110-129)": {
-          "valor": 126.14,
-          "hist": [
-            125.0,
-            127.0,
-            125.0,
-            128.0,
-            125.0,
-            126.0,
-            127.0
-          ]
-        },
-        "Calibre Midget (140-160)": {
-          "valor": 152.43,
-          "hist": [
-            152.0,
-            155.0,
-            151.0,
-            152.0,
-            154.0,
-            152.0,
-            151.0
-          ]
-        },
-        "Calibre Midget (160-180)": {
-          "valor": 168.14,
-          "hist": [
-            164.0,
-            161.0,
-            167.0,
-            173.0,
-            165.0,
-            172.0,
-            175.0
-          ]
-        },
-        "Calibre Super/Tiny (181-220)": {
-          "valor": 59.0,
-          "hist": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            205.0,
-            208.0
-          ]
-        }
-      }
-    },
-    "RC.CC.06": {
-      "muestras": 1,
-      "controles": {
-        "Cajas Reembazadas (Promedio)": {
-          "valor": 1.04,
-          "hist": [
-            8.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            5.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            4.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            2.0,
-            1.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            4.0,
-            4.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            4.0,
-            2.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0
-          ],
-          "labels": [
-            "19/6/2026 IA-027",
-            "19/6/2026 IA-027",
-            "19/6/2026 IA-012",
-            "19/6/2026 IA-011",
-            "19/6/2026 IA-013",
-            "19/6/2026 IA-014",
-            "19/6/2026 IA-015",
-            "22/6/2026 IA-027",
-            "22/6/2026 IA-027",
-            "22/6/2026 IA-012",
-            "22/6/2026 IA-011",
-            "22/6/2026 IA-013",
-            "22/6/2026 IA-014",
-            "22/6/2026 IA-015",
-            "23/6/2026 IA-027",
-            "23/6/2026 IA-027",
-            "23/6/2026 IA-012",
-            "23/6/2026 IA-011",
-            "23/6/2026 IA-013",
-            "23/6/2026 IA-014",
-            "23/6/2026 IA-015",
-            "24/6/2026 IA-027",
-            "24/6/2026 IA-027",
-            "24/6/2026 IA-012",
-            "24/6/2026 IA-011",
-            "24/6/2026 IA-013",
-            "24/6/2026 IA-014",
-            "24/6/2026 IA-015",
-            "25/6/2026 IA-027",
-            "25/6/2026 IA-027",
-            "25/6/2026 IA-012",
-            "25/6/2026 IA-011",
-            "25/6/2026 IA-013",
-            "25/6/2026 IA-014",
-            "25/6/2026 IA-015",
-            "26/06 IA-027",
-            "26/06 IA-027",
-            "26/06 IA-012",
-            "26/06 IA-011",
-            "26/06 IA-013",
-            "26/06 IA-014",
-            "26/06 IA-015",
-            "27/06 IA-027",
-            "27/06 IA-027",
-            "27/06 IA-012",
-            "27/06 IA-011",
-            "27/06 IA-013",
-            "27/06 IA-014",
-            "27/06 IA-015"
-          ]
-        },
-        "Estado Reemplazo": {
-          "valor": "CONTROLADO"
-        }
-      }
-    },
-    "RC.CC.07": {
-      "muestras": 1,
-      "controles": {
-        "Acero Inox 4mm": {
-          "valor": "ATRAPA ok"
-        },
-        "Cajas Almendra 1ra": {
-          "valor": 645.0,
-          "hist": [
-            645.0
-          ]
-        },
-        "Cajas Almendra 2da": {
-          "valor": 262.0,
-          "hist": [
-            262.0
-          ]
-        },
-        "Ferroso Fe 3mm": {
-          "valor": "ATRAPA ok"
-        },
-        "No Ferroso 3.5mm": {
-          "valor": "ATRAPA ok"
-        },
-        "Pasajes Verificados": {
-          "valor": 21.0,
-          "hist": [
-            21.0
-          ]
-        },
-        "Ultima Fecha Registro": {
-          "valor": "27-06-2026"
-        }
-      }
-    },
-    "RC.CC.13": {
-      "muestras": 4,
-      "controles": {
-        "Cumple": {
-          "valor": "SI"
-        },
-        "Peso Neto (kg)": {
-          "valor": null
-        },
-        "Tara Promedio (kg)": {
-          "valor": null
-        }
-      }
-    },
-    "RC.CC.17": {
-      "muestras": 1,
-      "controles": {
-        "% Corte (max aceptable)": {
-          "valor": 6.6,
-          "hist": [
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            6.0,
-            6.0,
-            6.0,
-            6.0,
-            6.0,
-            6.0,
-            6.0,
-            6.0
-          ],
-          "labels": [
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "17-6-26 P101",
-            "17-6-26 P101",
-            "18-6-26 P102",
-            "18-6-26 P102",
-            "18-6-26 P102",
-            "20-6-26 P103",
-            "20-6-26 P103",
-            "20-6-26 P103",
-            "22-6-26 P104",
-            "22-6-26 P104",
-            "22-6-26 P104",
-            "23-6-26 P105",
-            "23-6-26 P105",
-            "24-6-26 P106",
-            "24-6-26 P106",
-            "24-6-26 P106"
-          ]
-        },
-        "Manometro Autoclave": {
-          "valor": 4.0,
-          "hist": [
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0,
-            4.0
-          ],
-          "labels": [
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "17-6-26 P101",
-            "17-6-26 P101",
-            "18-6-26 P102",
-            "18-6-26 P102",
-            "18-6-26 P102",
-            "20-6-26 P103",
-            "20-6-26 P103",
-            "20-6-26 P103",
-            "22-6-26 P104",
-            "22-6-26 P104",
-            "22-6-26 P104",
-            "23-6-26 P105",
-            "23-6-26 P105",
-            "24-6-26 P106",
-            "24-6-26 P106",
-            "24-6-26 P106"
-          ]
-        },
-        "Manometro Distribuidor": {
-          "valor": 7.0,
-          "hist": [
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0,
-            7.0
-          ],
-          "labels": [
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "16-6-26 P100",
-            "17-6-26 P101",
-            "17-6-26 P101",
-            "18-6-26 P102",
-            "18-6-26 P102",
-            "18-6-26 P102",
-            "20-6-26 P103",
-            "20-6-26 P103",
-            "20-6-26 P103",
-            "22-6-26 P104",
-            "22-6-26 P104",
-            "22-6-26 P104",
-            "23-6-26 P105",
-            "23-6-26 P105",
-            "24-6-26 P106",
-            "24-6-26 P106",
-            "24-6-26 P106"
-          ]
-        }
-      }
-    }
-  },
-  "DA 05-CV": {
-    "RC.CC.06": {
-      "muestras": 1,
-      "controles": {
-        "Cajas Reembazadas (Promedio)": {
-          "valor": 1.04,
-          "hist": [
-            8.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            5.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            4.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            2.0,
-            2.0,
-            1.0,
-            0.0,
-            2.0,
-            0.0,
-            0.0,
-            4.0,
-            4.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            1.0,
-            2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            4.0,
-            2.0,
-            0.0,
-            1.0,
-            1.0,
-            0.0
-          ],
-          "labels": [
-            "29/6/2026 IA-028",
-            "29/6/2026 IA-028",
-            "29/6/2026 IA-012",
-            "29/6/2026 IA-011",
-            "29/6/2026 IA-013",
-            "29/6/2026 IA-014",
-            "29/6/2026 IA-015",
-            "1/7/2026 IA-028",
-            "1/7/2026 IA-028",
-            "1/7/2026 IA-012",
-            "1/7/2026 IA-011",
-            "1/7/2026 IA-013",
-            "1/7/2026 IA-014",
-            "1/7/2026 IA-015",
-            "2/7/2026 IA-028",
-            "2/7/2026 IA-028",
-            "2/7/2026 IA-012",
-            "2/7/2026 IA-011",
-            "2/7/2026 IA-013",
-            "2/7/2026 IA-014",
-            "2/7/2026 IA-015",
-            "3/7/2026 IA-027",
-            "3/7/2026 IA-027",
-            "3/7/2026 IA-012",
-            "3/7/2026 IA-011",
-            "3/7/2026 IA-013",
-            "3/7/2026 IA-014",
-            "3/7/2026 IA-015",
-            "4/7/2026 IA-028",
-            "4/7/2026 IA-028",
-            "4/7/2026 IA-012",
-            "4/7/2026 IA-011",
-            "4/7/2026 IA-013",
-            "4/7/2026 IA-014",
-            "4/7/2026 IA-015",
-            "4/7/2026 IA-028",
-            "4/7/2026 IA-028",
-            "4/7/2026 IA-012",
-            "4/7/2026 IA-011",
-            "4/7/2026 IA-013",
-            "4/7/2026 IA-014",
-            "4/7/2026 IA-015",
-            "7/7/2026 IA-028",
-            "7/7/2026 IA-028",
-            "7/7/2026 IA-012",
-            "7/7/2026 IA-011",
-            "7/7/2026 IA-013",
-            "7/7/2026 IA-014",
-            "7/7/2026 IA-015"
-          ]
-        },
-        "Estado Reemplazo": {
-          "valor": "CONTROLADO"
-        }
-      }
-    },
-    "RC.CC.07": {
-      "muestras": 1,
-      "controles": {
-        "Acero Inox 4mm": {
-          "valor": "ATRAPA ok"
-        },
-        "Cajas Almendra 1ra": {
-          "valor": 645.0,
-          "hist": [
-            645.0
-          ]
-        },
-        "Cajas Almendra 2da": {
-          "valor": 262.0,
-          "hist": [
-            262.0
-          ]
-        },
-        "Ferroso Fe 3mm": {
-          "valor": "ATRAPA ok"
-        },
-        "No Ferroso 3.5mm": {
-          "valor": "ATRAPA ok"
-        },
-        "Pasajes Verificados": {
-          "valor": 21.0,
-          "hist": [
-            21.0
-          ]
-        },
-        "Ultima Fecha Registro": {
-          "valor": "27-06-2026"
-        }
-      }
-    }
-  },
-  "AA 03-26": {
-    "RC.CC.13": {
-      "muestras": 1,
-      "controles": {
-        "Cumple": {
-          "valor": "SI"
-        },
-        "Peso Neto (kg)": {
-          "valor": 19.96,
-          "hist": [
-            19.96
-          ]
-        },
-        "Tara Promedio (kg)": {
-          "valor": 0.68,
-          "hist": [
-            0.68
-          ]
-        }
-      }
-    },
-    "RC.CC.14": {
-      "muestras": 1,
-      "controles": {
-        "% Humedad Recepcion": {
-          "valor": 29.8,
-          "hist": [
-            29.8
-          ],
-          "labels": [
-            "10/2/2026"
-          ]
-        },
-        "% Humedad Salida Proceso": {
-          "valor": null
-        },
-        "Ultima Salida a Proceso": {
-          "valor": "SIN FECHA"
         }
       }
     }
