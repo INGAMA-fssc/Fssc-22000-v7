@@ -639,6 +639,12 @@ def parse_rc_cc_08(rows):
     clavos_detectado = False
     clips_detectado = False
     pre_pases_ok = 0
+    
+    alambre_pre_ok = False
+    perno_pre_ok = False
+    clavo_pre_ok = False
+    clip_pre_ok = False
+    
     latest = find_latest_date_in_rows(rows)
     for row in rows[1:]:
         if len(row) < 16:
@@ -648,6 +654,15 @@ def parse_rc_cc_08(rows):
         # 1. Pre-operational check: Pase de patrones antes de iniciar el proceso
         if 'PASE' in periodo and 'ANTES' in periodo:
             # SI columns [8,10,12,14]: checkmark = detector atrapa patron OK
+            if len(row) > 8 and row[8] not in {'', '-'}:
+                alambre_pre_ok = True
+            if len(row) > 10 and row[10] not in {'', '-'}:
+                perno_pre_ok = True
+            if len(row) > 12 and row[12] not in {'', '-'}:
+                clavo_pre_ok = True
+            if len(row) > 14 and row[14] not in {'', '-'}:
+                clip_pre_ok = True
+                
             si_ok = all(not _is_fail_cell(row[idx]) for idx in [8, 10, 12, 14] if len(row) > idx)
             if si_ok:
                 pre_pases_ok += 1
@@ -669,6 +684,9 @@ def parse_rc_cc_08(rows):
         'Alambre 1.5cm': 'DETECTADO' if alambre_detectado else 'AUSENTE',
         'Pernos 2cm': 'DETECTADO' if pernos_detectado else 'AUSENTE',
         'Clavos/Clips': 'DETECTADO' if (clavos_detectado or clips_detectado) else 'AUSENTE',
+        'Alambre Patron Pre': 'ATRAPADO' if alambre_pre_ok else 'NO ATRAPADO',
+        'Perno Patron Pre': 'ATRAPADO' if perno_pre_ok else 'NO ATRAPADO',
+        'Clavo Patron Pre': 'ATRAPADO' if (clavo_pre_ok or clip_pre_ok) else 'NO ATRAPADO',
         'Pase Patrones Pre OK': pre_pases_ok,
         'Ultima Fecha Registro': latest['display'] if latest else 'SIN FECHA',
     }
