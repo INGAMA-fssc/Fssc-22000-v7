@@ -18697,120 +18697,140 @@ function renderCC08Panel() {
   const hasCalibrationDeviation = (alambrePre === "NO ATRAPADO" || pernosPre === "NO ATRAPADO" || clavosPre === "NO ATRAPADO");
 
   let html = `
-    <div style="display:flex; flex-direction:column; gap:20px; width:100%;">
+    <div style="display:flex; flex-direction:column; gap:16px; width:100%;">
       
       <!-- LOTE ACTIVO SELECTION INFO -->
       <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.02); padding:10px 14px; border-radius:8px; border:1px solid var(--border-soft);">
         <span style="font-size:12px; color:var(--ink-600);">Lote seleccionado: <strong>${lotName}</strong> (Ultimo control: ${fecha})</span>
         <div style="display:flex; gap:8px;">
           <span style="font-size:10px; font-family:var(--mono); background:${hasCalibrationDeviation ? 'rgba(245,158,11,0.15)' : 'rgba(16,185,129,0.15)'}; color:${hasCalibrationDeviation ? '#f59e0b' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
-            ${hasCalibrationDeviation ? '?? DETECTOR BAJA FUERZA' : '?? CALIBRACION OK'}
+            ${hasCalibrationDeviation ? '&#9888; DETECTOR BAJA FUERZA' : '&#129522; CALIBRACION OK'}
           </span>
           <span style="font-size:10px; font-family:var(--mono); background:${hasDeviation ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'}; color:${hasDeviation ? 'var(--danger)' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
-            ${hasDeviation ? '?? METALES DETECTADOS' : '? SIN NOVEDAD EN VACIADO'}
+            ${hasDeviation ? '&#9888; METALES DETECTADOS' : '&#128994; SIN NOVEDAD EN VACIADO'}
           </span>
         </div>
       </div>
 
-      <!-- GRID DE 3 TARJETAS DUALES -->
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:12px;">
-        
-        <!-- CARD 1: ALAMBRES -->
-        <div class="glass-card" style="padding:15px; border-top: 3px solid ${alambre === 'DETECTADO' || alambrePre === 'NO ATRAPADO' ? 'var(--fail)' : 'var(--ok)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:6px;">
-            <span style="font-size:11px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Alambre (1.5 cm)</span>
-            <span style="font-size:16px;">??</span>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-            <div style="background:rgba(255,255,255,0.02); padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.03); text-align:center;">
-              <div style="font-size:8.5px; color:var(--ink-400); margin-bottom:4px; text-transform:uppercase; font-weight:600;">Prueba de Patron</div>
-              <span class="kpi-val-span ${alambrePre === 'ATRAPADO' ? 'ok' : 'fail'}" style="font-size:9.5px; font-weight:800; padding:2px 6px;">
-                ${alambrePre === 'ATRAPADO' ? '?? ATRAPADO' : '?? NO ATRAPADO'}
+      <!-- I. CALIBRACION PRE-OPERATIVA (PASE DE PATRONES) -->
+      <div>
+        <div style="font-size: 11px; font-weight: 800; color: var(--ink-500); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">I. Calibración Pre-Operativa (Pase de Patrones)</div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+          
+          <!-- Alambre Patron -->
+          <div class="glass-card" style="padding:14px; border-top: 3px solid ${alambrePre === 'ATRAPADO' ? 'var(--ok)' : 'var(--fail)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:10px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Alambre Patron (1.5 cm)</span>
+              <span style="font-size:14px;">&#129522;</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px;">
+              <span class="kpi-val-span ${alambrePre === 'ATRAPADO' ? 'ok' : 'fail'}" style="font-size:11px; font-weight:800; padding:2px 6px;">
+                ${alambrePre === 'ATRAPADO' ? '&#9989; ATRAPADO' : '&#10060; NO ATRAPADO'}
               </span>
             </div>
-            <div style="background:rgba(255,255,255,0.02); padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.03); text-align:center;">
-              <div style="font-size:8.5px; color:var(--ink-400); margin-bottom:4px; text-transform:uppercase; font-weight:600;">En Vaciado</div>
-              <span class="kpi-val-span ${alambre === 'DETECTADO' ? 'fail' : 'ok'}" style="font-size:9.5px; font-weight:800; padding:2px 6px;">
-                ${alambre === 'DETECTADO' ? '?? DETECTADO' : '? AUSENTE'}
-              </span>
+            <div style="font-size:9.5px; color:var(--ink-400); line-height:1.3;">
+              ${alambrePre === 'ATRAPADO' ? '✔️ Calibración aprobada. El detector atrajo el patrón de prueba.' : '⚠️ Falla de calibración. El detector no atrajo el patrón.'}
             </div>
           </div>
-          <div style="font-size:10px; color:var(--ink-500); line-height:1.3;">
-            ${alambre === 'DETECTADO' 
-              ? '?? Alambre ferroso capturado en imanes del Hopper. Detener vaciado y purgar lote.' 
-              : alambrePre === 'NO ATRAPADO'
-                ? '?? El iman no atrajo el patron de alambre durante la calibracion. Revisar fuerza magnetica.'
-                : '?? Fuerza magnetica certificada y ausencia de particulas en el proceso.'}
-          </div>
-        </div>
 
-        <!-- CARD 2: PERNOS -->
-        <div class="glass-card" style="padding:15px; border-top: 3px solid ${pernos === 'DETECTADO' || pernosPre === 'NO ATRAPADO' ? 'var(--fail)' : 'var(--ok)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:6px;">
-            <span style="font-size:11px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Pernos (2.0 cm)</span>
-            <span style="font-size:16px;">??</span>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-            <div style="background:rgba(255,255,255,0.02); padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.03); text-align:center;">
-              <div style="font-size:8.5px; color:var(--ink-400); margin-bottom:4px; text-transform:uppercase; font-weight:600;">Prueba de Patron</div>
-              <span class="kpi-val-span ${pernosPre === 'ATRAPADO' ? 'ok' : 'fail'}" style="font-size:9.5px; font-weight:800; padding:2px 6px;">
-                ${pernosPre === 'ATRAPADO' ? '?? ATRAPADO' : '?? NO ATRAPADO'}
+          <!-- Perno Patron -->
+          <div class="glass-card" style="padding:14px; border-top: 3px solid ${pernosPre === 'ATRAPADO' ? 'var(--ok)' : 'var(--fail)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:10px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Perno Patron (2.0 cm)</span>
+              <span style="font-size:14px;">&#128297;</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px;">
+              <span class="kpi-val-span ${pernosPre === 'ATRAPADO' ? 'ok' : 'fail'}" style="font-size:11px; font-weight:800; padding:2px 6px;">
+                ${pernosPre === 'ATRAPADO' ? '&#9989; ATRAPADO' : '&#10060; NO ATRAPADO'}
               </span>
             </div>
-            <div style="background:rgba(255,255,255,0.02); padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.03); text-align:center;">
-              <div style="font-size:8.5px; color:var(--ink-400); margin-bottom:4px; text-transform:uppercase; font-weight:600;">En Vaciado</div>
-              <span class="kpi-val-span ${pernos === 'DETECTADO' ? 'fail' : 'ok'}" style="font-size:9.5px; font-weight:800; padding:2px 6px;">
-                ${pernos === 'DETECTADO' ? '?? DETECTADO' : '? AUSENTE'}
-              </span>
+            <div style="font-size:9.5px; color:var(--ink-400); line-height:1.3;">
+              ${pernosPre === 'ATRAPADO' ? '✔️ Calibración aprobada. El detector atrajo el patrón de prueba.' : '⚠️ Falla de calibración. El detector no atrajo el patrón.'}
             </div>
           </div>
-          <div style="font-size:10px; color:var(--ink-500); line-height:1.3;">
-            ${pernos === 'DETECTADO' 
-              ? '?? Tornillo/Perno capturado. Verificar integridad mecanica de la maquinaria.' 
-              : pernosPre === 'NO ATRAPADO'
-                ? '?? El iman no atrajo el patron de perno durante la calibracion. Revisar fuerza magnetica.'
-                : '?? Fuerza magnetica certificada y ausencia de pernos sueltos en el proceso.'}
-          </div>
-        </div>
 
-        <!-- CARD 3: CLAVOS / CLIPS -->
-        <div class="glass-card" style="padding:15px; border-top: 3px solid ${clavos === 'DETECTADO' || clavosPre === 'NO ATRAPADO' ? 'var(--fail)' : 'var(--ok)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:6px;">
-            <span style="font-size:11px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Clavos y Clips</span>
-            <span style="font-size:16px;">??</span>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-            <div style="background:rgba(255,255,255,0.02); padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.03); text-align:center;">
-              <div style="font-size:8.5px; color:var(--ink-400); margin-bottom:4px; text-transform:uppercase; font-weight:600;">Prueba de Patron</div>
-              <span class="kpi-val-span ${clavosPre === 'ATRAPADO' ? 'ok' : 'fail'}" style="font-size:9.5px; font-weight:800; padding:2px 6px;">
-                ${clavosPre === 'ATRAPADO' ? '?? ATRAPADO' : '?? NO ATRAPADO'}
+          <!-- Clavo/Clip Patron -->
+          <div class="glass-card" style="padding:14px; border-top: 3px solid ${clavosPre === 'ATRAPADO' ? 'var(--ok)' : 'var(--fail)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:10px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Clavo/Clip Patron</span>
+              <span style="font-size:14px;">&#128204;</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px;">
+              <span class="kpi-val-span ${clavosPre === 'ATRAPADO' ? 'ok' : 'fail'}" style="font-size:11px; font-weight:800; padding:2px 6px;">
+                ${clavosPre === 'ATRAPADO' ? '&#9989; ATRAPADO' : '&#10060; NO ATRAPADO'}
               </span>
             </div>
-            <div style="background:rgba(255,255,255,0.02); padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.03); text-align:center;">
-              <div style="font-size:8.5px; color:var(--ink-400); margin-bottom:4px; text-transform:uppercase; font-weight:600;">En Vaciado</div>
-              <span class="kpi-val-span ${clavos === 'DETECTADO' ? 'fail' : 'ok'}" style="font-size:9.5px; font-weight:800; padding:2px 6px;">
-                ${clavos === 'DETECTADO' ? '?? DETECTADO' : '? AUSENTE'}
-              </span>
+            <div style="font-size:9.5px; color:var(--ink-400); line-height:1.3;">
+              ${clavosPre === 'ATRAPADO' ? '✔️ Calibración aprobada. El detector atrajo el patrón de prueba.' : '⚠️ Falla de calibración. El detector no atrajo el patrón.'}
             </div>
           </div>
-          <div style="font-size:10px; color:var(--ink-500); line-height:1.3;">
-            ${clavos === 'DETECTADO' 
-              ? '?? Elementos cortopunzantes capturados. Revisar sacos de procedencia.' 
-              : clavosPre === 'NO ATRAPADO'
-                ? '?? El iman no atrajo el patron de clavo/clip durante la calibracion. Revisar fuerza magnetica.'
-                : '?? Fuerza magnetica certificada y ausencia de elementos cortantes en el proceso.'}
-          </div>
-        </div>
 
+        </div>
       </div>
 
-      <!-- PASE DE PATRONES PRE-OPERATIVOS -->
+      <!-- II. MONITOREO EN VACIADO (AUSENCIA DE METALES) -->
+      <div>
+        <div style="font-size: 11px; font-weight: 800; color: var(--ink-500); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">II. Monitoreo en Vaciado (Ausencia de Metales)</div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+          
+          <!-- Alambre en Vaciado -->
+          <div class="glass-card" style="padding:14px; border-top: 3px solid ${alambre === 'DETECTADO' ? 'var(--fail)' : 'var(--ok)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:10px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Alambre en Vaciado</span>
+              <span style="font-size:14px;">&#129522;</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px;">
+              <span class="kpi-val-span ${alambre === 'DETECTADO' ? 'fail' : 'ok'}" style="font-size:11px; font-weight:800; padding:2px 6px;">
+                ${alambre === 'DETECTADO' ? '&#128680; DETECTADO' : '&#128994; AUSENTE'}
+              </span>
+            </div>
+            <div style="font-size:9.5px; color:var(--ink-400); line-height:1.3;">
+              ${alambre === 'DETECTADO' ? '🚨 Alerta. Alambre ferroso detectado durante el vaciado.' : '✔️ Sin novedad. Ausencia confirmada de partículas de alambre.'}
+            </div>
+          </div>
+
+          <!-- Perno en Vaciado -->
+          <div class="glass-card" style="padding:14px; border-top: 3px solid ${pernos === 'DETECTADO' ? 'var(--fail)' : 'var(--ok)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:10px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Pernos en Vaciado</span>
+              <span style="font-size:14px;">&#128297;</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px;">
+              <span class="kpi-val-span ${pernos === 'DETECTADO' ? 'fail' : 'ok'}" style="font-size:11px; font-weight:800; padding:2px 6px;">
+                ${pernos === 'DETECTADO' ? '&#128680; DETECTADO' : '&#128994; AUSENTE'}
+              </span>
+            </div>
+            <div style="font-size:9.5px; color:var(--ink-400); line-height:1.3;">
+              ${pernos === 'DETECTADO' ? '🚨 Alerta. Perno ferroso detectado durante el vaciado.' : '✔️ Sin novedad. Ausencia confirmada de tornillos/pernos.'}
+            </div>
+          </div>
+
+          <!-- Clavo/Clip en Vaciado -->
+          <div class="glass-card" style="padding:14px; border-top: 3px solid ${clavos === 'DETECTADO' ? 'var(--fail)' : 'var(--ok)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:10px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Clavos/Clips en Vaciado</span>
+              <span style="font-size:14px;">&#128204;</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:6px;">
+              <span class="kpi-val-span ${clavos === 'DETECTADO' ? 'fail' : 'ok'}" style="font-size:11px; font-weight:800; padding:2px 6px;">
+                ${clavos === 'DETECTADO' ? '&#128680; DETECTADO' : '&#128994; AUSENTE'}
+              </span>
+            </div>
+            <div style="font-size:9.5px; color:var(--ink-400); line-height:1.3;">
+              ${clavos === 'DETECTADO' ? '🚨 Alerta. Clavo/clip detectado durante el vaciado.' : '✔️ Sin novedad. Ausencia confirmada de clavos/clips.'}
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PASE DE PATRONES PRE-OPERATIVOS RESUMEN -->
       <div class="glass-card" style="padding:14px; background:rgba(16,185,129,0.05); border:1px solid rgba(16,185,129,0.2); border-radius:8px; display:flex; align-items:center; justify-content:space-between;">
         <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:20px;">??</span>
+          <span style="font-size:20px;">&#128737;</span>
           <div>
-            <div style="font-size:12px; font-weight:700; color:var(--ok);">Pase de Patrones Pre-Operativos (Calibracion)</div>
-            <div style="font-size:11px; color:var(--ink-500); margin-top:2px;">Verificacion previa de sensibilidad del campo magnetico antes del inicio de turno</div>
+            <div style="font-size:12px; font-weight:700; color:var(--ok);">Pase de Patrones Pre-Operativos (Calibración)</div>
+            <div style="font-size:11px; color:var(--ink-500); margin-top:2px;">Verificación previa de sensibilidad del campo magnético antes del inicio de turno</div>
           </div>
         </div>
         <div style="text-align:right;">
@@ -18822,8 +18842,8 @@ function renderCC08Panel() {
       <!-- AUDIT LOG COMPLETO DE CONTROL DE TRAMPAS -->
       <div class="glass-card" style="padding:16px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
-          <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">?? Consolidado de Limpieza de Trampas Magneticas de la Campaa</h3>
-          <span style="font-size:9px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Auditoria de Peligros Fisicos</span>
+          <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">&#128203; Consolidado de Limpieza de Trampas Magnéticas de la Campaña</h3>
+          <span style="font-size:9px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Auditoría de Peligros Físicos</span>
         </div>
         
         <div style="overflow-x:auto;">
@@ -18831,7 +18851,7 @@ function renderCC08Panel() {
             <thead>
               <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
                 <th style="padding:6px 8px;">Lote</th>
-                <th style="padding:6px 8px;">Fecha Inspeccion</th>
+                <th style="padding:6px 8px;">Fecha Inspección</th>
                 <th style="padding:6px 8px; text-align:center;">Alambre (1.5cm)</th>
                 <th style="padding:6px 8px; text-align:center;">Pernos (2cm)</th>
                 <th style="padding:6px 8px; text-align:center;">Clavos/Clips</th>
