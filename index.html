@@ -16668,7 +16668,7 @@ const RCCC_METADATA = {
 
     origen: "calidad",
 
-    tipoControl: "PPR",
+    tipoControl: "Control de Calidad",
 
     limites: [
 
@@ -16684,7 +16684,7 @@ const RCCC_METADATA = {
 
     graficoMetricas: [
 
-      { key: "Pase Patrones Pre OK", label: "Pase Patrones Imanes OK", color: "#059669", limit: null, op: "min", type: "PPR" }
+      { key: "Pase Patrones Pre OK", label: "Pase Patrones Imanes OK", color: "#059669", limit: null, op: "min", type: "Control de Calidad" }
 
     ],
 
@@ -17656,7 +17656,9 @@ function renderTendenciasRCCC() {
 
               return `<span style="background:rgba(245,158,11,0.1); color:#d97706; border:1px solid rgba(245,158,11,0.25); font-size:10px; font-weight:800; padding:3px 6px; border-radius:4px; letter-spacing:0.5px;">🟡 PPRO (PPR Operativo)</span>`;
 
-            } else if (meta.tipoControl === 'PPR') {
+            } else if (meta.tipoControl === 'Control de Calidad') {
+  return `<span style="background:rgba(59,130,246,0.1); color:#2563eb; border:1px solid rgba(59,130,246,0.25); font-size:10px; font-weight:800; padding:3px 8px; border-radius:4px; text-transform:uppercase;">Control de Calidad</span>`;
+} else if (meta.tipoControl === 'PPR') {
 
               return `<span style="background:rgba(16,185,129,0.1); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:10px; font-weight:800; padding:3px 6px; border-radius:4px; letter-spacing:0.5px;">🟢 PPR (Prerrequisito)</span>`;
 
@@ -17754,151 +17756,7 @@ function renderTendenciasRCCC() {
 
     
 
-    const lotCriticidades = realLots.map(lot => {
-
-      return Object.assign({ lotName: lot }, getLotCriticidad(lot, currentRCCC));
-
-    });
-
-    
-
-    lotCriticidades.sort((a, b) => b.score - a.score);
-
-    
-
-    h += `<div class="glass-card" style="margin-top:20px">
-
-      <h3 style="font-size:15px; font-weight:700; margin:0 0 10px 0">Clasificacion de Criticidad por Lotes</h3>
-
-      <p style="font-size:12px; color:var(--ink-500); margin:0">Ordenados de mayor a menor desviacion respecto a los limites de inocuidad establecidos.</p>
-
-      
-
-      <table class="rccc-table">
-
-        <thead>
-
-          <tr>
-
-            <th>Lote</th>
-
-            <th>Valor Registrado</th>
-
-            <th>Desviacion Relativa</th>
-
-            <th>Origen</th>
-
-            <th>Criticidad</th>
-
-            <th>Accion de Inocuidad</th>
-
-          </tr>
-
-        </thead>
-
-        <tbody>`;
-
-        
-
-    lotCriticidades.forEach(lc => {
-
-      const rowClass = lc.status === 'fail' ? 'crit-row' : lc.status === 'warn' ? 'warn-row' : '';
-
-      const originBadge = lc.isReal ? '<span class="badge-origin real">Real </span>' : '<span class="badge-origin est">Estimado</span>';
-
-      const statusBadge = `<span class="badge-status ${lc.status}">${lc.txt}</span>`;
-
-      
-
-      let devText = '';
-
-      if (meta.limiteCritico === null || meta.limiteCritico === undefined) {
-
-        devText = '<span class="muted">N/A</span>';
-
-      } else if (lc.val === null || lc.val === undefined) {
-
-        devText = '<span class="muted">N/A</span>';
-
-      } else if (meta.op === 'max') {
-
-        const devVal = lc.val - meta.limiteCritico;
-
-        if (devVal > 0) {
-
-          devText = `<span style="color:var(--danger); font-weight:700">+${devVal.toFixed(2)}${meta.unidad} (Fuera)</span>`;
-
-        } else {
-
-          const proximity = meta.limiteCritico - lc.val;
-
-          devText = `<span class="muted">${proximity.toFixed(2)}${meta.unidad} (Bajo limite)</span>`;
-
-        }
-
-      } else {
-
-        const devVal = meta.limiteCritico - lc.val;
-
-        if (devVal > 0) {
-
-          devText = `<span style="color:var(--danger); font-weight:700">-${devVal.toFixed(2)}${meta.unidad} (Bajo)</span>`;
-
-        } else {
-
-          const proximity = lc.val - meta.limiteCritico;
-
-          devText = `<span class="muted">+${proximity.toFixed(2)}${meta.unidad} (Sobre limite)</span>`;
-
-        }
-
-      }
-
-      
-
-      let actionText = 'Conforme. Monitoreo rutinario.';
-
-      if (meta.limiteCritico === null || meta.limiteCritico === undefined) {
-
-        actionText = 'Conforme (Control cualitativo).';
-
-      } else if (lc.status === 'fail') {
-
-        actionText = '<strong style="color:var(--danger)">Alerta Critica: Cuarentena, re-evaluar lote, registrar NC.</strong>';
-
-      } else if (lc.status === 'warn') {
-
-        actionText = '<strong style="color:var(--warn)">Advertencia: Ajuste de proceso, muestreo intensivo.</strong>';
-
-      }
-
-      
-
-      const valStr = (lc.val !== null && lc.val !== undefined) ? lc.val.toFixed(2) : '—';
-
-      
-
-      h += `<tr class="${rowClass}">
-
-        <td style="font-weight:700">${lc.lotName}</td>
-
-        <td class="font-mono" style="font-weight:600">${valStr}${meta.unidad}</td>
-
-        <td>${devText}</td>
-
-        <td>${originBadge}</td>
-
-        <td>${statusBadge}</td>
-
-        <td>${actionText}</td>
-
-      </tr>`;
-
-    });
-
-    
-
-    h += `</tbody></table></div>`;
+    /* Criticidad removed */
 
   }
 
