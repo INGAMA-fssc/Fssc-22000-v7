@@ -2702,6 +2702,180 @@
             "26-1-26 P8"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "13-1-26",
+              "planilla": "1",
+              "hora": "15:10",
+              "tipo": "midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:05:00",
+              "corte": "4%"
+            },
+            {
+              "fecha": "13-1-26",
+              "planilla": "1",
+              "hora": "16:13:00",
+              "tipo": "midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:07",
+              "corte": "4%"
+            },
+            {
+              "fecha": "14-1-26",
+              "planilla": "2",
+              "hora": "14:08:00",
+              "tipo": "med-mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:05:00",
+              "corte": "4%"
+            },
+            {
+              "fecha": "14-1-26",
+              "planilla": "2",
+              "hora": "15:35:00",
+              "tipo": "med-mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:06:00",
+              "corte": "4%"
+            },
+            {
+              "fecha": "17-1-26",
+              "planilla": "3",
+              "hora": "14:15",
+              "tipo": "larg-mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:10:00",
+              "corte": "5%"
+            },
+            {
+              "fecha": "17-1-26",
+              "planilla": "3",
+              "hora": "15:21:00",
+              "tipo": "larg-mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:07",
+              "corte": "5%"
+            },
+            {
+              "fecha": "17-1-26",
+              "planilla": "3",
+              "hora": "16:28",
+              "tipo": "larg-mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:05",
+              "corte": "5%"
+            },
+            {
+              "fecha": "19-1-26",
+              "planilla": "4",
+              "hora": "15:00",
+              "tipo": "medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:07:00",
+              "corte": "2%"
+            },
+            {
+              "fecha": "19-1-26",
+              "planilla": "4",
+              "hora": "16:31",
+              "tipo": "medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:06:00",
+              "corte": "2%"
+            },
+            {
+              "fecha": "20-1-26",
+              "planilla": "5",
+              "hora": "14:30:00",
+              "tipo": "mid-tiny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:10",
+              "corte": "5%"
+            },
+            {
+              "fecha": "20-1-26",
+              "planilla": "5",
+              "hora": "16:02",
+              "tipo": "mid-tiny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:10:00",
+              "corte": "5%"
+            },
+            {
+              "fecha": "22-1-26",
+              "planilla": "6",
+              "hora": "15:20:00",
+              "tipo": "medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:08",
+              "corte": "3%"
+            },
+            {
+              "fecha": "22-1-26",
+              "planilla": "6",
+              "hora": "16:51",
+              "tipo": "medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:06:00",
+              "corte": "3%"
+            },
+            {
+              "fecha": "24-1-26",
+              "planilla": "7",
+              "hora": "14:00:00",
+              "tipo": "mid-tiny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:10",
+              "corte": "9%"
+            },
+            {
+              "fecha": "24-1-26",
+              "planilla": "7",
+              "hora": "15:29",
+              "tipo": "mid-tiny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:10:00",
+              "corte": "9%"
+            },
+            {
+              "fecha": "26-1-26",
+              "planilla": "8",
+              "hora": "15:00:00",
+              "tipo": "larg-mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:05",
+              "corte": "4%"
+            },
+            {
+              "fecha": "26-1-26",
+              "planilla": "8",
+              "hora": "17:15",
+              "tipo": "larg-mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2:07:00",
+              "corte": "4%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -5223,6 +5397,170 @@
             "11-2-26 P14",
             "11-2-26 P14",
             "11-2-26 P14"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "28-1-26",
+              "planilla": "9",
+              "hora": "15:00:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4%"
+            },
+            {
+              "fecha": "28-1-26",
+              "planilla": "9",
+              "hora": "17:02:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,05",
+              "corte": "4%"
+            },
+            {
+              "fecha": "30-1-26",
+              "planilla": "10",
+              "hora": "14:30:00",
+              "tipo": "medium-midget-tiny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "6%"
+            },
+            {
+              "fecha": "30-1-26",
+              "planilla": "10",
+              "hora": "15:10:00",
+              "tipo": "medium-midget-tiny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            },
+            {
+              "fecha": "30-1-26",
+              "planilla": "10",
+              "hora": "17:08:00",
+              "tipo": "medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            },
+            {
+              "fecha": "7-2-26",
+              "planilla": "11",
+              "hora": "14:15:00",
+              "tipo": "medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4%"
+            },
+            {
+              "fecha": "7-2-26",
+              "planilla": "11",
+              "hora": "15:17:00",
+              "tipo": "medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "4%"
+            },
+            {
+              "fecha": "7-2-26",
+              "planilla": "11",
+              "hora": "16:56:00",
+              "tipo": "medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "4%"
+            },
+            {
+              "fecha": "9-2-26",
+              "planilla": "12",
+              "hora": "15:00:00",
+              "tipo": "medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5%"
+            },
+            {
+              "fecha": "9-2-26",
+              "planilla": "12",
+              "hora": "16:07:00",
+              "tipo": "medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "5%"
+            },
+            {
+              "fecha": "9-2-26",
+              "planilla": "12",
+              "hora": "17:48:00",
+              "tipo": "medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "5%"
+            },
+            {
+              "fecha": "10-2-26",
+              "planilla": "13",
+              "hora": "16:00:00",
+              "tipo": "Large-medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "8%"
+            },
+            {
+              "fecha": "10-2-26",
+              "planilla": "13",
+              "hora": "18:01:00",
+              "tipo": "Large-medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "8%"
+            },
+            {
+              "fecha": "11-2-26",
+              "planilla": "14",
+              "hora": "15:07:00",
+              "tipo": "midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6%"
+            },
+            {
+              "fecha": "11-2-26",
+              "planilla": "14",
+              "hora": "16:13:00",
+              "tipo": "midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            },
+            {
+              "fecha": "11-2-26",
+              "planilla": "14",
+              "hora": "17:41:00",
+              "tipo": "midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            }
           ]
         },
         "Manometro Autoclave": {
@@ -9412,6 +9750,180 @@
             "24-2-26 P21"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "12-2-26",
+              "planilla": "15",
+              "hora": "16:30:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4%"
+            },
+            {
+              "fecha": "12-2-26",
+              "planilla": "15",
+              "hora": "17:42:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,05",
+              "corte": "4%"
+            },
+            {
+              "fecha": "16-2-26",
+              "planilla": "16",
+              "hora": "16:20:00",
+              "tipo": "medium-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            },
+            {
+              "fecha": "16-2-26",
+              "planilla": "16",
+              "hora": "18:01:00",
+              "tipo": "medium-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6%"
+            },
+            {
+              "fecha": "18-2-26",
+              "planilla": "17",
+              "hora": "15:00:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            },
+            {
+              "fecha": "18-2-26",
+              "planilla": "17",
+              "hora": "16:05:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            },
+            {
+              "fecha": "18-2-26",
+              "planilla": "17",
+              "hora": "17:36:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,05",
+              "corte": "6%"
+            },
+            {
+              "fecha": "19-2-26",
+              "planilla": "18",
+              "hora": "14:00:00",
+              "tipo": "Large-medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "4%"
+            },
+            {
+              "fecha": "19-2-26",
+              "planilla": "18",
+              "hora": "15:02:00",
+              "tipo": "Large-medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "4%"
+            },
+            {
+              "fecha": "19-2-26",
+              "planilla": "18",
+              "hora": "16:28:00",
+              "tipo": "Large-medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "4%"
+            },
+            {
+              "fecha": "19-2-26",
+              "planilla": "19",
+              "hora": "17:46:00",
+              "tipo": "Large-medium-midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4%"
+            },
+            {
+              "fecha": "21-2-26",
+              "planilla": "19",
+              "hora": "14:20:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "4%"
+            },
+            {
+              "fecha": "21-2-26",
+              "planilla": "20",
+              "hora": "17:58:00",
+              "tipo": "midget-tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "4%"
+            },
+            {
+              "fecha": "23-2-26",
+              "planilla": "20",
+              "hora": "14:10:00",
+              "tipo": "medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "3%"
+            },
+            {
+              "fecha": "23-2-26",
+              "planilla": "21",
+              "hora": "16:07:00",
+              "tipo": "medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "3%"
+            },
+            {
+              "fecha": "24-2-26",
+              "planilla": "21",
+              "hora": "14:05:00",
+              "tipo": "large-medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "3%"
+            },
+            {
+              "fecha": "24-2-26",
+              "planilla": "21",
+              "hora": "16:41",
+              "tipo": "large-medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "3%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -12200,6 +12712,150 @@
             "9-3-26 P28"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "26-2-26",
+              "planilla": "22",
+              "hora": "15:05:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5%"
+            },
+            {
+              "fecha": "26-2-26",
+              "planilla": "22",
+              "hora": "17:08:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,05",
+              "corte": "5%"
+            },
+            {
+              "fecha": "28-2-26",
+              "planilla": "23",
+              "hora": "14:33:00",
+              "tipo": "LARG-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4%"
+            },
+            {
+              "fecha": "28-2-26",
+              "planilla": "23",
+              "hora": "16:41",
+              "tipo": "LARG-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "4%"
+            },
+            {
+              "fecha": "2-3-26",
+              "planilla": "24",
+              "hora": "14:15:00",
+              "tipo": "LARG-MID-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "2-3-26",
+              "planilla": "24",
+              "hora": "16:27:00",
+              "tipo": "LARG-MID-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,05",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "3-3-26",
+              "planilla": "25",
+              "hora": "15:01:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "3-3-26",
+              "planilla": "25",
+              "hora": "16:42:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "5-3-26",
+              "planilla": "26",
+              "hora": "16:00:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,5%"
+            },
+            {
+              "fecha": "5-3-26",
+              "planilla": "26",
+              "hora": "17:51:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "8,5%"
+            },
+            {
+              "fecha": "7-3-26",
+              "planilla": "27",
+              "hora": "14:32:00",
+              "tipo": "MEDIUM",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,5%"
+            },
+            {
+              "fecha": "7-3-26",
+              "planilla": "27",
+              "hora": "15:59:00",
+              "tipo": "MEDIUM",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "8,5%"
+            },
+            {
+              "fecha": "9-3-26",
+              "planilla": "28",
+              "hora": "14:20:00",
+              "tipo": "MEDIUM",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,5%"
+            },
+            {
+              "fecha": "9-3-26",
+              "planilla": "28",
+              "hora": "16:03:00",
+              "tipo": "MEDIUM",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,5%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -12802,6 +13458,150 @@
             "16-3-26 P34"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "10-3-26",
+              "planilla": "29",
+              "hora": "15:00:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "10-3-26",
+              "planilla": "29",
+              "hora": "16:33:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,05",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "11-3-26",
+              "planilla": "30",
+              "hora": "16:00:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5%"
+            },
+            {
+              "fecha": "11-3-26",
+              "planilla": "30",
+              "hora": "17:58",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5%"
+            },
+            {
+              "fecha": "12-3-26",
+              "planilla": "31",
+              "hora": "15:17:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "12-3-26",
+              "planilla": "31",
+              "hora": "17:02:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "13-3-26",
+              "planilla": "32",
+              "hora": "14:00:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "13-3-26",
+              "planilla": "32",
+              "hora": "15:44:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "14-3-26",
+              "planilla": "33",
+              "hora": "14:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "14-3-26",
+              "planilla": "33",
+              "hora": "15:06:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "14-3-26",
+              "planilla": "33",
+              "hora": "16:12:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "16-3-26",
+              "planilla": "34",
+              "hora": "14:00:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "16-3-26",
+              "planilla": "34",
+              "hora": "15:10",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "16-3-26",
+              "planilla": "34",
+              "hora": "16:17:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,5%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -13385,6 +14185,150 @@
             "24-3-26 P39",
             "25-3-26 P40",
             "25-3-26 P40"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "17-3-26",
+              "planilla": "35",
+              "hora": "15:00:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "17-3-26",
+              "planilla": "35",
+              "hora": "16:49:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "18-3-26",
+              "planilla": "36",
+              "hora": "15:09:00",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4%"
+            },
+            {
+              "fecha": "18-3-26",
+              "planilla": "36",
+              "hora": "17:21",
+              "tipo": "MID-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "4%"
+            },
+            {
+              "fecha": "21-3-26",
+              "planilla": "37",
+              "hora": "14:00:00",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "1,5%"
+            },
+            {
+              "fecha": "21-3-26",
+              "planilla": "37",
+              "hora": "15:05:00",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "1,5%"
+            },
+            {
+              "fecha": "21-3-26",
+              "planilla": "37",
+              "hora": "16:02:00",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "1,5%"
+            },
+            {
+              "fecha": "21-3-26",
+              "planilla": "37",
+              "hora": "17:18:00",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "1,5%"
+            },
+            {
+              "fecha": "23-3-26",
+              "planilla": "38",
+              "hora": "14:20:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "2,5%"
+            },
+            {
+              "fecha": "23-3-26",
+              "planilla": "38",
+              "hora": "15:50",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,06",
+              "corte": "2,5%"
+            },
+            {
+              "fecha": "24-3-26",
+              "planilla": "39",
+              "hora": "15:07:00",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "24-3-26",
+              "planilla": "39",
+              "hora": "17:04:00",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "25-3-26",
+              "planilla": "40",
+              "hora": "15:41:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "25-3-26",
+              "planilla": "40",
+              "hora": "17:54",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "",
+              "corte": "4,5%"
+            }
           ]
         },
         "Manometro Autoclave": {
@@ -15897,6 +16841,160 @@
             "1-4-26 P46",
             "1-4-26 P46",
             "1-4-26 P46"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "26-3-26",
+              "planilla": "41",
+              "hora": "16:00:00",
+              "tipo": "LARG-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "26-3-26",
+              "planilla": "41",
+              "hora": "17:38:00",
+              "tipo": "LARG-TINY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "27-3-26",
+              "planilla": "42",
+              "hora": "15:30:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3%"
+            },
+            {
+              "fecha": "27-3-26",
+              "planilla": "42",
+              "hora": "17:45",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "3%"
+            },
+            {
+              "fecha": "28-4-26",
+              "planilla": "43",
+              "hora": "14:45:00",
+              "tipo": "LARG-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "2,5%"
+            },
+            {
+              "fecha": "28-4-26",
+              "planilla": "43",
+              "hora": "15:56:00",
+              "tipo": "LARG-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "2,5%"
+            },
+            {
+              "fecha": "28-4-26",
+              "planilla": "43",
+              "hora": "17:02:00",
+              "tipo": "LARG-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "2,5%"
+            },
+            {
+              "fecha": "30-3-26",
+              "planilla": "44",
+              "hora": "14:51:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "30-3-26",
+              "planilla": "44",
+              "hora": "15:59:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "30-3-26",
+              "planilla": "44",
+              "hora": "17:09:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "31-3-26",
+              "planilla": "45",
+              "hora": "16:38:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "31-3-26",
+              "planilla": "45",
+              "hora": "17:45:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "1-4-26",
+              "planilla": "46",
+              "hora": "14:15:00",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "1-4-26",
+              "planilla": "46",
+              "hora": "15:23:00",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "1-4-26",
+              "planilla": "46",
+              "hora": "16:18:00",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5,0%"
+            }
           ]
         },
         "Manometro Autoclave": {
@@ -18929,6 +20027,170 @@
             "9-4-26 P51",
             "9-4-26 P51",
             "9-4-26 P51"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "4-4-26",
+              "planilla": "47",
+              "hora": "15:00:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "4-4-26",
+              "planilla": "47",
+              "hora": "16:02:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "4-4-26",
+              "planilla": "47",
+              "hora": "17:47:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "6-4-26",
+              "planilla": "48",
+              "hora": "14:00",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "7%"
+            },
+            {
+              "fecha": "6-4-26",
+              "planilla": "48",
+              "hora": "15:01",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "6-4-26",
+              "planilla": "48",
+              "hora": "16:05",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "6-4-26",
+              "planilla": "48",
+              "hora": "17:09",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7%"
+            },
+            {
+              "fecha": "6-4-26",
+              "planilla": "48",
+              "hora": "18:02",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "7-4-26",
+              "planilla": "49",
+              "hora": "16:25:00",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "10,5%"
+            },
+            {
+              "fecha": "7-4-26",
+              "planilla": "49",
+              "hora": "17:59:00",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "10,5%"
+            },
+            {
+              "fecha": "8-4-26",
+              "planilla": "50",
+              "hora": "15:09:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "8-4-26",
+              "planilla": "50",
+              "hora": "16:42:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "9-4-26",
+              "planilla": "51",
+              "hora": "14:05:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "9-4-26",
+              "planilla": "51",
+              "hora": "15:09:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "9-4-26",
+              "planilla": "51",
+              "hora": "16:11:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "9-4-26",
+              "planilla": "51",
+              "hora": "17:34:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            }
           ]
         },
         "Manometro Autoclave": {
@@ -23341,6 +24603,160 @@
             "14-4-26 P55"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "10-4-26",
+              "planilla": "52",
+              "hora": "14:16:00",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "10-4-26",
+              "planilla": "52",
+              "hora": "15:25:00",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "10-4-26",
+              "planilla": "52",
+              "hora": "16:58",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "11-4-26",
+              "planilla": "53",
+              "hora": "14:06",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7%"
+            },
+            {
+              "fecha": "11-4-26",
+              "planilla": "53",
+              "hora": "15:14",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "11-4-26",
+              "planilla": "53",
+              "hora": "16:26",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "11-4-26",
+              "planilla": "53",
+              "hora": "17:43",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "13-4-26",
+              "planilla": "54",
+              "hora": "14:09",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7%"
+            },
+            {
+              "fecha": "13-4-26",
+              "planilla": "54",
+              "hora": "15:18",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "13-4-26",
+              "planilla": "54",
+              "hora": "17:11",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "14-4-26",
+              "planilla": "55",
+              "hora": "14:01:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "14-4-26",
+              "planilla": "55",
+              "hora": "15:05:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "14-4-26",
+              "planilla": "55",
+              "hora": "16:09:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "14-4-26",
+              "planilla": "55",
+              "hora": "17:07:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "14-4-26",
+              "planilla": "55",
+              "hora": "18:03:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -26016,6 +27432,170 @@
             "21-4-26 P60",
             "21-4-26 P60",
             "21-4-26 P60"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "15-4-26",
+              "planilla": "56",
+              "hora": "",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,5%"
+            },
+            {
+              "fecha": "15-4-26",
+              "planilla": "56",
+              "hora": "16:57:00",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7,5%"
+            },
+            {
+              "fecha": "16-4-26",
+              "planilla": "57",
+              "hora": "14:00",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "16-4-26",
+              "planilla": "57",
+              "hora": "15:02",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "16-4-26",
+              "planilla": "57",
+              "hora": "16:07",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "16-4-26",
+              "planilla": "57",
+              "hora": "17:10",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "16-4-26",
+              "planilla": "57",
+              "hora": "18:04",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "18-4-26",
+              "planilla": "58",
+              "hora": "14:20",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5%"
+            },
+            {
+              "fecha": "18-4-26",
+              "planilla": "58",
+              "hora": "15:26",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5%"
+            },
+            {
+              "fecha": "18-4-26",
+              "planilla": "58",
+              "hora": "16:45",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5%"
+            },
+            {
+              "fecha": "18-4-26",
+              "planilla": "58",
+              "hora": "17:52",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5%"
+            },
+            {
+              "fecha": "20-4-26",
+              "planilla": "59",
+              "hora": "15:17",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "20-4-26",
+              "planilla": "59",
+              "hora": "16:59",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "21-4-26",
+              "planilla": "60",
+              "hora": "14:21:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "21-4-26",
+              "planilla": "60",
+              "hora": "15:24:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "21-4-26",
+              "planilla": "60",
+              "hora": "16:59:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            }
           ]
         },
         "Manometro Autoclave": {
@@ -28724,6 +30304,170 @@
             "27-4-26 P65"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "22-4-26",
+              "planilla": "61",
+              "hora": "14:09",
+              "tipo": "MID-TINNY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "22-4-26",
+              "planilla": "61",
+              "hora": "15:14:00",
+              "tipo": "MID-TINNY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "22-4-26",
+              "planilla": "61",
+              "hora": "16:21",
+              "tipo": "MID-TINNY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "22-4-26",
+              "planilla": "61",
+              "hora": "17:45",
+              "tipo": "MID-TINNY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "23-4-26",
+              "planilla": "62",
+              "hora": "14:01",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "23-4-26",
+              "planilla": "62",
+              "hora": "15:04",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "23-4-26",
+              "planilla": "62",
+              "hora": "16:18",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "23-4-26",
+              "planilla": "62",
+              "hora": "17:34",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "24-4-26",
+              "planilla": "63",
+              "hora": "16:21",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "10%"
+            },
+            {
+              "fecha": "24-4-26",
+              "planilla": "63",
+              "hora": "17:56",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "10%"
+            },
+            {
+              "fecha": "25-4-26",
+              "planilla": "64",
+              "hora": "14:14",
+              "tipo": "MID-TINNY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "25-4-26",
+              "planilla": "64",
+              "hora": "15:21",
+              "tipo": "MID-TINNY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "25-4-26",
+              "planilla": "64",
+              "hora": "16:36",
+              "tipo": "MID-TINNY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "25-4-26",
+              "planilla": "64",
+              "hora": "17:42",
+              "tipo": "MID-TINNY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "27-4-26",
+              "planilla": "65",
+              "hora": "15:18:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "27-4-26",
+              "planilla": "65",
+              "hora": "16:59:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -31180,6 +32924,180 @@
             "4-5-26 P70",
             "4-5-26 P70",
             "4-5-26 P70"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "28-4-26",
+              "planilla": "66",
+              "hora": "14:00",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "28-4-26",
+              "planilla": "66",
+              "hora": "15:02",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "28-4-26",
+              "planilla": "66",
+              "hora": "16:05",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "28-4-26",
+              "planilla": "66",
+              "hora": "",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "28-4-26",
+              "planilla": "66",
+              "hora": "18:01",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "29-4-26",
+              "planilla": "67",
+              "hora": "14:14",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "29-4-26",
+              "planilla": "67",
+              "hora": "15:10",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "29-4-26",
+              "planilla": "67",
+              "hora": "16:19",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "29-4-26",
+              "planilla": "67",
+              "hora": "17:42",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "30-4-26",
+              "planilla": "68",
+              "hora": "15:18",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "30-4-26",
+              "planilla": "68",
+              "hora": "17:04",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "2-5-26",
+              "planilla": "69",
+              "hora": "16:05",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "2-5-26",
+              "planilla": "69",
+              "hora": "17:28",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "4-5-26",
+              "planilla": "70",
+              "hora": "14:01",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "4-5-26",
+              "planilla": "70",
+              "hora": "15:15",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "4-5-26",
+              "planilla": "70",
+              "hora": "16:41",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "4-5-26",
+              "planilla": "70",
+              "hora": "17:58",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "",
+              "corte": "5,0%"
+            }
           ]
         },
         "Manometro Autoclave": {
@@ -34039,6 +35957,170 @@
             "11-5-26 P75"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "5-5-26",
+              "planilla": "71",
+              "hora": "14:09",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,0%"
+            },
+            {
+              "fecha": "5-5-26",
+              "planilla": "71",
+              "hora": "15:17",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "9,0%"
+            },
+            {
+              "fecha": "5-5-26",
+              "planilla": "71",
+              "hora": "16:24",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "9,0%"
+            },
+            {
+              "fecha": "5-5-26",
+              "planilla": "71",
+              "hora": "17:48",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "9,0%"
+            },
+            {
+              "fecha": "6-5-26",
+              "planilla": "72",
+              "hora": "14:38",
+              "tipo": "LA-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "6-5-26",
+              "planilla": "72",
+              "hora": "15:53",
+              "tipo": "LA-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "6-5-26",
+              "planilla": "72",
+              "hora": "17:05",
+              "tipo": "LA-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "7-5-26",
+              "planilla": "73",
+              "hora": "15:12",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "7-5-26",
+              "planilla": "73",
+              "hora": "17:17",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "10-5-26",
+              "planilla": "74",
+              "hora": "14:05",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "10-5-26",
+              "planilla": "74",
+              "hora": "15:18",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "10-5-26",
+              "planilla": "74",
+              "hora": "16:25",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "9,5%"
+            },
+            {
+              "fecha": "11-5-26",
+              "planilla": "75",
+              "hora": "14:07",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "11-5-26",
+              "planilla": "75",
+              "hora": "15:11",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "11-5-26",
+              "planilla": "75",
+              "hora": "16:21",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "11-5-26",
+              "planilla": "75",
+              "hora": "17:45",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -36224,6 +38306,180 @@
             "14-5-26 P79",
             "15-5-26 P80",
             "15-5-26 P80"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "11-5-26",
+              "planilla": "76",
+              "hora": "14:42:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "11-5-26",
+              "planilla": "76",
+              "hora": "15:56:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "11-5-26",
+              "planilla": "76",
+              "hora": "17:11:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,5%"
+            },
+            {
+              "fecha": "12-5-26",
+              "planilla": "77",
+              "hora": "14:15",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "12-5-26",
+              "planilla": "77",
+              "hora": "15:21",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "12-5-26",
+              "planilla": "77",
+              "hora": "16:35",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "12-5-26",
+              "planilla": "77",
+              "hora": "17:36",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "13-5-26",
+              "planilla": "78",
+              "hora": "14:00:00",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "13-5-26",
+              "planilla": "78",
+              "hora": "15:02:00",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "13-5-26",
+              "planilla": "78",
+              "hora": "16:05:00",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "13-5-26",
+              "planilla": "78",
+              "hora": "17:01:00",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "13-5-26",
+              "planilla": "78",
+              "hora": "17:48:00",
+              "tipo": "MED-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "14-5-26",
+              "planilla": "79",
+              "hora": "14:12:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "2,0%"
+            },
+            {
+              "fecha": "14-5-26",
+              "planilla": "79",
+              "hora": "15:42:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "2,0%"
+            },
+            {
+              "fecha": "14-5-26",
+              "planilla": "79",
+              "hora": "17:05:00",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "2,0%"
+            },
+            {
+              "fecha": "15-5-26",
+              "planilla": "80",
+              "hora": "15:28:00",
+              "tipo": "LAR-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "10%"
+            },
+            {
+              "fecha": "15-5-26",
+              "planilla": "80",
+              "hora": "16:43:00",
+              "tipo": "LAR-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "10%"
+            }
           ]
         },
         "Manometro Autoclave": {
@@ -38814,6 +41070,190 @@
             "22-5-26 P86",
             "22-5-26 P86",
             "22-5-26 P86"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "16-5-26",
+              "planilla": "81",
+              "hora": "14:04:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "16-5-26",
+              "planilla": "81",
+              "hora": "15:35:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "16-5-26",
+              "planilla": "81",
+              "hora": "16:26:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "16-5-26",
+              "planilla": "81",
+              "hora": "17:59:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "18-5-26",
+              "planilla": "82",
+              "hora": "15:20",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "18-5-26",
+              "planilla": "82",
+              "hora": "16:38",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "18-5-26",
+              "planilla": "82",
+              "hora": "17:40",
+              "tipo": "MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "19-5-26",
+              "planilla": "83",
+              "hora": "14:30:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "19-5-26",
+              "planilla": "83",
+              "hora": "15:34:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "19-5-26",
+              "planilla": "83",
+              "hora": "16:51:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "20-5-26",
+              "planilla": "84",
+              "hora": "14:15:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "9,0%"
+            },
+            {
+              "fecha": "20-5-26",
+              "planilla": "84",
+              "hora": "15:21:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,07",
+              "corte": "9,0%"
+            },
+            {
+              "fecha": "20-5-26",
+              "planilla": "84",
+              "hora": "16:35:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,0%"
+            },
+            {
+              "fecha": "21-5-26",
+              "planilla": "85",
+              "hora": "16:35:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "21-5-26",
+              "planilla": "85",
+              "hora": "18:03:00",
+              "tipo": "MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "22-5-26",
+              "planilla": "86",
+              "hora": "15:04:00",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6%"
+            },
+            {
+              "fecha": "22-5-26",
+              "planilla": "86",
+              "hora": "16:10:00",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            },
+            {
+              "fecha": "22-5-26",
+              "planilla": "86",
+              "hora": "17:10:00",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,1",
+              "corte": "6%"
+            }
           ]
         },
         "Manometro Autoclave": {
@@ -41586,6 +44026,170 @@
             "1-6-26 P92"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "23-5-26",
+              "planilla": "87",
+              "hora": "14:20:00",
+              "tipo": "MEDIUM",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "10,0%"
+            },
+            {
+              "fecha": "23-5-26",
+              "planilla": "87",
+              "hora": "15:47:00",
+              "tipo": "MEDIUM",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "10,0%"
+            },
+            {
+              "fecha": "23-5-26",
+              "planilla": "87",
+              "hora": "16:40:00",
+              "tipo": "MEDIUM",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "10,0%"
+            },
+            {
+              "fecha": "26-5-26",
+              "planilla": "88",
+              "hora": "16:00",
+              "tipo": "LAR-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "7%"
+            },
+            {
+              "fecha": "26-5-26",
+              "planilla": "88",
+              "hora": "17:37",
+              "tipo": "LAR-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "28-5-26",
+              "planilla": "89",
+              "hora": "15:04",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "28-5-26",
+              "planilla": "89",
+              "hora": "16:09",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "28-5-26",
+              "planilla": "89",
+              "hora": "17:24",
+              "tipo": "LAR-MED",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "29-5-26",
+              "planilla": "90",
+              "hora": "16:18:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "10,0%"
+            },
+            {
+              "fecha": "29-5-26",
+              "planilla": "90",
+              "hora": "17:43:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "10,0%"
+            },
+            {
+              "fecha": "30-5-26",
+              "planilla": "91",
+              "hora": "15:02:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "30-5-26",
+              "planilla": "91",
+              "hora": "16:16:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "30-5-26",
+              "planilla": "91",
+              "hora": "17:34:00",
+              "tipo": "MIDGET",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,0%"
+            },
+            {
+              "fecha": "1-6-26",
+              "planilla": "92",
+              "hora": "14:05:00",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "1-6-26",
+              "planilla": "92",
+              "hora": "15:34:00",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            },
+            {
+              "fecha": "1-6-26",
+              "planilla": "92",
+              "hora": "16:58:00",
+              "tipo": "LAR-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,5%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -42336,6 +44940,210 @@
             "15-6-26 P99"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "6-6-26",
+              "planilla": "93",
+              "hora": "15:30",
+              "tipo": "Midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "4,7%"
+            },
+            {
+              "fecha": "6-6-26",
+              "planilla": "93",
+              "hora": "16:38",
+              "tipo": "Midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "4,7%"
+            },
+            {
+              "fecha": "6-6-26",
+              "planilla": "93",
+              "hora": "17:33",
+              "tipo": "Midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "4,7%"
+            },
+            {
+              "fecha": "8-6-26",
+              "planilla": "94",
+              "hora": "15:20",
+              "tipo": "Midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "8-6-26",
+              "planilla": "94",
+              "hora": "16:35",
+              "tipo": "Midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "8-6-26",
+              "planilla": "94",
+              "hora": "17:50",
+              "tipo": "Midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "3,5%"
+            },
+            {
+              "fecha": "9-6-26",
+              "planilla": "95",
+              "hora": "15:10",
+              "tipo": "Medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "9-6-26",
+              "planilla": "95",
+              "hora": "16:17",
+              "tipo": "Medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "9-6-26",
+              "planilla": "95",
+              "hora": "17:11",
+              "tipo": "Medium",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "10-6-26",
+              "planilla": "96",
+              "hora": "16:40",
+              "tipo": "Lar-Tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7%"
+            },
+            {
+              "fecha": "10-6-26",
+              "planilla": "96",
+              "hora": "18:02",
+              "tipo": "Lar-Tinny",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "11-6-26",
+              "planilla": "97",
+              "hora": "15:02",
+              "tipo": "Lar- Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "11-6-26",
+              "planilla": "97",
+              "hora": "16:04",
+              "tipo": "Lar- Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "11-6-26",
+              "planilla": "97",
+              "hora": "17:29:00",
+              "tipo": "Lar- Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "13-6-26",
+              "planilla": "98",
+              "hora": "14:01:00",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "13-6-26",
+              "planilla": "98",
+              "hora": "15:03:00",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "13-6-26",
+              "planilla": "98",
+              "hora": "16:15:00",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "13-6-26",
+              "planilla": "98",
+              "hora": "17:05:00",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "15-6-26",
+              "planilla": "99",
+              "hora": "15:30:00",
+              "tipo": "Midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "9,5"
+            },
+            {
+              "fecha": "15-6-26",
+              "planilla": "99",
+              "hora": "16:50:00",
+              "tipo": "Midget",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "9,5"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -42860,6 +45668,210 @@
             "24-6-26 P106"
           ]
         },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "16-6-26",
+              "planilla": "100",
+              "hora": "14:01",
+              "tipo": "Lar-Med",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "16-6-26",
+              "planilla": "100",
+              "hora": "15:05",
+              "tipo": "Lar-Med",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "16-6-26",
+              "planilla": "100",
+              "hora": "16:02",
+              "tipo": "Lar-Med",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "16-6-26",
+              "planilla": "100",
+              "hora": "17:15",
+              "tipo": "Lar-Med",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "17-6-26",
+              "planilla": "101",
+              "hora": "16:03",
+              "tipo": "Lar-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "17-6-26",
+              "planilla": "101",
+              "hora": "17:17",
+              "tipo": "Lar-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "18-6-26",
+              "planilla": "102",
+              "hora": "15:00",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "18-6-26",
+              "planilla": "102",
+              "hora": "16:02",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "18-6-26",
+              "planilla": "102",
+              "hora": "17:06",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "20-6-26",
+              "planilla": "103",
+              "hora": "14:30",
+              "tipo": "Lar-Med",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7%"
+            },
+            {
+              "fecha": "20-6-26",
+              "planilla": "103",
+              "hora": "15:31",
+              "tipo": "Lar-Med",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "20-6-26",
+              "planilla": "103",
+              "hora": "16:36",
+              "tipo": "Lar-Med",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "7%"
+            },
+            {
+              "fecha": "22-6-26",
+              "planilla": "104",
+              "hora": "15:30",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "22-6-26",
+              "planilla": "104",
+              "hora": "16:30",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "22-6-26",
+              "planilla": "104",
+              "hora": "17:36",
+              "tipo": "Lar-Med-Mid",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "23-6-26",
+              "planilla": "105",
+              "hora": "16:17:00",
+              "tipo": "Lar-Tin",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "23-6-26",
+              "planilla": "105",
+              "hora": "18:01:00",
+              "tipo": "Lar-Tin",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "24-6-26",
+              "planilla": "106",
+              "hora": "14:00:00",
+              "tipo": "Lar-Med-Tin",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "24-6-26",
+              "planilla": "106",
+              "hora": "15:05:00",
+              "tipo": "Lar-Med-Tin",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "24-6-26",
+              "planilla": "106",
+              "hora": "16:16:00",
+              "tipo": "Lar-Med-Tin",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            }
+          ]
+        },
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
@@ -43255,6 +46267,240 @@
             "4-7-26 P113",
             "4-7-26 P113",
             "4-7-26 P113"
+          ]
+        },
+        "Filas Autoclave": {
+          "valor": [
+            {
+              "fecha": "25-6-26",
+              "planilla": "107",
+              "hora": "14:00",
+              "tipo": "LAR-MED-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "25-6-26",
+              "planilla": "107",
+              "hora": "15:05",
+              "tipo": "LAR-MED-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "25-6-26",
+              "planilla": "107",
+              "hora": "16:14",
+              "tipo": "LAR-MED-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "5,0%"
+            },
+            {
+              "fecha": "27-6-26",
+              "planilla": "108",
+              "hora": "14:01",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "27-6-26",
+              "planilla": "108",
+              "hora": "15:06",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "27-6-26",
+              "planilla": "108",
+              "hora": "16:02",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "27-6-26",
+              "planilla": "108",
+              "hora": "17:16",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "6,0%"
+            },
+            {
+              "fecha": "29-6-26",
+              "planilla": "109",
+              "hora": "15:05",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "29-6-26",
+              "planilla": "109",
+              "hora": "16:09",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "29-6-26",
+              "planilla": "109",
+              "hora": "17:11",
+              "tipo": "LAR-MID-TIN",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "7,0%"
+            },
+            {
+              "fecha": "30-6-26",
+              "planilla": "110",
+              "hora": "15:01",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "30-6-26",
+              "planilla": "110",
+              "hora": "16:07",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "7%"
+            },
+            {
+              "fecha": "30-6-26",
+              "planilla": "110",
+              "hora": "17:04",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7%"
+            },
+            {
+              "fecha": "1-7-26",
+              "planilla": "111",
+              "hora": "15:15",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "1-7-26",
+              "planilla": "111",
+              "hora": "16:24",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,08",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "1-7-26",
+              "planilla": "111",
+              "hora": "17:21",
+              "tipo": "LAR-MED-MID",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "5,5%"
+            },
+            {
+              "fecha": "3-7-26",
+              "planilla": "112",
+              "hora": "15:30:00",
+              "tipo": "LA-ME-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "7,5%"
+            },
+            {
+              "fecha": "3-7-26",
+              "planilla": "112",
+              "hora": "16:45:00",
+              "tipo": "LA-ME-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "7,5%"
+            },
+            {
+              "fecha": "3-7-26",
+              "planilla": "112",
+              "hora": "17:32:00",
+              "tipo": "LA-ME-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,09",
+              "corte": "7,5%"
+            },
+            {
+              "fecha": "4-7-26",
+              "planilla": "113",
+              "hora": "14:00:00",
+              "tipo": "LA-ME-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "4-7-26",
+              "planilla": "113",
+              "hora": "15:02:00",
+              "tipo": "LA-ME-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "4-7-26",
+              "planilla": "113",
+              "hora": "16:05:00",
+              "tipo": "LA-ME-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            },
+            {
+              "fecha": "4-7-26",
+              "planilla": "113",
+              "hora": "16:55:00",
+              "tipo": "LA-ME-MI-TY",
+              "man_dist": "7 bar",
+              "man_auto": "4 bar",
+              "tiempo": "2,10",
+              "corte": "8,0%"
+            }
           ]
         },
         "Manometro Autoclave": {

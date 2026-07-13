@@ -834,9 +834,33 @@ def parse_rc_cc_17(rows):
     man_auto = []
     corte = []
     labels = []
+    res_rows = []
     for row in rows[1:]:
-        if len(row) < 9:
+        if len(row) < 11:
             continue
+        fecha = str(row[0] or '').strip()
+        planilla = str(row[1] or '').strip()
+        hora = str(row[2] or '').strip()
+        tipo = str(row[3] or '').strip()
+        man_dist_val = str(row[7] or '').strip()
+        man_auto_val = str(row[8] or '').strip()
+        tiempo_val = str(row[10] or '').strip()
+        corte_val = str(row[6] or '').strip()
+        
+        if not fecha and not planilla and not hora and not man_dist_val and not man_auto_val and not tiempo_val:
+            continue
+            
+        res_rows.append({
+            'fecha': fecha,
+            'planilla': planilla,
+            'hora': hora,
+            'tipo': tipo,
+            'man_dist': man_dist_val,
+            'man_auto': man_auto_val,
+            'tiempo': tiempo_val,
+            'corte': corte_val,
+        })
+        
         dist = to_float(row[7])
         auto = to_float(row[8])
         cor = to_float(row[6])
@@ -849,10 +873,12 @@ def parse_rc_cc_17(rows):
             man_auto.append(auto)
         if cor is not None:
             corte.append(cor)
+            
     return {
         'Manometro Distribuidor': make_series_payload(man_dist, labels[:len(man_dist)], 'mean'),
         'Manometro Autoclave': make_series_payload(man_auto, labels[:len(man_auto)], 'mean'),
         '% Corte (max aceptable)': make_series_payload(corte, labels[:len(corte)], 'mean'),
+        'Filas Autoclave': res_rows,
     }
 
 
