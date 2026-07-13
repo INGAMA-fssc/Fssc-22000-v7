@@ -18639,10 +18639,50 @@ function renderCC17Panel() {
   const panel = document.getElementById('cc17_autoclave_panel');
   if (!panel) return;
 
-  const lotName = selectedTab === "TODAS" ? ((window.TAB_REFERENCE || TAB_REFERENCE || []).filter(t => t !== "TODAS")[0] || "") : selectedTab;
+  const activeTab = selectedTab;
+  let rawRows = [];
   
-  const rows = getRCCCValForLot(lotName, "RC.CC.17", "Filas Autoclave") || [];
-  const fecha = getRCCCValForLot(lotName, "RC.CC.17", "Ultima Fecha Registro") || "SIN REGISTRO";
+  if (activeTab === "TODAS") {
+    const allLots = (window.TAB_REFERENCE || TAB_REFERENCE || []).filter(t => t !== "TODAS");
+    allLots.forEach(lot => {
+      const lotRows = getRCCCValForLot(lot, "RC.CC.17", "Filas Autoclave") || [];
+      const mapped = lotRows.map(r => Object.assign({ lotName: lot }, r));
+      rawRows = rawRows.concat(mapped);
+    });
+  } else {
+    const lotRows = getRCCCValForLot(activeTab, "RC.CC.17", "Filas Autoclave") || [];
+    rawRows = lotRows.map(r => Object.assign({ lotName: activeTab }, r));
+  }
+
+  // Parse and sort rows descending (newest first)
+  const parseLocalDate = (dateStr, timeStr) => {
+    if (!dateStr) return new Date(0);
+    const dParts = dateStr.split('-');
+    if (dParts.length < 3) return new Date(0);
+    const day = parseInt(dParts[0], 10);
+    const month = parseInt(dParts[1], 10) - 1;
+    let year = parseInt(dParts[2], 10);
+    if (year < 100) year += 2000;
+    
+    let hour = 0, min = 0, sec = 0;
+    if (timeStr) {
+      const tParts = timeStr.split(':');
+      if (tParts.length >= 2) {
+        hour = parseInt(tParts[0], 10);
+        min = parseInt(tParts[1], 10);
+      }
+      if (tParts.length >= 3) {
+        sec = parseInt(tParts[2], 10);
+      }
+    }
+    return new Date(year, month, day, hour, min, sec);
+  };
+
+  rawRows.sort((a, b) => {
+    const dateA = parseLocalDate(a.fecha, a.hora);
+    const dateB = parseLocalDate(b.fecha, b.hora);
+    return dateB - dateA;
+  });
 
   let distDeviations = 0;
   let autoDeviations = 0;
@@ -18676,20 +18716,22 @@ function renderCC17Panel() {
     return secs >= 125 && secs <= 135; // 2:05 a 2:15
   };
 
-  rows.forEach(r => {
+  rawRows.forEach(r => {
     if (!isDistOk(r.man_dist)) distDeviations++;
     if (!isAutoOk(r.man_auto)) autoDeviations++;
     if (!isTimeOk(r.tiempo)) timeDeviations++;
   });
 
-  const totalRuns = rows.length;
+  const totalRuns = rawRows.length;
 
   let html = `
     <div style="display:flex; flex-direction:column; gap:16px; width:100%;">
       
       <!-- LOTE ACTIVO INFO -->
       <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.02); padding:10px 14px; border-radius:8px; border:1px solid var(--border-soft);">
-        <span style="font-size:12px; color:var(--ink-600);">Lote seleccionado: <strong>${lotName}</strong> (Cargas registradas: ${totalRuns})</span>
+        <span style="font-size:12px; color:var(--ink-600);">
+          Modo visualización: <strong>${activeTab === "TODAS" ? "Todos los Lotes (Campaña)" : "Lote " + activeTab}</strong> (Cargas registradas: ${totalRuns})
+        </span>
         <div style="display:flex; gap:8px;">
           <span style="font-size:10px; font-family:var(--mono); background:${distDeviations > 0 ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'}; color:${distDeviations > 0 ? 'var(--danger)' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
             ${distDeviations > 0 ? '&#9888; DESVIACION DISTRIBUIDOR' : '&#10004; DISTRIBUIDOR OK'}
@@ -18756,14 +18798,17 @@ function renderCC17Panel() {
       <!-- DETAILED TABLE FOR AUTOCLAVE OPERATIONS -->
       <div class="glass-card" style="padding:16px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
-          <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">&#128203; Registro de Sancochado por Planilla (Operación Detallada)</h3>
-          <span style="font-size:9px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Hojas de Registro Completo</span>
+          <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">
+            &#128203; ${activeTab === "TODAS" ? "Consolidado de Operación Autoclave (Timeline General)" : "Registro de Sancochado del Lote " + activeTab}
+          </h3>
+          <span style="font-size:9px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Auditoría de Inocuidad (Límite Crítico)</span>
         </div>
         
         <div style="overflow-x:auto;">
-          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10.5px; min-width:650px;">
+          <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10.5px; min-width:700px;">
             <thead>
               <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
+                <th style="padding:6px 8px;">Lote</th>
                 <th style="padding:6px 8px;">Planilla</th>
                 <th style="padding:6px 8px;">Fecha</th>
                 <th style="padding:6px 8px;">Hora</th>
@@ -18775,13 +18820,14 @@ function renderCC17Panel() {
               </tr>
             </thead>
             <tbody>
-              ${rows.map(r => {
+              ${rawRows.map(r => {
                 const distOk = isDistOk(r.man_dist);
                 const autoOk = isAutoOk(r.man_auto);
                 const timeOk = isTimeOk(r.tiempo);
                 
                 return `
-                  <tr style="border-bottom:1px solid var(--border-soft); background:rgba(255,255,255,0.005);">
+                  <tr style="border-bottom:1px solid var(--border-soft); background:rgba(255,255,255,0.005); cursor:pointer;" onclick="setTab('${r.lotName}')">
+                    <td style="padding:8px; font-weight:700; color:var(--accent2);">${r.lotName}</td>
                     <td style="padding:8px; font-weight:700; color:var(--ink-800);">#${r.planilla || '—'}</td>
                     <td style="padding:8px; color:var(--ink-600);">${r.fecha || '—'}</td>
                     <td style="padding:8px; color:var(--ink-600);">${r.hora || '—'}</td>
