@@ -18664,6 +18664,18 @@ function renderCC07Panel() {
   panel.innerHTML = html;
 }
 
+function switchRCCC(code) {
+  currentRCCC = code;
+  renderTendenciasRCCC();
+  renderSBTendencias();
+}
+
+function renderTendencias() {
+  renderTendenciasRCCC();
+}
+
+
+
 
 function renderCC08Panel() {
   const panel = document.getElementById('cc08_trap_panel');
