@@ -18640,10 +18640,10 @@ function renderCC17Panel() {
   if (!panel) return;
 
   const activeTab = selectedTab;
+  const allLots = (window.TAB_REFERENCE || TAB_REFERENCE || []).filter(t => t !== "TODAS");
   let rawRows = [];
   
   if (activeTab === "TODAS") {
-    const allLots = (window.TAB_REFERENCE || TAB_REFERENCE || []).filter(t => t !== "TODAS");
     allLots.forEach(lot => {
       const lotRows = getRCCCValForLot(lot, "RC.CC.17", "Filas Autoclave") || [];
       const mapped = lotRows.map(r => Object.assign({ lotName: lot }, r));
@@ -18724,9 +18724,43 @@ function renderCC17Panel() {
 
   const totalRuns = rawRows.length;
 
+  // Pre-build lot selector buttons HTML to avoid template string nesting issues
+  let buttonsHtml = '';
+  ['TODAS', ...allLots].forEach(lot => {
+    const isSelected = lot === activeTab;
+    const bg = isSelected ? 'var(--navy-700)' : 'rgba(255,255,255,0.02)';
+    const color = isSelected ? '#ffffff' : 'var(--ink-700)';
+    const border = isSelected ? 'var(--navy-700)' : 'var(--border-soft)';
+    const activeClass = isSelected ? 'active' : '';
+    
+    buttonsHtml += `
+      <button class="selector-btn ${activeClass}" 
+              style="background:${bg}; 
+                     color:${color}; 
+                     border:1px solid ${border}; 
+                     border-radius:6px; 
+                     padding:5px 10px; 
+                     font-size:10.5px; 
+                     font-weight:700; 
+                     cursor:pointer;
+                     transition: all 0.2s ease;" 
+              onclick="setTab('${lot}')">
+        ${lot}
+      </button>
+    `;
+  });
+
   let html = `
     <div style="display:flex; flex-direction:column; gap:16px; width:100%;">
       
+      <!-- SELECCIONADOR DE LOTE DIRECTO -->
+      <div style="display:flex; flex-wrap:wrap; gap:6px; background:rgba(255,255,255,0.015); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
+        <span style="font-size:10px; font-weight:700; color:var(--ink-500); width:100%; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">
+          🔍 Filtrar por Lote en esta Sección:
+        </span>
+        ${buttonsHtml}
+      </div>
+
       <!-- LOTE ACTIVO INFO -->
       <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.02); padding:10px 14px; border-radius:8px; border:1px solid var(--border-soft);">
         <span style="font-size:12px; color:var(--ink-600);">
@@ -18736,7 +18770,7 @@ function renderCC17Panel() {
           <span style="font-size:10px; font-family:var(--mono); background:${distDeviations > 0 ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'}; color:${distDeviations > 0 ? 'var(--danger)' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
             ${distDeviations > 0 ? '&#9888; DESVIACION DISTRIBUIDOR' : '&#10004; DISTRIBUIDOR OK'}
           </span>
-          <span style="font-size:10px; font-family:var(--mono); background:${autoDeviations > 0 ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'}; color:${autoDeviations > 0 ? 'var(--danger)' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
+          <span style="font-size:10px; font-family:var(--mono); background:\dots ${autoDeviations > 0 ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'}; color:${autoDeviations > 0 ? 'var(--danger)' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
             ${autoDeviations > 0 ? '&#9888; DESVIACION AUTOCLAVE' : '&#10004; AUTOCLAVE OK'}
           </span>
         </div>
