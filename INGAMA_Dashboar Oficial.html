@@ -21307,7 +21307,7 @@ function drawGeneralRCCCChart(code) {
 
         tableRowsHtml += `
 
-          <tr style="background: ${rowBg}; ${rowBorder}">
+<tr style="background: ${rowBg}; ${rowBorder} cursor:pointer;" onclick="setTab('${lotName}')">
 
             <td style="padding:6px 8px; color:${isSelected ? 'var(--accent2)' : 'var(--ink-700)'};">
 
