@@ -18724,41 +18724,106 @@ function renderCC17Panel() {
 
   const totalRuns = rawRows.length;
 
-  // Pre-build lot selector buttons HTML to avoid template string nesting issues
-  let buttonsHtml = '';
+  // Register dynamic dropdown toggle functions globally if not already set
+  if (!window.toggleCC17Dropdown) {
+    window.toggleCC17Dropdown = function(event) {
+      event.stopPropagation();
+      const list = document.getElementById('cc17_dropdown_list');
+      const arrow = document.getElementById('cc17_arrow');
+      if (!list) return;
+      const isOpen = list.style.display === 'block';
+      
+      list.style.display = isOpen ? 'none' : 'block';
+      if (arrow) arrow.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+    };
+    
+    document.addEventListener('click', function() {
+      const list = document.getElementById('cc17_dropdown_list');
+      const arrow = document.getElementById('cc17_arrow');
+      if (list) {
+        list.style.display = 'none';
+        if (arrow) arrow.style.transform = 'rotate(0deg)';
+      }
+    });
+  }
+
+  // Pre-build options HTML for the dropdown menu
+  let optionsHtml = '';
   ['TODAS', ...allLots].forEach(lot => {
     const isSelected = lot === activeTab;
-    const bg = isSelected ? 'var(--navy-700)' : 'rgba(255,255,255,0.02)';
-    const color = isSelected ? '#ffffff' : 'var(--ink-700)';
-    const border = isSelected ? 'var(--navy-700)' : 'var(--border-soft)';
-    const activeClass = isSelected ? 'active' : '';
+    const displayName = lot === 'TODAS' ? '🌍 Todos los Lotes (Consolidado)' : `📦 Lote ${lot}`;
+    const checkmark = isSelected ? '<span style="color: var(--ok); font-weight: 700;">✓</span>' : '';
+    const bg = isSelected ? 'rgba(59, 130, 246, 0.12)' : 'transparent';
+    const weight = isSelected ? '700' : '500';
     
-    buttonsHtml += `
-      <button class="selector-btn ${activeClass}" 
-              style="background:${bg}; 
-                     color:${color}; 
-                     border:1px solid ${border}; 
-                     border-radius:6px; 
-                     padding:5px 10px; 
-                     font-size:10.5px; 
-                     font-weight:700; 
-                     cursor:pointer;
-                     transition: all 0.2s ease;" 
-              onclick="setTab('${lot}')">
-        ${lot}
-      </button>
+    optionsHtml += `
+      <div class="dropdown-item" 
+           style="padding: 10px 14px; 
+                  display: flex; 
+                  justify-content: space-between; 
+                  align-items: center; 
+                  cursor: pointer; 
+                  font-size: 12px; 
+                  font-weight: ${weight};
+                  background: ${bg};
+                  transition: background 0.15s ease;" 
+           onclick="setTab('${lot}')"
+           onmouseover="this.style.background='rgba(255,255,255,0.06)'"
+           onmouseout="this.style.background='${bg}'">
+        <span>${displayName}</span>
+        ${checkmark}
+      </div>
     `;
   });
 
   let html = `
     <div style="display:flex; flex-direction:column; gap:16px; width:100%;">
       
-      <!-- SELECCIONADOR DE LOTE DIRECTO -->
-      <div style="display:flex; flex-wrap:wrap; gap:6px; background:rgba(255,255,255,0.015); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
-        <span style="font-size:10px; font-weight:700; color:var(--ink-500); width:100%; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">
-          🔍 Filtrar por Lote en esta Sección:
+      <!-- SELECCIONADOR DE LOTE DIRECTO (DROPDOWN PREMIUM) -->
+      <div style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.015); padding:12px; border-radius:8px; border:1px solid var(--border-soft);">
+        <span style="font-size:10px; font-weight:700; color:var(--ink-500); text-transform:uppercase; letter-spacing:0.5px;">
+          Filtrar Lote:
         </span>
-        ${buttonsHtml}
+        
+        <div style="position: relative; width: 280px; z-index: 999;">
+          <button onclick="toggleCC17Dropdown(event)" 
+                  style="width: 100%; 
+                         background: rgba(30,41,59,0.3); 
+                         border: 1px solid var(--border-soft); 
+                         color: var(--ink-800); 
+                         border-radius: 8px; 
+                         padding: 8px 14px; 
+                         font-size: 12px; 
+                         font-weight: 700; 
+                         display: flex; 
+                         justify-content: space-between; 
+                         align-items: center; 
+                         cursor: pointer;
+                         transition: all 0.2s ease;
+                         box-shadow: 0 2px 6px rgba(0,0,0,0.15);"
+                  onmouseover="this.style.borderColor='rgba(59,130,246,0.5)'; this.style.boxShadow='0 2px 8px rgba(59,130,246,0.15)'"
+                  onmouseout="this.style.borderColor='var(--border-soft)'; this.style.boxShadow='0 2px 6px rgba(0,0,0,0.15)'">
+            <span>${activeTab === 'TODAS' ? '🌍 Todos los Lotes (Campaña)' : '📦 Lote ' + activeTab}</span>
+            <span id="cc17_arrow" style="transition: transform 0.2s ease; font-size: 8px; color: var(--ink-400);">▼</span>
+          </button>
+          
+          <div id="cc17_dropdown_list" 
+               style="display: none; 
+                      position: absolute; 
+                      top: 105%; 
+                      left: 0; 
+                      width: 100%; 
+                      max-height: 280px; 
+                      overflow-y: auto; 
+                      background: rgba(15,23,42,0.96); 
+                      border: 1px solid var(--border-soft); 
+                      border-radius: 8px; 
+                      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5), 0 8px 10px -6px rgba(0,0,0,0.5); 
+                      z-index: 1000;
+                      scrollbar-width: thin;">
+            ${optionsHtml}
+          </div>
+        </div>
       </div>
 
       <!-- LOTE ACTIVO INFO -->
@@ -18770,7 +18835,7 @@ function renderCC17Panel() {
           <span style="font-size:10px; font-family:var(--mono); background:${distDeviations > 0 ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'}; color:${distDeviations > 0 ? 'var(--danger)' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
             ${distDeviations > 0 ? '&#9888; DESVIACION DISTRIBUIDOR' : '&#10004; DISTRIBUIDOR OK'}
           </span>
-          <span style="font-size:10px; font-family:var(--mono); background:\dots ${autoDeviations > 0 ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'}; color:${autoDeviations > 0 ? 'var(--danger)' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
+          <span style="font-size:10px; font-family:var(--mono); background:${autoDeviations > 0 ? 'rgba(239,68,68,0.15)' : 'rgba(16,185,129,0.15)'}; color:${autoDeviations > 0 ? 'var(--danger)' : 'var(--ok)'}; padding:2px 8px; border-radius:4px; font-weight:700;">
             ${autoDeviations > 0 ? '&#9888; DESVIACION AUTOCLAVE' : '&#10004; AUTOCLAVE OK'}
           </span>
         </div>
@@ -18811,7 +18876,7 @@ function renderCC17Panel() {
           </div>
         </div>
 
-        <!-- CARD 3: Tiempo Minuto/Segundo -->
+        <!-- CARD 3: Tiempo Autoclave -->
         <div class="glass-card" style="padding:14px; border-top: 3px solid ${timeDeviations > 0 ? 'var(--fail)' : 'var(--ok)'}; background:rgba(30,41,59,0.2); display:flex; flex-direction:column; gap:8px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:10px; font-weight:700; color:var(--ink-500); text-transform:uppercase;">Tiempo Sancochado</span>
