@@ -20743,9 +20743,9 @@ function drawGeneralRCCCChart(code) {
         let humText = '—';
         if (maxHum !== null) {
           const humColor = maxHum <= 4.2 ? '#059669' : maxHum <= 4.5 ? '#d97706' : '#dc2626';
-          humText = `<span style="color:\${humColor}; font-weight:700; font-family:var(--mono);">\${maxHum.toFixed(2)}%</span>`;
+          humText = `<span style="color:${humColor}; font-weight:700; font-family:var(--mono);">${maxHum.toFixed(2)}%</span>`;
           if (avgHum !== null && Math.abs(avgHum - maxHum) > 0.01) {
-            humText += ` <span style="font-size:8.5px; color:var(--ink-400); font-family:var(--mono);">(Prom: \${avgHum.toFixed(2)}%)</span>`;
+            humText += ` <span style="font-size:8.5px; color:var(--ink-400); font-family:var(--mono);">(Prom: ${avgHum.toFixed(2)}%)</span>`;
           }
         }
         
@@ -20753,7 +20753,7 @@ function drawGeneralRCCCChart(code) {
         let tempText = '—';
         if (activeTempCount > 0) {
           const tempColor = compliantTempCount === activeTempCount ? '#059669' : '#dc2626';
-          tempText = `<span style="color:\${tempColor}; font-weight:700; font-family:var(--mono);">\${compliantTempCount}/\${activeTempCount} Hornos</span>`;
+          tempText = `<span style="color:${tempColor}; font-weight:700; font-family:var(--mono);">${compliantTempCount}/${activeTempCount} Hornos</span>`;
           if (compliantTempCount < activeTempCount) {
             tempText += ` <span style="font-size:8px; color:#dc2626;">(Falta t≥2h)</span>`;
           }
@@ -20770,13 +20770,13 @@ function drawGeneralRCCCChart(code) {
           `<span style="background:rgba(239,68,68,0.12); color:#dc2626; border:1px solid rgba(239,68,68,0.25); font-size:8px; font-weight:800; padding:2px 5px; border-radius:3px; font-family:var(--mono);">DESVIACIÓN</span>`;
           
         tableRowsHtml += `
-          <tr style="background: \${rowBg}; \${rowBorder} cursor:pointer;" onclick="setTab('\${lotName}')">
-            <td style="padding:6px 8px; color:\${isSelected ? 'var(--accent2)' : 'var(--ink-700)'};">
-              <strong>\${lotName}</strong> \${isSelected ? ' <span style="font-size:8px; color:var(--accent2); font-weight:normal; font-style:italic;">(Seleccionado)</span>' : ''}
+          <tr style="background: ${rowBg}; ${rowBorder} cursor:pointer;" onclick="setTab('${lotName}')">
+            <td style="padding:6px 8px; color:${isSelected ? 'var(--accent2)' : 'var(--ink-700)'};">
+              <strong>${lotName}</strong> ${isSelected ? ' <span style="font-size:8px; color:var(--accent2); font-weight:normal; font-style:italic;">(Seleccionado)</span>' : ''}
             </td>
-            <td style="padding:6px 8px; text-align:right;">\${humText}</td>
-            <td style="padding:6px 8px; text-align:right;">\${tempText}</td>
-            <td style="padding:6px 8px; text-align:center;">\${badge}</td>
+            <td style="padding:6px 8px; text-align:right;">${humText}</td>
+            <td style="padding:6px 8px; text-align:right;">${tempText}</td>
+            <td style="padding:6px 8px; text-align:center;">${badge}</td>
           </tr>
         `;
       });
@@ -20801,16 +20801,16 @@ function drawGeneralRCCCChart(code) {
           let humText = '—';
           if (run.hum_final !== null) {
             const humColor = run.hum_final <= 4.2 ? '#059669' : run.hum_final <= 4.5 ? '#d97706' : '#dc2626';
-            humText = `<span style="color:\${humColor}; font-weight:700; font-family:var(--mono);">\${run.hum_final.toFixed(2)}%</span>`;
+            humText = `<span style="color:${humColor}; font-weight:700; font-family:var(--mono);">${run.hum_final.toFixed(2)}%</span>`;
           }
           
-          const tempAvgText = run.temp_avg !== null ? `\${run.temp_avg.toFixed(1)}°C` : '—';
-          const tempMaxText = run.temp_max !== null ? `\${run.temp_max.toFixed(1)}°C` : '—';
+          const tempAvgText = run.temp_avg !== null ? `${run.temp_avg.toFixed(1)}°C` : '—';
+          const tempMaxText = run.temp_max !== null ? `${run.temp_max.toFixed(1)}°C` : '—';
           
           let consecText = '—';
           if (run.consec_75c !== null && run.consec_75c !== undefined) {
             const consecColor = run.consec_75c >= 2 ? '#059669' : '#dc2626';
-            consecText = `<span style="color:\${consecColor}; font-weight:700; font-family:var(--mono);">\${run.consec_75c} \${run.consec_75c === 1 ? 'hora' : 'horas'}</span>`;
+            consecText = `<span style="color:${consecColor}; font-weight:700; font-family:var(--mono);">${run.consec_75c} ${run.consec_75c === 1 ? 'hora' : 'horas'}</span>`;
             if (run.consec_75c < 2) {
               consecText += ' <span style="font-size:8px; color:#dc2626;">(Mín. 2h)</span>';
             }
@@ -20822,12 +20822,12 @@ function drawGeneralRCCCChart(code) {
             
           detailRowsHtml += `
             <tr style="border-bottom: 1px solid var(--border-soft); background: rgba(255,255,255,0.01);">
-              <td style="padding:6px 8px; font-weight:600; color:var(--ink-700);">\${run.nombre}</td>
-              <td style="padding:6px 8px; text-align:right;">\${humText}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-500);">\${tempAvgText}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-600);">\${tempMaxText}</td>
-              <td style="padding:6px 8px; text-align:right;">\${consecText}</td>
-              <td style="padding:6px 8px; text-align:center;">\${badge}</td>
+              <td style="padding:6px 8px; font-weight:600; color:var(--ink-700);">${run.nombre}</td>
+              <td style="padding:6px 8px; text-align:right;">${humText}</td>
+              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-500);">${tempAvgText}</td>
+              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-600);">${tempMaxText}</td>
+              <td style="padding:6px 8px; text-align:right;">${consecText}</td>
+              <td style="padding:6px 8px; text-align:center;">${badge}</td>
             </tr>
           `;
         });
@@ -20835,7 +20835,7 @@ function drawGeneralRCCCChart(code) {
         detailRowsHtml = `
           <tr>
             <td colspan="6" style="padding:16px; text-align:center; color:var(--ink-400); font-style:italic;">
-              No hay datos registrados de corridas de hornos individuales para el lote \${targetLot}.
+              No hay datos registrados de corridas de hornos individuales para el lote ${targetLot}.
             </td>
           </tr>
         `;
@@ -20862,7 +20862,7 @@ function drawGeneralRCCCChart(code) {
                   </tr>
                 </thead>
                 <tbody>
-                  \${tableRowsHtml}
+                  ${tableRowsHtml}
                 </tbody>
               </table>
             </div>
@@ -20872,7 +20872,7 @@ function drawGeneralRCCCChart(code) {
           <div class="glass-card" style="padding:14px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:6px;">
               <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">📋 Detalle de Temperaturas e Inocuidad por Horno</h3>
-              <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Lote Seleccionado: \${targetLot}</span>
+              <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Lote Seleccionado: ${targetLot}</span>
             </div>
             
             <div style="overflow-x:auto;">
@@ -20888,7 +20888,7 @@ function drawGeneralRCCCChart(code) {
                   </tr>
                 </thead>
                 <tbody>
-                  \${detailRowsHtml}
+                  ${detailRowsHtml}
                 </tbody>
               </table>
             </div>
