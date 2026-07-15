@@ -17788,17 +17788,11 @@ function renderTendenciasRCCC() {
 
 
 
-            ` : currentRCCC === "RC.PD.09" ? `
+                  ` : currentRCCC === "RC.PD.09" ? `
       <div style="display: flex; flex-direction: column; gap: 24px; width: 100%;">
-        <div style="display: flex; flex-wrap: wrap; gap: 20px; width: 100%;">
-          <div style="position:relative; flex: 1; min-width: 300px; height:320px;">
-            <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Humedad Final (%)</h4>
-            <canvas id="chartGeneralRCCC_PD09_Humedad"></canvas>
-          </div>
-          <div style="position:relative; flex: 1; min-width: 300px; height:320px;">
-            <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Temperatura de Pasteurización (°C)</h4>
-            <canvas id="chartGeneralRCCC_PD09_Temp"></canvas>
-          </div>
+        <div style="position:relative; width:100%; height:320px;">
+          <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Humedad Final (%)</h4>
+          <canvas id="chartGeneralRCCC_PD09_Humedad"></canvas>
         </div>
         <div id="pcc01_compliance_panel" style="width: 100%;"></div>
       </div>
@@ -21003,144 +20997,28 @@ function drawGeneralRCCCChart(code) {
 
 
 
-    if (code === "RC.PD.09") {
+      if (code === "RC.PD.09") {
     const cvHum = document.getElementById('chartGeneralRCCC_PD09_Humedad');
-    const cvTemp = document.getElementById('chartGeneralRCCC_PD09_Temp');
-    if (!cvHum || !cvTemp || !window.Chart) return;
+    if (!cvHum || !window.Chart) return;
 
     destroyChart('chartGeneralRCCC_PD09_Humedad');
-    destroyChart('chartGeneralRCCC_PD09_Temp');
 
-    const activeTab = selectedTab;
     const lotsPD09 = (window.TAB_REFERENCE || []).filter(t => t !== "TODAS").filter(lotName => {
       const val = getRCCCValForLot(lotName, code, "% Humedad Final");
       return val !== null && val !== undefined;
     });
 
-    // Resolve active tab key in the database
-    const getPD09TabName = function(lotName) {
-      const sheetData = window.PRODUCCION_AGGREGATES_GENERATED ? window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.09'] : null;
-      if (!sheetData || !sheetData.byTab) return null;
-      const cleanTarget = String(lotName || "").replace(/\s+/g, "").toUpperCase().replace('-26', '');
-      const keys = Object.keys(sheetData.byTab);
-      return keys.find(k => k.replace(/\s+/g, "").toUpperCase() === cleanTarget || k.replace(/\s+/g, "").toUpperCase().includes(cleanTarget));
-    };
-
-    let labelsPD09 = [];
-    let humVals = [];
-    let datasetsTemp = [];
-
-    if (activeTab === "TODAS") {
-      labelsPD09 = lotsPD09;
-      humVals = lotsPD09.map(lot => getRCCCValueForMetric(lot, code, "% Humedad Final"));
-      const tempVals = lotsPD09.map(lot => getRCCCValueForMetric(lot, code, "Temp Deshidratacion C"));
-      
-      datasetsTemp = [
-        { 
-          label: 'Temp Deshidratación (°C)', 
-          data: tempVals, 
-          borderColor: '#ea580c', 
-          backgroundColor: '#ea580c', 
-          borderWidth: 2.5, 
-          fill: false, 
-          tension: 0.35, 
-          pointRadius: 4 
-        },
-        { 
-          label: 'Mínimo Pasteurización (75.0°C)', 
-          data: labelsPD09.map(() => 75.0), 
-          borderColor: 'rgba(16, 185, 129, 0.85)', 
-          borderWidth: 1.5, 
-          borderDash: [6, 4], 
-          fill: false, 
-          pointRadius: 0 
-        }
-      ];
-    } else {
-      // Localized selection: show trend of individual ovens/runs
-      const tabKey = getPD09TabName(activeTab);
-      const tabData = tabKey ? window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.09'].byTab[tabKey] : null;
-      const runsDetail = tabData ? tabData.runs_detail : null;
-
-      if (runsDetail && runsDetail.length > 0) {
-        const tempAvgVals = [];
-        const tempMaxVals = [];
-        runsDetail.forEach(run => {
-          labelsPD09.push(run.nombre);
-          humVals.push(run.hum_final);
-          tempAvgVals.push(run.temp_avg);
-          tempMaxVals.push(run.temp_max);
-        });
-
-        datasetsTemp = [
-          { 
-            label: 'Temp Promedio (°C)', 
-            data: tempAvgVals, 
-            borderColor: '#ea580c', 
-            backgroundColor: '#ea580c', 
-            borderWidth: 2, 
-            fill: false, 
-            tension: 0.3, 
-            pointRadius: 4 
-          },
-          { 
-            label: 'Temp Máxima (°C)', 
-            data: tempMaxVals, 
-            borderColor: '#f97316', 
-            backgroundColor: '#f97316', 
-            borderWidth: 2, 
-            borderDash: [2, 2],
-            fill: false, 
-            tension: 0.3, 
-            pointRadius: 4 
-          },
-          { 
-            label: 'Mínimo Pasteurización (75.0°C)', 
-            data: labelsPD09.map(() => 75.0), 
-            borderColor: 'rgba(16, 185, 129, 0.85)', 
-            borderWidth: 1.5, 
-            borderDash: [6, 4], 
-            fill: false, 
-            pointRadius: 0 
-          }
-        ];
-      } else {
-        // Fallback
-        labelsPD09 = [activeTab];
-        const singleHum = getRCCCValueForMetric(activeTab, code, "% Humedad Final");
-        const singleTemp = getRCCCValueForMetric(activeTab, code, "Temp Deshidratacion C");
-        humVals = [singleHum];
-        datasetsTemp = [
-          { 
-            label: 'Temp Deshidratación (°C)', 
-            data: [singleTemp], 
-            borderColor: '#ea580c', 
-            backgroundColor: '#ea580c', 
-            borderWidth: 2.5, 
-            fill: false, 
-            pointRadius: 4 
-          },
-          { 
-            label: 'Mínimo Pasteurización (75.0°C)', 
-            data: [75.0], 
-            borderColor: 'rgba(16, 185, 129, 0.85)', 
-            borderWidth: 1.5, 
-            borderDash: [6, 4], 
-            fill: false, 
-            pointRadius: 0 
-          }
-        ];
-      }
-    }
+    const labelsPD09 = lotsPD09;
+    const humVals = lotsPD09.map(lot => getRCCCValueForMetric(lot, code, "% Humedad Final"));
 
     // 1. Chart Humedad Final
     charts.chartGeneralRCCC_PD09_Humedad = new Chart(cvHum, {
       type: 'line',
       data: {
-        labels: labelsPD09,
+        labels: labelsPD09PD09,
         datasets: [
           { 
-            label: activeTab === "TODAS" ? '% Humedad Final' : `% Humedad (Lote ${activeTab})`, 
+            label: '% Humedad Final (Promedio de Planillas)', 
             data: humVals, 
             borderColor: '#0284c7', 
             backgroundColor: '#0284c7', 
@@ -21177,26 +21055,6 @@ function drawGeneralRCCCChart(code) {
         },
         scales: {
           y: { min: 2.0, max: 6.0, ticks: { font: { family: 'var(--mono)', size: 9 }, color: 'var(--ink-500)' } },
-          x: { ticks: { font: { family: 'var(--sans)', size: 9, weight: '600' }, color: 'var(--ink-700)' } }
-        }
-      }
-    });
-
-    // 2. Chart Temperatura de Pasteurización
-    charts.chartGeneralRCCC_PD09_Temp = new Chart(cvTemp, {
-      type: 'line',
-      data: {
-        labels: labelsPD09,
-        datasets: datasetsTemp
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } }
-        },
-        scales: {
-          y: { min: 40.0, max: 95.0, ticks: { font: { family: 'var(--mono)', size: 9 }, color: 'var(--ink-500)' } },
           x: { ticks: { font: { family: 'var(--sans)', size: 9, weight: '600' }, color: 'var(--ink-700)' } }
         }
       }
