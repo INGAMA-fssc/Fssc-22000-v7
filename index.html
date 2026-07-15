@@ -17556,7 +17556,7 @@ function renderTendenciasRCCC() {
 
       </div>
 
-                        ` : currentRCCC === "RC.PD.09" ? `
+                              ` : currentRCCC === "RC.PD.09" ? `
       <div style="display: flex; flex-direction: column; gap: 24px; width: 100%;">
         <div style="position:relative; width:100%; height:320px;">
           <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Humedad Final (%)</h4>
@@ -17566,9 +17566,15 @@ function renderTendenciasRCCC() {
       </div>
       ` : currentRCCC === "RC.CC.11" ? `
       <div style="display: flex; flex-direction: column; gap: 24px; width: 100%;">
-        <div style="position:relative; width:100%; height:320px;">
-          <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Tendencia de Defectos en Embalado de Broken (%)</h4>
-          <canvas id="chartGeneralRCCC_CC11_Defectos"></canvas>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; width: 100%;">
+          <div style="position:relative; height:320px;">
+            <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 1: Tendencia de Defectos Individuales (Promedio por Lote)</h4>
+            <canvas id="chartGeneralRCCC_CC11_Defectos"></canvas>
+          </div>
+          <div style="position:relative; height:320px;">
+            <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 2: Daños Serios Totales (Suma vs Límite Máx. 4%)</h4>
+            <canvas id="chartGeneralRCCC_CC11_Suma"></canvas>
+          </div>
         </div>
         <div id="pprop07_compliance_panel" style="width: 100%;"></div>
       </div>
@@ -18528,30 +18534,65 @@ function renderCC17Panel() {
 
 
 function drawGeneralRCCCChart(code) {
-  if (code === "RC.CC.11") {
-    const cv = document.getElementById('chartGeneralRCCC_CC11_Defectos');
-    if (!cv || !window.Chart) return;
+    if (code === "RC.CC.11") {
+    const cv1 = document.getElementById('chartGeneralRCCC_CC11_Defectos');
+    const cv2 = document.getElementById('chartGeneralRCCC_CC11_Suma');
+    if (!cv1 || !cv2 || !window.Chart) return;
 
     destroyChart('chartGeneralRCCC_CC11_Defectos');
+    destroyChart('chartGeneralRCCC_CC11_Suma');
 
     const lotsCC11 = (window.TAB_REFERENCE || []).filter(t => t !== "TODAS").filter(lotName => {
-      const val = getRCCCValForLot(lotName, code, "Chias Broken");
-      return val !== null && val !== undefined;
+      const lotData = window.AGGREGATES_BY_TAB_GENERATED[lotName] ? window.AGGREGATES_BY_TAB_GENERATED[lotName]['RC.CC.11'] : null;
+      return lotData && lotData.samples_detail && lotData.samples_detail.length > 0;
     });
 
     const labelsCC11 = lotsCC11;
-    const chiasVals = lotsCC11.map(lot => getRCCCValueForMetric(lot, code, "Chias Broken"));
-    const podridaVals = lotsCC11.map(lot => getRCCCValueForMetric(lot, code, "% Podrida Broken N"));
-    const coffeeVals = lotsCC11.map(lot => getRCCCValueForMetric(lot, code, "Punto Cafe"));
 
-    // 1. Chart: Defectos en Embalado de Broken
-    charts.chartGeneralRCCC_CC11_Defectos = new Chart(cv, {
+    // Compute averages dynamically for each lot from samples_detail
+    const lotAverages = lotsCC11.map(lotName => {
+      const lotData = window.AGGREGATES_BY_TAB_GENERATED[lotName]['RC.CC.11'];
+      const samples = lotData.samples_detail || [];
+      
+      const getAvg = (key) => {
+        const vals = samples.map(s => s[key]).filter(v => v !== null && v !== undefined);
+        return vals.length > 0 ? (vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+      };
+
+      const avgPodrida = getAvg('podrida_pct');
+      const avgChias = getAvg('chias_pct');
+      const avgCoffee = getAvg('punto_cafe_pct');
+      const avgCascarilla = getAvg('cascarilla_pct');
+      const avgChusas = getAvg('chusas_pct');
+      
+      const sumSerious = avgPodrida + avgChias + avgCoffee + avgCascarilla + avgChusas;
+
+      return {
+        lot: lotName,
+        podrida: avgPodrida,
+        chias: avgChias,
+        coffee: avgCoffee,
+        cascarilla: avgCascarilla,
+        chusas: avgChusas,
+        serious: sumSerious,
+        samples: samples
+      };
+    });
+
+    const chiasVals = lotAverages.map(d => d.chias);
+    const podridaVals = lotAverages.map(d => d.podrida);
+    const coffeeVals = lotAverages.map(d => d.coffee);
+    const cascarillaVals = lotAverages.map(d => d.cascarilla);
+    const seriousVals = lotAverages.map(d => d.serious);
+
+    // 1. Chart 1: Defectos Individuales
+    charts.chartGeneralRCCC_CC11_Defectos = new Chart(cv1, {
       type: 'line',
       data: {
         labels: labelsCC11,
         datasets: [
           { 
-            label: '% Chías Broken (Promedio)', 
+            label: '% Chías (Promedio)', 
             data: chiasVals, 
             borderColor: '#f97316', 
             backgroundColor: '#f97316', 
@@ -18561,7 +18602,7 @@ function drawGeneralRCCCChart(code) {
             pointRadius: 4 
           },
           { 
-            label: '% Podrida Broken N (Promedio)', 
+            label: '% Podrida (Promedio)', 
             data: podridaVals, 
             borderColor: '#ef4444', 
             backgroundColor: '#ef4444', 
@@ -18581,10 +18622,51 @@ function drawGeneralRCCCChart(code) {
             pointRadius: 3 
           },
           { 
-            label: 'Lím. Máx. Chías Broken (2.0%)', 
-            data: labelsCC11.map(() => 2.0), 
-            borderColor: 'rgba(239, 68, 68, 0.7)', 
+            label: '% Cascarilla (Promedio)', 
+            data: cascarillaVals, 
+            borderColor: '#84cc16', 
+            backgroundColor: '#84cc16', 
             borderWidth: 1.5, 
+            fill: false, 
+            tension: 0.3, 
+            pointRadius: 3 
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } }
+        },
+        scales: {
+          y: { min: 0.0, max: 2.5, ticks: { font: { family: 'var(--mono)', size: 9 }, color: 'var(--ink-500)' } },
+          x: { ticks: { font: { family: 'var(--sans)', size: 9, weight: '600' }, color: 'var(--ink-700)' } }
+        }
+      }
+    });
+
+    // 2. Chart 2: Daños Serios Totales (Suma)
+    charts.chartGeneralRCCC_CC11_Suma = new Chart(cv2, {
+      type: 'line',
+      data: {
+        labels: labelsCC11,
+        datasets: [
+          { 
+            label: '% Daños Serios Totales (Suma)', 
+            data: seriousVals, 
+            borderColor: '#3b82f6', 
+            backgroundColor: '#3b82f6', 
+            borderWidth: 3, 
+            fill: false, 
+            tension: 0.3, 
+            pointRadius: 5 
+          },
+          { 
+            label: 'Lím. Máx. Daños Serios (4.0%)', 
+            data: labelsCC11.map(() => 4.0), 
+            borderColor: 'rgba(239, 68, 68, 0.85)', 
+            borderWidth: 2, 
             borderDash: [6, 4], 
             fill: false, 
             pointRadius: 0 
@@ -18598,35 +18680,36 @@ function drawGeneralRCCCChart(code) {
           legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } }
         },
         scales: {
-          y: { min: 0.0, max: 4.5, ticks: { font: { family: 'var(--mono)', size: 9 }, color: 'var(--ink-500)' } },
+          y: { min: 0.0, max: 6.0, ticks: { font: { family: 'var(--mono)', size: 9 }, color: 'var(--ink-500)' } },
           x: { ticks: { font: { family: 'var(--sans)', size: 9, weight: '600' }, color: 'var(--ink-700)' } }
         }
       }
     });
 
-    // 2. Renderizar Panel de Cumplimiento de Broken (PPROP-07)
+    // 3. Renderizar Panel de Cumplimiento de Broken (PPROP-07)
     const panel = document.getElementById('pprop07_compliance_panel');
     if (panel) {
       let tableRowsHtml = '';
       
-      lotsCC11.forEach(lotName => {
-        const lotData = window.AGGREGATES_BY_TAB_GENERATED[lotName] ? window.AGGREGATES_BY_TAB_GENERATED[lotName]['RC.CC.11'] : null;
-        if (!lotData) return;
+      lotAverages.forEach(d => {
+        const lotName = d.lot;
+        const avgPodrida = d.podrida;
+        const avgChias = d.chias;
+        const avgCoffee = d.coffee;
+        const avgCascarilla = d.cascarilla;
+        const avgSerious = d.serious;
+        const samples = d.samples;
 
-        const avgPodrida = getRCCCValueForMetric(lotName, code, "% Podrida Broken N") || 0;
-        const avgChias = getRCCCValueForMetric(lotName, code, "Chias Broken") || 0;
-        const avgCoffee = getRCCCValueForMetric(lotName, code, "Punto Cafe") || 0;
-        
-        const samples = lotData.samples_detail || [];
         const hasForeignDev = samples.some(s => s.mat_extranos === "PRESENTE");
         const hasRejections = samples.some(s => s.estado === "RECHAZADO");
         
-        const complies = !hasForeignDev && !hasRejections && (avgChias <= 2.0) && (avgPodrida <= 2.0);
+        const complies = !hasForeignDev && !hasRejections && (avgSerious <= 4.0);
 
         let podColor = avgPodrida <= 1.8 ? '#059669' : avgPodrida <= 2.0 ? '#d97706' : '#dc2626';
         let chiaColor = avgChias <= 1.8 ? '#059669' : avgChias <= 2.0 ? '#d97706' : '#dc2626';
+        let seriousColor = avgSerious <= 3.5 ? '#059669' : avgSerious <= 4.0 ? '#d97706' : '#dc2626';
 
-        const isSelected = (selectedTab === lotName) || (selectedTab === "TODAS" && lotName === lotsCC11[lotsCC11.length - 1]);
+        const isSelected = (selectedTab === lotName) || (selectedTab === "TODAS" && lotName === labelsCC11[labelsCC11.length - 1]);
         const rowBg = isSelected ? 'rgba(59,130,246,0.1)' : 'rgba(255,255,255,0.01)';
         const rowBorder = isSelected ? 'border: 1.5px solid rgba(59,130,246,0.55); font-weight: 700;' : 'border-bottom: 1px solid var(--border-soft);';
 
@@ -18646,69 +18729,13 @@ function drawGeneralRCCCChart(code) {
             <td style="padding:6px 8px; text-align:right; font-weight:700; color:${podColor}; font-family:var(--mono);">${avgPodrida.toFixed(2)}%</td>
             <td style="padding:6px 8px; text-align:right; font-weight:700; color:${chiaColor}; font-family:var(--mono);">${avgChias.toFixed(2)}%</td>
             <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-600);">${avgCoffee.toFixed(2)}%</td>
+            <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-600);">${avgCascarilla.toFixed(2)}%</td>
+            <td style="padding:6px 8px; text-align:right; font-weight:700; color:${seriousColor}; font-family:var(--mono);">${avgSerious.toFixed(2)}%</td>
             <td style="padding:6px 8px; text-align:center; font-size:9.5px;">${matBadge}</td>
             <td style="padding:6px 8px; text-align:center;">${badge}</td>
           </tr>
         `;
       });
-
-      let targetLot = selectedTab;
-      if (targetLot === "TODAS") {
-        targetLot = lotsCC11.length > 0 ? lotsCC11[lotsCC11.length - 1] : "TODAS";
-      }
-
-      const activeLotData = window.AGGREGATES_BY_TAB_GENERATED[targetLot] ? window.AGGREGATES_BY_TAB_GENERATED[targetLot]['RC.CC.11'] : null;
-      const activeSamples = activeLotData ? activeLotData.samples_detail : null;
-
-      let detailRowsHtml = '';
-      if (activeSamples && activeSamples.length > 0) {
-        activeSamples.forEach(s => {
-          const isAprobado = s.estado === "APROBADO";
-          const extBadge = s.mat_extranos === "PRESENTE" ?
-            `<span style="background:rgba(239,68,68,0.12); color:#dc2626; font-size:8px; font-weight:800; padding:1px 4px; border-radius:3px;">PRESENTE</span>` :
-            `<span style="background:rgba(16,185,129,0.12); color:#059669; font-size:8px; font-weight:800; padding:1px 4px; border-radius:3px;">AUSENTE</span>`;
-
-          const statusBadge = isAprobado ?
-            `<span style="background:rgba(16,185,129,0.12); color:#059669; border:1px solid rgba(16,185,129,0.25); font-size:8px; font-weight:800; padding:2px 6px; border-radius:4px;">APROBADO</span>` :
-            `<span style="background:rgba(239,68,68,0.12); color:#dc2626; border:1px solid rgba(239,68,68,0.25); font-size:8px; font-weight:800; padding:2px 6px; border-radius:4px;">RECHAZADO</span>`;
-
-          const podText = s.podrida_pct !== null ? `${s.podrida_pct.toFixed(2)}%` : '-';
-          const chiaText = s.chias_pct !== null ? `${s.chias_pct.toFixed(2)}%` : '-';
-          const chusaText = s.chusas_pct !== null ? `${s.chusas_pct.toFixed(2)}%` : '-';
-          const coffeeText = s.punto_cafe_pct !== null ? `${s.punto_cafe_pct.toFixed(2)}%` : '-';
-
-          const limitChia = s.tipo_broken === "A" ? 1.0 : 2.0;
-          const isChiaOk = s.chias_pct !== null && s.chias_pct <= limitChia;
-          const isPodridaOk = s.podrida_pct !== null && s.podrida_pct <= limitChia;
-
-          const chiaColor = isChiaOk ? 'var(--ink-700)' : '#dc2626';
-          const podColor = isPodridaOk ? 'var(--ink-700)' : '#dc2626';
-
-          detailRowsHtml += `
-            <tr style="border-bottom: 1px solid var(--border-soft); background: rgba(255,255,255,0.01);">
-              <td style="padding:6px 8px; font-weight:600; color:var(--ink-700);">${s.planilla} - Muestra ${s.n_muestra}</td>
-              <td style="padding:6px 8px; color:var(--ink-500); font-family:var(--mono);">${s.hora}</td>
-              <td style="padding:6px 8px; color:var(--ink-600);">${s.operador}</td>
-              <td style="padding:6px 8px; text-align:center; font-weight:700; color:var(--accent2);">${s.tipo_broken}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-500);">${s.tamano_g ? s.tamano_g + 'g' : '-'}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:${podColor}; font-weight:600;">${podText}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:${chiaColor}; font-weight:600;">${chiaText}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-600);">${chusaText}</td>
-              <td style="padding:6px 8px; text-align:right; font-family:var(--mono); color:var(--ink-600);">${coffeeText}</td>
-              <td style="padding:6px 8px; text-align:center;">${extBadge}</td>
-              <td style="padding:6px 8px; text-align:center;">${statusBadge}</td>
-            </tr>
-          `;
-        });
-      } else {
-        detailRowsHtml = `
-          <tr>
-            <td colspan="11" style="padding:16px; text-align:center; color:var(--ink-400); font-style:italic;">
-              No hay datos registrados de muestras individuales para el lote ${targetLot}.
-            </td>
-          </tr>
-        `;
-      }
 
       panel.innerHTML = `
         <div style="display: flex; flex-direction: column; gap: 20px; width: 100%;">
@@ -18716,55 +18743,26 @@ function drawGeneralRCCCChart(code) {
           <!-- TABLA RESUMEN POR LOTE (PPROP-07) -->
           <div class="glass-card" style="padding:14px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.04); padding-bottom:6px;">
-              <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">🔥 Resumen por Lote: Control de Defectos en Broken (PPROP-07)</h3>
+              <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">🔥 Resumen de Calidad por Lote: Embalado de Broken (PPROP-07)</h3>
               <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Monitoreo Continuo</span>
             </div>
             
             <div style="overflow-x:auto;">
-              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px; min-width:550px;">
+              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px; min-width:700px;">
                 <thead>
                   <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
                     <th style="padding:4px 8px;">Lote</th>
                     <th style="padding:4px 8px; text-align:right;">% Podrida Promedio</th>
-                    <th style="padding:4px 8px; text-align:right;">% Chías Promedio (Lím ≤ 2.0%)</th>
+                    <th style="padding:4px 8px; text-align:right;">% Chías Promedio</th>
                     <th style="padding:4px 8px; text-align:right;">% Punto Café Promedio</th>
+                    <th style="padding:4px 8px; text-align:right;">% Cascarilla Promedio</th>
+                    <th style="padding:4px 8px; text-align:right;">% Daños Serios (Lím < 4%)</th>
                     <th style="padding:4px 8px; text-align:center;">Materiales Extraños</th>
-                    <th style="padding:4px 8px; text-align:center;">Estado PPROP-07</th>
+                    <th style="padding:4px 8px; text-align:center;">Cumplimiento PPROP-07</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${tableRowsHtml}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- TABLA DETALLE DE MUESTRAS PARA EL LOTE SELECCIONADO -->
-          <div class="glass-card" style="padding:14px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.04); padding-bottom:6px;">
-              <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">📋 Detalle de Muestras y Defectos por Planilla</h3>
-              <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Lote Seleccionado: ${targetLot}</span>
-            </div>
-            
-            <div style="overflow-x:auto;">
-              <table style="width:100%; border-collapse:collapse; text-align:left; font-size:10px; min-width:750px;">
-                <thead>
-                  <tr style="border-bottom:1.5px solid var(--border-soft); color:var(--ink-400); font-weight:700;">
-                    <th style="padding:4px 8px;">Planilla - Muestra</th>
-                    <th style="padding:4px 8px;">Hora</th>
-                    <th style="padding:4px 8px;">Operador</th>
-                    <th style="padding:4px 8px; text-align:center;">Tipo Broken</th>
-                    <th style="padding:4px 8px; text-align:right;">Tamaño Muestra</th>
-                    <th style="padding:4px 8px; text-align:right;">% Podrida</th>
-                    <th style="padding:4px 8px; text-align:right;">% Chías</th>
-                    <th style="padding:4px 8px; text-align:right;">% Chusas</th>
-                    <th style="padding:4px 8px; text-align:right;">% Punto Café</th>
-                    <th style="padding:4px 8px; text-align:center;">Mat. Extraños</th>
-                    <th style="padding:4px 8px; text-align:center;">Estado Muestra</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${detailRowsHtml}
                 </tbody>
               </table>
             </div>
