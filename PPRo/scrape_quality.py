@@ -528,21 +528,61 @@ def parse_rc_cc_11(rows):
     podrida = []
     chias = []
     punto_cafe = []
+    samples_detail = []
     for row in data_rows:
         podrida_value = to_float(row[8]) if len(row) > 8 else None
         chias_value = to_float(row[10]) if len(row) > 10 else None
         punto_cafe_value = to_float(row[14]) if len(row) > 14 else None
+        chusas_value = to_float(row[12]) if len(row) > 12 else None
+        cascarilla_value = to_float(row[16]) if len(row) > 16 else None
+        
         if podrida_value is not None and 0 <= podrida_value <= 100:
             podrida.append(podrida_value)
         if chias_value is not None and 0 <= chias_value <= 100:
             chias.append(chias_value)
         if punto_cafe_value is not None and 0 <= punto_cafe_value <= 100:
             punto_cafe.append(punto_cafe_value)
+            
+        # Compile detailed row info
+        # Foreign materials check: columns 17 (Piedra), 18 (Vidrio), 19 (Madera)
+        p = str(row[17] or "").strip()
+        v = str(row[18] or "").strip()
+        m = str(row[19] or "").strip()
+        has_extrano = False
+        if p and p != "-" and p != "0" and p != "✓":
+            has_extrano = True
+        if v and v != "-" and v != "0" and v != "✓":
+            has_extrano = True
+        if m and m != "-" and m != "0" and m != "✓":
+            has_extrano = True
+            
+        mat_extranos_status = "PRESENTE" if has_extrano else "AUSENTE"
+        
+        # Approval status column 21
+        aprob_status = str(row[21] or "").strip()
+        estado_conforme = "APROBADO" if ("✓" in aprob_status or "OK" in aprob_status.upper()) else "RECHAZADO"
+        
+        samples_detail.append({
+            'n_muestra': row[0].strip(),
+            'hora': str(row[1] or "").strip(),
+            'operador': str(row[2] or "").strip(),
+            'tipo_broken': str(row[3] or "").strip(),
+            'tamano_g': to_float(row[6]) if len(row) > 6 else None,
+            'podrida_pct': podrida_value,
+            'chias_pct': chias_value,
+            'chusas_pct': chusas_value,
+            'punto_cafe_pct': punto_cafe_value,
+            'cascarilla_pct': cascarilla_value,
+            'mat_extranos': mat_extranos_status,
+            'estado': estado_conforme
+        })
+        
     return {
         '% Podrida Broken N': round_half_up(sum(podrida) / len(podrida), 2) if podrida else None,
         'Chias Broken': round_half_up(sum(chias) / len(chias), 2) if chias else None,
         'Punto Cafe': round_half_up(sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else None,
         'Mat. Extranos': 'AUSENTE',
+        '__samples_detail__': samples_detail
     }
 
 
@@ -1137,6 +1177,7 @@ def summarize_code(code):
         if code == 'RC.CC.05':
             rows.append(['__tab_name__', tab['name']])
         summary = parser(rows)
+        summary['__tab_name__'] = tab['name']
         buckets[bucket].append(summary)
         samples[bucket] += 1
 
@@ -1145,7 +1186,7 @@ def summarize_code(code):
         merged = {}
         all_keys = set()
         for item in values:
-            all_keys.update(item.keys())
+            all_keys.update(k for k in item.keys() if not k.startswith('__'))
         for key in sorted(all_keys):
             payload_items = [item[key] for item in values if isinstance(item.get(key), dict) and 'valor' in item.get(key, {})]
             if payload_items:
@@ -1181,10 +1222,22 @@ def summarize_code(code):
                     'valor': non_null[-1] if non_null else None,
                 }
 
+        # Extract flat list of detailed samples for RC.CC.11
+        samples_detail = []
+        if code == 'RC.CC.11':
+            for index, val_dict in enumerate(values, start=1):
+                tab_name = val_dict.get('__tab_name__', f'Planilla {index}')
+                for sd in val_dict.get('__samples_detail__', []):
+                    sd_copy = dict(sd)
+                    sd_copy['planilla'] = tab_name
+                    samples_detail.append(sd_copy)
+                    
         output[bucket] = {
             'muestras': samples[bucket],
             'controles': merged,
         }
+        if code == 'RC.CC.11':
+            output[bucket]['samples_detail'] = samples_detail
     return output
 
 

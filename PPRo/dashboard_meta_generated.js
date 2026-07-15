@@ -2,9 +2,9 @@ window.DASHBOARD_META_GENERATED = {
   "latestRecords": [
     {
       "codigo": "RC.CC.01",
-      "ultimaFecha": "03-12-2026",
-      "ultimaHoja": "DA 02 - CV",
-      "timestamp": "2026-12-03"
+      "ultimaFecha": "05-12-2026",
+      "ultimaHoja": "DA 05 - CV",
+      "timestamp": "2026-12-05"
     },
     {
       "codigo": "RC.CC.08",
@@ -14,27 +14,45 @@ window.DASHBOARD_META_GENERATED = {
     },
     {
       "codigo": "RC.CC.02",
+      "ultimaFecha": "14-07-2026",
+      "ultimaHoja": "PLL 119",
+      "timestamp": "2026-07-14"
+    },
+    {
+      "codigo": "RC.CC.06",
+      "ultimaFecha": "09-07-2026",
+      "ultimaHoja": "DA 05-CV",
+      "timestamp": "2026-07-09"
+    },
+    {
+      "codigo": "RC.CC.13",
+      "ultimaFecha": "08-07-2026",
+      "ultimaHoja": "DA 05-CV PLLA 113",
+      "timestamp": "2026-07-08"
+    },
+    {
+      "codigo": "RC.CC.17",
       "ultimaFecha": "04-07-2026",
-      "ultimaHoja": "PLL 112",
+      "ultimaHoja": "DA 05-CV",
       "timestamp": "2026-07-04"
+    },
+    {
+      "codigo": "RC.CC.14",
+      "ultimaFecha": "01-07-2026",
+      "ultimaHoja": "AA 03-26",
+      "timestamp": "2026-07-01"
+    },
+    {
+      "codigo": "RC.CC.05",
+      "ultimaFecha": "27-06-2026",
+      "ultimaHoja": "PLL 106",
+      "timestamp": "2026-06-27"
     },
     {
       "codigo": "RC.CC.07",
       "ultimaFecha": "27-06-2026",
       "ultimaHoja": "DA 04-CV",
       "timestamp": "2026-06-27"
-    },
-    {
-      "codigo": "RC.CC.06",
-      "ultimaFecha": "25-06-2026",
-      "ultimaHoja": "DA 04-CV",
-      "timestamp": "2026-06-25"
-    },
-    {
-      "codigo": "RC.CC.17",
-      "ultimaFecha": "24-06-2026",
-      "ultimaHoja": "DA 04-CV",
-      "timestamp": "2026-06-24"
     },
     {
       "codigo": "RC.CC.11",
@@ -49,16 +67,10 @@ window.DASHBOARD_META_GENERATED = {
       "timestamp": "2026-06-02"
     },
     {
-      "codigo": "RC.CC.13",
-      "ultimaFecha": "21-05-2026",
-      "ultimaHoja": "BSI 05-26 PLLA 82",
-      "timestamp": "2026-05-21"
-    },
-    {
-      "codigo": "RC.CC.05",
-      "ultimaFecha": "14-05-2026",
-      "ultimaHoja": "PLL 76",
-      "timestamp": "2026-05-14"
+      "codigo": "RC.CC.1.1",
+      "ultimaFecha": "25-04-2026",
+      "ultimaHoja": "DA 05-CV",
+      "timestamp": "2026-04-25"
     },
     {
       "codigo": "RC.CC.10",
@@ -71,18 +83,6 @@ window.DASHBOARD_META_GENERATED = {
       "ultimaFecha": "24-04-2026",
       "ultimaHoja": "RG 04-CV",
       "timestamp": "2026-04-24"
-    },
-    {
-      "codigo": "RC.CC.14",
-      "ultimaFecha": "17-04-2026",
-      "ultimaHoja": "RG 05-CV",
-      "timestamp": "2026-04-17"
-    },
-    {
-      "codigo": "RC.CC.1.1",
-      "ultimaFecha": "10-04-2026",
-      "ultimaHoja": "BSI 05-26",
-      "timestamp": "2026-04-10"
     },
     {
       "codigo": "Datos_Consolidados_PPRo",
@@ -141,13 +141,13 @@ window.DASHBOARD_META_GENERATED = {
     {
       "tab": "AA 03-26",
       "present": [
+        "RC.CC.1.1",
+        "RC.CC.02",
         "RC.CC.13",
         "RC.CC.14"
       ],
       "missing": [
         "RC.CC.01",
-        "RC.CC.1.1",
-        "RC.CC.02",
         "RC.CC.04",
         "RC.CC.05",
         "RC.CC.06",
@@ -237,18 +237,18 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.1.1",
         "RC.CC.02",
         "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.05",
         "RC.CC.09",
         "RC.CC.10",
-        "RC.CC.11",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -256,22 +256,22 @@ window.DASHBOARD_META_GENERATED = {
     {
       "tab": "BSI 05-26",
       "present": [
+        "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.01",
         "RC.CC.02",
-        "RC.CC.05",
         "RC.CC.09",
         "RC.CC.10",
-        "RC.CC.11",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -325,22 +325,22 @@ window.DASHBOARD_META_GENERATED = {
     {
       "tab": "DA 03-CV",
       "present": [
+        "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
+        "RC.CC.04",
         "RC.CC.06",
         "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.13",
+        "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.01",
-        "RC.CC.04",
         "RC.CC.05",
-        "RC.CC.08",
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.11",
-        "RC.CC.13",
-        "RC.CC.14",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -348,22 +348,22 @@ window.DASHBOARD_META_GENERATED = {
     {
       "tab": "DA 04-CV",
       "present": [
+        "RC.CC.01",
+        "RC.CC.1.1",
         "RC.CC.02",
         "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.13",
+        "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.01",
-        "RC.CC.1.1",
-        "RC.CC.05",
-        "RC.CC.08",
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.11",
-        "RC.CC.13",
-        "RC.CC.14",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -371,22 +371,22 @@ window.DASHBOARD_META_GENERATED = {
     {
       "tab": "DA 05-CV",
       "present": [
-        "RC.CC.07"
-      ],
-      "missing": [
         "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17"
+      ],
+      "missing": [
         "RC.CC.04",
         "RC.CC.05",
-        "RC.CC.06",
         "RC.CC.08",
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.11",
-        "RC.CC.13",
-        "RC.CC.14",
-        "RC.CC.17",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -417,13 +417,13 @@ window.DASHBOARD_META_GENERATED = {
     {
       "tab": "FV 02-CV",
       "present": [
-        "RC.CC.04"
+        "RC.CC.04",
+        "RC.CC.05"
       ],
       "missing": [
         "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
-        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
@@ -601,22 +601,22 @@ window.DASHBOARD_META_GENERATED = {
     {
       "tab": "RG 05-CV",
       "present": [
+        "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
         "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.01",
-        "RC.CC.05",
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.11",
-        "RC.CC.13",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
