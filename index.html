@@ -17566,15 +17566,13 @@ function renderTendenciasRCCC() {
       </div>
       ` : currentRCCC === "RC.CC.11" ? `
       <div style="display: flex; flex-direction: column; gap: 24px; width: 100%;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; width: 100%;">
-          <div style="position:relative; height:320px;">
-            <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 1: Tendencia de Defectos Individuales (Promedio por Lote)</h4>
-            <canvas id="chartGeneralRCCC_CC11_Defectos"></canvas>
-          </div>
-          <div style="position:relative; height:320px;">
-            <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 2: Daños Serios Totales (Suma vs Límite Máx. 4%)</h4>
-            <canvas id="chartGeneralRCCC_CC11_Suma"></canvas>
-          </div>
+        <div style="position:relative; width:100%; height:320px;">
+          <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 1: Tendencia de Defectos Individuales (Promedio por Lote)</h4>
+          <canvas id="chartGeneralRCCC_CC11_Defectos"></canvas>
+        </div>
+        <div style="position:relative; width:100%; height:320px;">
+          <h4 style="font-size:11px; font-weight:700; margin:0 0 6px 0; color:var(--accent2);">Gráfico 2: Daños Serios Totales (Suma vs Límite Máx. 4%)</h4>
+          <canvas id="chartGeneralRCCC_CC11_Suma"></canvas>
         </div>
         <div id="pprop07_compliance_panel" style="width: 100%;"></div>
       </div>
@@ -18534,7 +18532,7 @@ function renderCC17Panel() {
 
 
 function drawGeneralRCCCChart(code) {
-    if (code === "RC.CC.11") {
+  if (code === "RC.CC.11") {
     const cv1 = document.getElementById('chartGeneralRCCC_CC11_Defectos');
     const cv2 = document.getElementById('chartGeneralRCCC_CC11_Suma');
     if (!cv1 || !cv2 || !window.Chart) return;
@@ -18585,6 +18583,41 @@ function drawGeneralRCCCChart(code) {
     const cascarillaVals = lotAverages.map(d => d.cascarilla);
     const seriousVals = lotAverages.map(d => d.serious);
 
+    // Shared datalabels plugin to draw "%" above points
+    const datalabelsPlugin = {
+      id: 'datalabels_plugin',
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea: { right } } = chart;
+        ctx.save();
+        chart.data.datasets.forEach((dataset, datasetIndex) => {
+          const metaDataset = chart.getDatasetMeta(datasetIndex);
+          if (dataset.isLimitLine) {
+            const lastEl = metaDataset.data[metaDataset.data.length - 1];
+            if (lastEl) {
+              const { y } = lastEl.tooltipPosition();
+              ctx.fillStyle = dataset.borderColor;
+              ctx.font = 'bold 9px var(--sans)';
+              ctx.textAlign = 'right';
+              ctx.textBaseline = 'bottom';
+              ctx.fillText(`${dataset.limitType}: ${dataset.limitVal}%`, right - 5, y - 4);
+            }
+            return;
+          }
+          ctx.fillStyle = dataset.borderColor || '#374151';
+          ctx.font = 'bold 9.5px var(--mono)';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          metaDataset.data.forEach((element, index) => {
+            const val = dataset.data[index];
+            if (val !== null && val !== undefined) {
+              ctx.fillText(val.toFixed(2) + '%', element.x, element.y - 5);
+            }
+          });
+        });
+        ctx.restore();
+      }
+    };
+
     // 1. Chart 1: Defectos Individuales
     charts.chartGeneralRCCC_CC11_Defectos = new Chart(cv1, {
       type: 'line',
@@ -18633,14 +18666,32 @@ function drawGeneralRCCCChart(code) {
           }
         ]
       },
+      plugins: [datalabelsPlugin],
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } }
+          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const label = context.dataset.label || '';
+                const cleanLabel = label.split('(')[0].trim();
+                return `${cleanLabel}: ${context.parsed.y.toFixed(2)}%`;
+              }
+            }
+          }
         },
         scales: {
-          y: { min: 0.0, max: 2.5, ticks: { font: { family: 'var(--mono)', size: 9 }, color: 'var(--ink-500)' } },
+          y: { 
+            min: 0.0, 
+            max: 2.5, 
+            ticks: { 
+              font: { family: 'var(--mono)', size: 9 }, 
+              color: 'var(--ink-500)',
+              callback: function(value) { return value.toFixed(1) + '%'; }
+            } 
+          },
           x: { ticks: { font: { family: 'var(--sans)', size: 9, weight: '600' }, color: 'var(--ink-700)' } }
         }
       }
@@ -18669,18 +18720,39 @@ function drawGeneralRCCCChart(code) {
             borderWidth: 2, 
             borderDash: [6, 4], 
             fill: false, 
-            pointRadius: 0 
+            pointRadius: 0,
+            isLimitLine: true,
+            limitType: 'Límite',
+            limitVal: 4.0
           }
         ]
       },
+      plugins: [datalabelsPlugin],
       options: {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } }
+          legend: { labels: { color: getColors().ink3, font: { family: 'JetBrains Mono', size: 9 }, boxWidth: 10 } },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const label = context.dataset.label || '';
+                const cleanLabel = label.split('(')[0].trim();
+                return `${cleanLabel}: ${context.parsed.y.toFixed(2)}%`;
+              }
+            }
+          }
         },
         scales: {
-          y: { min: 0.0, max: 6.0, ticks: { font: { family: 'var(--mono)', size: 9 }, color: 'var(--ink-500)' } },
+          y: { 
+            min: 0.0, 
+            max: 6.0, 
+            ticks: { 
+              font: { family: 'var(--mono)', size: 9 }, 
+              color: 'var(--ink-500)',
+              callback: function(value) { return value.toFixed(1) + '%'; }
+            } 
+          },
           x: { ticks: { font: { family: 'var(--sans)', size: 9, weight: '600' }, color: 'var(--ink-700)' } }
         }
       }
@@ -18773,19 +18845,6 @@ function drawGeneralRCCCChart(code) {
     }
 
     return;
-  }
-
-  if (code === "RC.CC.07") {
-    renderCC07Panel();
-    return;
-  }
-
-  if (code === "RC.CC.08") {
-
-    renderCC08Panel();
-
-    return;
-
   }
 
   if (code === "RC.CC.17") {
@@ -21829,4 +21888,3 @@ if(document.readyState==='loading'){
 </body>
 
 </html>
-
