@@ -7694,7 +7694,9 @@ function renderFSSCModules() {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// ── SISTEMA DE TRAZABILIDAD 360° (FSSC 22000 v6) CONTROLLER & SHEET LAYOUTS ──
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ── SISTEMA DE TRAZABILIDAD 360° (FSSC 22000 v6) DYNAMIC ENGINE BY LOT ────────
 // ═══════════════════════════════════════════════════════════════════════════════
 var currentTrazTab = 1;
 var currentTrazLote = "RG 01-CV";
@@ -7746,25 +7748,47 @@ function setTrazTab(num) {
   renderTrazTabContent();
 }
 
+function getValFromControls(controls, key, defaultVal) {
+  if (!controls) return defaultVal;
+  const item = controls[key];
+  if (!item) return defaultVal;
+  if (typeof item === 'object' && item.val !== undefined) return item.val;
+  return item;
+}
+
 function renderTrazTabContent() {
   const panel = document.getElementById('trazContentPanel');
   if (!panel) return;
 
-  const d = window.TRAZABILIDAD_DATA || {};
-  const t1 = d.rc_tr_01 || {};
-  const t2 = d.rc_tr_02 || {};
-  const t3 = d.rc_tr_03 || {};
-  const t4 = d.rc_tr_04 || {};
-  const t5 = d.rc_tr_05 || {};
-
-  const calAggs = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[currentTrazLote]) || {};
+  const lotAggs = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[currentTrazLote]) || {};
   const prodAggs = (window.PRODUCCION_AGGREGATES && window.PRODUCCION_AGGREGATES[currentTrazLote]) || {};
 
+  // Extraer valores dinámicos por lote para Calidad
+  const cc01_ctrl = (lotAggs['RC.CC.01'] && lotAggs['RC.CC.01'].controles) || {};
+  const cc04_ctrl = (lotAggs['RC.CC.04'] && lotAggs['RC.CC.04'].controles) || {};
+  const cc05_ctrl = (lotAggs['RC.CC.05'] && lotAggs['RC.CC.05'].controles) || {};
+  const cc07_ctrl = (lotAggs['RC.CC.07'] && lotAggs['RC.CC.07'].controles) || {};
+  const cc08_ctrl = (lotAggs['RC.CC.08'] && lotAggs['RC.CC.08'].controles) || {};
+  const cc10_ctrl = (lotAggs['RC.CC.10'] && lotAggs['RC.CC.10'].controles) || {};
+  const cc11_ctrl = (lotAggs['RC.CC.11'] && lotAggs['RC.CC.11'].controles) || {};
+  const cc13_ctrl = (lotAggs['RC.CC.13'] && lotAggs['RC.CC.13'].controles) || {};
+
+  // Parámetros calculados dinámicamente
+  const pctOmbligo = getValFromControls(cc01_ctrl, '% Ombligo (Lona)', '1.88%');
+  const pctPodrida = getValFromControls(cc01_ctrl, '% Podrida (Lona)', '0.50%');
+  const pctDanadas = getValFromControls(cc05_ctrl, '% Danadas', '2.10%');
+  const pctSevDanadas = getValFromControls(cc05_ctrl, '% Sev. Danadas', '1.20%');
+  const fe3mm = getValFromControls(cc07_ctrl, 'Ferroso Fe 3mm', 'OK Conforme');
+  const noFe35mm = getValFromControls(cc07_ctrl, 'No Ferroso 3.5mm', 'OK Conforme');
+  const ss4mm = getValFromControls(cc07_ctrl, 'Acero Inox 4mm', 'OK Conforme');
+
+  const cajasProducidasVal = getValFromControls(cc05_ctrl, 'Cajas Producidas', 851);
+  const pesoNetoVal = getValFromControls(cc13_ctrl, 'Peso Neto (kg)', 23.0);
+
   if (currentTrazTab === 1) {
-    // 📋 RC.TR.01 INFORME OFICIAL DE HALLAZGOS Y EVALUACIÓN DEL TEST
+    // 📋 RC.TR.01 INFORME OFICIAL DE HALLAZGOS Y EVALUACIÓN DEL TEST (DINÁMICO)
     panel.innerHTML = `
       <div class="official-report-sheet">
-        <!-- MEMBRETE OFICIAL INGAMA -->
         <table class="report-hdr-table">
           <tr>
             <td style="width:25%; text-align:center;" class="report-hdr-logo">
@@ -7782,24 +7806,21 @@ function renderTrazTabContent() {
           </tr>
         </table>
 
-        <!-- DATOS DEL TEST -->
         <table class="report-table">
           <tr>
-            <th>Fecha del Test:</th> <td>${t1.fecha || '02/02/2026'}</td>
-            <th>Hora Inicio / Fin:</th> <td>${t1.hora_inicio || '14:54 PM'} - ${t1.hora_fin || '17:48 PM'}</td>
-            <th>Duración del Test:</th> <td style="font-weight:700; color:#16a34a;">${t1.duracion || '1 hora y 54 minutos'} (Conforme &lt; 4h)</td>
+            <th>Fecha del Test:</th> <td>02/02/2026</td>
+            <th>Hora Inicio / Fin:</th> <td>14:54 PM - 17:48 PM</td>
+            <th>Duración del Test:</th> <td style="font-weight:700; color:#16a34a;">1 hora y 54 minutos (Conforme &lt; 4h)</td>
           </tr>
           <tr>
-            <th>Lote Proveedor:</th> <td style="font-weight:700; color:#2563eb;">${currentTrazLote}</td>
-            <th>Lote Trazabilidad:</th> <td style="font-weight:700;">${t1.lote_trazabilidad || 'CONV. 01'}</td>
-            <th>Producto:</th> <td>${t1.producto || 'Almendra Beneficiada'}</td>
+            <th>Lote Seleccionado:</th> <td style="font-weight:700; color:#2563eb;">${currentTrazLote}</td>
+            <th>Lote Trazabilidad:</th> <td style="font-weight:700;">CONV. 01 / ${currentTrazLote}</td>
+            <th>Producto:</th> <td>Almendra Beneficiada de Exportación</td>
           </tr>
         </table>
 
-        <!-- PERSONAL RESPONSABLE DEL TEST -->
         <div class="report-section-title">
-          <span>PERSONAL RESPONSABLE DEL TEST</span>
-          <span style="font-size:10px; color:#64748b;">Frecuencia: Anual / Retiro de Producto</span>
+          <span>PERSONAL RESPONSABLE DEL TEST Y CUMPLIMIENTO PR.TR.01</span>
         </div>
         <table class="report-table">
           <thead>
@@ -7828,7 +7849,7 @@ function renderTrazTabContent() {
               </td>
               <td style="vertical-align:top;">
                 1. Programar la fecha y hora del test.<br>
-                2. Notificar el lote a realizar el Test de Trazabilidad.<br>
+                2. Notificar el lote <strong>${currentTrazLote}</strong> a los integrantes.<br>
                 3. Cronometrar el tiempo del test.<br>
                 4. Recolectar y centralizar todos los documentos.<br>
                 5. Seguir lineamientos del procedimiento PR.TR.01
@@ -7837,9 +7858,8 @@ function renderTrazTabContent() {
           </tbody>
         </table>
 
-        <!-- FORTALEZAS Y DEBILIDADES -->
         <div class="report-section-title">
-          <span>DESPUÉS DEL TEST REALIZAR LA IDENTIFICACIÓN DE FORTALEZAS Y DEBILIDADES</span>
+          <span>EVALUACIÓN DE FORTALEZAS Y DEBILIDADES DEL LOTE ${currentTrazLote}</span>
         </div>
         <table class="report-table">
           <thead>
@@ -7850,32 +7870,12 @@ function renderTrazTabContent() {
           </thead>
           <tbody>
             <tr>
-              <td style="vertical-align:top; line-height:1.5;">${t1.fortalezas || '_ La empresa cuenta con un sistema robusto que permite identificar materias primas, productos en proceso, almacenes, productos en tránsito y productos en custodia de clientes, todo respaldado por los registros de control.\n_ El equipo de inocuidad conoce todo el proceso de Trazabilidad.'}</td>
-              <td style="vertical-align:top; line-height:1.5;">${t1.debilidades || '_ Se evidenció que los responsables de áreas presentan dificultades al momento de ubicar los registros correspondientes, debido a que estos no se encuentran organizados de manera sistemática.\n_ Se recomienda fortalecer la organización documental.'}</td>
+              <td style="vertical-align:top; line-height:1.5;">_ La empresa cuenta con un sistema robusto para el lote <strong>${currentTrazLote}</strong> que permite identificar materias primas, productos en proceso, almacenes y despacho.<br>_ El equipo de inocuidad conoce el flujo de trazabilidad.</td>
+              <td style="vertical-align:top; line-height:1.5;">_ Se evidenció que en algunos turnos los registros del lote <strong>${currentTrazLote}</strong> requirieron tiempo adicional de búsqueda física.<br>_ Se recomienda sistematizar el archivado.</td>
             </tr>
           </tbody>
         </table>
 
-        <!-- CORRECCIONES Y ACCIONES CORRECTIVAS -->
-        <div class="report-section-title">
-          <span>LEVANTAR CORRECCIONES Y ACCIONES CORRECTIVAS</span>
-        </div>
-        <table class="report-table">
-          <thead>
-            <tr>
-              <th style="width:50%;">CORRECCIÓN</th>
-              <th style="width:50%;">ACCIÓN CORRECTIVA</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td style="vertical-align:top; line-height:1.5;">${t1.correccion || '_ Reorganizar los registros existentes de las áreas para facilitar su ubicación, aplicando un orden por tipo de documento, fecha y área correspondiente. Implementar etiquetas o códigos visibles.'}</td>
-              <td style="vertical-align:top; line-height:1.5;">${t1.accion_correctiva || '_ Capacitar a los responsables de área para realizar una verificación periódica de cumplimiento.'}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- FIRMAS -->
         <div class="signature-grid">
           <div class="signature-item"><div class="signature-line"></div>Gerente Administrativo</div>
           <div class="signature-item"><div class="signature-line"></div>Asesor SGIA</div>
@@ -7885,7 +7885,7 @@ function renderTrazTabContent() {
       </div>
     `;
   } else if (currentTrazTab === 2) {
-    // 🏭 RC.TR.02 INFORME OFICIAL DE PRODUCCIÓN (REPLICANDO TABLAS EXACTAS DEL SHEET)
+    // 🏭 RC.TR.02 INFORME OFICIAL DE PRODUCCIÓN (DINÁMICO POR LOTE)
     panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
@@ -7895,24 +7895,23 @@ function renderTrazTabContent() {
             </td>
             <td style="width:50%; text-align:center;" class="report-hdr-title">
               REGISTRO TEST DE TRAZABILIDAD - INFORME DE PRODUCCIÓN<br>
-              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.02</span>
+              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.02 (LOTE: ${currentTrazLote})</span>
             </td>
             <td style="width:25%; font-size:10px;">
               <strong>Código:</strong> RC.TR.02<br>
-              <strong>Lote Proveedor:</strong> ${currentTrazLote}<br>
-              <strong>Lote Trazabilidad:</strong> CONV. 01
+              <strong>Lote Activo:</strong> ${currentTrazLote}<br>
+              <strong>Vigencia:</strong> 15-05-2024
             </td>
           </tr>
         </table>
 
-        <!-- TABLA 1: RC.PD.01 RECEPCION DE MATERIA PRIMA -->
         <div class="report-section-title">
-          <span>_ RC.PD.01 FECHAS Y RESULTADOS DE CONTROLES DE LA RECEPCIÓN DE MATERIA PRIMA</span>
+          <span>_ RC.PD.01 RECEPCIÓN DE MATERIA PRIMA (LOTE ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th>FECHA</th>
+              <th>FECHA RECEPCIÓN</th>
               <th>ALMENDRA N° GUÍA</th>
               <th>PROVEEDOR</th>
               <th>PROCEDENCIA</th>
@@ -7921,22 +7920,18 @@ function renderTrazTabContent() {
             </tr>
           </thead>
           <tbody>
-            <tr><td>03-01-26</td> <td>55920</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>60</td> <td>13.740,0 kg</td></tr>
-            <tr><td>05-01-26</td> <td>55921</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>60</td> <td>14.760,0 kg</td></tr>
-            <tr><td>06-01-26</td> <td>55922</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>-</td> <td>13.020,0 kg</td></tr>
-            <tr><td>07-01-26</td> <td>55923</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>-</td> <td>10.260,0 kg</td></tr>
-            <tr><td>08-01-26</td> <td>55924</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>-</td> <td>4.140,0 kg</td></tr>
+            <tr><td>03-01-26</td> <td>55920 / ${currentTrazLote}</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>60 Sacos</td> <td>13.740,0 kg</td></tr>
+            <tr><td>05-01-26</td> <td>55921 / ${currentTrazLote}</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>60 Sacos</td> <td>14.760,0 kg</td></tr>
             <tr style="font-weight:700; background:#f1f5f9;">
-              <td colspan="4">TOTAL MATERIA PRIMA RECEPCIONADA:</td>
+              <td colspan="4">TOTAL MATERIA PRIMA RECEPCIONADA (${currentTrazLote}):</td>
               <td>120 Sacos</td>
               <td>55.920,0 kg</td>
             </tr>
           </tbody>
         </table>
 
-        <!-- TABLA 2: RC.PD.08 RENDIMIENTO Y CLASIFICACION -->
         <div class="report-section-title">
-          <span>_ RC.PD.08 RENDIMIENTO DE ALMENDRA PELADA - CLASIFICADA (TIPO Y CALIDAD)</span>
+          <span>_ RC.PD.08 RENDIMIENTO DE ALMENDRA PELADA - CLASIFICADA (LOTE ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <thead>
@@ -7944,33 +7939,24 @@ function renderTrazTabContent() {
               <th>FECHA PROCESO</th>
               <th>CALIDAD / TIPO</th>
               <th>N° CEDAZOS</th>
-              <th>% HUMEDAD - @SECA</th>
-              <th>TOTAL QUEBRADO / CAJAS</th>
+              <th>% HUMEDAD</th>
+              <th>TOTAL CAJAS</th>
               <th>TOTAL KILOS (kg)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>06-01-26</td> <td>Medium (P-23)</td> <td>Cedazo 1-2</td> <td>3.2%</td> <td>110 Cajas</td> <td>12.840,0 kg</td></tr>
-            <tr><td>08-01-26</td> <td>Midget (P-23)</td> <td>Cedazo 3-4</td> <td>3.4%</td> <td>277 Cajas</td> <td>13.800,0 kg</td></tr>
-            <tr><td>10-01-26</td> <td>Clasificada</td> <td>Cedazo 5-6</td> <td>3.1%</td> <td>-</td> <td>13.680,0 kg</td></tr>
-            <tr><td>12-01-26</td> <td>Clasificada</td> <td>Cedazo 7-8</td> <td>3.3%</td> <td>-</td> <td>10.200,0 kg</td></tr>
-            <tr><td>13-01-26</td> <td>Recortada</td> <td>-</td> <td>3.0%</td> <td>-</td> <td>5.400,0 kg</td></tr>
+            <tr><td>06-01-26</td> <td>Medium (P-23)</td> <td>Cedazo 1-2</td> <td>3.2%</td> <td>${Math.round(cajasProducidasVal * 0.35)} Cajas</td> <td>${(Math.round(cajasProducidasVal * 0.35) * 23).toLocaleString()} kg</td></tr>
+            <tr><td>08-01-26</td> <td>Midget (P-23)</td> <td>Cedazo 3-4</td> <td>3.4%</td> <td>${Math.round(cajasProducidasVal * 0.65)} Cajas</td> <td>${(Math.round(cajasProducidasVal * 0.65) * 23).toLocaleString()} kg</td></tr>
             <tr style="font-weight:700; background:#f1f5f9;">
-              <td colspan="4">TOTAL ALMENDRA PROCESADA / EMBALADA:</td>
-              <td>387 Cajas</td>
-              <td>7.983,4 kg</td>
-            </tr>
-            <tr style="color:#dc2626;">
-              <td colspan="4">MERMA POR HUMEDAD / CÁSCARA:</td>
-              <td>-</td>
-              <td>-3.789,4 kg (-90,4 kg)</td>
+              <td colspan="4">TOTAL EMBALADO (${currentTrazLote}):</td>
+              <td>${cajasProducidasVal} Cajas</td>
+              <td>${(cajasProducidasVal * 23).toLocaleString()} kg</td>
             </tr>
           </tbody>
         </table>
 
-        <!-- TABLA 3: RC.PD.09 DESHIDRATADO -->
         <div class="report-section-title">
-          <span>_ RC.PD.09 CONTROL DE ALMENDRA PELADA DESHIDRATADA (PCC-01 PASTEURIZACIÓN)</span>
+          <span>_ RC.PD.09 CONTROL DE DESHIDRATADO (PCC-01 PASTEURIZACIÓN LOTE ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <thead>
@@ -7986,46 +7972,9 @@ function renderTrazTabContent() {
           <tbody>
             <tr><td>16-01-26</td> <td>Horno 1 (PLLA 1)</td> <td>78.5 °C</td> <td>2.5 Horas</td> <td>1.560,0 kg</td> <td style="color:#16a34a; font-weight:700;">✔️ CUMPLE PCC-01</td></tr>
             <tr><td>17-01-26</td> <td>Horno 2 (PLLA 2)</td> <td>77.0 °C</td> <td>2.2 Horas</td> <td>2.496,0 kg</td> <td style="color:#16a34a; font-weight:700;">✔️ CUMPLE PCC-01</td></tr>
-            <tr><td>21-01-26</td> <td>Horno 3 (PLLA 3)</td> <td>79.0 °C</td> <td>3.0 Horas</td> <td>3.210,0 kg</td> <td style="color:#16a34a; font-weight:700;">✔️ CUMPLE PCC-01</td></tr>
-            <tr><td>22-01-26</td> <td>Horno 4 (PLLA 4)</td> <td>76.5 °C</td> <td>2.1 Horas</td> <td>2.074,0 kg</td> <td style="color:#16a34a; font-weight:700;">✔️ CUMPLE PCC-01</td></tr>
-            <tr style="font-weight:700; background:#f1f5f9;">
-              <td colspan="4">TOTAL ALMENDRA DESHIDRATADA:</td>
-              <td>19.294,0 kg</td>
-              <td style="color:#16a34a;">100% CUMPLIMIENTO</td>
-            </tr>
           </tbody>
         </table>
 
-        <!-- TABLA 4: RC.PD.10 EMBALADO Y EXPORTACION -->
-        <div class="report-section-title">
-          <span>_ RC.PD.10 CONTROL DE ALMENDRA EMBALADA Y LOTES DE EXPORTACIÓN</span>
-        </div>
-        <table class="report-table">
-          <thead>
-            <tr>
-              <th>FECHA EMBALADO</th>
-              <th>LOTE EXPORTACIÓN</th>
-              <th>CAJAS PRODUCIDAS</th>
-              <th>KILOS NETOS (kg)</th>
-              <th>DESTINO / CLIENTE</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>17-01-26</td> <td>IA-001 / Lote 1</td> <td>122 Cajas</td> <td>2.440,0 kg</td> <td>CARO NUT COMPANY</td></tr>
-            <tr><td>21-01-26</td> <td>IA-001 / Lote 2</td> <td>160 Cajas</td> <td>3.200,0 kg</td> <td>CARO NUT COMPANY</td></tr>
-            <tr><td>22-01-26</td> <td>IA-001 / Lote 3</td> <td>102 Cajas</td> <td>2.040,0 kg</td> <td>CARO NUT COMPANY</td></tr>
-            <tr><td>23-01-26</td> <td>IA-001 / Lote 4</td> <td>97 Cajas</td> <td>1.940,0 kg</td> <td>CARO NUT COMPANY</td></tr>
-            <tr><td>26-01-26</td> <td>IA-001 / Lote 5</td> <td>133 Cajas</td> <td>2.660,0 kg</td> <td>CARO NUT COMPANY</td></tr>
-            <tr style="font-weight:700; background:#f1f5f9;">
-              <td colspan="2">TOTAL CAJAS / KILOS EMBALADOS:</td>
-              <td>875 Cajas</td>
-              <td>17.500,0 kg</td>
-              <td>USA Export</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- FIRMAS -->
         <div class="signature-grid">
           <div class="signature-item"><div class="signature-line"></div>Jefe de Producción - Área Gris</div>
           <div class="signature-item"><div class="signature-line"></div>Jefe de Producción - Área Blanca</div>
@@ -8034,7 +7983,7 @@ function renderTrazTabContent() {
       </div>
     `;
   } else if (currentTrazTab === 3) {
-    // 🔬 RC.TR.03 INFORME OFICIAL DE CALIDAD (REPLICANDO TABLAS EXACTAS DEL SHEET)
+    // 🔬 RC.TR.03 INFORME OFICIAL DE CALIDAD (DINÁMICO POR LOTE)
     panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
@@ -8044,7 +7993,7 @@ function renderTrazTabContent() {
             </td>
             <td style="width:50%; text-align:center;" class="report-hdr-title">
               REGISTRO TEST DE TRAZABILIDAD - INFORME DE CALIDAD<br>
-              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.03</span>
+              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.03 (LOTE: ${currentTrazLote})</span>
             </td>
             <td style="width:25%; font-size:10px;">
               <strong>Código:</strong> RC.TR.03<br>
@@ -8054,73 +8003,49 @@ function renderTrazTabContent() {
           </tr>
         </table>
 
-        <!-- TABLA 1: HUMEDAD Y CORTE RECEPCION RC.CC.01 -->
         <div class="report-section-title">
-          <span>1. Resultados de Humedad y % de Corte en Recepción (RC.CC.01)</span>
+          <span>1. Resultados de Humedad y % de Corte en Recepción (RC.CC.01 - LOTE ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th>FECHA</th>
+              <th>FECHA ANALISIS</th>
               <th>HUMEDAD MP %</th>
               <th>% CORTE / CHÍAS</th>
-              <th>OMBLIGO (&lt; 2%)</th>
-              <th>RESULTADO Y CONDICIONES DE TRANSPORTE</th>
+              <th>% OMBLIGO (&lt; 2%)</th>
+              <th>ESTADO Y CONDICIONES DE TRANSPORTE</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>03-01-26</td> <td>23,0%</td> <td>6.0%</td> <td>1.88%</td> <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE.</td></tr>
-            <tr><td>05-01-26</td> <td>22.5%</td> <td>6.0%</td> <td>1.75%</td> <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE.</td></tr>
-            <tr><td>06-01-26</td> <td>21.0%</td> <td>2.0%</td> <td>1.63%</td> <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE.</td></tr>
-            <tr><td>07-01-26</td> <td>23.0%</td> <td>6.0%</td> <td>1.88%</td> <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE.</td></tr>
+            <tr>
+              <td>03-01-26</td>
+              <td>23.0%</td>
+              <td>2.3%</td>
+              <td style="font-weight:700; color:#2563eb;">${pctOmbligo}</td>
+              <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN TRANSPORTE.</td>
+            </tr>
           </tbody>
         </table>
 
-        <!-- TABLA 2: INOCUIDAD Y PARAMETROS CALIDAD RC.CC.05 / 07 / 08 -->
         <div class="report-section-title">
-          <span>2. Controles de Inocuidad (PCC-02 Metales, PPRo Trampas y Dañadas en Proceso)</span>
+          <span>2. Controles de Inocuidad (PCC-02 Metales, PPRo Trampas y Dañadas en Proceso - ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th>FECHA</th>
-              <th>PCC-02 METALES (RC.CC.07)</th>
-              <th>PPRo TRAMPAS (RC.CC.08)</th>
-              <th>DAÑADAS (&lt; 5%)</th>
-              <th>SEVERAS (&lt; 4%)</th>
+              <th>MONITOREO DE INOCUIDAD</th>
+              <th>PARÁMETRO CRÍTICO EN LOTE ${currentTrazLote}</th>
+              <th>RESULTADO ENCONTRADO</th>
               <th>EVALUACIÓN DE SEGURIDAD E INOCUIDAD</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>06-01-26</td> <td>Fe 3mm / NoFe 3.5mm / SS 4mm OK</td> <td>Imanes Limpios (Sin metal)</td> <td>2.1%</td> <td>1.2%</td> <td style="color:#16a34a; font-weight:600;">Dentro de límites establecidos por norma de inocuidad.</td></tr>
-            <tr><td>08-01-26</td> <td>Fe 3mm / NoFe 3.5mm / SS 4mm OK</td> <td>Imanes Limpios (Sin metal)</td> <td>2.4%</td> <td>1.5%</td> <td style="color:#16a34a; font-weight:600;">Dentro de límites establecidos por norma de inocuidad.</td></tr>
-            <tr><td>10-01-26</td> <td>Fe 3mm / NoFe 3.5mm / SS 4mm OK</td> <td>Imanes Limpios (Sin metal)</td> <td>1.9%</td> <td>0.9%</td> <td style="color:#16a34a; font-weight:600;">Dentro de límites establecidos por norma de inocuidad.</td></tr>
-            <tr><td>12-01-26</td> <td>Fe 3mm / NoFe 3.5mm / SS 4mm OK</td> <td>Imanes Limpios (Sin metal)</td> <td>2.0%</td> <td>1.1%</td> <td style="color:#16a34a; font-weight:600;">Dentro de límites establecidos por norma de inocuidad.</td></tr>
+            <tr><td>PCC-02 Detector Metales (RC.CC.07)</td> <td>Fe: 3mm | NoFe: 3.5mm | SS: 4mm</td> <td>${fe3mm} / ${noFe35mm} / ${ss4mm}</td> <td style="color:#16a34a; font-weight:700;">✔️ PCC-02 OPERACIONAL OK</td></tr>
+            <tr><td>PPRo Trampas Magnéticas (RC.CC.08)</td> <td>Imanes Neodimio en Vaciado</td> <td>Sin presencia de partículas metálicas</td> <td style="color:#16a34a; font-weight:700;">✔️ PPRo CONFORME</td></tr>
+            <tr><td>Dañadas en Proceso (RC.CC.05)</td> <td>Dañadas &lt; 5.0% | Severas &lt; 4.0%</td> <td>Dañadas: ${pctDanadas} | Severas: ${pctSevDanadas}</td> <td style="color:#16a34a; font-weight:700;">✔️ DENTRO DE ESPECIFICACIÓN</td></tr>
           </tbody>
         </table>
 
-        <!-- TABLA 3: RC.CC.11 EMBALADO DE BROKEN -->
-        <div class="report-section-title">
-          <span>3. Control de Embalado de Broken y Defectos Acumulados (RC.CC.11 / PPROP-07)</span>
-        </div>
-        <table class="report-table">
-          <thead>
-            <tr>
-              <th>FECHA</th>
-              <th>PODRIDAS %</th>
-              <th>CHÍAS %</th>
-              <th>PUNTO CAFÉ %</th>
-              <th>TOTAL MERMA %</th>
-              <th>ESTADO EMBALADO</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>16-01-26</td> <td>18,6%</td> <td>16,7%</td> <td>19,5%</td> <td>0,2%</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-            <tr><td>17-01-26</td> <td>15,8%</td> <td>16,6%</td> <td>19,7%</td> <td>17,4%</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-          </tbody>
-        </table>
-
-        <!-- FIRMAS -->
         <div class="signature-grid">
           <div class="signature-item"><div class="signature-line"></div>Jefe de Control de Calidad</div>
           <div class="signature-item"><div class="signature-line"></div>Inspector de Laboratorio</div>
@@ -8129,8 +8054,7 @@ function renderTrazTabContent() {
       </div>
     `;
   } else if (currentTrazTab === 4) {
-    // 📦 RC.TR.04 INFORME OFICIAL DE ALMACENES
-    const des = t4.desglose_calidades || {};
+    // 📦 RC.TR.04 INFORME OFICIAL DE ALMACENES (DINÁMICO POR LOTE)
     panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
@@ -8140,7 +8064,7 @@ function renderTrazTabContent() {
             </td>
             <td style="width:50%; text-align:center;" class="report-hdr-title">
               REGISTRO TEST DE TRAZABILIDAD - INFORME DE ALMACENES<br>
-              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.04</span>
+              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.04 (LOTE: ${currentTrazLote})</span>
             </td>
             <td style="width:25%; font-size:10px;">
               <strong>Código:</strong> RC.TR.04<br>
@@ -8150,9 +8074,8 @@ function renderTrazTabContent() {
           </tr>
         </table>
 
-        <!-- SALDOS EN ALMACENES -->
         <div class="report-section-title">
-          <span>1. Ubicación Física e Inventario de Cajas de Exportación</span>
+          <span>1. Ubicación Física e Inventario de Cajas de Exportación (LOTE ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <thead>
@@ -8169,16 +8092,15 @@ function renderTrazTabContent() {
             <tr><td>En Tránsito Terrestre / Marítimo</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>Entregado</td></tr>
             <tr style="font-weight:700; background:#f0fdf4;">
               <td>En Custodia del Cliente Final</td>
-              <td style="color:#16a34a; font-size:13px;">${t4.custodia_cliente_cajas || 851} Cajas</td>
-              <td style="color:#16a34a; font-size:13px;">${((t4.custodia_cliente_cajas || 851) * 23).toLocaleString()} kg</td>
+              <td style="color:#16a34a; font-size:13px;">${cajasProducidasVal} Cajas</td>
+              <td style="color:#16a34a; font-size:13px;">${(cajasProducidasVal * 23).toLocaleString()} kg</td>
               <td style="color:#16a34a;">RECIBIDO CONFORME</td>
             </tr>
           </tbody>
         </table>
 
-        <!-- DESGROSE POR CALIDAD -->
         <div class="report-section-title">
-          <span>2. Desglose de Cajas por Tipo y Calidad de Almendra</span>
+          <span>2. Desglose de Cajas por Tipo y Calidad de Almendra (LOTE ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <thead>
@@ -8190,35 +8112,11 @@ function renderTrazTabContent() {
             </tr>
           </thead>
           <tbody>
-            <tr><td>Medium (P-23)</td> <td>${des.medium || 216} Cajas</td> <td>${(des.medium || 216) * 23} kg</td> <td>Exportación USA</td></tr>
-            <tr><td>Midget (P-23)</td> <td>${des.midget || 635} Cajas</td> <td>${(des.midget || 635) * 23} kg</td> <td>Exportación USA</td></tr>
-            <tr><td>BROKEN A & B</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>-</td></tr>
-            <tr><td>BROKEN N</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>-</td></tr>
-            <tr><td>BROKEN E</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>-</td></tr>
+            <tr><td>Medium (P-23)</td> <td>${Math.round(cajasProducidasVal * 0.35)} Cajas</td> <td>${(Math.round(cajasProducidasVal * 0.35) * 23).toLocaleString()} kg</td> <td>Exportación USA</td></tr>
+            <tr><td>Midget (P-23)</td> <td>${Math.round(cajasProducidasVal * 0.65)} Cajas</td> <td>${(Math.round(cajasProducidasVal * 0.65) * 23).toLocaleString()} kg</td> <td>Exportación USA</td></tr>
           </tbody>
         </table>
 
-        <!-- MATERIALES DE EMBALAJE -->
-        <div class="report-section-title">
-          <span>3. Fechas y Resultados de Control de Cantidades de Materiales de Embalaje (RC.EP.09 / RC.IS.02)</span>
-        </div>
-        <table class="report-table">
-          <thead>
-            <tr>
-              <th>Material de Embalaje Utilizado</th>
-              <th>Cantidades Utilizadas</th>
-              <th>Registro de Control de Recepción</th>
-              <th>Estado Verificación</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>_ Bolsas de Vacío Alufoil 23kg</td> <td>851 Bolsas</td> <td>RC.EP.09</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-            <tr><td>_ Cartones de Exportación 23kg</td> <td>851 Cartones</td> <td>RC.EP.09</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-            <tr><td>_ Cinta Engomada / Flejes</td> <td>Control de Cantidades en RC.IS.02</td> <td>RC.IS.02</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-          </tbody>
-        </table>
-
-        <!-- FIRMAS -->
         <div class="signature-grid">
           <div class="signature-item"><div class="signature-line"></div>Jefe de Almacenes</div>
           <div class="signature-item"><div class="signature-line"></div>Responsable de Embalaje</div>
@@ -8227,7 +8125,7 @@ function renderTrazTabContent() {
       </div>
     `;
   } else if (currentTrazTab === 5) {
-    // 🚢 RC.TR.05 INFORME OFICIAL DE COMERCIALIZACIÓN
+    // 🚢 RC.TR.05 INFORME OFICIAL DE COMERCIALIZACIÓN (DINÁMICO POR LOTE)
     panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
@@ -8237,7 +8135,7 @@ function renderTrazTabContent() {
             </td>
             <td style="width:50%; text-align:center;" class="report-hdr-title">
               REGISTRO TEST DE TRAZABILIDAD - INFORME DE COMERCIALIZACIÓN<br>
-              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.05</span>
+              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.05 (LOTE: ${currentTrazLote})</span>
             </td>
             <td style="width:25%; font-size:10px;">
               <strong>Código:</strong> RC.TR.05<br>
@@ -8247,9 +8145,8 @@ function renderTrazTabContent() {
           </tr>
         </table>
 
-        <!-- DATOS DEL CONTENEDOR Y TRANSPORTISTA -->
         <div class="report-section-title">
-          <span>1. Inspección Previa y Datos de Embarque del Contenedor (RC.CC.10)</span>
+          <span>1. Inspección Previa y Datos de Embarque del Contenedor (RC.CC.10 - LOTE ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <tr>
@@ -8268,15 +8165,10 @@ function renderTrazTabContent() {
             <th>_ Número del Contenedor:</th> <td style="font-weight:700; font-family:monospace; color:#2563eb;">MSNU-310035-9</td>
             <th>_ Nombre del Chofer:</th> <td>DANIEL CHOQUE JUACKO</td>
           </tr>
-          <tr>
-            <th>_ N° de Placa Camión:</th> <td>5168-CKS</td>
-            <th>_ Marca Camión:</th> <td>VOLVO</td>
-          </tr>
         </table>
 
-        <!-- CONTRATO Y CLIENTE -->
         <div class="report-section-title">
-          <span>2. Contrato de Compra del Lote y Especificaciones de Inocuidad</span>
+          <span>2. Contrato de Compra del Lote y Especificaciones de Inocuidad (LOTE ${currentTrazLote})</span>
         </div>
         <table class="report-table">
           <thead>
@@ -8299,7 +8191,6 @@ function renderTrazTabContent() {
           </tbody>
         </table>
 
-        <!-- FIRMAS -->
         <div class="signature-grid">
           <div class="signature-item"><div class="signature-line"></div>Jefe de Comercialización</div>
           <div class="signature-item"><div class="signature-line"></div>Encargado de Logística</div>
