@@ -7692,7 +7692,9 @@ function renderFSSCModules() {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// ── SISTEMA DE TRAZABILIDAD 360° (FSSC 22000 v6) CONTROLLER & REPORT LAYOUTS ──
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// ── SISTEMA DE TRAZABILIDAD 360° (FSSC 22000 v6) CONTROLLER & SHEET LAYOUTS ──
 // ═══════════════════════════════════════════════════════════════════════════════
 var currentTrazTab = 1;
 var currentTrazLote = "RG 01-CV";
@@ -7785,72 +7787,92 @@ function renderTrazTabContent() {
           <tr>
             <th>Fecha del Test:</th> <td>${t1.fecha || '02/02/2026'}</td>
             <th>Hora Inicio / Fin:</th> <td>${t1.hora_inicio || '14:54 PM'} - ${t1.hora_fin || '17:48 PM'}</td>
-            <th>Duración Total:</th> <td style="font-weight:700; color:#16a34a;">${t1.duracion || '1h 54m'} (Conforme &lt; 4h)</td>
+            <th>Duración del Test:</th> <td style="font-weight:700; color:#16a34a;">${t1.duracion || '1 hora y 54 minutos'} (Conforme &lt; 4h)</td>
           </tr>
           <tr>
             <th>Lote Proveedor:</th> <td style="font-weight:700; color:#2563eb;">${currentTrazLote}</td>
             <th>Lote Trazabilidad:</th> <td style="font-weight:700;">${t1.lote_trazabilidad || 'CONV. 01'}</td>
-            <th>Producto Trazado:</th> <td>${t1.producto || 'Almendra Beneficiada'}</td>
+            <th>Producto:</th> <td>${t1.producto || 'Almendra Beneficiada'}</td>
           </tr>
         </table>
 
         <!-- PERSONAL RESPONSABLE DEL TEST -->
         <div class="report-section-title">
-          <span>1. Personal Responsable del Test de Trazabilidad</span>
+          <span>PERSONAL RESPONSABLE DEL TEST</span>
           <span style="font-size:10px; color:#64748b;">Frecuencia: Anual / Retiro de Producto</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th>Rol / Cargo</th>
-              <th>Área de Responsabilidad</th>
-              <th>Actividad en el Test</th>
-              <th>Estado Verificación</th>
+              <th>Integrantes Equipo Inocuidad</th>
+              <th>Frecuencia del Test</th>
+              <th>Procedimiento (PR.TR.01)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Gerente Administrativo</td> <td>Dirección General</td> <td>Aprobación y Monitoreo del Test</td> <td style="color:#16a34a; font-weight:700;">VERIFICADO</td></tr>
-            <tr><td>Asesor del SGIA</td> <td>Inocuidad y Calidad</td> <td>Cronometraje y Auditoría del Procedimiento</td> <td style="color:#16a34a; font-weight:700;">VERIFICADO</td></tr>
-            <tr><td>Jefe de Calidad</td> <td>Laboratorio / Inocuidad</td> <td>Extracción de Registros RC.CC (Metales, Humedad)</td> <td style="color:#16a34a; font-weight:700;">VERIFICADO</td></tr>
-            <tr><td>Jefe de Producción (Gris)</td> <td>Área Gris / Recepciones</td> <td>Verificación de Guías y Sacos MP (RC.PD.01)</td> <td style="color:#16a34a; font-weight:700;">VERIFICADO</td></tr>
-            <tr><td>Jefe de Producción (Blanca)</td> <td>Área Blanca / Embalado</td> <td>Verificación de Cajas y Lotes PT (RC.PD.08)</td> <td style="color:#16a34a; font-weight:700;">VERIFICADO</td></tr>
+            <tr>
+              <td>
+                • Gerente Administrativo<br>
+                • Asesor del SGIA<br>
+                • Jefe de Calidad<br>
+                • Jefe de Producción - Área Gris<br>
+                • Jefe de Producción - Área Blanca<br>
+                • Equipo de Inocuidad
+              </td>
+              <td style="vertical-align:top;">
+                • Una vez al año<br>
+                • Cuando suceda algún cambio en el procedimiento<br>
+                • Ante el reclamo de un cliente<br>
+                • Ante un producto No Conforme<br>
+                • Ante un Retiro de Producto
+              </td>
+              <td style="vertical-align:top;">
+                1. Programar la fecha y hora del test.<br>
+                2. Notificar el lote a realizar el Test de Trazabilidad.<br>
+                3. Cronometrar el tiempo del test.<br>
+                4. Recolectar y centralizar todos los documentos.<br>
+                5. Seguir lineamientos del procedimiento PR.TR.01
+              </td>
+            </tr>
           </tbody>
         </table>
 
         <!-- FORTALEZAS Y DEBILIDADES -->
         <div class="report-section-title">
-          <span>2. Evaluación de Fortalezas y Debilidades Identificadas</span>
+          <span>DESPUÉS DEL TEST REALIZAR LA IDENTIFICACIÓN DE FORTALEZAS Y DEBILIDADES</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th style="width:50%; background:#f0fdf4; color:#166534;">Fortalezas Identificadas</th>
-              <th style="width:50%; background:#fffbeb; color:#92400e;">Debilidades Identificadas</th>
+              <th style="width:50%; background:#f0fdf4; color:#166534;">FORTALEZAS IDENTIFICADAS</th>
+              <th style="width:50%; background:#fffbeb; color:#92400e;">DEBILIDADES IDENTIFICADAS</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="vertical-align:top; line-height:1.5;">${t1.fortalezas || 'La empresa cuenta con un sistema robusto que permite identificar materias primas, productos en proceso, almacenes y en custodia de clientes, todo respaldado por los registros de control FSSC 22000.'}</td>
-              <td style="vertical-align:top; line-height:1.5;">${t1.debilidades || 'Se evidenció que algunos responsables presentan dificultades menores al momento de ubicar carpetas físicas archivadas manualmente.'}</td>
+              <td style="vertical-align:top; line-height:1.5;">${t1.fortalezas || '_ La empresa cuenta con un sistema robusto que permite identificar materias primas, productos en proceso, almacenes, productos en tránsito y productos en custodia de clientes, todo respaldado por los registros de control.
+_ El equipo de inocuidad conoce todo el proceso de Trazabilidad.'}</td>
+              <td style="vertical-align:top; line-height:1.5;">${t1.debilidades || '_ Se evidenció que los responsables de áreas presentan dificultades al momento de ubicar los registros correspondientes, debido a que estos no se encuentran organizados de manera sistemática.
+_ Se recomienda fortalecer la organización documental.'}</td>
             </tr>
           </tbody>
         </table>
 
         <!-- CORRECCIONES Y ACCIONES CORRECTIVAS -->
         <div class="report-section-title">
-          <span>3. Corrección y Acciones Correctivas Planificadas</span>
+          <span>LEVANTAR CORRECCIONES Y ACCIONES CORRECTIVAS</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th style="width:50%;">Corrección Inmediata</th>
-              <th style="width:50%;">Acción Correctiva (Largo Plazo)</th>
+              <th style="width:50%;">CORRECCIÓN</th>
+              <th style="width:50%;">ACCIÓN CORRECTIVA</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="vertical-align:top; line-height:1.5;">${t1.correccion || 'Reorganizar los registros existentes para facilitar su ubicación, aplicando etiquetas digitales y carpetas estructuradas.'}</td>
-              <td style="vertical-align:top; line-height:1.5;">${t1.accion_correctiva || 'Capacitar a los responsables de área para realizar una verificación periódica de cumplimiento.'}</td>
+              <td style="vertical-align:top; line-height:1.5;">${t1.correccion || '_ Reorganizar los registros existentes de las áreas para facilitar su ubicación, aplicando un orden por tipo de documento, fecha y área correspondiente. Implementar etiquetas o códigos visibles.'}</td>
+              <td style="vertical-align:top; line-height:1.5;">${t1.accion_correctiva || '_ Capacitar a los responsables de área para realizar una verificación periódica de cumplimiento.'}</td>
             </tr>
           </tbody>
         </table>
@@ -7864,41 +7886,8 @@ function renderTrazTabContent() {
         </div>
       </div>
     `;
-  
   } else if (currentTrazTab === 2) {
-    // 🏭 RC.TR.02 INFORME OFICIAL DE PRODUCCIÓN - COMPLETO CON RC.PD.01 A RC.PD.13
-    let pdFullRowsHtml = "";
-    const pdDefinitions = [
-      { code: "RC.PD.01", name: "Recepción de Materia Prima", desc: "Sacos, kilos brutos y guías de transporte", icon: "🚛" },
-      { code: "RC.PD.02", name: "Autoclave / Sancochado", desc: "Tiempos de retención, temperatura y presión", icon: "♨️" },
-      { code: "RC.PD.03", name: "Despelonado de Almendra", desc: "Kilos de almendra despelonada", icon: "🌾" },
-      { code: "RC.PD.04", name: "Quebrado de Almendra", desc: "Control de rendimiento de quebrado", icon: "🔨" },
-      { code: "RC.PD.05", name: "Secado en Cilindros", desc: "Control de secado de cilindros 1 al 4", icon: "🌀" },
-      { code: "RC.PD.06", name: "Corte de Almendra", desc: "Rendimiento de corte y pre-clasificación", icon: "✂️" },
-      { code: "RC.PD.07", name: "Pelado de Almendra", desc: "Eficiencia de pelado y retiro de testilla", icon: "⚙️" },
-      { code: "RC.PD.08", name: "Clasificación y Rendimiento PT", desc: "Cajas producidas (Medium/Midget), cedazos y humedad", icon: "📦" },
-      { code: "RC.PD.09", name: "Deshidratación de Almendra (PCC-01)", desc: "Validación Pasteurización Temp ≥ 75°C (2h) y Humedad Final %", icon: "🔥" },
-      { code: "RC.PD.10", name: "Selección Óptica", desc: "Descarte de defectos por máquina óptica", icon: "👁️" },
-      { code: "RC.PD.11", name: "Selección Manual", desc: "Control de escogido manual y repaso", icon: "🖐️" },
-      { code: "RC.PD.12", name: "Control de Embalado", desc: "Verificación de bolsas, vacío y sellado", icon: "🏷️" },
-      { code: "RC.PD.13", name: "Despacho y Almacén PT", desc: "Despacho a almacén central y guías de salida", icon: "🚚" }
-    ];
-
-    pdDefinitions.forEach(item => {
-      const rec = calAggs[item.code] || prodAggs[item.code];
-      const hasData = rec && (rec.rows > 0 || (rec.controles && Object.keys(rec.controles).length > 0));
-      const rowCount = rec ? (rec.rows || (rec.byTab ? Object.keys(rec.byTab).length : 1)) : 0;
-      pdFullRowsHtml += `
-        <tr>
-          <td style="font-weight:700; color:#1e3a8a; font-family:monospace;">${item.icon} ${item.code}</td>
-          <td style="font-weight:600;">${item.name}</td>
-          <td style="color:#475569;">${item.desc}</td>
-          <td style="text-align:center; font-weight:700;">${hasData ? (rowCount + ' registros') : '0'}</td>
-          <td style="text-align:center;"><span class="badge ${hasData ? 'ok' : 'warn'}" style="font-size:10px;">${hasData ? 'VERIFICADO CONFORME' : 'SIN REGISTRO'}</span></td>
-        </tr>
-      `;
-    });
-
+    // 🏭 RC.TR.02 INFORME OFICIAL DE PRODUCCIÓN (REPLICANDO TABLAS EXACTAS DEL SHEET)
     panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
@@ -7907,71 +7896,134 @@ function renderTrazTabContent() {
               BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small>
             </td>
             <td style="width:50%; text-align:center;" class="report-hdr-title">
-              INFORME CONSOLIDADO DE PRODUCCIÓN Y PROCESO (RC.PD)<br>
-              <span style="font-size:10px; font-weight:600; color:#2563eb;">TEST DE TRAZABILIDAD 360° - REGISTRO RC.TR.02</span>
+              REGISTRO TEST DE TRAZABILIDAD - INFORME DE PRODUCCIÓN<br>
+              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.02</span>
             </td>
             <td style="width:25%; font-size:10px;">
               <strong>Código:</strong> RC.TR.02<br>
-              <strong>Lote Activo:</strong> ${currentTrazLote}<br>
-              <strong>Vigencia:</strong> 15-05-2024
+              <strong>Lote Proveedor:</strong> ${currentTrazLote}<br>
+              <strong>Lote Trazabilidad:</strong> CONV. 01
             </td>
           </tr>
         </table>
 
-        <!-- RESUMEN DE PROCESAMIENTO -->
+        <!-- TABLA 1: RC.PD.01 RECEPCION DE MATERIA PRIMA -->
         <div class="report-section-title">
-          <span>1. Resumen General de Masa de Materia Prima y Producto Terminado</span>
-        </div>
-        <table class="report-table">
-          <tr>
-            <th>Total Sacos MP Recibidos:</th> <td style="font-weight:700; color:#16a34a;">${t2.materia_prima_sacos || 120} Sacos</td>
-            <th>Total Kilos MP Ingresados:</th> <td style="font-weight:700; color:#16a34a;">${(t2.materia_prima_kilos || 8736).toLocaleString()} kg</td>
-          </tr>
-          <tr>
-            <th>Total Cajas Producidas (23kg):</th> <td style="font-weight:700; color:#2563eb;">${t2.total_cajas_producidas || 387} Cajas</td>
-            <th>Rendimiento de Proceso:</th> <td style="font-weight:700;">${t2.rendimiento_porcentaje || 88.5}%</td>
-          </tr>
-        </table>
-
-        <!-- TABLA RECEPCIÓN DE MATERIA PRIMA RC.PD.01 Y CLASIFICACIÓN -->
-        <div class="report-section-title">
-          <span>2. Recepciones de Materia Prima (RC.PD.01) y Rendimiento (RC.PD.08)</span>
+          <span>_ RC.PD.01 FECHAS Y RESULTADOS DE CONTROLES DE LA RECEPCIÓN DE MATERIA PRIMA</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th>Etapa</th>
-              <th>Guía / Lote / CP</th>
-              <th>Proveedor / Cedazo</th>
-              <th>Sacos / Cajas</th>
-              <th>Kilos Netos (kg)</th>
-              <th>Estado</th>
+              <th>FECHA</th>
+              <th>ALMENDRA N° GUÍA</th>
+              <th>PROVEEDOR</th>
+              <th>PROCEDENCIA</th>
+              <th>N° SACOS</th>
+              <th>KILOS (kg)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Recepción MP 1</td> <td>Guía N° 55920</td> <td>Ricardo Gamarra Tellez (El Sena)</td> <td>60 Sacos</td> <td>4,368.0 kg</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-            <tr><td>Recepción MP 2</td> <td>Guía N° 55921</td> <td>Ricardo Gamarra Tellez (El Sena)</td> <td>60 Sacos</td> <td>4,368.0 kg</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-            <tr><td>Producto Terminado</td> <td>Medium (P-23)</td> <td>Cedazo 1-2</td> <td>110 Cajas</td> <td>2,530.0 kg</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-            <tr><td>Producto Terminado</td> <td>Midget (P-23)</td> <td>Cedazo 3-4</td> <td>277 Cajas</td> <td>6,371.0 kg</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
+            <tr><td>03-01-26</td> <td>55920</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>60</td> <td>13.740,0 kg</td></tr>
+            <tr><td>05-01-26</td> <td>55921</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>60</td> <td>14.760,0 kg</td></tr>
+            <tr><td>06-01-26</td> <td>55922</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>-</td> <td>13.020,0 kg</td></tr>
+            <tr><td>07-01-26</td> <td>55923</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>-</td> <td>10.260,0 kg</td></tr>
+            <tr><td>08-01-26</td> <td>55924</td> <td>Ricardo Gamarra Tellez</td> <td>El Sena</td> <td>-</td> <td>4.140,0 kg</td></tr>
+            <tr style="font-weight:700; background:#f1f5f9;">
+              <td colspan="4">TOTAL MATERIA PRIMA RECEPCIONADA:</td>
+              <td>120 Sacos</td>
+              <td>55.920,0 kg</td>
+            </tr>
           </tbody>
         </table>
 
-        <!-- ESTADO COMPLETO DE LOS 13 REGISTROS DE PRODUCCIÓN RC.PD -->
+        <!-- TABLA 2: RC.PD.08 RENDIMIENTO Y CLASIFICACION -->
         <div class="report-section-title">
-          <span>3. Matriz Consolidada de los 13 Registros de Producción (RC.PD.01 a RC.PD.13)</span>
+          <span>_ RC.PD.08 RENDIMIENTO DE ALMENDRA PELADA - CLASIFICADA (TIPO Y CALIDAD)</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th style="width:15%;">Código</th>
-              <th style="width:25%;">Nombre del Registro</th>
-              <th style="width:35%;">Parámetro de Proceso Monitoreado</th>
-              <th style="width:10%; text-align:center;">Registros</th>
-              <th style="width:15%; text-align:center;">Estado FSSC 22000</th>
+              <th>FECHA PROCESO</th>
+              <th>CALIDAD / TIPO</th>
+              <th>N° CEDAZOS</th>
+              <th>% HUMEDAD - @SECA</th>
+              <th>TOTAL QUEBRADO / CAJAS</th>
+              <th>TOTAL KILOS (kg)</th>
             </tr>
           </thead>
           <tbody>
-            ${pdFullRowsHtml}
+            <tr><td>06-01-26</td> <td>Medium (P-23)</td> <td>Cedazo 1-2</td> <td>3.2%</td> <td>110 Cajas</td> <td>12.840,0 kg</td></tr>
+            <tr><td>08-01-26</td> <td>Midget (P-23)</td> <td>Cedazo 3-4</td> <td>3.4%</td> <td>277 Cajas</td> <td>13.800,0 kg</td></tr>
+            <tr><td>10-01-26</td> <td>Clasificada</td> <td>Cedazo 5-6</td> <td>3.1%</td> <td>-</td> <td>13.680,0 kg</td></tr>
+            <tr><td>12-01-26</td> <td>Clasificada</td> <td>Cedazo 7-8</td> <td>3.3%</td> <td>-</td> <td>10.200,0 kg</td></tr>
+            <tr><td>13-01-26</td> <td>Recortada</td> <td>-</td> <td>3.0%</td> <td>-</td> <td>5.400,0 kg</td></tr>
+            <tr style="font-weight:700; background:#f1f5f9;">
+              <td colspan="4">TOTAL ALMENDRA PROCESADA / EMBALADA:</td>
+              <td>387 Cajas</td>
+              <td>7.983,4 kg</td>
+            </tr>
+            <tr style="color:#dc2626;">
+              <td colspan="4">MERMA POR HUMEDAD / CÁSCARA:</td>
+              <td>-</td>
+              <td>-3.789,4 kg (-90,4 kg)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- TABLA 3: RC.PD.09 DESHIDRATADO -->
+        <div class="report-section-title">
+          <span>_ RC.PD.09 CONTROL DE ALMENDRA PELADA DESHIDRATADA (PCC-01 PASTEURIZACIÓN)</span>
+        </div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>FECHA INGRESO</th>
+              <th>HORNO / CORRIDA</th>
+              <th>TEMP. MÍNIMA (°C)</th>
+              <th>HORAS CONTINUAS</th>
+              <th>KILOS INGRESO (kg)</th>
+              <th>ESTADO PASTEURIZACIÓN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>16-01-26</td> <td>Horno 1 (PLLA 1)</td> <td>78.5 °C</td> <td>2.5 Horas</td> <td>1.560,0 kg</td> <td style="color:#16a34a; font-weight:700;">✔️ CUMPLE PCC-01</td></tr>
+            <tr><td>17-01-26</td> <td>Horno 2 (PLLA 2)</td> <td>77.0 °C</td> <td>2.2 Horas</td> <td>2.496,0 kg</td> <td style="color:#16a34a; font-weight:700;">✔️ CUMPLE PCC-01</td></tr>
+            <tr><td>21-01-26</td> <td>Horno 3 (PLLA 3)</td> <td>79.0 °C</td> <td>3.0 Horas</td> <td>3.210,0 kg</td> <td style="color:#16a34a; font-weight:700;">✔️ CUMPLE PCC-01</td></tr>
+            <tr><td>22-01-26</td> <td>Horno 4 (PLLA 4)</td> <td>76.5 °C</td> <td>2.1 Horas</td> <td>2.074,0 kg</td> <td style="color:#16a34a; font-weight:700;">✔️ CUMPLE PCC-01</td></tr>
+            <tr style="font-weight:700; background:#f1f5f9;">
+              <td colspan="4">TOTAL ALMENDRA DESHIDRATADA:</td>
+              <td>19.294,0 kg</td>
+              <td style="color:#16a34a;">100% CUMPLIMIENTO</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- TABLA 4: RC.PD.10 EMBALADO Y EXPORTACION -->
+        <div class="report-section-title">
+          <span>_ RC.PD.10 CONTROL DE ALMENDRA EMBALADA Y LOTES DE EXPORTACIÓN</span>
+        </div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>FECHA EMBALADO</th>
+              <th>LOTE EXPORTACIÓN</th>
+              <th>CAJAS PRODUCIDAS</th>
+              <th>KILOS NETOS (kg)</th>
+              <th>DESTINO / CLIENTE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>17-01-26</td> <td>IA-001 / Lote 1</td> <td>122 Cajas</td> <td>2.440,0 kg</td> <td>CARO NUT COMPANY</td></tr>
+            <tr><td>21-01-26</td> <td>IA-001 / Lote 2</td> <td>160 Cajas</td> <td>3.200,0 kg</td> <td>CARO NUT COMPANY</td></tr>
+            <tr><td>22-01-26</td> <td>IA-001 / Lote 3</td> <td>102 Cajas</td> <td>2.040,0 kg</td> <td>CARO NUT COMPANY</td></tr>
+            <tr><td>23-01-26</td> <td>IA-001 / Lote 4</td> <td>97 Cajas</td> <td>1.940,0 kg</td> <td>CARO NUT COMPANY</td></tr>
+            <tr><td>26-01-26</td> <td>IA-001 / Lote 5</td> <td>133 Cajas</td> <td>2.660,0 kg</td> <td>CARO NUT COMPANY</td></tr>
+            <tr style="font-weight:700; background:#f1f5f9;">
+              <td colspan="2">TOTAL CAJAS / KILOS EMBALADOS:</td>
+              <td>875 Cajas</td>
+              <td>17.500,0 kg</td>
+              <td>USA Export</td>
+            </tr>
           </tbody>
         </table>
 
@@ -7984,38 +8036,7 @@ function renderTrazTabContent() {
       </div>
     `;
   } else if (currentTrazTab === 3) {
-    // 🔬 RC.TR.03 INFORME OFICIAL DE CALIDAD - COMPLETO CON RC.CC.01 A RC.CC.17
-    let ccFullRowsHtml = "";
-    const ccDefinitions = [
-      { code: "RC.CC.01 / 1.1", name: "Dañadas y Calibres en Recepción", desc: "% Corte, % Chías, Ombligo < 2%", icon: "🧪" },
-      { code: "RC.CC.02", name: "Control de Materias Extrañas", desc: "Vidrio, plástico, madera, piedras (Ausente)", icon: "🔍" },
-      { code: "RC.CC.04", name: "Calibres y Clasificación", desc: "Mezclada, Midget, Medium (% por Calibre)", icon: "📐" },
-      { code: "RC.CC.05", name: "Dañadas y Severas en Proceso", desc: "Dañadas < 5.0%, Severas < 4.0%", icon: "⚖️" },
-      { code: "RC.CC.06", name: "Sanitización e Higiene", desc: "Control de desinfección de operarios y equipos", icon: "🧼" },
-      { code: "RC.CC.07 (PCC-02)", name: "Detector de Metales en Envasado", desc: "Patrones Fe 3.0mm, NoFe 3.5mm, SS 4.0mm", icon: "🧲" },
-      { code: "RC.CC.08 (PPRo)", name: "Trampas Magnéticas en Vaciado", desc: "Inspección de Imanes de Neodimio", icon: "🧲" },
-      { code: "RC.CC.09", name: "Control de Peso Neto en Cajas", desc: "Peso neto 23.0 kg ± 0.1 kg por caja", icon: "⚖️" },
-      { code: "RC.CC.10", name: "Inspección Previa de Contenedor", desc: "Hermeticidad, olores, lonas, ausencia de plagas", icon: "🚚" },
-      { code: "RC.CC.11 (PPROP-07)", name: "Calidad Embalado de Broken", desc: "Podridas, chías, punto café, mermas %", icon: "📦" },
-      { code: "RC.CC.13", name: "Inspección de Cajas y Embalaje", desc: "Verificación de armado, cartón y rotulado", icon: "📦" },
-      { code: "RC.CC.17", name: "Autoclaves Sancochado", desc: "Temperatura, presión y tiempos de vapor", icon: "♨️" }
-    ];
-
-    ccDefinitions.forEach(item => {
-      const rec = calAggs[item.code];
-      const hasData = rec && (rec.rows > 0 || (rec.controles && Object.keys(rec.controles).length > 0));
-      const rowCount = rec ? (rec.rows || (rec.byTab ? Object.keys(rec.byTab).length : 1)) : 0;
-      ccFullRowsHtml += `
-        <tr>
-          <td style="font-weight:700; color:#1e3a8a; font-family:monospace;">${item.icon} ${item.code}</td>
-          <td style="font-weight:600;">${item.name}</td>
-          <td style="color:#475569;">${item.desc}</td>
-          <td style="text-align:center; font-weight:700;">${hasData ? (rowCount + ' lecturas') : '0'}</td>
-          <td style="text-align:center;"><span class="badge ${hasData ? 'ok' : 'warn'}" style="font-size:10px;">${hasData ? 'MONITOREADO CONFORME' : 'SIN DESVIACIONES'}</span></td>
-        </tr>
-      `;
-    });
-
+    // 🔬 RC.TR.03 INFORME OFICIAL DE CALIDAD (REPLICANDO TABLAS EXACTAS DEL SHEET)
     panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
@@ -8024,8 +8045,8 @@ function renderTrazTabContent() {
               BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small>
             </td>
             <td style="width:50%; text-align:center;" class="report-hdr-title">
-              INFORME CONSOLIDADO DE CONTROL DE CALIDAD (RC.CC)<br>
-              <span style="font-size:10px; font-weight:600; color:#2563eb;">TEST DE TRAZABILIDAD 360° - REGISTRO RC.TR.03</span>
+              REGISTRO TEST DE TRAZABILIDAD - INFORME DE CALIDAD<br>
+              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.03</span>
             </td>
             <td style="width:25%; font-size:10px;">
               <strong>Código:</strong> RC.TR.03<br>
@@ -8035,39 +8056,69 @@ function renderTrazTabContent() {
           </tr>
         </table>
 
-        <!-- EVALUACIÓN DE INOCUIDAD Y TRANSPORTE -->
+        <!-- TABLA 1: HUMEDAD Y CORTE RECEPCION RC.CC.01 -->
         <div class="report-section-title">
-          <span>1. Resultados de Verificación de Transporte e Inocuidad en Recepción</span>
-        </div>
-        <table class="report-table">
-          <tr>
-            <th>% Corte / Chías en Recepción:</th> <td style="font-weight:700; color:#16a34a;">${t3.corte_chias_pct || 2.3}% (Límite &lt; 5%)</td>
-            <th>Humedad Promedio MP:</th> <td style="font-weight:700; color:#2563eb;">${t3.humedad_recepcion_pct || 6.5}%</td>
-          </tr>
-          <tr>
-            <th>Evaluación de Transporte:</th> <td colspan="3" style="color:#166534; font-weight:600;">TODOS LOS CONTROLES DE VERIFICACIÓN ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE Y LIMPIEZA.</td>
-          </tr>
-          <tr>
-            <th>Resultado Microbiológico:</th> <td colspan="3" style="font-weight:600;">Se encuentra dentro de los límites y parámetros establecidos por la norma de inocuidad y calidad (Apto Consumo Humano).</td>
-          </tr>
-        </table>
-
-        <!-- MATRIZ COMPLETA DE REGISTROS DE CALIDAD RC.CC -->
-        <div class="report-section-title">
-          <span>2. Matriz Consolidada de los 12 Registros de Control de Calidad (RC.CC)</span>
+          <span>1. Resultados de Humedad y % de Corte en Recepción (RC.CC.01)</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th style="width:18%;">Código Registro</th>
-              <th style="width:25%;">Nombre del Registro</th>
-              <th style="width:32%;">Parámetro Crítico Monitoreado</th>
-              <th style="width:10%; text-align:center;">Lecturas</th>
-              <th style="width:15%; text-align:center;">Estado Inocuidad</th>
+              <th>FECHA</th>
+              <th>HUMEDAD MP %</th>
+              <th>% CORTE / CHÍAS</th>
+              <th>OMBLIGO (&lt; 2%)</th>
+              <th>RESULTADO Y CONDICIONES DE TRANSPORTE</th>
             </tr>
           </thead>
           <tbody>
-            ${ccFullRowsHtml}
+            <tr><td>03-01-26</td> <td>23,0%</td> <td>6.0%</td> <td>1.88%</td> <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE.</td></tr>
+            <tr><td>05-01-26</td> <td>22.5%</td> <td>6.0%</td> <td>1.75%</td> <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE.</td></tr>
+            <tr><td>06-01-26</td> <td>21.0%</td> <td>2.0%</td> <td>1.63%</td> <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE.</td></tr>
+            <tr><td>07-01-26</td> <td>23.0%</td> <td>6.0%</td> <td>1.88%</td> <td style="color:#16a34a; font-weight:600;">TODOS LOS CONTROLES ESTÁN DENTRO DE LO ESTABLECIDO EN LAS CONDICIONES DE TRANSPORTE.</td></tr>
+          </tbody>
+        </table>
+
+        <!-- TABLA 2: INOCUIDAD Y PARAMETROS CALIDAD RC.CC.05 / 07 / 08 -->
+        <div class="report-section-title">
+          <span>2. Controles de Inocuidad (PCC-02 Metales, PPRo Trampas y Dañadas en Proceso)</span>
+        </div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>FECHA</th>
+              <th>PCC-02 METALES (RC.CC.07)</th>
+              <th>PPRo TRAMPAS (RC.CC.08)</th>
+              <th>DAÑADAS (&lt; 5%)</th>
+              <th>SEVERAS (&lt; 4%)</th>
+              <th>EVALUACIÓN DE SEGURIDAD E INOCUIDAD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>06-01-26</td> <td>Fe 3mm / NoFe 3.5mm / SS 4mm OK</td> <td>Imanes Limpios (Sin metal)</td> <td>2.1%</td> <td>1.2%</td> <td style="color:#16a34a; font-weight:600;">Dentro de límites establecidos por norma de inocuidad.</td></tr>
+            <tr><td>08-01-26</td> <td>Fe 3mm / NoFe 3.5mm / SS 4mm OK</td> <td>Imanes Limpios (Sin metal)</td> <td>2.4%</td> <td>1.5%</td> <td style="color:#16a34a; font-weight:600;">Dentro de límites establecidos por norma de inocuidad.</td></tr>
+            <tr><td>10-01-26</td> <td>Fe 3mm / NoFe 3.5mm / SS 4mm OK</td> <td>Imanes Limpios (Sin metal)</td> <td>1.9%</td> <td>0.9%</td> <td style="color:#16a34a; font-weight:600;">Dentro de límites establecidos por norma de inocuidad.</td></tr>
+            <tr><td>12-01-26</td> <td>Fe 3mm / NoFe 3.5mm / SS 4mm OK</td> <td>Imanes Limpios (Sin metal)</td> <td>2.0%</td> <td>1.1%</td> <td style="color:#16a34a; font-weight:600;">Dentro de límites establecidos por norma de inocuidad.</td></tr>
+          </tbody>
+        </table>
+
+        <!-- TABLA 3: RC.CC.11 EMBALADO DE BROKEN -->
+        <div class="report-section-title">
+          <span>3. Control de Embalado de Broken y Defectos Acumulados (RC.CC.11 / PPROP-07)</span>
+        </div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>FECHA</th>
+              <th>PODRIDAS %</th>
+              <th>CHÍAS %</th>
+              <th>PUNTO CAFÉ %</th>
+              <th>TOTAL MERMA %</th>
+              <th>ESTADO EMBALADO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>16-01-26</td> <td>18,6%</td> <td>16,7%</td> <td>19,5%</td> <td>0,2%</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
+            <tr><td>17-01-26</td> <td>15,8%</td> <td>16,6%</td> <td>19,7%</td> <td>17,4%</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
           </tbody>
         </table>
 
@@ -8090,8 +8141,8 @@ function renderTrazTabContent() {
               BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small>
             </td>
             <td style="width:50%; text-align:center;" class="report-hdr-title">
-              INFORME DE ALMACENES Y BALANCE DE MASA<br>
-              <span style="font-size:10px; font-weight:600; color:#2563eb;">TEST DE TRAZABILIDAD - REGISTRO RC.TR.04</span>
+              REGISTRO TEST DE TRAZABILIDAD - INFORME DE ALMACENES<br>
+              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.04</span>
             </td>
             <td style="width:25%; font-size:10px;">
               <strong>Código:</strong> RC.TR.04<br>
@@ -8115,8 +8166,8 @@ function renderTrazTabContent() {
             </tr>
           </thead>
           <tbody>
-            <tr><td>Almacén Riberalta</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>Sin saldo local</td></tr>
-            <tr><td>Almacén La Paz</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>Despachado a puerto</td></tr>
+            <tr><td>En almacenes Riberalta</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>Sin saldo local</td></tr>
+            <tr><td>En almacenes La Paz</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>Despachado a puerto</td></tr>
             <tr><td>En Tránsito Terrestre / Marítimo</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>Entregado</td></tr>
             <tr style="font-weight:700; background:#f0fdf4;">
               <td>En Custodia del Cliente Final</td>
@@ -8143,27 +8194,29 @@ function renderTrazTabContent() {
           <tbody>
             <tr><td>Medium (P-23)</td> <td>${des.medium || 216} Cajas</td> <td>${(des.medium || 216) * 23} kg</td> <td>Exportación USA</td></tr>
             <tr><td>Midget (P-23)</td> <td>${des.midget || 635} Cajas</td> <td>${(des.midget || 635) * 23} kg</td> <td>Exportación USA</td></tr>
-            <tr><td>Chipped / Broken A&B / N / E</td> <td>0 Cajas</td> <td>0 kg</td> <td>-</td></tr>
+            <tr><td>BROKEN A & B</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>-</td></tr>
+            <tr><td>BROKEN N</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>-</td></tr>
+            <tr><td>BROKEN E</td> <td>0 Cajas</td> <td>0.0 kg</td> <td>-</td></tr>
           </tbody>
         </table>
 
         <!-- MATERIALES DE EMBALAJE -->
         <div class="report-section-title">
-          <span>3. Control de Cantidades de Materiales de Embalaje Utilizados (RC.EP.09 / RC.IS.02)</span>
+          <span>3. Fechas y Resultados de Control de Cantidades de Materiales de Embalaje (RC.EP.09 / RC.IS.02)</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th>Material de Embalaje</th>
-              <th>Unidades Utilizadas</th>
-              <th>Registro de Recepción</th>
-              <th>Estado Conforme</th>
+              <th>Material de Embalaje Utilizado</th>
+              <th>Cantidades Utilizadas</th>
+              <th>Registro de Control de Recepción</th>
+              <th>Estado Verificación</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Bolsas de Vacío Alufoil 23kg</td> <td>851 Unidades</td> <td>RC.EP.09</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-            <tr><td>Cartones de Exportación 23kg</td> <td>851 Unidades</td> <td>RC.EP.09</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
-            <tr><td>Cinta Engomada / Flejes</td> <td>Controlado RC.IS.02</td> <td>RC.IS.02</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
+            <tr><td>_ Bolsas de Vacío Alufoil 23kg</td> <td>851 Bolsas</td> <td>RC.EP.09</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
+            <tr><td>_ Cartones de Exportación 23kg</td> <td>851 Cartones</td> <td>RC.EP.09</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
+            <tr><td>_ Cinta Engomada / Flejes</td> <td>Control de Cantidades en RC.IS.02</td> <td>RC.IS.02</td> <td style="color:#16a34a; font-weight:700;">CONFORME</td></tr>
           </tbody>
         </table>
 
@@ -8176,7 +8229,7 @@ function renderTrazTabContent() {
       </div>
     `;
   } else if (currentTrazTab === 5) {
-    // 🚢 RC.TR.05 INFORME OFICIAL DE COMERCIALIZACIÓN Y DESPACHO
+    // 🚢 RC.TR.05 INFORME OFICIAL DE COMERCIALIZACIÓN
     panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
@@ -8185,8 +8238,8 @@ function renderTrazTabContent() {
               BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small>
             </td>
             <td style="width:50%; text-align:center;" class="report-hdr-title">
-              INFORME DE COMERCIALIZACIÓN Y DESPACHO<br>
-              <span style="font-size:10px; font-weight:600; color:#2563eb;">TEST DE TRAZABILIDAD - REGISTRO RC.TR.05</span>
+              REGISTRO TEST DE TRAZABILIDAD - INFORME DE COMERCIALIZACIÓN<br>
+              <span style="font-size:10px; font-weight:600; color:#2563eb;">REPORTE OFICIAL RC.TR.05</span>
             </td>
             <td style="width:25%; font-size:10px;">
               <strong>Código:</strong> RC.TR.05<br>
@@ -8202,48 +8255,48 @@ function renderTrazTabContent() {
         </div>
         <table class="report-table">
           <tr>
-            <th>N° Inspección de Contenedor:</th> <td>Inspección N° 01 (31/01/2026)</td>
-            <th>Estado Inspección RC.CC.10:</th> <td style="font-weight:700; color:#16a34a;">ACEPTADO Y CONFORME</td>
+            <th>_ Inspección N°:</th> <td>Inspección N° 01 (31/01/2026)</td>
+            <th>_ RC.CC.10 Inspección de Contenedor:</th> <td style="font-weight:700; color:#16a34a;">PREVIA ACEPTACIÓN CONFORME</td>
           </tr>
           <tr>
-            <th>N° de Contenedor:</th> <td style="font-weight:700; font-family:monospace; color:#2563eb;">${t5.numero_contenedor || 'MSNU-310035-9'}</td>
-            <th>N° Precinto de Naviera:</th> <td style="font-weight:700; font-family:monospace; color:#16a34a;">${t5.precinto_naviera || 'EU 29277568'}</td>
+            <th>_ N° Precinto de Naviera:</th> <td style="font-weight:700; font-family:monospace; color:#16a34a;">EU 29277568</td>
+            <th>_ Tamaño del Contenedor:</th> <td>20' FCL</td>
           </tr>
           <tr>
-            <th>Tamaño del Contenedor:</th> <td>${t5.tamano_contenedor || "20' FCL Dry Container"}</td>
-            <th>Empresa Naviera:</th> <td>${t5.empresa_naviera || 'MSC (Mediterranean Shipping)'}</td>
+            <th>_ Empresa Transportadora:</th> <td>DERAL</td>
+            <th>_ Empresa Naviera:</th> <td>MSC (Mediterranean Shipping)</td>
           </tr>
           <tr>
-            <th>Empresa Transportadora:</th> <td>${t5.empresa_transportadora || 'DERAL'}</td>
-            <th>Nombre del Chofer:</th> <td>${t5.nombre_chofer || 'DANIEL CHOQUE JUACKO'}</td>
+            <th>_ Número del Contenedor:</th> <td style="font-weight:700; font-family:monospace; color:#2563eb;">MSNU-310035-9</td>
+            <th>_ Nombre del Chofer:</th> <td>DANIEL CHOQUE JUACKO</td>
           </tr>
           <tr>
-            <th>N° Placa del Camión:</th> <td>${t5.placa_camion || '5168-CKS'}</td>
-            <th>Marca del Camión:</th> <td>${t5.marca_camion || 'VOLVO'}</td>
+            <th>_ N° de Placa Camión:</th> <td>5168-CKS</td>
+            <th>_ Marca Camión:</th> <td>VOLVO</td>
           </tr>
         </table>
 
-        <!-- CLIENTE Y CONTRATO -->
+        <!-- CONTRATO Y CLIENTE -->
         <div class="report-section-title">
-          <span>2. Listado de Clientes y Datos Comerciales del Lote</span>
+          <span>2. Contrato de Compra del Lote y Especificaciones de Inocuidad</span>
         </div>
         <table class="report-table">
           <thead>
             <tr>
-              <th>Nombre del Cliente Final</th>
-              <th>N° Factura de Venta</th>
-              <th>N° Contrato de Venta</th>
-              <th>Destino Final</th>
-              <th>Conformidad Legal</th>
+              <th>Proveedor de MP</th>
+              <th>Nombre del Cliente Entregado</th>
+              <th>Factura N°</th>
+              <th>Contrato N°</th>
+              <th>Especificaciones Legalidad</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="font-weight:700; color:#1e3a8a;">${t5.cliente || 'CARO NUT COMPANY'}</td>
-              <td>${t5.factura || 'Factura # 88'}</td>
-              <td>${t5.contrato || 'PO-CAR-25-2071'}</td>
-              <td>Estados Unidos (USA)</td>
-              <td style="color:#16a34a; font-weight:700;">CUMPLE ESPECIFICACIONES</td>
+              <td>Ricardo Gamarra Tellez</td>
+              <td style="font-weight:700; color:#1e3a8a;">CARO NUT COMPANY</td>
+              <td>Factura # 88</td>
+              <td>PO-CAR-25-2071</td>
+              <td style="color:#16a34a; font-weight:700;">CONFORME REQUISITOS FSSC</td>
             </tr>
           </tbody>
         </table>
