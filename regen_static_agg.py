@@ -1,80 +1,69 @@
+"""
+regen_static_agg.py
+Lee los datos generados de PPRo (Calidad RC.CC) y Producción (RC.PD) e inyecta los agregados en HTML.
+"""
 import json
 import os
 
-def regen_static():
-    root = os.path.dirname(os.path.abspath(__file__))
-    
-    # Paths
-    json_path = os.path.join(root, 'PPRo', 'aggregates_by_tab_generated.json')
-    meta_path = os.path.join(root, 'PPRo', 'dashboard_meta_generated.json')
-    
-    html_files = ['INGAMA_Dashboar Oficial.html', 'index.html']
-    
-    print(f"[REGEN_STATIC] Leyendo agregados desde {json_path}...")
-    with open(json_path, 'r', encoding='utf-8') as f:
-        json_data = json.load(f)
-    json_str = json.dumps(json_data, ensure_ascii=False)
-    
-    print(f"[REGEN_STATIC] Leyendo metadatos desde {meta_path}...")
-    with open(meta_path, 'r', encoding='utf-8') as f:
-        meta_data = json.load(f)
-    meta_str = json.dumps(meta_data, ensure_ascii=False)
-    
-    # Read Trazabilidad data if present
-    traz_path = os.path.join(root, 'Produccion', 'trazabilidad_lote_generated.json')
-    traz_str = "{}"
-    if os.path.exists(traz_path):
-        print(f"[REGEN_STATIC] Leyendo trazabilidad desde {traz_path}...")
-        with open(traz_path, 'r', encoding='utf-8') as f:
+# Rutas principales en Español
+PATH_CALIDAD_RC_CC = os.path.join("PPRo", "datos_generados_calidad_rc_cc.json")
+if not os.path.exists(PATH_CALIDAD_RC_CC):
+    PATH_CALIDAD_RC_CC = os.path.join("PPRo", "aggregates_by_tab_generated.json")
+
+PATH_METADATOS_CALIDAD = os.path.join("PPRo", "metadatos_planta_calidad.json")
+if not os.path.exists(PATH_METADATOS_CALIDAD):
+    PATH_METADATOS_CALIDAD = os.path.join("PPRo", "dashboard_meta_generated.json")
+
+PATH_TRAZABILIDAD_LOTES = os.path.join("Produccion", "datos_generados_trazabilidad_lotes.json")
+if not os.path.exists(PATH_TRAZABILIDAD_LOTES):
+    PATH_TRAZABILIDAD_LOTES = os.path.join("Produccion", "trazabilidad_lote_generated.json")
+
+def ejecutar_inyeccion_estatica():
+    print(f"[REGEN_STATIC] Leyendo Calidad (RC.CC) desde: {PATH_CALIDAD_RC_CC}")
+    aggs_data = {}
+    if os.path.exists(PATH_CALIDAD_RC_CC):
+        with open(PATH_CALIDAD_RC_CC, "r", encoding="utf-8") as f:
+            aggs_data = json.load(f)
+
+    print(f"[REGEN_STATIC] Leyendo Trazabilidad Lotes desde: {PATH_TRAZABILIDAD_LOTES}")
+    traz_data = {}
+    if os.path.exists(PATH_TRAZABILIDAD_LOTES):
+        with open(PATH_TRAZABILIDAD_LOTES, "r", encoding="utf-8") as f:
             traz_data = json.load(f)
-        traz_str = json.dumps(traz_data, ensure_ascii=False)
 
-    for filename in html_files:
-        html_path = os.path.join(root, filename)
+    for html_path in ["index.html", "INGAMA_Dashboar Oficial.html"]:
         if not os.path.exists(html_path):
-            print(f"[REGEN_STATIC] Saltando {filename} (no existe).")
             continue
-            
-        print(f"[REGEN_STATIC] Procesando dashboard HTML: {html_path}...")
-        with open(html_path, 'r', encoding='utf-8') as f:
-            html_lines = f.readlines()
-            
-        aggs_found = False
-        meta_found = False
-        traz_found = False
-        new_lines = []
-        
-        for line in html_lines:
-            if line.strip().startswith('window.AGGREGATES_BY_TAB_GENERATED = {') or line.strip().startswith('window.AGGREGATES_BY_TAB_GENERATED = {"'):
-                new_lines.append(f'window.AGGREGATES_BY_TAB_GENERATED = {json_str};\n')
-                aggs_found = True
-            elif line.strip().startswith('window.DASHBOARD_META_GENERATED = {') or line.strip().startswith('window.DASHBOARD_META_GENERATED = {"'):
-                new_lines.append(f'window.DASHBOARD_META_GENERATED = {meta_str};\n')
-                meta_found = True
-            elif line.strip().startswith('window.TRAZABILIDAD_DATA = {') or line.strip().startswith('window.TRAZABILIDAD_DATA = {"'):
-                new_lines.append(f'window.TRAZABILIDAD_DATA = {traz_str};\n')
-                traz_found = True
-            else:
-                new_lines.append(line)
-                
-        if aggs_found:
-            print(f"  [OK] window.AGGREGATES_BY_TAB_GENERATED actualizado en {filename}.")
-        else:
-            print(f"  [WARN] No se encontró la variable window.AGGREGATES_BY_TAB_GENERATED en {filename}.")
-            
-        if meta_found:
-            print(f"  [OK] window.DASHBOARD_META_GENERATED actualizado en {filename}.")
-        else:
-            print(f"  [WARN] No se encontró la variable window.DASHBOARD_META_GENERATED en {filename}.")
-            
-        if traz_found:
-            print(f"  [OK] window.TRAZABILIDAD_DATA actualizado en {filename}.")
-            
-        # Escribir de vuelta el archivo HTML actualizado
-        with open(html_path, 'w', encoding='utf-8') as f:
-            f.writelines(new_lines)
-            
-    print("[REGEN_STATIC] Inyección en HTML completada con éxito.")
+        print(f"[REGEN_STATIC] Procesando HTML: {html_path}")
+        with open(html_path, "r", encoding="utf-8") as f:
+            html_content = f.read()
 
-if __name__ == '__main__':
-    regen_static()
+        # Inyectar AGGREGATES_BY_TAB_GENERATED
+        if "window.AGGREGATES_BY_TAB_GENERATED" in html_content:
+            new_js = f"window.AGGREGATES_BY_TAB_GENERATED = {json.dumps(aggs_data, ensure_ascii=False, indent=2)};"
+            import re
+            html_content = re.sub(
+                r"window\.AGGREGATES_BY_TAB_GENERATED\s*=\s*\{.*?\};",
+                new_js,
+                html_content,
+                flags=re.DOTALL
+            )
+            print(f"  [OK] window.AGGREGATES_BY_TAB_GENERATED actualizado en {html_path}")
+
+        # Inyectar TRAZABILIDAD_DATA_BY_LOTE
+        if "window.TRAZABILIDAD_DATA_BY_LOTE" in html_content:
+            new_traz_js = f"window.TRAZABILIDAD_DATA_BY_LOTE = {json.dumps(traz_data, ensure_ascii=False, indent=2)};"
+            import re
+            html_content = re.sub(
+                r"window\.TRAZABILIDAD_DATA_BY_LOTE\s*=\s*\{.*?\};",
+                new_traz_js,
+                html_content,
+                flags=re.DOTALL
+            )
+            print(f"  [OK] window.TRAZABILIDAD_DATA_BY_LOTE actualizado en {html_path}")
+
+        with open(html_path, "w", encoding="utf-8") as f:
+            f.write(html_content)
+
+if __name__ == "__main__":
+    ejecutar_inyeccion_estatica()
