@@ -9,6 +9,12 @@ if ($LASTEXITCODE -ne 0) {
     Pop-Location
     throw "Fallo al actualizar Produccion"
 }
+
+& $python "scrape_trazabilidad.py"
+if ($LASTEXITCODE -ne 0) {
+    Pop-Location
+    throw "Fallo al actualizar Trazabilidad 360"
+}
 Pop-Location
 
 Write-Host "[2/5] Actualizando Calidad (PPRo)..." -ForegroundColor Cyan

@@ -525,16 +525,31 @@ def parse_rc_cc_05(rows):
 
 def parse_rc_cc_11(rows):
     # Detect format dynamically:
-    # Format B has "Fecha" at rows[0][1]
+    # Format B has columns for Date/Planilla, and Column 5 is "A", "N", "E" (tipo_broken)
     is_format_b = False
-    if len(rows) > 0 and len(rows[0]) > 1 and "FECHA" in str(rows[0][1]).upper():
-        is_format_b = True
+    for row in rows:
+        if len(row) > 5 and row[0].strip().isdigit():
+            col5 = str(row[5] or "").strip().upper()
+            col2 = str(row[2] or "").strip()
+            if col5 in {"A", "N", "E"} or (col2.isdigit() and len(row) > 25):
+                is_format_b = True
+                break
         
     podrida = []
     chias = []
     punto_cafe = []
     samples_detail = []
     
+    def normalize_pct(val, sample_size=20000.0):
+        if val is None:
+            return 0.0
+        if sample_size is None or sample_size <= 0:
+            sample_size = 20000.0
+        # If the parsed value is greater than 10.0, it is a raw gram weight. Convert to percentage.
+        if val > 10.0:
+            return round_half_up((val / sample_size) * 100, 2)
+        return val
+
     if is_format_b:
         # Format B (Lot tab layout, e.g. DA 01-CV)
         # Data rows start at row 1
@@ -548,12 +563,17 @@ def parse_rc_cc_11(rows):
             operador_val = str(row[4] or "").strip()
             tipo_broken_val = str(row[5] or "").strip()
             
+            # Sample size in grams: Col 8
+            tamano_g = to_float(row[8]) if len(row) > 8 else 20000.0
+            if tamano_g is None or tamano_g <= 0:
+                tamano_g = 20000.0
+            
             # Defect percentages (Format B columns are shifted)
-            podrida_value = to_float(row[10]) if len(row) > 10 else None
-            chias_value = to_float(row[12]) if len(row) > 12 else None
-            chusas_value = to_float(row[14]) if len(row) > 14 else None
-            punto_cafe_value = to_float(row[16]) if len(row) > 16 else None
-            cascarilla_value = to_float(row[18]) if len(row) > 18 else None
+            podrida_value = normalize_pct(to_float(row[10]), tamano_g) if len(row) > 10 else 0.0
+            chias_value = normalize_pct(to_float(row[12]), tamano_g) if len(row) > 12 else 0.0
+            chusas_value = normalize_pct(to_float(row[14]), tamano_g) if len(row) > 14 else 0.0
+            punto_cafe_value = normalize_pct(to_float(row[16]), tamano_g) if len(row) > 16 else 0.0
+            cascarilla_value = normalize_pct(to_float(row[18]), tamano_g) if len(row) > 18 else 0.0
             
             if podrida_value is not None and 0 <= podrida_value <= 100:
                 podrida.append(podrida_value)
@@ -591,7 +611,7 @@ def parse_rc_cc_11(rows):
                 'hora': hora_val,
                 'operador': operador_val,
                 'tipo_broken': tipo_broken_val,
-                'tamano_g': to_float(row[8]) if len(row) > 8 else None,
+                'tamano_g': tamano_g,
                 'podrida_pct': podrida_value,
                 'chias_pct': chias_value,
                 'chusas_pct': chusas_value,
@@ -606,11 +626,16 @@ def parse_rc_cc_11(rows):
         # Data rows start at row 6
         data_rows = [row for row in rows[6:] if len(row) > 21 and row[0].strip().isdigit()]
         for row in data_rows:
-            podrida_value = to_float(row[8]) if len(row) > 8 else None
-            chias_value = to_float(row[10]) if len(row) > 10 else None
-            punto_cafe_value = to_float(row[14]) if len(row) > 14 else None
-            chusas_value = to_float(row[12]) if len(row) > 12 else None
-            cascarilla_value = to_float(row[16]) if len(row) > 16 else None
+            # Sample size in grams: Col 6
+            tamano_g = to_float(row[6]) if len(row) > 6 else 20000.0
+            if tamano_g is None or tamano_g <= 0:
+                tamano_g = 20000.0
+
+            podrida_value = normalize_pct(to_float(row[8]), tamano_g) if len(row) > 8 else 0.0
+            chias_value = normalize_pct(to_float(row[10]), tamano_g) if len(row) > 10 else 0.0
+            punto_cafe_value = normalize_pct(to_float(row[14]), tamano_g) if len(row) > 14 else 0.0
+            chusas_value = normalize_pct(to_float(row[12]), tamano_g) if len(row) > 12 else 0.0
+            cascarilla_value = normalize_pct(to_float(row[16]), tamano_g) if len(row) > 16 else 0.0
             
             if podrida_value is not None and 0 <= podrida_value <= 100:
                 podrida.append(podrida_value)
@@ -642,7 +667,7 @@ def parse_rc_cc_11(rows):
                 'hora': str(row[1] or "").strip(),
                 'operador': str(row[2] or "").strip(),
                 'tipo_broken': str(row[3] or "").strip(),
-                'tamano_g': to_float(row[6]) if len(row) > 6 else None,
+                'tamano_g': tamano_g,
                 'podrida_pct': podrida_value,
                 'chias_pct': chias_value,
                 'chusas_pct': chusas_value,

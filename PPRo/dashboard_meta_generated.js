@@ -14,9 +14,9 @@ window.DASHBOARD_META_GENERATED = {
     },
     {
       "codigo": "RC.CC.02",
-      "ultimaFecha": "14-07-2026",
-      "ultimaHoja": "PLL 119",
-      "timestamp": "2026-07-14"
+      "ultimaFecha": "15-07-2026",
+      "ultimaHoja": "PLL 120",
+      "timestamp": "2026-07-15"
     },
     {
       "codigo": "RC.CC.06",
