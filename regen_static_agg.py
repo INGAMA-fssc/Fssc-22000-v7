@@ -1,19 +1,14 @@
 """
 regen_static_agg.py
-Lee los datos centralizados de 'calculos/' (Calidad RC.CC, Producción RC.PD, Trazabilidad) e inyecta los agregados en HTML.
+Lee los datos de la Capa Frontend (Calidad RC.CC, Producción RC.PD, Trazabilidad) e inyecta los agregados en HTML.
 """
 import json
 import os
 import re
 
-# Rutas centralizadas en la carpeta 'calculos/'
-PATH_CALIDAD_RC_CC = os.path.join("calculos", "datos_generados_calidad_rc_cc.json")
-if not os.path.exists(PATH_CALIDAD_RC_CC):
-    PATH_CALIDAD_RC_CC = os.path.join("PPRo", "datos_generados_calidad_rc_cc.json")
-
-PATH_TRAZABILIDAD_LOTES = os.path.join("calculos", "datos_generados_trazabilidad_lotes.json")
-if not os.path.exists(PATH_TRAZABILIDAD_LOTES):
-    PATH_TRAZABILIDAD_LOTES = os.path.join("Produccion", "datos_generados_trazabilidad_lotes.json")
+# Rutas de la Capa Frontend
+PATH_CALIDAD_RC_CC = os.path.join("frontend", "datos_generados_calidad_rc_cc.json")
+PATH_TRAZABILIDAD_LOTES = os.path.join("frontend", "datos_generados_trazabilidad_lotes.json")
 
 def ejecutar_inyeccion_estatica():
     print(f"[REGEN_STATIC] Leyendo Calidad (RC.CC) desde: {PATH_CALIDAD_RC_CC}")
