@@ -1,22 +1,19 @@
 """
 regen_static_agg.py
-Lee los datos generados de PPRo (Calidad RC.CC) y Producción (RC.PD) e inyecta los agregados en HTML.
+Lee los datos centralizados de 'calculos/' (Calidad RC.CC, Producción RC.PD, Trazabilidad) e inyecta los agregados en HTML.
 """
 import json
 import os
+import re
 
-# Rutas principales en Español
-PATH_CALIDAD_RC_CC = os.path.join("PPRo", "datos_generados_calidad_rc_cc.json")
+# Rutas centralizadas en la carpeta 'calculos/'
+PATH_CALIDAD_RC_CC = os.path.join("calculos", "datos_generados_calidad_rc_cc.json")
 if not os.path.exists(PATH_CALIDAD_RC_CC):
-    PATH_CALIDAD_RC_CC = os.path.join("PPRo", "aggregates_by_tab_generated.json")
+    PATH_CALIDAD_RC_CC = os.path.join("PPRo", "datos_generados_calidad_rc_cc.json")
 
-PATH_METADATOS_CALIDAD = os.path.join("PPRo", "metadatos_planta_calidad.json")
-if not os.path.exists(PATH_METADATOS_CALIDAD):
-    PATH_METADATOS_CALIDAD = os.path.join("PPRo", "dashboard_meta_generated.json")
-
-PATH_TRAZABILIDAD_LOTES = os.path.join("Produccion", "datos_generados_trazabilidad_lotes.json")
+PATH_TRAZABILIDAD_LOTES = os.path.join("calculos", "datos_generados_trazabilidad_lotes.json")
 if not os.path.exists(PATH_TRAZABILIDAD_LOTES):
-    PATH_TRAZABILIDAD_LOTES = os.path.join("Produccion", "trazabilidad_lote_generated.json")
+    PATH_TRAZABILIDAD_LOTES = os.path.join("Produccion", "datos_generados_trazabilidad_lotes.json")
 
 def ejecutar_inyeccion_estatica():
     print(f"[REGEN_STATIC] Leyendo Calidad (RC.CC) desde: {PATH_CALIDAD_RC_CC}")
@@ -41,7 +38,6 @@ def ejecutar_inyeccion_estatica():
         # Inyectar AGGREGATES_BY_TAB_GENERATED
         if "window.AGGREGATES_BY_TAB_GENERATED" in html_content:
             new_js = f"window.AGGREGATES_BY_TAB_GENERATED = {json.dumps(aggs_data, ensure_ascii=False, indent=2)};"
-            import re
             html_content = re.sub(
                 r"window\.AGGREGATES_BY_TAB_GENERATED\s*=\s*\{.*?\};",
                 new_js,
@@ -53,7 +49,6 @@ def ejecutar_inyeccion_estatica():
         # Inyectar TRAZABILIDAD_DATA_BY_LOTE
         if "window.TRAZABILIDAD_DATA_BY_LOTE" in html_content:
             new_traz_js = f"window.TRAZABILIDAD_DATA_BY_LOTE = {json.dumps(traz_data, ensure_ascii=False, indent=2)};"
-            import re
             html_content = re.sub(
                 r"window\.TRAZABILIDAD_DATA_BY_LOTE\s*=\s*\{.*?\};",
                 new_traz_js,
