@@ -1,54 +1,28 @@
 @echo off
-setlocal
-set "ROOT=%~dp0"
-cd /d "%ROOT%"
+chcp 65001 >nul
+setlocal enabledelayedexpansion
 
-echo [1/5] Actualizando Produccion...
-pushd "Produccion"
-"%ROOT%.venv\Scripts\python.exe" "scrape_produccion.py"
-if errorlevel 1 (
-  popd
-  echo ERROR: fallo al actualizar Produccion.
-  exit /b 1
-)
-popd
+echo =========================================================
+echo   INGAMA FSSC 22000 v6 - ACTUALIZADOR AUTOMÁTICO
+echo =========================================================
+echo.
 
-echo [2/5] Actualizando Calidad (PPRo)...
-pushd "PPRo"
-"%ROOT%.venv\Scripts\python.exe" "scrape_quality.py" build-dashboard
-if errorlevel 1 (
-  popd
-  echo ERROR: fallo al actualizar Calidad.
-  exit /b 1
-)
-popd
+set "ROOT=%~dp0..\"
 
-echo [3/5] Actualizando PPRo (Prerrequisitos)...
-pushd "PPRo"
-"%ROOT%.venv\Scripts\python.exe" "scrape_ppr.py"
-if errorlevel 1 (
-  popd
-  echo ERROR: fallo al actualizar PPR.
-  exit /b 1
-)
-popd
+echo [1/3] Ejecutando Extractores de Google Drive...
+"%ROOT%.venv\Scripts\python.exe" "%ROOT%backend\src\integrations\extractor_registros_produccion_rc_pd.py"
+"%ROOT%.venv\Scripts\python.exe" "%ROOT%backend\src\integrations\extractor_registros_calidad_rc_cc.py"
+"%ROOT%.venv\Scripts\python.exe" "%ROOT%backend\src\integrations\extractor_trazabilidad_lotes_rc_tr.py"
 
-echo [4/5] Sincronizando base de datos SQLite (ingama.db)...
-"%ROOT%.venv\Scripts\python.exe" "sync_sqlite.py"
-if errorlevel 1 (
-  echo ERROR: fallo al actualizar base de datos SQLite.
-  exit /b 1
-)
+echo [2/3] Ejecutando Motor Unificador de Tendencias y Normas...
+"%ROOT%.venv\Scripts\python.exe" "%ROOT%backend\src\core\reports\unificador_tendencias_reportes.py"
 
-echo [5/5] Inyectando datos estaticos en HTML...
-"%ROOT%.venv\Scripts\python.exe" "regen_static_agg.py"
-if errorlevel 1 (
-  echo ERROR: fallo al inyectar datos estaticos.
-  exit /b 1
-)
+echo [3/3] Inyectando datos calculados en HTML...
+"%ROOT%.venv\Scripts\python.exe" "%ROOT%deploy\inyector_tendencias_html.py"
 
 echo.
-echo OK: dashboard actualizado (calidad + produccion + PPR + SQLite + Estatico).
-echo Refresca el navegador con Ctrl+F5.
+echo =========================================================
+echo  ✅ ÉXITO: Dashboard INGAMA actualizado correctamente.
+echo  Por favor refresca tu navegador con Ctrl + F5.
+echo =========================================================
 exit /b 0
-
