@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.append(os.path.abspath("."))
-from backend.src.core.calculos.calculos_rendimientos_produccion_rc_pd import (
+from backend.src.core.memoria_calculos.calculos_rendimientos_produccion_rc_pd import (
     calcular_rendimiento_pelada,
     calcular_deshidratado_pcc01,
     calcular_embalado_pt

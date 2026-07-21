@@ -72,16 +72,14 @@ window.onunhandledrejection = function(event) {
 
 <!-- Local Data Files (Offline Fallback & Real Production Data) -->
 
-<script src="Produccion/lote_info_pd02.js"></script>
-
-<script src="Produccion/produccion_aggregates_generated.js"></script>
-<script src="Produccion/trazabilidad_lote_generated.js"></script>
-
-<script src="Produccion/calculos_dashboard_produccion.js"></script>
-
-<script src="PPRo/ppr_aggregates_generated.js"></script>
-
-<script src="residuos_aggregates_generated.js"></script>
+<!-- Nuevas rutas en español de la Memoria de Cálculos del Backend -->
+<script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc.js"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js"></script>
+<script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js"></script>
+<script src="backend/src/core/memoria_calculos/metadatos_planta_calidad.js"></script>
 
 <style>
 

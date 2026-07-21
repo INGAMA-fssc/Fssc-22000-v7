@@ -1,13 +1,13 @@
 """
 deploy/regen_static_agg.py
-Inyector de datos en HTML que lee desde backend/src/core/calculos/ e inyecta directamente en index.html en la raíz.
+Inyector de datos en HTML que lee desde backend/src/core/memoria_calculos/ e inyecta directamente en index.html en la raíz.
 """
 import json
 import os
 import re
 
-PATH_CALIDAD_RC_CC = os.path.join("backend", "src", "core", "calculos", "datos_generados_calidad_rc_cc.json")
-PATH_TRAZABILIDAD_LOTES = os.path.join("backend", "src", "core", "calculos", "datos_generados_trazabilidad_lotes.json")
+PATH_CALIDAD_RC_CC = os.path.join("backend", "src", "core", "memoria_calculos", "datos_generados_calidad_rc_cc.json")
+PATH_TRAZABILIDAD_LOTES = os.path.join("backend", "src", "core", "memoria_calculos", "datos_generados_trazabilidad_lotes.json")
 
 def ejecutar_inyeccion_estatica():
     print(f"[REGEN_STATIC] Leyendo Calidad desde: {PATH_CALIDAD_RC_CC}")
