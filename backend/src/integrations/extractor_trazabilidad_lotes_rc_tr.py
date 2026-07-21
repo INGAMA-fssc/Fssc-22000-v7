@@ -14,7 +14,7 @@ from datetime import datetime
 
 ROOT_DIR = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT_DIR))
-from sheets_config import SISTEMA_INGAMA_2026
+from configuracion_ids_google_sheets import SISTEMA_INGAMA_2026
 
 # ID del Google Sheet de Trazabilidad
 TRAZABILIDAD_SHEET_ID = "1l3hsYsWK8SH1oPDk0hmjgTu5V3HoRTv6WpCAZriW4Xg"

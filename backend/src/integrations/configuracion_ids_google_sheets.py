@@ -1,5 +1,5 @@
 """
-sheets_config.py — Configuración central de IDs de Google Sheets
+configuracion_ids_google_sheets.py — Configuración central de IDs de Google Sheets
 Empresa: INGAMA
 
 Para replicar este sistema a otra empresa:

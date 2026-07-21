@@ -1,6 +1,6 @@
-# 🧠 GUÍA DE ARQUITECTURA ÉLITE SIMPLIFICADA - SISTEMA INGAMA FSSC 22000
+# 🧠 GUÍA DE ARQUITECTURA ÉLITE EN ESPAÑOL - SISTEMA INGAMA FSSC 22000
 
-Este documento especifica la estructura oficial e intenciones (*Clean Architecture*) del sistema INGAMA sin duplicidades.
+Este documento especifica la estructura oficial e intenciones (*Clean Architecture*) del sistema INGAMA totalmente traducida y auto-explicativa en español.
 
 ---
 
@@ -14,10 +14,10 @@ mi-proyecto/
 ├── backend/                                    # ⚙️ MOTOR DE DATOS, APIS Y LÓGICA DE NEGOCIO
 │   └── src/
 │       ├── api/                                # Rutas, endpoints y controladores web
-│       │   └── main.py                         # FastAPI REST API
+│       │   └── main.py                         # REST API FastAPI
 │       ├── core/                               # 🧠 EL CORAZÓN: LÓGICA Y CÁLCULOS
 │       │   ├── calculos/                       # 📊 Fórmulas puras, algoritmos y DATOS GENERADOS
-│       │   │   ├── produccion_service.py       # Fórmulas % Rendimiento Pelada, mermas
+│       │   │   ├── calculos_rendimientos_produccion_rc_pd.py  # Fórmulas % Rendimiento Pelada, mermas
 │       │   │   ├── datos_generados_calidad_rc_cc.json / .js
 │       │   │   ├── datos_generados_produccion_rc_pd.json / .js
 │       │   │   ├── datos_generados_trazabilidad_lotes.json / .js
@@ -26,24 +26,24 @@ mi-proyecto/
 │       │   │   ├── datos_generados_residuos_planta.json / .js
 │       │   │   └── resumen_kpis_produccion.json / .js
 │       │   ├── rules/                          # Reglas FSSC 22000 y validaciones de calidad
-│       │   │   └── calidad_service.py          # Humedad <= 23%, Ombligo < 2%, Lonas < 3%
+│       │   │   └── reglas_inocuidad_calidad_rc_cc.py         # Humedad <= 23%, Ombligo < 2%, Lonas < 3%
 │       │   └── reports/                        # Agregadores máster y métricas
-│       │       └── tendencias_service.py       # Unificador máster de tendencias
+│       │       └── unificador_tendencias_reportes.py         # Unificador máster de tendencias
 │       ├── models/                             # Esquemas de base de datos Pydantic / SQLAlchemy
 │       │   ├── models.py
 │       │   └── database.py
 │       └── integrations/                       # Extractores de Google Drive API y conectores
-│           ├── sheets_config.py
-│           ├── scrape_produccion.py
-│           ├── scrape_trazabilidad.py
-│           ├── scrape_quality.py
-│           └── scrape_ppr.py
+│           ├── configuracion_ids_google_sheets.py            # Mapa Maestro de 32 IDs de Google Drive
+│           ├── extractor_registros_produccion_rc_pd.py       # Extractor RC.PD.01-13
+│           ├── extractor_registros_calidad_rc_cc.py          # Extractor RC.CC.01-17
+│           ├── extractor_trazabilidad_lotes_rc_tr.py          # Extractor Trazabilidad 21 Lotes
+│           └── extractor_prerrequisitos_inocuidad_ppro.py    # Extractor POES, Metales y Trampas
 │   └── tests/                                  # Pruebas automatizadas de fórmulas y validaciones
 │
 ├── deploy/                                     # 🚀 CONFIGURACIÓN DE DESPLIEGUE Y OPERACIONES
-│   ├── regen_static_agg.py                     # Inyector que lee desde backend/src/core/calculos/
+│   ├── inyector_tendencias_html.py             # Inyector que lee desde backend/src/core/calculos/
+│   ├── sincronizador_base_datos_sqlite.py      # Sincronización SQLite
 │   ├── requirements.txt / render.yaml / vercel.json
-│   ├── sync_sqlite.py / ingama.db
 │   └── ACTUALIZAR_DASHBOARD.ps1 / .cmd
 │
 └── docs/                                       # 📖 MANUALES TÉCNICOS Y ESPECIFICACIONES FSSC 22000
@@ -52,10 +52,3 @@ mi-proyecto/
     ├── INFORME_FULLSTACK_DASHBOARD_COMPLETO.docx
     └── INFORME_FULLSTACK_DASHBOARD_FINAL.docx
 ```
-
----
-
-## 💡 RAZÓN TÉCNICA DE LA ESTRUCTURA SIMPLIFICADA
-
-1. **`index.html` en la raíz**: Mantiene la compatibilidad 100% inmediata y directa con servidores en la nube como Render o Vercel sin duplicar HTMLs.
-2. **`backend/src/core/calculos/`**: Concentra todas las salidas y cálculos computados (algoritmos Python + datasets JSON/JS generados).

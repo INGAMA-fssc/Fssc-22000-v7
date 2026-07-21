@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from sheets_config import RC_PD_SHEETS
+from configuracion_ids_google_sheets import RC_PD_SHEETS
 
 # RC.PD.01 es la hoja maestra/consolidado — no se scrapea directamente aquí
 PRODUCTION_SHEETS = {k: v for k, v in RC_PD_SHEETS.items() if k not in ("RC.PD.01",)}

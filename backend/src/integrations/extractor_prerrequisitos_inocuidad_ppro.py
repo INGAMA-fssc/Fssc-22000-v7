@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from sheets_config import PPR_SHEETS, RC_CC_SHEETS
+from configuracion_ids_google_sheets import PPR_SHEETS, RC_CC_SHEETS
 
 def fetch_text(url):
     last_error = None

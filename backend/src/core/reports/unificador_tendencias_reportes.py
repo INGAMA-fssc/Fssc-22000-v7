@@ -7,12 +7,12 @@ import os
 import sys
 
 sys.path.append(os.path.abspath("."))
-from backend.services.produccion_service import (
+from backend.src.core.calculos.calculos_rendimientos_produccion_rc_pd import (
     calcular_rendimiento_pelada,
     calcular_deshidratado_pcc01,
     calcular_embalado_pt
 )
-from backend.services.calidad_service import (
+from backend.src.core.rules.reglas_inocuidad_calidad_rc_cc import (
     evaluar_humedad_recepcion,
     evaluar_control_ombligo,
     evaluar_caida_lonas,
