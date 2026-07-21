@@ -1,6 +1,7 @@
 """
 regen_static_agg.py
 Lee los datos de la Capa Frontend (Calidad RC.CC, Producción RC.PD, Trazabilidad) e inyecta los agregados en HTML.
+Compatible con Gemini Architecture.
 """
 import json
 import os
