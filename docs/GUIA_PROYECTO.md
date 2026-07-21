@@ -1,6 +1,6 @@
-# 🧠 GUÍA DE ARQUITECTURA ÉLITE GEMINI AI - SISTEMA INGAMA FSSC 22000
+# 🧠 GUÍA DE ARQUITECTURA LÓGICA POR CAPAS - SISTEMA INGAMA FSSC 22000
 
-Este documento especifica la estructura de arquitectura por capas e intenciones (*Clean Architecture*) oficial del proyecto INGAMA.
+Este documento especifica la estructura oficial por capas e intenciones (*Clean Architecture*) del sistema.
 
 ---
 
@@ -8,33 +8,35 @@ Este documento especifica la estructura de arquitectura por capas e intenciones 
 
 ```
 mi-proyecto/
-├── index.html                                  # Interfaz visual principal (Render / Vercel Live)
+├── index.html                                  # Entrypoint Live directo (Render / Vercel Live)
 ├── INGAMA_Dashboar Oficial.html                # Respaldo oficial del Dashboard
 │
-├── frontend/                                   # Interfaz visual, paneles de usuario y datasets estáticos
-│   ├── datos_generados_calidad_rc_cc.json / .js
-│   ├── datos_generados_produccion_rc_pd.json / .js
-│   ├── datos_generados_trazabilidad_lotes.json / .js
-│   ├── metadatos_planta_calidad.json / .js
-│   ├── datos_generados_prerrequisitos_ppro.json / .js
-│   ├── datos_generados_residuos_planta.json / .js
-│   └── resumen_kpis_produccion.json / .js
+├── frontend/                                   # 🎨 INTERFAZ VISUAL Y DASHBOARDS WEB
+│   ├── index.html                              # Dashboard Principal Live en Frontend
+│   └── INGAMA_Dashboar Oficial.html            # Dashboard Respaldo Oficial
 │
-├── backend/                                    # Motor de datos, APIs y lógica del sistema
+├── backend/                                    # ⚙️ MOTOR DE DATOS, APIS Y LÓGICA DE NEGOCIO
 │   └── src/
 │       ├── api/                                # Rutas, endpoints y controladores web
-│       │   └── main.py
-│       ├── core/                               # 🧠 EL CORAZÓN: Lógica de negocio y CÁLCULOS
-│       │   ├── calculos/                       # Fórmulas puras, algoritmos y estadísticas
-│       │   │   └── produccion_service.py       # Fórmulas % Rendimiento Pelada, mermas
-│       │   ├── rules/                          # Límites, tolerancias y reglas de validación FSSC 22000
+│       │   └── main.py                         # FastAPI REST API
+│       ├── core/                               # 🧠 EL CORAZÓN: LÓGICA Y CÁLCULOS
+│       │   ├── calculos/                       # 📊 Fórmulas puras, algoritmos y DATOS GENERADOS
+│       │   │   ├── produccion_service.py       # Fórmulas % Rendimiento Pelada, mermas
+│       │   │   ├── datos_generados_calidad_rc_cc.json / .js
+│       │   │   ├── datos_generados_produccion_rc_pd.json / .js
+│       │   │   ├── datos_generados_trazabilidad_lotes.json / .js
+│       │   │   ├── metadatos_planta_calidad.json / .js
+│       │   │   ├── datos_generados_prerrequisitos_ppro.json / .js
+│       │   │   ├── datos_generados_residuos_planta.json / .js
+│       │   │   └── resumen_kpis_produccion.json / .js
+│       │   ├── rules/                          # Reglas FSSC 22000 y validaciones de calidad
 │       │   │   └── calidad_service.py          # Humedad <= 23%, Ombligo < 2%, Lonas < 3%
-│       │   └── reports/                        # Agregadores para generar resúmenes o métricas
+│       │   └── reports/                        # Agregadores máster y métricas
 │       │       └── tendencias_service.py       # Unificador máster de tendencias
-│       ├── models/                             # Esquemas de base de datos y tipado
+│       ├── models/                             # Esquemas de base de datos Pydantic / SQLAlchemy
 │       │   ├── models.py
 │       │   └── database.py
-│       └── integrations/                       # Conexiones externas (Google Sheets Scrapers / APIs)
+│       └── integrations/                       # Extractores de Google Drive API y conectores
 │           ├── sheets_config.py
 │           ├── scrape_produccion.py
 │           ├── scrape_trazabilidad.py
@@ -42,14 +44,13 @@ mi-proyecto/
 │           └── scrape_ppr.py
 │   └── tests/                                  # Pruebas automatizadas de fórmulas y validaciones
 │
-├── deploy/                                     # Configuración para servidores y contenedores
-│   ├── regen_static_agg.py                     # Inyector de agregados a HTML
-│   ├── requirements.txt                        # Librerías de Python
-│   ├── vercel.json / render.yaml              # Ajustes de despliegue en la nube
-│   ├── sync_sqlite.py / ingama.db             # Base de Datos local SQLite
-│   └── ACTUALIZAR_DASHBOARD.ps1 / .cmd        # Scripts de actualización automática
+├── deploy/                                     # 🚀 CONFIGURACIÓN DE DESPLIEGUE Y OPERACIONES
+│   ├── regen_static_agg.py                     # Inyector que lee desde backend/src/core/calculos/
+│   ├── requirements.txt / render.yaml / vercel.json
+│   ├── sync_sqlite.py / ingama.db
+│   └── ACTUALIZAR_DASHBOARD.ps1 / .cmd
 │
-└── docs/                                       # Manuales técnicos, especificaciones y reportes FSSC 22000
+└── docs/                                       # 📖 MANUALES TÉCNICOS Y ESPECIFICACIONES FSSC 22000
     ├── GUIA_PROYECTO.md
     ├── INFORME_FULLSTACK_DASHBOARD.docx
     ├── INFORME_FULLSTACK_DASHBOARD_COMPLETO.docx
@@ -58,13 +59,7 @@ mi-proyecto/
 
 ---
 
-## 🛠️ DESCRIPCIÓN DE COMPONENTES DEL BACKEND
+## 💡 RAZÓN TÉCNICA DE LA SEPARACIÓN LÓGICA
 
-1. **`backend/src/core/calculos/`**:
-   * Contiene algoritmos matemáticos puros para rendimientos pelada, mermas de cáscara y evaporación en secadores PCC-01.
-2. **`backend/src/core/rules/`**:
-   * Reglas de validación FSSC 22000 para evaluación de inocuidad (% Humedad MP vs PT, % Ombligo, % Lonas 1 y 2, Defectos Cualitativos).
-3. **`backend/src/core/reports/`**:
-   * Agregadores máster que procesan los reportes de tendencias.
-4. **`backend/src/integrations/`**:
-   * Scrapers y conectores con Google Drive API / Google Sheets.
+1. **`frontend/`**: Contiene la capa de presentación visual (vistas HTML, estilos CSS y comportamiento de interfaz).
+2. **`backend/src/core/calculos/`**: Almacena las entradas y salidas de los motores de cálculo (algoritmos Python de rendimientos y archivos JSON/JS generados con las métricas computadas).

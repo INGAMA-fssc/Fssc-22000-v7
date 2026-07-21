@@ -1,13 +1,13 @@
 """
 deploy/regen_static_agg.py
-Inyector de datos en HTML para el entorno de despliegue Gemini Architecture.
+Inyector de datos en HTML que lee desde backend/src/core/calculos/ e inyecta en los dashboards frontend.
 """
 import json
 import os
 import re
 
-PATH_CALIDAD_RC_CC = os.path.join("frontend", "datos_generados_calidad_rc_cc.json")
-PATH_TRAZABILIDAD_LOTES = os.path.join("frontend", "datos_generados_trazabilidad_lotes.json")
+PATH_CALIDAD_RC_CC = os.path.join("backend", "src", "core", "calculos", "datos_generados_calidad_rc_cc.json")
+PATH_TRAZABILIDAD_LOTES = os.path.join("backend", "src", "core", "calculos", "datos_generados_trazabilidad_lotes.json")
 
 def ejecutar_inyeccion_estatica():
     print(f"[REGEN_STATIC] Leyendo Calidad desde: {PATH_CALIDAD_RC_CC}")
@@ -22,7 +22,14 @@ def ejecutar_inyeccion_estatica():
         with open(PATH_TRAZABILIDAD_LOTES, "r", encoding="utf-8") as f:
             traz_data = json.load(f)
 
-    for html_path in ["index.html", "INGAMA_Dashboar Oficial.html"]:
+    html_targets = [
+        "index.html",
+        "INGAMA_Dashboar Oficial.html",
+        os.path.join("frontend", "index.html"),
+        os.path.join("frontend", "INGAMA_Dashboar Oficial.html")
+    ]
+
+    for html_path in html_targets:
         if not os.path.exists(html_path):
             continue
         print(f"[REGEN_STATIC] Procesando HTML: {html_path}")
