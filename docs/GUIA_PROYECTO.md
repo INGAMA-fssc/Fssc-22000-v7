@@ -1,6 +1,6 @@
-# 🧠 GUÍA DE ARQUITECTURA LÓGICA POR CAPAS - SISTEMA INGAMA FSSC 22000
+# 🧠 GUÍA DE ARQUITECTURA ÉLITE SIMPLIFICADA - SISTEMA INGAMA FSSC 22000
 
-Este documento especifica la estructura oficial por capas e intenciones (*Clean Architecture*) del sistema.
+Este documento especifica la estructura oficial e intenciones (*Clean Architecture*) del sistema INGAMA sin duplicidades.
 
 ---
 
@@ -8,12 +8,8 @@ Este documento especifica la estructura oficial por capas e intenciones (*Clean 
 
 ```
 mi-proyecto/
-├── index.html                                  # Entrypoint Live directo (Render / Vercel Live)
-├── INGAMA_Dashboar Oficial.html                # Respaldo oficial del Dashboard
-│
-├── frontend/                                   # 🎨 INTERFAZ VISUAL Y DASHBOARDS WEB
-│   ├── index.html                              # Dashboard Principal Live en Frontend
-│   └── INGAMA_Dashboar Oficial.html            # Dashboard Respaldo Oficial
+├── index.html                                  # 🌐 Interfaz visual principal (Render / Vercel Live Entrypoint)
+├── INGAMA_Dashboar Oficial.html                # 📄 Respaldo oficial del Dashboard
 │
 ├── backend/                                    # ⚙️ MOTOR DE DATOS, APIS Y LÓGICA DE NEGOCIO
 │   └── src/
@@ -59,7 +55,7 @@ mi-proyecto/
 
 ---
 
-## 💡 RAZÓN TÉCNICA DE LA SEPARACIÓN LÓGICA
+## 💡 RAZÓN TÉCNICA DE LA ESTRUCTURA SIMPLIFICADA
 
-1. **`frontend/`**: Contiene la capa de presentación visual (vistas HTML, estilos CSS y comportamiento de interfaz).
-2. **`backend/src/core/calculos/`**: Almacena las entradas y salidas de los motores de cálculo (algoritmos Python de rendimientos y archivos JSON/JS generados con las métricas computadas).
+1. **`index.html` en la raíz**: Mantiene la compatibilidad 100% inmediata y directa con servidores en la nube como Render o Vercel sin duplicar HTMLs.
+2. **`backend/src/core/calculos/`**: Concentra todas las salidas y cálculos computados (algoritmos Python + datasets JSON/JS generados).

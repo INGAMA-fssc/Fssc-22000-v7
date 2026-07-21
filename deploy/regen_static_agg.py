@@ -1,6 +1,6 @@
 """
 deploy/regen_static_agg.py
-Inyector de datos en HTML que lee desde backend/src/core/calculos/ e inyecta en los dashboards frontend.
+Inyector de datos en HTML que lee desde backend/src/core/calculos/ e inyecta directamente en index.html en la raíz.
 """
 import json
 import os
@@ -24,9 +24,7 @@ def ejecutar_inyeccion_estatica():
 
     html_targets = [
         "index.html",
-        "INGAMA_Dashboar Oficial.html",
-        os.path.join("frontend", "index.html"),
-        os.path.join("frontend", "INGAMA_Dashboar Oficial.html")
+        "INGAMA_Dashboar Oficial.html"
     ]
 
     for html_path in html_targets:
