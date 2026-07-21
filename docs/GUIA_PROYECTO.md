@@ -1,6 +1,6 @@
-# 🧠 GUÍA DE ARQUITECTURA ÉLITE EN ESPAÑOL - SISTEMA INGAMA FSSC 22000
+# 🧠 GUÍA DE ARQUITECTURA ÉLITE ULTRALIMPIA - SISTEMA INGAMA FSSC 22000
 
-Este documento especifica la estructura oficial e intenciones (*Clean Architecture*) del sistema INGAMA totalmente traducida y auto-explicativa en español.
+Este documento especifica la estructura oficial e intenciones (*Clean Architecture*) del sistema INGAMA sin componentes secundarios o innecesarios.
 
 ---
 
@@ -29,9 +29,8 @@ mi-proyecto/
 │       │   │   └── reglas_inocuidad_calidad_rc_cc.py         # Humedad <= 23%, Ombligo < 2%, Lonas < 3%
 │       │   └── reports/                        # Agregadores máster y métricas
 │       │       └── unificador_tendencias_reportes.py         # Unificador máster de tendencias
-│       ├── models/                             # Esquemas de base de datos Pydantic / SQLAlchemy
-│       │   ├── models.py
-│       │   └── database.py
+│       ├── models/                             # Esquemas de base de datos Pydantic
+│       │   └── models.py
 │       └── integrations/                       # Extractores de Google Drive API y conectores
 │           ├── configuracion_ids_google_sheets.py            # Mapa Maestro de 32 IDs de Google Drive
 │           ├── extractor_registros_produccion_rc_pd.py       # Extractor RC.PD.01-13
@@ -42,13 +41,13 @@ mi-proyecto/
 │
 ├── deploy/                                     # 🚀 CONFIGURACIÓN DE DESPLIEGUE Y OPERACIONES
 │   ├── inyector_tendencias_html.py             # Inyector que lee desde backend/src/core/calculos/
-│   ├── sincronizador_base_datos_sqlite.py      # Sincronización SQLite
 │   ├── requirements.txt / render.yaml / vercel.json
 │   └── ACTUALIZAR_DASHBOARD.ps1 / .cmd
 │
 └── docs/                                       # 📖 MANUALES TÉCNICOS Y ESPECIFICACIONES FSSC 22000
     ├── GUIA_PROYECTO.md
     ├── INFORME_FULLSTACK_DASHBOARD.docx
+    ├── INFORME_FULLSTACK_DASHBOARD.md
     ├── INFORME_FULLSTACK_DASHBOARD_COMPLETO.docx
     └── INFORME_FULLSTACK_DASHBOARD_FINAL.docx
 ```
