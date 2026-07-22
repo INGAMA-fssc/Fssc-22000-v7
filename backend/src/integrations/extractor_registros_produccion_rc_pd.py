@@ -935,24 +935,11 @@ def parse_rc_pd_02_tabla(rows):
 # ── RC.PD.03: Fecha (col B=1) + Producción Acumulada MPHC Kg ─────────────────
 def parse_rc_pd_03_tabla(rows):
     """Genera tabla_rows para RC.PD.03: Fecha + Producción Acumulada MPHC Kg.
-    Busca fecha en col A/B/C y la columna ACUMULADA dinámicamente.
+    Extrae Kilos del día (col 16) o Kilos Acumulados (col 18) para mostrar Kg reales.
     """
     base = extract_tab_metrics(rows)
 
-    # Buscar índice de la columna "Producción Acumulada MPHC" o similar en cabeceras
-    prod_acum_idx = None
-    for i, row in enumerate(rows[:12]):
-        for j, cell in enumerate(row):
-            cell_up = str(cell).upper()
-            if "ACUMULA" in cell_up or "MPHC" in cell_up:
-                prod_acum_idx = j
-                break
-        if prod_acum_idx is not None:
-            break
-    if prod_acum_idx is None:
-        prod_acum_idx = 15  # Fallback col P
-
-    SKIP = {"TOTAL", "FECHA", "REGISTRO", "BENEFICIADORA", "PRECLASIFICADO", "SELECCION"}
+    SKIP = {"TOTAL", "FECHA", "REGISTRO", "BENEFICIADORA", "PRECLASIFICADO", "SELECCION", "CONDICIONES"}
 
     tabla_rows = []
     kg_vals = []
@@ -961,7 +948,7 @@ def parse_rc_pd_03_tabla(rows):
     for row in rows:
         # Buscar fecha en col A(0), B(1), C(2)
         fecha = ""
-        for ci in (0, 1, 2):
+        for ci in (1, 0, 2):
             v = _cell(row, ci)
             if v and re.search(r"\d{1,2}[/-]\d{1,2}", v):
                 if not any(kw in v.upper() for kw in SKIP):
@@ -969,17 +956,25 @@ def parse_rc_pd_03_tabla(rows):
                     break
         if not fecha:
             continue
-        kg = _pn(row, prod_acum_idx)
-        if kg is None:
-            for alt in range(max(0, prod_acum_idx-2), min(len(row), prod_acum_idx+3)):
+
+        # Col 16 (idx 16) = Kilos del día, Col 18 (idx 18) = Kilos acumulados
+        kg = _pn(row, 16)
+        if kg is None or kg <= 0:
+            kg = _pn(row, 18)
+        if kg is None or kg <= 0:
+            for alt in (17, 15, 14, 12, 10):
                 v = _pn(row, alt)
-                if v is not None and v > 0:
+                if v is not None and v > 50:
                     kg = v
                     break
+
+        if kg is None:
+            continue
+
         kg_str = _fmt_num(kg)
         tabla_rows.append({"fecha": fecha, "prod_acum_kg": kg_str, "_kg_raw": kg})
-        if kg is not None:
-            kg_vals.append(kg)
+        kg_vals.append(kg)
+
         dt = parse_date(fecha)
         if dt and dt.timestamp() > latest_ts:
             latest_ts = dt.timestamp()
@@ -994,22 +989,12 @@ def parse_rc_pd_03_tabla(rows):
     return base
 
 
-# ── RC.PD.05: Fecha (col B=1) + Total (col AC=28) ────────────────────────────
+# ── RC.PD.05: Fecha (col F=5) + Total kg secado (col AC=28) ──────────────────
 def parse_rc_pd_05_tabla(rows):
-    """Genera tabla_rows para RC.PD.05: Fecha + Total kg (col AC = idx 28).
-    En RC.PD.05 la fecha está en col F (idx 5) ya que cols A-E son de encabezado de planilla.
-    El Total está en col AC (idx 28), buscamos también en rangos cercanos.
+    """Genera tabla_rows para RC.PD.05: Fecha + Total kg secado (col AC = idx 28).
+    Filtra exactamente la celda de Total Kg Secado (col 28 > 100) para evitar celdas vacías o parciales.
     """
     base = parse_rc_pd_05(rows)  # mantener métricas originales
-
-    # Buscar la columna TOTAL dinámicamente
-    total_col_idx = 28  # Col AC por defecto
-    for i, row in enumerate(rows[:10]):
-        for j, cell in enumerate(row):
-            cell_up = str(cell).upper().strip()
-            if cell_up in ("TOTAL", "TOTAL KG", "KG TOTAL") and j > 15:
-                total_col_idx = j
-                break
 
     SKIP = {"TOTAL", "FECHA", "REGISTRO", "BENEFICIADORA", "CILINDRO", "CALIBRE"}
 
@@ -1017,9 +1002,9 @@ def parse_rc_pd_05_tabla(rows):
     kg_vals = []
 
     for row in rows:
-        # Fecha en col F(5) principalmente para RC.PD.05; fallback A/B
+        # Fecha en col F(5) para RC.PD.05
         fecha = ""
-        for ci in (5, 1, 0, 2, 4):
+        for ci in (5, 1, 0, 2):
             v = _cell(row, ci)
             if v and re.search(r"\d{1,2}[/-]\d{1,2}", v):
                 if not any(kw in v.upper() for kw in SKIP):
@@ -1028,19 +1013,21 @@ def parse_rc_pd_05_tabla(rows):
         if not fecha:
             continue
 
-        total_kg = _pn(row, total_col_idx)
-        if total_kg is None:
-            for alt_idx in range(max(15, total_col_idx-3), min(len(row), total_col_idx+3)):
-                v = _pn(row, alt_idx)
-                if v is not None and v > 50:
+        # Col 28 (idx 28) = Total Kg Secado acumulado por grupo
+        total_kg = _pn(row, 28)
+        if total_kg is None or total_kg < 100:
+            # Intentar col 23 (Total ingreso) o col 24 (Salida cilindro)
+            for alt in (27, 24, 23):
+                v = _pn(row, alt)
+                if v is not None and v > 500:
                     total_kg = v
                     break
-        if total_kg is None:
+
+        if total_kg is None or total_kg < 100:
             continue
 
         tabla_rows.append({"fecha": fecha, "total_kg": _fmt_num(total_kg), "_kg_raw": total_kg})
-        if total_kg is not None:
-            kg_vals.append(total_kg)
+        kg_vals.append(total_kg)
 
     total = _safe_sum(kg_vals)
     base["tabla_rows"] = tabla_rows
