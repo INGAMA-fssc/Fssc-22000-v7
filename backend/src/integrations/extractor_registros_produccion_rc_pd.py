@@ -870,15 +870,612 @@ def parse_rc_pd_13(rows):
 
 
 # ── Dispatcher de parsers especializados ─────────────────────────────────────
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PARSERS DE TABLA_ROWS — Columnas específicas para RC.TR.02 (informe trazabilidad)
+# Cada función devuelve tabla_rows además de las métricas originales
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def _fmt_num(v):
+    """Formatea número con separadores para display."""
+    if v is None:
+        return "—"
+    try:
+        f = float(v)
+        if f == int(f):
+            return f"{int(f):,}".replace(",", ".")
+        return f"{f:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    except Exception:
+        return str(v)
+
+
+def _safe_sum(vals):
+    """Suma segura ignorando None."""
+    nums = [v for v in vals if v is not None]
+    return round(sum(nums), 4) if nums else None
+
+
+# ── RC.PD.02: Registro completo — todas las filas de datos del lote ────────────
+def parse_rc_pd_02_tabla(rows):
+    """Genera tabla_rows con todas las filas de datos del registro RC.PD.02."""
+    base = extract_tab_metrics(rows)
+
+    tabla_rows = []
+    # Buscar la fila de cabecera (contiene "FECHA" o "CP" o similar)
+    header_idx = -1
+    for i, row in enumerate(rows):
+        if any("FECHA" in str(c).upper() or "CP" in str(c).upper() for c in row[:6]):
+            header_idx = i
+            break
+    if header_idx == -1 and len(rows) > 3:
+        header_idx = 3
+
+    if header_idx != -1 and header_idx + 1 < len(rows):
+        headers = [_cell(rows[header_idx], j) for j in range(min(len(rows[header_idx]), 20))]
+        for row in rows[header_idx + 1:]:
+            if not row or not any(c.strip() for c in row[:5]):
+                continue
+            fecha = _cell(row, 0) or _cell(row, 1)
+            if not fecha or "TOTAL" in fecha.upper():
+                continue
+            row_dict = {}
+            for j, h in enumerate(headers):
+                val = _cell(row, j)
+                if val:
+                    row_dict[h or f"Col{j+1}"] = val
+            if row_dict:
+                tabla_rows.append(row_dict)
+
+    base["tabla_rows"] = tabla_rows
+    base["tabla_headers"] = [_cell(rows[header_idx], j) for j in range(min(len(rows[header_idx]), 20))] if header_idx != -1 else []
+    return base
+
+
+# ── RC.PD.03: Fecha (col B=1) + Producción Acumulada MPHC Kg ─────────────────
+def parse_rc_pd_03_tabla(rows):
+    """Genera tabla_rows para RC.PD.03: Fecha + Producción Acumulada MPHC Kg.
+    Busca fecha en col A/B/C y la columna ACUMULADA dinámicamente.
+    """
+    base = extract_tab_metrics(rows)
+
+    # Buscar índice de la columna "Producción Acumulada MPHC" o similar en cabeceras
+    prod_acum_idx = None
+    for i, row in enumerate(rows[:12]):
+        for j, cell in enumerate(row):
+            cell_up = str(cell).upper()
+            if "ACUMULA" in cell_up or "MPHC" in cell_up:
+                prod_acum_idx = j
+                break
+        if prod_acum_idx is not None:
+            break
+    if prod_acum_idx is None:
+        prod_acum_idx = 15  # Fallback col P
+
+    SKIP = {"TOTAL", "FECHA", "REGISTRO", "BENEFICIADORA", "PRECLASIFICADO", "SELECCION"}
+
+    tabla_rows = []
+    kg_vals = []
+    latest, latest_ts = "", 0
+
+    for row in rows:
+        # Buscar fecha en col A(0), B(1), C(2)
+        fecha = ""
+        for ci in (0, 1, 2):
+            v = _cell(row, ci)
+            if v and re.search(r"\d{1,2}[/-]\d{1,2}", v):
+                if not any(kw in v.upper() for kw in SKIP):
+                    fecha = v
+                    break
+        if not fecha:
+            continue
+        kg = _pn(row, prod_acum_idx)
+        if kg is None:
+            for alt in range(max(0, prod_acum_idx-2), min(len(row), prod_acum_idx+3)):
+                v = _pn(row, alt)
+                if v is not None and v > 0:
+                    kg = v
+                    break
+        kg_str = _fmt_num(kg)
+        tabla_rows.append({"fecha": fecha, "prod_acum_kg": kg_str, "_kg_raw": kg})
+        if kg is not None:
+            kg_vals.append(kg)
+        dt = parse_date(fecha)
+        if dt and dt.timestamp() > latest_ts:
+            latest_ts = dt.timestamp()
+            latest = fecha
+
+    total_kg = _safe_sum(kg_vals)
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {"fecha": "TOTAL", "prod_acum_kg": _fmt_num(total_kg)}
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
+    return base
+
+
+# ── RC.PD.05: Fecha (col B=1) + Total (col AC=28) ────────────────────────────
+def parse_rc_pd_05_tabla(rows):
+    """Genera tabla_rows para RC.PD.05: Fecha + Total kg (col AC = idx 28).
+    En RC.PD.05 la fecha está en col F (idx 5) ya que cols A-E son de encabezado de planilla.
+    El Total está en col AC (idx 28), buscamos también en rangos cercanos.
+    """
+    base = parse_rc_pd_05(rows)  # mantener métricas originales
+
+    # Buscar la columna TOTAL dinámicamente
+    total_col_idx = 28  # Col AC por defecto
+    for i, row in enumerate(rows[:10]):
+        for j, cell in enumerate(row):
+            cell_up = str(cell).upper().strip()
+            if cell_up in ("TOTAL", "TOTAL KG", "KG TOTAL") and j > 15:
+                total_col_idx = j
+                break
+
+    SKIP = {"TOTAL", "FECHA", "REGISTRO", "BENEFICIADORA", "CILINDRO", "CALIBRE"}
+
+    tabla_rows = []
+    kg_vals = []
+
+    for row in rows:
+        # Fecha en col F(5) principalmente para RC.PD.05; fallback A/B
+        fecha = ""
+        for ci in (5, 1, 0, 2, 4):
+            v = _cell(row, ci)
+            if v and re.search(r"\d{1,2}[/-]\d{1,2}", v):
+                if not any(kw in v.upper() for kw in SKIP):
+                    fecha = v
+                    break
+        if not fecha:
+            continue
+
+        total_kg = _pn(row, total_col_idx)
+        if total_kg is None:
+            for alt_idx in range(max(15, total_col_idx-3), min(len(row), total_col_idx+3)):
+                v = _pn(row, alt_idx)
+                if v is not None and v > 50:
+                    total_kg = v
+                    break
+        if total_kg is None:
+            continue
+
+        tabla_rows.append({"fecha": fecha, "total_kg": _fmt_num(total_kg), "_kg_raw": total_kg})
+        if total_kg is not None:
+            kg_vals.append(total_kg)
+
+    total = _safe_sum(kg_vals)
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {"fecha": "TOTAL", "total_kg": _fmt_num(total)}
+    return base
+
+
+# ── RC.PD.06 (datos de RC.PD.07): Fecha col B + Total col G ──────────────────
+def parse_rc_pd_06_from_07_tabla(rows):
+    """
+    RC.PD.06 — Salida de Cilindros — Ingreso a Depósito MPS:
+      Fecha = col B (índice 1) — formatos variados: "16-1", "16/01", etc.
+      Total Kg despacho = col G (índice 6)
+    Filtro anti-encabezado: skippea filas con keywords de texto del sheet.
+    """
+    base = extract_tab_metrics(rows)
+
+    tabla_rows = []
+    kg_vals = []
+    latest, latest_ts = "", 0
+
+    SKIP_KWORDS = {"REGISTRO", "BENEFICIADORA", "SALIDA", "INGRESO", "CILINDRO",
+                   "FECHA", "TOTAL", "RESPONSABLE", "CONTROL", "CODIGO"}
+
+    for row in rows:
+        # Buscar fecha en col B(1), A(0), C(2)
+        fecha = ""
+        for ci in (1, 0, 2):
+            v = _cell(row, ci)
+            if not v:
+                continue
+            # Aceptar: "16-1", "16/01", fechas completas, numeros de dia
+            if re.search(r"\d{1,2}[/-]\d{1,4}", v) or re.search(r"\d{1,2}[/-][a-zA-Z]{3}", v):
+                if not any(kw in v.upper() for kw in SKIP_KWORDS):
+                    fecha = v
+                    break
+        if not fecha:
+            continue
+
+        total_kg = _pn(row, 6)  # Col G
+        if total_kg is None or total_kg <= 0:
+            continue
+        # Filtrar valores extremadamente grandes (errores de celdas mergeadas)
+        if total_kg > 1000000:
+            continue
+
+        tabla_rows.append({
+            "fecha": fecha,
+            "total_kg_despacho": _fmt_num(total_kg),
+            "_kg_raw": total_kg
+        })
+        kg_vals.append(total_kg)
+        dt = parse_date(fecha)
+        if dt and dt.timestamp() > latest_ts:
+            latest_ts = dt.timestamp()
+            latest = fecha
+
+    total = _safe_sum(kg_vals)
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {"fecha": "TOTAL", "total_kg_despacho": _fmt_num(total)}
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
+    return base
+
+
+# ── RC.PD.07: Col I=fecha, Col H=N°PLLA, Col Z=Kg (hasta BSI 03-26 → Col AA) ─
+def parse_rc_pd_07_tabla(rows):
+    """
+    RC.PD.07 tabla propia:
+      Col I (idx 8) = Fecha ingreso
+      Col H (idx 7) = N° PLLA
+      Col Z (idx 25) = Kg (hasta BSI 03-26); Col AA (idx 26) = Total lotes siguientes
+    
+    Filtra filas de encabezado del sheet (texto largo, sin fecha válida en col I).
+    """
+    base = extract_tab_metrics(rows)
+
+    tabla_rows = []
+    kg_vals = []
+    latest, latest_ts = "", 0
+
+    # Palabras clave que indican fila de encabezado/texto del sheet
+    SKIP_KEYWORDS = {"REGISTRO", "BENEFICIADORA", "INGRESO", "SALIDA", "MPSC",
+                     "SANCOCHADO", "CARACTERISTICA", "FECHA", "PLLA", "PLANILLA",
+                     "RESPONSABLE", "CONTROL"}
+
+    for row in rows:
+        fecha = _cell(row, 8)   # Col I
+        plla_raw = _cell(row, 7)    # Col H
+
+        # Filtrar filas de texto/encabezado:
+        # 1. Si el texto de plla_raw es demasiado largo (encabezado del sheet)
+        if len(plla_raw) > 30:
+            continue
+        # 2. Si cualquier palabra clave de encabezado aparece en plla o fecha
+        fecha_up = fecha.upper()
+        plla_up = plla_raw.upper()
+        if any(kw in plla_up or kw in fecha_up for kw in SKIP_KEYWORDS):
+            continue
+        # 3. Si TOTAL aparece en fecha o plla
+        if "TOTAL" in fecha_up or "TOTAL" in plla_up:
+            continue
+
+        kg_z = _pn(row, 25)     # Col Z
+        kg_aa = _pn(row, 26)    # Col AA
+
+        # Usar Z si tiene valor razonable (< 1M kg), si no AA
+        if kg_z is not None and 0 < kg_z < 500000:
+            kg = kg_z
+        elif kg_aa is not None and 0 < kg_aa < 500000:
+            kg = kg_aa
+        else:
+            kg = None
+
+        if kg is None:
+            continue
+
+        plla_display = plla_raw if plla_raw else "—"
+        fecha_display = fecha if fecha else "—"
+
+        tabla_rows.append({
+            "fecha": fecha_display,
+            "plla": plla_display,
+            "kg": _fmt_num(kg),
+            "_kg_raw": kg
+        })
+        kg_vals.append(kg)
+
+        dt = parse_date(fecha)
+        if dt and dt.timestamp() > latest_ts:
+            latest_ts = dt.timestamp()
+            latest = fecha
+
+    total = _safe_sum(kg_vals)
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {"fecha": "TOTAL", "plla": "", "kg": _fmt_num(total)}
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
+    return base
+
+
+# ── RC.PD.08 (enriquecido): 2 tablas ─────────────────────────────────────────
+def parse_rc_pd_08_tabla(rows):
+    """
+    RC.PD.08 genera 2 tabla_rows:
+      tabla_quebrado: Fecha(col C=2) + PLLA + Almendra Sancochada Kg
+      tabla_clasificada: Fecha(col C=2) + PLLA + Suma 1ra+Broken (col K=10)
+    Busca PLLA y Sancochada dinámicamente en más filas de cabecera.
+    Filtra filas de texto de encabezado del sheet.
+    """
+    base = parse_rc_pd_08(rows)  # conservar métricas originales
+
+    tabla_quebrado = []
+    tabla_clasificada = []
+    kg_sanc_vals = []
+    kg_clas_vals = []
+    latest, latest_ts = "", 0
+
+    # Buscar índice de columna PLLA y Sancochada en las primeras 15 filas
+    plla_idx = None
+    sanc_idx = None
+    for i, row in enumerate(rows[:15]):
+        for j, cell in enumerate(row):
+            cell_up = str(cell).upper().strip()
+            if ("PLLA" in cell_up or "PLANILLA" in cell_up) and plla_idx is None and j < 8:
+                plla_idx = j
+            if ("SANCOCHA" in cell_up or "SANCOCHAD" in cell_up or "ALMENDRA S" in cell_up) and sanc_idx is None:
+                sanc_idx = j
+    if plla_idx is None:
+        plla_idx = 0  # fallback col A
+    if sanc_idx is None:
+        sanc_idx = 3  # fallback col D
+
+    SKIP_WORDS = {"TOTAL", "FECHA", "PLLA", "PLANILLA", "REGISTRO", "BENEFICIADORA",
+                  "ALMENDRA", "QUEBRADO", "SANCOCHAD", "PELADA", "CLASIFICAD",
+                  "TIPO", "CORTE", "CALIDAD"}
+
+    for row in rows:
+        # Col C (idx 2) confirmada por usuario; col B solo tiene texto de etiqueta
+        fecha = _cell(row, 2)
+        if not fecha:
+            continue
+        fecha_up = fecha.upper()
+        # Filtrar filas de encabezado/texto
+        if any(kw in fecha_up for kw in SKIP_WORDS):
+            continue
+        # Aceptar formatos: "16-1", "16/01/2026", "3-1-26", DD/MM/YY, etc.
+        if not re.search(r"\d{1,2}[/-]\d{1,2}", fecha):
+            continue
+
+        plla = _cell(row, plla_idx)
+        # Filtrar plla que sea texto de encabezado
+        if len(plla) > 20 or any(kw in plla.upper() for kw in SKIP_WORDS):
+            plla = "—"
+
+        kg_sanc = _pn(row, sanc_idx)
+        # Si el sanc_idx no dio resultado, buscar en rango D-G (cols 3-6)
+        if kg_sanc is None:
+            for alt in (3, 4, 5, 6, 7):
+                v = _pn(row, alt)
+                if v is not None and 0 < v < 50000:
+                    kg_sanc = v
+                    break
+
+        kg_clas = _pn(row, 10)   # Col K = suma 1ra + broken
+        if kg_clas is None:
+            for alt in (9, 11, 12, 8):
+                v = _pn(row, alt)
+                if v is not None and 0 < v < 50000:
+                    kg_clas = v
+                    break
+
+        # Tabla A: quebrado / sancochado
+        if kg_sanc is not None and 0 < kg_sanc < 100000:
+            tabla_quebrado.append({
+                "fecha": fecha,
+                "plla": plla or "—",
+                "kg_sancochada": _fmt_num(kg_sanc),
+                "_kg_raw": kg_sanc
+            })
+            kg_sanc_vals.append(kg_sanc)
+
+        # Tabla B: clasificada
+        if kg_clas is not None and 0 < kg_clas < 100000:
+            tabla_clasificada.append({
+                "fecha": fecha,
+                "plla": plla or "—",
+                "kg_clasificada": _fmt_num(kg_clas),
+                "_kg_raw": kg_clas
+            })
+            kg_clas_vals.append(kg_clas)
+
+        dt = parse_date(fecha)
+        if dt and dt.timestamp() > latest_ts:
+            latest_ts = dt.timestamp()
+            latest = fecha
+
+    total_sanc = _safe_sum(kg_sanc_vals)
+    total_clas = _safe_sum(kg_clas_vals)
+
+    # Calcular merma (sancochada - clasificada)
+    merma = None
+    merma_pct = None
+    if total_sanc and total_clas:
+        merma = round(total_sanc - total_clas, 4)
+        if total_sanc > 0:
+            merma_pct = round(merma / total_sanc * 100, 2)
+
+    base["tabla_quebrado"] = tabla_quebrado
+    base["tabla_quebrado_total"] = {
+        "fecha": "TOTAL",
+        "plla": "",
+        "kg_sancochada": _fmt_num(total_sanc)
+    }
+    base["tabla_clasificada"] = tabla_clasificada
+    base["tabla_clasificada_total"] = {
+        "fecha": "TOTAL",
+        "plla": "",
+        "kg_clasificada": _fmt_num(total_clas)
+    }
+    base["merma_kg"] = _fmt_num(merma)
+    base["merma_pct"] = f"{merma_pct}%" if merma_pct is not None else "—"
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
+
+    return base
+
+
+# ── RC.PD.09: 2 PLLAs — Fechas cols C,K; KG cols G,M ─────────────────────────
+def parse_rc_pd_09_tabla(rows):
+    """
+    RC.PD.09 — tabla con 2 grupos de PLLA:
+      PLLA 1: Fecha=col C(2), KG Salida Embalado=col G(6)
+      PLLA 2: Fecha=col K(10), KG Salida Embalado=col M(12)
+    """
+    base = parse_rc_pd_09(rows)  # conservar métricas originales
+
+    tabla_rows = []
+    kg_vals_1 = []
+    kg_vals_2 = []
+
+    for row in rows:
+        fecha_1 = _cell(row, 2)   # Col C
+        fecha_2 = _cell(row, 10)  # Col K
+        kg_1 = _pn(row, 6)        # Col G
+        kg_2 = _pn(row, 12)       # Col M
+
+        # Necesitamos al menos una fecha válida con dato
+        has_1 = bool(fecha_1 and re.match(r"\d{1,2}[/-]\d{1,2}", fecha_1)) and kg_1 is not None
+        has_2 = bool(fecha_2 and re.match(r"\d{1,2}[/-]\d{1,2}", fecha_2)) and kg_2 is not None
+
+        if not has_1 and not has_2:
+            continue
+
+        row_dict = {
+            "fecha_plla1": fecha_1 if has_1 else "—",
+            "plla1": "PLLA 1",
+            "kg_plla1": _fmt_num(kg_1) if has_1 else "—",
+            "_kg1_raw": kg_1 if has_1 else None,
+            "fecha_plla2": fecha_2 if has_2 else "—",
+            "plla2": "PLLA 2",
+            "kg_plla2": _fmt_num(kg_2) if has_2 else "—",
+            "_kg2_raw": kg_2 if has_2 else None,
+        }
+        tabla_rows.append(row_dict)
+        if has_1 and kg_1:
+            kg_vals_1.append(kg_1)
+        if has_2 and kg_2:
+            kg_vals_2.append(kg_2)
+
+    total_1 = _safe_sum(kg_vals_1)
+    total_2 = _safe_sum(kg_vals_2)
+    total_all = _safe_sum([v for v in [total_1, total_2] if v])
+
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {
+        "fecha_plla1": "TOTAL",
+        "plla1": "",
+        "kg_plla1": _fmt_num(total_1),
+        "fecha_plla2": "",
+        "plla2": "",
+        "kg_plla2": _fmt_num(total_2),
+    }
+    base["tabla_total_general"] = _fmt_num(total_all)
+    return base
+
+
+# ── RC.PD.10: Fechas col B, PLLA col C, Cajas col AE, Mini tabla AB/AC/AD ─────
+def parse_rc_pd_10_tabla(rows):
+    """
+    RC.PD.10:
+      Col B(1)=Fecha, Col C(2)=N°PLLA, Col AE(30)=Total Cajas
+      Kilos=20 (fijo), TotalKg=Cajas×20
+      Mini tabla: Chía=último col AB(27), Chala=último col AD(29), Sobrón=penúlt. col AC(28)
+    """
+    base = parse_rc_pd_10(rows)  # conservar métricas originales
+
+    tabla_rows = []
+    cajas_vals = []
+    kg_vals = []
+    ab_vals = []  # Chía
+    ac_vals = []  # Sobrón
+    ad_vals = []  # Chala
+
+    for row in rows:
+        fecha = _cell(row, 1)   # Col B
+        if not fecha or "TOTAL" in fecha.upper():
+            continue
+        if not re.match(r"\d{1,2}[/-]\d{1,2}", fecha):
+            continue
+
+        plla = _cell(row, 2)     # Col C
+        cajas = _pn(row, 30)     # Col AE
+        if cajas is None:
+            continue
+
+        kilos_fijo = 20
+        total_kg = round(cajas * kilos_fijo, 4) if cajas else None
+
+        tabla_rows.append({
+            "fecha": fecha,
+            "plla": plla or "—",
+            "cajas": _fmt_num(cajas),
+            "kilos": str(kilos_fijo),
+            "total_kg": _fmt_num(total_kg),
+            "_cajas_raw": cajas,
+            "_totalkg_raw": total_kg
+        })
+        if cajas:
+            cajas_vals.append(cajas)
+        if total_kg:
+            kg_vals.append(total_kg)
+
+        # Mini tabla valores
+        v_ab = _pn(row, 27)  # Col AB → Chía
+        v_ac = _pn(row, 28)  # Col AC → Sobrón
+        v_ad = _pn(row, 29)  # Col AD → Chala
+        if v_ab is not None:
+            ab_vals.append(v_ab)
+        if v_ac is not None:
+            ac_vals.append(v_ac)
+        if v_ad is not None:
+            ad_vals.append(v_ad)
+
+    total_cajas = _safe_sum(cajas_vals)
+    total_kg_all = _safe_sum(kg_vals)
+
+    # Mini tabla: último de AB, último de AD, penúltimo de AC
+    mini_chia = ab_vals[-1] if ab_vals else None
+    mini_chala = ad_vals[-1] if ad_vals else None
+    mini_sobron = ac_vals[-2] if len(ac_vals) >= 2 else (ac_vals[-1] if ac_vals else None)
+
+    # Calcular merma: total kg procesados vs total declarado
+    total_clasificado = _safe_sum([v for v in [mini_chia, mini_chala, mini_sobron] if v])
+    merma = None
+    merma_pct = None
+    if total_kg_all and total_clasificado:
+        merma = round(total_kg_all - total_clasificado, 4)
+        merma_pct = round(merma / total_kg_all * 100, 2) if total_kg_all else None
+
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {
+        "fecha": "TOTAL",
+        "plla": "",
+        "cajas": _fmt_num(total_cajas),
+        "kilos": "20",
+        "total_kg": _fmt_num(total_kg_all)
+    }
+    base["mini_tabla"] = [
+        {"tipo": "Chía", "kg": _fmt_num(mini_chia)},
+        {"tipo": "Chala", "kg": _fmt_num(mini_chala)},
+        {"tipo": "Sobrón", "kg": _fmt_num(mini_sobron)},
+    ]
+    base["merma_kg"] = _fmt_num(merma)
+    base["merma_pct"] = f"{merma_pct}%" if merma_pct is not None else "—"
+    return base
+
+
 _CUSTOM_PARSERS = {
-    "RC.PD.05": parse_rc_pd_05,
-    "RC.PD.08": parse_rc_pd_08,
-    "RC.PD.09": parse_rc_pd_09,
-    "RC.PD.10": parse_rc_pd_10,
+    "RC.PD.02": parse_rc_pd_02_tabla,
+    "RC.PD.03": parse_rc_pd_03_tabla,
+    "RC.PD.05": parse_rc_pd_05_tabla,
+    "RC.PD.06": parse_rc_pd_06_from_07_tabla,
+    "RC.PD.07": parse_rc_pd_07_tabla,
+    "RC.PD.08": parse_rc_pd_08_tabla,
+    "RC.PD.09": parse_rc_pd_09_tabla,
+    "RC.PD.10": parse_rc_pd_10_tabla,
     "RC.PD.11": parse_rc_pd_11,
     "RC.PD.12": parse_rc_pd_12,
     "RC.PD.13": parse_rc_pd_13,
 }
+
 
 
 def parse_tab(code, rows):
@@ -924,6 +1521,18 @@ def summarize_record(code, sheet_id):
                     "metrics": info["metrics"],
                     "latestDate": info["latestDate"],
                     "runs_detail": info.get("runs_detail", []),
+                    # Campos de tabla_rows para RC.TR.02
+                    "tabla_rows": info.get("tabla_rows", []),
+                    "tabla_headers": info.get("tabla_headers", []),
+                    "tabla_total": info.get("tabla_total", {}),
+                    "tabla_quebrado": info.get("tabla_quebrado", []),
+                    "tabla_quebrado_total": info.get("tabla_quebrado_total", {}),
+                    "tabla_clasificada": info.get("tabla_clasificada", []),
+                    "tabla_clasificada_total": info.get("tabla_clasificada_total", {}),
+                    "mini_tabla": info.get("mini_tabla", []),
+                    "merma_kg": info.get("merma_kg", "—"),
+                    "merma_pct": info.get("merma_pct", "—"),
+                    "tabla_total_general": info.get("tabla_total_general", "—"),
                 }
                 if info["latestDateTs"] > best_date_ts:
                     best_date_ts = info["latestDateTs"]

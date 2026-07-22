@@ -67579,156 +67579,268 @@ function renderTrazTabContent() {
           <div class="signature-box"><div class="signature-line"></div>Jefe de Producción</div>
         </div>
       </div>
-    `;
-  } else if (currentTrazTab === 2) {
-    // 🏭 RC.TR.02 PRODUCCION - CONSOLIDADO CONTINUO (UN REGISTRO DEBAJO DE OTRO)
-    
-    // Generar contenido dinámico de todos los registros uno debajo de otro
-    let contentHtml = '';
-    const lotDataRaw = (window.TRAZABILIDAD_DATA_BY_LOTE && window.TRAZABILIDAD_DATA_BY_LOTE[currentTrazLote]) || window.TRAZABILIDAD_DATA || {};
-    const t2 = lotDataRaw.rc_tr_02 || {};
-    const recepciones = t2.recepciones || [];
+    `;  } else if (currentTrazTab === 2) {
+    // ═══════════════════════════════════════════════════════════════════
+    // 🏭 RC.TR.02 — INFORME DE PRODUCCIÓN CONSOLIDADO (stacked vertical)
+    // Tablas por columnas específicas, dinámicas por lote seleccionado
+    // ═══════════════════════════════════════════════════════════════════
 
-    // Helper para obtener el nombre del registro de producción
-    function getPDRecordName(code) {
-      if (window.CONFIGURACION_RANGOS_REGISTROS && window.CONFIGURACION_RANGOS_REGISTROS.produccion && window.CONFIGURACION_RANGOS_REGISTROS.produccion[code]) {
-        return window.CONFIGURACION_RANGOS_REGISTROS.produccion[code].nombre;
-      }
-      const fallbackNames = {
-        "RC.PD.02": "Control de Calibrado e Inspección de Tolvas",
-        "RC.PD.03": "Control de Descarga y Selección Manual",
-        "RC.PD.04": "Control de Secado y Temperaturas",
-        "RC.PD.05": "Humedad de Salida de Secado",
-        "RC.PD.06": "Control de Envasado y Sellado al Vacío",
-        "RC.PD.07": "Control de Pesado y Embalado",
-        "RC.PD.08": "Rendimiento y Merma de Pelada",
-        "RC.PD.09": "Humedad Final de Deshidratado",
-        "RC.PD.10": "Control de Despacho de Producto Terminado",
-        "RC.PD.11": "Control de Trazabilidad Interna de Planta",
-        "RC.PD.12": "Control de Residuos de Pelado y Clasificación",
-        "RC.PD.13": "Control de Limpieza y Sanitización de Equipos"
-      };
-      return fallbackNames[code] || "Registro de Control de Procesos";
+    const RCPD = window.PRODUCCION_AGGREGATES_GENERATED || {};
+
+    // Helper: obtener byTab del lote activo para un código de registro
+    function getTabData(code, loteKey) {
+      const rec = RCPD[code];
+      if (!rec || !rec.byTab) return null;
+      const cleanSel = String(loteKey).replace(/\s+/g, '').toUpperCase().replace(/-26$/,'');
+      const found = Object.keys(rec.byTab).find(k => {
+        const cleanK = String(k).replace(/\s+/g, '').toUpperCase().replace(/-26$/,'');
+        return cleanK === cleanSel || cleanK.includes(cleanSel) || cleanSel.includes(cleanK);
+      });
+      return found ? rec.byTab[found] : null;
     }
 
-    for (let i = 2; i <= 13; i++) {
-      let code = "RC.PD." + (i < 10 ? "0" + i : i);
-      let recordName = getPDRecordName(code);
-      
-      // Estilos de cabecera de sección personalizados según el tipo de registro
-      let secClass = "sec-blue";
-      if (code === "RC.PD.05" || code === "RC.PD.09") secClass = "sec-yellow";
-      if (code === "RC.PD.07" || code === "RC.PD.13") secClass = "sec-green";
-      
-      contentHtml += `<div class="report-section-hdr ${secClass}" style="margin-top: 25px; margin-bottom: 8px;"><span>${code} - ${recordName}</span></div>`;
-      
-      if (code === "RC.PD.08") {
-        const kgPelados = getProdValForTab(currentTrazLote, "RC.PD.08", "Kg Total Clasificada", null);
-        const yieldPct = getProdValForTab(currentTrazLote, "RC.PD.08", "% Corte", null);
-        const kgMP = t2.materia_prima_kilos || 55920;
-        const mermaKg = kgMP - (kgPelados || 21923.4);
-        const mermaPct = (mermaKg / kgMP) * 100;
-        
-        contentHtml += `
-          <table class="report-data-table" style="margin-bottom: 20px;">
-            <thead><tr><th>ETAPA PROCESO</th><th>% HUMEDAD PROMEDIO</th><th style="text-align:right;">KILOS PELADOS (kg)</th><th style="text-align:right;">% RENDIMIENTO</th><th style="text-align:center;">DESTINO</th></tr></thead>
-            <tbody>
-              <tr>
-                <td>Pelado y Clasificación Cruda</td>
-                <td>${yieldPct ? yieldPct + '%' : '3.2%'}</td>
-                <td style="text-align:right; font-weight:bold;">${kgPelados ? Number(kgPelados).toLocaleString('es-ES') + ' kg' : '21.923,4 kg'}</td>
-                <td style="text-align:right;">${kgPelados ? ((kgPelados / kgMP)*100).toFixed(1) + '%' : '44.3%'}</td>
-                <td style="text-align:center;">Exportación USA</td>
-              </tr>
-              <tr class="row-total">
-                <td colspan="2">TOTAL ALMENDRA PELADA CLASIFICADA:</td>
-                <td style="text-align:right;">${kgPelados ? Number(kgPelados).toLocaleString('es-ES') + ' kg' : '21.923,4 kg'}</td>
-                <td style="text-align:right;">${kgPelados ? ((kgPelados / kgMP)*100).toFixed(1) + '%' : '44.3%'}</td>
-                <td style="text-align:center;"><span class="badge-ok">MASA PT</span></td>
-              </tr>
-              <tr class="row-merma">
-                <td colspan="2">MERMA POR CÁSCARA Y DESECHOS EN PROCESO:</td>
-                <td style="text-align:right;">${Number(mermaKg).toLocaleString('es-ES')} kg</td>
-                <td style="text-align:right;">${mermaPct.toFixed(1)}%</td>
-                <td style="text-align:center;">CÁSCARA Y POLVILLO</td>
-              </tr>
-            </tbody>
-          </table>
-        `;
-      } else if (code === "RC.PD.09") {
-        const temp = getProdValForTab(currentTrazLote, "RC.PD.09", "Temp Deshidratacion C", null);
-        const hum = getProdValForTab(currentTrazLote, "RC.PD.09", "% Humedad Final", null);
-        const pccOk = getProdValForTab(currentTrazLote, "RC.PD.09", "% Cumplimiento PCC-01", null);
-        
-        contentHtml += `
-          <table class="report-data-table" style="margin-bottom: 20px;">
-            <thead><tr><th>PROCESO MONITOREADO</th><th>TEMP. PROMEDIO (°C)</th><th>HUMEDAD FINAL (%)</th><th style="text-align:center;">ESTADO EVALUACIÓN PCC-01</th></tr></thead>
-            <tbody>
-              <tr>
-                <td>Deshidratado en Hornos de Flujo</td>
-                <td>${temp ? temp + ' °C' : '78.0 °C'}</td>
-                <td>${hum ? hum + '%' : '3.1%'}</td>
-                <td style="text-align:center; color:#15803d; font-weight:bold;">✔️ ${pccOk === 100 || pccOk === null ? 'CUMPLE PCC-01 CONFORME' : 'DESVIACIÓN CORREGIDA'}</td>
-              </tr>
-            </tbody>
-          </table>
-        `;
+    // Helper: construir tabla HTML genérica
+    function buildTableHtml(headers, rows, totalRow, mermaRow, extraClass) {
+      if (!rows || !rows.length) {
+        return `<p style="color:var(--ink-400); font-size:12px; padding:8px;">Sin datos para este lote.</p>`;
+      }
+      let t = `<table class="report-data-table ${extraClass||''}" style="width:100%; margin-bottom:12px; font-size:12px;">`;
+      t += `<thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+      rows.forEach(r => {
+        t += `<tr>${r.map((c,i) => `<td${i===0?'':' style="text-align:right;"'}>${c}</td>`).join('')}</tr>`;
+      });
+      if (totalRow) {
+        t += `<tr class="row-total">${totalRow.map((c,i) => `<td${i===0?' style="font-weight:800;"':' style="text-align:right; font-weight:800;"'}>${c}</td>`).join('')}</tr>`;
+      }
+      if (mermaRow) {
+        t += `<tr class="row-merma">${mermaRow.map((c,i) => `<td${i===0?' style="color:#b45309;"':' style="text-align:right; color:#b45309;"'}>${c}</td>`).join('')}</tr>`;
+      }
+      t += '</tbody></table>';
+      return t;
+    }
+
+    // ── Sección auxiliar: encabezado de sección ──────────────────────────────
+    function sectionHdr(code, label, colorClass) {
+      const cls = colorClass || 'sec-blue';
+      return `<div class="report-section-hdr ${cls}" style="margin:18px 0 8px; font-size:13px;">
+        <span>${code} — ${label}</span>
+      </div>`;
+    }
+
+    // ── RC.PD.02: Full width, todas las filas del registro ───────────────────
+    const pd02 = getTabData('RC.PD.02', currentTrazLote);
+    let html02 = sectionHdr('RC.PD.02','Control de Calibrado e Inspección de Tolvas','sec-blue');
+    if (pd02 && pd02.tabla_rows && pd02.tabla_rows.length) {
+      const hdrs02 = pd02.tabla_headers && pd02.tabla_headers.length
+        ? pd02.tabla_headers.filter(h => h)
+        : Object.keys(pd02.tabla_rows[0]).filter(k => !k.startsWith('_'));
+      const rows02 = pd02.tabla_rows.map(r => hdrs02.map(h => r[h] || '—'));
+      html02 += buildTableHtml(hdrs02, rows02, null, null);
+    } else if (pd02 && pd02.metrics) {
+      // Fallback: mostrar métricas disponibles
+      const mk = Object.keys(pd02.metrics).filter(k => !k.startsWith('Columna') && !k.startsWith('BENEFICIADORA'));
+      if (mk.length) {
+        html02 += `<table class="report-data-table" style="width:100%;font-size:12px;margin-bottom:12px;"><thead><tr><th>Parámetro</th><th>Valor</th></tr></thead><tbody>`;
+        mk.forEach(k => {
+          const v = pd02.metrics[k].valor;
+          html02 += `<tr><td style="font-weight:700;">${k}</td><td style="text-align:right;">${typeof v==='number'?v.toLocaleString('es-ES'):v}</td></tr>`;
+        });
+        html02 += `</tbody></table>`;
       } else {
-        const sheetData = window.PRODUCCION_AGGREGATES_GENERATED ? window.PRODUCCION_AGGREGATES_GENERATED[code] : null;
-        let matchedTabKey = null;
-        if (sheetData && sheetData.byTab) {
-          const cleanSel = String(currentTrazLote).replace(/\s+/g, '').toUpperCase().replace('-26', '');
-          matchedTabKey = Object.keys(sheetData.byTab).find(k => {
-            const cleanK = String(k).replace(/\s+/g, '').toUpperCase().replace('-26', '');
-            return cleanK === cleanSel || cleanK.includes(cleanSel) || cleanSel.includes(cleanK);
-          });
-        }
-        
-        let tableRows = '';
-        if (matchedTabKey && sheetData.byTab[matchedTabKey].metrics) {
-          const metrics = sheetData.byTab[matchedTabKey].metrics;
-          tableRows = Object.keys(metrics).map(mKey => `
-            <tr>
-              <td style="font-weight:700; width:45%;">${mKey}</td>
-              <td style="font-family:monospace; color:var(--navy-700); font-weight:700;">${typeof metrics[mKey].valor === 'number' ? metrics[mKey].valor.toLocaleString('es-ES') : metrics[mKey].valor}</td>
-              <td style="text-align:center; width:20%;"><span class="badge-ok">CONFORME</span></td>
-            </tr>
-          `).join('');
-        } else {
-          tableRows = `<tr><td colspan="3" style="text-align:center; color:var(--ink-400); padding:10px;">No se encontraron registros de este proceso para el Lote ${currentTrazLote}.</td></tr>`;
-        }
-        
-        contentHtml += `
-          <table class="report-data-table" style="margin-bottom: 20px;">
-            <thead><tr><th>PARÁMETRO REGISTRADO</th><th>VALOR DETECTADO</th><th style="text-align:center;">DICTAMEN</th></tr></thead>
-            <tbody>
-              ${tableRows}
-            </tbody>
-          </table>
-        `;
+        html02 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
       }
+    } else {
+      html02 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
+
+    // ── RC.PD.03: Fecha + Producción Acumulada MPHC Kg ──────────────────────
+    const pd03 = getTabData('RC.PD.03', currentTrazLote);
+    let html03 = sectionHdr('RC.PD.03','Control de Descarga y Selección Manual','sec-blue');
+    if (pd03 && pd03.tabla_rows && pd03.tabla_rows.length) {
+      const rows03 = pd03.tabla_rows.map(r => [r.fecha, r.prod_acum_kg]);
+      const tot03 = pd03.tabla_total ? [pd03.tabla_total.fecha, pd03.tabla_total.prod_acum_kg] : null;
+      html03 += buildTableHtml(['Fecha','Producción Acum. MPHC (Kg)'], rows03, tot03, null);
+    } else {
+      html03 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+    }
+
+    // ── RC.PD.05: Fecha + Total (col AC) ─────────────────────────────────────
+    const pd05 = getTabData('RC.PD.05', currentTrazLote);
+    let html05 = sectionHdr('RC.PD.05','Humedad de Salida de Secado','sec-yellow');
+    if (pd05 && pd05.tabla_rows && pd05.tabla_rows.length) {
+      const rows05 = pd05.tabla_rows.map(r => [r.fecha, r.total_kg]);
+      const tot05 = pd05.tabla_total ? [pd05.tabla_total.fecha, pd05.tabla_total.total_kg] : null;
+      html05 += buildTableHtml(['Fecha','Total Kg (Col AC)'], rows05, tot05, null);
+    } else {
+      html05 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+    }
+
+    // ── RC.PD.06 (datos del 07): Fecha col B + Total col G ───────────────────
+    const pd06from07 = getTabData('RC.PD.06', currentTrazLote);
+    let html06 = sectionHdr('RC.PD.06','Salida de Cilindros — Ingreso a Depósito MPS','sec-blue');
+    html06 += `<small style="color:var(--ink-400);font-size:10px;display:block;margin:-4px 0 6px;">(Datos jalados desde RC.PD.07)</small>`;
+    if (pd06from07 && pd06from07.tabla_rows && pd06from07.tabla_rows.length) {
+      const rows06 = pd06from07.tabla_rows.map(r => [r.fecha, r.total_kg_despacho]);
+      const tot06 = pd06from07.tabla_total ? [pd06from07.tabla_total.fecha, pd06from07.tabla_total.total_kg_despacho] : null;
+      html06 += buildTableHtml(['Fecha Despacho','Total Kg Despacho (Col G)'], rows06, tot06, null);
+    } else {
+      html06 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+    }
+
+    // ── RC.PD.07: Col I=fecha, Col H=PLLA, Col Z/AA=Kg ──────────────────────
+    const pd07 = getTabData('RC.PD.07', currentTrazLote);
+    let html07 = sectionHdr('RC.PD.07','Ingreso y Salida de MPSC a Sancochado','sec-green');
+    if (pd07 && pd07.tabla_rows && pd07.tabla_rows.length) {
+      const rows07 = pd07.tabla_rows.map(r => [r.fecha, r.plla, r.kg]);
+      const tot07 = pd07.tabla_total ? [pd07.tabla_total.fecha, pd07.tabla_total.plla, pd07.tabla_total.kg] : null;
+      html07 += buildTableHtml(['Fecha (Col I)','N° PLLA (Col H)','Kg (Col Z/AA)'], rows07, tot07, null);
+    } else {
+      html07 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+    }
+
+    // ── RC.PD.08: 2 tablas — Total Quebrado + Clasificada ────────────────────
+    const pd08 = getTabData('RC.PD.08', currentTrazLote);
+    let html08a = sectionHdr('RC.PD.08','Total Quebrado — Almendra Sancochada','sec-blue');
+    let html08b = sectionHdr('RC.PD.08','Rendimiento Almendra Pelada — Clasificada (Tipo y Calidad) — Recortada','sec-yellow');
+    if (pd08) {
+      // Tabla A: quebrado
+      if (pd08.tabla_quebrado && pd08.tabla_quebrado.length) {
+        const rA = pd08.tabla_quebrado.map(r => [r.fecha, r.plla, r.kg_sancochada]);
+        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, pd08.tabla_quebrado_total.kg_sancochada] : null;
+        const mA = pd08.merma_kg && pd08.merma_kg !== '—' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
+        html08a += buildTableHtml(['Fecha (Col C)','PLLA','Almendra Sancochada Kg'], rA, tA, mA);
+      } else {
+        html08a += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+      }
+      // Tabla B: clasificada
+      if (pd08.tabla_clasificada && pd08.tabla_clasificada.length) {
+        const rB = pd08.tabla_clasificada.map(r => [r.fecha, r.plla, r.kg_clasificada]);
+        const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, pd08.tabla_clasificada_total.kg_clasificada] : null;
+        const mB = pd08.merma_kg && pd08.merma_kg !== '—' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
+        html08b += buildTableHtml(['Fecha (Col C)','PLLA','Kg 1ra + Broken (Col K)'], rB, tB, mB);
+      } else {
+        html08b += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+      }
+    } else {
+      html08a += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+      html08b += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+    }
+
+    // ── RC.PD.09: 2 PLLAs — Fechas cols C,K; KG cols G,M ─────────────────────
+    const pd09 = getTabData('RC.PD.09', currentTrazLote);
+    let html09 = sectionHdr('RC.PD.09','Deshidratado — Control de Hornos (PCC-01)','sec-yellow');
+    if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
+      const rows09 = pd09.tabla_rows.map(r => [
+        r.fecha_plla1, r.plla1, r.kg_plla1,
+        r.fecha_plla2, r.plla2, r.kg_plla2
+      ]);
+      const tot09 = pd09.tabla_total ? [
+        pd09.tabla_total.fecha_plla1, pd09.tabla_total.plla1, pd09.tabla_total.kg_plla1,
+        pd09.tabla_total.fecha_plla2, pd09.tabla_total.plla2, pd09.tabla_total.kg_plla2
+      ] : null;
+      const hdrs09 = ['Fecha PLLA 1 (Col C)','PLLA 1','Kg Salida (Col G)','Fecha PLLA 2 (Col K)','PLLA 2','Kg Salida (Col M)'];
+      html09 += buildTableHtml(hdrs09, rows09, tot09, null);
+    } else {
+      html09 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+    }
+
+    // ── RC.PD.10: Tabla principal + mini tabla de tipos ───────────────────────
+    const pd10 = getTabData('RC.PD.10', currentTrazLote);
+    let html10 = sectionHdr('RC.PD.10','Control de Despacho a Embalado','sec-green');
+    if (pd10) {
+      let t10 = '';
+      if (pd10.tabla_rows && pd10.tabla_rows.length) {
+        const rows10 = pd10.tabla_rows.map(r => [r.fecha, r.plla, r.cajas, r.kilos, r.total_kg]);
+        const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,pd10.tabla_total.total_kg] : null;
+        const merma10 = pd10.merma_kg && pd10.merma_kg !== '—' ? ['MERMA', '', '', pd10.merma_pct, pd10.merma_kg] : null;
+        t10 = buildTableHtml(['Fecha (B)','N°PLLA (C)','Cajas (AE)','Kg/Caja','Total Kg'], rows10, tot10, merma10);
+      }
+
+      // Mini tabla tipos
+      let mini10 = '';
+      if (pd10.mini_tabla && pd10.mini_tabla.length) {
+        mini10 = `<table class="report-data-table" style="width:100%;font-size:12px;margin-bottom:12px;">
+          <thead><tr><th>Tipo</th><th style="text-align:right;">Kg</th></tr></thead><tbody>`;
+        pd10.mini_tabla.forEach(mt => {
+          mini10 += `<tr><td style="font-weight:700;">${mt.tipo}</td><td style="text-align:right;">${mt.kg}</td></tr>`;
+        });
+        mini10 += `</tbody></table>`;
+      }
+
+      // Wrap en grid 2 cols: tabla izq | mini tabla der
+      if (t10 || mini10) {
+        html10 += `<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start;">
+          <div>${t10}</div>
+          <div>
+            <div class="report-section-hdr sec-blue" style="font-size:11px;margin-bottom:6px;"><span>Clasificación Final por Tipo</span></div>
+            ${mini10}
+          </div>
+        </div>`;
+      }
+    } else {
+      html10 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+    }
+
+    // ── RC.PD.11, 12, 13: Métricas genéricas, full width ─────────────────────
+    function buildMetricsTable(code, label, colorClass) {
+      const tab = getTabData(code, currentTrazLote);
+      let h = sectionHdr(code, label, colorClass);
+      if (!tab || !tab.metrics) return h + `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos.</p>`;
+      const mk = Object.keys(tab.metrics).filter(k => !k.startsWith('Columna') && !k.startsWith('BENEFICIADORA'));
+      if (!mk.length) return h + `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos.</p>`;
+      h += `<table class="report-data-table" style="width:100%;font-size:12px;margin-bottom:12px;">
+        <thead><tr><th>Parámetro</th><th style="text-align:right;">Valor</th><th style="text-align:center;">Estado</th></tr></thead><tbody>`;
+      mk.forEach(k => {
+        const v = tab.metrics[k].valor;
+        h += `<tr><td style="font-weight:700;">${k}</td><td style="text-align:right;font-family:monospace;">${typeof v==='number'?v.toLocaleString('es-ES'):v}</td><td style="text-align:center;"><span class="badge-ok">CONFORME</span></td></tr>`;
+      });
+      h += `</tbody></table>`;
+      return h;
+    }
+
+    const html11 = buildMetricsTable('RC.PD.11','Control de Sellado','sec-green');
+    const html12 = buildMetricsTable('RC.PD.12','Control de Trazabilidad Interna','sec-blue');
+    const html13 = buildMetricsTable('RC.PD.13','Control de Limpieza y Sanitización','sec-green');
+
+    // ── Ensamblar layout final ─────────────────────────────────────────────────
+    const mainContent = `
+      ${html02}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
+        <div>${html03}${html05}</div>
+        <div>${html06}${html07}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
+        <div>${html08a}${html08b}</div>
+        <div>${html09}</div>
+      </div>
+      ${html10}
+      ${html11}
+      ${html12}
+      ${html13}
+    `;
 
     panel.innerHTML = kpiBar + `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
           <tr>
             <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD - INFORME DE PRODUCCIÓN<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO COMPLETO DE REGISTROS DE PROCESO (RC.PD.02 A RC.PD.13)</span></td>
-            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Lote Activo:</strong> ${currentTrazLote}<br><strong>Vigencia:</strong> 15-05-2024</td>
+            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE PRODUCCIÓN<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO RC.PD.02 AL RC.PD.13 — LOTE: ${currentTrazLote}</span></td>
+            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Revisión:</strong> 01<br><strong>Vigencia:</strong> 15-05-2024</td>
           </tr>
         </table>
-        
-        ${contentHtml}
+
+        ${mainContent}
 
         <div class="signature-grid">
-          <div class="signature-box"><div class="signature-line"></div>Jefe de Producción - Área Gris</div>
-          <div class="signature-box"><div class="signature-line"></div>Jefe de Producción - Área Blanca</div>
+          <div class="signature-box"><div class="signature-line"></div>Jefe de Producción — Área Gris</div>
+          <div class="signature-box"><div class="signature-line"></div>Jefe de Producción — Área Blanca</div>
           <div class="signature-box"><div class="signature-line"></div>Jefe de Control de Calidad</div>
           <div class="signature-box"><div class="signature-line"></div>Responsable de Trazabilidad</div>
         </div>
       </div>
     `;
+
+
   } else if (currentTrazTab === 3) {
     // 🔬 RC.TR.03 CALIDAD (INTERACTIVO DINÁMICO)
     if (!window.activeCCSubTab) window.activeCCSubTab = "RC.CC.01";
