@@ -232120,7 +232120,7 @@ function renderTrazTabContent() {
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
       // Columnas: N°PLLA impar (col G), Fecha impar (col C), KG impar (col G total),
       //           N°PLLA par (col N),   Fecha par (col K),   KG par (col M total)
-      const rows09 = pd09.tabla_rows.map(r => [
+            const rows09 = pd09.tabla_rows.map(r => [
         r.plla_impar, r.fecha_impar, r.kg_impar,
         r.plla_par,   r.fecha_par,   r.kg_par
       ]);

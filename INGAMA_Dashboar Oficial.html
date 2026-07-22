@@ -232120,7 +232120,10 @@ function renderTrazTabContent() {
     const pd09 = getTabData('RC.PD.09', currentTrazLote);
     let html09 = sectionHdr('RC.PD.09','Deshidratado â€” Control de Hornos (PCC-01)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
-      const rows09 = pd09.tabla_rows.map(r => [\r\n        r.plla_impar, r.fecha_impar, r.kg_impar,\r\n        r.plla_par,   r.fecha_par,   r.kg_par\r\n      ]);
+            const rows09 = pd09.tabla_rows.map(r => [
+        r.plla_impar, r.fecha_impar, r.kg_impar,
+        r.plla_par,   r.fecha_par,   r.kg_par
+      ]);
       const tot09 = pd09.tabla_total ? [
         pd09.tabla_total.fecha_plla1, pd09.tabla_total.plla1, pd09.tabla_total.kg_plla1,
         pd09.tabla_total.fecha_plla2, pd09.tabla_total.plla2, pd09.tabla_total.kg_plla2
