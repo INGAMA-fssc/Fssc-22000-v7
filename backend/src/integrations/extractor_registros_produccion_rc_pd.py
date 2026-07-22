@@ -1048,14 +1048,60 @@ def parse_rc_pd_05_tabla(rows):
     return base
 
 
-# ── RC.PD.06 (datos de RC.PD.07): Fecha col B + Total col G ──────────────────
+# ── RC.PD.06: Fecha Salida + Total Kg por planilla ───────────────────────────
 def parse_rc_pd_06_from_07_tabla(rows):
     """
-    RC.PD.06 — Salida de Cilindros — Ingreso a Depósito MPS:
-      Fecha = col B (índice 1) — formatos variados: "16-1", "16/01", etc.
-      Total Kg despacho = col G (índice 6)
-    Filtro anti-encabezado: skippea filas con keywords de texto del sheet.
+    RC.PD.06 — Salida de Cilindros — Ingreso a Depósito MPS.
+    Estructura real del sheet: bloques por planilla.
+    Cada planilla tiene:
+      - Fila 'FECHA SALIDA:': col 11, col 13 = fecha real
+      - Fila 'TOTAL': col 23 = total kg del lote en esa planilla
+    La tabla para el informe RC.TR.02 será:
+      Fecha = fecha de salida (col 13 de la fila con 'FECHA SALIDA')
+      Total Kg = col 23 de la fila TOTAL de cada planilla
     """
+    base = extract_tab_metrics(rows)
+
+    tabla_rows = []
+    kg_vals = []
+    latest, latest_ts = "", 0
+
+    # Parsear por bloques de planilla
+    current_fecha_salida = ""
+    for row in rows:
+        col1 = _cell(row, 1)
+        col11 = _cell(row, 11)
+        col13 = _cell(row, 13)
+
+        # Detectar fila de FECHA SALIDA (col 11 = 'FECHA SALIDA:' o similar)
+        if "FECHA SALIDA" in col11.upper() and col13:
+            current_fecha_salida = col13
+            dt = parse_date(col13)
+            if dt and dt.timestamp() > latest_ts:
+                latest_ts = dt.timestamp()
+                latest = col13
+            continue
+
+        # Detectar fila TOTAL de la planilla (col 1 = 'TOTAL')
+        if col1.upper().strip() == "TOTAL" and current_fecha_salida:
+            total_kg = _pn(row, 23)  # Col X (idx 23) = total acumulado
+            if total_kg is not None and 0 < total_kg < 500000:
+                tabla_rows.append({
+                    "fecha": current_fecha_salida,
+                    "total_kg_despacho": _fmt_num(total_kg),
+                    "_kg_raw": total_kg
+                })
+                kg_vals.append(total_kg)
+            current_fecha_salida = ""  # Reset para el siguiente bloque
+
+    total = _safe_sum(kg_vals)
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {"fecha": "TOTAL", "total_kg_despacho": _fmt_num(total)}
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
+    return base
+
     base = extract_tab_metrics(rows)
 
     tabla_rows = []
@@ -1107,16 +1153,61 @@ def parse_rc_pd_06_from_07_tabla(rows):
     return base
 
 
-# ── RC.PD.07: Col I=fecha, Col H=N°PLLA, Col Z=Kg (hasta BSI 03-26 → Col AA) ─
+# ── RC.PD.07: 2 secciones — Salida Cilindros (col B/G) + PLLA (col H/I/Z) ───
 def parse_rc_pd_07_tabla(rows):
     """
-    RC.PD.07 tabla propia:
-      Col I (idx 8) = Fecha ingreso
-      Col H (idx 7) = N° PLLA
-      Col Z (idx 25) = Kg (hasta BSI 03-26); Col AA (idx 26) = Total lotes siguientes
-    
-    Filtra filas de encabezado del sheet (texto largo, sin fecha válida en col I).
+    RC.PD.07 tiene DOS secciones:
+    Sección 1 — Salida de Cilindros a MPS (filas con fecha en col B idx=1):
+      Col B(1)=Fecha, Col C-F(2-5)=Kg por calibre, Col G(6)=Total Kg diario
+    Sección 2 — Control PLLA sancochado (filas con fecha en col I idx=8):
+      Col H(7)=N°PLLA, Col I(8)=Fecha, Col Z(25)=Kg total procesado
+    Para el informe RC.TR.02, la tabla de RC.PD.07 muestra la Sección 2 (PLLAs).
     """
+    base = extract_tab_metrics(rows)
+
+    tabla_rows = []
+    kg_vals = []
+    latest, latest_ts = "", 0
+
+    for row in rows:
+        fecha_i = _cell(row, 8)   # Col I = fecha PLLA
+        plla_h  = _cell(row, 7)   # Col H = N° PLLA
+
+        # Filtrar filas sin PLLA número (col H debe ser dígito 1-20)
+        if not plla_h or not re.match(r'^\d{1,2}$', plla_h.strip()):
+            continue
+        # Fecha en col I debe tener patrón de fecha
+        if not fecha_i or not re.search(r'\d{1,2}[/-]\d{1,2}', fecha_i):
+            continue
+
+        kg_z  = _pn(row, 25)  # Col Z
+        kg_aa = _pn(row, 26)  # Col AA
+        kg = kg_z if (kg_z and 0 < kg_z < 500000) else (kg_aa if (kg_aa and 0 < kg_aa < 500000) else None)
+
+        if kg is None:
+            continue
+
+        tabla_rows.append({
+            "fecha": fecha_i,
+            "plla": plla_h,
+            "kg": _fmt_num(kg),
+            "_kg_raw": kg
+        })
+        kg_vals.append(kg)
+
+        dt = parse_date(fecha_i)
+        if dt and dt.timestamp() > latest_ts:
+            latest_ts = dt.timestamp()
+            latest = fecha_i
+
+    total = _safe_sum(kg_vals)
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {"fecha": "TOTAL", "plla": "", "kg": _fmt_num(total)}
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
+    return base
+
     base = extract_tab_metrics(rows)
 
     tabla_rows = []
@@ -1184,8 +1275,116 @@ def parse_rc_pd_07_tabla(rows):
     return base
 
 
-# ── RC.PD.08 (enriquecido): 2 tablas ─────────────────────────────────────────
+# ── RC.PD.08 (enriquecido): 2 tablas por planilla ───────────────────────────
 def parse_rc_pd_08_tabla(rows):
+    """
+    RC.PD.08 tiene estructura por bloques de planilla:
+      - Fila 'Fecha Sancochado': col C(2)=fecha sancochado, col M(12)=N°PLLA
+      - Fila 'Fecha Quebrado': col C(2)=fecha quebrado (usamos esta para Tabla A)
+      - Fila 'Almendra sancochada Kg:': col E(4)=kg sancochada total
+      - Fila 'TOTAL': col K(10)=kg almendra de 1ª + broken (para Tabla B)
+    Tabla A (quebrado): Fecha Quebrado + PLLA + Almendra Sancochada Kg
+    Tabla B (clasificada): Fecha Quebrado + PLLA + Kg 1ª+Broken (col K TOTAL)
+    """
+    base = parse_rc_pd_08(rows)  # conservar métricas originales
+
+    tabla_quebrado = []
+    tabla_clasificada = []
+    kg_sanc_vals = []
+    kg_clas_vals = []
+    latest, latest_ts = "", 0
+
+    # Variables de estado del bloque actual
+    cur_fecha_quebrado = ""
+    cur_plla = ""
+    cur_kg_sanc = None
+
+    for row in rows:
+        col1 = _cell(row, 1)  # Col B (descripción)
+        col2 = _cell(row, 2)  # Col C (fecha)
+        col4 = _cell(row, 4)  # Col E (kg sancochada)
+        col12 = _cell(row, 12)  # Col M (N°PLLA)
+
+        col1_up = col1.upper().strip()
+
+        # Inicio de planilla: fila 'Fecha Sancochado'
+        if "FECHA SANCOCHADO" in col1_up:
+            # Guardar datos del bloque anterior si hay
+            # (reset para nuevo bloque)
+            cur_fecha_quebrado = ""
+            cur_plla = col12 if col12 and col12.isdigit() else ""
+            cur_kg_sanc = None
+            continue
+
+        # Fila 'Fecha Quebrado' — esta es la fecha del proceso
+        if "FECHA QUEBRADO" in col1_up and col2:
+            cur_fecha_quebrado = col2
+            dt = parse_date(col2)
+            if dt and dt.timestamp() > latest_ts:
+                latest_ts = dt.timestamp()
+                latest = col2
+            continue
+
+        # Fila 'Almendra sancochada Kg:'
+        if "ALMENDRA SANCOCHADA KG" in col1_up or ("SANCOCHADA" in col1_up and "KG" in col1_up):
+            cur_kg_sanc = _pn(row, 4)  # Col E
+            continue
+
+        # Fila TOTAL de la planilla
+        if col1_up == "TOTAL" and cur_fecha_quebrado:
+            kg_1ra = _pn(row, 10)  # Col K = almendra de 1ª
+
+            # Tabla A: quebrado
+            if cur_kg_sanc is not None and 0 < cur_kg_sanc < 100000:
+                tabla_quebrado.append({
+                    "fecha": cur_fecha_quebrado,
+                    "plla": cur_plla or "—",
+                    "kg_sancochada": _fmt_num(cur_kg_sanc),
+                    "_kg_raw": cur_kg_sanc
+                })
+                kg_sanc_vals.append(cur_kg_sanc)
+
+            # Tabla B: clasificada
+            if kg_1ra is not None and 0 < kg_1ra < 100000:
+                tabla_clasificada.append({
+                    "fecha": cur_fecha_quebrado,
+                    "plla": cur_plla or "—",
+                    "kg_clasificada": _fmt_num(kg_1ra),
+                    "_kg_raw": kg_1ra
+                })
+                kg_clas_vals.append(kg_1ra)
+
+            # Reset para siguiente planilla
+            cur_fecha_quebrado = ""
+            cur_plla = ""
+            cur_kg_sanc = None
+
+    total_sanc = _safe_sum(kg_sanc_vals)
+    total_clas = _safe_sum(kg_clas_vals)
+
+    # Merma = sancochada - clasificada al horno
+    merma = None
+    merma_pct = None
+    if total_sanc and total_clas:
+        merma = round(total_sanc - total_clas, 4)
+        if total_sanc > 0:
+            merma_pct = round(merma / total_sanc * 100, 2)
+
+    base["tabla_quebrado"] = tabla_quebrado
+    base["tabla_quebrado_total"] = {
+        "fecha": "TOTAL", "plla": "", "kg_sancochada": _fmt_num(total_sanc)
+    }
+    base["tabla_clasificada"] = tabla_clasificada
+    base["tabla_clasificada_total"] = {
+        "fecha": "TOTAL", "plla": "", "kg_clasificada": _fmt_num(total_clas)
+    }
+    base["merma_kg"] = _fmt_num(merma)
+    base["merma_pct"] = f"{merma_pct}%" if merma_pct is not None else "—"
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
+    return base
+
     """
     RC.PD.08 genera 2 tabla_rows:
       tabla_quebrado: Fecha(col C=2) + PLLA + Almendra Sancochada Kg
@@ -1312,8 +1511,140 @@ def parse_rc_pd_08_tabla(rows):
     return base
 
 
-# ── RC.PD.09: 2 PLLAs — Fechas cols C,K; KG cols G,M ─────────────────────────
+# ── RC.PD.09: Tabla por bloques de PLLA (impares col G, pares col N) ──────────
 def parse_rc_pd_09_tabla(rows):
+    """
+    RC.PD.09 — Estructura real del sheet (por bloques de 2 PLLAs en paralelo):
+    
+    Fila de fechas/PLLA:
+      Col C(2) = Fecha PLLA impar  |  Col G(6) = N°PLLA impar (1, 3, 5...)
+      Col K(10)= Fecha PLLA par    |  Col N(13)= N°PLLA par (2, 4, 6...)
+    
+    Luego filas de temperatura (ignorar para esta tabla).
+    
+    Fila marcadora: Col C(2) = 'KILOGRAMOS' y Col G(6)/'TOTAL'
+    Fila de KG (inmediatamente después):
+      Col G(6) = KG salida horno PLLA impar
+      Col M(12)= KG salida horno PLLA par
+    
+    Regla: ignorar bloques donde G y N no tienen N°PLLA válido (0-10).
+    Los lotes tienen 6, 7 u 8 PLLAs — solo procesamos los que existen.
+    """
+    base = parse_rc_pd_09(rows)  # conservar métricas originales
+
+    # Estado del parser
+    blocks = []       # Lista de bloques: {plla_impar, fecha_impar, plla_par, fecha_par}
+    cur_block = None
+    kg_row_pending = False  # Próxima fila con números es la de KG
+
+    for row in rows:
+        c2  = _cell(row, 2)   # Col C
+        g6  = _cell(row, 6)   # Col G
+        k10 = _cell(row, 10)  # Col K
+        n13 = _cell(row, 13)  # Col N
+
+        # ── Detectar fila de KG (viene después de la fila KILOGRAMOS/TOTAL) ──
+        if kg_row_pending:
+            kg_impar = _pn(row, 6)   # Col G
+            kg_par   = _pn(row, 12)  # Col M
+            if cur_block is not None:
+                cur_block["kg_impar"] = kg_impar
+                cur_block["kg_par"]   = kg_par
+                blocks.append(cur_block)
+                cur_block = None
+            kg_row_pending = False
+            continue
+
+        # ── Detectar marcador de fila KILOGRAMOS ──
+        if "KILOGRAMOS" in c2.upper() or "TOTAL" in g6.upper():
+            kg_row_pending = True
+            continue
+
+        # ── Detectar fila de inicio de bloque (tiene N°PLLA en col G o N) ──
+        # N°PLLA impar: col G debe ser dígito 1-10
+        g6_num = None
+        if g6 and re.match(r'^\d{1,2}$', g6.strip()):
+            g6_num = int(g6.strip())
+
+        # N°PLLA par: col N debe ser dígito 1-10
+        n13_num = None
+        if n13 and re.match(r'^\d{1,2}$', n13.strip()):
+            n13_num = int(n13.strip())
+
+        # Necesitamos al menos un PLLA número válido
+        if g6_num is None and n13_num is None:
+            continue
+
+        # Verificar que tengamos fechas válidas
+        fecha_impar = c2 if (c2 and re.search(r'\d{1,2}[/-]\d{1,2}', c2)) else ""
+        fecha_par   = k10 if (k10 and re.search(r'\d{1,2}[/-]\d{1,2}', k10)) else ""
+
+        # Guardar bloque pendiente
+        cur_block = {
+            "plla_impar": str(g6_num) if g6_num else "",
+            "fecha_impar": fecha_impar,
+            "plla_par": str(n13_num) if n13_num else "",
+            "fecha_par": fecha_par,
+            "kg_impar": None,
+            "kg_par": None,
+        }
+
+    # Construir tabla_rows desde los bloques encontrados
+    tabla_rows = []
+    kg_impar_vals = []
+    kg_par_vals = []
+    latest, latest_ts = "", 0
+
+    for b in blocks:
+        # Solo incluir si tiene al menos un KG válido
+        has_impar = b["plla_impar"] and b["kg_impar"] is not None
+        has_par   = b["plla_par"]   and b["kg_par"] is not None
+
+        if not has_impar and not has_par:
+            continue
+
+        row_dict = {
+            "plla_impar":  b["plla_impar"]  if has_impar else "—",
+            "fecha_impar": b["fecha_impar"] if (has_impar and b["fecha_impar"]) else "—",
+            "kg_impar":    _fmt_num(b["kg_impar"]) if has_impar else "—",
+            "_kg_impar_raw": b["kg_impar"] if has_impar else None,
+            "plla_par":    b["plla_par"]   if has_par else "—",
+            "fecha_par":   b["fecha_par"]  if (has_par and b["fecha_par"]) else "—",
+            "kg_par":      _fmt_num(b["kg_par"])   if has_par else "—",
+            "_kg_par_raw": b["kg_par"] if has_par else None,
+        }
+        tabla_rows.append(row_dict)
+
+        if has_impar:
+            kg_impar_vals.append(b["kg_impar"])
+            dt = parse_date(b["fecha_impar"])
+            if dt and dt.timestamp() > latest_ts:
+                latest_ts = dt.timestamp()
+                latest = b["fecha_impar"]
+        if has_par:
+            kg_par_vals.append(b["kg_par"])
+
+    total_impar = _safe_sum(kg_impar_vals)
+    total_par   = _safe_sum(kg_par_vals)
+    total_all   = _safe_sum([v for v in [total_impar, total_par] if v])
+
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {
+        "plla_impar": "TOTAL",
+        "fecha_impar": "",
+        "kg_impar": _fmt_num(total_impar),
+        "_kg_impar_raw": total_impar,
+        "plla_par": "",
+        "fecha_par": "",
+        "kg_par": _fmt_num(total_par),
+        "_kg_par_raw": total_par,
+    }
+    base["tabla_total_general"] = _fmt_num(total_all)
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
+    return base
+
     """
     RC.PD.09 — tabla con 2 grupos de PLLA:
       PLLA 1: Fecha=col C(2), KG Salida Embalado=col G(6)

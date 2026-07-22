@@ -67728,16 +67728,21 @@ function renderTrazTabContent() {
     const pd09 = getTabData('RC.PD.09', currentTrazLote);
     let html09 = sectionHdr('RC.PD.09','Deshidratado — Control de Hornos (PCC-01)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
+      // Columnas: N°PLLA impar (col G), Fecha impar (col C), KG impar (col G total),
+      //           N°PLLA par (col N),   Fecha par (col K),   KG par (col M total)
       const rows09 = pd09.tabla_rows.map(r => [
-        r.fecha_plla1, r.plla1, r.kg_plla1,
-        r.fecha_plla2, r.plla2, r.kg_plla2
+        r.plla_impar, r.fecha_impar, r.kg_impar,
+        r.plla_par,   r.fecha_par,   r.kg_par
       ]);
       const tot09 = pd09.tabla_total ? [
-        pd09.tabla_total.fecha_plla1, pd09.tabla_total.plla1, pd09.tabla_total.kg_plla1,
-        pd09.tabla_total.fecha_plla2, pd09.tabla_total.plla2, pd09.tabla_total.kg_plla2
+        pd09.tabla_total.plla_impar, pd09.tabla_total.fecha_impar, pd09.tabla_total.kg_impar,
+        pd09.tabla_total.plla_par,   pd09.tabla_total.fecha_par,   pd09.tabla_total.kg_par
       ] : null;
-      const hdrs09 = ['Fecha PLLA 1 (Col C)','PLLA 1','Kg Salida (Col G)','Fecha PLLA 2 (Col K)','PLLA 2','Kg Salida (Col M)'];
+      const hdrs09 = ['N°PLLA (impar)','Fecha Ingreso','KG Salida Horno','N°PLLA (par)','Fecha Ingreso','KG Salida Horno'];
       html09 += buildTableHtml(hdrs09, rows09, tot09, null);
+      if (pd09.tabla_total_general && pd09.tabla_total_general !== '—') {
+        html09 += `<div style="text-align:right;font-size:12px;font-weight:800;color:var(--blue-500);margin-top:4px;">Total General: ${pd09.tabla_total_general} Kg</div>`;
+      }
     } else {
       html09 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
