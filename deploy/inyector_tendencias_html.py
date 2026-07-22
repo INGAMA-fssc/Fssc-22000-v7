@@ -1,9 +1,9 @@
 """
 deploy/inyector_tendencias_html.py
-Inyector de datos en HTML que lee desde backend/src/core/memoria_calculos/ e inyecta directamente en index.html y INGAMA_Dashboar Oficial.html.
+Inyector seguro de datos estáticos en HTML.
 Inyecta:
   - window.AGGREGATES_BY_TAB_GENERATED (Calidad)
-  - window.PRODUCCION_AGGREGATES_GENERATED (Producción RC.PD)
+  - window.PRODUCCION_AGGREGATES_GENERATED (Producción RC.PD) con delimitador estricto
   - window.TRAZABILIDAD_DATA_BY_LOTE (Trazabilidad)
 """
 import json
@@ -56,11 +56,11 @@ def ejecutar_inyeccion_estatica():
             )
             print(f"  [OK] window.AGGREGATES_BY_TAB_GENERATED actualizado en {html_path}")
 
-        # 2. Inyectar / Actualizar window.PRODUCCION_AGGREGATES_GENERATED
-        new_prod_js = f"window.PRODUCCION_AGGREGATES_GENERATED = {json.dumps(prod_data, ensure_ascii=False, indent=2)};"
-        if "window.PRODUCCION_AGGREGATES_GENERATED = {" in html_content:
+        # 2. Inyectar / Actualizar window.PRODUCCION_AGGREGATES_GENERATED (usando delimitador estricto)
+        new_prod_js = f"window.PRODUCCION_AGGREGATES_GENERATED = /* PRODUCCION_AGGREGATES_BEGIN */ {json.dumps(prod_data, ensure_ascii=False, indent=2)} /* PRODUCCION_AGGREGATES_END */;"
+        if "/* PRODUCCION_AGGREGATES_BEGIN */" in html_content:
             html_content = re.sub(
-                r"window\.PRODUCCION_AGGREGATES_GENERATED\s*=\s*\{.*?\};",
+                r"window\.PRODUCCION_AGGREGATES_GENERATED\s*=\s*/\* PRODUCCION_AGGREGATES_BEGIN \*/.*?/\* PRODUCCION_AGGREGATES_END \*/;",
                 new_prod_js,
                 html_content,
                 flags=re.DOTALL
@@ -73,7 +73,7 @@ def ejecutar_inyeccion_estatica():
                     new_prod_js + "\n\nwindow.AGGREGATES_BY_TAB_GENERATED =",
                     1
                 )
-                print(f"  [OK] window.PRODUCCION_AGGREGATES_GENERATED insertado en {html_path}")
+                print(f"  [OK] window.PRODUCCION_AGGREGATES_GENERATED insertado con delimitador en {html_path}")
             else:
                 print(f"  [WARN] No se encontró punto de inserción para PRODUCCION_AGGREGATES_GENERATED en {html_path}")
 
