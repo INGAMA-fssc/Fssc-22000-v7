@@ -64545,7 +64545,7 @@ window.SHEETS=[
 
 ];
 
-window.LOTE_INFO_PD02 = window.LOTE_INFO_PD02 || {
+window.METADATOS_LOTES_PRODUCCION = window.METADATOS_LOTES_PRODUCCION || {
 
   "RG 01-CV": {
 
@@ -66315,11 +66315,11 @@ function getLoteInfo(tabName) {
 
   const clean = String(tabName).replace(/\s+/g, '').toUpperCase();
 
-  const keys = Object.keys(window.LOTE_INFO_PD02 || {});
+  const keys = Object.keys(window.METADATOS_LOTES_PRODUCCION || {});
 
   const exactKey = keys.find(k => k.replace(/\s+/g, '').toUpperCase() === clean);
 
-  if (exactKey) return window.LOTE_INFO_PD02[exactKey];
+  if (exactKey) return window.METADATOS_LOTES_PRODUCCION[exactKey];
 
   const baseClean = clean.replace('-26', '');
 
@@ -66331,7 +66331,7 @@ function getLoteInfo(tabName) {
 
   });
 
-  if (partialKey) return window.LOTE_INFO_PD02[partialKey];
+  if (partialKey) return window.METADATOS_LOTES_PRODUCCION[partialKey];
 
   return null;
 
@@ -72973,15 +72973,15 @@ function renderProduccion(){
 
   const tbl = document.getElementById('tblLotesProduccion');
 
-  if (tbl && window.LOTE_INFO_PD02) {
+  if (tbl && window.METADATOS_LOTES_PRODUCCION) {
 
-    const sortedKeys = Object.keys(window.LOTE_INFO_PD02).sort(window.sortLots);
+    const sortedKeys = Object.keys(window.METADATOS_LOTES_PRODUCCION).sort(window.sortLots);
 
 
 
     tbl.innerHTML = sortedKeys.map(key => {
 
-      const info = window.LOTE_INFO_PD02[key];
+      const info = window.METADATOS_LOTES_PRODUCCION[key];
 
       const kilos = info.recepcion_mp < 1000 ? Math.round(info.recepcion_mp * 1000) : Math.round(info.recepcion_mp);
 
@@ -82128,7 +82128,7 @@ async function syncBackendData() {
       if (resLoteInfo && resLoteInfo.ok) {
         var loteInfoData = await resLoteInfo.json();
         if (loteInfoData && !loteInfoData.error) {
-           window.LOTE_INFO_PD02 = loteInfoData;
+           window.METADATOS_LOTES_PRODUCCION = loteInfoData;
            console.log("? Datos reales de Información de Lotes inyectados desde Backend SQLite");
            if (typeof updateLotsList === 'function') updateLotsList();
            if (typeof setView === 'function') setView(currentView || 'calidad');
@@ -82181,9 +82181,9 @@ async function init(){
 
     
 
-    if (window.LOTE_INFO_PD02) {
+    if (window.METADATOS_LOTES_PRODUCCION) {
 
-      Object.keys(window.LOTE_INFO_PD02).forEach(k => {
+      Object.keys(window.METADATOS_LOTES_PRODUCCION).forEach(k => {
 
         if (lotRegex.test(k)) uniqueLots.add(k);
 

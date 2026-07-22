@@ -1124,18 +1124,18 @@ def build_lote_info_pd02():
 
 def write_lote_info(payload):
     json_text = json.dumps(payload, ensure_ascii=False, indent=2)
-    Path("backend/src/core/memoria_calculos/lote_info_pd02.json").write_text(json_text, encoding="utf-8")
-    Path("backend/src/core/memoria_calculos/lote_info_pd02.js").write_text(
-        "window.LOTE_INFO_PD02 = " + json_text + ";",
+    Path("backend/src/core/memoria_calculos/metadatos_lotes_produccion.json").write_text(json_text, encoding="utf-8")
+    Path("backend/src/core/memoria_calculos/metadatos_lotes_produccion.js").write_text(
+        "window.METADATOS_LOTES_PRODUCCION = " + json_text + ";",
         encoding="utf-8",
     )
     # Asegurar copia en Produccion si estamos en la raíz, o viceversa
     try:
         for p_dir in [Path("Produccion"), Path("..")]:
             if p_dir.exists():
-                (p_dir / "lote_info_pd02.json").write_text(json_text, encoding="utf-8")
-                (p_dir / "lote_info_pd02.js").write_text(
-                    "window.LOTE_INFO_PD02 = " + json_text + ";",
+                (p_dir / "metadatos_lotes_produccion.json").write_text(json_text, encoding="utf-8")
+                (p_dir / "metadatos_lotes_produccion.js").write_text(
+                    "window.METADATOS_LOTES_PRODUCCION = " + json_text + ";",
                     encoding="utf-8",
                 )
     except Exception as e:

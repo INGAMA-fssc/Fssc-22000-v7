@@ -1036,10 +1036,10 @@ LOT_MAPPING = {}
 
 def populate_lot_mapping():
     global LOT_MAPPING
-    # 1. Cargar desde lote_info_pd02.json si existe en la raíz
+    # 1. Cargar desde metadatos_lotes_produccion.json si existe en la raíz
     try:
         root_dir = Path(__file__).parent.parent
-        lote_json_path = (root_dir / 'Produccion' / 'lote_info_pd02.json' if (root_dir / 'Produccion' / 'lote_info_pd02.json').exists() else root_dir / 'lote_info_pd02.json')
+        lote_json_path = (root_dir / 'Produccion' / 'metadatos_lotes_produccion.json' if (root_dir / 'Produccion' / 'metadatos_lotes_produccion.json').exists() else root_dir / 'metadatos_lotes_produccion.json')
         if lote_json_path.exists():
             data = json.loads(lote_json_path.read_text(encoding='utf-8'))
             for k, v in data.items():
@@ -1050,7 +1050,7 @@ def populate_lot_mapping():
                     if norm_traz:
                         LOT_MAPPING[norm_traz] = prov
     except Exception as e:
-        print(f"[WARN] Error loading lote_info_pd02.json in pre-pass: {e}")
+        print(f"[WARN] Error loading metadatos_lotes_produccion.json in pre-pass: {e}")
 
     # 2. Escanear registros conocidos con pestañas con nombres reales para registrar mapeos en caliente
     named_codes = ['RC.CC.06']

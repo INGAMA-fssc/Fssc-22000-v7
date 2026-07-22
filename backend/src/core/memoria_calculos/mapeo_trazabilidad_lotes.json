@@ -16,7 +16,21 @@
       "RC.PD.11",
       "RC.PD.12",
       "RC.PD.13"
-    ]
+    ],
+    "detalles_rangos_lote": {
+      "RC.PD.02": "A1:Q14",
+      "RC.PD.03": "A1:V28",
+      "RC.PD.04": "A1:BE28",
+      "RC.PD.05": "A1:AL62",
+      "RC.PD.06": "A1:Z91",
+      "RC.PD.07": "A1:AE59",
+      "RC.PD.08": "A1:P155",
+      "RC.PD.09": "A1:N210",
+      "RC.PD.10": "A1:AK26",
+      "RC.PD.11": "A1:S35",
+      "RC.PD.12": "A1:Z23",
+      "RC.PD.13": "A1:J49"
+    }
   },
   "calidad": {
     "metodo_busqueda_planillas_plla": {

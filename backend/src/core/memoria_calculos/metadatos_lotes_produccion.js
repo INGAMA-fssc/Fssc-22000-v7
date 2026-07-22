@@ -1,4 +1,4 @@
-window.LOTE_INFO_PD02 = {
+window.METADATOS_LOTES_PRODUCCION = {
   "RG 01-CV": {
     "lote_proveedor": "RG 01-CV",
     "lote_trazabilidad": "CONV. 01",
