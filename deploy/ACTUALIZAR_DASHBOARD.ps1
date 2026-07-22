@@ -13,7 +13,7 @@ Write-Host ""
 
 Write-Host "[1/3] Ejecutando Extractores de Google Drive..." -ForegroundColor Yellow
 & $Python "$Root\backend\src\integrations\extractor_registros_produccion_rc_pd.py"
-& $Python "$Root\backend\src\integrations\extractor_registros_calidad_rc_cc.py"
+& $Python "$Root\backend\src\integrations\extractor_registros_calidad_rc_cc.py" build-dashboard
 & $Python "$Root\backend\src\integrations\extractor_trazabilidad_lotes_rc_tr.py"
 
 Write-Host "[2/3] Ejecutando Motor Unificador de Tendencias y Normas FSSC 22000..." -ForegroundColor Yellow

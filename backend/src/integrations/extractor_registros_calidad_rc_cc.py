@@ -1431,13 +1431,13 @@ def write_files(data):
     aggregate_json = json.dumps(aggregate_payload, ensure_ascii=False, indent=2)
     metadata_json = json.dumps(metadata_payload, ensure_ascii=False, indent=2)
 
-    out_dir = Path(__file__).parent
-    (out_dir / 'aggregates_by_tab_generated.json').write_text(aggregate_json, encoding='utf-8')
+    out_dir = Path(__file__).parent.parent / "core" / "memoria_calculos"
+    (out_dir / 'datos_generados_calidad_rc_cc.json').write_text(aggregate_json, encoding='utf-8')
     aggregates_js = 'window.AGGREGATES_BY_TAB_GENERATED = ' + aggregate_json + ';\nwindow.AGGREGATES_BY_TAB = window.AGGREGATES_BY_TAB_GENERATED;'
-    (out_dir / 'aggregates_by_tab_generated.js').write_text(aggregates_js, encoding='utf-8')
-    (out_dir / 'dashboard_meta_generated.json').write_text(metadata_json, encoding='utf-8')
+    (out_dir / 'datos_generados_calidad_rc_cc.js').write_text(aggregates_js, encoding='utf-8')
+    (out_dir / 'metadatos_planta_calidad.json').write_text(metadata_json, encoding='utf-8')
     meta_js = 'window.DASHBOARD_META_GENERATED = ' + metadata_json + ';\nwindow.DASHBOARD_META = window.DASHBOARD_META_GENERATED;'
-    (out_dir / 'dashboard_meta_generated.js').write_text(meta_js, encoding='utf-8')
+    (out_dir / 'metadatos_planta_calidad.js').write_text(meta_js, encoding='utf-8')
     
     return {
         'aggregatesTabs': len(aggregate_payload),

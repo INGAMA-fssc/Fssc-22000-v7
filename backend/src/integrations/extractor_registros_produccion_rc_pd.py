@@ -965,10 +965,10 @@ def build_all():
 
 def write_files(payload):
     json_text = json.dumps(payload, ensure_ascii=False, indent=2)
-    out_dir = Path(__file__).parent
-    (out_dir / "produccion_aggregates_generated.json").write_text(json_text, encoding="utf-8")
+    out_dir = Path(__file__).parent.parent / "core" / "memoria_calculos"
+    (out_dir / "datos_generados_produccion_rc_pd.json").write_text(json_text, encoding="utf-8")
     js_content = "window.PRODUCCION_AGGREGATES_GENERATED = " + json_text + ";\nwindow.PRODUCCION_AGGREGATES = window.PRODUCCION_AGGREGATES_GENERATED;"
-    (out_dir / "produccion_aggregates_generated.js").write_text(js_content, encoding="utf-8")
+    (out_dir / "datos_generados_produccion_rc_pd.js").write_text(js_content, encoding="utf-8")
 
 
 def fetch_csv_text(url):
@@ -1124,8 +1124,8 @@ def build_lote_info_pd02():
 
 def write_lote_info(payload):
     json_text = json.dumps(payload, ensure_ascii=False, indent=2)
-    Path("lote_info_pd02.json").write_text(json_text, encoding="utf-8")
-    Path("lote_info_pd02.js").write_text(
+    Path("backend/src/core/memoria_calculos/lote_info_pd02.json").write_text(json_text, encoding="utf-8")
+    Path("backend/src/core/memoria_calculos/lote_info_pd02.js").write_text(
         "window.LOTE_INFO_PD02 = " + json_text + ";",
         encoding="utf-8",
     )

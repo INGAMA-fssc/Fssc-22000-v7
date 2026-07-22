@@ -75,7 +75,7 @@ window.onunhandledrejection = function(event) {
 <!-- Nuevas rutas en español de la Memoria de Cálculos del Backend -->
 <script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc.js"></script>
 <script src="backend/src/core/memoria_calculos/configuracion_rangos_registros.js"></script>
-<script src="backend/src/core/memoria_calculos/mapeo_lotes_pllas.js"></script>
+<script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js"></script>
 <script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js"></script>
@@ -67582,11 +67582,11 @@ function renderTrazTabContent() {
     `;
     } else if (currentTrazTab === 2) {
     // 🏭 RC.TR.02 PRODUCCION (INTERACTIVO DINÁMICO)
-    if (!window.activePDSubTab) window.activePDSubTab = "RC.PD.01";
+    if (!window.activePDSubTab) window.activePDSubTab = "RC.PD.02";
     
     // Generar chips para los 13 registros de producción
     let chips = '<div class="traz-chips-container" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:15px; padding:6px; background:rgba(255,255,255,0.02); border-radius:8px; border:1px solid var(--border-soft);">';
-    for (let i = 1; i <= 13; i++) {
+    for (let i = 2; i <= 13; i++) {
       let code = "RC.PD." + (i < 10 ? "0" + i : i);
       let isActive = window.activePDSubTab === code;
       chips += `<button onclick="window.activePDSubTab='${code}'; initTrazabilidadUI();" style="flex:1; min-width:80px; padding:6px 10px; font-size:11px; font-weight:700; border-radius:6px; border:1px solid ${isActive ? 'var(--navy-600)' : 'var(--border-soft)'}; background:${isActive ? 'var(--navy-700)' : 'transparent'}; color:${isActive ? '#ffffff' : 'var(--ink-600)'}; cursor:pointer; transition:all 0.2s;">${code}</button>`;

@@ -11,7 +11,7 @@ set "ROOT=%~dp0..\"
 
 echo [1/3] Ejecutando Extractores de Google Drive...
 "%ROOT%.venv\Scripts\python.exe" "%ROOT%backend\src\integrations\extractor_registros_produccion_rc_pd.py"
-"%ROOT%.venv\Scripts\python.exe" "%ROOT%backend\src\integrations\extractor_registros_calidad_rc_cc.py"
+"%ROOT%.venv\Scripts\python.exe" "%ROOT%backend\src\integrations\extractor_registros_calidad_rc_cc.py" build-dashboard
 "%ROOT%.venv\Scripts\python.exe" "%ROOT%backend\src\integrations\extractor_trazabilidad_lotes_rc_tr.py"
 
 echo [2/3] Ejecutando Motor Unificador de Tendencias y Normas...
