@@ -67580,7 +67580,7 @@ function renderTrazTabContent() {
         </div>
       </div>
     `;
-      } else if (currentTrazTab === 2) {
+  } else if (currentTrazTab === 2) {
     // 🏭 RC.TR.02 PRODUCCION - CONSOLIDADO CONTINUO (UN REGISTRO DEBAJO DE OTRO)
     
     // Generar contenido dinámico de todos los registros uno debajo de otro
@@ -67715,11 +67715,11 @@ function renderTrazTabContent() {
           <tr>
             <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
             <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD - INFORME DE PRODUCCIÓN<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO COMPLETO DE REGISTROS DE PROCESO (RC.PD.02 A RC.PD.13)</span></td>
-            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Lote Activo:</strong> \${currentTrazLote}<br><strong>Vigencia:</strong> 15-05-2024</td>
+            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Lote Activo:</strong> ${currentTrazLote}<br><strong>Vigencia:</strong> 15-05-2024</td>
           </tr>
         </table>
         
-        \${contentHtml}
+        ${contentHtml}
 
         <div class="signature-grid">
           <div class="signature-box"><div class="signature-line"></div>Jefe de Producción - Área Gris</div>
@@ -67729,7 +67729,7 @@ function renderTrazTabContent() {
         </div>
       </div>
     `;
-} else if (currentTrazTab === 3) {
+  } else if (currentTrazTab === 3) {
     // 🔬 RC.TR.03 CALIDAD (INTERACTIVO DINÁMICO)
     if (!window.activeCCSubTab) window.activeCCSubTab = "RC.CC.01";
 
