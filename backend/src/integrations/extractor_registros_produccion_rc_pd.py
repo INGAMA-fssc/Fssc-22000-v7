@@ -1686,19 +1686,7 @@ def parse_rc_pd_09_tabla(rows):
 
 # ── RC.PD.11: Control de Sellado — Tabla Consolidada de 5 Columnas ────────────
 def parse_rc_pd_11_tabla(rows, tab_idx=0):
-    """
-    RC.PD.11 — Control de Sellado (Tabla unificada de 5 columnas):
-      1. Fecha: Col B (idx 1) de fila superior ("Primera")
-      2. N° PLLA: Col C (idx 2) de fila superior
-      3. Conformación Lote: Col D (idx 3) de fila superior
-      4. Total Cajas (Suma Primera + Segunda):
-         - Hojas 1 a 5 (tab_idx < 5): Top Col N (idx 13) + Bottom Col O (idx 14)
-         - Hoja 6 en adelante (tab_idx >= 5): Top Col N (idx 13) + Bottom Col P (idx 15)
-      5. Total Kilos (Suma Primera + Segunda):
-         - Hojas 1 a 5 (tab_idx < 5): Top Col P (idx 15) + Bottom Col P (idx 15)
-         - Hoja 6 en adelante (tab_idx >= 5): Top Col Q (idx 16) + Bottom Col Q (idx 16)
-    """
-    base = parse_rc_pd_11(rows)  # conservar métricas originales
+    base = parse_rc_pd_11(rows)
 
     is_first_5 = (tab_idx < 5)
     cajas_top_col = 13   # Col N
@@ -1710,53 +1698,53 @@ def parse_rc_pd_11_tabla(rows, tab_idx=0):
     cajas_vals = []
     kilos_vals = []
     latest, latest_ts = "", 0
-
-    i = 0
-    while i < len(rows):
-        r_top = rows[i]
-        col_b = _cell(r_top, 1)
-        col_c = _cell(r_top, 2)
-        col_d = _cell(r_top, 3)
-
-        # Detectar inicio de bloque de datos (tiene fecha en Col B y PLLA en Col C)
-        if re.search(r"\d{1,2}[/-]\d{1,2}", col_b) and col_c and not any(kw in col_b.upper() for kw in ("FECHA", "TOTAL", "BENEFICIADORA")):
-            fecha = col_b
+    
+    plla_dict = {}
+    plla_order = []
+    
+    for r in rows[5:]:
+        col_b = _cell(r, 1) # Fecha
+        col_c = _cell(r, 2) # PLLA
+        col_d = _cell(r, 3) # Lote
+        
+        if col_c and col_c.isdigit():
             plla = col_c
-            lote = col_d
+            if plla not in plla_dict:
+                plla_dict[plla] = {"top": r, "bot": None, "fecha": col_b, "lote": col_d}
+                plla_order.append(plla)
+                
+                if re.search(r"\d{1,2}[/-]\d{1,2}", col_b):
+                    dt = parse_date(col_b)
+                    if dt and dt.timestamp() > latest_ts:
+                        latest_ts = dt.timestamp()
+                        latest = col_b
+            else:
+                plla_dict[plla]["bot"] = r
+                
+    for plla in plla_order:
+        item = plla_dict[plla]
+        r_top = item["top"]
+        r_bot = item["bot"]
+        
+        cajas_top = _pn(r_top, cajas_top_col) or 0
+        cajas_bot = _pn(r_bot, cajas_bot_col) if r_bot else 0
+        cajas_sum = cajas_top + cajas_bot
 
-            # Fila inferior ("Segunda")
-            r_bot = rows[i + 1] if (i + 1 < len(rows)) else []
+        kilos_top = _pn(r_top, kilos_top_col) or 0
+        kilos_bot = _pn(r_bot, kilos_bot_col) if r_bot else 0
+        kilos_sum = kilos_top + kilos_bot
 
-            cajas_top = _pn(r_top, cajas_top_col) or 0
-            cajas_bot = _pn(r_bot, cajas_bot_col) or 0
-            cajas_sum = cajas_top + cajas_bot
-
-            kilos_top = _pn(r_top, kilos_top_col) or 0
-            kilos_bot = _pn(r_bot, kilos_bot_col) or 0
-            kilos_sum = kilos_top + kilos_bot
-
-            tabla_rows.append({
-                "fecha": fecha,
-                "plla": plla,
-                "lote": lote,
-                "cajas": _fmt_num(cajas_sum),
-                "kilos": _fmt_num(kilos_sum),
-                "_cajas_raw": cajas_sum,
-                "_kilos_raw": kilos_sum
-            })
-            cajas_vals.append(cajas_sum)
-            kilos_vals.append(kilos_sum)
-
-            dt = parse_date(fecha)
-            if dt and dt.timestamp() > latest_ts:
-                latest_ts = dt.timestamp()
-                latest = fecha
-
-            # Si r_bot es la sub-fila de la misma PLLA, saltamos 2 filas
-            bot_c = _cell(r_bot, 2)
-            if bot_c and (bot_c == col_c or not bot_c.isdigit()):
-                i += 1
-        i += 1
+        tabla_rows.append({
+            "fecha": item["fecha"],
+            "plla": plla,
+            "lote": item["lote"],
+            "cajas": _fmt_num(cajas_sum),
+            "kilos": _fmt_num(kilos_sum),
+            "_cajas_raw": cajas_sum,
+            "_kilos_raw": kilos_sum
+        })
+        cajas_vals.append(cajas_sum)
+        kilos_vals.append(kilos_sum)
 
     tot_cajas = _safe_sum(cajas_vals)
     tot_kilos = _safe_sum(kilos_vals)
@@ -1774,8 +1762,6 @@ def parse_rc_pd_11_tabla(rows, tab_idx=0):
         base["latestDateTs"] = latest_ts
     return base
 
-
-# ── RC.PD.10: Fechas col B, PLLA col C, Cajas col AE, Mini tabla AB/AC/AD ─────
 def parse_rc_pd_10_tabla(rows):
     """
     RC.PD.10:
