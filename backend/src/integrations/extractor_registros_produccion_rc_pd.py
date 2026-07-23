@@ -896,39 +896,91 @@ def _safe_sum(vals):
     return round(sum(nums), 4) if nums else None
 
 
-# ── RC.PD.02: Registro completo — todas las filas de datos del lote ────────────
+# ── RC.PD.02: Registro completo — Columnas A a M (omitida Col L) ───────────────
 def parse_rc_pd_02_tabla(rows):
-    """Genera tabla_rows con todas las filas de datos del registro RC.PD.02."""
+    """
+    RC.PD.02 — Resumen Recepción Materia Prima.
+    Mapea columnas A a M (indices 0..12), omitiendo Col L (idx 11).
+    Columns:
+      0: Fecha
+      1: N° Guia
+      2: Proveedor
+      3: Lote Proveedor
+      4: Lote Trazabilidad
+      5: Procedencia
+      6: N° CP.
+      7: N° Sacos
+      8: Kilos
+      9: Peso Caja
+      10: Total Cajas
+      12: CFO
+    """
     base = extract_tab_metrics(rows)
 
     tabla_rows = []
-    # Buscar la fila de cabecera (contiene "FECHA" o "CP" o similar)
-    header_idx = -1
-    for i, row in enumerate(rows):
-        if any("FECHA" in str(c).upper() or "CP" in str(c).upper() for c in row[:6]):
-            header_idx = i
-            break
-    if header_idx == -1 and len(rows) > 3:
-        header_idx = 3
+    sacos_vals = []
+    kilos_vals = []
+    cajas_vals = []
 
-    if header_idx != -1 and header_idx + 1 < len(rows):
-        headers = [_cell(rows[header_idx], j) for j in range(min(len(rows[header_idx]), 20))]
-        for row in rows[header_idx + 1:]:
-            if not row or not any(c.strip() for c in row[:5]):
-                continue
-            fecha = _cell(row, 0) or _cell(row, 1)
-            if not fecha or "TOTAL" in fecha.upper():
-                continue
-            row_dict = {}
-            for j, h in enumerate(headers):
-                val = _cell(row, j)
-                if val:
-                    row_dict[h or f"Col{j+1}"] = val
-            if row_dict:
-                tabla_rows.append(row_dict)
+    headers = [
+        "FECHA", "Nº GUIA", "PROVEEDOR", "LOTE PROVEEDOR", "LOTE TRAZABILIDAD",
+        "PROCEDENCIA", "Nº CP.", "Nº SACOS", "KILOS", "PESO CAJA", "TOTAL CAJAS", "CFO"
+    ]
+
+    for row in rows:
+        fecha = _cell(row, 0)
+        if not fecha or any(kw in fecha.upper() for kw in ("FECHA", "BENEFICIADORA", "TOTAL", "REGISTRO")):
+            continue
+        if not re.search(r"\d{1,2}[/-]\d{1,2}", fecha):
+            continue
+
+        sacos = _pn(row, 7)
+        kilos = _pn(row, 8)
+        peso_caja = _pn(row, 9)
+        cajas = _pn(row, 10)
+
+        r_dict = {
+            "FECHA": fecha,
+            "Nº GUIA": _cell(row, 1),
+            "PROVEEDOR": _cell(row, 2),
+            "LOTE PROVEEDOR": _cell(row, 3),
+            "LOTE TRAZABILIDAD": _cell(row, 4),
+            "PROCEDENCIA": _cell(row, 5),
+            "Nº CP.": _cell(row, 6),
+            "Nº SACOS": _fmt_num(sacos) if sacos is not None else "—",
+            "KILOS": _fmt_num(kilos) if kilos is not None else "—",
+            "PESO CAJA": _fmt_num(peso_caja) if peso_caja is not None else "—",
+            "TOTAL CAJAS": _fmt_num(cajas) if cajas is not None else "—",
+            "CFO": _cell(row, 12),
+            "_sacos_raw": sacos,
+            "_kilos_raw": kilos,
+            "_cajas_raw": cajas
+        }
+        tabla_rows.append(r_dict)
+        if sacos is not None: sacos_vals.append(sacos)
+        if kilos is not None: kilos_vals.append(kilos)
+        if cajas is not None: cajas_vals.append(cajas)
+
+    tot_sacos = _safe_sum(sacos_vals)
+    tot_kilos = _safe_sum(kilos_vals)
+    tot_cajas = _safe_sum(cajas_vals)
 
     base["tabla_rows"] = tabla_rows
-    base["tabla_headers"] = [_cell(rows[header_idx], j) for j in range(min(len(rows[header_idx]), 20))] if header_idx != -1 else []
+    base["tabla_headers"] = headers
+    base["tabla_total"] = {
+        "FECHA": "TOTAL",
+        "Nº GUIA": "",
+        "PROVEEDOR": "",
+        "LOTE PROVEEDOR": "",
+        "LOTE TRAZABILIDAD": "",
+        "PROCEDENCIA": "",
+        "Nº CP.": "",
+        "Nº SACOS": _fmt_num(tot_sacos),
+        "KILOS": _fmt_num(tot_kilos),
+        "PESO CAJA": "",
+        "TOTAL CAJAS": _fmt_num(tot_cajas),
+        "CFO": ""
+    }
     return base
 
 
@@ -1576,116 +1628,150 @@ def parse_rc_pd_09_tabla(rows):
             "kg_par": None,
         }
 
-    # Construir tabla_rows desde los bloques encontrados
-    tabla_rows = []
-    kg_impar_vals = []
-    kg_par_vals = []
+    # Construir tabla_rows unificada de 3 columnas (N° PLLA, Fecha, KG Salida)
+    flat_rows = []
+    kg_vals = []
     latest, latest_ts = "", 0
 
     for b in blocks:
-        # Solo incluir si tiene al menos un KG válido
-        has_impar = b["plla_impar"] and b["kg_impar"] is not None
-        has_par   = b["plla_par"]   and b["kg_par"] is not None
-
-        if not has_impar and not has_par:
-            continue
-
-        row_dict = {
-            "plla_impar":  b["plla_impar"]  if has_impar else "—",
-            "fecha_impar": b["fecha_impar"] if (has_impar and b["fecha_impar"]) else "—",
-            "kg_impar":    _fmt_num(b["kg_impar"]) if has_impar else "—",
-            "_kg_impar_raw": b["kg_impar"] if has_impar else None,
-            "plla_par":    b["plla_par"]   if has_par else "—",
-            "fecha_par":   b["fecha_par"]  if (has_par and b["fecha_par"]) else "—",
-            "kg_par":      _fmt_num(b["kg_par"])   if has_par else "—",
-            "_kg_par_raw": b["kg_par"] if has_par else None,
-        }
-        tabla_rows.append(row_dict)
-
-        if has_impar:
-            kg_impar_vals.append(b["kg_impar"])
+        if b["plla_impar"] and b["kg_impar"] is not None:
+            flat_rows.append({
+                "plla": b["plla_impar"],
+                "fecha": b["fecha_impar"] or "—",
+                "kg_salida": _fmt_num(b["kg_impar"]),
+                "_kg_raw": b["kg_impar"],
+                "_plla_num": int(b["plla_impar"]) if b["plla_impar"].isdigit() else 999
+            })
+            kg_vals.append(b["kg_impar"])
             dt = parse_date(b["fecha_impar"])
             if dt and dt.timestamp() > latest_ts:
                 latest_ts = dt.timestamp()
                 latest = b["fecha_impar"]
-        if has_par:
-            kg_par_vals.append(b["kg_par"])
 
-    total_impar = _safe_sum(kg_impar_vals)
-    total_par   = _safe_sum(kg_par_vals)
-    total_all   = _safe_sum([v for v in [total_impar, total_par] if v])
+        if b["plla_par"] and b["kg_par"] is not None:
+            flat_rows.append({
+                "plla": b["plla_par"],
+                "fecha": b["fecha_par"] or "—",
+                "kg_salida": _fmt_num(b["kg_par"]),
+                "_kg_raw": b["kg_par"],
+                "_plla_num": int(b["plla_par"]) if b["plla_par"].isdigit() else 999
+            })
+            kg_vals.append(b["kg_par"])
+            dt = parse_date(b["fecha_par"])
+            if dt and dt.timestamp() > latest_ts:
+                latest_ts = dt.timestamp()
+                latest = b["fecha_par"]
 
-    base["tabla_rows"] = tabla_rows
+    # Ordenar secuencialmente por N° PLLA
+    flat_rows.sort(key=lambda x: x["_plla_num"])
+    # Limpiar clave temporal de ordenamiento
+    for r in flat_rows:
+        del r["_plla_num"]
+
+    total_kg = _safe_sum(kg_vals)
+
+    base["tabla_rows"] = flat_rows
     base["tabla_total"] = {
-        "plla_impar": "TOTAL",
-        "fecha_impar": "",
-        "kg_impar": _fmt_num(total_impar),
-        "_kg_impar_raw": total_impar,
-        "plla_par": "",
-        "fecha_par": "",
-        "kg_par": _fmt_num(total_par),
-        "_kg_par_raw": total_par,
+        "plla": "TOTAL",
+        "fecha": "",
+        "kg_salida": _fmt_num(total_kg),
+        "_kg_raw": total_kg,
     }
-    base["tabla_total_general"] = _fmt_num(total_all)
+    base["tabla_total_general"] = _fmt_num(total_kg)
     if latest:
         base["latestDate"] = latest
         base["latestDateTs"] = latest_ts
     return base
 
+
+# ── RC.PD.11: Control de Sellado — Tabla Consolidada de 5 Columnas ────────────
+def parse_rc_pd_11_tabla(rows, tab_idx=0):
     """
-    RC.PD.09 — tabla con 2 grupos de PLLA:
-      PLLA 1: Fecha=col C(2), KG Salida Embalado=col G(6)
-      PLLA 2: Fecha=col K(10), KG Salida Embalado=col M(12)
+    RC.PD.11 — Control de Sellado (Tabla unificada de 5 columnas):
+      1. Fecha: Col B (idx 1) de fila superior ("Primera")
+      2. N° PLLA: Col C (idx 2) de fila superior
+      3. Conformación Lote: Col D (idx 3) de fila superior
+      4. Total Cajas (Suma Primera + Segunda):
+         - Hojas 1 a 5 (tab_idx < 5): Top Col N (idx 13) + Bottom Col O (idx 14)
+         - Hoja 6 en adelante (tab_idx >= 5): Top Col N (idx 13) + Bottom Col P (idx 15)
+      5. Total Kilos (Suma Primera + Segunda):
+         - Hojas 1 a 5 (tab_idx < 5): Top Col P (idx 15) + Bottom Col P (idx 15)
+         - Hoja 6 en adelante (tab_idx >= 5): Top Col Q (idx 16) + Bottom Col Q (idx 16)
     """
-    base = parse_rc_pd_09(rows)  # conservar métricas originales
+    base = parse_rc_pd_11(rows)  # conservar métricas originales
+
+    is_first_5 = (tab_idx < 5)
+    cajas_top_col = 13   # Col N
+    cajas_bot_col = 14 if is_first_5 else 15  # Col O si 1-5, Col P si 6+
+    kilos_top_col = 15 if is_first_5 else 16  # Col P si 1-5, Col Q si 6+
+    kilos_bot_col = 15 if is_first_5 else 16  # Col P si 1-5, Col Q si 6+
 
     tabla_rows = []
-    kg_vals_1 = []
-    kg_vals_2 = []
+    cajas_vals = []
+    kilos_vals = []
+    latest, latest_ts = "", 0
 
-    for row in rows:
-        fecha_1 = _cell(row, 2)   # Col C
-        fecha_2 = _cell(row, 10)  # Col K
-        kg_1 = _pn(row, 6)        # Col G
-        kg_2 = _pn(row, 12)       # Col M
+    i = 0
+    while i < len(rows):
+        r_top = rows[i]
+        col_b = _cell(r_top, 1)
+        col_c = _cell(r_top, 2)
+        col_d = _cell(r_top, 3)
 
-        # Necesitamos al menos una fecha válida con dato
-        has_1 = bool(fecha_1 and re.match(r"\d{1,2}[/-]\d{1,2}", fecha_1)) and kg_1 is not None
-        has_2 = bool(fecha_2 and re.match(r"\d{1,2}[/-]\d{1,2}", fecha_2)) and kg_2 is not None
+        # Detectar inicio de bloque de datos (tiene fecha en Col B y PLLA en Col C)
+        if re.search(r"\d{1,2}[/-]\d{1,2}", col_b) and col_c and not any(kw in col_b.upper() for kw in ("FECHA", "TOTAL", "BENEFICIADORA")):
+            fecha = col_b
+            plla = col_c
+            lote = col_d
 
-        if not has_1 and not has_2:
-            continue
+            # Fila inferior ("Segunda")
+            r_bot = rows[i + 1] if (i + 1 < len(rows)) else []
 
-        row_dict = {
-            "fecha_plla1": fecha_1 if has_1 else "—",
-            "plla1": "PLLA 1",
-            "kg_plla1": _fmt_num(kg_1) if has_1 else "—",
-            "_kg1_raw": kg_1 if has_1 else None,
-            "fecha_plla2": fecha_2 if has_2 else "—",
-            "plla2": "PLLA 2",
-            "kg_plla2": _fmt_num(kg_2) if has_2 else "—",
-            "_kg2_raw": kg_2 if has_2 else None,
-        }
-        tabla_rows.append(row_dict)
-        if has_1 and kg_1:
-            kg_vals_1.append(kg_1)
-        if has_2 and kg_2:
-            kg_vals_2.append(kg_2)
+            cajas_top = _pn(r_top, cajas_top_col) or 0
+            cajas_bot = _pn(r_bot, cajas_bot_col) or 0
+            cajas_sum = cajas_top + cajas_bot
 
-    total_1 = _safe_sum(kg_vals_1)
-    total_2 = _safe_sum(kg_vals_2)
-    total_all = _safe_sum([v for v in [total_1, total_2] if v])
+            kilos_top = _pn(r_top, kilos_top_col) or 0
+            kilos_bot = _pn(r_bot, kilos_bot_col) or 0
+            kilos_sum = kilos_top + kilos_bot
+
+            tabla_rows.append({
+                "fecha": fecha,
+                "plla": plla,
+                "lote": lote,
+                "cajas": _fmt_num(cajas_sum),
+                "kilos": _fmt_num(kilos_sum),
+                "_cajas_raw": cajas_sum,
+                "_kilos_raw": kilos_sum
+            })
+            cajas_vals.append(cajas_sum)
+            kilos_vals.append(kilos_sum)
+
+            dt = parse_date(fecha)
+            if dt and dt.timestamp() > latest_ts:
+                latest_ts = dt.timestamp()
+                latest = fecha
+
+            # Si r_bot es la sub-fila de la misma PLLA, saltamos 2 filas
+            bot_c = _cell(r_bot, 2)
+            if bot_c and (bot_c == col_c or not bot_c.isdigit()):
+                i += 1
+        i += 1
+
+    tot_cajas = _safe_sum(cajas_vals)
+    tot_kilos = _safe_sum(kilos_vals)
 
     base["tabla_rows"] = tabla_rows
     base["tabla_total"] = {
-        "fecha_plla1": "TOTAL",
-        "plla1": "",
-        "kg_plla1": _fmt_num(total_1),
-        "fecha_plla2": "",
-        "plla2": "",
-        "kg_plla2": _fmt_num(total_2),
+        "fecha": "TOTAL",
+        "plla": "",
+        "lote": "",
+        "cajas": _fmt_num(tot_cajas),
+        "kilos": _fmt_num(tot_kilos)
     }
-    base["tabla_total_general"] = _fmt_num(total_all)
+    if latest:
+        base["latestDate"] = latest
+        base["latestDateTs"] = latest_ts
     return base
 
 
@@ -1789,18 +1875,20 @@ _CUSTOM_PARSERS = {
     "RC.PD.08": parse_rc_pd_08_tabla,
     "RC.PD.09": parse_rc_pd_09_tabla,
     "RC.PD.10": parse_rc_pd_10_tabla,
-    "RC.PD.11": parse_rc_pd_11,
+    "RC.PD.11": parse_rc_pd_11_tabla,
     "RC.PD.12": parse_rc_pd_12,
     "RC.PD.13": parse_rc_pd_13,
 }
 
 
-
-def parse_tab(code, rows):
+def parse_tab(code, rows, tab_idx=0):
     """Usa parser especializado si existe, sino el genérico."""
     fn = _CUSTOM_PARSERS.get(code)
     if fn:
-        return fn(rows)
+        try:
+            return fn(rows, tab_idx=tab_idx)
+        except TypeError:
+            return fn(rows)
     return extract_tab_metrics(rows)
 
 
@@ -1830,10 +1918,10 @@ def summarize_record(code, sheet_id):
         metric_pool = {}
         best_date_ts = 0
 
-        for tab in tabs:
+        for tab_idx, tab in enumerate(tabs):
             try:
                 rows = get_table(sheet_id, tab["gid"])
-                info = parse_tab(code, rows)
+                info = parse_tab(code, rows, tab_idx=tab_idx)
                 record["byTab"][tab["name"]] = {
                     "rows": info["rows"],
                     "metrics": info["metrics"],
