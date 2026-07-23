@@ -235005,17 +235005,6 @@ function populateTrazLotesDropdown() {
     html += `<option value="${lote}" ${isSel} style="background-color:#0f172a; color:#ffffff; font-weight:700; padding:10px;">📦 Lote: ${lote}</option>`;
   });
   sel.innerHTML = html;
-} else if (window.AGGREGATES_BY_TAB_GENERATED) {
-    lots = Object.keys(window.AGGREGATES_BY_TAB_GENERATED).filter(k => k && k !== "TODAS" && !k.startsWith("RC."));
-  }
-  if (!lots.includes("RG 01-CV")) lots.unshift("RG 01-CV");
-
-  let html = "";
-  lots.forEach(lote => {
-    const isSel = (lote === currentTrazLote) ? "selected" : "";
-    html += `<option value="${lote}" ${isSel}>📦 Lote: ${lote}</option>`;
-  });
-  sel.innerHTML = html;
 }
 
 function onTrazLoteChange(loteName) {
