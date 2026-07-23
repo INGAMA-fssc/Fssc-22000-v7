@@ -235361,12 +235361,55 @@ function renderTrazTabContent() {
 
     // ── RC.PD.11: Control de Sellado (Tabla Consolidada 5 Cols) ─────────────────
     const pd11 = getTabData('RC.PD.11', currentTrazLote);
-    let html11 = sectionHdr('RC.PD.11','Control de Sellado','sec-green');
+    let html11 = sectionHdr('RC.PD.11','Control de Almendra Embalada (Control de Sellado)','sec-green');
     if (pd11 && pd11.tabla_rows && pd11.tabla_rows.length) {
-      const rows11 = pd11.tabla_rows.map(r => [r.fecha || '—', r.plla || '—', r.lote || '—', r.cajas || '—', r.kilos || '—']);
-      const tot11 = pd11.tabla_total ? [pd11.tabla_total.fecha || 'TOTAL', pd11.tabla_total.plla || '', pd11.tabla_total.lote || '', pd11.tabla_total.cajas || '—', pd11.tabla_total.kilos || '—'] : null;
-      const hdrs11 = ['Fecha', 'N° PLLA', 'Conformación Lote', 'Total Cajas (Suma)', 'Total Kilos (Suma)'];
-      html11 += buildTableHtml(hdrs11, rows11, tot11, null);
+      // Agrupar filas por clave fecha+plla
+      // Fila SUPERIOR (primera en el array): contiene el lote de conformación y cajas/kilos de 1ra calidad
+      // Fila INFERIOR (segunda para el mismo PLLA): contiene cajas/kilos adicionales (broken/complemento)
+      // Conformación Lote: SOLO de la fila superior
+      // Cajas y Kilos: suma simple de fila superior + fila inferior
+      const grouped = {};
+      const groupOrder = [];
+      pd11.tabla_rows.forEach(r => {
+        const key = (r.fecha || '—') + '||' + (r.plla || '—');
+        const isNew = !grouped[key];
+        if (isNew) {
+          grouped[key] = { fecha: r.fecha || '—', plla: r.plla || '—', lote_conf: '', cajas_total: 0, kilos_total: 0 };
+          groupOrder.push(key);
+          // Solo de la fila superior (primera): guardamos el lote de conformación
+          grouped[key].lote_conf = (r.lote && r.lote !== '—') ? r.lote : '';
+        }
+        // Suma simple de _cajas_raw y _kilos_raw tal como vienen (sin conversión)
+        const rawCajas = (r._cajas_raw !== undefined && r._cajas_raw !== null) ? Number(r._cajas_raw) : 0;
+        const rawKg = (r._kilos_raw !== undefined && r._kilos_raw !== null) ? Number(r._kilos_raw) : 0;
+        grouped[key].cajas_total += rawCajas;
+        grouped[key].kilos_total += rawKg;
+      });
+
+      const rows11 = groupOrder.map(key => {
+        const g = grouped[key];
+        const cajasStr = g.cajas_total !== 0 ? Math.round(g.cajas_total).toLocaleString('es-ES') : '—';
+        const kilosStr = g.kilos_total !== 0 ? g.kilos_total.toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' kg' : '—';
+        const fechaFmt = formatTrazFecha(g.fecha);
+        return [fechaFmt, g.plla, g.lote_conf || '—', cajasStr, kilosStr];
+      });
+
+      // Fila total: suma simple
+      let totalCajas = 0, totalKilos = 0;
+      groupOrder.forEach(k => { totalCajas += grouped[k].cajas_total; totalKilos += grouped[k].kilos_total; });
+      const tot11 = [
+        'TOTAL', '', '',
+        totalCajas !== 0 ? Math.round(totalCajas).toLocaleString('es-ES') : '—',
+        totalKilos !== 0 ? totalKilos.toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' kg' : '—'
+      ];
+      const hdrs11 = ['Fecha Control', 'N° PLLA', 'Conformación Lote', 'Cajas Selladas', 'Kg Sellados'];
+      const aligns11 = ['center', 'center', 'left', 'right', 'right'];
+      html11 += buildTableHtml(hdrs11, rows11, tot11, null, '', aligns11);
+    } else if (pd11 && pd11.metrics) {
+      const cTot = pd11.metrics['Total Cajas Selladas'] ? pd11.metrics['Total Cajas Selladas'].valor : 0;
+      const kTot = pd11.metrics['Kg Sellados'] ? pd11.metrics['Kg Sellados'].valor : 0;
+      const rows11 = [['Controles Consolidados', currentTrazLote, cTot ? Math.round(cTot).toLocaleString('es-ES') : '—', kTot ? kTot.toLocaleString('es-ES') + ' kg' : '—']];
+      html11 += buildTableHtml(['Concepto', 'Lote', 'Cajas Selladas', 'Kg Sellados'], rows11, null, null, '', ['left', 'center', 'right', 'right']);
     } else {
       html11 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
@@ -235409,7 +235452,7 @@ function renderTrazTabContent() {
       ${html13}
     `;
 
-    panel.innerHTML = kpiBar + `
+    panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
           <tr>
@@ -235481,7 +235524,7 @@ function renderTrazTabContent() {
       `;
     }
 
-    panel.innerHTML = kpiBar + chips + `
+    panel.innerHTML = chips + `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
           <tr>
