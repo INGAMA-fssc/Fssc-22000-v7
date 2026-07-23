@@ -250066,14 +250066,44 @@ async function init(){
 
 
 
-if(document.readyState==='loading'){
+async function loadLiveDataAndInit() {
+  try {
+    const prodRes = await fetch('/api/data/produccion').catch(() => null);
+    const calRes = await fetch('/api/data/calidad').catch(() => null);
+    const trazRes = await fetch('/api/data/trazabilidad').catch(() => null);
 
-  document.addEventListener('DOMContentLoaded',init);
+    if (prodRes && prodRes.ok) {
+      const prodData = await prodRes.json();
+      if (prodData && Object.keys(prodData).length > 0) {
+        window.PRODUCCION_AGGREGATES_GENERATED = prodData;
+      }
+    }
 
+    if (calRes && calRes.ok) {
+      const calData = await calRes.json();
+      if (calData && calData.aggregates && Object.keys(calData.aggregates).length > 0) {
+        window.AGGREGATES_BY_TAB_GENERATED = calData.aggregates;
+      }
+    }
+
+    if (trazRes && trazRes.ok) {
+      const trazData = await trazRes.json();
+      if (trazData && Object.keys(trazData).length > 0) {
+        window.DATOS_GENERADOS_TRAZABILIDAD_LOTES = trazData;
+      }
+    }
+    console.log("[LiveSync] Datos actualizados desde el backend exitosamente.");
+  } catch(e) {
+    console.warn("[LiveSync] No se pudo conectar al backend. Usando datos locales.", e);
+  } finally {
+    init();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', loadLiveDataAndInit);
 } else {
-
-  init();
-
+  loadLiveDataAndInit();
 }
 
 </script>
