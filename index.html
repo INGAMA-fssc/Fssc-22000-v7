@@ -2917,6 +2917,24 @@ html[data-theme="light"] .login-error {
   font-size: 10.5px;
 }
 </style>
+<style>
+    #trazLoteSelect {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      border: 1.5px solid var(--accent, #0284c7) !important;
+      font-weight: 700 !important;
+      font-size: 13.5px !important;
+      padding: 8px 16px !important;
+      border-radius: 8px !important;
+      outline: none !important;
+    }
+    #trazLoteSelect option {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      padding: 10px !important;
+    }
+</style>
 </head>
 
 <body>
@@ -234952,10 +234970,42 @@ function populateTrazLotesDropdown() {
   const sel = document.getElementById('trazLoteSelect');
   if (!sel) return;
 
+  const CANONICAL_LOT_ORDER = [
+    "RG 01-CV", "RG 02-CV", "RG 03-CV", "RG 04-CV", "RG 05-CV",
+    "DA 01-CV", "DA 02-CV", "DA 03-CV", "DA 04-CV",
+    "BSI 01-26", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26",
+    "AA 01-26", "AA 02-26", "AA 03-26",
+    "RE 01-CV", "FV 01-CV", "FV 02-CV"
+  ];
+
   let lots = [];
   if (window.TRAZABILIDAD_DATA_BY_LOTE) {
     lots = Object.keys(window.TRAZABILIDAD_DATA_BY_LOTE);
   } else if (window.AGGREGATES_BY_TAB_GENERATED) {
+    lots = Object.keys(window.AGGREGATES_BY_TAB_GENERATED).filter(k => k && k !== "TODAS" && !k.startsWith("RC."));
+  }
+  
+  // Incluir todos los lotes canonicos
+  CANONICAL_LOT_ORDER.forEach(cLot => {
+    if (!lots.includes(cLot)) lots.push(cLot);
+  });
+
+  // Ordenar segun CANONICAL_LOT_ORDER
+  lots.sort((a, b) => {
+    let idxA = CANONICAL_LOT_ORDER.indexOf(a);
+    let idxB = CANONICAL_LOT_ORDER.indexOf(b);
+    if (idxA === -1) idxA = 999;
+    if (idxB === -1) idxB = 999;
+    return idxA - idxB;
+  });
+
+  let html = "";
+  lots.forEach(lote => {
+    const isSel = (lote === currentTrazLote) ? "selected" : "";
+    html += `<option value="${lote}" ${isSel} style="background-color:#0f172a; color:#ffffff; font-weight:700; padding:10px;">📦 Lote: ${lote}</option>`;
+  });
+  sel.innerHTML = html;
+} else if (window.AGGREGATES_BY_TAB_GENERATED) {
     lots = Object.keys(window.AGGREGATES_BY_TAB_GENERATED).filter(k => k && k !== "TODAS" && !k.startsWith("RC."));
   }
   if (!lots.includes("RG 01-CV")) lots.unshift("RG 01-CV");
@@ -235322,7 +235372,7 @@ function renderTrazTabContent() {
     if (pd11 && pd11.tabla_rows && pd11.tabla_rows.length) {
       const rows11 = pd11.tabla_rows.map(r => [r.fecha || '—', r.plla || '—', r.lote || '—', r.cajas || '—', r.kilos || '—']);
       const tot11 = pd11.tabla_total ? [pd11.tabla_total.fecha || 'TOTAL', pd11.tabla_total.plla || '', pd11.tabla_total.lote || '', pd11.tabla_total.cajas || '—', pd11.tabla_total.kilos || '—'] : null;
-      const hdrs11 = ['Fecha', 'N° PLLA', 'Conformación Lote', 'Total Cajas', 'Total Kilos'];
+      const hdrs11 = ['Fecha', 'N° PLLA', 'Conformación Lote', 'Total Cajas (Suma)', 'Total Kilos (Suma)'];
       html11 += buildTableHtml(hdrs11, rows11, tot11, null);
     } else {
       html11 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
