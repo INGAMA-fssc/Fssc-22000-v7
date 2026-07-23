@@ -740,133 +740,112 @@ def parse_rc_pd_10(rows):
     }
 
 
-def parse_rc_pd_12(rows):
-    metrics = {}
-    latest_date = ""
-    latest_ts = 0
-    data_rows = []
+def parse_rc_pd_12(rows, tab_idx=0):
+    base = {"metrics": {}, "latestDate": "", "latestDateTs": 0, "rows": len(rows)}
+    tabla_rows = []
+    tot_ing = 0
+    tot_sal = 0
+    tot_saldo = 0
+    
+    # En HTML (get_table) las columnas vacías a la izquierda pueden ser eliminadas
+    # y las filas vacías pueden no existir. Busquemos dinámicamente o toleremos shift.
+    # Pero las funciones _cell y _pn son seguras.
+    ing_cols = [3, 6, 9, 12, 15, 18, 21]
+    salida_cols = [4, 7, 10, 13, 16, 19, 22]
+    
     for r in rows:
-        if len(r) > 1 and r[1].strip():
-            date_val = r[1].strip()
-            if re.match(r"^\d{1,2}[/-]\d{1,2}", date_val) and "TOTAL" not in date_val.upper():
-                data_rows.append(r)
-                
-    col_mappings = {
-        5: "Columna 6",
-        8: "Columna 9",
-        11: "Columna 12",
-        14: "Columna 15",
-        17: "Columna 18",
-        20: "Columna 21",
-        23: "Columna 24",
-        24: "Columna 25"
-    }
-    
-    name_map = {
-        "Columna 6": "Medium",
-        "Columna 9": "Midget",
-        "Columna 12": "Tiny",
-        "Columna 15": "Chipped",
-        "Columna 18": "Broken_AB",
-        "Columna 21": "Broken_N",
-        "Columna 24": "Broken_E",
-        "Columna 25": "Total"
-    }
-    
-    for col_idx, col_name in col_mappings.items():
-        pts = []
-        for row in data_rows:
-            if len(row) > col_idx:
-                v = parse_number(row[col_idx])
-                if v is not None:
-                    label = row[1].strip() or f"M{len(pts)+1}"
-                    pts.append((label, v))
-                    
-                    dt = parse_date(row[1])
-                    if dt and dt.timestamp() > latest_ts:
-                        latest_ts = dt.timestamp()
-                        latest_date = row[1].strip()
-                        
-        if len(pts) >= 1:
-            metrics[col_name] = _make_metric(pts)
-            metrics[name_map[col_name]] = _make_metric(pts)
+        col_b = _cell(r, 1) # FECHA
+        col_c = _cell(r, 2) # PLLA
+        
+        if col_c and col_c.isdigit():
+            caja_ing = sum(_pn(r, i) or 0 for i in ing_cols)
+            caja_sal = sum(_pn(r, i) or 0 for i in salida_cols)
+            saldo = _pn(r, 24) or 0
             
-    return {
-        "metrics": metrics,
-        "latestDate": latest_date,
-        "latestDateTs": latest_ts,
-        "rows": len(rows)
-    }
+            if caja_ing == 0 and saldo > 0 and caja_sal == 0:
+                caja_ing = saldo
+                
+            tabla_rows.append({
+                "fecha": col_b,
+                "plla": col_c,
+                "caja_ing": caja_ing,
+                "caja_sal": caja_sal,
+                "saldo": saldo,
+                "lotes": "" 
+            })
+            tot_ing += caja_ing
+            tot_sal += caja_sal
 
-
-def parse_rc_pd_13(rows):
-    metrics = {}
-    box_counts = {
-        "Medium": 0,
-        "Midget": 0,
-        "Tiny": 0,
-        "Large": 0,
-        "Broken": 0,
-        "Chipped": 0,
-        "Total": 0
-    }
+    saldo_final = 0
+    for r in rows[-15:]:
+        if "TOTAL SALDO" in _cell(r, 0).upper() or "TOTAL SALDO" in _cell(r, 1).upper():
+            for val in r:
+                num = parse_number(val)
+                if num is not None and num > 0:
+                    saldo_final = num
+                    break
     
+    if saldo_final == 0 and tabla_rows:
+        saldo_final = tabla_rows[-1]["saldo"]
+        
+    base["tabla_rows"] = tabla_rows
+    base["tabla_total"] = {
+        "fecha": "TOTAL",
+        "plla": "",
+        "caja_ing": tot_ing,
+        "caja_sal": tot_sal,
+        "saldo": saldo_final,
+        "lotes": ""
+    }
+    return base
+
+def parse_rc_pd_13(rows, tab_idx=0):
+    base = {"metrics": {}, "latestDate": "", "latestDateTs": 0, "rows": len(rows)}
+    tabla_rows = []
+    
+    # Extraer meta de arriba
+    fecha_insp = ""
+    num_cc = ""
+    num_insp = ""
+    
+    for idx, r in enumerate(rows[:13]):
+        # Fecha Inspeccion
+        if "FECHA DE INSPECC" in _cell(r, 1).upper() or "FECHA DE INSPECC" in _cell(r, 0).upper():
+            fecha_insp = _cell(r, 3) or _cell(r, 2)
+            num_insp = _cell(r, 7) or _cell(r, 6)
+        # Num CC
+        if "001" in _cell(r, 9) and "/" in _cell(r, 9):
+            num_cc = _cell(r, 9)
+        elif "N°" in _cell(r, 8) and "/" in _cell(r, 9):
+            num_cc = _cell(r, 9)
+            
     header_idx = -1
     for idx, r in enumerate(rows):
-        if len(r) > 3 and "TIPO" in r[1] and "Cantidad Cajas" in r[3]:
+        if len(r) > 3 and "TIPO" in r[1].upper() and "CANTIDAD" in r[3].upper():
             header_idx = idx
             break
-    if header_idx == -1:
-        if len(rows) > 13:
-            header_idx = 13
             
     if header_idx != -1:
-        for r_idx in range(header_idx + 1, len(rows)):
+        for r_idx in range(header_idx + 1, min(header_idx + 20, len(rows))):
             r = rows[r_idx]
-            if len(r) > 3:
-                tipo = r[1].strip().lower()
-                cajas_str = r[3].strip()
-                if tipo and cajas_str:
-                    cajas = parse_number(cajas_str)
-                    if cajas is not None and cajas > 0:
-                        cajas = int(cajas)
-                        if "medium" in tipo:
-                            box_counts["Medium"] += cajas
-                        elif "midget" in tipo:
-                            box_counts["Midget"] += cajas
-                        elif "tiny" in tipo or "tinny" in tipo:
-                            box_counts["Tiny"] += cajas
-                        elif "large" in tipo:
-                            box_counts["Large"] += cajas
-                        elif "broken" in tipo or "pedazos" in tipo or "chia" in tipo:
-                            box_counts["Broken"] += cajas
-                        elif "chipped" in tipo or "chipp" in tipo:
-                            box_counts["Chipped"] += cajas
-        box_counts["Total"] = (
-            box_counts["Medium"] +
-            box_counts["Midget"] +
-            box_counts["Tiny"] +
-            box_counts["Large"] +
-            box_counts["Broken"] +
-            box_counts["Chipped"]
-        )
-                        
-    for k, v in box_counts.items():
-        metrics[k] = {
-            "valor": v,
-            "hist": [v],
-            "labels": ["Total"],
-            "min": v,
-            "max": v,
-            "avg": v
-        }
-        
-    return {
-        "metrics": metrics,
-        "latestDate": "",
-        "latestDateTs": 0,
-        "rows": len(rows)
-    }
+            tipo = _cell(r, 1)
+            cantidad = _pn(r, 3) or 0
+            lote_exp = _cell(r, 4)
+            
+            # Solo incluir si hay cantidad > 0 y el tipo no está vacío
+            if tipo and cantidad > 0:
+                tabla_rows.append({
+                    "fecha": fecha_insp,
+                    "num_cc": num_cc,
+                    "num_insp": num_insp,
+                    "tipo": tipo,
+                    "cantidad": cantidad,
+                    "lote_exp": lote_exp
+                })
+
+    base["tabla_rows"] = tabla_rows
+    return base
+
 
 
 # ── Dispatcher de parsers especializados ─────────────────────────────────────

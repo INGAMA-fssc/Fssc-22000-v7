@@ -234279,7 +234279,47 @@ function renderTrazTabContent() {
       const hdrs11 = ['Fecha Control', 'N° PLLA', 'Conformación Lote', 'Cajas Selladas', 'Kg Sellados'];
       const aligns11 = ['center', 'center', 'left', 'right', 'right'];
       html11 += buildTableHtml(hdrs11, rows11, tot11, null, '', aligns11);
-    } else if (pd11 && pd11.metrics) {
+    }
+    // ── RC.PD.12: Almacen de Producto Terminado ──
+    const pd12 = getTabData('RC.PD.12', currentTrazLote);
+    let html12 = sectionHdr('RC.PD.12', 'Almacen de Producto Terminado', 'sec-blue');
+    if (pd12 && pd12.tabla_rows && pd12.tabla_rows.length) {
+      const rows12 = pd12.tabla_rows.map(r => {
+        const cajasIng = r.caja_ing ? Math.round(r.caja_ing).toLocaleString('es-ES') : '0';
+        const cajasSal = r.caja_sal ? Math.round(r.caja_sal).toLocaleString('es-ES') : '0';
+        const saldo = r.saldo ? Math.round(r.saldo).toLocaleString('es-ES') : '0';
+        return [r.fecha || '—', r.plla || '—', cajasIng, cajasSal, saldo, r.lotes || ''];
+      });
+      
+      const tot12 = [
+        'TOTAL SALDO DE CAJAS', '', '', '',
+        pd12.tabla_total && pd12.tabla_total.saldo ? Math.round(pd12.tabla_total.saldo).toLocaleString('es-ES') : '0',
+        ''
+      ];
+      
+      const hdrs12 = ['FECHA DE EMBALADO / DESPACHO', 'N° PLLA', 'CAJA/INGRESO', 'CAJA/SALIDA', 'SALDO', 'PRODUCCION / LOTES'];
+      const aligns12 = ['center', 'center', 'right', 'right', 'right', 'center'];
+      html12 += buildTableHtml(hdrs12, rows12, tot12, null, '', aligns12);
+    } else {
+      html12 += `<p class="traz-no-data">Sin datos de RC.PD.12 para este lote.</p>`;
+    }
+
+    // ── RC.PD.13: Conocimiento de Carga ──
+    const pd13 = getTabData('RC.PD.13', currentTrazLote);
+    let html13 = sectionHdr('RC.PD.13', 'Conocimiento de Carga', 'sec-blue');
+    if (pd13 && pd13.tabla_rows && pd13.tabla_rows.length) {
+      const rows13 = pd13.tabla_rows.map(r => {
+        const cant = r.cantidad ? Math.round(r.cantidad).toLocaleString('es-ES') : '0';
+        return [r.fecha || '—', r.num_cc || '—', r.num_insp || '—', r.tipo || '—', cant, r.lote_exp || '—'];
+      });
+      
+      const hdrs13 = ['FECHA', 'N°/ CC', 'N° DE INSPECCION', 'TIPO', 'CANTIDAD', 'LOTE DE EXPORTACION'];
+      const aligns13 = ['center', 'center', 'center', 'left', 'right', 'center'];
+      html13 += buildTableHtml(hdrs13, rows13, null, null, '', aligns13);
+    } else {
+      html13 += `<p class="traz-no-data">Sin datos de RC.PD.13 para este lote.</p>`;
+    }
+ else if (pd11 && pd11.metrics) {
       const cTot = pd11.metrics['Total Cajas Selladas'] ? pd11.metrics['Total Cajas Selladas'].valor : 0;
       const kTot = pd11.metrics['Kg Sellados'] ? pd11.metrics['Kg Sellados'].valor : 0;
       const rows11 = [['Controles Consolidados', currentTrazLote, cTot ? Math.round(cTot).toLocaleString('es-ES') : '—', kTot ? kTot.toLocaleString('es-ES') + ' kg' : '—']];
