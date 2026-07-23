@@ -2139,8 +2139,9 @@ def build_lote_info_pd02():
 
 def write_lote_info(payload):
     json_text = json.dumps(payload, ensure_ascii=False, indent=2)
-    Path("backend/src/core/memoria_calculos/metadatos_lotes_produccion.json").write_text(json_text, encoding="utf-8")
-    Path("backend/src/core/memoria_calculos/metadatos_lotes_produccion.js").write_text(
+    out_dir = Path(__file__).parent.parent / "core" / "memoria_calculos"
+    (out_dir / "metadatos_lotes_produccion.json").write_text(json_text, encoding="utf-8")
+    (out_dir / "metadatos_lotes_produccion.js").write_text(
         "window.METADATOS_LOTES_PRODUCCION = " + json_text + ";",
         encoding="utf-8",
     )
