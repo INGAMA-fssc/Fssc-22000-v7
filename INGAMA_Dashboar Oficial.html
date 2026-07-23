@@ -234280,6 +234280,32 @@ function renderTrazTabContent() {
       const aligns11 = ['center', 'center', 'left', 'right', 'right'];
       html11 += buildTableHtml(hdrs11, rows11, tot11, null, '', aligns11);
     }
+     else if (pd11 && pd11.metrics) {
+      const cTot = pd11.metrics['Total Cajas Selladas'] ? pd11.metrics['Total Cajas Selladas'].valor : 0;
+      const kTot = pd11.metrics['Kg Sellados'] ? pd11.metrics['Kg Sellados'].valor : 0;
+      const rows11 = [['Controles Consolidados', currentTrazLote, cTot ? Math.round(cTot).toLocaleString('es-ES') : '—', kTot ? kTot.toLocaleString('es-ES') + ' kg' : '—']];
+      html11 += buildTableHtml(['Concepto', 'Lote', 'Cajas Selladas', 'Kg Sellados'], rows11, null, null, '', ['left', 'center', 'right', 'right']);
+    } else {
+      html11 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
+    }
+
+    // ── RC.PD.12, 13: Métricas genéricas, full width ─────────────────────────
+    function buildMetricsTable(code, label, colorClass) {
+      const tab = getTabData(code, currentTrazLote);
+      let h = sectionHdr(code, label, colorClass);
+      if (!tab || !tab.metrics) return h + `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos.</p>`;
+      const mk = Object.keys(tab.metrics).filter(k => !k.startsWith('Columna') && !k.startsWith('BENEFICIADORA'));
+      if (!mk.length) return h + `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos.</p>`;
+      h += `<table class="report-data-table" style="width:100%;font-size:12px;margin-bottom:12px;">
+        <thead><tr><th>Parámetro</th><th style="text-align:right;">Valor</th><th style="text-align:center;">Estado</th></tr></thead><tbody>`;
+      mk.forEach(k => {
+        const v = tab.metrics[k].valor;
+        h += `<tr><td style="font-weight:700;">${k}</td><td style="text-align:right;font-family:monospace;">${typeof v==='number'?v.toLocaleString('es-ES'):v}</td><td style="text-align:center;"><span class="badge-ok">CONFORME</span></td></tr>`;
+      });
+      h += `</tbody></table>`;
+      return h;
+    }
+
     // ── RC.PD.12: Almacen de Producto Terminado ──
     const pd12 = getTabData('RC.PD.12', currentTrazLote);
     let html12 = sectionHdr('RC.PD.12', 'Almacen de Producto Terminado', 'sec-blue');
@@ -234319,34 +234345,7 @@ function renderTrazTabContent() {
     } else {
       html13 += `<p class="traz-no-data">Sin datos de RC.PD.13 para este lote.</p>`;
     }
- else if (pd11 && pd11.metrics) {
-      const cTot = pd11.metrics['Total Cajas Selladas'] ? pd11.metrics['Total Cajas Selladas'].valor : 0;
-      const kTot = pd11.metrics['Kg Sellados'] ? pd11.metrics['Kg Sellados'].valor : 0;
-      const rows11 = [['Controles Consolidados', currentTrazLote, cTot ? Math.round(cTot).toLocaleString('es-ES') : '—', kTot ? kTot.toLocaleString('es-ES') + ' kg' : '—']];
-      html11 += buildTableHtml(['Concepto', 'Lote', 'Cajas Selladas', 'Kg Sellados'], rows11, null, null, '', ['left', 'center', 'right', 'right']);
-    } else {
-      html11 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
-    }
 
-    // ── RC.PD.12, 13: Métricas genéricas, full width ─────────────────────────
-    function buildMetricsTable(code, label, colorClass) {
-      const tab = getTabData(code, currentTrazLote);
-      let h = sectionHdr(code, label, colorClass);
-      if (!tab || !tab.metrics) return h + `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos.</p>`;
-      const mk = Object.keys(tab.metrics).filter(k => !k.startsWith('Columna') && !k.startsWith('BENEFICIADORA'));
-      if (!mk.length) return h + `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos.</p>`;
-      h += `<table class="report-data-table" style="width:100%;font-size:12px;margin-bottom:12px;">
-        <thead><tr><th>Parámetro</th><th style="text-align:right;">Valor</th><th style="text-align:center;">Estado</th></tr></thead><tbody>`;
-      mk.forEach(k => {
-        const v = tab.metrics[k].valor;
-        h += `<tr><td style="font-weight:700;">${k}</td><td style="text-align:right;font-family:monospace;">${typeof v==='number'?v.toLocaleString('es-ES'):v}</td><td style="text-align:center;"><span class="badge-ok">CONFORME</span></td></tr>`;
-      });
-      h += `</tbody></table>`;
-      return h;
-    }
-
-    const html12 = buildMetricsTable('RC.PD.12','Control de Trazabilidad Interna','sec-blue');
-    const html13 = buildMetricsTable('RC.PD.13','Control de Limpieza y Sanitización','sec-green');
 
     // ── Ensamblar layout final ─────────────────────────────────────────────────
     const mainContent = `
