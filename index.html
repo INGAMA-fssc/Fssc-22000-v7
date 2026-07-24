@@ -234193,7 +234193,16 @@ function renderTrazTabContent() {
     if (pd03 && pd03.tabla_rows && pd03.tabla_rows.length) {
       const rows03 = pd03.tabla_rows.map(r => [r.fecha, r.prod_acum_kg]);
       const tot03 = pd03.tabla_total ? [pd03.tabla_total.fecha, pd03.tabla_total.prod_acum_kg] : null;
-      html03 += buildTableHtml(['Fecha','Producción Acum. MPHC (Kg)'], rows03, tot03, null, '', ['center', 'right']);
+            let merma03 = null;
+      const vB03 = safeNum(pd02?.tabla_total?.KILOS || pd02?.tabla_total?.kilos);
+      const vA03 = safeNum(pd03.tabla_total ? pd03.tabla_total.prod_acum_kg : 0);
+      if (vB03 && vA03 && vA03 < vB03) {
+        const diff = vB03 - vA03;
+        const pct = ((diff / vB03) * 100).toFixed(2) + '%';
+        const kgStr = diff.toLocaleString('en-US', {minimumFractionDigits:1, maximumFractionDigits:1});
+        merma03 = ['MERMA ' + pct, kgStr];
+      }
+      html03 += buildTableHtml(['Fecha','Producción Acum. MPHC (Kg)'], rows03, tot03, merma03, '', ['center', 'right']);
     } else {
       html03 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
@@ -234434,7 +234443,7 @@ function renderTrazTabContent() {
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
         <div>
           ${html03}
-          ${getMermaBadge(pd02?.tabla_total?.KILOS || pd02?.tabla_total?.kilos, pd03?.tabla_total?.prod_acum_kg, 'Merma')}
+          
           
           ${html05}
           
