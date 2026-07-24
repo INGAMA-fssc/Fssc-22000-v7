@@ -1046,15 +1046,13 @@ def parse_rc_pd_05_tabla(rows):
 
         # Col 28 (idx 28) = Total Kg Secado acumulado por grupo
         total_kg = _pn(row, 28)
+        
+        # Eliminado el fallback a otras columnas
         if total_kg is None or total_kg < 100:
-            # Intentar col 23 (Total ingreso) o col 24 (Salida cilindro)
-            for alt in (27, 24, 23):
-                v = _pn(row, alt)
-                if v is not None and v > 500:
-                    total_kg = v
-                    break
+            continue
 
-        if total_kg is None or total_kg < 100:
+        # Evitar duplicados para la misma fecha (solo queremos una fila por fecha con el total final)
+        if any(r["fecha"] == fecha for r in tabla_rows):
             continue
 
         tabla_rows.append({"fecha": fecha, "total_kg": _fmt_num(total_kg), "_kg_raw": total_kg})
