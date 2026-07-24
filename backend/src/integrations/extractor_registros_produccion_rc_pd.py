@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import csv
 import io
 import json
@@ -1074,56 +1075,27 @@ def parse_rc_pd_05_tabla(rows):
 
 # ── RC.PD.06: Fecha Salida + Total Kg por planilla ───────────────────────────
 def parse_rc_pd_06_from_07_tabla(rows):
-    """
-    RC.PD.06 — Salida de Cilindros — Ingreso a Depósito MPS.
-    Estructura real del sheet: bloques por planilla.
-    Cada planilla tiene:
-      - Fila 'FECHA SALIDA:': col 11, col 13 = fecha real
-      - Fila 'TOTAL': col 23 = total kg del lote en esa planilla
-    La tabla para el informe RC.TR.02 será:
-      Fecha = fecha de salida (col 13 de la fila con 'FECHA SALIDA')
-      Total Kg = col 23 de la fila TOTAL de cada planilla
-    """
     base = extract_tab_metrics(rows)
-
     tabla_rows = []
     kg_vals = []
-    latest, latest_ts = "", 0
-
-    # Parsear por bloques de planilla
-    current_fecha_salida = ""
+    import re
     for row in rows:
-        col1 = _cell(row, 1)
-        col11 = _cell(row, 11)
-        col13 = _cell(row, 13)
-
-        # Detectar fila de FECHA SALIDA (col 11 = 'FECHA SALIDA:' o similar)
-        if "FECHA SALIDA" in col11.upper() and col13:
-            current_fecha_salida = col13
-            dt = parse_date(col13)
-            if dt and dt.timestamp() > latest_ts:
-                latest_ts = dt.timestamp()
-                latest = col13
-            continue
-
-        # Detectar fila TOTAL de la planilla (col 1 = 'TOTAL')
-        if col1.upper().strip() == "TOTAL" and current_fecha_salida:
-            total_kg = _pn(row, 24)  # Col X (idx 23) = total acumulado
-            if total_kg is not None and 0 < total_kg < 500000:
-                tabla_rows.append({
-                    "fecha": current_fecha_salida,
-                    "total_kg_despacho": _fmt_num(total_kg),
-                    "_kg_raw": total_kg
-                })
-                kg_vals.append(total_kg)
-            current_fecha_salida = ""  # Reset para el siguiente bloque
-
-    total = _safe_sum(kg_vals)
-    base["tabla_rows"] = tabla_rows
-    base["tabla_total"] = {"fecha": "TOTAL", "total_kg_despacho": _fmt_num(total)}
-    if latest:
-        base["latestDate"] = latest
-        base["latestDateTs"] = latest_ts
+        fecha = _cell(row, 1)
+        if not fecha or not re.search(r'\d{1,2}[/-]\d{1,2}', fecha): continue
+        kg = _pn(row, 6)
+        if kg is None or kg < 100: continue
+        existing = next((r for r in tabla_rows if r['fecha'] == fecha), None)
+        if existing:
+            if existing['_kg_raw'] in kg_vals: kg_vals.remove(existing['_kg_raw'])
+            existing['total_kg_despacho'] = _fmt_num(kg)
+            existing['_kg_raw'] = kg
+            kg_vals.append(kg)
+        else:
+            tabla_rows.append({'fecha': fecha, 'total_kg_despacho': _fmt_num(kg), '_kg_raw': kg})
+            kg_vals.append(kg)
+    total = sum(kg_vals)
+    base['tabla_rows'] = tabla_rows
+    base['tabla_total'] = {'fecha': 'TOTAL', 'total_kg_despacho': _fmt_num(total)}
     return base
 
     base = extract_tab_metrics(rows)
