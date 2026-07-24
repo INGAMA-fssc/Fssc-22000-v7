@@ -234077,6 +234077,24 @@ function renderTrazTabContent() {
 };
 
     const RCPD = window.PRODUCCION_AGGREGATES_GENERATED || {};
+    function getMermaBadge(valBefore, valAfter, label) {
+        if (!valBefore || !valAfter || valAfter >= valBefore) return '';
+        const diff = valBefore - valAfter;
+        const pct = ((diff / valBefore) * 100).toFixed(1);
+        return `<div style="background-color:#fee2e2; border:1px solid #fca5a5; color:#ef4444; border-radius:4px; padding:4px 8px; font-size:11px; font-weight:600; display:inline-flex; align-items:center; gap:4px; margin: -8px 0 12px 12px; position:relative; z-index:10;">
+                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                   ${label}: -${diff.toFixed(1)} Kg (-${pct}%)
+                </div>`;
+    }
+    
+    function getMermaStaticBadge(kg, pct, label) {
+        if (!kg || !pct) return '';
+        return `<div style="background-color:#fee2e2; border:1px solid #fca5a5; color:#ef4444; border-radius:4px; padding:4px 8px; font-size:11px; font-weight:600; display:inline-flex; align-items:center; gap:4px; margin: -8px 0 12px 12px; position:relative; z-index:10;">
+                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                   ${label}: -${kg} Kg (-${pct})
+                </div>`;
+    }
+
 
     // Helper: obtener byTab del lote activo para un código de registro
     function getTabData(code, loteKey) {
@@ -234410,29 +234428,47 @@ function renderTrazTabContent() {
     const mainContent = `
       ${html02}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
-        <div>${html03}${html05}</div>
-        <div>${html06}${html07}</div>
+        <div>
+          ${html03}
+          ${getMermaBadge(getTabData('RC.PD.03', currentTrazLote)?.metrics?.['Columna 17']?.valor, getTabData('RC.PD.07', currentTrazLote)?.metrics?.['Columna 7']?.valor, 'Merma Sancochado (Humedad)')}
+          ${html05}
+          ${html06}
+          ${html07}
+          ${getMermaBadge(getTabData('RC.PD.07', currentTrazLote)?.metrics?.['Columna 7']?.valor, getTabData('RC.PD.08', currentTrazLote)?.metrics?.['Kg Total Clasificada']?.valor, 'Merma Quebrado (Cáscara)')}
+        </div>
+        <div>
+          ${html08a}
+          ${html08b}
+          ${html09}
+          ${html10}
+          ${(getTabData('RC.PD.10', currentTrazLote)?.merma_kg) ? getMermaStaticBadge(getTabData('RC.PD.10', currentTrazLote)?.merma_kg, getTabData('RC.PD.10', currentTrazLote)?.merma_pct, 'Merma Embalado') : ''}
+        </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
-        <div>${html08a}${html08b}</div>
-        <div>${html09}</div>
-      </div>
-      ${html10}
       ${bannerEmbalado}
       ${html11}
       ${html12}
       ${html13}
     `;
 
+    const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
+    const loteTipo = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
+
     panel.innerHTML = `
       <div class="official-report-sheet">
         <table class="report-hdr-table">
           <tr>
             <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE PRODUCCIÓN<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO RC.PD.02 AL RC.PD.13 — LOTE: ${currentTrazLote}</span></td>
+            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE PRODUCCIÓN<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO RC.PD.02 AL RC.PD.13</span></td>
             <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Revisión:</strong> 01<br><strong>Vigencia:</strong> 15-05-2024</td>
           </tr>
         </table>
+        
+        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
+            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
+            <div style="flex:1;">Tipo: <span style="color:#2563eb; font-weight:700;">${loteTipo}</span></div>
+            <div style="flex:1;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
+            <div style="flex:1;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${loteMeta?.lote_trazabilidad || ''}</span></div>
+        </div>
 
         ${mainContent}
 
