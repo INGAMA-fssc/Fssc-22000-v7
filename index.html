@@ -234429,31 +234429,30 @@ function renderTrazTabContent() {
     // ── Ensamblar layout final ─────────────────────────────────────────────────
     const mainContent = `
       ${html02}
-      ${getMermaBadge(pd02?.tabla_total?.KILOS || pd02?.tabla_total?.kilos, pd03?.tabla_total?.prod_acum_kg, 'Merma (02 → 03)')}
       
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
         <div>
           ${html03}
-          ${getMermaBadge(pd03?.tabla_total?.prod_acum_kg, pd05?.tabla_total?.total_kg, 'Merma (03 → 05)')}
+          ${getMermaBadge(pd02?.tabla_total?.KILOS || pd02?.tabla_total?.kilos, pd03?.tabla_total?.prod_acum_kg, 'Merma')}
           
           ${html05}
-          ${getMermaBadge(pd05?.tabla_total?.total_kg, pd06from07?.tabla_total?.total_kg, 'Merma (05 → 06)')}
           
           ${html06}
-          ${getMermaBadge(pd06from07?.tabla_total?.total_kg, pd07?.tabla_total?.kg, 'Merma (06 → 07)')}
+          ${getMermaBadge(pd05?.tabla_total?.total_kg, pd06from07?.tabla_total?.total_kg, 'Merma (Podrida - Ombligo - Tierra - Humedad)')}
           
           ${html07}
+          ${getMermaBadge(pd06from07?.tabla_total?.total_kg, pd07?.tabla_total?.kg, 'Merma (Humedad)')}
         </div>
         <div>
-          ${getMermaBadge(pd07?.tabla_total?.kg, pd08?.tabla_clasificada_total?.kg_clasificada, 'Merma (07 → 08)')}
           ${html08a}
           ${html08b}
+          ${getMermaBadge(pd07?.tabla_total?.kg, pd08?.tabla_clasificada_total?.kg_clasificada, 'Merma/Cascara')}
           
-          ${getMermaBadge(pd08?.tabla_clasificada_total?.kg_clasificada, pd09?.tabla_total?.kg_salida, 'Merma (08 → 09)')}
           ${html09}
+          ${getMermaBadge(pd08?.tabla_clasificada_total?.kg_clasificada, pd09?.tabla_total?.kg_salida, 'Merma-Desh')}
           
-          ${getMermaBadge(pd09?.tabla_total?.kg_salida, pd10?.tabla_total?.total_kg, 'Merma (09 → 10)')}
           ${html10}
+          ${getMermaBadge(pd09?.tabla_total?.kg_salida, pd10?.tabla_total?.total_kg, 'MERMA')}
         </div>
       </div>
       ${bannerEmbalado}
