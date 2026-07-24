@@ -80467,23 +80467,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = /* PRODUCCION_AGGREGATES_BEGIN */
             "_cajas_raw": 94.0,
             "_totalkg_raw": 1880.0
           },
-          {
-            "fecha": "29-01",
-            "plla": "9",
-            "cajas": "51",
-            "kilos": "20",
-            "total_kg": "1.020",
-            "_cajas_raw": 51.0,
-            "_totalkg_raw": 1020.0
-          }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
           "plla": "",
-          "cajas": "951",
+          "cajas": "900",
           "kilos": "20",
-          "total_kg": "19.020"
+          "total_kg": "18.000"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -80503,7 +80494,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = /* PRODUCCION_AGGREGATES_BEGIN */
             "kg": "35"
           }
         ],
-        "merma_kg": "18.964,50",
+        "merma_kg": "17.964,50",
         "merma_pct": "99.71%",
         "tabla_total_general": "—"
       },
@@ -233973,35 +233964,7 @@ function renderTrazTabContent() {
   }
 
   // RENDER MODO DASHBOARD INTERACTIVO PROFESIONAL FSSC 22000
-  let kpiBar = `
-    <div class="traz-kpi-grid">
-      <div class="traz-kpi-card">
-        <div class="traz-kpi-title">Materia Prima Recepcionada</div>
-        <div class="traz-kpi-value" style="color:#2563eb;">${(t2.materia_prima_kilos || 55920).toLocaleString()} kg</div>
-        <div class="traz-kpi-subtext" style="color:#16a34a;">${t2.materia_prima_sacos || 120} Sacos (Guías Verificadas)</div>
-      </div>
-      <div class="traz-kpi-card">
-        <div class="traz-kpi-title">Rendimiento Pelada Clasificada</div>
-        <div class="traz-kpi-value" style="color:#059669;">${(t2.total_cajas_producidas || 900) * 20} kg</div>
-        <div class="traz-kpi-subtext" style="color:#2563eb;">${t2.rendimiento_porcentaje || 44.3}% Rendimiento Net</div>
-      </div>
-      <div class="traz-kpi-card">
-        <div class="traz-kpi-title">Inocuidad Pasteurización (PCC-01)</div>
-        <div class="traz-kpi-value" style="color:#16a34a;">✔️ CUMPLE</div>
-        <div class="traz-kpi-subtext" style="color:#475569;">Temp &ge; 75°C Hornos 1-4</div>
-      </div>
-      <div class="traz-kpi-card">
-        <div class="traz-kpi-title">Monitoreo Metales (PCC-02)</div>
-        <div class="traz-kpi-value" style="color:#16a34a;">✔️ OPERACIONAL</div>
-        <div class="traz-kpi-subtext" style="color:#475569;">Fe 3mm | NoFe 3.5mm | SS 4mm</div>
-      </div>
-      <div class="traz-kpi-card">
-        <div class="traz-kpi-title">Custodia y Comercialización</div>
-        <div class="traz-kpi-value" style="color:#d97706;">${t4.custodia_cliente_cajas || 851} Cajas</div>
-        <div class="traz-kpi-subtext" style="color:#2563eb;">${t5.cliente || 'CARO NUT COMPANY'}</div>
-      </div>
-    </div>
-  `;
+  let kpiBar = ""; /* KPI BAR HIDDEN BY USER REQUEST */
 
   if (currentTrazTab === 1) {
     // 📋 RC.TR.01 HALLAZGOS
