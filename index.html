@@ -234091,9 +234091,12 @@ function renderTrazTabContent() {
         const diff = vB - vA;
         if (diff < 0.1) return '';
         const pct = ((diff / vB) * 100).toFixed(1);
+        const kgStr = diff.toLocaleString('en-US', {minimumFractionDigits:1, maximumFractionDigits:1});
         return `<div style="background-color:#fee2e2; border:1px solid #fca5a5; color:#ef4444; border-radius:4px; padding:4px 8px; font-size:11px; font-weight:600; display:inline-flex; align-items:center; gap:4px; margin: -8px 0 12px 12px; position:relative; z-index:10;">
                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                   ${label}: -${diff.toLocaleString('en-US', {minimumFractionDigits:1, maximumFractionDigits:1})} Kg (-${pct}%)
+                   ${label} ${kgStr} Kg (${pct}%)
+                </div>`;
+    }: -${diff.toLocaleString('en-US', {minimumFractionDigits:1, maximumFractionDigits:1})} Kg (-${pct}%)
                 </div>`;
     }
 
