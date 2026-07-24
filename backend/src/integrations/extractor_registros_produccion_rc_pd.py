@@ -1051,12 +1051,20 @@ def parse_rc_pd_05_tabla(rows):
         if total_kg is None or total_kg < 100:
             continue
 
-        # Evitar duplicados para la misma fecha (solo queremos una fila por fecha con el total final)
-        if any(r["fecha"] == fecha for r in tabla_rows):
-            continue
-
-        tabla_rows.append({"fecha": fecha, "total_kg": _fmt_num(total_kg), "_kg_raw": total_kg})
-        kg_vals.append(total_kg)
+        # Para la misma fecha, nos quedamos con el último valor (que es el Total general del día)
+        existing = next((r for r in tabla_rows if r["fecha"] == fecha), None)
+        if existing:
+            # Reemplazar el valor anterior con el nuevo (que es el acumulado final)
+            # Primero restamos el valor anterior de kg_vals
+            if existing["_kg_raw"] in kg_vals:
+                kg_vals.remove(existing["_kg_raw"])
+            
+            existing["total_kg"] = _fmt_num(total_kg)
+            existing["_kg_raw"] = total_kg
+            kg_vals.append(total_kg)
+        else:
+            tabla_rows.append({"fecha": fecha, "total_kg": _fmt_num(total_kg), "_kg_raw": total_kg})
+            kg_vals.append(total_kg)
 
     total = _safe_sum(kg_vals)
     base["tabla_rows"] = tabla_rows
@@ -1100,7 +1108,7 @@ def parse_rc_pd_06_from_07_tabla(rows):
 
         # Detectar fila TOTAL de la planilla (col 1 = 'TOTAL')
         if col1.upper().strip() == "TOTAL" and current_fecha_salida:
-            total_kg = _pn(row, 23)  # Col X (idx 23) = total acumulado
+            total_kg = _pn(row, 24)  # Col X (idx 23) = total acumulado
             if total_kg is not None and 0 < total_kg < 500000:
                 tabla_rows.append({
                     "fecha": current_fecha_salida,
