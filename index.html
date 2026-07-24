@@ -231500,7 +231500,7 @@ const PROD_DATA = [
 
 // ═══════════════════════════════════════════════════
 
-window.TAB_REFERENCE = ["RG 01-CV", "RG 02-CV", "BSI 01-26", "DA 01-CV", "AA 01-26", "AA 02-26", "RG 03-CV", "RG 04-CV", "FV 01-CV", "DA 02-CV", "RE 01-CV", "FV 02-CV", "AA 03-26", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26", "RG 05-CV"];
+window.TAB_REFERENCE = ["RG 01-CV", "RG 02-CV", "RG 03-CV", "RG 04-CV", "RG 05-CV", "DA 01-CV", "DA 02-CV", "DA 03-CV", "DA 04-CV", "DA 05-CV", "BSI 01-26", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26", "AA 01-26", "AA 02-26", "AA 03-26", "RE 01-CV", "FV 01-CV", "FV 02-CV"];
 
 let TAB_REFERENCE = window.TAB_REFERENCE;
 
@@ -231674,17 +231674,7 @@ const charts = {};
 
 
 
-window.REFERENCE_ORDER = [
-
-  "RG 01-CV", "RG 02-CV", "BSI 01-26", "DA 01-CV", "AA 01-26", 
-
-  "AA 02-26", "RG 03-CV", "AA 03-26", "RG 04-CV", "FV 01-CV", 
-
-  "DA 02-CV", "RE 01-CV", "FV 02-CV", "BSI 02-26", "BSI 03-26", 
-
-  "BSI 04-26", "BSI 05-26", "RG 05-CV", "DA 03-CV"
-
-];
+window.REFERENCE_ORDER = ["RG 01-CV", "RG 02-CV", "RG 03-CV", "RG 04-CV", "RG 05-CV", "DA 01-CV", "DA 02-CV", "DA 03-CV", "DA 04-CV", "DA 05-CV", "BSI 01-26", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26", "AA 01-26", "AA 02-26", "AA 03-26", "RE 01-CV", "FV 01-CV", "FV 02-CV"];
 
 window.sortLots = function(a, b) {
 
@@ -248956,7 +248946,7 @@ async function init(){
 
     const lotRegex = /^(RG|BSI|DA|AA|FV|RE)\s*\d+/i;
 
-    const baseLots = ["RG 01-CV", "RG 02-CV", "BSI 01-26", "DA 01-CV", "AA 01-26", "AA 02-26", "RG 03-CV", "RG 04-CV", "FV 01-CV", "DA 02-CV", "RE 01-CV", "FV 02-CV", "AA 03-26", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26", "RG 05-CV", "DA 03-CV"];
+    const baseLots = ["RG 01-CV", "RG 02-CV", "RG 03-CV", "RG 04-CV", "RG 05-CV", "DA 01-CV", "DA 02-CV", "DA 03-CV", "DA 04-CV", "DA 05-CV", "BSI 01-26", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26", "AA 01-26", "AA 02-26", "AA 03-26", "RE 01-CV", "FV 01-CV", "FV 02-CV"];
 
     const uniqueLots = new Set(baseLots);
 
