@@ -240317,7 +240317,7 @@ function renderProdCharts(){
 
     const dataVals = [w_pt, w_cascara, w_cascarilla, w_hum_total, w_tierra, w_podrida, w_chias, w_ombligo, w_broken];
 
-    const dataLabels = ['Entera PT', 'Cáscara Dura', 'Cascarilla Fina', 'Agua Evaporada', 'Tierra Zaranda', 'Almendra Podrida', 'Chías / Astillas', 'Daño por Ombligo', 'Broken / Pedazos'];
+    const dataLabels = ['Almendra Entera PT', 'Merma Cáscara', 'Merma Cascarilla', 'Merma Humedad (Evap.)', 'Merma Tierra Zaranda', 'Merma Podrida', 'Merma Chías / Astillas', 'Merma Daño por Ombligo', 'Merma Broken / Pedazos'];
 
     const colors = ['#059669', '#d97706', '#fbbf24', '#3b82f6', '#78716c', '#a855f7', '#f97316', '#ec4899', '#dc2626'];
 
@@ -240432,7 +240432,7 @@ function renderProdCharts(){
               color: colors[index],
 
               lbl: dataLabels[index],
-
+              kg: Math.round(val).toLocaleString(),
               pct: ((val / totalVal) * 100).toFixed(1) + '%'
 
             });
@@ -240463,7 +240463,7 @@ function renderProdCharts(){
 
           leftLabels.forEach(p => {
 
-            const w = ctx.measureText(`${p.lbl} (${p.pct})`).width;
+            const w = ctx.measureText(`${p.lbl}: ${p.kg} kg (${p.pct})`).width;
 
             if (w > maxLeftWidth) maxLeftWidth = w;
 
@@ -240475,7 +240475,7 @@ function renderProdCharts(){
 
           rightLabels.forEach(p => {
 
-            const w = ctx.measureText(`${p.lbl} (${p.pct})`).width;
+            const w = ctx.measureText(`${p.lbl}: ${p.kg} kg (${p.pct})`).width;
 
             if (w > maxRightWidth) maxRightWidth = w;
 
@@ -240585,7 +240585,7 @@ function renderProdCharts(){
 
             const textX = p.x3 + (p.isLeft ? -4 : 4);
 
-            ctx.fillText(`${p.lbl} (${p.pct})`, textX, p.y3);
+            ctx.fillText(`${p.lbl}: ${p.kg} kg (${p.pct})`, textX, p.y3);
 
           };
 

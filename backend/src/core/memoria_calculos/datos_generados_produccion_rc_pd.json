@@ -41517,11 +41517,37 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "07-01-26",
+            "total_kg_despacho": "10.998",
+            "_kg_raw": 10998.0
+          },
+          {
+            "fecha": "09-01-26",
+            "total_kg_despacho": "11.888",
+            "_kg_raw": 11888.0
+          },
+          {
+            "fecha": "12-01-26",
+            "total_kg_despacho": "12.348",
+            "_kg_raw": 12348.0
+          },
+          {
+            "fecha": "13-01-26",
+            "total_kg_despacho": "9.320",
+            "_kg_raw": 9320.0
+          },
+          {
+            "fecha": "15-01-26",
+            "total_kg_despacho": "4.956",
+            "_kg_raw": 4956.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "49.510"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -42062,11 +42088,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "16-01-26",
+            "total_kg_despacho": "9.084",
+            "_kg_raw": 9084.0
+          },
+          {
+            "fecha": "17-01-26",
+            "total_kg_despacho": "9.120",
+            "_kg_raw": 9120.0
+          },
+          {
+            "fecha": "19-01-26",
+            "total_kg_despacho": "13.715",
+            "_kg_raw": 13715.0
+          },
+          {
+            "fecha": "20-01-26",
+            "total_kg_despacho": "13.859",
+            "_kg_raw": 13859.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "45.778"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -42667,11 +42714,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "23-01-26",
+            "total_kg_despacho": "9.763",
+            "_kg_raw": 9763.0
+          },
+          {
+            "fecha": "24-01-26",
+            "total_kg_despacho": "9.826",
+            "_kg_raw": 9826.0
+          },
+          {
+            "fecha": "26-01-26",
+            "total_kg_despacho": "14.220",
+            "_kg_raw": 14220.0
+          },
+          {
+            "fecha": "27-01-26",
+            "total_kg_despacho": "14.270",
+            "_kg_raw": 14270.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "48.079"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -43200,11 +43268,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "28-01-26",
+            "total_kg_despacho": "8.490",
+            "_kg_raw": 8490.0
+          },
+          {
+            "fecha": "29-01-26",
+            "total_kg_despacho": "13.261",
+            "_kg_raw": 13261.0
+          },
+          {
+            "fecha": "31-01-26",
+            "total_kg_despacho": "15.532",
+            "_kg_raw": 15532.0
+          },
+          {
+            "fecha": "02-02-26",
+            "total_kg_despacho": "12.167",
+            "_kg_raw": 12167.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "49.450"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -43733,11 +43822,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "04-02-26",
+            "total_kg_despacho": "13.580",
+            "_kg_raw": 13580.0
+          },
+          {
+            "fecha": "05-02-26",
+            "total_kg_despacho": "13.680",
+            "_kg_raw": 13680.0
+          },
+          {
+            "fecha": "06-02-26",
+            "total_kg_despacho": "12.630",
+            "_kg_raw": 12630.0
+          },
+          {
+            "fecha": "09-02-26",
+            "total_kg_despacho": "2.710",
+            "_kg_raw": 2710.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "42.600"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -44286,11 +44396,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "13-02-26",
+            "total_kg_despacho": "14.278",
+            "_kg_raw": 14278.0
+          },
+          {
+            "fecha": "14-02-26",
+            "total_kg_despacho": "10.235",
+            "_kg_raw": 10235.0
+          },
+          {
+            "fecha": "16-02-26",
+            "total_kg_despacho": "13.574",
+            "_kg_raw": 13574.0
+          },
+          {
+            "fecha": "18-02-26",
+            "total_kg_despacho": "9.596",
+            "_kg_raw": 9596.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "47.683"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -44835,11 +44966,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "21-02-26",
+            "total_kg_despacho": "11.888",
+            "_kg_raw": 11888.0
+          },
+          {
+            "fecha": "23-02-26",
+            "total_kg_despacho": "13.844",
+            "_kg_raw": 13844.0
+          },
+          {
+            "fecha": "24-02-26",
+            "total_kg_despacho": "10.084",
+            "_kg_raw": 10084.0
+          },
+          {
+            "fecha": "26-02-26",
+            "total_kg_despacho": "7.790",
+            "_kg_raw": 7790.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "43.606"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -45330,11 +45482,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "27-02-26",
+            "total_kg_despacho": "15.353",
+            "_kg_raw": 15353.0
+          },
+          {
+            "fecha": "28-02-26",
+            "total_kg_despacho": "15.587",
+            "_kg_raw": 15587.0
+          },
+          {
+            "fecha": "02-03-26",
+            "total_kg_despacho": "12.530",
+            "_kg_raw": 12530.0
+          },
+          {
+            "fecha": "03-03-26",
+            "total_kg_despacho": "3.930",
+            "_kg_raw": 3930.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "47.400"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -45909,11 +46082,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "04-03-26",
+            "total_kg_despacho": "13.850",
+            "_kg_raw": 13850.0
+          },
+          {
+            "fecha": "05-03-26",
+            "total_kg_despacho": "13.197",
+            "_kg_raw": 13197.0
+          },
+          {
+            "fecha": "06-03-26",
+            "total_kg_despacho": "13.341",
+            "_kg_raw": 13341.0
+          },
+          {
+            "fecha": "09-03-26",
+            "total_kg_despacho": "5.112",
+            "_kg_raw": 5112.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "45.500"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -46498,11 +46692,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "10-03-26",
+            "total_kg_despacho": "13.938",
+            "_kg_raw": 13938.0
+          },
+          {
+            "fecha": "11-03-26",
+            "total_kg_despacho": "15.484",
+            "_kg_raw": 15484.0
+          },
+          {
+            "fecha": "12-03-26",
+            "total_kg_despacho": "12.756",
+            "_kg_raw": 12756.0
+          },
+          {
+            "fecha": "13-03-26",
+            "total_kg_despacho": "9.922",
+            "_kg_raw": 9922.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "52.100"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -46953,11 +47168,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "15-03-26",
+            "total_kg_despacho": "14.579",
+            "_kg_raw": 14579.0
+          },
+          {
+            "fecha": "17-03-26",
+            "total_kg_despacho": "14.455",
+            "_kg_raw": 14455.0
+          },
+          {
+            "fecha": "18-03-26",
+            "total_kg_despacho": "14.742",
+            "_kg_raw": 14742.0
+          },
+          {
+            "fecha": "20-03-26",
+            "total_kg_despacho": "2.690",
+            "_kg_raw": 2690.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "46.466"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -47470,11 +47706,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "21-03-26",
+            "total_kg_despacho": "16.150",
+            "_kg_raw": 16150.0
+          },
+          {
+            "fecha": "23-03-26",
+            "total_kg_despacho": "16.294",
+            "_kg_raw": 16294.0
+          },
+          {
+            "fecha": "24-03-26",
+            "total_kg_despacho": "10.453",
+            "_kg_raw": 10453.0
+          },
+          {
+            "fecha": "25-03-26",
+            "total_kg_despacho": "8.513",
+            "_kg_raw": 8513.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "51.410"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -48017,11 +48274,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "27-03-26",
+            "total_kg_despacho": "14.437",
+            "_kg_raw": 14437.0
+          },
+          {
+            "fecha": "28-03-26",
+            "total_kg_despacho": "14.490",
+            "_kg_raw": 14490.0
+          },
+          {
+            "fecha": "30-03-26",
+            "total_kg_despacho": "9.980",
+            "_kg_raw": 9980.0
+          },
+          {
+            "fecha": "31-03-26",
+            "total_kg_despacho": "5.951",
+            "_kg_raw": 5951.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "44.858"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -48624,11 +48902,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "01-04-26",
+            "total_kg_despacho": "10.681",
+            "_kg_raw": 10681.0
+          },
+          {
+            "fecha": "02-04-26",
+            "total_kg_despacho": "14.730",
+            "_kg_raw": 14730.0
+          },
+          {
+            "fecha": "06-04-26",
+            "total_kg_despacho": "8.605",
+            "_kg_raw": 8605.0
+          },
+          {
+            "fecha": "07-04-26",
+            "total_kg_despacho": "10.984",
+            "_kg_raw": 10984.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "45.000"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -49143,11 +49442,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "15-04-26",
+            "total_kg_despacho": "14.992",
+            "_kg_raw": 14992.0
+          },
+          {
+            "fecha": "16-04-26",
+            "total_kg_despacho": "14.851",
+            "_kg_raw": 14851.0
+          },
+          {
+            "fecha": "17-04-26",
+            "total_kg_despacho": "8.304",
+            "_kg_raw": 8304.0
+          },
+          {
+            "fecha": "18-04-26",
+            "total_kg_despacho": "8.073",
+            "_kg_raw": 8073.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "46.220"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -49662,11 +49982,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "21-04-26",
+            "total_kg_despacho": "14.547",
+            "_kg_raw": 14547.0
+          },
+          {
+            "fecha": "22-04-26",
+            "total_kg_despacho": "14.694",
+            "_kg_raw": 14694.0
+          },
+          {
+            "fecha": "23-04-26",
+            "total_kg_despacho": "9.576",
+            "_kg_raw": 9576.0
+          },
+          {
+            "fecha": "24-04-26",
+            "total_kg_despacho": "6.254",
+            "_kg_raw": 6254.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "45.071"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -50239,11 +50580,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "27-04-26",
+            "total_kg_despacho": "14.631",
+            "_kg_raw": 14631.0
+          },
+          {
+            "fecha": "28-04-26",
+            "total_kg_despacho": "14.290",
+            "_kg_raw": 14290.0
+          },
+          {
+            "fecha": "29-04-26",
+            "total_kg_despacho": "12.131",
+            "_kg_raw": 12131.0
+          },
+          {
+            "fecha": "30-04-26",
+            "total_kg_despacho": "7.809",
+            "_kg_raw": 7809.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "48.861"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -50934,11 +51296,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "04-05-26",
+            "total_kg_despacho": "15.463",
+            "_kg_raw": 15463.0
+          },
+          {
+            "fecha": "05-05-26",
+            "total_kg_despacho": "10.816",
+            "_kg_raw": 10816.0
+          },
+          {
+            "fecha": "06-05-26",
+            "total_kg_despacho": "14.234",
+            "_kg_raw": 14234.0
+          },
+          {
+            "fecha": "07-04-26",
+            "total_kg_despacho": "7.905",
+            "_kg_raw": 7905.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "48.418"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -51683,11 +52066,32 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "09-05-26",
+            "total_kg_despacho": "15.532",
+            "_kg_raw": 15532.0
+          },
+          {
+            "fecha": "12-05-26",
+            "total_kg_despacho": "15.785",
+            "_kg_raw": 15785.0
+          },
+          {
+            "fecha": "13-05-26",
+            "total_kg_despacho": "13.730",
+            "_kg_raw": 13730.0
+          },
+          {
+            "fecha": "14-05-26",
+            "total_kg_despacho": "12.457",
+            "_kg_raw": 12457.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "57.504"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -52368,11 +52772,37 @@
         },
         "latestDate": "",
         "runs_detail": [],
-        "tabla_rows": [],
+        "tabla_rows": [
+          {
+            "fecha": "16-05-26",
+            "total_kg_despacho": "14.995",
+            "_kg_raw": 14995.0
+          },
+          {
+            "fecha": "18-05-26",
+            "total_kg_despacho": "9.549",
+            "_kg_raw": 9549.0
+          },
+          {
+            "fecha": "19-05-26",
+            "total_kg_despacho": "8.921",
+            "_kg_raw": 8921.0
+          },
+          {
+            "fecha": "20-05-26",
+            "total_kg_despacho": "4.296",
+            "_kg_raw": 4296.0
+          },
+          {
+            "fecha": "22-05-26",
+            "total_kg_despacho": "9.868",
+            "_kg_raw": 9868.0
+          }
+        ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
-          "total_kg_despacho": "—"
+          "total_kg_despacho": "47.629"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
