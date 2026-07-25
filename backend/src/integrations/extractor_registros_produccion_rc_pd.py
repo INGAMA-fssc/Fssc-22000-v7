@@ -1731,19 +1731,51 @@ def parse_rc_pd_10_tabla(rows):
     tabla_rows = []
     cajas_vals = []
     kg_vals = []
-    ab_vals = []  # Chía
-    ac_vals = []  # Sobrón
-    ad_vals = []  # Chala
+
+    # Mini tabla totals — se leen de la fila TOTAL (sin fecha)
+    mini_chia = None
+    mini_chala = None
+    mini_sobron = None
 
     for row in rows:
-        fecha = _cell(row, 1)   # Col B
-        if not fecha or "TOTAL" in fecha.upper():
-            continue
-        if not re.match(r"\d{1,2}[/-]\d{1,2}", fecha):
+        # Soporte para el nuevo formato compacto
+        fecha = _cell(row, 1)   # Col B (nuevo) o Col B (viejo)
+        plla_idx = 2
+        cajas_idx = 30
+
+        fecha_en_col0 = False
+        if not re.match(r"^\d{1,2}[/-]\d{1,2}", fecha):
+            fecha = _cell(row, 0)  # Si la fecha está en Col A
+            plla_idx = 1
+            cajas_idx = 3
+            fecha_en_col0 = True
+
+        is_data_row = bool(fecha) and re.match(r"^\d{1,2}[/-]\d{1,2}", fecha) and "TOTAL" not in fecha.upper()
+
+        # Detectar fila TOTAL: sin fecha pero con valores en AB/AC/AD
+        if not is_data_row:
+            v_ab = _pn(row, 27)
+            v_ac = _pn(row, 28)
+            v_ad = _pn(row, 29)
+            # La fila de totales tiene al menos uno de estos valores
+            if v_ab is not None or v_ac is not None or v_ad is not None:
+                # Guardar como candidatos (la primera fila de totales que encontremos)
+                if mini_chia is None and v_ab is not None:
+                    mini_chia = v_ab
+                if mini_chala is None and v_ad is not None:
+                    mini_chala = v_ad
+                if mini_sobron is None and v_ac is not None:
+                    mini_sobron = v_ac
             continue
 
-        plla = _cell(row, 2)     # Col C
-        cajas = _pn(row, 30)     # Col AE
+        plla = _cell(row, plla_idx)
+
+        cajas = _pn(row, cajas_idx)
+        if cajas is None and cajas_idx == 30:
+            cajas = _pn(row, 4)  # Puede estar en Col E (nuevo)
+            if cajas is None:
+                cajas = _pn(row, 3)  # O en Col D (nuevo)
+
         if cajas is None:
             continue
 
@@ -1764,24 +1796,8 @@ def parse_rc_pd_10_tabla(rows):
         if total_kg:
             kg_vals.append(total_kg)
 
-        # Mini tabla valores
-        v_ab = _pn(row, 27)  # Col AB → Chía
-        v_ac = _pn(row, 28)  # Col AC → Sobrón
-        v_ad = _pn(row, 29)  # Col AD → Chala
-        if v_ab is not None:
-            ab_vals.append(v_ab)
-        if v_ac is not None:
-            ac_vals.append(v_ac)
-        if v_ad is not None:
-            ad_vals.append(v_ad)
-
     total_cajas = _safe_sum(cajas_vals)
     total_kg_all = _safe_sum(kg_vals)
-
-    # Mini tabla: último de AB, último de AD, penúltimo de AC
-    mini_chia = ab_vals[-1] if ab_vals else None
-    mini_chala = ad_vals[-1] if ad_vals else None
-    mini_sobron = ac_vals[-2] if len(ac_vals) >= 2 else (ac_vals[-1] if ac_vals else None)
 
     # Calcular merma: total kg procesados vs total declarado
     total_clasificado = _safe_sum([v for v in [mini_chia, mini_chala, mini_sobron] if v])
