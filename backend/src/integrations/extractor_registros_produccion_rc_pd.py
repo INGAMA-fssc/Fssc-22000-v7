@@ -1731,11 +1731,12 @@ def parse_rc_pd_10_tabla(rows):
     tabla_rows = []
     cajas_vals = []
     kg_vals = []
+    ac_vals = []  # Sobrón: acumula valores de col AC en filas de datos
 
-    # Mini tabla totals — se leen de la fila TOTAL (sin fecha)
+    # Chía (AB) y Chala (AD) vienen de la fila TOTAL
+    # Sobrón (AC) es el penúltimo dato = último valor de AC en filas de datos
     mini_chia = None
     mini_chala = None
-    mini_sobron = None
 
     for row in rows:
         # Soporte para el nuevo formato compacto
@@ -1752,20 +1753,15 @@ def parse_rc_pd_10_tabla(rows):
 
         is_data_row = bool(fecha) and re.match(r"^\d{1,2}[/-]\d{1,2}", fecha) and "TOTAL" not in fecha.upper()
 
-        # Detectar fila TOTAL: sin fecha pero con valores en AB/AC/AD
+        # Detectar fila TOTAL (sin fecha): Chía=AB total, Chala=AD total
         if not is_data_row:
             v_ab = _pn(row, 27)
-            v_ac = _pn(row, 28)
             v_ad = _pn(row, 29)
-            # La fila de totales tiene al menos uno de estos valores
-            if v_ab is not None or v_ac is not None or v_ad is not None:
-                # Guardar como candidatos (la primera fila de totales que encontremos)
+            if v_ab is not None or v_ad is not None:
                 if mini_chia is None and v_ab is not None:
                     mini_chia = v_ab
                 if mini_chala is None and v_ad is not None:
                     mini_chala = v_ad
-                if mini_sobron is None and v_ac is not None:
-                    mini_sobron = v_ac
             continue
 
         plla = _cell(row, plla_idx)
@@ -1796,8 +1792,17 @@ def parse_rc_pd_10_tabla(rows):
         if total_kg:
             kg_vals.append(total_kg)
 
+        # Sobrón: acumular valor de col AC (28) de cada fila de datos
+        v_ac = _pn(row, 28)
+        if v_ac is not None:
+            ac_vals.append(v_ac)
+
     total_cajas = _safe_sum(cajas_vals)
     total_kg_all = _safe_sum(kg_vals)
+
+    # Sobrón = último valor de AC de las filas de datos
+    # (el dato que está justo antes de la fila de totales)
+    mini_sobron = ac_vals[-1] if ac_vals else None
 
     # Calcular merma: total kg procesados vs total declarado
     total_clasificado = _safe_sum([v for v in [mini_chia, mini_chala, mini_sobron] if v])
