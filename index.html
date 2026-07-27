@@ -234121,7 +234121,7 @@ function renderTrazTabContent() {
         pd10.mini_tabla.forEach(mt => {
           mini10 += `<tr><td style="font-weight:700;">${mt.tipo}</td><td style="text-align:right;">${mt.kg}</td></tr>`;
           const tName = (mt.tipo || '').toLowerCase();
-          if (tName.includes('chia') || tName.includes('sobrón') || tName.includes('sobron') || tName.includes('chala')) {
+          if (tName.includes('sobrón') || tName.includes('sobron') || tName.includes('chala')) {
               let kgVal = String(mt.kg).replace(/\./g, '').replace(',', '.');
               sumaEspecial += parseFloat(kgVal) || 0;
           }
