@@ -234101,9 +234101,18 @@ function renderTrazTabContent() {
       if (pd10.mini_tabla && pd10.mini_tabla.length) {
         mini10 = `<table class="report-data-table" style="width:100%;font-size:12px;margin-bottom:12px;">
           <thead><tr><th>Tipo</th><th style="text-align:right;">Kg</th></tr></thead><tbody>`;
+        let sumaEspecial = 0;
         pd10.mini_tabla.forEach(mt => {
           mini10 += `<tr><td style="font-weight:700;">${mt.tipo}</td><td style="text-align:right;">${mt.kg}</td></tr>`;
+          const tName = (mt.tipo || '').toLowerCase();
+          if (tName.includes('chia') || tName.includes('sobrón') || tName.includes('sobron') || tName.includes('chala')) {
+              let kgVal = String(mt.kg).replace(/\./g, '').replace(',', '.');
+              sumaEspecial += parseFloat(kgVal) || 0;
+          }
         });
+        if (sumaEspecial > 0) {
+            mini10 += `<tr><td style="font-weight:800; color:#b45309;">Total (Chía, Sobrón, Chala)</td><td style="text-align:right; font-weight:800; color:#b45309;">${sumaEspecial.toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2})}</td></tr>`;
+        }
         mini10 += `</tbody></table>`;
       }
 
@@ -234281,28 +234290,47 @@ function renderTrazTabContent() {
     const loteTipo = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
 
     panel.innerHTML = `
-      <div class="official-report-sheet">
-        <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:2px solid #000;">
+      <div class="official-report-sheet" style="font-family:'Times New Roman', Times, serif; font-size:12px; color:#000;">
+        <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:1px solid #000; text-align:center; margin-bottom:0;">
           <tr>
-            <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE PRODUCCIÓN</td>
-            <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Vigencia:</strong> 15-05-2024</td>
+            <td rowspan="2" style="width:25%; border:1px solid #000; padding:4px;">BENEFICIADORA<br><strong style="font-size:24px; color:#1d4ed8; line-height:1;">G</strong><br>INGAMA</td>
+            <td rowspan="2" style="width:50%; border:1px solid #000; padding:8px; font-weight:bold; font-size:14px;">REGISTRO<br><br>TEST de TRAZABILIDAD-INFORME PRODUCCION</td>
+            <td style="width:25%; border:1px solid #000; padding:4px; font-size:11px;">RC.TR.02<br>No. Revisión: 01</td>
+          </tr>
+          <tr>
+             <td style="border:1px solid #000; padding:4px; font-size:11px;">Vigente A Partir de 15-05-2024</td>
           </tr>
         </table>
-        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
-            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
-            <div style="flex:1; text-align:center;">Tipo: <span style="color:#2563eb; font-weight:700;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</span></div>
-            <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
-            <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${loteTraz}</span></div>
-        </div>
         
-        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
-            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
-            <div style="flex:1;">Tipo: <span style="color:#2563eb; font-weight:700;">${loteTipo}</span></div>
-            <div style="flex:1;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
-            <div style="flex:1;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${loteMeta?.lote_trazabilidad || ''}</span></div>
-        </div>
+        <table style="border-collapse:collapse; width:100%; border:1px solid #000; border-top:none; margin-bottom:5px;">
+           <tr>
+              <td style="border:1px solid #000; padding:4px; width:60%; font-weight:bold;">Responsable de Control: ________________________________________________</td>
+              <td style="border:1px solid #000; padding:4px; width:40%; font-weight:bold;">Firma: ___________________________</td>
+           </tr>
+           <tr>
+              <td style="border:1px solid #000; padding:4px; font-weight:bold;">Responsable de Seguimiento: _____________________________________________</td>
+              <td style="border:1px solid #000; padding:4px; font-weight:bold;">Firma: ___________________________</td>
+           </tr>
+        </table>
 
+        <table style="border-collapse:collapse; width:100%; border:1px solid #000; margin-bottom:5px; background-color:#e2e8f0; text-align:center;">
+           <tr>
+               <td colspan="8" style="border:1px solid #000; padding:4px; text-align:center; font-weight:bold;">INFORME DE PRODUCCION</td>
+           </tr>
+           <tr>
+               <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Producto:</td>
+               <td style="border:1px solid #000; padding:4px; width:15%; color:#0284c7; font-weight:bold; text-align:center;">ALMENDRA</td>
+               <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Tipo:</td>
+               <td style="border:1px solid #000; padding:4px; width:20%; color:#0284c7; font-weight:bold; text-align:center;">${loteTipo || '200 MED - 600 MID'}</td>
+               <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Proveedor:</td>
+               <td style="border:1px solid #000; padding:4px; width:15%; color:#0284c7; font-weight:bold; text-align:center;">${currentTrazLote}</td>
+               <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Trazabilidad:</td>
+               <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; font-weight:bold; text-align:center;">${loteTraz}</td>
+           </tr>
+           <tr>
+               <td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; text-align:left;">FECHAS Y RESULTADOS DE CONTROLES DE LA RECEPCION DE MATERIA PRIMA</td>
+           </tr>
+        </table>
         ${mainContent}
 
         <div class="signature-grid">
