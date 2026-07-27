@@ -233894,7 +233894,6 @@ function renderTrazTabContent() {
         panel.innerHTML = `<div style="color:red; font-weight:bold; padding:20px;">Error rendering RC.TR.02: ${e.message}<br><pre>${e.stack}</pre></div>`;
         console.error("RC.TR.02 Render Error:", e);
     }
-
     } else if (currentTrazTab === 3) {
     try {
         const qualityLoteData = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[currentTrazLote]) || {};
@@ -233911,7 +233910,6 @@ function renderTrazTabContent() {
         const renderTable = (def, isProdSection) => {
             if (def.isPD) {
                 if (!pd03Data || !pd03Data.metrics) return '';
-                // Extract dates from Columna 13 or similar
                 let labels = [];
                 if (pd03Data.metrics["Columna 13"] && pd03Data.metrics["Columna 13"].labels) {
                     labels = pd03Data.metrics["Columna 13"].labels;
@@ -233946,6 +233944,21 @@ function renderTrazTabContent() {
             let controlKeys = Object.keys(controles);
             if (controlKeys.length === 0) return '';
             
+            // Especial RC.CC.02 Lona 1 y 2 filtering
+            if (def.code === 'RC.CC.02') {
+                const lonaKeys = [
+                    '% Chias Lona 1', '% Chias Lona 2',
+                    '% Pedazos Lona 1', '% Pedazos Lona 2',
+                    '% Podrida', '% Podrida Lona 2',
+                    '% Primera Banadera', '% Primera Lona 2'
+                ];
+                // Keep only keys that match the filter precisely
+                controlKeys = controlKeys.filter(k => lonaKeys.includes(k));
+                
+                // Optional: ensure specific order based on lonaKeys
+                controlKeys.sort((a, b) => lonaKeys.indexOf(a) - lonaKeys.indexOf(b));
+            }
+            
             let maxLabels = [];
             for (let k of controlKeys) {
                 if (controles[k].labels && controles[k].labels.length > maxLabels.length) {
@@ -233954,7 +233967,6 @@ function renderTrazTabContent() {
             }
             if (maxLabels.length === 0) maxLabels = ['Único'];
 
-            // Extra subtitle line
             let subTitleStr = '';
             if (def.code === 'RC.CC.1.1') subTitleStr = '% Corte de todas las recepciones';
             else if (def.code === 'RC.CC.14') subTitleStr = 'Humedad de la MPH almacenada';
@@ -233972,6 +233984,10 @@ function renderTrazTabContent() {
                                 let colName = k.toUpperCase().replace('% ', '');
                                 if (def.code === 'RC.CC.14' && colName.includes('HUMEDAD SALIDA PROCESO')) colName = 'HUMEDAD';
                                 if (def.code === 'RC.CC.1.1') colName = '% CORTE';
+                                if (def.code === 'RC.CC.02') {
+                                    if (colName === 'PODRIDA') colName = 'PODRIDA LONA 1';
+                                    if (colName === 'PRIMERA BANADERA') colName = 'PRIMERA LONA 1';
+                                }
                                 return `<th style="text-align:center; border:1px solid #000; padding:4px;">${colName}</th>`;
                             }).join('')}
                         </tr>
@@ -234069,6 +234085,7 @@ function renderTrazTabContent() {
         panel.innerHTML = `<div style="color:red; font-weight:bold; padding:20px;">Error rendering RC.TR.03: ${e.message}<br><pre>${e.stack}</pre></div>`;
         console.error("RC.TR.03 Render Error:", e);
     }
+
 
 
 } else if (currentTrazTab === 4) {
