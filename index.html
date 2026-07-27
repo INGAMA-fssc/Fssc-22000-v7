@@ -234237,7 +234237,7 @@ function renderTrazTabContent() {
             { code: 'RC.CC.14', title: 'CONTROL DE % DE HUMEDAD DE LA MPH ALMACENADA' },
             { code: 'RC.PD.03', title: 'PRE-LIMPIEZA Y CLASIFICADO MPH', isPD: true },
             { code: 'RC.PD.05', title: 'CONTROL DE INGRESO DE ALMENDRA A CILINDROS', isPD: true },
-            { code: 'RC.CC.01', title: 'CONTROL DE CALIDAD % DE CHIA - OMBLIGOS Y TIPO DE ALMENMDRA EN EL SELECCIONADO DE MPS' },
+            { code: 'RC.CC.01', title: 'CONTROL DE CALIDAD % DE CHIA - OMBLIGOS Y TIPO DE ALMENDRA EN EL SELECCIONADO DE MPS' },
             { code: 'RC.CC.17', title: 'CONTROL DEL SANCOCHADO DE ALMENDRA EN CASCARA' },
             { code: 'RC.CC.02', title: 'SELECCIONADO DE ALMENDRA PELADA CRUDA' },
             { code: 'RC.PD.09', title: 'CONTROL DE ALMENDRA PELADA DESHIDRATADA', isPD: true },
@@ -234246,7 +234246,7 @@ function renderTrazTabContent() {
             { code: 'RC.CC.05', title: 'PRODUCTO TERMINADO' },
             { code: 'RC.CC.11', title: 'EMBALADO DE BROKEN' },
             { code: 'RC.CC.13', title: 'CONTROL DE PESO - PRODUCTO TERMINADO' },
-            { code: 'RC.CC.06', title: 'CONTROL DE CAJA PINCHADAS' },
+            { code: 'RC.CC.06', title: 'CONTROL DE CAJAS PINCHADAS' },
             { code: 'RC.CC.07', title: 'CONTROL CALIDAD DEL DETECTOR DE METALES' }
         ];
 
@@ -234369,7 +234369,7 @@ function renderTrazTabContent() {
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">%<br>OMBLIGO<br>< 2 %</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#c6e0b4;">%<br>PADRIDA<br>< 3 %</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#c6e0b4;">%<br>PODRIDA<br>< 3 %</th>
                 </tr>`;
                 labels.forEach((L, i) => {
                     let ombligo = getCcVal(def.code, '% Ombligo (Lona)', i);
@@ -234465,7 +234465,7 @@ function renderTrazTabContent() {
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DAÑADAS<br>< 5%</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEBERAMENTE<br>DAÑADAS<br>< 4%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEVERAMENTE<br>DAÑADAS<br>< 4%</th>
                 </tr>`;
                 labels.forEach((L, i) => {
                     let danadas = getCcVal(def.code, '% Danadas', i);
@@ -234483,7 +234483,7 @@ function renderTrazTabContent() {
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#dae3f3;">BROKEN<br>"A" <1%</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">BROKEN<br>"N" <2%</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">SEBERAMENTE<br>DAÑADAS<br><4%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">SEVERAMENTE<br>DAÑADAS<br><4%</th>
                 </tr>`;
                 labels.forEach((L, i) => {
                     let bA = getCcVal(def.code, 'Chias Broken', i); // Asumiendo esto
@@ -234512,14 +234512,13 @@ function renderTrazTabContent() {
                 });
 
             } else if (def.code === 'RC.CC.06') {
-                labels = getCcLabels(def.code);
+                labels = getCcLabels('RC.CC.05'); // Use CC.05 labels to align with Cajas Producidas
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">FECHA</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#d9d9d9;">CANTIDA DE<br>BOLSAS</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#d9d9d9;">CANTIDAD DE<br>BOLSAS</th>
                 </tr>`;
                 labels.forEach((L, i) => {
-                    let bolsas = getCcVal(def.code, 'Cajas Reembazadas (Promedio)', i); 
-                    if (bolsas === '-') bolsas = getCcVal(def.code, 'Bolsas Pinchadas', i); // Alternativa
+                    let bolsas = getCcVal('RC.CC.05', 'Cajas Producidas', i); 
                     rowsHtml += `<tr>
                         <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#f4cccc;">${L}</td>
                         <td style="text-align:center; border:1px solid #000; padding:4px; background:#d9d9d9;">${bolsas}</td>
