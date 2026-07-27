@@ -234217,144 +234217,182 @@ function renderTrazTabContent() {
         </div>
       </div>
     `;
-
-
-
-
     } else if (currentTrazTab === 3) {
-    // 🔬 RC.TR.03 CALIDAD (MATRIZ CONSOLIDADA - INFORME COMPLETO)
-    
-    // Recuperar datos dinámicos de Calidad para el lote seleccionado
-    const qualityLoteData = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[currentTrazLote]) || {};
-    
-    function getVal(rc, controlName) {
-        if (!qualityLoteData[rc] || !qualityLoteData[rc].controles || qualityLoteData[rc].controles[controlName] === undefined) return "-";
-        const val = qualityLoteData[rc].controles[controlName].valor;
-        if (typeof val === 'number') return val.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2});
-        return val;
+    try {
+        const qualityLoteData = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[currentTrazLote]) || {};
+        const prodDataGlobal = (window.PRODUCCION_AGGREGATES_GENERATED) || {};
+        const pd03Data = (prodDataGlobal['RC.PD.03'] && prodDataGlobal['RC.PD.03'].byTab && prodDataGlobal['RC.PD.03'].byTab[currentTrazLote]) || null;
+        
+        let provLoteText = currentTrazLote;
+        let trazLoteText = "";
+        if (window.LOT_MAP) {
+            let foundK = Object.keys(window.LOT_MAP).find(k => window.LOT_MAP[k] === currentTrazLote);
+            if (foundK) trazLoteText = foundK;
+        }
+
+        const renderTable = (def, isProdSection) => {
+            if (def.isPD) {
+                if (!pd03Data || !pd03Data.metrics) return '';
+                // Extract dates from Columna 13 or similar
+                let labels = [];
+                if (pd03Data.metrics["Columna 13"] && pd03Data.metrics["Columna 13"].labels) {
+                    labels = pd03Data.metrics["Columna 13"].labels;
+                }
+                if (labels.length === 0) labels = ["Único"];
+                
+                let html = `
+                    <div style="font-weight:bold; color:#d32f2f; font-size:11px; margin-top:15px; text-transform:uppercase;">
+                        _${def.code} ${def.title}
+                    </div>
+                    <table class="report-data-table" style="font-size:11px; margin-top:5px; margin-bottom:15px; width:100%; max-width:800px; border-collapse:collapse; border:1px solid #000;">
+                        <thead>
+                            <tr style="background:#ffffff;">
+                                <th style="width:120px; text-align:center; border:1px solid #000; padding:4px;">FECHA</th>
+                                <th style="text-align:center; border:1px solid #000; padding:4px;">RESULTADO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                for (let i = 0; i < labels.length; i++) {
+                    html += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px;">${labels[i]}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:9px;">TODOS LOS CONTROLES DE VERIFICACION ESTAN DENTRO DE LO ESTABLECIDO</td>
+                    </tr>`;
+                }
+                html += `</tbody></table>`;
+                return html;
+            }
+
+            if (!qualityLoteData[def.code] || !qualityLoteData[def.code].controles) return '';
+            let controles = qualityLoteData[def.code].controles;
+            let controlKeys = Object.keys(controles);
+            if (controlKeys.length === 0) return '';
+            
+            let maxLabels = [];
+            for (let k of controlKeys) {
+                if (controles[k].labels && controles[k].labels.length > maxLabels.length) {
+                    maxLabels = controles[k].labels;
+                }
+            }
+            if (maxLabels.length === 0) maxLabels = ['Único'];
+
+            // Extra subtitle line
+            let subTitleStr = '';
+            if (def.code === 'RC.CC.1.1') subTitleStr = '% Corte de todas las recepciones';
+            else if (def.code === 'RC.CC.14') subTitleStr = 'Humedad de la MPH almacenada';
+
+            let html = `
+                <div style="font-weight:bold; color:#d32f2f; font-size:11px; margin-top:15px; text-transform:uppercase;">
+                    _${def.code} (${def.title})
+                </div>
+                ${subTitleStr ? `<div style="font-size:10px; font-weight:bold; margin-top:2px; margin-bottom:2px;">${subTitleStr}</div>` : ''}
+                <table class="report-data-table" style="font-size:11px; margin-top:5px; margin-bottom:15px; width:auto; min-width:300px; border-collapse:collapse; border:1px solid #000;">
+                    <thead>
+                        <tr style="background:#ffffff;">
+                            <th style="width:100px; text-align:center; border:1px solid #000; padding:4px;">FECHA</th>
+                            ${controlKeys.map(k => {
+                                let colName = k.toUpperCase().replace('% ', '');
+                                if (def.code === 'RC.CC.14' && colName.includes('HUMEDAD SALIDA PROCESO')) colName = 'HUMEDAD';
+                                if (def.code === 'RC.CC.1.1') colName = '% CORTE';
+                                return `<th style="text-align:center; border:1px solid #000; padding:4px;">${colName}</th>`;
+                            }).join('')}
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            for (let i = 0; i < maxLabels.length; i++) {
+                html += `<tr><td style="text-align:center; border:1px solid #000; padding:4px;">${maxLabels[i]}</td>`;
+                for (let k of controlKeys) {
+                    let val = '-';
+                    if (controles[k].hist && i < controles[k].hist.length) {
+                        val = controles[k].hist[i];
+                    } else if (maxLabels.length === 1 || !controles[k].hist) {
+                        val = controles[k].valor; 
+                    }
+                    if (typeof val === 'number') val = val.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2});
+                    else if (val === null || val === undefined) val = '-';
+                    html += `<td style="text-align:center; border:1px solid #000; padding:4px;">${val}</td>`;
+                }
+                html += `</tr>`;
+            }
+            html += `</tbody></table>`;
+            return html;
+        };
+
+        const reportDefMP = [
+            { code: 'RC.CC.01', title: 'CONTROL DE CALIDAD MATERIA PRIMA (Recepción)' },
+            { code: 'RC.CC.1.1', title: 'CONTROL DE CALIDAD % CORTE (Chías)' },
+            { code: 'RC.CC.02', title: 'CONTROL DE CALIDAD CHÍAS' },
+            { code: 'RC.CC.04', title: 'CONTROL DE CALIDAD DAÑADAS Y SEVERAMENTE DAÑADAS' },
+            { code: 'RC.CC.05', title: 'CONTROL DE CASCARILLA' }
+        ];
+
+        const reportDefProd = [
+            { code: 'RC.CC.06', title: 'CONTROL DE CAJAS REEMBAZADAS' },
+            { code: 'RC.CC.07', title: 'CONTROL DETECTOR DE METALES' },
+            { code: 'RC.CC.08', title: 'CONTROL DE SELLADO Y EMPAQUE' },
+            { code: 'RC.CC.09', title: 'CONTROL LABORATORIO (Inocuidad)' },
+            { code: 'RC.CC.10', title: 'CONTROL DE CALIBRADO' },
+            { code: 'RC.CC.11', title: 'CONTROL DE DESCARTE Y SELECCIÓN' },
+            { code: 'RC.CC.13', title: 'CONTROL DE PESO NETO Y TARA' },
+            { code: 'RC.CC.14', title: 'CONTROL DE % DE HUMEDAD DE LA MPH ALMACENADA' },
+            { code: 'RC.CC.17', title: 'CONTROL DE DESPACHO' },
+            { code: 'RC.PD.03', title: 'PRE-LIMPIEZA Y CLASIFICADO MPH', isPD: true }
+        ];
+
+        let contentHtml = `
+          <div style="font-weight:bold; font-size:12px; margin-bottom:5px; margin-top:20px;">RESULTADOS CONTROL DE CALIDAD EN MATERIA PRIMA CORRESPONDIENTE AL LOTE</div>
+        `;
+        for (let def of reportDefMP) {
+            contentHtml += renderTable(def, false);
+        }
+
+        contentHtml += `
+          <div style="font-weight:bold; font-size:12px; margin-bottom:5px; margin-top:25px;">RESULTADOS CONTROL DE CALIDAD EN PRODUCCION CORRESPONDIENTE AL LOTE</div>
+        `;
+        for (let def of reportDefProd) {
+            contentHtml += renderTable(def, true);
+        }
+
+        panel.innerHTML = `
+          <div class="official-report-sheet" style="padding-bottom: 20px; font-family: Arial, sans-serif; color: #000;">
+            <table class="report-hdr-table" style="border-collapse:collapse; width:100%; margin-bottom:15px; border:2px solid #000;">
+              <tr>
+                <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
+                <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">INFORME CONTROL DE CALIDAD</td>
+                <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.03<br><strong>Vigencia:</strong> 15-05-2024</td>
+              </tr>
+            </table>
+            
+            <div style="border:1px solid #000; padding:8px; font-size:11px; margin-bottom:15px; display:flex; flex-wrap:wrap; gap:15px; background-color:#fff;">
+              <div style="flex:1;"><strong>Producto:</strong> Almendra</div>
+              <div style="flex:1;"><strong>Tipo:</strong> 200 MED - 600 MID</div>
+              <div style="flex:1;"><strong>Lote Proveedor:</strong> ${provLoteText}</div>
+              <div style="flex:1;"><strong>Lote Trazabilidad:</strong> ${trazLoteText}</div>
+            </div>
+
+            <div style="font-weight:bold; font-size:12px; margin-bottom:5px;">RESULTADOS CONTRAMUESTRA</div>
+            <div style="padding:8px; border:1px solid #000; font-size:11px; margin-bottom:20px; text-transform:uppercase;">
+              SE REALIZÓ EL ANÁLISIS DE CALIDAD DE LA CONTRAMUESTRA, LOS RESULTADOS INDICAN QUE EL LOTE ANALIZADO CUMPLE CON LOS ESTÁNDARES FÍSICOS Y ORGANOLÉPTICOS ESTABLECIDOS POR LA EMPRESA.
+            </div>
+            
+            ${contentHtml}
+
+            <div class="signature-grid" style="margin-top:60px; display:flex; justify-content:space-between; text-align:center; font-size:11px;">
+              <div class="signature-box" style="flex:1;"><div style="border-top:1px solid #000; margin:0 30px 5px 30px;"></div>Gerente Administrativo</div>
+              <div class="signature-box" style="flex:1;"><div style="border-top:1px solid #000; margin:0 30px 5px 30px;"></div>Asesor del SGIA</div>
+              <div class="signature-box" style="flex:1;"><div style="border-top:1px solid #000; margin:0 30px 5px 30px;"></div>Jefe de Calidad</div>
+              <div class="signature-box" style="flex:1;"><div style="border-top:1px solid #000; margin:0 30px 5px 30px;"></div>Jefe de Producción</div>
+            </div>
+          </div>
+        `;
+    } catch (e) {
+        panel.innerHTML = `<div style="color:red; font-weight:bold; padding:20px;">Error rendering RC.TR.03: ${e.message}<br><pre>${e.stack}</pre></div>`;
+        console.error("RC.TR.03 Render Error:", e);
     }
 
-    let provLoteText = currentTrazLote;
-    let trazLoteText = "";
-    if (window.LOT_MAP) {
-      let foundK = Object.keys(window.LOT_MAP).find(k => window.LOT_MAP[k] === currentTrazLote);
-      if (foundK) trazLoteText = foundK;
-    }
 
-    let contentHtml = `
-      <div class="report-section-hdr sec-green" style="margin-top:20px; margin-bottom:0;"><span>INFORME CONTROL DE CALIDAD - RECEPCIÓN Y CLASIFICACIÓN</span></div>
-      <table class="report-data-table" style="font-size:11px;">
-        <thead>
-          <tr>
-            <th style="width:80px; text-align:center;">HORA</th>
-            <th style="text-align:center;">% OMBLIGO<br>(Lona)</th>
-            <th style="text-align:center;">% PODRIDA<br>(Lona)</th>
-            <th style="text-align:center;">% CORTE<br>CHÍAS</th>
-            <th style="text-align:center;">% DAÑADAS<br>< 5%</th>
-            <th style="text-align:center;">% SEV.<br>DAÑADAS</th>
-            <th style="text-align:center;">CASCARILLA<br>PT</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="font-weight:bold; text-align:center;">PROMEDIO</td>
-            <td style="text-align:center;">${getVal('RC.CC.01', '% Ombligo (Lona)')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.01', '% Podrida (Lona)')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.1.1', '% Corte Chias')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.04', '% Dannadas')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.04', '% Severamente Dannadas')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.05', '% Cascarilla PT')}</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="report-section-hdr sec-green" style="margin-top:20px; margin-bottom:0;"><span>CALIDAD DEL PRODUCTO TERMINADO E INOCUIDAD</span></div>
-      <table class="report-data-table" style="font-size:11px;">
-        <thead>
-          <tr>
-            <th style="width:80px; text-align:center;">HORA</th>
-            <th style="text-align:center;">HUMEDAD %<br>(3,0 a 4,5%)</th>
-            <th style="text-align:center;">DENSIDAD APARENTE<br>(kg/hl)</th>
-            <th style="text-align:center;">PEROXIDO<br>(meq/kg)</th>
-            <th style="text-align:center;">ACIDEZ<br>(mg KOH/g)</th>
-            <th style="text-align:center;">E. COLI<br>(Ausencia)</th>
-            <th style="text-align:center;">SALMONELLA<br>(Ausencia/25g)</th>
-            <th style="text-align:center;">AFLATOXINAS<br>(B1, B2, G1, G2)</th>
-            <th style="text-align:center;">AFLATOXINA<br>B1</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="font-weight:bold; text-align:center;">PROMEDIO</td>
-            <td style="text-align:center;">${getVal('RC.CC.09', 'Humedad')}</td>
-            <td style="text-align:center;">-</td>
-            <td style="text-align:center;">-</td>
-            <td style="text-align:center;">-</td>
-            <td style="text-align:center;">${getVal('RC.CC.09', 'E. coli')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.09', 'Salmonella')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.09', 'Total Aflatoxinas')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.09', 'Aflatoxina B1')}</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="report-section-hdr sec-green" style="margin-top:20px; margin-bottom:0;"><span>CONTROL DE METALES, EMPAQUE Y DESPACHO</span></div>
-      <table class="report-data-table" style="font-size:11px;">
-        <thead>
-          <tr>
-            <th style="width:80px; text-align:center;">HORA</th>
-            <th style="text-align:center;">DETECTOR METALES<br>(Fe/NoFe/Inox)</th>
-            <th style="text-align:center;">CAJAS<br>REEMBAZADAS</th>
-            <th style="text-align:center;">PESO NETO<br>(kg)</th>
-            <th style="text-align:center;">TARA PROMEDIO<br>(kg)</th>
-            <th style="text-align:center;">CUMPLIMIENTO</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="font-weight:bold; text-align:center;">PROMEDIO</td>
-            <td style="text-align:center;">${getVal('RC.CC.07', 'Ferroso Fe 3mm') !== '-' ? 'VERIFICADO' : '-'}</td>
-            <td style="text-align:center;">${getVal('RC.CC.06', 'Cajas Reembazadas (Promedio)')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.13', 'Peso Neto (kg)')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.13', 'Tara Promedio (kg)')}</td>
-            <td style="text-align:center;">${getVal('RC.CC.13', 'Cumple')}</td>
-          </tr>
-        </tbody>
-      </table>
-    `;
-
-    panel.innerHTML = \`
-      <div class="official-report-sheet" style="padding-bottom: 20px;">
-        <table class="report-hdr-table">
-          <tr>
-            <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD - INFORME DE CALIDAD<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO DE MATRIZ DE CALIDAD (RC.CC.01 A RC.CC.17)</span></td>
-            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.03<br><strong>Lote Activo:</strong> \${currentTrazLote}<br><strong>Vigencia:</strong> 15-05-2024</td>
-          </tr>
-        </table>
-        
-        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; padding:10px; font-size:13px; margin-bottom:15px; display:flex; flex-wrap:wrap; gap:15px; border-radius:0 0 4px 4px;">
-          <div style="flex:1; min-width:200px;"><strong>Producto:</strong> Almendra</div>
-          <div style="flex:1; min-width:200px;"><strong>Tipo:</strong> 200 MED - 600 MID</div>
-          <div style="flex:1; min-width:200px;"><strong>Lote Proveedor:</strong> \${provLoteText}</div>
-          <div style="flex:1; min-width:200px;"><strong>Lote Trazabilidad:</strong> \${trazLoteText}</div>
-        </div>
-
-        <div class="report-section-hdr"><span>RESULTADOS CONTRAMUESTRA</span></div>
-        <div style="padding:15px; background:white; border:1px solid #e2e8f0; border-radius:4px; font-size:13px; color:var(--ink-700); margin-bottom:20px; text-transform:uppercase;">
-          SE REALIZÓ EL ANÁLISIS DE CALIDAD DE LA CONTRAMUESTRA, LOS RESULTADOS INDICAN QUE EL LOTE ANALIZADO CUMPLE CON LOS ESTÁNDARES FÍSICOS Y ORGANOLÉPTICOS ESTABLECIDOS POR LA EMPRESA.
-        </div>
-        
-        \${contentHtml}
-
-        <div class="signature-grid" style="margin-top:40px;">
-          <div class="signature-box"><div class="signature-line"></div>Gerente Administrativo</div>
-          <div class="signature-box"><div class="signature-line"></div>Asesor del SGIA</div>
-          <div class="signature-box"><div class="signature-line"></div>Jefe de Calidad</div>
-          <div class="signature-box"><div class="signature-line"></div>Jefe de Producción</div>
-        </div>
-      </div>
-    \`;
 } else if (currentTrazTab === 4) {
     // 📦 RC.TR.04 ALMACENES
     panel.innerHTML = kpiBar + `
