@@ -233762,10 +233762,10 @@ function renderTrazTabContent() {
         </div>
       </div>
     `;  } else if (currentTrazTab === 2) {
-    // ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
-    // ­ƒÅ¡ RC.TR.02 ÔÇö INFORME DE PRODUCCI├ôN CONSOLIDADO (stacked vertical)
-    // Tablas por columnas espec├¡ficas, din├ímicas por lote seleccionado
-    // ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+    // ═══════════════════════════════════════════════════════════════════
+    // 🏭 RC.TR.02 — INFORME DE PRODUCCIÓN CONSOLIDADO (stacked vertical)
+    // Tablas por columnas específicas, dinámicas por lote seleccionado
+    // ═══════════════════════════════════════════════════════════════════
 
     window.LOT_MAP = {
   "CONV. 01": "RG 01-CV", "CONV.01": "RG 01-CV", "CONV. 1": "RG 01-CV",
@@ -233815,7 +233815,7 @@ function renderTrazTabContent() {
     }
 
 
-    // Helper: obtener byTab del lote activo para un c├│digo de registro
+    // Helper: obtener byTab del lote activo para un código de registro
     function getTabData(code, loteKey) {
       const rec = RCPD[code];
       if (!rec || !rec.byTab) return null;
@@ -233831,7 +233831,7 @@ function renderTrazTabContent() {
       return found ? rec.byTab[found] : null;
     }
 
-    // Helper: construir tabla HTML gen├®rica
+    // Helper: construir tabla HTML genérica
     function buildTableHtml(headers, rows, totalRow, mermaRow, extraClass, alignments) {
       if (!rows || !rows.length) {
         return `<p style="color:var(--ink-400); font-size:12px; padding:8px;">Sin datos para este lote.</p>`;
@@ -233863,37 +233863,37 @@ function renderTrazTabContent() {
       return t;
     }
 
-    // ÔöÇÔöÇ Secci├│n auxiliar: encabezado de secci├│n ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── Sección auxiliar: encabezado de sección ──────────────────────────────
     function sectionHdr(code, label, colorClass) {
       const cls = colorClass || 'sec-blue';
       return `<div class="report-section-hdr ${cls}" style="margin:18px 0 8px; font-size:13px;">
-        <span>${code} ÔÇö ${label}</span>
+        <span>${code} — ${label}</span>
       </div>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.02: Resumen Recepci├│n MP ÔÇö Cols A a M (sin L) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.02: Resumen Recepción MP — Cols A a M (sin L) ───────────────────
     const pd02 = getTabData('RC.PD.02', currentTrazLote);
-    let html02 = sectionHdr('RC.PD.02','Resumen Recepci├│n Materia Prima','sec-blue');
+    let html02 = sectionHdr('RC.PD.02','Resumen Recepción Materia Prima','sec-blue');
     if (pd02 && pd02.tabla_rows && pd02.tabla_rows.length) {
-      const hdrs02 = ['FECHA', 'N┬║ GUIA', 'PROVEEDOR', 'LOTE PROVEEDOR', 'LOTE TRAZABILIDAD', 'PROCEDENCIA', 'N┬║ CP.', 'N┬║ SACOS', 'KILOS', 'PESO CAJA', 'TOTAL CAJAS', 'CFO'];
+      const hdrs02 = ['FECHA', 'Nº GUIA', 'PROVEEDOR', 'LOTE PROVEEDOR', 'LOTE TRAZABILIDAD', 'PROCEDENCIA', 'Nº CP.', 'Nº SACOS', 'KILOS', 'PESO CAJA', 'TOTAL CAJAS', 'CFO'];
       const rows02 = pd02.tabla_rows.map(r => [
-        r.FECHA || r.fecha || 'ÔÇö',
-        r['N┬║ GUIA'] || r.guia || 'ÔÇö',
-        r.PROVEEDOR || r.proveedor || 'ÔÇö',
-        r['LOTE PROVEEDOR'] || r.lote_prov || 'ÔÇö',
-        r['LOTE TRAZABILIDAD'] || r.lote_traz || 'ÔÇö',
-        r.PROCEDENCIA || r.procedencia || 'ÔÇö',
-        r['N┬║ CP.'] || r.cp || 'ÔÇö',
-        r['N┬║ SACOS'] || r.sacos || 'ÔÇö',
-        r.KILOS || r.kilos || 'ÔÇö',
-        r['PESO CAJA'] || r.peso_caja || 'ÔÇö',
-        r['TOTAL CAJAS'] || r.total_cajas || 'ÔÇö',
-        r.CFO || r.cfo || 'ÔÇö'
+        r.FECHA || r.fecha || '—',
+        r['Nº GUIA'] || r.guia || '—',
+        r.PROVEEDOR || r.proveedor || '—',
+        r['LOTE PROVEEDOR'] || r.lote_prov || '—',
+        r['LOTE TRAZABILIDAD'] || r.lote_traz || '—',
+        r.PROCEDENCIA || r.procedencia || '—',
+        r['Nº CP.'] || r.cp || '—',
+        r['Nº SACOS'] || r.sacos || '—',
+        r.KILOS || r.kilos || '—',
+        r['PESO CAJA'] || r.peso_caja || '—',
+        r['TOTAL CAJAS'] || r.total_cajas || '—',
+        r.CFO || r.cfo || '—'
       ]);
       const tot02 = pd02.tabla_total ? [
-        pd02.tabla_total.FECHA, pd02.tabla_total['N┬║ GUIA'], pd02.tabla_total.PROVEEDOR,
+        pd02.tabla_total.FECHA, pd02.tabla_total['Nº GUIA'], pd02.tabla_total.PROVEEDOR,
         pd02.tabla_total['LOTE PROVEEDOR'], pd02.tabla_total['LOTE TRAZABILIDAD'],
-        pd02.tabla_total.PROCEDENCIA, pd02.tabla_total['N┬║ CP.'], pd02.tabla_total['N┬║ SACOS'],
+        pd02.tabla_total.PROCEDENCIA, pd02.tabla_total['Nº CP.'], pd02.tabla_total['Nº SACOS'],
         pd02.tabla_total.KILOS, pd02.tabla_total['PESO CAJA'], pd02.tabla_total['TOTAL CAJAS'],
         pd02.tabla_total.CFO
       ] : null;
@@ -233903,9 +233903,9 @@ function renderTrazTabContent() {
       html02 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.03: Fecha + Producci├│n Acumulada MPHC Kg ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.03: Fecha + Producción Acumulada MPHC Kg ──────────────────────
     const pd03 = getTabData('RC.PD.03', currentTrazLote);
-    let html03 = sectionHdr('RC.PD.03','Control de Descarga y Selecci├│n Manual','sec-blue');
+    let html03 = sectionHdr('RC.PD.03','Control de Descarga y Selección Manual','sec-blue');
     if (pd03 && pd03.tabla_rows && pd03.tabla_rows.length) {
       const rows03 = pd03.tabla_rows.map(r => [r.fecha, r.prod_acum_kg]);
       const tot03 = pd03.tabla_total ? [pd03.tabla_total.fecha, pd03.tabla_total.prod_acum_kg] : null;
@@ -233918,12 +233918,12 @@ function renderTrazTabContent() {
         const kgStr = Math.round(diff).toLocaleString('es-ES');
         merma03 = ['MERMA ' + pct, kgStr];
       }
-      html03 += buildTableHtml(['Fecha','Producci├│n Acum. MPHC (Kg)'], rows03, tot03, merma03, '', ['center', 'right']);
+      html03 += buildTableHtml(['Fecha','Producción Acum. MPHC (Kg)'], rows03, tot03, merma03, '', ['center', 'right']);
     } else {
       html03 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.05: Fecha + Total (col AC) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.05: Fecha + Total (col AC) ─────────────────────────────────────
     const pd05 = getTabData('RC.PD.05', currentTrazLote);
     let html05 = sectionHdr('RC.PD.05','Humedad de Salida de Secado','sec-yellow');
     if (pd05 && pd05.tabla_rows && pd05.tabla_rows.length) {
@@ -233934,9 +233934,9 @@ function renderTrazTabContent() {
       html05 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.06 (datos del 07): Fecha col B + Total col G ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.06 (datos del 07): Fecha col B + Total col G ───────────────────
     const pd06from07 = getTabData('RC.PD.06', currentTrazLote);
-    let html06 = sectionHdr('RC.PD.06','Salida de Cilindros ÔÇö Ingreso a Dep├│sito MPS','sec-blue');
+    let html06 = sectionHdr('RC.PD.06','Salida de Cilindros — Ingreso a Depósito MPS','sec-blue');
     html06 += `<small style="color:var(--ink-400);font-size:10px;display:block;margin:-4px 0 6px;">(Datos jalados desde RC.PD.07)</small>`;
     if (pd06from07 && pd06from07.tabla_rows && pd06from07.tabla_rows.length) {
       const rows06 = pd06from07.tabla_rows.map(r => [r.fecha, r.total_kg_despacho]);
@@ -233946,26 +233946,26 @@ function renderTrazTabContent() {
       html06 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.07: Col I=fecha, Col H=PLLA, Col Z/AA=Kg ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.07: Col I=fecha, Col H=PLLA, Col Z/AA=Kg ──────────────────────
     const pd07 = getTabData('RC.PD.07', currentTrazLote);
     let html07 = sectionHdr('RC.PD.07','Ingreso y Salida de MPSC a Sancochado','sec-green');
     if (pd07 && pd07.tabla_rows && pd07.tabla_rows.length) {
       const rows07 = pd07.tabla_rows.map(r => [r.fecha, r.plla, r.kg]);
       const tot07 = pd07.tabla_total ? [pd07.tabla_total.fecha, pd07.tabla_total.plla, pd07.tabla_total.kg] : null;
-      html07 += buildTableHtml(['Fecha (Col I)','N┬░ PLLA (Col H)','Kg (Col Z/AA)'], rows07, tot07, null, '', ['center', 'center', 'right']);
+      html07 += buildTableHtml(['Fecha (Col I)','N° PLLA (Col H)','Kg (Col Z/AA)'], rows07, tot07, null, '', ['center', 'center', 'right']);
     } else {
       html07 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.08: 2 tablas ÔÇö Total Quebrado + Clasificada ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.08: 2 tablas — Total Quebrado + Clasificada ────────────────────
     const pd08 = getTabData('RC.PD.08', currentTrazLote);
-    let html08a = sectionHdr('RC.PD.08','Total Quebrado ÔÇö Almendra Sancochada','sec-blue');
-    let html08b = sectionHdr('RC.PD.08','Rendimiento Almendra Pelada ÔÇö Clasificada (Tipo y Calidad) ÔÇö Recortada','sec-yellow');
+    let html08a = sectionHdr('RC.PD.08','Total Quebrado — Almendra Sancochada','sec-blue');
+    let html08b = sectionHdr('RC.PD.08','Rendimiento Almendra Pelada — Clasificada (Tipo y Calidad) — Recortada','sec-yellow');
     if (pd08) {
       if (pd08.tabla_quebrado && pd08.tabla_quebrado.length) {
         const rA = pd08.tabla_quebrado.map(r => [r.fecha, r.plla, r.kg_sancochada]);
         const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, pd08.tabla_quebrado_total.kg_sancochada] : null;
-        const mA = pd08.merma_kg && pd08.merma_kg !== 'ÔÇö' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
+        const mA = pd08.merma_kg && pd08.merma_kg !== '—' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
         html08a += buildTableHtml(['Fecha (Col C)','PLLA','Almendra Sancochada Kg'], rA, tA, mA, '', ['center', 'center', 'right']);
       } else {
         html08a += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
@@ -233973,7 +233973,7 @@ function renderTrazTabContent() {
       if (pd08.tabla_clasificada && pd08.tabla_clasificada.length) {
         const rB = pd08.tabla_clasificada.map(r => [r.fecha, r.plla, r.kg_clasificada]);
         const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, pd08.tabla_clasificada_total.kg_clasificada] : null;
-        const mB = pd08.merma_kg && pd08.merma_kg !== 'ÔÇö' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
+        const mB = pd08.merma_kg && pd08.merma_kg !== '—' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
         html08b += buildTableHtml(['Fecha (Col C)','PLLA','Kg 1ra + Broken (Col K)'], rB, tB, mB, '', ['center', 'center', 'right']);
       } else {
         html08b += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
@@ -233983,19 +233983,19 @@ function renderTrazTabContent() {
       html08b += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.09: Tabla Unificada 3 Columnas (N┬░ PLLA, Fecha, KG Salida) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.09: Tabla Unificada 3 Columnas (N° PLLA, Fecha, KG Salida) ──────
     const pd09 = getTabData('RC.PD.09', currentTrazLote);
-    let html09 = sectionHdr('RC.PD.09','Deshidratado ÔÇö Control de Hornos (PCC-01)','sec-yellow');
+    let html09 = sectionHdr('RC.PD.09','Deshidratado — Control de Hornos (PCC-01)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
-      const rows09 = pd09.tabla_rows.map(r => [r.plla || 'ÔÇö', r.fecha || 'ÔÇö', r.kg_salida || 'ÔÇö']);
-      const tot09 = pd09.tabla_total ? [pd09.tabla_total.plla || 'TOTAL', pd09.tabla_total.fecha || '', pd09.tabla_total.kg_salida || 'ÔÇö'] : null;
-      const hdrs09 = ['N┬░ PLLA', 'Fecha Ingreso', 'KG Salida Horno'];
+      const rows09 = pd09.tabla_rows.map(r => [r.plla || '—', r.fecha || '—', r.kg_salida || '—']);
+      const tot09 = pd09.tabla_total ? [pd09.tabla_total.plla || 'TOTAL', pd09.tabla_total.fecha || '', pd09.tabla_total.kg_salida || '—'] : null;
+      const hdrs09 = ['N° PLLA', 'Fecha Ingreso', 'KG Salida Horno'];
       html09 += buildTableHtml(hdrs09, rows09, tot09, null, '', ['center', 'center', 'right']);
     } else {
       html09 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.10: Tabla principal + mini tabla de tipos ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.10: Tabla principal + mini tabla de tipos ───────────────────────
     const pd10 = getTabData('RC.PD.10', currentTrazLote);
     let html10 = sectionHdr('RC.PD.10','Control de Despacho a Embalado','sec-green');
     if (pd10) {
@@ -234003,8 +234003,8 @@ function renderTrazTabContent() {
       if (pd10.tabla_rows && pd10.tabla_rows.length) {
         const rows10 = pd10.tabla_rows.map(r => [r.fecha, r.plla, r.cajas, r.kilos, r.total_kg]);
         const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,pd10.tabla_total.total_kg] : null;
-        const merma10 = pd10.merma_kg && pd10.merma_kg !== 'ÔÇö' ? ['MERMA', '', '', pd10.merma_pct, pd10.merma_kg] : null;
-        t10 = buildTableHtml(['Fecha (B)','N┬░PLLA (C)','Cajas (AE)','Kg/Caja','Total Kg'], rows10, tot10, merma10, '', ['center', 'center', 'right', 'right', 'right']);
+        const merma10 = pd10.merma_kg && pd10.merma_kg !== '—' ? ['MERMA', '', '', pd10.merma_pct, pd10.merma_kg] : null;
+        t10 = buildTableHtml(['Fecha (B)','N°PLLA (C)','Cajas (AE)','Kg/Caja','Total Kg'], rows10, tot10, merma10, '', ['center', 'center', 'right', 'right', 'right']);
       }
 
       let mini10 = '';
@@ -234021,7 +234021,7 @@ function renderTrazTabContent() {
         html10 += `<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start;">
           <div>${t10}</div>
           <div>
-            <div class="report-section-hdr sec-blue" style="font-size:11px;margin-bottom:6px;"><span>Clasificaci├│n Final por Tipo</span></div>
+            <div class="report-section-hdr sec-blue" style="font-size:11px;margin-bottom:6px;"><span>Clasificación Final por Tipo</span></div>
             ${mini10}
           </div>
         </div>`;
@@ -234030,7 +234030,7 @@ function renderTrazTabContent() {
       html10 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ Banner Subt├¡tulo Post-10: FECHAS Y RESULTADOS DE LOS CONTROLES EN EMBALADO
+    // ── Banner Subtítulo Post-10: FECHAS Y RESULTADOS DE LOS CONTROLES EN EMBALADO
     const bannerEmbalado = `
       <div style="grid-column: 1 / -1; margin: 24px 0 16px 0; text-align: center; border-top: 2.5px solid #0284c7; border-bottom: 2.5px solid #0284c7; padding: 10px 0; background: rgba(2, 132, 199, 0.06); width: 100%;">
         <span style="font-size: 14px; font-weight: 900; color: #1e3a8a; letter-spacing: 1.2px; text-transform: uppercase;">
@@ -234041,7 +234041,7 @@ function renderTrazTabContent() {
 
     // Helper: formatear fecha de control
     function formatTrazFecha(f) {
-      if (!f || f === 'ÔÇö') return 'ÔÇö';
+      if (!f || f === '—') return '—';
       const s = String(f).trim();
       const m = s.match(/^(\d{1,2})[-/](\d{1,2})(?:[-/](\d{2,4}))?$/);
       if (m) {
@@ -234058,16 +234058,16 @@ function renderTrazTabContent() {
       return s;
     }
 
-    // ÔöÇÔöÇ RC.PD.11: Control de Sellado ÔÇö filas 1ra y 2da consolidadas por Fecha+PLLA ÔöÇÔöÇ
+    // ── RC.PD.11: Control de Sellado — filas 1ra y 2da consolidadas por Fecha+PLLA ──
     const pd11 = getTabData('RC.PD.11', currentTrazLote);
     let html11 = sectionHdr('RC.PD.11','Control de Almendra Embalada (Control de Sellado)','sec-green');
     if (pd11 && pd11.tabla_rows && pd11.tabla_rows.length) {
       // Renderizar filas individualmente 1 a 1 tal como vienen del extractor
       const rows11 = pd11.tabla_rows.map(r => {
-        const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? Math.round(r._cajas_raw).toLocaleString('es-ES') : 'ÔÇö';
-        const kilosStr = (r._kilos_raw !== undefined && r._kilos_raw !== null && r._kilos_raw !== 0) ? Number(r._kilos_raw).toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' kg' : 'ÔÇö';
+        const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? Math.round(r._cajas_raw).toLocaleString('es-ES') : '—';
+        const kilosStr = (r._kilos_raw !== undefined && r._kilos_raw !== null && r._kilos_raw !== 0) ? Number(r._kilos_raw).toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' kg' : '—';
         const fechaFmt = formatTrazFecha(r.fecha);
-        return [fechaFmt, r.plla || 'ÔÇö', (r.lote && r.lote !== 'ÔÇö') ? r.lote : 'ÔÇö', cajasStr, kilosStr];
+        return [fechaFmt, r.plla || '—', (r.lote && r.lote !== '—') ? r.lote : '—', cajasStr, kilosStr];
       });
 
       // Fila total: suma simple
@@ -234078,23 +234078,23 @@ function renderTrazTabContent() {
       });
       const tot11 = [
         'TOTAL', '', '',
-        totalCajas !== 0 ? Math.round(totalCajas).toLocaleString('es-ES') : 'ÔÇö',
-        totalKilos !== 0 ? totalKilos.toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' kg' : 'ÔÇö'
+        totalCajas !== 0 ? Math.round(totalCajas).toLocaleString('es-ES') : '—',
+        totalKilos !== 0 ? totalKilos.toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' kg' : '—'
       ];
-      const hdrs11 = ['Fecha Control', 'N┬░ PLLA', 'Conformaci├│n Lote', 'Cajas Selladas', 'Kg Sellados'];
+      const hdrs11 = ['Fecha Control', 'N° PLLA', 'Conformación Lote', 'Cajas Selladas', 'Kg Sellados'];
       const aligns11 = ['center', 'center', 'left', 'right', 'right'];
       html11 += buildTableHtml(hdrs11, rows11, tot11, null, '', aligns11);
     }
      else if (pd11 && pd11.metrics) {
       const cTot = pd11.metrics['Total Cajas Selladas'] ? pd11.metrics['Total Cajas Selladas'].valor : 0;
       const kTot = pd11.metrics['Kg Sellados'] ? pd11.metrics['Kg Sellados'].valor : 0;
-      const rows11 = [['Controles Consolidados', currentTrazLote, cTot ? Math.round(cTot).toLocaleString('es-ES') : 'ÔÇö', kTot ? kTot.toLocaleString('es-ES') + ' kg' : 'ÔÇö']];
+      const rows11 = [['Controles Consolidados', currentTrazLote, cTot ? Math.round(cTot).toLocaleString('es-ES') : '—', kTot ? kTot.toLocaleString('es-ES') + ' kg' : '—']];
       html11 += buildTableHtml(['Concepto', 'Lote', 'Cajas Selladas', 'Kg Sellados'], rows11, null, null, '', ['left', 'center', 'right', 'right']);
     } else {
       html11 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.12, 13: M├®tricas gen├®ricas, full width ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── RC.PD.12, 13: Métricas genéricas, full width ─────────────────────────
     function buildMetricsTable(code, label, colorClass) {
       const tab = getTabData(code, currentTrazLote);
       let h = sectionHdr(code, label, colorClass);
@@ -234102,7 +234102,7 @@ function renderTrazTabContent() {
       const mk = Object.keys(tab.metrics).filter(k => !k.startsWith('Columna') && !k.startsWith('BENEFICIADORA'));
       if (!mk.length) return h + `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos.</p>`;
       h += `<table class="report-data-table" style="width:100%;font-size:12px;margin-bottom:12px;">
-        <thead><tr><th>Par├ímetro</th><th style="text-align:right;">Valor</th><th style="text-align:center;">Estado</th></tr></thead><tbody>`;
+        <thead><tr><th>Parámetro</th><th style="text-align:right;">Valor</th><th style="text-align:center;">Estado</th></tr></thead><tbody>`;
       mk.forEach(k => {
         const v = tab.metrics[k].valor;
         h += `<tr><td style="font-weight:700;">${k}</td><td style="text-align:right;font-family:monospace;">${typeof v==='number'?v.toLocaleString('es-ES'):v}</td><td style="text-align:center;"><span class="badge-ok">CONFORME</span></td></tr>`;
@@ -234111,7 +234111,7 @@ function renderTrazTabContent() {
       return h;
     }
 
-    // ÔöÇÔöÇ RC.PD.12: Almacen de Producto Terminado ÔöÇÔöÇ
+    // ── RC.PD.12: Almacen de Producto Terminado ──
     const pd12 = getTabData('RC.PD.12', currentTrazLote);
     let html12 = sectionHdr('RC.PD.12', 'Almacen de Producto Terminado', 'sec-blue');
     if (pd12 && pd12.tabla_rows && pd12.tabla_rows.length) {
@@ -234119,7 +234119,7 @@ function renderTrazTabContent() {
         const cajasIng = r.caja_ing ? Math.round(r.caja_ing).toLocaleString('es-ES') : '0';
         const cajasSal = r.caja_sal ? Math.round(r.caja_sal).toLocaleString('es-ES') : '0';
         const saldo = r.saldo ? Math.round(r.saldo).toLocaleString('es-ES') : '0';
-        return [r.fecha || 'ÔÇö', r.plla || 'ÔÇö', cajasIng, cajasSal, saldo, r.lotes || ''];
+        return [r.fecha || '—', r.plla || '—', cajasIng, cajasSal, saldo, r.lotes || ''];
       });
       
       const tot12 = [
@@ -234128,23 +234128,23 @@ function renderTrazTabContent() {
         ''
       ];
       
-      const hdrs12 = ['FECHA DE EMBALADO / DESPACHO', 'N┬░ PLLA', 'CAJA/INGRESO', 'CAJA/SALIDA', 'SALDO', 'PRODUCCION / LOTES'];
+      const hdrs12 = ['FECHA DE EMBALADO / DESPACHO', 'N° PLLA', 'CAJA/INGRESO', 'CAJA/SALIDA', 'SALDO', 'PRODUCCION / LOTES'];
       const aligns12 = ['center', 'center', 'right', 'right', 'right', 'center'];
       html12 += buildTableHtml(hdrs12, rows12, tot12, null, '', aligns12);
     } else {
       html12 += `<p class="traz-no-data">Sin datos de RC.PD.12 para este lote.</p>`;
     }
 
-    // ÔöÇÔöÇ RC.PD.13: Conocimiento de Carga ÔöÇÔöÇ
+    // ── RC.PD.13: Conocimiento de Carga ──
     const pd13 = getTabData('RC.PD.13', currentTrazLote);
     let html13 = sectionHdr('RC.PD.13', 'Conocimiento de Carga', 'sec-blue');
     if (pd13 && pd13.tabla_rows && pd13.tabla_rows.length) {
       const rows13 = pd13.tabla_rows.map(r => {
         const cant = r.cantidad ? Math.round(r.cantidad).toLocaleString('es-ES') : '0';
-        return [r.fecha || 'ÔÇö', r.num_cc || 'ÔÇö', r.num_insp || 'ÔÇö', r.tipo || 'ÔÇö', cant, r.lote_exp || 'ÔÇö'];
+        return [r.fecha || '—', r.num_cc || '—', r.num_insp || '—', r.tipo || '—', cant, r.lote_exp || '—'];
       });
       
-      const hdrs13 = ['FECHA', 'N┬░/ CC', 'N┬░ DE INSPECCION', 'TIPO', 'CANTIDAD', 'LOTE DE EXPORTACION'];
+      const hdrs13 = ['FECHA', 'N°/ CC', 'N° DE INSPECCION', 'TIPO', 'CANTIDAD', 'LOTE DE EXPORTACION'];
       const aligns13 = ['center', 'center', 'center', 'left', 'right', 'center'];
       html13 += buildTableHtml(hdrs13, rows13, null, null, '', aligns13);
     } else {
@@ -234152,7 +234152,7 @@ function renderTrazTabContent() {
     }
 
 
-    // ÔöÇÔöÇ Ensamblar layout final ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    // ── Ensamblar layout final ─────────────────────────────────────────────────
     const mainContent = `
       ${html02}
       
@@ -234195,8 +234195,8 @@ function renderTrazTabContent() {
         <table class="report-hdr-table">
           <tr>
             <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD ÔÇö INFORME DE PRODUCCI├ôN<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO RC.PD.02 AL RC.PD.13</span></td>
-            <td style="width:25%;" class="report-hdr-meta"><strong>C├│digo:</strong> RC.TR.02<br><strong>Revisi├│n:</strong> 01<br><strong>Vigencia:</strong> 15-05-2024</td>
+            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE PRODUCCIÓN<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO RC.PD.02 AL RC.PD.13</span></td>
+            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Revisión:</strong> 01<br><strong>Vigencia:</strong> 15-05-2024</td>
           </tr>
         </table>
         
@@ -234213,7 +234213,7 @@ function renderTrazTabContent() {
           <div class="signature-box"><div class="signature-line"></div>Gerente Administrativo</div>
           <div class="signature-box"><div class="signature-line"></div>Asesor del SGIA</div>
           <div class="signature-box"><div class="signature-line"></div>Jefe de Calidad</div>
-          <div class="signature-box"><div class="signature-line"></div>Jefe de Producci├│n</div>
+          <div class="signature-box"><div class="signature-line"></div>Jefe de Producción</div>
         </div>
       </div>
     `;
@@ -234265,17 +234265,34 @@ function renderTrazTabContent() {
             };
             
             // Helper to get labels from CC
-            const getCcLabels = (ccCode) => {
+                                    const getCcLabels = (ccCode) => {
                 let ccData = qualityLoteData[ccCode];
-                if (!ccData || !ccData.controles) return ['Único'];
+                if (!ccData || !ccData.controles) return [];
                 let ctrlKeys = Object.keys(ccData.controles);
                 let maxLabels = [];
+                let maxLen = 0;
                 for (let k of ctrlKeys) {
                     if (ccData.controles[k].labels && ccData.controles[k].labels.length > maxLabels.length) {
                         maxLabels = ccData.controles[k].labels;
                     }
+                    if (ccData.controles[k].hist && ccData.controles[k].hist.length > maxLen) {
+                        maxLen = ccData.controles[k].hist.length;
+                    }
                 }
-                return maxLabels.length > 0 ? maxLabels : ['Único'];
+                
+                // Si no hay labels pero hay valores, forzamos renderizado
+                if (maxLabels.length === 0 && maxLen > 0) {
+                    // Intento de sacar master labels de RC.CC.1.1 si coinciden en longitud
+                    let master11 = qualityLoteData['RC.CC.1.1'];
+                    if (master11 && master11.controles && master11.controles['% Corte Chias'] && master11.controles['% Corte Chias'].labels) {
+                        let mLabels = master11.controles['% Corte Chias'].labels;
+                        if (mLabels.length === maxLen) {
+                            return mLabels;
+                        }
+                    }
+                    return Array.from({length: maxLen}, (_, i) => '-');
+                }
+                return maxLabels;
             };
 
             // Helpers to get data
