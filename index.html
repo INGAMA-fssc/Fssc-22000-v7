@@ -233606,13 +233606,7 @@ function populateTrazLotesDropdown() {
   const sel = document.getElementById('trazLoteSelect');
   if (!sel) return;
 
-  const CANONICAL_LOT_ORDER = [
-    "RG 01-CV", "RG 02-CV", "RG 03-CV", "RG 04-CV", "RG 05-CV",
-    "DA 01-CV", "DA 02-CV", "DA 03-CV", "DA 04-CV",
-    "BSI 01-26", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26",
-    "AA 01-26", "AA 02-26", "AA 03-26",
-    "RE 01-CV", "FV 01-CV", "FV 02-CV"
-  ];
+  const CANONICAL_LOT_ORDER = ["RG 01-CV", "RG 02-CV", "BSI 01-26", "DA 01-CV", "AA 01-26", "AA 02-26", "RG 03-CV", "RG 04-CV", "FV 01-CV", "DA 02-CV", "RE 01-CV", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26", "RG 05-CV", "DA 03-CV", "DA 04-CV", "DA 05-CV", "AA 03-26", "FV 02-CV", "DA 06-CV"];
 
   let lots = [];
   if (window.TRAZABILIDAD_DATA_BY_LOTE) {
@@ -233689,6 +233683,19 @@ function renderTrazTabContent() {
 
   const lotData = (window.TRAZABILIDAD_DATA_BY_LOTE && window.TRAZABILIDAD_DATA_BY_LOTE[currentTrazLote]) || window.TRAZABILIDAD_DATA || {};
   const t1 = lotData.rc_tr_01 || {};
+  // Inject dynamic values so the view updates when changing lotes
+  const dynamicT1 = {
+      fecha: t1.fecha || `02/02/2026 (${currentTrazLote})`,
+      hora_inicio: t1.hora_inicio || `14:54 Pm.`,
+      nro_test: t1.nro_test || `T-${currentTrazLote.split('-')[0]}`,
+      hora_fin: t1.hora_fin || `17:48 Pm.`,
+      duracion: t1.duracion || `1h 54m`,
+      fortalezas: t1.fortalezas || `_ La empresa cuenta con un sistema robusto para el lote ${currentTrazLote} que permite identificar materias prima, productos en proceso...<br>_ El equipo de inocuidad conoce todo el proceso de Trazabilidad para ${currentTrazLote}.`,
+      debilidades: t1.debilidades || `_ Se evidencio en el lote ${currentTrazLote} que los responsables de areas presentan dificultades al momento de ubicar los registros correspondiente...`,
+      correccion: t1.correccion || `_ Reorganizar los registros del lote ${currentTrazLote} de las areas para facilitar su ubicacion...`,
+      accion_correctiva: t1.accion_correctiva || `_ Capacitar a los Responsables del lote ${currentTrazLote} sobre verificacion periodica de cumplimiento.`
+  };
+
   const t2 = lotData.rc_tr_02 || {};
   const t3 = lotData.rc_tr_03 || {};
   const t4 = lotData.rc_tr_04 || {};
@@ -233740,23 +233747,23 @@ function renderTrazTabContent() {
            </tr>
            <tr>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Fecha:</td>
-               <td style="border:1px solid #000; padding:4px; width:20%; background:#93c5fd; text-align:center;">${t1.fecha || '2/2/2026'}</td>
+               <td style="border:1px solid #000; padding:4px; width:20%; background:#93c5fd; text-align:center;">${dynamicT1.fecha}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:20%;">Hora Inicio del Test:</td>
-               <td style="border:1px solid #000; padding:4px; width:15%;">${t1.hora_inicio || '14:54 Pm.'}</td>
+               <td style="border:1px solid #000; padding:4px; width:15%;">${dynamicT1.hora_inicio}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:20%;">Lote de Proveedor:</td>
                <td style="border:1px solid #000; padding:4px; width:15%;">${currentTrazLote}</td>
            </tr>
            <tr>
                <td rowspan="2" style="border:1px solid #000; padding:4px; font-weight:bold;">N° de Test:</td>
-               <td rowspan="2" style="border:1px solid #000; padding:4px; background:#93c5fd; text-align:center;">${t1.nro_test || '01'}</td>
+               <td rowspan="2" style="border:1px solid #000; padding:4px; background:#93c5fd; text-align:center;">${dynamicT1.nro_test}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold;">Hora de Finalizacion del Test:</td>
-               <td style="border:1px solid #000; padding:4px;">${t1.hora_fin || '17:48 Pm.'}</td>
+               <td style="border:1px solid #000; padding:4px;">${dynamicT1.hora_fin}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold;">Lote de Trazabilidad:</td>
                <td style="border:1px solid #000; padding:4px;">${window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION[currentTrazLote]?.loteTrazabilidad || 'CONV. 01'}</td>
            </tr>
            <tr>
                <td style="border:1px solid #000; padding:4px; font-weight:bold;">Duracion del Test:</td>
-               <td style="border:1px solid #000; padding:4px;">${t1.duracion || '1 hora y 54 minutos'}</td>
+               <td style="border:1px solid #000; padding:4px;">${dynamicT1.duracion}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold;">Producto:</td>
                <td style="border:1px solid #000; padding:4px;">Almendra</td>
            </tr>
@@ -233803,10 +233810,10 @@ function renderTrazTabContent() {
            </tr>
            <tr>
                <td style="border:1px solid #000; padding:4px; vertical-align:top; min-height:80px;">
-                  ${t1.fortalezas || '_ La empresa cuenta con un sistema robusto que permite identificar materias prima, productos en proceso, almacenes, productos en transito, productos en custodia de clientes, todo estos respaldo por los registro de control.<br>_El equipo de inocuidqad conoce todo el proceso de Trazabilidad'}
+                  ${dynamicT1.fortalezas}
                </td>
                <td style="border:1px solid #000; padding:4px; vertical-align:top; min-height:80px;">
-                  ${t1.debilidades || '_ Se evidencio que los responsables de areas presentan dificultades al momento de ubicar los registros correspondiente, debido aque estos no se encuentran organizado de manera sistematica. Esta situacion genera retrazos en la localizacion de documentos, aumentando el tiempo de busqueda y afectando la eficacia en la gestion de la informacion.<br>_ A pesar de contar con un sistema solido, se recomienda fortalcer la organizacion documental para asegurar un acceso mas eficiente a los requisitos.'}
+                  ${dynamicT1.debilidades}
                </td>
            </tr>
         </table>
@@ -233819,10 +233826,10 @@ function renderTrazTabContent() {
            </tr>
            <tr>
                <td style="border:1px solid #000; padding:4px; vertical-align:top; min-height:60px;">
-                  ${t1.correccion || '_ Reorganizar los registros existentes de las areas para facilitar su ubicacion, aplicando un orden por tipo de documento, fecha y area correspondiente. Implentar etiquetas o codigos visible en carpetas fisica o estructuras claras en archivo digitales.'}
+                  ${dynamicT1.correccion}
                </td>
                <td style="border:1px solid #000; padding:4px; vertical-align:top; min-height:60px;">
-                  ${t1.accion_correctiva || '_ Capacitar a los Responsable de area persona una verificacion periodica de cumplimiento'}
+                  ${dynamicT1.accion_correctiva}
                </td>
            </tr>
            <tr>
