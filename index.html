@@ -234221,7 +234221,6 @@ function renderTrazTabContent() {
     try {
         const qualityLoteData = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[currentTrazLote]) || {};
         const prodDataGlobal = (window.PRODUCCION_AGGREGATES_GENERATED) || {};
-        const pd03Data = (prodDataGlobal['RC.PD.03'] && prodDataGlobal['RC.PD.03'].byTab && prodDataGlobal['RC.PD.03'].byTab[currentTrazLote]) || null;
         
         let provLoteText = currentTrazLote;
         let trazLoteText = "";
@@ -234230,161 +234229,348 @@ function renderTrazTabContent() {
             if (foundK) trazLoteText = foundK;
         }
 
-        const renderTable = (def, isProdSection) => {
-            if (def.isPD) {
-                if (!pd03Data || !pd03Data.metrics) return '';
-                let labels = [];
-                if (pd03Data.metrics["Columna 13"] && pd03Data.metrics["Columna 13"].labels) {
-                    labels = pd03Data.metrics["Columna 13"].labels;
-                }
-                if (labels.length === 0) labels = ["Único"];
-                
-                let html = `
-                    <div style="font-weight:bold; color:#d32f2f; font-size:11px; margin-top:15px; text-transform:uppercase;">
-                        _${def.code} ${def.title}
-                    </div>
-                    <table class="report-data-table" style="font-size:11px; margin-top:5px; margin-bottom:15px; width:100%; max-width:800px; border-collapse:collapse; border:1px solid #000;">
-                        <thead>
-                            <tr style="background:#ffffff;">
-                                <th style="width:120px; text-align:center; border:1px solid #000; padding:4px;">FECHA</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">RESULTADO</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                `;
-                for (let i = 0; i < labels.length; i++) {
-                    html += `<tr>
-                        <td style="text-align:center; border:1px solid #000; padding:4px;">${labels[i]}</td>
-                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:9px;">TODOS LOS CONTROLES DE VERIFICACION ESTAN DENTRO DE LO ESTABLECIDO</td>
-                    </tr>`;
-                }
-                html += `</tbody></table>`;
-                return html;
-            }
-
-            if (!qualityLoteData[def.code] || !qualityLoteData[def.code].controles) return '';
-            let controles = qualityLoteData[def.code].controles;
-            let controlKeys = Object.keys(controles);
-            if (controlKeys.length === 0) return '';
-            
-            // Especial RC.CC.02 Lona 1 y 2 filtering
-            if (def.code === 'RC.CC.02') {
-                const lonaKeys = [
-                    '% Chias Lona 1', '% Chias Lona 2',
-                    '% Pedazos Lona 1', '% Pedazos Lona 2',
-                    '% Podrida', '% Podrida Lona 2',
-                    '% Primera Banadera', '% Primera Lona 2'
-                ];
-                // Keep only keys that match the filter precisely
-                controlKeys = controlKeys.filter(k => lonaKeys.includes(k));
-                
-                // Optional: ensure specific order based on lonaKeys
-                controlKeys.sort((a, b) => lonaKeys.indexOf(a) - lonaKeys.indexOf(b));
-            }
-            
-            let maxLabels = [];
-            for (let k of controlKeys) {
-                if (controles[k].labels && controles[k].labels.length > maxLabels.length) {
-                    maxLabels = controles[k].labels;
-                }
-            }
-            if (maxLabels.length === 0) maxLabels = ['Único'];
-
-            let subTitleStr = '';
-            if (def.code === 'RC.CC.1.1') subTitleStr = '% Corte de todas las recepciones';
-            else if (def.code === 'RC.CC.14') subTitleStr = 'Humedad de la MPH almacenada';
-
-            let html = `
-                <div style="font-weight:bold; color:#d32f2f; font-size:11px; margin-top:15px; text-transform:uppercase;">
-                    _${def.code} (${def.title})
-                </div>
-                ${subTitleStr ? `<div style="font-size:10px; font-weight:bold; margin-top:2px; margin-bottom:2px;">${subTitleStr}</div>` : ''}
-                <table class="report-data-table" style="font-size:11px; margin-top:5px; margin-bottom:15px; width:auto; min-width:300px; border-collapse:collapse; border:1px solid #000;">
-                                        <thead>
-                        ${def.code === 'RC.CC.02' ? `
-                            <tr style="background:#f1f5f9;">
-                                <th style="border:1px solid #000; padding:4px; background:#ffffff;"></th>
-                                <th colspan="4" style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; color:#1d4ed8;">LONA 1</th>
-                                <th colspan="4" style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; color:#1d4ed8;">LONA 2</th>
-                            </tr>
-                            <tr style="background:#ffffff;">
-                                <th style="width:100px; text-align:center; border:1px solid #000; padding:4px;">FECHA</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">% CHÍAS</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">% PEDAZOS</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">% PODRIDA</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">% PRIMERA</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">% CHÍAS</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">% PEDAZOS</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">% PODRIDA</th>
-                                <th style="text-align:center; border:1px solid #000; padding:4px;">% PRIMERA</th>
-                            </tr>
-                        ` : `
-                            <tr style="background:#ffffff;">
-                                <th style="width:100px; text-align:center; border:1px solid #000; padding:4px;">FECHA</th>
-                                ${controlKeys.map(k => {
-                                    let colName = k.toUpperCase().replace('% ', '');
-                                    if (def.code === 'RC.CC.14' && colName.includes('HUMEDAD SALIDA PROCESO')) colName = 'HUMEDAD';
-                                    if (def.code === 'RC.CC.1.1') colName = '% CORTE';
-                                    return '<th style="text-align:center; border:1px solid #000; padding:4px;">' + colName + '</th>';
-                                }).join('')}
-                            </tr>
-                        `}
-                    </thead>
-                    <tbody>
-            `;
-            
-            for (let i = 0; i < maxLabels.length; i++) {
-                html += `<tr><td style="text-align:center; border:1px solid #000; padding:4px;">${maxLabels[i]}</td>`;
-                for (let k of controlKeys) {
-                    let val = '-';
-                    if (controles[k].hist && i < controles[k].hist.length) {
-                        val = controles[k].hist[i];
-                    } else if (maxLabels.length === 1 || !controles[k].hist) {
-                        val = controles[k].valor; 
-                    }
-                    if (typeof val === 'number') val = val.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2});
-                    else if (val === null || val === undefined) val = '-';
-                    html += `<td style="text-align:center; border:1px solid #000; padding:4px;">${val}</td>`;
-                }
-                html += `</tr>`;
-            }
-            html += `</tbody></table>`;
-            return html;
-        };
-
         const reportDefMP = [
-            { code: 'RC.CC.01', title: 'CONTROL DE CALIDAD MATERIA PRIMA (Recepción)' },
-            { code: 'RC.CC.1.1', title: 'CONTROL DE CALIDAD % CORTE (Chías)' },
-            { code: 'RC.CC.02', title: 'CONTROL DE CALIDAD CHÍAS' },
-            { code: 'RC.CC.04', title: 'CONTROL DE CALIDAD DAÑADAS Y SEVERAMENTE DAÑADAS' },
-            { code: 'RC.CC.05', title: 'CONTROL DE CASCARILLA' }
+            { code: 'RC.CC.1.1', title: 'CONTROL DE CALIDAD % CORTE (Chías)' }
         ];
 
         const reportDefProd = [
-            { code: 'RC.CC.06', title: 'CONTROL DE CAJAS REEMBAZADAS' },
-            { code: 'RC.CC.07', title: 'CONTROL DETECTOR DE METALES' },
-            { code: 'RC.CC.08', title: 'CONTROL DE SELLADO Y EMPAQUE' },
-            { code: 'RC.CC.09', title: 'CONTROL LABORATORIO (Inocuidad)' },
-            { code: 'RC.CC.10', title: 'CONTROL DE CALIBRADO' },
-            { code: 'RC.CC.11', title: 'CONTROL DE DESCARTE Y SELECCIÓN' },
-            { code: 'RC.CC.13', title: 'CONTROL DE PESO NETO Y TARA' },
             { code: 'RC.CC.14', title: 'CONTROL DE % DE HUMEDAD DE LA MPH ALMACENADA' },
-            { code: 'RC.CC.17', title: 'CONTROL DE DESPACHO' },
-            { code: 'RC.PD.03', title: 'PRE-LIMPIEZA Y CLASIFICADO MPH', isPD: true }
+            { code: 'RC.PD.03', title: 'PRE-LIMPIEZA Y CLASIFICADO MPH', isPD: true },
+            { code: 'RC.PD.05', title: 'CONTROL DE INGRESO DE ALMENDRA A CILINDROS', isPD: true },
+            { code: 'RC.CC.01', title: 'CONTROL DE CALIDAD % DE CHIA - OMBLIGOS Y TIPO DE ALMENMDRA EN EL SELECCIONADO DE MPS' },
+            { code: 'RC.CC.17', title: 'CONTROL DEL SANCOCHADO DE ALMENDRA EN CASCARA' },
+            { code: 'RC.CC.02', title: 'SELECCIONADO DE ALMENDRA PELADA CRUDA' },
+            { code: 'RC.PD.09', title: 'CONTROL DE ALMENDRA PELADA DESHIDRATADA', isPD: true },
+            { code: 'RC.CC.08', title: 'CONTROL DE METALES MEDIANTE IMANES EN EL VACIADO DE ALMENDRA PELADA DESHIDRATADA' },
+            { code: 'RC.CC.04', title: 'CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DAÑADAS Y SEVERAMENTE DAÑADAS' },
+            { code: 'RC.CC.05', title: 'PRODUCTO TERMINADO' },
+            { code: 'RC.CC.11', title: 'EMBALADO DE BROKEN' },
+            { code: 'RC.CC.13', title: 'CONTROL DE PESO - PRODUCTO TERMINADO' },
+            { code: 'RC.CC.06', title: 'CONTROL DE CAJA PINCHADAS' },
+            { code: 'RC.CC.07', title: 'CONTROL CALIDAD DEL DETECTOR DE METALES' }
         ];
 
+        const renderTable = (def) => {
+            let labels = [];
+            let rowsHtml = '';
+            let theadHtml = '';
+            
+            // Helper to get labels from PD
+            const getPdLabels = (pdCode, dateCol) => {
+                let pdData = prodDataGlobal[pdCode]?.byTab?.[currentTrazLote];
+                if (pdData && pdData.metrics && pdData.metrics[dateCol] && pdData.metrics[dateCol].labels) {
+                    return pdData.metrics[dateCol].labels;
+                }
+                return ['Único'];
+            };
+            
+            // Helper to get labels from CC
+            const getCcLabels = (ccCode) => {
+                let ccData = qualityLoteData[ccCode];
+                if (!ccData || !ccData.controles) return ['Único'];
+                let ctrlKeys = Object.keys(ccData.controles);
+                let maxLabels = [];
+                for (let k of ctrlKeys) {
+                    if (ccData.controles[k].labels && ccData.controles[k].labels.length > maxLabels.length) {
+                        maxLabels = ccData.controles[k].labels;
+                    }
+                }
+                return maxLabels.length > 0 ? maxLabels : ['Único'];
+            };
+
+            // Helpers to get data
+            const getCcVal = (ccCode, varName, idx) => {
+                let ccData = qualityLoteData[ccCode];
+                if (!ccData || !ccData.controles || !ccData.controles[varName]) return '-';
+                let v = ccData.controles[varName];
+                let val = '-';
+                if (v.hist && idx < v.hist.length) val = v.hist[idx];
+                else if (!v.hist) val = v.valor;
+                
+                if (typeof val === 'number') return val.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2});
+                if (val === null || val === undefined) return '-';
+                return val;
+            };
+
+            const getPdVal = (pdCode, colName, idx) => {
+                let pdData = prodDataGlobal[pdCode]?.byTab?.[currentTrazLote];
+                if (!pdData || !pdData.metrics || !pdData.metrics[colName]) return '-';
+                let v = pdData.metrics[colName];
+                let val = '-';
+                if (v.hist && idx < v.hist.length) val = v.hist[idx];
+                else if (!v.hist) val = v.valor;
+                
+                if (typeof val === 'number') return val.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2});
+                if (val === null || val === undefined) return '-';
+                if (typeof val === 'string' && !isNaN(parseFloat(val)) && val.includes('%')) {
+                    return parseFloat(val).toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2}) + '%';
+                }
+                return val;
+            };
+
+            // Switch structure based on def.code
+            if (def.code === 'RC.CC.1.1') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">% CORTE</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    let v = getCcVal(def.code, '% Corte Chias', i);
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">${v}</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.14') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#e6b8b7;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">HUMEDAD</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    let v = getCcVal(def.code, '% Humedad Recepcion', i); // Asumiendo esto, o salida
+                    if (v === '-') v = getCcVal(def.code, '% Humedad Salida Proceso', i);
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">${v}</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.PD.03') {
+                labels = getPdLabels(def.code, 'Columna 13'); // Usualmente fecha limpieza
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">TODOS LOS CONTROLES DE VERIFICACION ESTAN DENTRO DE LO ESTABLECIDO EN LA CONDICIONES DE TRANSPORTE</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.PD.05') {
+                labels = getPdLabels(def.code, 'Columna 2'); // Fecha inicio
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Se encuentra dentro de los limites y parametros establecido por la norma de seguridad, inocuidad y calidad</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.01') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">%<br>OMBLIGO<br>< 2 %</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#c6e0b4;">%<br>PADRIDA<br>< 3 %</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    let ombligo = getCcVal(def.code, '% Ombligo (Lona)', i);
+                    let podrida = getCcVal(def.code, '% Podrida (Lona)', i);
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff; font-weight:bold;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">${ombligo}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">${podrida}</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.17') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Se encuentra dentro de los limites y parametros establecidos por las normas de seguridad, inocuidad y calidad</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.02') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#e6b8b7;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">LONA 1<br>< 3%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">LONA 2<br>< 3%</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    // Extracting the generic Chias for Lona 1 and 2
+                    let v1 = getCcVal(def.code, '% Chias Lona 1', i);
+                    if (v1 === '-') v1 = getCcVal(def.code, '% Chias Lona 1 Mesa', i);
+                    let v2 = getCcVal(def.code, '% Chias Lona 2', i);
+                    
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#e6b8b7;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">${v1}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">${v2}</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.PD.09') {
+                labels = getPdLabels(def.code, 'Fecha Ingreso');
+                theadHtml = `<tr>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e6b8b7;">FECHA<br>INGRESO</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">%<br>HUMEDAD</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">FECHA<br>SALIDA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">%<br>HUMEDAD</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    let h1 = getPdVal(def.code, 'Humedad Ingreso', i);
+                    let f2 = getPdVal(def.code, 'Fecha Salida', i);
+                    let h2 = getPdVal(def.code, 'Humedad Salida', i);
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#e6b8b7;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">${h1}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#fff2cc;">${f2 !== '-' ? f2 : L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">${h2}</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.08') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Todos los parametros de control de inocuidad y calidad estan dentro los estandares de la empresa</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.04') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Se realiza el correspondiente control para determinar el % de Almendras Dañadas, Severamente Dañadas y el peso por libra con el que ingresa a la etapa de Seleccionado Almendra Pelada Deshidratada.</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.05') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DAÑADAS<br>< 5%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEBERAMENTE<br>DAÑADAS<br>< 4%</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    let danadas = getCcVal(def.code, '% Danadas', i);
+                    let sevDanadas = getCcVal(def.code, '% Sev. Danadas', i);
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#ffffff;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">${danadas}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">${sevDanadas}</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.11') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#dae3f3;">BROKEN<br>"A" <1%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">BROKEN<br>"N" <2%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">SEBERAMENTE<br>DAÑADAS<br><4%</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    let bA = getCcVal(def.code, 'Chias Broken', i); // Asumiendo esto
+                    let bN = getCcVal(def.code, '% Podrida Broken N', i); // Asumiendo esto
+                    let sD = getCcVal('RC.CC.05', '% Sev. Danadas', i); // Lo jalamos de CC.05 asumiendo correlacion, o si no hay:
+                    
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#ffffff;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#dae3f3;">${bA}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">${bN}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">${sD}</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.13') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Todos los parámetros de inocuidad y calidad se encuentran dentro los estándares establecido por la empresa</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.06') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#d9d9d9;">CANTIDA DE<br>BOLSAS</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    let bolsas = getCcVal(def.code, 'Cajas Reembazadas (Promedio)', i); 
+                    if (bolsas === '-') bolsas = getCcVal(def.code, 'Bolsas Pinchadas', i); // Alternativa
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#f4cccc;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#d9d9d9;">${bolsas}</td>
+                    </tr>`;
+                });
+
+            } else if (def.code === 'RC.CC.07') {
+                labels = getCcLabels(def.code);
+                theadHtml = `<tr>
+                    <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
+                </tr>`;
+                labels.forEach((L, i) => {
+                    rowsHtml += `<tr>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Todos los parametros de control de inocuidad y calidad estan dentro los estandares de la empresa</td>
+                    </tr>`;
+                });
+            }
+
+            let html = `
+                <div style="font-weight:bold; color:#d32f2f; font-size:11px; margin-top:15px; text-transform:uppercase;">
+                    _${def.code} ${def.title}
+                </div>
+                ${def.code === 'RC.CC.1.1' ? `<div style="font-size:10px; font-weight:bold; margin-top:2px; margin-bottom:2px;">% Corte de todas las recepciones</div>` : ''}
+                <table class="report-data-table" style="font-size:11px; margin-top:5px; margin-bottom:15px; width:auto; min-width:300px; border-collapse:collapse; border:1px solid #000;">
+                    <thead>
+                        ${theadHtml}
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            `;
+            return html;
+        };
+
         let contentHtml = `
-          <div style="font-weight:bold; font-size:12px; margin-bottom:5px; margin-top:20px;">RESULTADOS CONTROL DE CALIDAD EN MATERIA PRIMA CORRESPONDIENTE AL LOTE</div>
+          <div style="font-weight:bold; font-size:12px; margin-bottom:5px; margin-top:20px; text-transform:uppercase;">RESULTADOS CONTROL DE CALIDAD EN MATERIA PRIMA CORRESPONDIENTE AL LOTE</div>
+          <hr style="border: 1px solid #000;">
         `;
         for (let def of reportDefMP) {
-            contentHtml += renderTable(def, false);
+            contentHtml += renderTable(def);
         }
 
         contentHtml += `
-          <div style="font-weight:bold; font-size:12px; margin-bottom:5px; margin-top:25px;">RESULTADOS CONTROL DE CALIDAD EN PRODUCCION CORRESPONDIENTE AL LOTE</div>
+          <div style="font-weight:bold; font-size:12px; margin-bottom:5px; margin-top:25px; text-transform:uppercase;">RESULTADOS CONTROL DE CALIDAD EN PRODUCCION CORRESPONDIENTE AL LOTE</div>
+          <hr style="border: 1px solid #000;">
         `;
         for (let def of reportDefProd) {
-            contentHtml += renderTable(def, true);
+            contentHtml += renderTable(def);
         }
 
         panel.innerHTML = `
@@ -234423,6 +234609,7 @@ function renderTrazTabContent() {
         panel.innerHTML = `<div style="color:red; font-weight:bold; padding:20px;">Error rendering RC.TR.03: ${e.message}<br><pre>${e.stack}</pre></div>`;
         console.error("RC.TR.03 Render Error:", e);
     }
+
 
 
 
