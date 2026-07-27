@@ -233712,13 +233712,19 @@ function renderTrazTabContent() {
     // 📋 RC.TR.01 HALLAZGOS
     panel.innerHTML = kpiBar + `
       <div class="official-report-sheet">
-        <table class="report-hdr-table">
+        <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:2px solid #000;">
           <tr>
-            <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%;" class="report-hdr-title">INFORME DE HALLAZGOS DEL TEST DE TRAZABILIDAD<br><span style="font-size:11px; color:#2563eb;">SISTEMA DE GESTIÓN DE INOCUIDAD ALIMENTARIA (PR.TR.01)</span></td>
-            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.01<br><strong>Revisión:</strong> 01<br><strong>Vigencia:</strong> 15-05-2024</td>
+            <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
+            <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">INFORME DE HALLAZGOS DEL TEST DE TRAZABILIDAD<br><span style="font-size:11px; color:#2563eb;">SISTEMA DE GESTIÓN DE INOCUIDAD ALIMENTARIA (PR.TR.01)</span></td>
+            <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.01<br><strong>Vigencia:</strong> 15-05-2024</td>
           </tr>
         </table>
+        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
+            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
+            <div style="flex:1; text-align:center;">Tipo: <span style="color:#2563eb; font-weight:700;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</span></div>
+            <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
+            <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION[currentTrazLote]?.loteTrazabilidad || 'CONV. 01'}</span></div>
+        </div>
         <table class="report-data-table">
           <tr><th>Fecha del Test:</th> <td>${t1.fecha || '02/02/2026'}</td> <th>Horario Test:</th> <td>${t1.hora_inicio || '14:54 PM'} - ${t1.hora_fin || '17:48 PM'}</td> <th>Duración:</th> <td style="font-weight:bold; color:#16a34a;">${t1.duracion || '1h 54m'} (${t1.cumplimiento_tiempo || 'CONFORME < 4h'})</td></tr>
           <tr><th>Lote Proveedor:</th> <td style="font-weight:bold; color:#1d4ed8;">${currentTrazLote}</td> <th>Lote Trazabilidad:</th> <td>${t1.lote_trazabilidad || 'CONV. 01'}</td> <th>Producto:</th> <td>${t1.producto || 'Almendra Beneficiada Exportación'}</td></tr>
@@ -233937,7 +233943,7 @@ function renderTrazTabContent() {
     // ── RC.PD.06 (datos del 07): Fecha col B + Total col G ───────────────────
     const pd06from07 = getTabData('RC.PD.06', currentTrazLote);
     let html06 = sectionHdr('RC.PD.06','Salida de Cilindros — Ingreso a Depósito MPS','sec-blue');
-    html06 += `<small style="color:var(--ink-400);font-size:10px;display:block;margin:-4px 0 6px;">(Datos jalados desde RC.PD.07)</small>`;
+    html06 += `<small style="color:var(--ink-400);font-size:10px;display:block;margin:-4px 0 6px;"></small>`;
     if (pd06from07 && pd06from07.tabla_rows && pd06from07.tabla_rows.length) {
       const rows06 = pd06from07.tabla_rows.map(r => [r.fecha, r.total_kg_despacho]);
       const tot06 = pd06from07.tabla_total ? [pd06from07.tabla_total.fecha, pd06from07.tabla_total.total_kg_despacho] : null;
@@ -234192,13 +234198,19 @@ function renderTrazTabContent() {
 
     panel.innerHTML = `
       <div class="official-report-sheet">
-        <table class="report-hdr-table">
+        <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:2px solid #000;">
           <tr>
-            <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE PRODUCCIÓN<br><span style="font-size:11px; color:#2563eb;">CONSOLIDADO RC.PD.02 AL RC.PD.13</span></td>
-            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Revisión:</strong> 01<br><strong>Vigencia:</strong> 15-05-2024</td>
+            <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
+            <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE PRODUCCIÓN</td>
+            <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.02<br><strong>Vigencia:</strong> 15-05-2024</td>
           </tr>
         </table>
+        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
+            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
+            <div style="flex:1; text-align:center;">Tipo: <span style="color:#2563eb; font-weight:700;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</span></div>
+            <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
+            <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION[currentTrazLote]?.loteTrazabilidad || 'CONV. 01'}</span></div>
+        </div>
         
         <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
             <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
@@ -234591,13 +234603,19 @@ function renderTrazTabContent() {
 
         panel.innerHTML = `
           <div class="official-report-sheet" style="padding-bottom: 20px; font-family: Arial, sans-serif; color: #000;">
-            <table class="report-hdr-table" style="border-collapse:collapse; width:100%; margin-bottom:15px; border:2px solid #000;">
-              <tr>
-                <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-                <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">INFORME CONTROL DE CALIDAD</td>
-                <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.03<br><strong>Vigencia:</strong> 15-05-2024</td>
-              </tr>
-            </table>
+            <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:2px solid #000;">
+          <tr>
+            <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
+            <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME CONTROL DE CALIDAD</td>
+            <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.03<br><strong>Vigencia:</strong> 15-05-2024</td>
+          </tr>
+        </table>
+        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
+            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
+            <div style="flex:1; text-align:center;">Tipo: <span style="color:#2563eb; font-weight:700;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</span></div>
+            <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
+            <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION[currentTrazLote]?.loteTrazabilidad || 'CONV. 01'}</span></div>
+        </div>
             
             <div style="border:1px solid #000; padding:8px; font-size:11px; margin-bottom:15px; display:flex; flex-wrap:wrap; gap:15px; background-color:#fff;">
               <div style="flex:1;"><strong>Producto:</strong> Almendra</div>
@@ -234633,13 +234651,19 @@ function renderTrazTabContent() {
     // 📦 RC.TR.04 ALMACENES
     panel.innerHTML = kpiBar + `
       <div class="official-report-sheet">
-        <table class="report-hdr-table">
+        <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:2px solid #000;">
           <tr>
-            <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD - INFORME DE ALMACENES<br><span style="font-size:11px; color:#2563eb;">BALANCE DE MASA, SALDOS Y MATERIALES DE EMBALAJE</span></td>
-            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.04<br><strong>Lote Activo:</strong> ${currentTrazLote}<br><strong>Vigencia:</strong> 15-05-2024</td>
+            <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
+            <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE ALMACENES<br><span style="font-size:11px; color:#2563eb;">BALANCE DE MASA, SALDOS Y MATERIALES DE EMBALAJE</span></td>
+            <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.04<br><strong>Vigencia:</strong> 15-05-2024</td>
           </tr>
         </table>
+        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
+            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
+            <div style="flex:1; text-align:center;">Tipo: <span style="color:#2563eb; font-weight:700;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</span></div>
+            <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
+            <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION[currentTrazLote]?.loteTrazabilidad || 'CONV. 01'}</span></div>
+        </div>
         <div class="report-section-hdr sec-green"><span>1. SALDOS DE CAJAS Y UBICACIÓN FÍSICA DEL LOTE (${currentTrazLote})</span></div>
         <table class="report-data-table">
           <thead><tr><th>UBICACIÓN FÍSICA DEL LOTE</th><th style="text-align:right;">SALDOS EN CAJAS</th><th style="text-align:right;">KILOS NETOS (kg)</th><th style="text-align:center;">ESTADO DE EMBARQUE</th></tr></thead>
@@ -234662,13 +234686,19 @@ function renderTrazTabContent() {
     // 🚢 RC.TR.05 COMERCIALIZACIÓN
     panel.innerHTML = kpiBar + `
       <div class="official-report-sheet">
-        <table class="report-hdr-table">
+        <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:2px solid #000;">
           <tr>
-            <td style="width:25%;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD - INFORME DE COMERCIALIZACIÓN<br><span style="font-size:11px; color:#2563eb;">INSPECCIÓN DE CONTENEDOR PREVIA ACEPTACIÓN Y VENTA (RC.CC.10)</span></td>
-            <td style="width:25%;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.05<br><strong>Lote Activo:</strong> ${currentTrazLote}<br><strong>Vigencia:</strong> 15-05-2024</td>
+            <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
+            <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE COMERCIALIZACIÓN<br><span style="font-size:11px; color:#2563eb;">INSPECCIÓN DE CONTENEDOR PREVIA ACEPTACIÓN Y VENTA (RC.CC.10)</span></td>
+            <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.05<br><strong>Vigencia:</strong> 15-05-2024</td>
           </tr>
         </table>
+        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
+            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
+            <div style="flex:1; text-align:center;">Tipo: <span style="color:#2563eb; font-weight:700;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</span></div>
+            <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
+            <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION[currentTrazLote]?.loteTrazabilidad || 'CONV. 01'}</span></div>
+        </div>
         <div class="report-section-hdr sec-blue"><span>1. INSPECCIÓN DE CONTENEDOR PREVIA ACEPTACIÓN Y EMBARQUE (RC.CC.10)</span></div>
         <table class="report-data-table">
           <tr><th style="width:20%;">_ Inspección N°:</th> <td>Inspección N° 01 (31/01/2026)</td><th style="width:20%;">_ RC.CC.10 Estado:</th> <td style="color:#15803d; font-weight:bold;">PREVIA ACEPTACIÓN CONFORME</td></tr>

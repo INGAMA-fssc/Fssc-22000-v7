@@ -200,6 +200,8 @@ def make_series_payload(values, labels, mode='last'):
     clean_values = [round_half_up(value, 2) for _, value in cleaned]
     if mode == 'mean':
         valor = round_half_up(sum(clean_values) / len(clean_values), 2)
+    elif mode == 'sum':
+        valor = round_half_up(sum(clean_values), 2)
     else:
         valor = clean_values[-1]
     return {
@@ -243,12 +245,21 @@ def find_latest_date_in_rows(rows):
 
 def parse_rc_cc_13(rows):
     data_rows = [row for row in rows[1:] if len(row) > 26 and row[0].strip().isdigit()]
-    tara = [to_float(row[24]) for row in data_rows if to_float(row[24]) is not None]
-    neto = [to_float(row[23]) for row in data_rows if to_float(row[23]) is not None]
+    tara = []
+    neto = []
+    labels = []
+    for row in data_rows:
+        t_val = to_float(row[24])
+        n_val = to_float(row[23])
+        if t_val is not None and n_val is not None:
+            tara.append(t_val)
+            neto.append(n_val)
+            labels.append(str(row[0] or '').strip() or f"M{len(tara)}")
+            
     cumple = all((row[26] or '').strip().upper() == 'SI' for row in data_rows if len(row) > 26)
     return {
-        'Tara Promedio (kg)': round_half_up(sum(tara) / len(tara), 2) if tara else None,
-        'Peso Neto (kg)': round_half_up(sum(neto) / len(neto), 2) if neto else None,
+        'Tara Promedio (kg)': make_series_payload(tara, labels, 'mean'),
+        'Peso Neto (kg)': make_series_payload(neto, labels, 'mean'),
         'Cumple': 'SI' if cumple else 'NO',
     }
 
@@ -303,7 +314,9 @@ def parse_rc_cc_02(rows):
                 elif label_k in {'CHIA'}:
                     l2['CHIAS'].append(val13)
                     
+    todas_primeras = l1_caida['PRIMERA'] + l1_mesa['PRIMERA'] + l2['PRIMERA']
     res = {
+        '% Primera Promedio Lonas': mean(todas_primeras),
         '% Primera Lona 1 Caida': mean(l1_caida['PRIMERA']),
         '% Pedazos Lona 1 Caida': mean(l1_caida['PEDAZOS']),
         '% Chias Lona 1 Caida': mean(l1_caida['CHIAS']),
@@ -441,6 +454,7 @@ def parse_rc_cc_05(rows):
     ausente = True
     muestras_detalle = []
     
+    labels = []
     for row in data_rows:
         # pad row to len 25
         c = [cell if cell is not None else '' for cell in row]
@@ -486,6 +500,7 @@ def parse_rc_cc_05(rows):
             
         estado = "RECH" if c[23].strip().upper() == 'X' else "APROB"
         observaciones = c[24].strip()
+        labels.append(f"{fecha} {hora}".strip() or f"M{len(labels)+1}")
         
         muestras_detalle.append({
             'num': num,
@@ -509,13 +524,13 @@ def parse_rc_cc_05(rows):
         })
         
     return {
-        '% Danadas': round_half_up(sum(danadas) / len(danadas), 2) if danadas else None,
-        '% Sev. Danadas': round_half_up(sum(severas) / len(severas), 2) if severas else None,
-        '% Chipped': round_half_up(sum(chipped) / len(chipped), 2) if chipped else None,
-        '% Pedazos': round_half_up(sum(pedazos) / len(pedazos), 2) if pedazos else None,
-        '% Chias PT': round_half_up(sum(chias) / len(chias), 2) if chias else None,
-        '% Podrida PT': round_half_up(sum(podrida) / len(podrida), 2) if podrida else None,
-        '% Cascarilla PT': round_half_up(sum(cascarilla) / len(cascarilla), 2) if cascarilla else None,
+        '% Danadas': make_series_payload(danadas, labels[:len(danadas)], 'mean'),
+        '% Sev. Danadas': make_series_payload(severas, labels[:len(severas)], 'mean'),
+        '% Chipped': make_series_payload(chipped, labels[:len(chipped)], 'mean'),
+        '% Pedazos': make_series_payload(pedazos, labels[:len(pedazos)], 'mean'),
+        '% Chias PT': make_series_payload(chias, labels[:len(chias)], 'mean'),
+        '% Podrida PT': make_series_payload(podrida, labels[:len(podrida)], 'mean'),
+        '% Cascarilla PT': make_series_payload(cascarilla, labels[:len(cascarilla)], 'mean'),
         'Cajas Producidas': sum(c_prod) if c_prod else 0,
         'Cajas Muestreadas': sum(c_muest) if c_muest else 0,
         'Mat. Extranos': 'AUSENTE' if ausente else 'OBSERVAR',
@@ -726,10 +741,17 @@ def parse_rc_cc_07(rows):
     primera_total = 0
     segunda_total = 0
     latest = find_latest_date_in_rows(rows)
+    hist_ok = []
+    labels_ok = []
+    
     for row in rows[1:]:
         if len(row) < 6 or not row[0].strip().isdigit():
             continue
         samples += 1
+        
+        fecha = str(row[1] or '').strip()
+        if not fecha: fecha = f"M{samples}"
+        
         fe_fail = _is_fail_cell(row[3])
         no_fe_fail = _is_fail_cell(row[4])
         inox_fail = _is_fail_cell(row[5])
@@ -741,6 +763,8 @@ def parse_rc_cc_07(rows):
             inox_ok = False
         if not fe_fail and not no_fe_fail and not inox_fail:
             count_all_ok += 1
+            hist_ok.append(1)
+            labels_ok.append(fecha)
         # Cajas almendra de primera (MEDIUM col6, MIDGET col8, TINY col10)
         for idx in [6, 8, 10]:
             v = to_float(row[idx]) if len(row) > idx else None
@@ -763,7 +787,7 @@ def parse_rc_cc_07(rows):
         'Ferroso Fe 3mm': 'ATRAPA ok' if fe_ok else 'REVISAR',
         'No Ferroso 3.5mm': 'ATRAPA ok' if no_fe_ok else 'REVISAR',
         'Acero Inox 4mm': 'ATRAPA ok' if inox_ok else 'REVISAR',
-        'Pasajes Verificados': count_all_ok,
+        'Pasajes Verificados': make_series_payload(hist_ok, labels_ok, 'sum'),
         'Ultima Fecha Registro': latest['display'] if latest else 'SIN FECHA',
     }
     if primera_total > 0:
@@ -784,6 +808,9 @@ def parse_rc_cc_08(rows):
     perno_pre_ok = False
     clavo_pre_ok = False
     clip_pre_ok = False
+    
+    hist_pre_ok = []
+    labels_pre_ok = []
     
     latest = find_latest_date_in_rows(rows)
     for row in rows[1:]:
@@ -806,6 +833,9 @@ def parse_rc_cc_08(rows):
             si_ok = all(not _is_fail_cell(row[idx]) for idx in [8, 10, 12, 14] if len(row) > idx)
             if si_ok:
                 pre_pases_ok += 1
+                fecha = str(row[0] or '').strip() or f"M{pre_pases_ok}"
+                hist_pre_ok.append(1)
+                labels_pre_ok.append(fecha)
                 
         # 2. Operational / Post-process check: Verificacion o revision post-proceso
         elif 'POST' in periodo or 'REVISION' in periodo or 'POST-PROCESO' in periodo or 'VERIFICACION O REVISION' in periodo:
@@ -827,7 +857,7 @@ def parse_rc_cc_08(rows):
         'Alambre Patron Pre': 'ATRAPADO' if alambre_pre_ok else 'NO ATRAPADO',
         'Perno Patron Pre': 'ATRAPADO' if perno_pre_ok else 'NO ATRAPADO',
         'Clavo Patron Pre': 'ATRAPADO' if (clavo_pre_ok or clip_pre_ok) else 'NO ATRAPADO',
-        'Pase Patrones Pre OK': pre_pases_ok,
+        'Pase Patrones Pre OK': make_series_payload(hist_pre_ok, labels_pre_ok, 'sum'),
         'Ultima Fecha Registro': latest['display'] if latest else 'SIN FECHA',
     }
 
@@ -857,11 +887,25 @@ def parse_rc_cc_09(rows):
         label_raw_lc = str(label_raw or '').lower()
         
         value_cell = row[4 + offset] if len(row) > (4 + offset) else ''
-        value_num = to_float(value_cell)
+        value_num = None
+        if 'RESULT' in str(value_cell).upper():
+            parts = str(value_cell).upper().split('RESULT')
+            if len(parts) > 1:
+                num_match = __import__('re').search(r'<\s*([0-9.,]+)|([0-9.,]+)', parts[1])
+                if num_match:
+                    val_str = num_match.group(1) or num_match.group(2)
+                    val_str = val_str.strip().replace(',', '.')
+                    try:
+                        value_num = float(val_str)
+                    except ValueError:
+                        pass
+        if value_num is None:
+            value_num = to_float(value_cell)
+            
         value_txt = normalize_text(value_cell)
         
         # Toxicological/chemical match
-        if 'AFLATOXIN' in label and '(B1)' in label_raw_lc:
+        if 'AFLATOXIN' in label and '(b1)' in label_raw_lc:
             map_values['aflatoxina b1'] = value_num
         elif 'TOTAL AFLATOXINS' in label:
             map_values['total aflatoxinas'] = value_num
@@ -964,7 +1008,7 @@ def parse_rc_cc_14(rows):
 
     return {
         '% Humedad Recepcion': make_series_payload(humedad_entrada, labels_entrada, 'mean'),
-        '% Humedad Salida Proceso': make_series_payload(humedad_salida, labels_salida, 'last'),
+        '% Humedad Salida Proceso': make_series_payload(humedad_salida[-1:], labels_salida[-1:], 'last') if humedad_salida else {'valor': None},
         'Ultima Salida a Proceso': ultima_fecha_salida or 'SIN FECHA',
     }
 
@@ -975,6 +1019,11 @@ def parse_rc_cc_17(rows):
     corte = []
     labels = []
     res_rows = []
+    fechas_orden = []
+    man_dist_grp = __import__('collections').defaultdict(list)
+    man_auto_grp = __import__('collections').defaultdict(list)
+    corte_grp = __import__('collections').defaultdict(list)
+    
     for row in rows[1:]:
         if len(row) < 11:
             continue
@@ -1004,15 +1053,25 @@ def parse_rc_cc_17(rows):
         dist = to_float(row[7])
         auto = to_float(row[8])
         cor = to_float(row[6])
-        label = ' '.join(part for part in [str(row[0] or '').strip(), f"P{str(row[1] or '').strip()}" if str(row[1] or '').strip() else ''] if part)
+        
+        if fecha and fecha not in fechas_orden:
+            fechas_orden.append(fecha)
+            
         if dist is not None:
-            man_dist.append(dist)
-            if len(labels) < len(man_dist):
-                labels.append(label or f'M{len(man_dist)}')
+            man_dist_grp[fecha].append(dist)
         if auto is not None:
-            man_auto.append(auto)
+            man_auto_grp[fecha].append(auto)
         if cor is not None:
-            corte.append(cor)
+            corte_grp[fecha].append(cor)
+
+    for f in fechas_orden:
+        if man_dist_grp[f]:
+            man_dist.append(mean(man_dist_grp[f]))
+            labels.append(f)
+        if man_auto_grp[f]:
+            man_auto.append(mean(man_auto_grp[f]))
+        if corte_grp[f]:
+            corte.append(mean(corte_grp[f]))
             
     return {
         'Manometro Distribuidor': make_series_payload(man_dist, labels[:len(man_dist)], 'mean'),
@@ -1315,6 +1374,7 @@ def summarize_code(code):
                 merged[key] = {
                     'valor': round_half_up(sum(numeric) / len(numeric), 2),
                     'hist': [round_half_up(value, 2) for value in numeric],
+                    'labels': [item.get('__tab_name__', f'Planilla {i+1}') for i, item in enumerate(values) if isinstance(item.get(key), (int, float))]
                 }
             else:
                 non_null = [item.get(key) for item in values if item.get(key) is not None]
