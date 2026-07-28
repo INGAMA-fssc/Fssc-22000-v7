@@ -233733,7 +233733,14 @@ function renderTrazTabContent() {
       <div class="official-report-sheet" style="font-family:'Times New Roman', Times, serif; font-size:12px; color:#000;">
         <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:1px solid #000; text-align:center; margin-bottom:0;">
           <tr>
-            <td rowspan="2" style="width:25%; border:1px solid #000; padding:4px;">BENEFICIADORA<br><strong style="font-size:24px; color:#1d4ed8; line-height:1;">G</strong><br>INGAMA</td>
+            <td rowspan="2" style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
+                    <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#c55a11;">BENEFICIADORA</div>
+                    <div style="position:relative; display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px;">
+                        <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span>
+                        <span style="position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:32px; color:#dc2626; z-index:2;">I</span>
+                    </div>
+                    <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#475569;">INGAMA</div>
+                </td>
             <td rowspan="2" style="width:50%; border:1px solid #000; padding:8px; font-weight:bold; font-size:14px;">REGISTRO<br><br>TEST de TRAZABILIDAD-INFORME HALLAZGOS</td>
             <td style="width:25%; border:1px solid #000; padding:4px; font-size:11px;">RC.TR.01<br>No. Revisión: 01</td>
           </tr>
@@ -234318,7 +234325,14 @@ function renderTrazTabContent() {
       <div class="official-report-sheet" style="font-family:'Times New Roman', Times, serif; font-size:12px; color:#000;">
         <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:1px solid #000; text-align:center; margin-bottom:0;">
           <tr>
-            <td rowspan="2" style="width:25%; border:1px solid #000; padding:4px;">BENEFICIADORA<br><strong style="font-size:24px; color:#1d4ed8; line-height:1;">G</strong><br>INGAMA</td>
+            <td rowspan="2" style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
+                    <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#c55a11;">BENEFICIADORA</div>
+                    <div style="position:relative; display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px;">
+                        <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span>
+                        <span style="position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:32px; color:#dc2626; z-index:2;">I</span>
+                    </div>
+                    <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#475569;">INGAMA</div>
+                </td>
             <td rowspan="2" style="width:50%; border:1px solid #000; padding:8px; font-weight:bold; font-size:14px;">REGISTRO<br><br>TEST de TRAZABILIDAD-INFORME PRODUCCION</td>
             <td style="width:25%; border:1px solid #000; padding:4px; font-size:11px;">RC.TR.02<br>No. Revisión: 01</td>
           </tr>
@@ -234477,13 +234491,20 @@ function renderTrazTabContent() {
                 return val;
             };
 
-            // Helper to get unique dates from PD05 for PD03 and PD05
-            const getUniquePdDates = () => {
+            // Helper to get unique dates
+            const getUniquePd03Dates = () => {
                 let pd03Data = prodDataGlobal['RC.PD.03']?.byTab?.[currentTrazLote];
                 let labels = [];
                 if (pd03Data && pd03Data.tabla_rows && pd03Data.tabla_rows.length > 0) {
                     labels = pd03Data.tabla_rows.map(r => r.fecha);
                 }
+                let unq = [...new Set(labels)];
+                return unq.filter(d => d && !d.startsWith('M'));
+            };
+            const getUniquePd05Dates = () => {
+                let pdData = prodDataGlobal['RC.PD.05']?.byTab?.[currentTrazLote];
+                let labels = pdData?.metrics?.['% Humedad Entrada']?.labels || [];
+                if (labels.length === 0) labels = pdData?.metrics?.['Total Kilos Secado']?.labels || [];
                 let unq = [...new Set(labels)];
                 return unq.filter(d => d && !d.startsWith('M'));
             };
@@ -234532,7 +234553,7 @@ function renderTrazTabContent() {
                 }
 
             } else if (def.code === 'RC.PD.03') {
-                labels = getUniquePdDates();
+                labels = getUniquePd03Dates();
                 if (labels.length === 0) labels = ['-'];
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
@@ -234546,7 +234567,7 @@ function renderTrazTabContent() {
                 });
 
             } else if (def.code === 'RC.PD.05') {
-                labels = getUniquePdDates();
+                labels = getUniquePd05Dates();
                 if (labels.length === 0) labels = ['-'];
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
