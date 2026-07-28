@@ -234372,6 +234372,9 @@ function renderTrazTabContent() {
         const prodDataGlobal = (window.PRODUCCION_AGGREGATES_GENERATED) || {};
         
         let provLoteText = currentTrazLote;
+        const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
+        const loteTipoRaw = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
+        const loteTipo = (typeof loteTipoRaw === 'string' && (loteTipoRaw.includes('MED') || loteTipoRaw.includes('MID'))) ? loteTipoRaw : '200 MED - 600 MID';
         let trazLoteText = "";
         if (window.LOT_MAP) {
             let foundK = Object.keys(window.LOT_MAP).find(k => window.LOT_MAP[k] === currentTrazLote);
@@ -234739,31 +234742,56 @@ function renderTrazTabContent() {
         }
 
         panel.innerHTML = `
-          <div class="official-report-sheet" style="padding-bottom: 20px; font-family: Arial, sans-serif; color: #000;">
-            <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:2px solid #000;">
-          <tr>
-            <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME CONTROL DE CALIDAD</td>
-            <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.03<br><strong>Vigencia:</strong> 15-05-2024</td>
-          </tr>
-        </table>
-        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
-            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
-            <div style="flex:1; text-align:center;">Tipo: <span style="color:#2563eb; font-weight:700;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</span></div>
-            <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
-            <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${loteTraz}</span></div>
-        </div>
-            
-            <div style="border:1px solid #000; padding:8px; font-size:11px; margin-bottom:15px; display:flex; flex-wrap:wrap; gap:15px; background-color:#fff;">
-              <div style="flex:1;"><strong>Producto:</strong> Almendra</div>
-              <div style="flex:1;"><strong>Tipo:</strong> 200 MED - 600 MID</div>
-              <div style="flex:1;"><strong>Lote Proveedor:</strong> ${provLoteText}</div>
-              <div style="flex:1;"><strong>Lote Trazabilidad:</strong> ${trazLoteText}</div>
-            </div>
+          <div class="official-report-sheet" style="font-family:'Times New Roman', Times, serif; font-size:12px; color:#000;">
+            <table style="border-collapse:collapse; width:100%; border:2px solid #000; margin-bottom:5px;">
+              <tr>
+                <td style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
+                    <div style="font-size:11px; font-weight:bold;">BENEFICIADORA</div>
+                    <img src="img/ingama-logo.png" onerror="this.style.display='none'" style="max-height:45px; display:block; margin:2px auto;" />
+                    <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#1d4ed8;">INGAMA</div>
+                </td>
+                <td style="width:50%; border:1px solid #000; text-align:center; padding:4px;">
+                    <div style="font-size:12px; margin-bottom:8px;">REGISTRO</div>
+                    <div style="font-size:13px;">TEST de TRAZABILIDAD-INFORME CALIDAD</div>
+                </td>
+                <td style="width:25%; border:1px solid #000; text-align:center; padding:0;">
+                    <div style="border-bottom:1px solid #000; padding:4px;">RC.TR.03</div>
+                    <div style="border-bottom:1px solid #000; padding:4px;">No. Revisión: 01</div>
+                    <div style="padding:4px;">Vigente A Partir de 15-05-2024</div>
+                </td>
+              </tr>
+            </table>
 
-            <div style="font-weight:bold; font-size:12px; margin-bottom:5px;">RESULTADOS CONTRAMUESTRA</div>
-            <div style="padding:8px; border:1px solid #000; font-size:11px; margin-bottom:20px; text-transform:uppercase;">
-              SE REALIZÓ EL ANÁLISIS DE CALIDAD DE LA CONTRAMUESTRA, LOS RESULTADOS INDICAN QUE EL LOTE ANALIZADO CUMPLE CON LOS ESTÁNDARES FÍSICOS Y ORGANOLÉPTICOS ESTABLECIDOS POR LA EMPRESA.
+            <table style="width:100%; border-collapse:collapse; border:2px solid #000; margin-bottom:5px; font-weight:bold; font-size:12px;">
+              <tr>
+                <td style="border:1px solid #000; padding:4px; width:70%;">Responsable de Control: __________________________________________________</td>
+                <td style="border:1px solid #000; padding:4px; width:30%;">Firma: ___________________________</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #000; padding:4px;">Responsable de Seguimiento: ______________________________________________</td>
+                <td style="border:1px solid #000; padding:4px;">Firma: ___________________________</td>
+              </tr>
+            </table>
+
+            <table style="width:100%; border-collapse:collapse; border:2px solid #000; margin-bottom:5px; font-weight:bold; font-size:11px;">
+              <tr>
+                <td colspan="8" style="border:1px solid #000; padding:4px; text-align:center;">INFORME CONTROL DE CALIDAD</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #000; padding:4px; width:10%;">Producto:</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">Almendra</td>
+                <td style="border:1px solid #000; padding:4px; width:5%;">Tipo:</td>
+                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${loteTipo}</td>
+                <td style="border:1px solid #000; padding:4px; width:15%;">Lote Proveedor:</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${provLoteText}</td>
+                <td style="border:1px solid #000; padding:4px; width:15%; white-space:nowrap;">Lote Trazabilidad:</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center; white-space:nowrap;">${trazLoteText}</td>
+              </tr>
+            </table>
+
+            <div style="font-weight:bold; font-size:12px; margin-bottom:2px; text-transform:uppercase;">RESULTADOS CONTRAMUESTRA</div>
+            <div style="padding:4px; border:2px solid #000; font-size:11px; margin-bottom:10px; text-transform:uppercase;">
+              SE REALIZO EL ANÁLISIS DE CALIDAD DE LA CONTRAMUESTRA, LOS RESULTADOS INDICAN QUE EL LOTE ANALIZADO CUMPLE CON LOS ESTÁNDARES FÍSICOS Y ORGANOLÉPTICOS ESTABLECIDOS POR LA EMPRESA.
             </div>
             
             ${contentHtml}
