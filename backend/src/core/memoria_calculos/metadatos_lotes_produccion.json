@@ -197,6 +197,16 @@
     "cajas_recepcion": 2573,
     "cp_min": "52",
     "cp_max": "58",
+    "exportado": "400 MED -  MID 400"
+  },
+  "DA 06-CV": {
+    "lote_proveedor": "DA 06-CV",
+    "lote_trazabilidad": "CONV.13",
+    "recepcion_mp": 60794.0,
+    "recepciones_count": 9,
+    "cajas_recepcion": 2511,
+    "cp_min": "000160",
+    "cp_max": "000168",
     "exportado": null
   }
 }

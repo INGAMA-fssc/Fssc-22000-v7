@@ -263,80 +263,98 @@ def parse_rc_cc_13(rows):
         'Cumple': 'SI' if cumple else 'NO',
     }
 
-
 def parse_rc_cc_02(rows):
-    l1_caida = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
-    l1_mesa = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
-    l2 = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
+    # Dictionaries to hold a list of percentages for each defect
+    l1_caida_pct = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
+    l1_mesa_pct = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
+    l2_pct = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
     
     for row in rows:
-        # 1. Tolva / Caída de lona 1
+        # Check Banadera / Caida Lona 1 at indices 1 and 3
         if len(row) > 3:
-            label_caida = normalize_text(row[1])
-            val3 = to_float(row[3])
-            if val3 is not None:
-                if label_caida in l1_caida:
-                    l1_caida[label_caida].append(val3)
-                elif label_caida in {'CHIA'}:
-                    l1_caida['CHIAS'].append(val3)
-                    
-        # 2. Lona 1 Mesa
+            lbl = normalize_text(row[1])
+            val_pct = to_float(row[3])
+            if val_pct is not None:
+                if lbl in l1_caida_pct: l1_caida_pct[lbl].append(val_pct)
+                elif lbl in {'CHIA'}: l1_caida_pct['CHIAS'].append(val_pct)
+                
+        # Check Mesa Lona 1 at indices 6 and 8
         if len(row) > 8:
-            raw_label_g = row[6] if len(row) > 6 else ""
-            label_g = normalize_text(raw_label_g)
-            if not label_g or label_g not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
-                label_g = normalize_text(row[1])
+            lbl = normalize_text(row[6]) if len(row) > 6 else ""
+            if not lbl or lbl not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+                lbl = normalize_text(row[1])
+            val_pct = to_float(row[8])
+            if val_pct is not None:
+                if lbl in l1_mesa_pct: l1_mesa_pct[lbl].append(val_pct)
+                elif lbl in {'CHIA'}: l1_mesa_pct['CHIAS'].append(val_pct)
                 
-            val8 = to_float(row[8])
-            if val8 is None and label_g in {'PODRIDA'}:
-                val8 = to_float(row[7]) if len(row) > 7 else None
-                
-            if val8 is not None:
-                if label_g in l1_mesa:
-                    l1_mesa[label_g].append(val8)
-                elif label_g in {'CHIA'}:
-                    l1_mesa['CHIAS'].append(val8)
-                    
-        # 3. Lona 2
+        # Check Caida Lona 2 at indices 10/11 and 13
         if len(row) > 13:
-            raw_label_k = row[10] if len(row) > 10 else ""
-            label_k = normalize_text(raw_label_k)
-            if not label_k or label_k not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
-                label_k = normalize_text(row[1])
+            lbl = normalize_text(row[10]) if len(row) > 10 else ""
+            if not lbl or lbl not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+                lbl = normalize_text(row[1])
+            val_pct = to_float(row[13])
+            if val_pct is not None:
+                if lbl in l2_pct: l2_pct[lbl].append(val_pct)
+                elif lbl in {'CHIA'}: l2_pct['CHIAS'].append(val_pct)
                 
-            val13 = to_float(row[13])
-            if val13 is None and label_k in {'PODRIDA'}:
-                val13 = to_float(row[12]) if len(row) > 12 else None
-                
-            if val13 is not None:
-                if label_k in l2:
-                    l2[label_k].append(val13)
-                elif label_k in {'CHIA'}:
-                    l2['CHIAS'].append(val13)
-                    
-    todas_primeras = l1_caida['PRIMERA'] + l1_mesa['PRIMERA'] + l2['PRIMERA']
+    def calc_mean(pct_list):
+        if not pct_list: return 0.0
+        return round(sum(pct_list) / len(pct_list), 2)
+        
     res = {
-        '% Primera Promedio Lonas': mean(todas_primeras),
-        '% Primera Lona 1 Caida': mean(l1_caida['PRIMERA']),
-        '% Pedazos Lona 1 Caida': mean(l1_caida['PEDAZOS']),
-        '% Chias Lona 1 Caida': mean(l1_caida['CHIAS']),
-        '% Podrida Lona 1 Caida': mean(l1_caida['PODRIDA']),
+        '% Primera Lona 1 Caida': calc_mean(l1_caida_pct['PRIMERA']),
+        '% Pedazos Lona 1 Caida': calc_mean(l1_caida_pct['PEDAZOS']),
+        '% Chias Lona 1 Caida': calc_mean(l1_caida_pct['CHIAS']),
+        '% Podrida Lona 1 Caida': calc_mean(l1_caida_pct['PODRIDA']),
         
-        '% Primera Lona 1 Mesa': mean(l1_mesa['PRIMERA']),
-        '% Pedazos Lona 1 Mesa': mean(l1_mesa['PEDAZOS']),
-        '% Chias Lona 1 Mesa': mean(l1_mesa['CHIAS']),
-        '% Podrida Lona 1 Mesa': mean(l1_mesa['PODRIDA']),
+        '% Primera Lona 1 Mesa': calc_mean(l1_mesa_pct['PRIMERA']),
+        '% Pedazos Lona 1 Mesa': calc_mean(l1_mesa_pct['PEDAZOS']),
+        '% Chias Lona 1 Mesa': calc_mean(l1_mesa_pct['CHIAS']),
+        '% Podrida Lona 1 Mesa': calc_mean(l1_mesa_pct['PODRIDA']),
         
-        '% Primera Lona 2': mean(l2['PRIMERA']),
-        '% Pedazos Lona 2': mean(l2['PEDAZOS']),
-        '% Chias Lona 2': mean(l2['CHIAS']),
-        '% Podrida Lona 2': mean(l2['PODRIDA']),
+        '% Primera Lona 2': calc_mean(l2_pct['PRIMERA']),
+        '% Pedazos Lona 2': calc_mean(l2_pct['PEDAZOS']),
+        '% Chias Lona 2': calc_mean(l2_pct['CHIAS']),
+        '% Podrida Lona 2': calc_mean(l2_pct['PODRIDA']),
     }
-    # Compatibilidad con variables previas
+    
+    # Global 'Primera' average across all samples
+    all_primera = l1_caida_pct['PRIMERA'] + l1_mesa_pct['PRIMERA'] + l2_pct['PRIMERA']
+    res['% Primera Promedio Lonas'] = calc_mean(all_primera)
+    
     res['% Primera Banadera'] = res['% Primera Lona 1 Caida']
     res['% Pedazos Lona 1'] = res['% Pedazos Lona 1 Caida']
     res['% Chias Lona 1'] = res['% Chias Lona 1 Caida']
     res['% Podrida'] = res['% Podrida Lona 1 Caida']
+    
+    # Extraer fecha
+    fecha = None
+    for row in rows:
+        for i, cell in enumerate(row):
+            if isinstance(cell, str) and 'FECHA' in cell.upper():
+                # Look in the same cell first, then in the next cells
+                m = DATE_PATTERN.search(cell)
+                if not m:
+                    for next_cell in row[i+1:]:
+                        m = DATE_PATTERN.search(str(next_cell or ''))
+                        if m:
+                            break
+                if m:
+                    parsed = parse_date_value(m.group(1), m.group(2), m.group(3))
+                    if parsed:
+                        fecha = parsed['display']
+                        break
+        if fecha:
+            break
+            
+    if fecha:
+        res['__fecha__'] = fecha
+    else:
+        latest = find_latest_date_in_rows(rows)
+        if latest:
+            res['__fecha__'] = latest['display']
+        
     return res
 
 
@@ -524,6 +542,7 @@ def parse_rc_cc_05(rows):
         })
         
     return {
+        '__fecha__': fecha if 'fecha' in locals() else '',
         '% Danadas': make_series_payload(danadas, labels[:len(danadas)], 'mean'),
         '% Sev. Danadas': make_series_payload(severas, labels[:len(severas)], 'mean'),
         '% Chipped': make_series_payload(chipped, labels[:len(chipped)], 'mean'),
@@ -777,6 +796,7 @@ def parse_rc_cc_07(rows):
                 segunda_total += v
     if samples == 0:
         return {
+        '__fecha__': fecha if 'fecha' in locals() else '',
             'Ferroso Fe 3mm': 'NO REGISTRA',
             'No Ferroso 3.5mm': 'NO REGISTRA',
             'Acero Inox 4mm': 'NO REGISTRA',
@@ -1257,6 +1277,16 @@ REFERENCE_TAB_ORDER = [
     'DA 03-CV',
 ]
 
+# Configuración de agrupación de planillas por lote para registros numéricos (RC.CC.02/04/05/07/11)
+# Define rangos explícitos para lotes que usaron múltiples planillas.
+# Desde la planilla 22 en adelante, cada planilla representa un lote completo y sigue el orden de REFERENCE_TAB_ORDER.
+RANGOS_PLANILLAS_LOTES = {
+    'RG 01-CV': (1, 8),
+    'RG 02-CV': (9, 14),
+    'BSI 01-26': (15, 21)
+}
+
+
 
 def group_name(code, tab_name, tab_index=0, rows=None):
     direct_name = canonical_tab_name(tab_name)
@@ -1285,26 +1315,20 @@ def group_name(code, tab_name, tab_index=0, rows=None):
     if number is None:
         return None
         
-    if number <= 8:         return 'RG 01-CV'
-    if number <= 14:        return 'RG 02-CV'
-    if number <= 21:        return 'BSI 01-26'
-    if number <= 28:        return 'DA 01-CV'
-    if number <= 34:        return 'BSI 01-26'
-    if number <= 40:        return 'RG 03-CV'
-    if number <= 47:        return 'RG 04-CV'
-    if number <= 55:        return 'FV 01-CV'
-    if number <= 60:        return 'DA 02-CV'
-    if number <= 65:        return 'RE 01-CV'
-    if number <= 70:        return 'BSI 02-26'
-    if number <= 76:        return 'BSI 03-26'
-    if number <= 80:        return 'BSI 04-26'
-    if number <= 86:        return 'BSI 05-26'
-    if number <= 92:        return 'RG 05-CV'
-    if number <= 99:        return 'FV 02-CV'
-    if number <= 106:       return 'DA 04-CV'
-    if number <= 109:       return 'RG 05-CV'
-    if number <= 120:       return 'DA 03-CV'
-    return 'DA 04-CV'       # Fallback por defecto para planillas nuevas
+    for lote, (inicio, fin) in RANGOS_PLANILLAS_LOTES.items():
+        if inicio <= number <= fin:
+            return lote
+            
+    # Si la planilla es >= 22, cada planilla representa un lote entero
+    # Calculamos el índice en REFERENCE_TAB_ORDER asumiendo que:
+    # Planilla 22 = DA 01-CV (Índice 3)
+    # Planilla 23 = AA 01-26 (Índice 4), etc.
+    if number >= 22:
+        idx = (number - 22) + 3
+        if 0 <= idx < len(REFERENCE_TAB_ORDER):
+            return REFERENCE_TAB_ORDER[idx]
+        
+    return REFERENCE_TAB_ORDER[-1] # Fallback
 
 
 def summarize_code(code):
@@ -1357,6 +1381,7 @@ def summarize_code(code):
                     merged[key] = {
                         'valor': round_half_up(sum(numeric_payloads) / len(numeric_payloads), 2),
                         'hist': [round_half_up(value, 2) for value in numeric_payloads],
+                        'labels': [(item.get('__fecha__') or item.get('__tab_name__', f'Planilla {i+1}')) for i, item in enumerate(values) if isinstance(item.get(key, {}), dict) and isinstance(item.get(key).get('valor'), (int, float))]
                     }
                     continue
             list_items = [item[key] for item in values if isinstance(item.get(key), list)]
@@ -1374,7 +1399,7 @@ def summarize_code(code):
                 merged[key] = {
                     'valor': round_half_up(sum(numeric) / len(numeric), 2),
                     'hist': [round_half_up(value, 2) for value in numeric],
-                    'labels': [item.get('__tab_name__', f'Planilla {i+1}') for i, item in enumerate(values) if isinstance(item.get(key), (int, float))]
+                    'labels': [(item.get('__fecha__') or item.get('__tab_name__', f'Planilla {i+1}')) for i, item in enumerate(values) if isinstance(item.get(key), (int, float))]
                 }
             else:
                 non_null = [item.get(key) for item in values if item.get(key) is not None]

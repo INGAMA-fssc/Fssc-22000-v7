@@ -1,12 +1,6 @@
 {
   "latestRecords": [
     {
-      "codigo": "RC.CC.01",
-      "ultimaFecha": "05-12-2026",
-      "ultimaHoja": "DA 05 - CV",
-      "timestamp": "2026-12-05"
-    },
-    {
       "codigo": "RC.CC.08",
       "ultimaFecha": "10-10-2026",
       "ultimaHoja": "RG 01-CV",
@@ -14,9 +8,9 @@
     },
     {
       "codigo": "RC.CC.02",
-      "ultimaFecha": "27-07-2026",
-      "ultimaHoja": "PLL 128",
-      "timestamp": "2026-07-27"
+      "ultimaFecha": "28-07-2026",
+      "ultimaHoja": "PLL 129",
+      "timestamp": "2026-07-28"
     },
     {
       "codigo": "RC.CC.06",
@@ -31,6 +25,12 @@
       "timestamp": "2026-07-23"
     },
     {
+      "codigo": "RC.CC.17",
+      "ultimaFecha": "23-07-2026",
+      "ultimaHoja": "DA 06-CV",
+      "timestamp": "2026-07-23"
+    },
+    {
       "codigo": "RC.CC.05",
       "ultimaFecha": "20-07-2026",
       "ultimaHoja": "PLL 122",
@@ -41,12 +41,6 @@
       "ultimaFecha": "18-07-2026",
       "ultimaHoja": "AA 03-26",
       "timestamp": "2026-07-18"
-    },
-    {
-      "codigo": "RC.CC.17",
-      "ultimaFecha": "14-07-2026",
-      "ultimaHoja": "AA 03-26",
-      "timestamp": "2026-07-14"
     },
     {
       "codigo": "RC.CC.13",
@@ -71,6 +65,12 @@
       "ultimaFecha": "02-06-2026",
       "ultimaHoja": "PLL 90",
       "timestamp": "2026-06-02"
+    },
+    {
+      "codigo": "RC.CC.01",
+      "ultimaFecha": "01-06-2026",
+      "ultimaHoja": "DA 06 - CV",
+      "timestamp": "2026-06-01"
     },
     {
       "codigo": "RC.CC.1.1",
@@ -98,6 +98,8 @@
         "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
@@ -109,8 +111,6 @@
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.04",
-        "RC.CC.05",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -121,6 +121,8 @@
         "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
@@ -132,8 +134,6 @@
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.04",
-        "RC.CC.05",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -144,6 +144,8 @@
         "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
@@ -153,8 +155,6 @@
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.04",
-        "RC.CC.05",
         "RC.CC.09",
         "RC.CC.10",
         "Datos_Consolidados_PPRo"
@@ -351,8 +351,6 @@
         "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
@@ -362,6 +360,8 @@
         "RC.CC.17"
       ],
       "missing": [
+        "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.09",
         "RC.CC.10",
         "Datos_Consolidados_PPRo"
@@ -394,12 +394,13 @@
     {
       "tab": "DA 06-CV",
       "present": [
+        "RC.CC.01",
         "RC.CC.02",
         "RC.CC.06",
-        "RC.CC.07"
+        "RC.CC.07",
+        "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.04",
         "RC.CC.05",
@@ -409,7 +410,6 @@
         "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
-        "RC.CC.17",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -640,6 +640,29 @@
       "missing": [
         "RC.CC.09",
         "RC.CC.10",
+        "Datos_Consolidados_PPRo"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "RG 06-CV",
+      "present": [
+        "RC.CC.17"
+      ],
+      "missing": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.09",
+        "RC.CC.10",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
