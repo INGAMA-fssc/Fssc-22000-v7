@@ -233727,7 +233727,82 @@ function renderTrazTabContent() {
   // RENDER MODO DASHBOARD INTERACTIVO PROFESIONAL FSSC 22000
   let kpiBar = ""; /* KPI BAR HIDDEN BY USER REQUEST */
 
-  if (currentTrazTab === 1) {
+  const RCPD = window.PRODUCCION_AGGREGATES_GENERATED || {};
+    function safeNum(val) {
+        if (!val) return 0;
+        if (typeof val === 'number') return val;
+        let s = String(val).trim();
+        s = s.replace(/\./g, '');
+        s = s.replace(',', '.');
+        return parseFloat(s) || 0;
+    }
+
+    function getMermaBadge(valBefore, valAfter, label) { return ""; 
+        const vB = safeNum(valBefore);
+        const vA = safeNum(valAfter);
+        if (!vB || !vA || vA >= vB) return '';
+        const diff = vB - vA;
+        if (diff < 0.1) return '';
+        const pct = ((diff / vB) * 100).toFixed(1);
+        const kgStr = Math.round(diff).toLocaleString('es-ES');
+        return `<div style="background-color:#fee2e2; border:1px solid #fca5a5; color:#ef4444; border-radius:4px; padding:4px 8px; font-size:11px; font-weight:600; display:inline-flex; align-items:center; gap:4px; margin: -8px 0 12px 12px; position:relative; z-index:10;">
+                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                   ${label} ${kgStr} Kg (${pct}%)
+                </div>`;
+    }
+
+
+    // Helper: obtener byTab del lote activo para un código de registro
+    function getTabData(code, loteKey) {
+      const rec = RCPD[code];
+      if (!rec || !rec.byTab) return null;
+      let targetKey = String(loteKey || '').trim();
+      if (window.LOT_MAP && window.LOT_MAP[targetKey]) {
+        targetKey = window.LOT_MAP[targetKey];
+      }
+      const cleanSel = targetKey.replace(/\s+/g, '').toUpperCase().replace(/-26$/,'');
+      const found = Object.keys(rec.byTab).find(k => {
+        const cleanK = String(k).replace(/\s+/g, '').toUpperCase().replace(/-26$/,'');
+        return cleanK === cleanSel || cleanK.includes(cleanSel) || cleanSel.includes(cleanK);
+      });
+      return found ? rec.byTab[found] : null;
+    }
+
+    // Helper: construir tabla HTML genérica
+    function buildTableHtml(headers, rows, totalRow, mermaRow, extraClass, alignments) {
+      if (!rows || !rows.length) {
+        return `<p style="color:var(--ink-400); font-size:12px; padding:8px;">Sin datos para este lote.</p>`;
+      }
+      let t = `<table class="report-data-table ${extraClass||''}" style="width:100%; margin-bottom:12px; font-size:12px;">`;
+      t += `<thead><tr>${headers.map((h, i) => {
+        const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
+        return `<th style="text-align:${align};">${h}</th>`;
+      }).join('')}</tr></thead><tbody>`;
+      rows.forEach(r => {
+        t += `<tr>${r.map((c, i) => {
+          const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
+          return `<td style="text-align:${align};">${c}</td>`;
+        }).join('')}</tr>`;
+      });
+      if (totalRow) {
+        t += `<tr class="row-total" style="background-color: #ffff00; color: #1d4ed8;">${totalRow.map((c, i) => {
+          const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
+          return `<td style="text-align:${align}; font-weight:800;">${c}</td>`;
+        }).join('')}</tr>`;
+      }
+      if (mermaRow) {
+        t += `<tr class="row-merma">${mermaRow.map((c, i) => {
+          const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
+          return `<td style="text-align:${align}; color:#1d4ed8; font-weight:600; border:1px solid #e2e8f0; padding:4px;">${c}</td>`;
+        }).join('')}</tr>`;
+      }
+      t += '</tbody></table>';
+      return t;
+    }
+
+    // ── Sección auxiliar: encabezado de sección ──────────────────────────────
+    
+    if (currentTrazTab === 1) {
     // 📋 RC.TR.01 HALLAZGOS
     panel.innerHTML = kpiBar + `
       <div class="official-report-sheet" style="font-family:'Times New Roman', Times, serif; font-size:12px; color:#000;">
@@ -233887,80 +233962,6 @@ function renderTrazTabContent() {
   "ORG. 08": "BSI 05-26", "ORG.08": "BSI 05-26", "ORG. 8": "BSI 05-26"
 };
 
-    const RCPD = window.PRODUCCION_AGGREGATES_GENERATED || {};
-    function safeNum(val) {
-        if (!val) return 0;
-        if (typeof val === 'number') return val;
-        let s = String(val).trim();
-        s = s.replace(/\./g, '');
-        s = s.replace(',', '.');
-        return parseFloat(s) || 0;
-    }
-
-    function getMermaBadge(valBefore, valAfter, label) { return ""; 
-        const vB = safeNum(valBefore);
-        const vA = safeNum(valAfter);
-        if (!vB || !vA || vA >= vB) return '';
-        const diff = vB - vA;
-        if (diff < 0.1) return '';
-        const pct = ((diff / vB) * 100).toFixed(1);
-        const kgStr = Math.round(diff).toLocaleString('es-ES');
-        return `<div style="background-color:#fee2e2; border:1px solid #fca5a5; color:#ef4444; border-radius:4px; padding:4px 8px; font-size:11px; font-weight:600; display:inline-flex; align-items:center; gap:4px; margin: -8px 0 12px 12px; position:relative; z-index:10;">
-                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                   ${label} ${kgStr} Kg (${pct}%)
-                </div>`;
-    }
-
-
-    // Helper: obtener byTab del lote activo para un código de registro
-    function getTabData(code, loteKey) {
-      const rec = RCPD[code];
-      if (!rec || !rec.byTab) return null;
-      let targetKey = String(loteKey || '').trim();
-      if (window.LOT_MAP && window.LOT_MAP[targetKey]) {
-        targetKey = window.LOT_MAP[targetKey];
-      }
-      const cleanSel = targetKey.replace(/\s+/g, '').toUpperCase().replace(/-26$/,'');
-      const found = Object.keys(rec.byTab).find(k => {
-        const cleanK = String(k).replace(/\s+/g, '').toUpperCase().replace(/-26$/,'');
-        return cleanK === cleanSel || cleanK.includes(cleanSel) || cleanSel.includes(cleanK);
-      });
-      return found ? rec.byTab[found] : null;
-    }
-
-    // Helper: construir tabla HTML genérica
-    function buildTableHtml(headers, rows, totalRow, mermaRow, extraClass, alignments) {
-      if (!rows || !rows.length) {
-        return `<p style="color:var(--ink-400); font-size:12px; padding:8px;">Sin datos para este lote.</p>`;
-      }
-      let t = `<table class="report-data-table ${extraClass||''}" style="width:100%; margin-bottom:12px; font-size:12px;">`;
-      t += `<thead><tr>${headers.map((h, i) => {
-        const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
-        return `<th style="text-align:${align};">${h}</th>`;
-      }).join('')}</tr></thead><tbody>`;
-      rows.forEach(r => {
-        t += `<tr>${r.map((c, i) => {
-          const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
-          return `<td style="text-align:${align};">${c}</td>`;
-        }).join('')}</tr>`;
-      });
-      if (totalRow) {
-        t += `<tr class="row-total" style="background-color: #ffff00; color: #1d4ed8;">${totalRow.map((c, i) => {
-          const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
-          return `<td style="text-align:${align}; font-weight:800;">${c}</td>`;
-        }).join('')}</tr>`;
-      }
-      if (mermaRow) {
-        t += `<tr class="row-merma">${mermaRow.map((c, i) => {
-          const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
-          return `<td style="text-align:${align}; color:#1d4ed8; font-weight:600; border:1px solid #e2e8f0; padding:4px;">${c}</td>`;
-        }).join('')}</tr>`;
-      }
-      t += '</tbody></table>';
-      return t;
-    }
-
-    // ── Sección auxiliar: encabezado de sección ──────────────────────────────
     function sectionHdr(code, label, colorClass) {
       const cls = colorClass || 'sec-blue';
       return `<div class="report-section-hdr ${cls}" style="margin:18px 0 8px; font-size:13px;">
