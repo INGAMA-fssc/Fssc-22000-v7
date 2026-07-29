@@ -240993,8 +240993,8 @@ function renderTrazTabContent() {
       if (pd08.tabla_clasificada && pd08.tabla_clasificada.length) {
         const rB = pd08.tabla_clasificada.map(r => [r.fecha, r.plla, r.kg_clasificada]);
         const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, pd08.tabla_clasificada_total.kg_clasificada] : null;
-        const mB = pd08.merma_kg && pd08.merma_kg !== '—' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
-        html08b += buildTableHtml(['Fecha (Col C)','PLLA','Kg 1ra + Broken (Col K)'], rB, tB, mB, '', ['center', 'center', 'right']);
+        const mB = null; // a peticion del usuario, se quita merma
+        html08b += buildTableHtml(['Fecha','Nº PLLA','KILOS'], rB, tB, mB, '', ['center', 'center', 'right']);
       } else {
         html08b += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
       }

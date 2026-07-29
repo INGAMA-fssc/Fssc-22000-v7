@@ -1290,6 +1290,7 @@ def parse_rc_pd_08_tabla(rows):
     cur_fecha_quebrado = ""
     cur_plla = ""
     cur_kg_sanc = None
+    cur_kg_clas = 0
 
     for row in rows:
         col1 = _cell(row, 1)  # Col B (descripción)
@@ -1306,6 +1307,7 @@ def parse_rc_pd_08_tabla(rows):
             cur_fecha_quebrado = ""
             cur_plla = col12 if col12 and col12.isdigit() else ""
             cur_kg_sanc = None
+            cur_kg_clas = 0
             continue
 
         # Fila 'Fecha Quebrado' — esta es la fecha del proceso
@@ -1322,9 +1324,15 @@ def parse_rc_pd_08_tabla(rows):
             cur_kg_sanc = _pn(row, 4)  # Col E
             continue
 
+        # Sumar a clasificada solo Primeras (MEDIUM, MIDGET, TINY) y PEDAZOS
+        if col1_up in ("MEDIUM", "MIDGET", "TINY", "PEDAZOS"):
+            val = _pn(row, 8)  # col I = kg
+            if val is not None:
+                cur_kg_clas += val
+
         # Fila TOTAL de la planilla
         if col1_up == "TOTAL" and cur_fecha_quebrado:
-            kg_1ra = _pn(row, 10)  # Col K = almendra de 1ª
+            kg_1ra = cur_kg_clas if cur_kg_clas > 0 else None
 
             # Tabla A: quebrado
             if cur_kg_sanc is not None and 0 < cur_kg_sanc < 100000:
@@ -1350,6 +1358,7 @@ def parse_rc_pd_08_tabla(rows):
             cur_fecha_quebrado = ""
             cur_plla = ""
             cur_kg_sanc = None
+            cur_kg_clas = 0
 
     total_sanc = _safe_sum(kg_sanc_vals)
     total_clas = _safe_sum(kg_clas_vals)
