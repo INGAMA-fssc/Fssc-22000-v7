@@ -1511,7 +1511,6 @@ def parse_rc_pd_09_tabla(rows):
     cur_block = None
     kg_row_pending = False
     
-    # We will use an iterator to easily peek/consume the next row if needed
     i = 0
     while i < len(rows):
         row = rows[i]
@@ -1549,7 +1548,6 @@ def parse_rc_pd_09_tabla(rows):
             fecha_impar = c2 if (c2 and re.search(r'\d{1,2}[/-]\d{1,2}', c2)) else ""
             fecha_par   = k10 if (k10 and re.search(r'\d{1,2}[/-]\d{1,2}', k10)) else ""
             
-            # The next row usually contains Fecha Salida
             f_sal_impar = ""
             f_sal_par = ""
             if i + 1 < len(rows):
@@ -1559,7 +1557,6 @@ def parse_rc_pd_09_tabla(rows):
                 f_sal_impar = nc2 if (nc2 and re.search(r'\d{1,2}[/-]\d{1,2}', nc2)) else ""
                 f_sal_par = nk10 if (nk10 and re.search(r'\d{1,2}[/-]\d{1,2}', nk10)) else ""
             
-            # Now we look ahead to find humidities before we hit KILOGRAMOS
             hum_ingreso_impar = None
             hum_salida_impar = None
             hum_ingreso_par = None
@@ -1573,7 +1570,6 @@ def parse_rc_pd_09_tabla(rows):
                 if "KILOGRAMOS" in lc2 or "TOTAL" in lg6:
                     break
                 
-                # Check for % H (Col 4 for Impar, Col 11 for Par)
                 h1 = _pn(look_row, 4)
                 if h1 is not None and 0 < h1 < 100:
                     if hum_ingreso_impar is None: hum_ingreso_impar = h1
@@ -1611,37 +1607,53 @@ def parse_rc_pd_09_tabla(rows):
     flat_rows = []
     latest, latest_ts = "", 0
     kg_vals = []
+    
+    # Collect these for Quality metrics
+    f_ing = []
+    f_sal = []
+    h_ing = []
+    h_sal = []
 
     for b in blocks:
         if b["plla_impar"] and b["kg_impar"] is not None:
+            # For Production report
             flat_rows.append({
                 "plla": b["plla_impar"],
-                "fecha_ingreso": b["fecha_impar"] or "—",
-                "fecha_salida": b["f_salida_impar"] or "—",
-                "hum_ingreso": f"{b['hum_ingreso_impar']}%" if b['hum_ingreso_impar'] is not None else "—",
-                "hum_salida": f"{b['hum_salida_impar']}%" if b['hum_salida_impar'] is not None else "—",
+                "fecha": b["fecha_impar"] or "—",
                 "kg_salida": _fmt_num(b["kg_impar"]),
                 "_kg_raw": b["kg_impar"],
                 "_plla_num": int(b["plla_impar"]) if b["plla_impar"].isdigit() else 999
             })
             kg_vals.append(b["kg_impar"])
+            
+            # For Quality report
+            f_ing.append(b["fecha_impar"] or "—")
+            f_sal.append(b["f_salida_impar"] or "—")
+            h_ing.append(f"{b['hum_ingreso_impar']}%" if b['hum_ingreso_impar'] is not None else "—")
+            h_sal.append(f"{b['hum_salida_impar']}%" if b['hum_salida_impar'] is not None else "—")
+            
             dt = parse_date(b["fecha_impar"])
             if dt and dt.timestamp() > latest_ts:
                 latest_ts = dt.timestamp()
                 latest = b["fecha_impar"]
 
         if b["plla_par"] and b["kg_par"] is not None:
+            # For Production report
             flat_rows.append({
                 "plla": b["plla_par"],
-                "fecha_ingreso": b["fecha_par"] or "—",
-                "fecha_salida": b["f_salida_par"] or "—",
-                "hum_ingreso": f"{b['hum_ingreso_par']}%" if b['hum_ingreso_par'] is not None else "—",
-                "hum_salida": f"{b['hum_salida_par']}%" if b['hum_salida_par'] is not None else "—",
+                "fecha": b["fecha_par"] or "—",
                 "kg_salida": _fmt_num(b["kg_par"]),
                 "_kg_raw": b["kg_par"],
                 "_plla_num": int(b["plla_par"]) if b["plla_par"].isdigit() else 999
             })
             kg_vals.append(b["kg_par"])
+            
+            # For Quality report
+            f_ing.append(b["fecha_par"] or "—")
+            f_sal.append(b["f_salida_par"] or "—")
+            h_ing.append(f"{b['hum_ingreso_par']}%" if b['hum_ingreso_par'] is not None else "—")
+            h_sal.append(f"{b['hum_salida_par']}%" if b['hum_salida_par'] is not None else "—")
+            
             dt = parse_date(b["fecha_par"])
             if dt and dt.timestamp() > latest_ts:
                 latest_ts = dt.timestamp()
@@ -1656,20 +1668,24 @@ def parse_rc_pd_09_tabla(rows):
     base["tabla_rows"] = flat_rows
     base["tabla_total"] = {
         "plla": "TOTAL",
-        "fecha_ingreso": "",
-        "fecha_salida": "",
-        "hum_ingreso": "",
-        "hum_salida": "",
+        "fecha": "",
         "kg_salida": _fmt_num(total_kg),
         "_kg_raw": total_kg,
     }
     base["tabla_total_general"] = _fmt_num(total_kg)
+    
+    # Store Quality fields into metrics
+    if "metrics" not in base: base["metrics"] = {}
+    
+    base["metrics"]["Fecha Ingreso"] = {"valor": "-", "hist": f_ing, "labels": f_ing}
+    base["metrics"]["Fecha Salida"] = {"valor": "-", "hist": f_sal, "labels": f_ing}
+    base["metrics"]["Humedad Ingreso"] = {"valor": "-", "hist": h_ing, "labels": f_ing}
+    base["metrics"]["Humedad Salida"] = {"valor": "-", "hist": h_sal, "labels": f_ing}
+
     if latest:
         base["latestDate"] = latest
         base["latestDateTs"] = latest_ts
     return base
-
-
 # ──
 def parse_rc_pd_11_tabla(rows, tab_idx=0):
     base = parse_rc_pd_11(rows)
@@ -1913,10 +1929,7 @@ def summarize_record(code, sheet_id):
 
         for tab_idx, tab in enumerate(tabs):
             try:
-                if code == "RC.PD.09":
-                    rows = get_sheet_rows_csv(sheet_id, tab["gid"])
-                else:
-                    rows = get_table(sheet_id, tab["gid"])
+                rows = get_table(sheet_id, tab["gid"])
                 info = parse_tab(code, rows, tab_idx=tab_idx)
                 record["byTab"][tab["name"]] = {
                     "rows": info["rows"],

@@ -168,7 +168,7 @@
             "avg": 180.4444
           },
           "Columna 9": {
-            "valor": 56952.0,
+            "valor": 56952.4,
             "hist": [
               8736.0,
               8369.0,
@@ -178,7 +178,7 @@
               4294.0,
               8245.0,
               6329.0,
-              56952.0
+              56952.4
             ],
             "labels": [
               "06/12/2025",
@@ -192,8 +192,8 @@
               "M12"
             ],
             "min": 4294.0,
-            "max": 56952.0,
-            "avg": 12656.0
+            "max": 56952.4,
+            "avg": 12656.0444
           },
           "Columna 10": {
             "valor": 23.0,
@@ -8456,7 +8456,7 @@
       "Columna 9": {
         "valor": 12158.8,
         "hist": [
-          12656.0,
+          12656.0444,
           14440.5,
           14413.5,
           14929.25,
@@ -8503,7 +8503,7 @@
         ],
         "min": 12158.8,
         "max": 19457.3222,
-        "avg": 14388.5655
+        "avg": 14388.5676
       },
       "Columna 10": {
         "valor": 21.7778,
@@ -72213,8 +72213,8 @@
     "codigo": "RC.PD.09",
     "sheetId": "1Ruel5WGlQtLjHIdXsX3LhV6bI3VaxiI4rk_C5qCNvlU",
     "link": "https://docs.google.com/spreadsheets/d/1Ruel5WGlQtLjHIdXsX3LhV6bI3VaxiI4rk_C5qCNvlU/edit",
-    "status": "ok",
-    "error": "",
+    "status": "error",
+    "error": "list index out of range",
     "tabs": [
       "RG 01-CV",
       "RG 02-CV",
@@ -72242,1599 +72242,252 @@
     "latestDate": "12/06/2026",
     "byTab": {
       "RG 01-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "27/1/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "1",
-            "fecha_ingreso": "14/01/2026",
-            "fecha_salida": "16/01/2026",
-            "hum_ingreso": "18.6%",
-            "hum_salida": "3.9%",
-            "kg_salida": "1.828,30",
-            "_kg_raw": 1828.3
-          },
-          {
-            "plla": "2",
-            "fecha_ingreso": "15-01-26",
-            "fecha_salida": "17/01/26",
-            "hum_ingreso": "16.7%",
-            "hum_salida": "3.2%",
-            "kg_salida": "2.879,60",
-            "_kg_raw": 2879.6
-          },
-          {
-            "plla": "3",
-            "fecha_ingreso": "19/01/2026",
-            "fecha_salida": "21/1/2026",
-            "hum_ingreso": "19.5%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.716,40",
-            "_kg_raw": 3716.4
-          },
-          {
-            "plla": "4",
-            "fecha_ingreso": "20/1/2026",
-            "fecha_salida": "22/1/26",
-            "hum_ingreso": "16.6%",
-            "hum_salida": "3.5%",
-            "kg_salida": "2.398,20",
-            "_kg_raw": 2398.2
-          },
-          {
-            "plla": "5",
-            "fecha_ingreso": "21/01/2026",
-            "fecha_salida": "23/1/26",
-            "hum_ingreso": "15.8%",
-            "hum_salida": "3.4%",
-            "kg_salida": "2.305,70",
-            "_kg_raw": 2305.7
-          },
-          {
-            "plla": "6",
-            "fecha_ingreso": "23/01/2026",
-            "fecha_salida": "26/1/26",
-            "hum_ingreso": "16.6%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.095,60",
-            "_kg_raw": 3095.6
-          },
-          {
-            "plla": "7",
-            "fecha_ingreso": "26/01/2026",
-            "fecha_salida": "28/1/26",
-            "hum_ingreso": "19.7%",
-            "hum_salida": "3.1%",
-            "kg_salida": "2.721,10",
-            "_kg_raw": 2721.1
-          },
-          {
-            "plla": "8",
-            "fecha_ingreso": "27/1/2026",
-            "fecha_salida": "29/1/26",
-            "hum_ingreso": "17.4%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.366,70",
-            "_kg_raw": 3366.7
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "22.311,60",
-          "_kg_raw": 22311.6
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "22.311,60"
+        "latestDate": ""
       },
       "RG 02-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "12/01/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "9",
-            "fecha_ingreso": "29/01/2026",
-            "fecha_salida": "30/01/2026",
-            "hum_ingreso": "16.3%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.393,20",
-            "_kg_raw": 3393.2
-          },
-          {
-            "plla": "10",
-            "fecha_ingreso": "31-01-26",
-            "fecha_salida": "02-02-26",
-            "hum_ingreso": "13.4%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.400,20",
-            "_kg_raw": 3400.2
-          },
-          {
-            "plla": "11",
-            "fecha_ingreso": "9/02/2026",
-            "fecha_salida": "10/2/26",
-            "hum_ingreso": "14.8%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.361,70",
-            "_kg_raw": 3361.7
-          },
-          {
-            "plla": "12",
-            "fecha_ingreso": "10/2/2026",
-            "fecha_salida": "11/2/2026",
-            "hum_ingreso": "14.2%",
-            "hum_salida": "3.0%",
-            "kg_salida": "3.481,90",
-            "_kg_raw": 3481.9
-          },
-          {
-            "plla": "13",
-            "fecha_ingreso": "11/02/2026",
-            "fecha_salida": "12/02/2026",
-            "hum_ingreso": "18.8%",
-            "hum_salida": "3.8%",
-            "kg_salida": "2.385,70",
-            "_kg_raw": 2385.7
-          },
-          {
-            "plla": "14",
-            "fecha_ingreso": "12/01/2026",
-            "fecha_salida": "13/02/2026",
-            "hum_ingreso": "17.3%",
-            "hum_salida": "3.5%",
-            "kg_salida": "3.961,80",
-            "_kg_raw": 3961.8
-          },
-          {
-            "plla": "15",
-            "fecha_ingreso": "—",
-            "fecha_salida": "—",
-            "hum_ingreso": "—",
-            "hum_salida": "—",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "16",
-            "fecha_ingreso": "—",
-            "fecha_salida": "—",
-            "hum_ingreso": "—",
-            "hum_salida": "—",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "19.984,50",
-          "_kg_raw": 19984.5
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "19.984,50"
+        "latestDate": ""
       },
       "BSI 01-26": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "25/02/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "15",
-            "fecha_ingreso": "13/02/2026",
-            "fecha_salida": "14/02/2026",
-            "hum_ingreso": "15.6%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.066,70",
-            "_kg_raw": 3066.7
-          },
-          {
-            "plla": "16",
-            "fecha_ingreso": "18-02-26",
-            "fecha_salida": "19/02/2026",
-            "hum_ingreso": "16.0%",
-            "hum_salida": "3.2%",
-            "kg_salida": "2.723,50",
-            "_kg_raw": 2723.5
-          },
-          {
-            "plla": "17",
-            "fecha_ingreso": "19/02/2026",
-            "fecha_salida": "20/02/2026",
-            "hum_ingreso": "18.5%",
-            "hum_salida": "3.2%",
-            "kg_salida": "2.483,70",
-            "_kg_raw": 2483.7
-          },
-          {
-            "plla": "18",
-            "fecha_ingreso": "20/2/2026",
-            "fecha_salida": "21/2/26",
-            "hum_ingreso": "17.2%",
-            "hum_salida": "3.0%",
-            "kg_salida": "4.174,90",
-            "_kg_raw": 4174.9
-          },
-          {
-            "plla": "19",
-            "fecha_ingreso": "23/02/2026",
-            "fecha_salida": "24/02/2026",
-            "hum_ingreso": "16.5%",
-            "hum_salida": "3.0%",
-            "kg_salida": "2.243,10",
-            "_kg_raw": 2243.1
-          },
-          {
-            "plla": "20",
-            "fecha_ingreso": "24/02/2026",
-            "fecha_salida": "25/02/2026",
-            "hum_ingreso": "16.1%",
-            "hum_salida": "3.1%",
-            "kg_salida": "2.869",
-            "_kg_raw": 2869.0
-          },
-          {
-            "plla": "21",
-            "fecha_ingreso": "25/02/2026",
-            "fecha_salida": "26/02/2026",
-            "hum_ingreso": "16.1%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.550",
-            "_kg_raw": 3550.0
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "21.110,90",
-          "_kg_raw": 21110.9
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "21.110,90"
+        "latestDate": ""
       },
       "DA 01-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "10/03/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "22",
-            "fecha_ingreso": "27/02/2026",
-            "fecha_salida": "02-03-26",
-            "hum_ingreso": "20.7%",
-            "hum_salida": "3.1%",
-            "kg_salida": "2.707,30",
-            "_kg_raw": 2707.3
-          },
-          {
-            "plla": "23",
-            "fecha_ingreso": "2/3/2026",
-            "fecha_salida": "04-03",
-            "hum_ingreso": "15.9%",
-            "hum_salida": "3.4%",
-            "kg_salida": "3.561,70",
-            "_kg_raw": 3561.7
-          },
-          {
-            "plla": "24",
-            "fecha_ingreso": "3/03/2026",
-            "fecha_salida": "05-03-26",
-            "hum_ingreso": "13.9%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.636,10",
-            "_kg_raw": 3636.1
-          },
-          {
-            "plla": "25",
-            "fecha_ingreso": "4/3/2026",
-            "fecha_salida": "06-03-26",
-            "hum_ingreso": "17.0%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.803,90",
-            "_kg_raw": 3803.9
-          },
-          {
-            "plla": "26",
-            "fecha_ingreso": "6/03/2026",
-            "fecha_salida": "09-03-26",
-            "hum_ingreso": "16.0%",
-            "hum_salida": "3.5%",
-            "kg_salida": "3.528,30",
-            "_kg_raw": 3528.3
-          },
-          {
-            "plla": "27",
-            "fecha_ingreso": "9/03/2026",
-            "fecha_salida": "11-02-26",
-            "hum_ingreso": "14.0%",
-            "hum_salida": "3.0%",
-            "kg_salida": "3.426,70",
-            "_kg_raw": 3426.7
-          },
-          {
-            "plla": "28",
-            "fecha_ingreso": "10/03/2026",
-            "fecha_salida": "12/3/2026",
-            "hum_ingreso": "13.0%",
-            "hum_salida": "3.0%",
-            "kg_salida": "3.545",
-            "_kg_raw": 3545.0
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "24.209",
-          "_kg_raw": 24209.0
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "24.209"
+        "latestDate": ""
       },
       "AA 01-26": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "12/3/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "29",
-            "fecha_ingreso": "11/03/2026",
-            "fecha_salida": "13/03/26",
-            "hum_ingreso": "15.0%",
-            "hum_salida": "3.5%",
-            "kg_salida": "2.893,20",
-            "_kg_raw": 2893.2
-          },
-          {
-            "plla": "30",
-            "fecha_ingreso": "12/3/2026",
-            "fecha_salida": "14/03/26",
-            "hum_ingreso": "13.0%",
-            "hum_salida": "3.2%",
-            "kg_salida": "3.416,20",
-            "_kg_raw": 3416.2
-          },
-          {
-            "plla": "31",
-            "fecha_ingreso": "13/03/2026",
-            "fecha_salida": "16/03",
-            "hum_ingreso": "16.0%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.270,40",
-            "_kg_raw": 3270.4
-          },
-          {
-            "plla": "32",
-            "fecha_ingreso": "14/3/2026",
-            "fecha_salida": "17/03/26",
-            "hum_ingreso": "16.0%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.043,10",
-            "_kg_raw": 3043.1
-          },
-          {
-            "plla": "33",
-            "fecha_ingreso": "16/03/2026",
-            "fecha_salida": "18/03/26",
-            "hum_ingreso": "15.0%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.767,70",
-            "_kg_raw": 3767.7
-          },
-          {
-            "plla": "34",
-            "fecha_ingreso": "17/03/2026",
-            "fecha_salida": "19/03",
-            "hum_ingreso": "15.4%",
-            "hum_salida": "3.0%",
-            "kg_salida": "3.715,80",
-            "_kg_raw": 3715.8
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "20.106,40",
-          "_kg_raw": 20106.4
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "20.106,40"
+        "latestDate": ""
       },
       "AA 02-26": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "26/03/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "35",
-            "fecha_ingreso": "18/03/2026",
-            "fecha_salida": "19/03/26",
-            "hum_ingreso": "15.5%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.477,30",
-            "_kg_raw": 3477.3
-          },
-          {
-            "plla": "36",
-            "fecha_ingreso": "19/3/2026",
-            "fecha_salida": "20/03/26",
-            "hum_ingreso": "15.0%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.463,10",
-            "_kg_raw": 3463.1
-          },
-          {
-            "plla": "37",
-            "fecha_ingreso": "23/03/2026",
-            "fecha_salida": "24/03/2026",
-            "hum_ingreso": "18.0%",
-            "hum_salida": "3.1%",
-            "kg_salida": "5.679",
-            "_kg_raw": 5679.0
-          },
-          {
-            "plla": "38",
-            "fecha_ingreso": "24/3/2026",
-            "fecha_salida": "25/3/2026",
-            "hum_ingreso": "21.5%",
-            "hum_salida": "3.5%",
-            "kg_salida": "3.619,10",
-            "_kg_raw": 3619.1
-          },
-          {
-            "plla": "39",
-            "fecha_ingreso": "25/03/2026",
-            "fecha_salida": "26/03/2026",
-            "hum_ingreso": "16.7%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.398,60",
-            "_kg_raw": 3398.6
-          },
-          {
-            "plla": "40",
-            "fecha_ingreso": "26/03/2026",
-            "fecha_salida": "27/03/2026",
-            "hum_ingreso": "16.1%",
-            "hum_salida": "3.2%",
-            "kg_salida": "3.397,70",
-            "_kg_raw": 3397.7
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "23.034,80",
-          "_kg_raw": 23034.8
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "23.034,80"
+        "latestDate": ""
       },
       "RG 03-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "2/04/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "41",
-            "fecha_ingreso": "27/03/2026",
-            "fecha_salida": "30-03-26",
-            "hum_ingreso": "15.4%",
-            "hum_salida": "3.6%",
-            "kg_salida": "2.524,20",
-            "_kg_raw": 2524.2
-          },
-          {
-            "plla": "42",
-            "fecha_ingreso": "28/3/2026",
-            "fecha_salida": "31/03/26",
-            "hum_ingreso": "17.8%",
-            "hum_salida": "3.5%",
-            "kg_salida": "3.738,90",
-            "_kg_raw": 3738.9
-          },
-          {
-            "plla": "43",
-            "fecha_ingreso": "30/03/2026",
-            "fecha_salida": "01-04-26",
-            "hum_ingreso": "3.5%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.839,20",
-            "_kg_raw": 3839.2
-          },
-          {
-            "plla": "44",
-            "fecha_ingreso": "31/3/2026",
-            "fecha_salida": "02-04-26",
-            "hum_ingreso": "17.0%",
-            "hum_salida": "3.1%",
-            "kg_salida": "4.336",
-            "_kg_raw": 4336.0
-          },
-          {
-            "plla": "45",
-            "fecha_ingreso": "1/04/2026",
-            "fecha_salida": "04-04-26",
-            "hum_ingreso": "20.0%",
-            "hum_salida": "3.5%",
-            "kg_salida": "2.408,20",
-            "_kg_raw": 2408.2
-          },
-          {
-            "plla": "46",
-            "fecha_ingreso": "2/04/2026",
-            "fecha_salida": "06-04-26",
-            "hum_ingreso": "20.3%",
-            "hum_salida": "3.0%",
-            "kg_salida": "3.422,30",
-            "_kg_raw": 3422.3
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "20.268,80",
-          "_kg_raw": 20268.8
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "20.268,80"
+        "latestDate": ""
       },
       "RG 04-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "10/04/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "47",
-            "fecha_ingreso": "6/04/2026",
-            "fecha_salida": "07-04-26",
-            "hum_ingreso": "21.6%",
-            "hum_salida": "3.2%",
-            "kg_salida": "4.433",
-            "_kg_raw": 4433.0
-          },
-          {
-            "plla": "48",
-            "fecha_ingreso": "7/4/2026",
-            "fecha_salida": "08-04-26",
-            "hum_ingreso": "22.0%",
-            "hum_salida": "3.5%",
-            "kg_salida": "6.275,50",
-            "_kg_raw": 6275.5
-          },
-          {
-            "plla": "49",
-            "fecha_ingreso": "8/04/2026",
-            "fecha_salida": "9/04/2026",
-            "hum_ingreso": "18.9%",
-            "hum_salida": "3.3%",
-            "kg_salida": "2.984,20",
-            "_kg_raw": 2984.2
-          },
-          {
-            "plla": "50",
-            "fecha_ingreso": "9/4/2026",
-            "fecha_salida": "10/4/2026",
-            "hum_ingreso": "15.6%",
-            "hum_salida": "3.4%",
-            "kg_salida": "3.016,30",
-            "_kg_raw": 3016.3
-          },
-          {
-            "plla": "51",
-            "fecha_ingreso": "10/04/2026",
-            "fecha_salida": "11/04/2026",
-            "hum_ingreso": "18.8%",
-            "hum_salida": "3.2%",
-            "kg_salida": "4.543,40",
-            "_kg_raw": 4543.4
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "21.252,40",
-          "_kg_raw": 21252.4
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "21.252,40"
+        "latestDate": ""
       },
       "FV 01-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "11/04/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "52",
-            "fecha_ingreso": "11/04/2026",
-            "fecha_salida": "13/04/26",
-            "hum_ingreso": "18.8%",
-            "hum_salida": "3.1%",
-            "kg_salida": "4.632,50",
-            "_kg_raw": 4632.5
-          },
-          {
-            "plla": "53",
-            "fecha_ingreso": "13/4/2026",
-            "fecha_salida": "14/04/26",
-            "hum_ingreso": "19.6%",
-            "hum_salida": "3.1%",
-            "kg_salida": "5.965,40",
-            "_kg_raw": 5965.4
-          },
-          {
-            "plla": "54",
-            "fecha_ingreso": "14/04/2026",
-            "fecha_salida": "15/04/2026",
-            "hum_ingreso": "18.0%",
-            "hum_salida": "3.2%",
-            "kg_salida": "3.922,80",
-            "_kg_raw": 3922.8
-          },
-          {
-            "plla": "55",
-            "fecha_ingreso": "15/4/2026",
-            "fecha_salida": "16/4/2026",
-            "hum_ingreso": "21.2%",
-            "hum_salida": "3.3%",
-            "kg_salida": "6.071,20",
-            "_kg_raw": 6071.2
-          },
-          {
-            "plla": "56",
-            "fecha_ingreso": "16/04/2026",
-            "fecha_salida": "17/04/2026",
-            "hum_ingreso": "25.0%",
-            "hum_salida": "3.1%",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "57",
-            "fecha_ingreso": "17/03/2026",
-            "fecha_salida": "18/03/2026",
-            "hum_ingreso": "17.8%",
-            "hum_salida": "3.0%",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "58",
-            "fecha_ingreso": "20/04/2026",
-            "fecha_salida": "21/04/2026",
-            "hum_ingreso": "21.6%",
-            "hum_salida": "21.6%",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "59",
-            "fecha_ingreso": "21/4/2026",
-            "fecha_salida": "22/4/2026",
-            "hum_ingreso": "20.0%",
-            "hum_salida": "20.0%",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "20.591,90",
-          "_kg_raw": 20591.9
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "20.591,90"
+        "latestDate": ""
       },
       "DA 02-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "22/04/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "56",
-            "fecha_ingreso": "16/04/2026",
-            "fecha_salida": "17/04/2026",
-            "hum_ingreso": "25.0%",
-            "hum_salida": "3.4%",
-            "kg_salida": "3.740,10",
-            "_kg_raw": 3740.1
-          },
-          {
-            "plla": "57",
-            "fecha_ingreso": "17/4/2026",
-            "fecha_salida": "18/4/2026",
-            "hum_ingreso": "17.8%",
-            "hum_salida": "3.2%",
-            "kg_salida": "6.827,10",
-            "_kg_raw": 6827.1
-          },
-          {
-            "plla": "58",
-            "fecha_ingreso": "20/04/2026",
-            "fecha_salida": "21/04/2026",
-            "hum_ingreso": "21.6%",
-            "hum_salida": "3.1%",
-            "kg_salida": "5.941",
-            "_kg_raw": 5941.0
-          },
-          {
-            "plla": "58",
-            "fecha_ingreso": "20/04/2026",
-            "fecha_salida": "21/04/2026",
-            "hum_ingreso": "21.6%",
-            "hum_salida": "21.6%",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "59",
-            "fecha_ingreso": "21/04/2026",
-            "fecha_salida": "22/04/2026",
-            "hum_ingreso": "20.0%",
-            "hum_salida": "3.2%",
-            "kg_salida": "3.481,30",
-            "_kg_raw": 3481.3
-          },
-          {
-            "plla": "59",
-            "fecha_ingreso": "21/4/2026",
-            "fecha_salida": "22/4/2026",
-            "hum_ingreso": "20.0%",
-            "hum_salida": "20.0%",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "60",
-            "fecha_ingreso": "22/04/2026",
-            "fecha_salida": "23/04/2026",
-            "hum_ingreso": "18.1%",
-            "hum_salida": "3.1%",
-            "kg_salida": "5.065,50",
-            "_kg_raw": 5065.5
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "25.055",
-          "_kg_raw": 25055.0
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "25.055"
+        "latestDate": ""
       },
       "RE 01-CV": {
-        "rows": 210,
-        "metrics": {
-          "Temp Deshidratacion C": {
-            "valor": 66.7283,
-            "hist": [
-              66.7283
-            ],
-            "labels": [
-              "Proceso"
-            ],
-            "min": 66.7283,
-            "max": 66.7283,
-            "avg": 66.7283,
-            "sum": 66.7283
-          },
-          "% Humedad Final": {
-            "valor": 3.4,
-            "hist": [
-              3.4
-            ],
-            "labels": [
-              "Proceso"
-            ],
-            "min": 3.4,
-            "max": 3.4,
-            "avg": 3.4,
-            "sum": 3.4
-          },
-          "% Cumplimiento PCC-01": {
-            "valor": 100.0,
-            "hist": [
-              100.0
-            ],
-            "labels": [
-              "Proceso"
-            ],
-            "min": 100.0,
-            "max": 100.0,
-            "avg": 100.0,
-            "sum": 100.0
-          }
-        },
-        "latestDate": "28/04/2026",
-        "runs_detail": [
-          {
-            "nombre": "Planilla 1 - PLLA 1 (Día)",
-            "temp_max": 77.0,
-            "temp_avg": 66.78,
-            "hum_final": 3.4,
-            "consec_75c": 5,
-            "cumple_2h_75c": true
-          },
-          {
-            "nombre": "Planilla 1 - PLLA 2 (Noche)",
-            "temp_max": 78.0,
-            "temp_avg": 66.63,
-            "hum_final": 3.6,
-            "consec_75c": 6,
-            "cumple_2h_75c": true
-          },
-          {
-            "nombre": "Planilla 2 - PLLA 1 (Día)",
-            "temp_max": 78.0,
-            "temp_avg": 67.0,
-            "hum_final": 3.3,
-            "consec_75c": 5,
-            "cumple_2h_75c": true
-          },
-          {
-            "nombre": "Planilla 2 - PLLA 2 (Noche)",
-            "temp_max": 78.0,
-            "temp_avg": 67.56,
-            "hum_final": 3.3,
-            "consec_75c": 6,
-            "cumple_2h_75c": true
-          },
-          {
-            "nombre": "Planilla 3 - PLLA 1 (Día)",
-            "temp_max": 78.0,
-            "temp_avg": 65.67,
-            "hum_final": 3.4,
-            "consec_75c": 5,
-            "cumple_2h_75c": true
-          }
-        ],
-        "tabla_rows": [
-          {
-            "plla": "61",
-            "fecha_ingreso": "23/04/2026",
-            "fecha_salida": "25/04/2026",
-            "hum_ingreso": "21.6%",
-            "hum_salida": "3.4%",
-            "kg_salida": "5.151,60",
-            "_kg_raw": 5151.6
-          },
-          {
-            "plla": "62",
-            "fecha_ingreso": "24/4/2026",
-            "fecha_salida": "27/04/2026",
-            "hum_ingreso": "22.0%",
-            "hum_salida": "3.6%",
-            "kg_salida": "5.637,20",
-            "_kg_raw": 5637.2
-          },
-          {
-            "plla": "63",
-            "fecha_ingreso": "25/04/2026",
-            "fecha_salida": "28/04/2026",
-            "hum_ingreso": "18.9%",
-            "hum_salida": "3.3%",
-            "kg_salida": "1.898,90",
-            "_kg_raw": 1898.9
-          },
-          {
-            "plla": "64",
-            "fecha_ingreso": "27/4/2026",
-            "fecha_salida": "29/04/26",
-            "hum_ingreso": "15.6%",
-            "hum_salida": "3.3%",
-            "kg_salida": "4.682,10",
-            "_kg_raw": 4682.1
-          },
-          {
-            "plla": "65",
-            "fecha_ingreso": "28/04/2026",
-            "fecha_salida": "30/04/26",
-            "hum_ingreso": "20.0%",
-            "hum_salida": "3.4%",
-            "kg_salida": "3.350,70",
-            "_kg_raw": 3350.7
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "20.720,50",
-          "_kg_raw": 20720.5
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "20.720,50"
+        "rows": 0,
+        "metrics": {},
+        "latestDate": ""
       },
       "BSI 02-26": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "5/05/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "66",
-            "fecha_ingreso": "29/04/2026",
-            "fecha_salida": "2/05/2026",
-            "hum_ingreso": "24.2%",
-            "hum_salida": "3.1%",
-            "kg_salida": "6.009,80",
-            "_kg_raw": 6009.8
-          },
-          {
-            "plla": "67",
-            "fecha_ingreso": "30/4/2026",
-            "fecha_salida": "4/05/2026",
-            "hum_ingreso": "22.5%",
-            "hum_salida": "3.1%",
-            "kg_salida": "5.807,40",
-            "_kg_raw": 5807.4
-          },
-          {
-            "plla": "68",
-            "fecha_ingreso": "2/05/2026",
-            "fecha_salida": "5/05/2026",
-            "hum_ingreso": "18.5%",
-            "hum_salida": "3.2%",
-            "kg_salida": "3.279,70",
-            "_kg_raw": 3279.7
-          },
-          {
-            "plla": "69",
-            "fecha_ingreso": "4/5/2026",
-            "fecha_salida": "06/05/26",
-            "hum_ingreso": "20.3%",
-            "hum_salida": "3.3%",
-            "kg_salida": "2.530,90",
-            "_kg_raw": 2530.9
-          },
-          {
-            "plla": "70",
-            "fecha_ingreso": "5/05/2026",
-            "fecha_salida": "07/05/26",
-            "hum_ingreso": "19.3%",
-            "hum_salida": "3.1%",
-            "kg_salida": "5.399,80",
-            "_kg_raw": 5399.8
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "23.027,60",
-          "_kg_raw": 23027.6
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "23.027,60"
+        "latestDate": ""
       },
       "BSI 03-26": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "12/05/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "71",
-            "fecha_ingreso": "6/05/2026",
-            "fecha_salida": "08-05-26",
-            "hum_ingreso": "4.7%",
-            "hum_salida": "3.4%",
-            "kg_salida": "5.307,80",
-            "_kg_raw": 5307.8
-          },
-          {
-            "plla": "72",
-            "fecha_ingreso": "7/5/2026",
-            "fecha_salida": "09/05/26",
-            "hum_ingreso": "4.3%",
-            "hum_salida": "3.4%",
-            "kg_salida": "4.061,70",
-            "_kg_raw": 4061.7
-          },
-          {
-            "plla": "73",
-            "fecha_ingreso": "8/05/2026",
-            "fecha_salida": "11-05-26",
-            "hum_ingreso": "3.8%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.318",
-            "_kg_raw": 3318.0
-          },
-          {
-            "plla": "74",
-            "fecha_ingreso": "11/5/2026",
-            "fecha_salida": "13-05-26",
-            "hum_ingreso": "3.7%",
-            "hum_salida": "3.2%",
-            "kg_salida": "3.805,20",
-            "_kg_raw": 3805.2
-          },
-          {
-            "plla": "75",
-            "fecha_ingreso": "12/05/2026",
-            "fecha_salida": "14-05-26",
-            "hum_ingreso": "0.15%",
-            "hum_salida": "3.3%",
-            "kg_salida": "4.828,30",
-            "_kg_raw": 4828.3
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "21.321",
-          "_kg_raw": 21321.0
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "21.321"
+        "latestDate": ""
       },
       "BSI 04-26": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "12/05/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "76",
-            "fecha_ingreso": "12/05/2026",
-            "fecha_salida": "14/05/2026",
-            "hum_ingreso": "15.0%",
-            "hum_salida": "3.2%",
-            "kg_salida": "4.056,30",
-            "_kg_raw": 4056.3
-          },
-          {
-            "plla": "77",
-            "fecha_ingreso": "13/5/2026",
-            "fecha_salida": "15/05/2026",
-            "hum_ingreso": "13.3%",
-            "hum_salida": "3.2%",
-            "kg_salida": "5.301,90",
-            "_kg_raw": 5301.9
-          },
-          {
-            "plla": "78",
-            "fecha_ingreso": "14/05/2026",
-            "fecha_salida": "16/05/2026",
-            "hum_ingreso": "17.5%",
-            "hum_salida": "3.2%",
-            "kg_salida": "5.766,20",
-            "_kg_raw": 5766.2
-          },
-          {
-            "plla": "79",
-            "fecha_ingreso": "15/5/2026",
-            "fecha_salida": "18/05/26",
-            "hum_ingreso": "15.7%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.600,10",
-            "_kg_raw": 3600.1
-          },
-          {
-            "plla": "80",
-            "fecha_ingreso": "16/05/2026",
-            "fecha_salida": "19/05/26",
-            "hum_ingreso": "18.6%",
-            "hum_salida": "3.1%",
-            "kg_salida": "2.064,50",
-            "_kg_raw": 2064.5
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "20.789",
-          "_kg_raw": 20789.0
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "20.789"
+        "latestDate": ""
       },
       "BSI 05-26": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "23/05/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "81",
-            "fecha_ingreso": "18/05/2026",
-            "fecha_salida": "20-05-26",
-            "hum_ingreso": "21.6%",
-            "hum_salida": "3.4%",
-            "kg_salida": "4.567,40",
-            "_kg_raw": 4567.4
-          },
-          {
-            "plla": "82",
-            "fecha_ingreso": "19/5/2026",
-            "fecha_salida": "21-05-26",
-            "hum_ingreso": "22.0%",
-            "hum_salida": "3.6%",
-            "kg_salida": "3.898",
-            "_kg_raw": 3898.0
-          },
-          {
-            "plla": "83",
-            "fecha_ingreso": "20/05/2026",
-            "fecha_salida": "22/05",
-            "hum_ingreso": "18.9%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.567,80",
-            "_kg_raw": 3567.8
-          },
-          {
-            "plla": "84",
-            "fecha_ingreso": "21/5/2026",
-            "fecha_salida": "23/05",
-            "hum_ingreso": "15.6%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.523,70",
-            "_kg_raw": 3523.7
-          },
-          {
-            "plla": "85",
-            "fecha_ingreso": "22/05/2026",
-            "fecha_salida": "25-05",
-            "hum_ingreso": "20.0%",
-            "hum_salida": "3.3%",
-            "kg_salida": "2.491",
-            "_kg_raw": 2491.0
-          },
-          {
-            "plla": "86",
-            "fecha_ingreso": "23/05/2026",
-            "fecha_salida": "28-05",
-            "hum_ingreso": "—",
-            "hum_salida": "—",
-            "kg_salida": "3.383",
-            "_kg_raw": 3383.0
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "21.430,90",
-          "_kg_raw": 21430.9
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "21.430,90"
+        "latestDate": ""
       },
       "RG 05-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "2/06/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "87",
-            "fecha_ingreso": "25/05/2026",
-            "fecha_salida": "28-05-26",
-            "hum_ingreso": "13.5%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.768,90",
-            "_kg_raw": 3768.9
-          },
-          {
-            "plla": "88",
-            "fecha_ingreso": "28/5/2026",
-            "fecha_salida": "30/05/26",
-            "hum_ingreso": "15.1%",
-            "hum_salida": "3.1%",
-            "kg_salida": "2.532,30",
-            "_kg_raw": 2532.3
-          },
-          {
-            "plla": "89",
-            "fecha_ingreso": "29/05/2026",
-            "fecha_salida": "01-05-26",
-            "hum_ingreso": "3.5%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.674",
-            "_kg_raw": 3674.0
-          },
-          {
-            "plla": "90",
-            "fecha_ingreso": "30/5/2026",
-            "fecha_salida": "02-06-26",
-            "hum_ingreso": "3.3%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.651,80",
-            "_kg_raw": 3651.8
-          },
-          {
-            "plla": "91",
-            "fecha_ingreso": "1/06/2026",
-            "fecha_salida": "03-06-26",
-            "hum_ingreso": "15.2%",
-            "hum_salida": "3.2%",
-            "kg_salida": "3.642",
-            "_kg_raw": 3642.0
-          },
-          {
-            "plla": "92",
-            "fecha_ingreso": "2/06/2026",
-            "fecha_salida": "05-06-26",
-            "hum_ingreso": "18.1%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.951",
-            "_kg_raw": 3951.0
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "21.220",
-          "_kg_raw": 21220.0
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "21.220"
+        "latestDate": ""
       },
       "DA 03-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "12/06/2026",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "plla": "93",
-            "fecha_ingreso": "8/06/2026",
-            "fecha_salida": "10/06",
-            "hum_ingreso": "14.8%",
-            "hum_salida": "3.4%",
-            "kg_salida": "3.150,60",
-            "_kg_raw": 3150.6
-          },
-          {
-            "plla": "94",
-            "fecha_ingreso": "9/6/2026",
-            "fecha_salida": "11-06-26",
-            "hum_ingreso": "12.0%",
-            "hum_salida": "3.3%",
-            "kg_salida": "3.672,10",
-            "_kg_raw": 3672.1
-          },
-          {
-            "plla": "95",
-            "fecha_ingreso": "10/06/2026",
-            "fecha_salida": "12/06",
-            "hum_ingreso": "15.5%",
-            "hum_salida": "3.1%",
-            "kg_salida": "3.225,90",
-            "_kg_raw": 3225.9
-          },
-          {
-            "plla": "96",
-            "fecha_ingreso": "11/6/2026",
-            "fecha_salida": "13/06",
-            "hum_ingreso": "13.0%",
-            "hum_salida": "3.2%",
-            "kg_salida": "1.974,20",
-            "_kg_raw": 1974.2
-          },
-          {
-            "plla": "97",
-            "fecha_ingreso": "12/06/2026",
-            "fecha_salida": "15/06/2026",
-            "hum_ingreso": "12.3%",
-            "hum_salida": "3.2%",
-            "kg_salida": "3.774,40",
-            "_kg_raw": 3774.4
-          },
-          {
-            "plla": "98",
-            "fecha_ingreso": "15/06/2026",
-            "fecha_salida": "17/06/2026",
-            "hum_ingreso": "12.3%",
-            "hum_salida": "3.2%",
-            "kg_salida": "4.668,40",
-            "_kg_raw": 4668.4
-          },
-          {
-            "plla": "99",
-            "fecha_ingreso": "16/06/2026",
-            "fecha_salida": "18/06/2026",
-            "hum_ingreso": "19.7%",
-            "hum_salida": "19.7%",
-            "kg_salida": "2.017,10",
-            "_kg_raw": 2017.1
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "22.482,70",
-          "_kg_raw": 22482.7
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "22.482,70"
+        "latestDate": ""
       },
       "DA 04-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "",
-        "runs_detail": [],
-        "tabla_rows": [],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "—",
-          "_kg_raw": null
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "—"
+        "latestDate": ""
       },
       "DA 05-CV": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "",
-        "runs_detail": [],
-        "tabla_rows": [],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "—",
-          "_kg_raw": null
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "—"
+        "latestDate": ""
       },
       "AA 03-26": {
-        "rows": 210,
+        "rows": 0,
         "metrics": {},
-        "latestDate": "",
-        "runs_detail": [],
-        "tabla_rows": [],
-        "tabla_headers": [],
-        "tabla_total": {
-          "plla": "TOTAL",
-          "fecha_ingreso": "",
-          "fecha_salida": "",
-          "hum_ingreso": "",
-          "hum_salida": "",
-          "kg_salida": "—",
-          "_kg_raw": null
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "—"
+        "latestDate": ""
       }
     },
     "metrics": {
       "Temp Deshidratacion C": {
-        "valor": 66.7283,
+        "valor": 68.7105,
         "hist": [
-          66.7283
+          66.8112,
+          64.1579,
+          65.7424,
+          64.4309,
+          65.5333,
+          65.4286,
+          65.3629,
+          66.3708,
+          66.0541,
+          67.7143,
+          66.7283,
+          66.8682,
+          65.1057,
+          69.5781,
+          66.8043,
+          68.9035,
+          67.264,
+          68.7405,
+          68.4917,
+          68.7105
         ],
         "labels": [
-          "RE 01-CV"
+          "RG 01-CV",
+          "RG 02-CV",
+          "BSI 01-26",
+          "DA 01-CV",
+          "AA 01-26",
+          "AA 02-26",
+          "RG 03-CV",
+          "RG 04-CV",
+          "FV 01-CV",
+          "DA 02-CV",
+          "RE 01-CV",
+          "BSI 02-26",
+          "BSI 03-26",
+          "BSI 04-26",
+          "BSI 05-26",
+          "RG 05-CV",
+          "DA 03-CV",
+          "DA 04-CV",
+          "DA 05-CV",
+          "AA 03-26"
         ],
-        "min": 66.7283,
-        "max": 66.7283,
-        "avg": 66.7283
+        "min": 64.1579,
+        "max": 69.5781,
+        "avg": 66.7401
       },
       "% Humedad Final": {
-        "valor": 3.4,
+        "valor": 3.1833,
         "hist": [
-          3.4
+          3.35,
+          3.3,
+          3.1571,
+          3.1714,
+          3.2333,
+          3.25,
+          2.8471,
+          3.32,
+          3.1333,
+          3.2,
+          3.4,
+          3.16,
+          2.8186,
+          3.16,
+          3.34,
+          3.16,
+          3.26,
+          3.1143,
+          3.15,
+          3.1833
         ],
         "labels": [
-          "RE 01-CV"
+          "RG 01-CV",
+          "RG 02-CV",
+          "BSI 01-26",
+          "DA 01-CV",
+          "AA 01-26",
+          "AA 02-26",
+          "RG 03-CV",
+          "RG 04-CV",
+          "FV 01-CV",
+          "DA 02-CV",
+          "RE 01-CV",
+          "BSI 02-26",
+          "BSI 03-26",
+          "BSI 04-26",
+          "BSI 05-26",
+          "RG 05-CV",
+          "DA 03-CV",
+          "DA 04-CV",
+          "DA 05-CV",
+          "AA 03-26"
         ],
-        "min": 3.4,
+        "min": 2.8186,
         "max": 3.4,
-        "avg": 3.4
+        "avg": 3.1854
       },
       "% Cumplimiento PCC-01": {
         "valor": 100.0,
         "hist": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
           100.0
         ],
         "labels": [
-          "RE 01-CV"
+          "RG 01-CV",
+          "RG 02-CV",
+          "BSI 01-26",
+          "DA 01-CV",
+          "AA 01-26",
+          "AA 02-26",
+          "RG 03-CV",
+          "RG 04-CV",
+          "FV 01-CV",
+          "DA 02-CV",
+          "RE 01-CV",
+          "BSI 02-26",
+          "BSI 03-26",
+          "BSI 04-26",
+          "BSI 05-26",
+          "RG 05-CV",
+          "DA 03-CV",
+          "DA 04-CV",
+          "DA 05-CV",
+          "AA 03-26"
         ],
         "min": 100.0,
         "max": 100.0,

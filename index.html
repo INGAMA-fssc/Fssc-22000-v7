@@ -240907,9 +240907,18 @@ function renderTrazTabContent() {
     const pd05 = getTabData('RC.PD.05', currentTrazLote);
     let html05 = sectionHdr('RC.PD.05','CONTROL DE INGRESO DE ALMENDRA A CILINDROS','sec-yellow');
     if (pd05 && pd05.tabla_rows && pd05.tabla_rows.length) {
-      const msj = 'Se encuentra dentro de los limites y parametros establecido por la norma de seguridad, inocuidad y calidad';
-      const rows05 = pd05.tabla_rows.map(r => [r.fecha, msj]);
-      html05 += buildTableHtml(['FECHA','RESULTADO'], rows05, null, null, '', ['center', 'left']);
+      const rows05 = pd05.tabla_rows.map(r => [r.fecha, r.total_kg]);
+      const tot05 = pd05.tabla_total ? [pd05.tabla_total.fecha, pd05.tabla_total.total_kg] : null;
+      let merma05 = null;
+      const vB05 = safeNum(pd03?.tabla_total?.prod_acum_kg);
+      const vA05 = safeNum(pd05.tabla_total ? pd05.tabla_total.total_kg : 0);
+      if (vB05 && vA05 && vB05 > vA05) {
+        const diff = vB05 - vA05;
+        const pct = ((diff / vB05) * 100).toFixed(2) + '%';
+        const kgStr = Math.round(diff).toLocaleString('es-ES');
+        merma05 = ['MERMA ' + pct, kgStr];
+      }
+      html05 += buildTableHtml(['Fecha','Total Secado (Kg)'], rows05, tot05, merma05, '', ['center', 'right']);
     } else {
       html05 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
@@ -240983,10 +240992,10 @@ function renderTrazTabContent() {
     const pd09 = getTabData('RC.PD.09', currentTrazLote);
     let html09 = sectionHdr('RC.PD.09','Control de Almendra Pelada Deshidratada (Ingreso esta cantidad de Kilos por que no ingresa las podridas, y chia)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
-      const rows09 = pd09.tabla_rows.map(r => [r.plla || '—', r.fecha_ingreso || '—', r.hum_ingreso || '—', r.fecha_salida || '—', r.hum_salida || '—', r.kg_salida || '—']);
-      const tot09 = pd09.tabla_total ? [pd09.tabla_total.plla || 'TOTAL', pd09.tabla_total.fecha_ingreso || '', pd09.tabla_total.hum_ingreso || '', pd09.tabla_total.fecha_salida || '', pd09.tabla_total.hum_salida || '', pd09.tabla_total.kg_salida || '—'] : null;
-      const hdrs09 = ['N° PLLA', 'Fecha Ingreso', '% Hum. In.', 'Fecha Salida', '% Hum. Sal.', 'KG Salida'];
-      html09 += buildTableHtml(hdrs09, rows09, tot09, null, '', ['center', 'center', 'center', 'center', 'center', 'right']);
+      const rows09 = pd09.tabla_rows.map(r => [r.plla || '—', r.fecha || '—', r.kg_salida || '—']);
+      const tot09 = pd09.tabla_total ? [pd09.tabla_total.plla || 'TOTAL', pd09.tabla_total.fecha || '', pd09.tabla_total.kg_salida || '—'] : null;
+      const hdrs09 = ['N° PLLA', 'Fecha', 'KG Salida'];
+      html09 += buildTableHtml(hdrs09, rows09, tot09, null, '', ['center', 'center', 'right']);
     } else {
       html09 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
