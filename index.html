@@ -241395,8 +241395,10 @@ function renderTrazTabContent() {
             };
             const getUniquePd05Dates = () => {
                 let pdData = getTabData('RC.PD.05', currentTrazLote);
-                let labels = pdData?.metrics?.['% Humedad Entrada']?.labels || [];
-                if (labels.length === 0) labels = pdData?.metrics?.['Total Kilos Secado']?.labels || [];
+                let labels = [];
+                if (pdData && pdData.tabla_rows && pdData.tabla_rows.length > 0) {
+                    labels = pdData.tabla_rows.map(r => r.fecha);
+                }
                 let unq = [...new Set(labels)];
                 return unq.filter(d => d && !d.startsWith('M'));
             };
