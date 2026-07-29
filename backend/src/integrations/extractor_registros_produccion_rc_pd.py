@@ -903,7 +903,7 @@ def parse_rc_pd_02_tabla(rows):
     cajas_vals = []
 
     headers = [
-        "FECHA", "Nº GUIA", "PROVEEDOR", "LOTE PROVEEDOR", "LOTE TRAZABILIDAD",
+        "FECHA", "Nº GUIA", "PROVEEDOR",
         "PROCEDENCIA", "Nº CP.", "Nº SACOS", "KILOS", "PESO CAJA", "TOTAL CAJAS", "CFO"
     ]
 
@@ -923,14 +923,12 @@ def parse_rc_pd_02_tabla(rows):
             "FECHA": fecha,
             "Nº GUIA": _cell(row, 1),
             "PROVEEDOR": _cell(row, 2),
-            "LOTE PROVEEDOR": _cell(row, 3),
-            "LOTE TRAZABILIDAD": _cell(row, 4),
             "PROCEDENCIA": _cell(row, 5),
             "Nº CP.": _cell(row, 6),
             "Nº SACOS": _fmt_num(sacos) if sacos is not None else "—",
-            "KILOS": _fmt_num(kilos) if kilos is not None else "—",
+            "KILOS": f"{kilos:.1f}" if kilos is not None else "—",
             "PESO CAJA": _fmt_num(peso_caja) if peso_caja is not None else "—",
-            "TOTAL CAJAS": _fmt_num(cajas) if cajas is not None else "—",
+            "TOTAL CAJAS": f"{cajas:.1f}" if cajas is not None else "—",
             "CFO": _cell(row, 12),
             "_sacos_raw": sacos,
             "_kilos_raw": kilos,
@@ -951,14 +949,12 @@ def parse_rc_pd_02_tabla(rows):
         "FECHA": "TOTAL",
         "Nº GUIA": "",
         "PROVEEDOR": "",
-        "LOTE PROVEEDOR": "",
-        "LOTE TRAZABILIDAD": "",
         "PROCEDENCIA": "",
         "Nº CP.": "",
         "Nº SACOS": _fmt_num(tot_sacos),
-        "KILOS": _fmt_num(tot_kilos),
+        "KILOS": f"{tot_kilos:.1f}" if tot_kilos is not None else "—",
         "PESO CAJA": "",
-        "TOTAL CAJAS": _fmt_num(tot_cajas),
+        "TOTAL CAJAS": f"{tot_cajas:.1f}" if tot_cajas is not None else "—",
         "CFO": ""
     }
     return base
@@ -1509,92 +1505,121 @@ def parse_rc_pd_08_tabla(rows):
 
 # ── RC.PD.09: Tabla por bloques de PLLA (impares col G, pares col N) ──────────
 def parse_rc_pd_09_tabla(rows):
-    """
-    RC.PD.09 — Estructura real del sheet (por bloques de 2 PLLAs en paralelo):
-    
-    Fila de fechas/PLLA:
-      Col C(2) = Fecha PLLA impar  |  Col G(6) = N°PLLA impar (1, 3, 5...)
-      Col K(10)= Fecha PLLA par    |  Col N(13)= N°PLLA par (2, 4, 6...)
-    
-    Luego filas de temperatura (ignorar para esta tabla).
-    
-    Fila marcadora: Col C(2) = 'KILOGRAMOS' y Col G(6)/'TOTAL'
-    Fila de KG (inmediatamente después):
-      Col G(6) = KG salida horno PLLA impar
-      Col M(12)= KG salida horno PLLA par
-    
-    Regla: ignorar bloques donde G y N no tienen N°PLLA válido (0-10).
-    Los lotes tienen 6, 7 u 8 PLLAs — solo procesamos los que existen.
-    """
     base = parse_rc_pd_09(rows)  # conservar métricas originales
 
-    # Estado del parser
-    blocks = []       # Lista de bloques: {plla_impar, fecha_impar, plla_par, fecha_par}
+    blocks = []
     cur_block = None
-    kg_row_pending = False  # Próxima fila con números es la de KG
+    kg_row_pending = False
+    
+    # We will use an iterator to easily peek/consume the next row if needed
+    i = 0
+    while i < len(rows):
+        row = rows[i]
+        c2  = _cell(row, 2)
+        g6  = _cell(row, 6)
+        k10 = _cell(row, 10)
+        n13 = _cell(row, 13)
 
-    for row in rows:
-        c2  = _cell(row, 2)   # Col C
-        g6  = _cell(row, 6)   # Col G
-        k10 = _cell(row, 10)  # Col K
-        n13 = _cell(row, 13)  # Col N
-
-        # ── Detectar fila de KG (viene después de la fila KILOGRAMOS/TOTAL) ──
         if kg_row_pending:
-            kg_impar = _pn(row, 6)   # Col G
-            kg_par   = _pn(row, 12)  # Col M
+            kg_impar = _pn(row, 6)
+            kg_par   = _pn(row, 12)
             if cur_block is not None:
                 cur_block["kg_impar"] = kg_impar
                 cur_block["kg_par"]   = kg_par
                 blocks.append(cur_block)
                 cur_block = None
             kg_row_pending = False
+            i += 1
             continue
 
-        # ── Detectar marcador de fila KILOGRAMOS ──
         if "KILOGRAMOS" in c2.upper() or "TOTAL" in g6.upper():
             kg_row_pending = True
+            i += 1
             continue
 
-        # ── Detectar fila de inicio de bloque (tiene N°PLLA en col G o N) ──
-        # N°PLLA impar: col G debe ser dígito 1-10
         g6_num = None
         if g6 and re.match(r'^\d{1,2}$', g6.strip()):
             g6_num = int(g6.strip())
 
-        # N°PLLA par: col N debe ser dígito 1-10
         n13_num = None
         if n13 and re.match(r'^\d{1,2}$', n13.strip()):
             n13_num = int(n13.strip())
 
-        # Necesitamos al menos un PLLA número válido
-        if g6_num is None and n13_num is None:
+        if g6_num is not None or n13_num is not None:
+            fecha_impar = c2 if (c2 and re.search(r'\d{1,2}[/-]\d{1,2}', c2)) else ""
+            fecha_par   = k10 if (k10 and re.search(r'\d{1,2}[/-]\d{1,2}', k10)) else ""
+            
+            # The next row usually contains Fecha Salida
+            f_sal_impar = ""
+            f_sal_par = ""
+            if i + 1 < len(rows):
+                next_row = rows[i+1]
+                nc2 = _cell(next_row, 2)
+                nk10 = _cell(next_row, 10)
+                f_sal_impar = nc2 if (nc2 and re.search(r'\d{1,2}[/-]\d{1,2}', nc2)) else ""
+                f_sal_par = nk10 if (nk10 and re.search(r'\d{1,2}[/-]\d{1,2}', nk10)) else ""
+            
+            # Now we look ahead to find humidities before we hit KILOGRAMOS
+            hum_ingreso_impar = None
+            hum_salida_impar = None
+            hum_ingreso_par = None
+            hum_salida_par = None
+            
+            j = i + 1
+            while j < len(rows):
+                look_row = rows[j]
+                lc2 = _cell(look_row, 2).upper()
+                lg6 = _cell(look_row, 6).upper()
+                if "KILOGRAMOS" in lc2 or "TOTAL" in lg6:
+                    break
+                
+                # Check for % H (Col 4 for Impar, Col 11 for Par)
+                h1 = _pn(look_row, 4)
+                if h1 is not None and 0 < h1 < 100:
+                    if hum_ingreso_impar is None: hum_ingreso_impar = h1
+                    hum_salida_impar = h1
+                
+                h2 = _pn(look_row, 11)
+                if h2 is not None and 0 < h2 < 100:
+                    if hum_ingreso_par is None: hum_ingreso_par = h2
+                    hum_salida_par = h2
+                    
+                j += 1
+
+            cur_block = {
+                "plla_impar": str(g6_num) if g6_num else "",
+                "fecha_impar": fecha_impar,
+                "f_salida_impar": f_sal_impar,
+                "hum_ingreso_impar": hum_ingreso_impar,
+                "hum_salida_impar": hum_salida_impar,
+                
+                "plla_par": str(n13_num) if n13_num else "",
+                "fecha_par": fecha_par,
+                "f_salida_par": f_sal_par,
+                "hum_ingreso_par": hum_ingreso_par,
+                "hum_salida_par": hum_salida_par,
+                
+                "kg_impar": None,
+                "kg_par": None,
+            }
+            
+            i += 1
             continue
+            
+        i += 1
 
-        # Verificar que tengamos fechas válidas
-        fecha_impar = c2 if (c2 and re.search(r'\d{1,2}[/-]\d{1,2}', c2)) else ""
-        fecha_par   = k10 if (k10 and re.search(r'\d{1,2}[/-]\d{1,2}', k10)) else ""
-
-        # Guardar bloque pendiente
-        cur_block = {
-            "plla_impar": str(g6_num) if g6_num else "",
-            "fecha_impar": fecha_impar,
-            "plla_par": str(n13_num) if n13_num else "",
-            "fecha_par": fecha_par,
-            "kg_impar": None,
-            "kg_par": None,
-        }
-
-    # Construir tabla_rows unificada de 3 columnas (N° PLLA, Fecha, KG Salida)
     flat_rows = []
-    kg_vals = []
     latest, latest_ts = "", 0
+    kg_vals = []
 
     for b in blocks:
         if b["plla_impar"] and b["kg_impar"] is not None:
             flat_rows.append({
                 "plla": b["plla_impar"],
-                "fecha": b["fecha_impar"] or "—",
+                "fecha_ingreso": b["fecha_impar"] or "—",
+                "fecha_salida": b["f_salida_impar"] or "—",
+                "hum_ingreso": f"{b['hum_ingreso_impar']}%" if b['hum_ingreso_impar'] is not None else "—",
+                "hum_salida": f"{b['hum_salida_impar']}%" if b['hum_salida_impar'] is not None else "—",
                 "kg_salida": _fmt_num(b["kg_impar"]),
                 "_kg_raw": b["kg_impar"],
                 "_plla_num": int(b["plla_impar"]) if b["plla_impar"].isdigit() else 999
@@ -1608,7 +1633,10 @@ def parse_rc_pd_09_tabla(rows):
         if b["plla_par"] and b["kg_par"] is not None:
             flat_rows.append({
                 "plla": b["plla_par"],
-                "fecha": b["fecha_par"] or "—",
+                "fecha_ingreso": b["fecha_par"] or "—",
+                "fecha_salida": b["f_salida_par"] or "—",
+                "hum_ingreso": f"{b['hum_ingreso_par']}%" if b['hum_ingreso_par'] is not None else "—",
+                "hum_salida": f"{b['hum_salida_par']}%" if b['hum_salida_par'] is not None else "—",
                 "kg_salida": _fmt_num(b["kg_par"]),
                 "_kg_raw": b["kg_par"],
                 "_plla_num": int(b["plla_par"]) if b["plla_par"].isdigit() else 999
@@ -1619,9 +1647,7 @@ def parse_rc_pd_09_tabla(rows):
                 latest_ts = dt.timestamp()
                 latest = b["fecha_par"]
 
-    # Ordenar secuencialmente por N° PLLA
     flat_rows.sort(key=lambda x: x["_plla_num"])
-    # Limpiar clave temporal de ordenamiento
     for r in flat_rows:
         del r["_plla_num"]
 
@@ -1630,7 +1656,10 @@ def parse_rc_pd_09_tabla(rows):
     base["tabla_rows"] = flat_rows
     base["tabla_total"] = {
         "plla": "TOTAL",
-        "fecha": "",
+        "fecha_ingreso": "",
+        "fecha_salida": "",
+        "hum_ingreso": "",
+        "hum_salida": "",
         "kg_salida": _fmt_num(total_kg),
         "_kg_raw": total_kg,
     }
@@ -1641,7 +1670,7 @@ def parse_rc_pd_09_tabla(rows):
     return base
 
 
-# ── RC.PD.11: Control de Sellado — Tabla Consolidada de 5 Columnas ────────────
+# ──
 def parse_rc_pd_11_tabla(rows, tab_idx=0):
     base = parse_rc_pd_11(rows)
 
