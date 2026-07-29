@@ -240970,7 +240970,7 @@ function renderTrazTabContent() {
       if (pd08.tabla_quebrado && pd08.tabla_quebrado.length) {
         const rA = pd08.tabla_quebrado.map(r => [r.fecha, r.plla, r.kg_sancochada]);
         const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, pd08.tabla_quebrado_total.kg_sancochada] : null;
-        const mA = pd08.merma_kg && pd08.merma_kg !== '—' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
+        const mA = null;
         html08a += buildTableHtml(['Fecha (Col C)','PLLA','Almendra Sancochada Kg'], rA, tA, mA, '', ['center', 'center', 'right']);
       } else {
         html08a += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
@@ -240994,7 +240994,7 @@ function renderTrazTabContent() {
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
       const rows09 = pd09.tabla_rows.map(r => [r.plla || '—', r.fecha || '—', r.kg_salida || '—']);
       const tot09 = pd09.tabla_total ? [pd09.tabla_total.plla || 'TOTAL', pd09.tabla_total.fecha || '', pd09.tabla_total.kg_salida || '—'] : null;
-      const hdrs09 = ['N° PLLA', 'Fecha', 'KG Salida'];
+      const hdrs09 = ['N° PLLA', 'FECHA', 'KG SALIDA'];
       html09 += buildTableHtml(hdrs09, rows09, tot09, null, '', ['center', 'center', 'right']);
     } else {
       html09 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
