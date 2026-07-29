@@ -1929,7 +1929,10 @@ def summarize_record(code, sheet_id):
 
         for tab_idx, tab in enumerate(tabs):
             try:
-                rows = get_table(sheet_id, tab["gid"])
+                if code == "RC.PD.09":
+                    rows = get_sheet_rows_csv(sheet_id, tab["gid"])
+                else:
+                    rows = get_table(sheet_id, tab["gid"])
                 info = parse_tab(code, rows, tab_idx=tab_idx)
                 record["byTab"][tab["name"]] = {
                     "rows": info["rows"],
@@ -1954,6 +1957,8 @@ def summarize_record(code, sheet_id):
                     record["latestDate"] = info["latestDate"]
 
                 for metric_name, metric in info["metrics"].items():
+                    if "avg" not in metric:
+                        continue
                     if metric_name not in metric_pool:
                         metric_pool[metric_name] = []
                     metric_pool[metric_name].append((tab["name"], metric["avg"]))
