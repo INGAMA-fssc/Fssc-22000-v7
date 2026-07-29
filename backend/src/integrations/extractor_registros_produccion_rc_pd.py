@@ -1326,7 +1326,7 @@ def parse_rc_pd_08_tabla(rows):
 
         # Sumar a clasificada solo Primeras (MEDIUM, MIDGET, TINY) y PEDAZOS
         if col1_up in ("MEDIUM", "MIDGET", "TINY", "PEDAZOS"):
-            val = _pn(row, 8)  # col I = kg
+            val = _pn(row, 10)  # col K = kg clasificada
             if val is not None:
                 cur_kg_clas += val
 
