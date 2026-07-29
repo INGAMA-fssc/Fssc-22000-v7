@@ -240604,8 +240604,23 @@ function renderTrazTabContent() {
         if (!val) return 0;
         if (typeof val === 'number') return val;
         let s = String(val).trim();
-        s = s.replace(/\./g, '');
-        s = s.replace(',', '.');
+        if (s.includes(',') && s.includes('.')) {
+            if (s.indexOf(',') < s.indexOf('.')) {
+                s = s.replace(/,/g, '');
+            } else {
+                s = s.replace(/\./g, '').replace(',', '.');
+            }
+        } else if (s.includes(',')) {
+            if (/,\d{3}$/.test(s)) {
+                s = s.replace(/,/g, '');
+            } else {
+                s = s.replace(/,/g, '.');
+            }
+        } else if (s.includes('.')) {
+            if (/\.\d{3}$/.test(s) && (s.match(/\./g) || []).length === 1) {
+                s = s.replace(/\./g, '');
+            }
+        }
         return parseFloat(s) || 0;
     }
 
@@ -240849,10 +240864,7 @@ function renderTrazTabContent() {
       
       const fmtNum = (val) => {
         if (val === null || val === undefined || val === '') return '—';
-        // Limpiamos formato string para operarlo como numero
-        let s = String(val).replace(/\./g, '').replace(',', '.');
-        if (s.includes(',')) s = String(val).replace(/,/g, ''); // fallback para formato gringo antiguo
-        const num = parseFloat(s);
+        const num = safeNum(val);
         return (!isNaN(num) && isFinite(num)) ? num.toLocaleString('es-ES', {minimumFractionDigits:1, maximumFractionDigits:1}) : val;
       };
 
