@@ -1575,6 +1575,7 @@ def parse_rc_pd_10_tabla(rows):
     # Sobrón (AC) es el penúltimo dato = último valor de AC en filas de datos
     mini_chia = None
     mini_chala = None
+    total_salida_horno = None
 
     for row in rows:
         # Soporte para el nuevo formato compacto
@@ -1591,15 +1592,18 @@ def parse_rc_pd_10_tabla(rows):
 
         is_data_row = bool(fecha) and re.match(r"^\d{1,2}[/-]\d{1,2}", fecha) and "TOTAL" not in fecha.upper()
 
-        # Detectar fila TOTAL (sin fecha): Chía=AB total, Chala=AD total
+        # Detectar fila TOTAL (sin fecha): Chía=AB total, Chala=AD total, Salida Horno=D total
         if not is_data_row:
             v_ab = _pn(row, 27)
             v_ad = _pn(row, 29)
-            if v_ab is not None or v_ad is not None:
+            v_salida = _pn(row, 3)
+            if v_ab is not None or v_ad is not None or v_salida is not None:
                 if mini_chia is None and v_ab is not None:
                     mini_chia = v_ab
                 if mini_chala is None and v_ad is not None:
                     mini_chala = v_ad
+                if total_salida_horno is None and v_salida is not None:
+                    total_salida_horno = v_salida
             continue
 
         plla = _cell(row, plla_idx)
@@ -1645,13 +1649,13 @@ def parse_rc_pd_10_tabla(rows):
     # (el dato que está justo antes de la fila de totales)
     mini_sobron = ac_vals[-1] if ac_vals else None
 
-    # Calcular merma: total kg procesados vs total declarado
-    total_clasificado = _safe_sum([v for v in [mini_chia, mini_chala, mini_sobron] if v])
+    # Calcular merma: total salida horno vs total cajas*20
+    # Se calcula como "total_salida_horno (del 09) - total_kg_all"
     merma = None
     merma_pct = None
-    if total_kg_all and total_clasificado:
-        merma = round(total_kg_all - total_clasificado, 4)
-        merma_pct = round(merma / total_kg_all * 100, 2) if total_kg_all else None
+    if total_salida_horno is not None and total_kg_all is not None:
+        merma = round(total_salida_horno - total_kg_all, 4)
+        merma_pct = round(merma / total_salida_horno * 100, 2) if total_salida_horno else None
 
     base["tabla_rows"] = tabla_rows
     base["tabla_total"] = {

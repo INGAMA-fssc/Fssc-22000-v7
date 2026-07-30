@@ -83506,7 +83506,22 @@ function renderTrazTabContent() {
       if (pd10.tabla_rows && pd10.tabla_rows.length) {
         const rows10 = pd10.tabla_rows.map(r => [r.fecha, r.plla, r.cajas, r.kilos, r.total_kg]);
         const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,pd10.tabla_total.total_kg] : null;
-        const merma10 = pd10.merma_kg && pd10.merma_kg !== '—' ? ['MERMA', '', '', pd10.merma_pct, pd10.merma_kg] : null;
+        
+        let calcMermaKg = pd10.merma_kg;
+        let calcMermaPct = pd10.merma_pct;
+
+        if (pd09 && pd09.tabla_total && (pd09.tabla_total.kg_salida || pd09.tabla_total.kilos) && pd10.tabla_total && pd10.tabla_total.total_kg) {
+             const inKg = safeNum(pd09.tabla_total.kg_salida || pd09.tabla_total.kilos);
+             const outKg = safeNum(pd10.tabla_total.total_kg);
+             if (inKg > 0) {
+                 const diff = inKg - outKg;
+                 const diffPct = (diff / inKg) * 100;
+                 calcMermaKg = diff.toLocaleString('es-ES', {minimumFractionDigits: 3, maximumFractionDigits: 3});
+                 calcMermaPct = diffPct.toFixed(2) + '%';
+             }
+        }
+
+        const merma10 = calcMermaKg && calcMermaKg !== '—' ? ['MERMA', '', '', calcMermaPct, calcMermaKg] : null;
         t10 = buildTableHtml(['Fecha (B)','N°PLLA (C)','Cajas (AE)','Kg/Caja','Total Kg'], rows10, tot10, merma10, '', ['center', 'center', 'right', 'right', 'right']);
       }
 
