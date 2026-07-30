@@ -75907,24 +75907,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "total_kg": "1.880",
             "_cajas_raw": 94.0,
             "_totalkg_raw": 1880.0
-          },
-          {
-            "fecha": "29-01",
-            "plla": "9",
-            "cajas": "51",
-            "kilos": "20",
-            "total_kg": "1.020",
-            "_cajas_raw": 51.0,
-            "_totalkg_raw": 1020.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "fecha": "TOTAL",
           "plla": "",
-          "cajas": "951",
+          "cajas": "900",
           "kilos": "20",
-          "total_kg": "19.020"
+          "total_kg": "18.000"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -75944,8 +75935,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kg": "38,50"
           }
         ],
-        "merma_kg": "18.756",
-        "merma_pct": "98.61%",
+        "merma_kg": "17.736",
+        "merma_pct": "98.53%",
         "tabla_total_general": "—"
       },
       "RG 02-CV": {
@@ -76324,15 +76315,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "runs_detail": [],
         "tabla_rows": [
           {
-            "fecha": "31-1",
-            "plla": "9",
-            "cajas": "149",
-            "kilos": "20",
-            "total_kg": "2.980",
-            "_cajas_raw": 149.0,
-            "_totalkg_raw": 2980.0
-          },
-          {
             "fecha": "2-2",
             "plla": "10",
             "cajas": "146",
@@ -76382,9 +76364,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "fecha": "TOTAL",
           "plla": "",
-          "cajas": "854",
+          "cajas": "705",
           "kilos": "20",
-          "total_kg": "17.080"
+          "total_kg": "14.100"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -76404,8 +76386,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kg": "41"
           }
         ],
-        "merma_kg": "16.808,50",
-        "merma_pct": "98.41%",
+        "merma_kg": "13.828,50",
+        "merma_pct": "98.07%",
         "tabla_total_general": "—"
       },
       "BSI 01-26": {

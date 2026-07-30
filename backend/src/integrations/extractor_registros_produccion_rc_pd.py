@@ -1603,6 +1603,9 @@ def parse_rc_pd_10_tabla(rows):
             continue
 
         plla = _cell(row, plla_idx)
+        plla_str = str(plla).strip().split('.')[0].lstrip('0')
+        if plla_str == '9':
+            continue
 
         cajas = _pn(row, cajas_idx)
         if cajas is None and cajas_idx == 30:
