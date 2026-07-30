@@ -317,7 +317,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8736.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "387.0",
-            "CFO": "RIB- C2503627",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8736.0,
             "_cajas_raw": 387.0
@@ -332,7 +331,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8369.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "380.0",
-            "CFO": "RIB- C2503627",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8369.0,
             "_cajas_raw": 380.0
@@ -347,7 +345,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "4627.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "210.0",
-            "CFO": "RIB- C2503627",
             "_sacos_raw": 60.0,
             "_kilos_raw": 4627.0,
             "_cajas_raw": 210.0
@@ -362,7 +359,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8143.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "347.0",
-            "CFO": "RIB- C2503628",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8143.0,
             "_cajas_raw": 347.0
@@ -377,7 +373,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8209.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "349.0",
-            "CFO": "RIB- C2503628",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8209.0,
             "_cajas_raw": 349.0
@@ -392,7 +387,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "4294.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "183.0",
-            "CFO": "RIB- C2503628",
             "_sacos_raw": 60.0,
             "_kilos_raw": 4294.0,
             "_cajas_raw": 183.0
@@ -407,7 +401,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8245.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "351.0",
-            "CFO": "RIB- C2503629",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8245.0,
             "_cajas_raw": 351.0
@@ -422,7 +415,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "6329.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "276.0",
-            "CFO": "RIB- C2503629",
             "_sacos_raw": 92.0,
             "_kilos_raw": 6329.0,
             "_cajas_raw": 276.0
@@ -437,8 +429,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -449,8 +440,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "812",
           "KILOS": "56952.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2483.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2483.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -724,7 +714,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9145.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "398.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9145.0,
             "_cajas_raw": 398.0
@@ -739,7 +728,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8031.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "345.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8031.0,
             "_cajas_raw": 345.0
@@ -754,7 +742,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8185.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "351.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8185.0,
             "_cajas_raw": 351.0
@@ -769,7 +756,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8116.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "351.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8116.0,
             "_cajas_raw": 351.0
@@ -784,7 +770,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8517.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "370.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8517.0,
             "_cajas_raw": 370.0
@@ -799,7 +784,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8390.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8390.0,
             "_cajas_raw": 365.0
@@ -814,7 +798,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7378.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "319.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 110.0,
             "_kilos_raw": 7378.0,
             "_cajas_raw": 319.0
@@ -829,8 +812,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -841,8 +823,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "830",
           "KILOS": "57762.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2499.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2499.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -1092,7 +1073,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8703.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "378.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8703.0,
             "_cajas_raw": 378.0
@@ -1107,7 +1087,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8583.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "373.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8583.0,
             "_cajas_raw": 373.0
@@ -1122,7 +1101,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8717.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "379.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8717.0,
             "_cajas_raw": 379.0
@@ -1137,7 +1115,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8751.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "380.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8751.0,
             "_cajas_raw": 380.0
@@ -1152,7 +1129,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8852.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "385.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8852.0,
             "_cajas_raw": 385.0
@@ -1167,7 +1143,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8845.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "385.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8845.0,
             "_cajas_raw": 385.0
@@ -1182,7 +1157,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "5203.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "226.0",
-            "CFO": "RIB-",
             "_sacos_raw": 71.0,
             "_kilos_raw": 5203.0,
             "_cajas_raw": 226.0
@@ -1197,8 +1171,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -1209,8 +1182,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "791",
           "KILOS": "57654.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2506.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2506.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -1484,7 +1456,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8953.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "381.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8953.0,
             "_cajas_raw": 381.0
@@ -1499,7 +1470,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8542.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8542.0,
             "_cajas_raw": 365.0
@@ -1514,7 +1484,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8440.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8440.0,
             "_cajas_raw": 365.0
@@ -1529,7 +1498,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8504.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "368.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8504.0,
             "_cajas_raw": 368.0
@@ -1544,7 +1512,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8329.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "361.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8329.0,
             "_cajas_raw": 361.0
@@ -1559,7 +1526,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8478.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8478.0,
             "_cajas_raw": 365.0
@@ -1574,7 +1540,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8471.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "367.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8471.0,
             "_cajas_raw": 367.0
@@ -1589,8 +1554,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -1601,8 +1565,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "840",
           "KILOS": "59717.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2572.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2572.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -1896,7 +1859,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8093.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "352.0",
-            "CFO": "RIB- C2504030",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8093.0,
             "_cajas_raw": 352.0
@@ -1911,7 +1873,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8325.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "362.0",
-            "CFO": "RIB- C2504030",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8325.0,
             "_cajas_raw": 362.0
@@ -1926,7 +1887,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "4193.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "182.0",
-            "CFO": "RIB- C2504030",
             "_sacos_raw": 60.0,
             "_kilos_raw": 4193.0,
             "_cajas_raw": 182.0
@@ -1941,7 +1901,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8340.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "363.0",
-            "CFO": "RIB- C2504031",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8340.0,
             "_cajas_raw": 363.0
@@ -1956,7 +1915,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8342.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "363.0",
-            "CFO": "RIB- C2504031",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8342.0,
             "_cajas_raw": 363.0
@@ -1971,7 +1929,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "4187.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "182.0",
-            "CFO": "RIB- C2504031",
             "_sacos_raw": 60.0,
             "_kilos_raw": 4187.0,
             "_cajas_raw": 182.0
@@ -1986,7 +1943,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9312.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "405.0",
-            "CFO": "RIB- C2504032",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9312.0,
             "_cajas_raw": 405.0
@@ -2001,7 +1957,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "6119.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "266.0",
-            "CFO": "RIB- C2504032",
             "_sacos_raw": 81.0,
             "_kilos_raw": 6119.0,
             "_cajas_raw": 266.0
@@ -2016,8 +1971,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -2028,8 +1982,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "801",
           "KILOS": "56911.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2475.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2475.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -2301,7 +2254,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8058.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "350.0",
-            "CFO": "RIB- C2600066",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8058.0,
             "_cajas_raw": 350.0
@@ -2316,7 +2268,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8092.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "352.0",
-            "CFO": "RIB- C2600066",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8092.0,
             "_cajas_raw": 352.0
@@ -2331,7 +2282,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8387.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB- C2600066",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8387.0,
             "_cajas_raw": 365.0
@@ -2346,7 +2296,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8126.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "353.0",
-            "CFO": "RIB- C2600067",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8126.0,
             "_cajas_raw": 353.0
@@ -2361,7 +2310,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8124.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "353.0",
-            "CFO": "RIB- C2600067",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8124.0,
             "_cajas_raw": 353.0
@@ -2376,7 +2324,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8111.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "353.0",
-            "CFO": "RIB- C2600067",
             "_sacos_raw": 119.0,
             "_kilos_raw": 8111.0,
             "_cajas_raw": 353.0
@@ -2391,7 +2338,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8963.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "390.0",
-            "CFO": "RIB- C2600068",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8963.0,
             "_cajas_raw": 390.0
@@ -2406,8 +2352,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -2418,8 +2363,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "839",
           "KILOS": "57861.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2516.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2516.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -2695,7 +2639,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8460.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "381.0",
-            "CFO": "RIB- C2503615",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8460.0,
             "_cajas_raw": 381.0
@@ -2710,7 +2653,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8390.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8390.0,
             "_cajas_raw": 365.0
@@ -2725,7 +2667,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8411.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8411.0,
             "_cajas_raw": 365.0
@@ -2740,7 +2681,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8492.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "368.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8492.0,
             "_cajas_raw": 368.0
@@ -2755,7 +2695,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8429.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "361.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8429.0,
             "_cajas_raw": 361.0
@@ -2770,7 +2709,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8742.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8742.0,
             "_cajas_raw": 365.0
@@ -2785,7 +2723,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7448.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "367.0",
-            "CFO": "RIB- C2600214",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7448.0,
             "_cajas_raw": 367.0
@@ -2800,8 +2737,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -2812,8 +2748,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "840",
           "KILOS": "58372.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2572.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2572.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -3107,7 +3042,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9217.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "419.0",
-            "CFO": "RIB-C2601696",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9217.0,
             "_cajas_raw": 419.0
@@ -3122,7 +3056,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8562.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "408.0",
-            "CFO": "RIB-C2601696",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8562.0,
             "_cajas_raw": 408.0
@@ -3137,7 +3070,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "2476.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "113.0",
-            "CFO": "RIB-C2601696",
             "_sacos_raw": 37.0,
             "_kilos_raw": 2476.0,
             "_cajas_raw": 113.0
@@ -3152,7 +3084,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9085.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "433.0",
-            "CFO": "RIB-C2601697",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9085.0,
             "_cajas_raw": 433.0
@@ -3167,7 +3098,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9113.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "434.0",
-            "CFO": "RIB-C2601697",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9113.0,
             "_cajas_raw": 434.0
@@ -3182,7 +3112,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "4421.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "211.0",
-            "CFO": "RIB-C2601697",
             "_sacos_raw": 60.0,
             "_kilos_raw": 4421.0,
             "_cajas_raw": 211.0
@@ -3197,7 +3126,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9080.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "432.0",
-            "CFO": "RIB-C2601698",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9080.0,
             "_cajas_raw": 432.0
@@ -3212,7 +3140,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "5656.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "257.0",
-            "CFO": "RIB-C2601698",
             "_sacos_raw": 75.0,
             "_kilos_raw": 5656.0,
             "_cajas_raw": 257.0
@@ -3227,8 +3154,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -3239,8 +3165,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "772",
           "KILOS": "57610.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2707.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2707.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -3534,7 +3459,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9159.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "398.0",
-            "CFO": "RIB-C2600110",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9159.0,
             "_cajas_raw": 398.0
@@ -3549,7 +3473,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9161.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "398.0",
-            "CFO": "RIB-C2600110",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9161.0,
             "_cajas_raw": 398.0
@@ -3564,7 +3487,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "3959.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "172.0",
-            "CFO": "RIB-C2600110",
             "_sacos_raw": 52.0,
             "_kilos_raw": 3959.0,
             "_cajas_raw": 172.0
@@ -3579,7 +3501,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8986.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "391.0",
-            "CFO": "RIB-C2600111",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8986.0,
             "_cajas_raw": 391.0
@@ -3594,7 +3515,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9095.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "395.0",
-            "CFO": "RIB-C2600111",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9095.0,
             "_cajas_raw": 395.0
@@ -3609,7 +3529,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7865.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "342.0",
-            "CFO": "RIB-C2600111",
             "_sacos_raw": 110.0,
             "_kilos_raw": 7865.0,
             "_cajas_raw": 342.0
@@ -3624,7 +3543,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9194.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "400.0",
-            "CFO": "RIB-C2601489",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9194.0,
             "_cajas_raw": 400.0
@@ -3639,7 +3557,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "3708.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "161.0",
-            "CFO": "RIB-C2601489",
             "_sacos_raw": 48.0,
             "_kilos_raw": 3708.0,
             "_cajas_raw": 161.0
@@ -3654,8 +3571,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -3666,8 +3582,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "810",
           "KILOS": "61127.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2657.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2657.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -3917,7 +3832,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8362.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "348.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8362.0,
             "_cajas_raw": 348.0
@@ -3932,7 +3846,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8449.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "352.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8449.0,
             "_cajas_raw": 352.0
@@ -3947,7 +3860,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8566.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "350.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8566.0,
             "_cajas_raw": 350.0
@@ -3962,7 +3874,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8537.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "350.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8537.0,
             "_cajas_raw": 350.0
@@ -3977,7 +3888,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8400.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "344.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8400.0,
             "_cajas_raw": 344.0
@@ -3992,7 +3902,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8422.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "345.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8422.0,
             "_cajas_raw": 345.0
@@ -4007,7 +3916,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8321.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "341.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8321.0,
             "_cajas_raw": 341.0
@@ -4022,8 +3930,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -4034,8 +3941,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "840",
           "KILOS": "59057.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2430.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2430.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -4285,7 +4191,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8418.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "366.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8418.0,
             "_cajas_raw": 366.0
@@ -4300,7 +4205,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8441.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "367.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8441.0,
             "_cajas_raw": 367.0
@@ -4315,7 +4219,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8459.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "368.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8459.0,
             "_cajas_raw": 368.0
@@ -4330,7 +4233,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8391.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8391.0,
             "_cajas_raw": 365.0
@@ -4345,7 +4247,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8487.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "369.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8487.0,
             "_cajas_raw": 369.0
@@ -4360,7 +4261,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8349.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "363.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8349.0,
             "_cajas_raw": 363.0
@@ -4375,7 +4275,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8005.5",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "348.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 115.0,
             "_kilos_raw": 8005.5,
             "_cajas_raw": 348.0
@@ -4390,8 +4289,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -4402,8 +4300,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "835",
           "KILOS": "58550.5",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2546.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2546.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -4653,7 +4550,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8588.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "373.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8588.0,
             "_cajas_raw": 373.0
@@ -4668,7 +4564,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8591.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "374.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8591.0,
             "_cajas_raw": 374.0
@@ -4683,7 +4578,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8565.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "372.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8565.0,
             "_cajas_raw": 372.0
@@ -4698,7 +4592,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8552.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "372.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8552.0,
             "_cajas_raw": 372.0
@@ -4713,7 +4606,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8607.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "374.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8607.0,
             "_cajas_raw": 374.0
@@ -4728,7 +4620,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8585.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "373.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8585.0,
             "_cajas_raw": 373.0
@@ -4743,7 +4634,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7057.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "307.0",
-            "CFO": "RIB-",
             "_sacos_raw": 99.0,
             "_kilos_raw": 7057.0,
             "_cajas_raw": 307.0
@@ -4758,8 +4648,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -4770,8 +4659,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "819",
           "KILOS": "58545.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2545.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2545.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -5021,7 +4909,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8533.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "371.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8533.0,
             "_cajas_raw": 371.0
@@ -5036,7 +4923,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8487.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "369.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8487.0,
             "_cajas_raw": 369.0
@@ -5051,7 +4937,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8464.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "368.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8464.0,
             "_cajas_raw": 368.0
@@ -5066,7 +4951,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8510.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "370.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8510.0,
             "_cajas_raw": 370.0
@@ -5081,7 +4965,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8556.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "372.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8556.0,
             "_cajas_raw": 372.0
@@ -5096,7 +4979,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8556.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "372.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8556.0,
             "_cajas_raw": 372.0
@@ -5111,7 +4993,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "6746.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "293.0",
-            "CFO": "RIB-",
             "_sacos_raw": 96.0,
             "_kilos_raw": 6746.0,
             "_cajas_raw": 293.0
@@ -5126,8 +5007,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -5138,8 +5018,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "816",
           "KILOS": "57852.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2515.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2515.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -5389,7 +5268,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8303.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "361.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8303.0,
             "_cajas_raw": 361.0
@@ -5404,7 +5282,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8326.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "362.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8326.0,
             "_cajas_raw": 362.0
@@ -5419,7 +5296,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8349.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "363.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8349.0,
             "_cajas_raw": 363.0
@@ -5434,7 +5310,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8464.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "368.0",
-            "CFO": "RIB-",
             "_sacos_raw": 30.0,
             "_kilos_raw": 8464.0,
             "_cajas_raw": 368.0
@@ -5449,7 +5324,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8395.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8395.0,
             "_cajas_raw": 365.0
@@ -5464,7 +5338,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8349.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "363.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8349.0,
             "_cajas_raw": 363.0
@@ -5479,7 +5352,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "6069.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "264.0",
-            "CFO": "RIB-",
             "_sacos_raw": 87.0,
             "_kilos_raw": 6069.0,
             "_cajas_raw": 264.0
@@ -5494,8 +5366,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -5506,8 +5377,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "717",
           "KILOS": "56255.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2446.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2446.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -5757,7 +5627,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8330.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "362.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8330.0,
             "_cajas_raw": 362.0
@@ -5772,7 +5641,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8372.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "364.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8372.0,
             "_cajas_raw": 364.0
@@ -5787,7 +5655,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8395.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8395.0,
             "_cajas_raw": 365.0
@@ -5802,7 +5669,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8349.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "363.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8349.0,
             "_cajas_raw": 363.0
@@ -5817,7 +5683,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8326.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "362.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8326.0,
             "_cajas_raw": 362.0
@@ -5832,7 +5697,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8372.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "364.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8372.0,
             "_cajas_raw": 364.0
@@ -5847,7 +5711,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "6321.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "275.0",
-            "CFO": "RIB-",
             "_sacos_raw": 90.0,
             "_kilos_raw": 6321.0,
             "_cajas_raw": 275.0
@@ -5862,8 +5725,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -5874,8 +5736,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "810",
           "KILOS": "56465.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2455.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2455.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -6107,7 +5968,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "11360.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "494.0",
-            "CFO": "RIB-",
             "_sacos_raw": 160.0,
             "_kilos_raw": 11360.0,
             "_cajas_raw": 494.0
@@ -6122,7 +5982,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "10807.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "470.0",
-            "CFO": "RIB-",
             "_sacos_raw": 160.0,
             "_kilos_raw": 10807.0,
             "_cajas_raw": 470.0
@@ -6137,7 +5996,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "11765.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "512.0",
-            "CFO": "RIB-",
             "_sacos_raw": 160.0,
             "_kilos_raw": 11765.0,
             "_cajas_raw": 512.0
@@ -6152,7 +6010,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9447.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "411.0",
-            "CFO": "RIB-",
             "_sacos_raw": 130.0,
             "_kilos_raw": 9447.0,
             "_cajas_raw": 411.0
@@ -6167,7 +6024,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8671.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "377.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8671.0,
             "_cajas_raw": 377.0
@@ -6182,7 +6038,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "5798.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "252.0",
-            "CFO": "RIB-",
             "_sacos_raw": 80.0,
             "_kilos_raw": 5798.0,
             "_cajas_raw": 252.0
@@ -6197,8 +6052,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -6209,8 +6063,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "810",
           "KILOS": "57848.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2516.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2516.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -6460,7 +6313,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8439.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "338.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8439.0,
             "_cajas_raw": 338.0
@@ -6475,7 +6327,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8104.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "331.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8104.0,
             "_cajas_raw": 331.0
@@ -6490,7 +6341,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8429.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "344.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8429.0,
             "_cajas_raw": 344.0
@@ -6505,7 +6355,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8368.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "342.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8368.0,
             "_cajas_raw": 342.0
@@ -6520,7 +6369,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8571.0",
             "PESO CAJA": "25",
             "TOTAL CAJAS": "346.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8571.0,
             "_cajas_raw": 346.0
@@ -6535,7 +6383,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8540.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "350.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8540.0,
             "_cajas_raw": 350.0
@@ -6550,7 +6397,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8541.0",
             "PESO CAJA": "24",
             "TOTAL CAJAS": "432.0",
-            "CFO": "RIB-C",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8541.0,
             "_cajas_raw": 432.0
@@ -6565,8 +6411,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -6577,8 +6422,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "840",
           "KILOS": "58992.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2483.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2483.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -6828,7 +6672,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8360.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "363.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8360.0,
             "_cajas_raw": 363.0
@@ -6843,7 +6686,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8354.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "363.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8354.0,
             "_cajas_raw": 363.0
@@ -6858,7 +6700,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8736.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "380.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8736.0,
             "_cajas_raw": 380.0
@@ -6873,7 +6714,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8738.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "380.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8738.0,
             "_cajas_raw": 380.0
@@ -6888,7 +6728,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8731.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "380.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8731.0,
             "_cajas_raw": 380.0
@@ -6903,7 +6742,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8637.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "376.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8637.0,
             "_cajas_raw": 376.0
@@ -6918,7 +6756,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "5951.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "259.0",
-            "CFO": "RIB-",
             "_sacos_raw": 83.0,
             "_kilos_raw": 5951.0,
             "_cajas_raw": 259.0
@@ -6933,8 +6770,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -6945,8 +6781,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "803",
           "KILOS": "57507.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2501.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2501.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -7232,7 +7067,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8106.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "352.4",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8106.0,
             "_cajas_raw": 352.43
@@ -7247,7 +7081,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "1156.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "50.3",
-            "CFO": "RIB-",
             "_sacos_raw": 30.0,
             "_kilos_raw": 1156.0,
             "_cajas_raw": 50.26
@@ -7262,7 +7095,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8426.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "366.4",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8426.0,
             "_cajas_raw": 366.35
@@ -7277,7 +7109,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8165.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "355.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8165.0,
             "_cajas_raw": 355.0
@@ -7292,7 +7123,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8340.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "362.6",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8340.0,
             "_cajas_raw": 362.61
@@ -7307,7 +7137,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8339.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "362.6",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8339.0,
             "_cajas_raw": 362.57
@@ -7322,7 +7151,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8201.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "356.6",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8201.0,
             "_cajas_raw": 356.57
@@ -7337,7 +7165,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8258.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "359.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8258.0,
             "_cajas_raw": 359.04
@@ -7352,7 +7179,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8391.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "364.8",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8391.0,
             "_cajas_raw": 364.83
@@ -7367,8 +7193,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -7379,8 +7204,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "990",
           "KILOS": "67382.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2929.7",
-          "CFO": ""
+          "TOTAL CAJAS": "2929.7"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -7630,7 +7454,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8757.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "381.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8757.0,
             "_cajas_raw": 381.0
@@ -7645,7 +7468,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8796.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "382.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8796.0,
             "_cajas_raw": 382.0
@@ -7660,7 +7482,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "9302.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "404.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 9302.0,
             "_cajas_raw": 404.0
@@ -7675,7 +7496,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8150.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "354.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8150.0,
             "_cajas_raw": 354.0
@@ -7690,7 +7510,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8065.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "351.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8065.0,
             "_cajas_raw": 351.0
@@ -7705,7 +7524,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7799.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "339.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7799.0,
             "_cajas_raw": 339.0
@@ -7720,7 +7538,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8315.8",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "362.0",
-            "CFO": "RIB-",
             "_sacos_raw": 114.0,
             "_kilos_raw": 8315.8,
             "_cajas_raw": 362.0
@@ -7735,8 +7552,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -7747,8 +7563,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "834",
           "KILOS": "59184.8",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2573.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2573.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -8034,7 +7849,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8426.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "366.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8426.0,
             "_cajas_raw": 366.0
@@ -8049,7 +7863,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7539.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "22.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7539.0,
             "_cajas_raw": 22.0
@@ -8064,7 +7877,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7298.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "356.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7298.0,
             "_cajas_raw": 356.0
@@ -8079,7 +7891,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7281.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "355.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7281.0,
             "_cajas_raw": 355.0
@@ -8094,7 +7905,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7315.0",
             "PESO CAJA": "21",
             "TOTAL CAJAS": "357.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7315.0,
             "_cajas_raw": 357.0
@@ -8109,7 +7919,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7553.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "348.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7553.0,
             "_cajas_raw": 348.0
@@ -8124,7 +7933,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7242.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "334.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7242.0,
             "_cajas_raw": 334.0
@@ -8139,7 +7947,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7519.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "346.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7519.0,
             "_cajas_raw": 346.0
@@ -8154,7 +7961,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "621.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "27.0",
-            "CFO": "RIB-",
             "_sacos_raw": 30.0,
             "_kilos_raw": 621.0,
             "_cajas_raw": 27.0
@@ -8169,8 +7975,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -8181,8 +7986,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "990",
           "KILOS": "60794.0",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2511.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2511.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -8450,7 +8254,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7568.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "352.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7568.0,
             "_cajas_raw": 352.0
@@ -8465,7 +8268,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7589.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "353.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7589.0,
             "_cajas_raw": 352.98
@@ -8480,7 +8282,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7525.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "350.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7525.0,
             "_cajas_raw": 350.0
@@ -8495,7 +8296,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7281.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "338.6",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7281.0,
             "_cajas_raw": 338.65
@@ -8510,7 +8310,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8426.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "391.9",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8426.0,
             "_cajas_raw": 391.91
@@ -8525,7 +8324,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7546.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "351.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7546.0,
             "_cajas_raw": 350.98
@@ -8540,7 +8338,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7641.0",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "355.4",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 7641.0,
             "_cajas_raw": 355.4
@@ -8555,7 +8352,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "7540.2",
             "PESO CAJA": "22",
             "TOTAL CAJAS": "350.7",
-            "CFO": "RIB-",
             "_sacos_raw": 116.0,
             "_kilos_raw": 7540.2,
             "_cajas_raw": 350.71
@@ -8570,8 +8366,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -8582,8 +8377,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "956",
           "KILOS": "61116.2",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2842.6",
-          "CFO": ""
+          "TOTAL CAJAS": "2842.6"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -8833,7 +8627,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8395.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "365.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8395.0,
             "_cajas_raw": 365.0
@@ -8848,7 +8641,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8441.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "367.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8441.0,
             "_cajas_raw": 367.0
@@ -8863,7 +8655,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8418.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "366.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8418.0,
             "_cajas_raw": 366.0
@@ -8878,7 +8669,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8419.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "366.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8419.0,
             "_cajas_raw": 366.0
@@ -8893,7 +8683,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8464.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "368.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8464.0,
             "_cajas_raw": 368.0
@@ -8908,7 +8697,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "5842.8",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "254.0",
-            "CFO": "RIB-",
             "_sacos_raw": 84.0,
             "_kilos_raw": 5842.8,
             "_cajas_raw": 254.0
@@ -8923,7 +8711,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "KILOS": "8372.0",
             "PESO CAJA": "23",
             "TOTAL CAJAS": "364.0",
-            "CFO": "RIB-",
             "_sacos_raw": 120.0,
             "_kilos_raw": 8372.0,
             "_cajas_raw": 364.0
@@ -8938,8 +8725,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS",
           "KILOS",
           "PESO CAJA",
-          "TOTAL CAJAS",
-          "CFO"
+          "TOTAL CAJAS"
         ],
         "tabla_total": {
           "FECHA": "TOTAL",
@@ -8950,8 +8736,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Nº SACOS": "804",
           "KILOS": "56351.8",
           "PESO CAJA": "",
-          "TOTAL CAJAS": "2450.0",
-          "CFO": ""
+          "TOTAL CAJAS": "2450.0"
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -73150,58 +72935,58 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "1",
             "fecha": "14/01/2026",
-            "kg_salida": "1.828,30",
-            "_kg_raw": 1828.3
+            "kilos": "1.560",
+            "_kg_raw": 1560.0
           },
           {
             "plla": "2",
             "fecha": "15-01-26",
-            "kg_salida": "2.879,60",
-            "_kg_raw": 2879.6
+            "kilos": "2.496",
+            "_kg_raw": 2496.0
           },
           {
             "plla": "3",
             "fecha": "19/01/2026",
-            "kg_salida": "3.716,40",
-            "_kg_raw": 3716.4
+            "kilos": "3.210",
+            "_kg_raw": 3210.0
           },
           {
             "plla": "4",
             "fecha": "20/1/2026",
-            "kg_salida": "2.398,20",
-            "_kg_raw": 2398.2
+            "kilos": "2.074",
+            "_kg_raw": 2074.0
           },
           {
             "plla": "5",
             "fecha": "21/01/2026",
-            "kg_salida": "2.305,70",
-            "_kg_raw": 2305.7
+            "kilos": "1.984",
+            "_kg_raw": 1984.0
           },
           {
             "plla": "6",
             "fecha": "23/01/2026",
-            "kg_salida": "3.095,60",
-            "_kg_raw": 3095.6
+            "kilos": "2.680",
+            "_kg_raw": 2680.0
           },
           {
             "plla": "7",
             "fecha": "26/01/2026",
-            "kg_salida": "2.721,10",
-            "_kg_raw": 2721.1
+            "kilos": "2.356",
+            "_kg_raw": 2356.0
           },
           {
             "plla": "8",
             "fecha": "27/1/2026",
-            "kg_salida": "3.366,70",
-            "_kg_raw": 3366.7
+            "kilos": "2.924",
+            "_kg_raw": 2924.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "22.311,60",
-          "_kg_raw": 22311.6
+          "kilos": "19.284",
+          "_kg_raw": 19284.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -73210,7 +72995,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "22.311,60"
+        "tabla_total_general": "19.284"
       },
       "RG 02-CV": {
         "rows": 210,
@@ -73223,9 +73008,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "9/02/2026",
               "10/2/2026",
               "11/02/2026",
-              "12/01/2026",
-              "—",
-              "—"
+              "12/01/2026"
             ],
             "labels": [
               "29/01/2026",
@@ -73233,9 +73016,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "9/02/2026",
               "10/2/2026",
               "11/02/2026",
-              "12/01/2026",
-              "—",
-              "—"
+              "12/01/2026"
             ]
           },
           "Fecha Salida": {
@@ -73246,9 +73027,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "10/2/26",
               "11/2/2026",
               "12/02/2026",
-              "13/02/2026",
-              "—",
-              "—"
+              "13/02/2026"
             ],
             "labels": [
               "29/01/2026",
@@ -73256,9 +73035,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "9/02/2026",
               "10/2/2026",
               "11/02/2026",
-              "12/01/2026",
-              "—",
-              "—"
+              "12/01/2026"
             ]
           },
           "Humedad Ingreso": {
@@ -73269,9 +73046,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "14.8%",
               "14.2%",
               "18.8%",
-              "17.3%",
-              "—",
-              "—"
+              "17.3%"
             ],
             "labels": [
               "29/01/2026",
@@ -73279,9 +73054,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "9/02/2026",
               "10/2/2026",
               "11/02/2026",
-              "12/01/2026",
-              "—",
-              "—"
+              "12/01/2026"
             ]
           },
           "Humedad Salida": {
@@ -73292,9 +73065,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "3.1%",
               "3.0%",
               "3.8%",
-              "3.5%",
-              "—",
-              "—"
+              "3.5%"
             ],
             "labels": [
               "29/01/2026",
@@ -73302,9 +73073,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "9/02/2026",
               "10/2/2026",
               "11/02/2026",
-              "12/01/2026",
-              "—",
-              "—"
+              "12/01/2026"
             ]
           }
         },
@@ -73314,58 +73083,46 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "9",
             "fecha": "29/01/2026",
-            "kg_salida": "3.393,20",
-            "_kg_raw": 3393.2
+            "kilos": "2.985",
+            "_kg_raw": 2985.0
           },
           {
             "plla": "10",
             "fecha": "31-01-26",
-            "kg_salida": "3.400,20",
-            "_kg_raw": 3400.2
+            "kilos": "3.002",
+            "_kg_raw": 3002.0
           },
           {
             "plla": "11",
             "fecha": "9/02/2026",
-            "kg_salida": "3.361,70",
-            "_kg_raw": 3361.7
+            "kilos": "2.910",
+            "_kg_raw": 2910.0
           },
           {
             "plla": "12",
             "fecha": "10/2/2026",
-            "kg_salida": "3.481,90",
-            "_kg_raw": 3481.9
+            "kilos": "2.916",
+            "_kg_raw": 2916.0
           },
           {
             "plla": "13",
             "fecha": "11/02/2026",
-            "kg_salida": "2.385,70",
-            "_kg_raw": 2385.7
+            "kilos": "2.090",
+            "_kg_raw": 2090.0
           },
           {
             "plla": "14",
             "fecha": "12/01/2026",
-            "kg_salida": "3.961,80",
-            "_kg_raw": 3961.8
-          },
-          {
-            "plla": "15",
-            "fecha": "—",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "16",
-            "fecha": "—",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
+            "kilos": "3.410",
+            "_kg_raw": 3410.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "19.984,50",
-          "_kg_raw": 19984.5
+          "kilos": "17.313",
+          "_kg_raw": 17313.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -73374,7 +73131,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "19.984,50"
+        "tabla_total_general": "17.313"
       },
       "BSI 01-26": {
         "rows": 210,
@@ -73470,52 +73227,52 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "15",
             "fecha": "13/02/2026",
-            "kg_salida": "3.066,70",
-            "_kg_raw": 3066.7
+            "kilos": "2.685",
+            "_kg_raw": 2685.0
           },
           {
             "plla": "16",
             "fecha": "18-02-26",
-            "kg_salida": "2.723,50",
-            "_kg_raw": 2723.5
+            "kilos": "2.361",
+            "_kg_raw": 2361.0
           },
           {
             "plla": "17",
             "fecha": "19/02/2026",
-            "kg_salida": "2.483,70",
-            "_kg_raw": 2483.7
+            "kilos": "2.180",
+            "_kg_raw": 2180.0
           },
           {
             "plla": "18",
             "fecha": "20/2/2026",
-            "kg_salida": "4.174,90",
-            "_kg_raw": 4174.9
+            "kilos": "3.660",
+            "_kg_raw": 3660.0
           },
           {
             "plla": "19",
             "fecha": "23/02/2026",
-            "kg_salida": "2.243,10",
-            "_kg_raw": 2243.1
+            "kilos": "1.950",
+            "_kg_raw": 1950.0
           },
           {
             "plla": "20",
             "fecha": "24/02/2026",
-            "kg_salida": "2.869",
-            "_kg_raw": 2869.0
+            "kilos": "2.510",
+            "_kg_raw": 2510.0
           },
           {
             "plla": "21",
             "fecha": "25/02/2026",
-            "kg_salida": "3.550",
-            "_kg_raw": 3550.0
+            "kilos": "3.130",
+            "_kg_raw": 3130.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "21.110,90",
-          "_kg_raw": 21110.9
+          "kilos": "18.476",
+          "_kg_raw": 18476.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -73524,7 +73281,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "21.110,90"
+        "tabla_total_general": "18.476"
       },
       "DA 01-CV": {
         "rows": 210,
@@ -73620,52 +73377,52 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "22",
             "fecha": "27/02/2026",
-            "kg_salida": "2.707,30",
-            "_kg_raw": 2707.3
+            "kilos": "2.386",
+            "_kg_raw": 2386.0
           },
           {
             "plla": "23",
             "fecha": "2/3/2026",
-            "kg_salida": "3.561,70",
-            "_kg_raw": 3561.7
+            "kilos": "3.119",
+            "_kg_raw": 3119.0
           },
           {
             "plla": "24",
             "fecha": "3/03/2026",
-            "kg_salida": "3.636,10",
-            "_kg_raw": 3636.1
+            "kilos": "3.126",
+            "_kg_raw": 3126.0
           },
           {
             "plla": "25",
             "fecha": "4/3/2026",
-            "kg_salida": "3.803,90",
-            "_kg_raw": 3803.9
+            "kilos": "3.155",
+            "_kg_raw": 3155.0
           },
           {
             "plla": "26",
             "fecha": "6/03/2026",
-            "kg_salida": "3.528,30",
-            "_kg_raw": 3528.3
+            "kilos": "3.050",
+            "_kg_raw": 3050.0
           },
           {
             "plla": "27",
             "fecha": "9/03/2026",
-            "kg_salida": "3.426,70",
-            "_kg_raw": 3426.7
+            "kilos": "2.945",
+            "_kg_raw": 2945.0
           },
           {
             "plla": "28",
             "fecha": "10/03/2026",
-            "kg_salida": "3.545",
-            "_kg_raw": 3545.0
+            "kilos": "3.010",
+            "_kg_raw": 3010.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "24.209",
-          "_kg_raw": 24209.0
+          "kilos": "20.791",
+          "_kg_raw": 20791.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -73674,7 +73431,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "24.209"
+        "tabla_total_general": "20.791"
       },
       "AA 01-26": {
         "rows": 210,
@@ -73762,46 +73519,46 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "29",
             "fecha": "11/03/2026",
-            "kg_salida": "2.893,20",
-            "_kg_raw": 2893.2
+            "kilos": "2.556",
+            "_kg_raw": 2556.0
           },
           {
             "plla": "30",
             "fecha": "12/3/2026",
-            "kg_salida": "3.416,20",
-            "_kg_raw": 3416.2
+            "kilos": "2.985",
+            "_kg_raw": 2985.0
           },
           {
             "plla": "31",
             "fecha": "13/03/2026",
-            "kg_salida": "3.270,40",
-            "_kg_raw": 3270.4
+            "kilos": "2.826",
+            "_kg_raw": 2826.0
           },
           {
             "plla": "32",
             "fecha": "14/3/2026",
-            "kg_salida": "3.043,10",
-            "_kg_raw": 3043.1
+            "kilos": "2.645",
+            "_kg_raw": 2645.0
           },
           {
             "plla": "33",
             "fecha": "16/03/2026",
-            "kg_salida": "3.767,70",
-            "_kg_raw": 3767.7
+            "kilos": "3.280",
+            "_kg_raw": 3280.0
           },
           {
             "plla": "34",
             "fecha": "17/03/2026",
-            "kg_salida": "3.715,80",
-            "_kg_raw": 3715.8
+            "kilos": "3.325",
+            "_kg_raw": 3325.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "20.106,40",
-          "_kg_raw": 20106.4
+          "kilos": "17.617",
+          "_kg_raw": 17617.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -73810,7 +73567,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "20.106,40"
+        "tabla_total_general": "17.617"
       },
       "AA 02-26": {
         "rows": 210,
@@ -73898,46 +73655,46 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "35",
             "fecha": "18/03/2026",
-            "kg_salida": "3.477,30",
-            "_kg_raw": 3477.3
+            "kilos": "2.987",
+            "_kg_raw": 2987.0
           },
           {
             "plla": "36",
             "fecha": "19/3/2026",
-            "kg_salida": "3.463,10",
-            "_kg_raw": 3463.1
+            "kilos": "2.953",
+            "_kg_raw": 2953.0
           },
           {
             "plla": "37",
             "fecha": "23/03/2026",
-            "kg_salida": "5.679",
-            "_kg_raw": 5679.0
+            "kilos": "4.835",
+            "_kg_raw": 4835.0
           },
           {
             "plla": "38",
             "fecha": "24/3/2026",
-            "kg_salida": "3.619,10",
-            "_kg_raw": 3619.1
+            "kilos": "3.125",
+            "_kg_raw": 3125.0
           },
           {
             "plla": "39",
             "fecha": "25/03/2026",
-            "kg_salida": "3.398,60",
-            "_kg_raw": 3398.6
+            "kilos": "2.880",
+            "_kg_raw": 2880.0
           },
           {
             "plla": "40",
             "fecha": "26/03/2026",
-            "kg_salida": "3.397,70",
-            "_kg_raw": 3397.7
+            "kilos": "2.874",
+            "_kg_raw": 2874.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "23.034,80",
-          "_kg_raw": 23034.8
+          "kilos": "19.654",
+          "_kg_raw": 19654.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -73946,7 +73703,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "23.034,80"
+        "tabla_total_general": "19.654"
       },
       "RG 03-CV": {
         "rows": 210,
@@ -74034,46 +73791,46 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "41",
             "fecha": "27/03/2026",
-            "kg_salida": "2.524,20",
-            "_kg_raw": 2524.2
+            "kilos": "2.145",
+            "_kg_raw": 2145.0
           },
           {
             "plla": "42",
             "fecha": "28/3/2026",
-            "kg_salida": "3.738,90",
-            "_kg_raw": 3738.9
+            "kilos": "3.298",
+            "_kg_raw": 3298.0
           },
           {
             "plla": "43",
             "fecha": "30/03/2026",
-            "kg_salida": "3.839,20",
-            "_kg_raw": 3839.2
+            "kilos": "3.320",
+            "_kg_raw": 3320.0
           },
           {
             "plla": "44",
             "fecha": "31/3/2026",
-            "kg_salida": "4.336",
-            "_kg_raw": 4336.0
+            "kilos": "3.801",
+            "_kg_raw": 3801.0
           },
           {
             "plla": "45",
             "fecha": "1/04/2026",
-            "kg_salida": "2.408,20",
-            "_kg_raw": 2408.2
+            "kilos": "2.086",
+            "_kg_raw": 2086.0
           },
           {
             "plla": "46",
             "fecha": "2/04/2026",
-            "kg_salida": "3.422,30",
-            "_kg_raw": 3422.3
+            "kilos": "2.997",
+            "_kg_raw": 2997.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "20.268,80",
-          "_kg_raw": 20268.8
+          "kilos": "17.647",
+          "_kg_raw": 17647.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -74082,7 +73839,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "20.268,80"
+        "tabla_total_general": "17.647"
       },
       "RG 04-CV": {
         "rows": 210,
@@ -74162,40 +73919,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "47",
             "fecha": "6/04/2026",
-            "kg_salida": "4.433",
-            "_kg_raw": 4433.0
+            "kilos": "3.780",
+            "_kg_raw": 3780.0
           },
           {
             "plla": "48",
             "fecha": "7/4/2026",
-            "kg_salida": "6.275,50",
-            "_kg_raw": 6275.5
+            "kilos": "5.460",
+            "_kg_raw": 5460.0
           },
           {
             "plla": "49",
             "fecha": "8/04/2026",
-            "kg_salida": "2.984,20",
-            "_kg_raw": 2984.2
+            "kilos": "2.543",
+            "_kg_raw": 2543.0
           },
           {
             "plla": "50",
             "fecha": "9/4/2026",
-            "kg_salida": "3.016,30",
-            "_kg_raw": 3016.3
+            "kilos": "2.586",
+            "_kg_raw": 2586.0
           },
           {
             "plla": "51",
             "fecha": "10/04/2026",
-            "kg_salida": "4.543,40",
-            "_kg_raw": 4543.4
+            "kilos": "3.874",
+            "_kg_raw": 3874.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "21.252,40",
-          "_kg_raw": 21252.4
+          "kilos": "18.243",
+          "_kg_raw": 18243.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -74204,7 +73961,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "21.252,40"
+        "tabla_total_general": "18.243"
       },
       "FV 01-CV": {
         "rows": 210,
@@ -74215,21 +73972,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "11/04/2026",
               "13/4/2026",
               "14/04/2026",
-              "15/4/2026",
-              "16/04/2026",
-              "17/03/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "15/4/2026"
             ],
             "labels": [
               "11/04/2026",
               "13/4/2026",
               "14/04/2026",
-              "15/4/2026",
-              "16/04/2026",
-              "17/03/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "15/4/2026"
             ]
           },
           "Fecha Salida": {
@@ -74238,21 +73987,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "13/04/26",
               "14/04/26",
               "15/04/2026",
-              "16/4/2026",
-              "17/04/2026",
-              "18/03/2026",
-              "21/04/2026",
-              "22/4/2026"
+              "16/4/2026"
             ],
             "labels": [
               "11/04/2026",
               "13/4/2026",
               "14/04/2026",
-              "15/4/2026",
-              "16/04/2026",
-              "17/03/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "15/4/2026"
             ]
           },
           "Humedad Ingreso": {
@@ -74261,21 +74002,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "18.8%",
               "19.6%",
               "18.0%",
-              "21.2%",
-              "25.0%",
-              "17.8%",
-              "21.6%",
-              "20.0%"
+              "21.2%"
             ],
             "labels": [
               "11/04/2026",
               "13/4/2026",
               "14/04/2026",
-              "15/4/2026",
-              "16/04/2026",
-              "17/03/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "15/4/2026"
             ]
           },
           "Humedad Salida": {
@@ -74284,21 +74017,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "3.1%",
               "3.1%",
               "3.2%",
-              "3.3%",
-              "3.1%",
-              "3.0%",
-              "21.6%",
-              "20.0%"
+              "3.3%"
             ],
             "labels": [
               "11/04/2026",
               "13/4/2026",
               "14/04/2026",
-              "15/4/2026",
-              "16/04/2026",
-              "17/03/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "15/4/2026"
             ]
           }
         },
@@ -74308,58 +74033,34 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "52",
             "fecha": "11/04/2026",
-            "kg_salida": "4.632,50",
-            "_kg_raw": 4632.5
+            "kilos": "4.013",
+            "_kg_raw": 4013.0
           },
           {
             "plla": "53",
             "fecha": "13/4/2026",
-            "kg_salida": "5.965,40",
-            "_kg_raw": 5965.4
+            "kilos": "5.124",
+            "_kg_raw": 5124.0
           },
           {
             "plla": "54",
             "fecha": "14/04/2026",
-            "kg_salida": "3.922,80",
-            "_kg_raw": 3922.8
+            "kilos": "3.355",
+            "_kg_raw": 3355.0
           },
           {
             "plla": "55",
             "fecha": "15/4/2026",
-            "kg_salida": "6.071,20",
-            "_kg_raw": 6071.2
-          },
-          {
-            "plla": "56",
-            "fecha": "16/04/2026",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "57",
-            "fecha": "17/03/2026",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "58",
-            "fecha": "20/04/2026",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
-          },
-          {
-            "plla": "59",
-            "fecha": "21/4/2026",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
+            "kilos": "5.320",
+            "_kg_raw": 5320.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "20.591,90",
-          "_kg_raw": 20591.9
+          "kilos": "17.812",
+          "_kg_raw": 17812.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -74368,7 +74069,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "20.591,90"
+        "tabla_total_general": "17.812"
       },
       "DA 02-CV": {
         "rows": 210,
@@ -74380,18 +74081,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "17/4/2026",
               "20/04/2026",
               "21/04/2026",
-              "22/04/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "22/04/2026"
             ],
             "labels": [
               "16/04/2026",
               "17/4/2026",
               "20/04/2026",
               "21/04/2026",
-              "22/04/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "22/04/2026"
             ]
           },
           "Fecha Salida": {
@@ -74401,18 +74098,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "18/4/2026",
               "21/04/2026",
               "22/04/2026",
-              "23/04/2026",
-              "21/04/2026",
-              "22/4/2026"
+              "23/04/2026"
             ],
             "labels": [
               "16/04/2026",
               "17/4/2026",
               "20/04/2026",
               "21/04/2026",
-              "22/04/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "22/04/2026"
             ]
           },
           "Humedad Ingreso": {
@@ -74422,18 +74115,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "17.8%",
               "21.6%",
               "20.0%",
-              "18.1%",
-              "21.6%",
-              "20.0%"
+              "18.1%"
             ],
             "labels": [
               "16/04/2026",
               "17/4/2026",
               "20/04/2026",
               "21/04/2026",
-              "22/04/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "22/04/2026"
             ]
           },
           "Humedad Salida": {
@@ -74443,18 +74132,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "3.2%",
               "3.1%",
               "3.2%",
-              "3.1%",
-              "21.6%",
-              "20.0%"
+              "3.1%"
             ],
             "labels": [
               "16/04/2026",
               "17/4/2026",
               "20/04/2026",
               "21/04/2026",
-              "22/04/2026",
-              "20/04/2026",
-              "21/4/2026"
+              "22/04/2026"
             ]
           }
         },
@@ -74464,52 +74149,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "56",
             "fecha": "16/04/2026",
-            "kg_salida": "3.740,10",
-            "_kg_raw": 3740.1
+            "kilos": "3.140",
+            "_kg_raw": 3140.0
           },
           {
             "plla": "57",
             "fecha": "17/4/2026",
-            "kg_salida": "6.827,10",
-            "_kg_raw": 6827.1
+            "kilos": "5.720",
+            "_kg_raw": 5720.0
           },
           {
             "plla": "58",
             "fecha": "20/04/2026",
-            "kg_salida": "5.941",
-            "_kg_raw": 5941.0
-          },
-          {
-            "plla": "58",
-            "fecha": "20/04/2026",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
+            "kilos": "5.014",
+            "_kg_raw": 5014.0
           },
           {
             "plla": "59",
             "fecha": "21/04/2026",
-            "kg_salida": "3.481,30",
-            "_kg_raw": 3481.3
-          },
-          {
-            "plla": "59",
-            "fecha": "21/4/2026",
-            "kg_salida": "0",
-            "_kg_raw": 0.0
+            "kilos": "2.901",
+            "_kg_raw": 2901.0
           },
           {
             "plla": "60",
             "fecha": "22/04/2026",
-            "kg_salida": "5.065,50",
-            "_kg_raw": 5065.5
+            "kilos": "4.250",
+            "_kg_raw": 4250.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "25.055",
-          "_kg_raw": 25055.0
+          "kilos": "21.025",
+          "_kg_raw": 21025.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -74518,7 +74191,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "25.055"
+        "tabla_total_general": "21.025"
       },
       "RE 01-CV": {
         "rows": 210,
@@ -74678,40 +74351,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "61",
             "fecha": "23/04/2026",
-            "kg_salida": "5.151,60",
-            "_kg_raw": 5151.6
+            "kilos": "4.289",
+            "_kg_raw": 4289.0
           },
           {
             "plla": "62",
             "fecha": "24/4/2026",
-            "kg_salida": "5.637,20",
-            "_kg_raw": 5637.2
+            "kilos": "4.689",
+            "_kg_raw": 4689.0
           },
           {
             "plla": "63",
             "fecha": "25/04/2026",
-            "kg_salida": "1.898,90",
-            "_kg_raw": 1898.9
+            "kilos": "1.560",
+            "_kg_raw": 1560.0
           },
           {
             "plla": "64",
             "fecha": "27/4/2026",
-            "kg_salida": "4.682,10",
-            "_kg_raw": 4682.1
+            "kilos": "3.845",
+            "_kg_raw": 3845.0
           },
           {
             "plla": "65",
             "fecha": "28/04/2026",
-            "kg_salida": "3.350,70",
-            "_kg_raw": 3350.7
+            "kilos": "2.778",
+            "_kg_raw": 2778.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "20.720,50",
-          "_kg_raw": 20720.5
+          "kilos": "17.161",
+          "_kg_raw": 17161.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -74720,7 +74393,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "20.720,50"
+        "tabla_total_general": "17.161"
       },
       "BSI 02-26": {
         "rows": 210,
@@ -74800,40 +74473,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "66",
             "fecha": "29/04/2026",
-            "kg_salida": "6.009,80",
-            "_kg_raw": 6009.8
+            "kilos": "5.060",
+            "_kg_raw": 5060.0
           },
           {
             "plla": "67",
             "fecha": "30/4/2026",
-            "kg_salida": "5.807,40",
-            "_kg_raw": 5807.4
+            "kilos": "4.865",
+            "_kg_raw": 4865.0
           },
           {
             "plla": "68",
             "fecha": "2/05/2026",
-            "kg_salida": "3.279,70",
-            "_kg_raw": 3279.7
+            "kilos": "2.815",
+            "_kg_raw": 2815.0
           },
           {
             "plla": "69",
             "fecha": "4/5/2026",
-            "kg_salida": "2.530,90",
-            "_kg_raw": 2530.9
+            "kilos": "2.094",
+            "_kg_raw": 2094.0
           },
           {
             "plla": "70",
             "fecha": "5/05/2026",
-            "kg_salida": "5.399,80",
-            "_kg_raw": 5399.8
+            "kilos": "4.442",
+            "_kg_raw": 4442.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "23.027,60",
-          "_kg_raw": 23027.6
+          "kilos": "19.276",
+          "_kg_raw": 19276.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -74842,7 +74515,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "23.027,60"
+        "tabla_total_general": "19.276"
       },
       "BSI 03-26": {
         "rows": 210,
@@ -74922,40 +74595,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "71",
             "fecha": "6/05/2026",
-            "kg_salida": "5.307,80",
-            "_kg_raw": 5307.8
+            "kilos": "4.508",
+            "_kg_raw": 4508.0
           },
           {
             "plla": "72",
             "fecha": "7/5/2026",
-            "kg_salida": "4.061,70",
-            "_kg_raw": 4061.7
+            "kilos": "3.435",
+            "_kg_raw": 3435.0
           },
           {
             "plla": "73",
             "fecha": "8/05/2026",
-            "kg_salida": "3.318",
-            "_kg_raw": 3318.0
+            "kilos": "2.835",
+            "_kg_raw": 2835.0
           },
           {
             "plla": "74",
             "fecha": "11/5/2026",
-            "kg_salida": "3.805,20",
-            "_kg_raw": 3805.2
+            "kilos": "3.231",
+            "_kg_raw": 3231.0
           },
           {
             "plla": "75",
             "fecha": "12/05/2026",
-            "kg_salida": "4.828,30",
-            "_kg_raw": 4828.3
+            "kilos": "4.100",
+            "_kg_raw": 4100.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "21.321",
-          "_kg_raw": 21321.0
+          "kilos": "18.109",
+          "_kg_raw": 18109.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -74964,7 +74637,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "21.321"
+        "tabla_total_general": "18.109"
       },
       "BSI 04-26": {
         "rows": 210,
@@ -75044,40 +74717,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "76",
             "fecha": "12/05/2026",
-            "kg_salida": "4.056,30",
-            "_kg_raw": 4056.3
+            "kilos": "3.413",
+            "_kg_raw": 3413.0
           },
           {
             "plla": "77",
             "fecha": "13/5/2026",
-            "kg_salida": "5.301,90",
-            "_kg_raw": 5301.9
+            "kilos": "4.435",
+            "_kg_raw": 4435.0
           },
           {
             "plla": "78",
             "fecha": "14/05/2026",
-            "kg_salida": "5.766,20",
-            "_kg_raw": 5766.2
+            "kilos": "4.893",
+            "_kg_raw": 4893.0
           },
           {
             "plla": "79",
             "fecha": "15/5/2026",
-            "kg_salida": "3.600,10",
-            "_kg_raw": 3600.1
+            "kilos": "3.064",
+            "_kg_raw": 3064.0
           },
           {
             "plla": "80",
             "fecha": "16/05/2026",
-            "kg_salida": "2.064,50",
-            "_kg_raw": 2064.5
+            "kilos": "1.762",
+            "_kg_raw": 1762.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "20.789",
-          "_kg_raw": 20789.0
+          "kilos": "17.567",
+          "_kg_raw": 17567.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -75086,7 +74759,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "20.789"
+        "tabla_total_general": "17.567"
       },
       "BSI 05-26": {
         "rows": 210,
@@ -75174,46 +74847,46 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "81",
             "fecha": "18/05/2026",
-            "kg_salida": "4.567,40",
-            "_kg_raw": 4567.4
+            "kilos": "3.825",
+            "_kg_raw": 3825.0
           },
           {
             "plla": "82",
             "fecha": "19/5/2026",
-            "kg_salida": "3.898",
-            "_kg_raw": 3898.0
+            "kilos": "3.301",
+            "_kg_raw": 3301.0
           },
           {
             "plla": "83",
             "fecha": "20/05/2026",
-            "kg_salida": "3.567,80",
-            "_kg_raw": 3567.8
+            "kilos": "2.997",
+            "_kg_raw": 2997.0
           },
           {
             "plla": "84",
             "fecha": "21/5/2026",
-            "kg_salida": "3.523,70",
-            "_kg_raw": 3523.7
+            "kilos": "2.955",
+            "_kg_raw": 2955.0
           },
           {
             "plla": "85",
             "fecha": "22/05/2026",
-            "kg_salida": "2.491",
-            "_kg_raw": 2491.0
+            "kilos": "2.100",
+            "_kg_raw": 2100.0
           },
           {
             "plla": "86",
             "fecha": "23/05/2026",
-            "kg_salida": "3.383",
-            "_kg_raw": 3383.0
+            "kilos": "2.790",
+            "_kg_raw": 2790.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "21.430,90",
-          "_kg_raw": 21430.9
+          "kilos": "17.968",
+          "_kg_raw": 17968.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -75222,7 +74895,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "21.430,90"
+        "tabla_total_general": "17.968"
       },
       "RG 05-CV": {
         "rows": 210,
@@ -75310,46 +74983,46 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "87",
             "fecha": "25/05/2026",
-            "kg_salida": "3.768,90",
-            "_kg_raw": 3768.9
+            "kilos": "3.201",
+            "_kg_raw": 3201.0
           },
           {
             "plla": "88",
             "fecha": "28/5/2026",
-            "kg_salida": "2.532,30",
-            "_kg_raw": 2532.3
+            "kilos": "2.106",
+            "_kg_raw": 2106.0
           },
           {
             "plla": "89",
             "fecha": "29/05/2026",
-            "kg_salida": "3.674",
-            "_kg_raw": 3674.0
+            "kilos": "3.083",
+            "_kg_raw": 3083.0
           },
           {
             "plla": "90",
             "fecha": "30/5/2026",
-            "kg_salida": "3.651,80",
-            "_kg_raw": 3651.8
+            "kilos": "3.015",
+            "_kg_raw": 3015.0
           },
           {
             "plla": "91",
             "fecha": "1/06/2026",
-            "kg_salida": "3.642",
-            "_kg_raw": 3642.0
+            "kilos": "2.989",
+            "_kg_raw": 2989.0
           },
           {
             "plla": "92",
             "fecha": "2/06/2026",
-            "kg_salida": "3.951",
-            "_kg_raw": 3951.0
+            "kilos": "3.287",
+            "_kg_raw": 3287.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "21.220",
-          "_kg_raw": 21220.0
+          "kilos": "17.681",
+          "_kg_raw": 17681.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -75358,7 +75031,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "21.220"
+        "tabla_total_general": "17.681"
       },
       "DA 03-CV": {
         "rows": 210,
@@ -75454,52 +75127,52 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "93",
             "fecha": "8/06/2026",
-            "kg_salida": "3.150,60",
-            "_kg_raw": 3150.6
+            "kilos": "2.678",
+            "_kg_raw": 2678.0
           },
           {
             "plla": "94",
             "fecha": "9/6/2026",
-            "kg_salida": "3.672,10",
-            "_kg_raw": 3672.1
+            "kilos": "3.070",
+            "_kg_raw": 3070.0
           },
           {
             "plla": "95",
             "fecha": "10/06/2026",
-            "kg_salida": "3.225,90",
-            "_kg_raw": 3225.9
+            "kilos": "2.722",
+            "_kg_raw": 2722.0
           },
           {
             "plla": "96",
             "fecha": "11/6/2026",
-            "kg_salida": "1.974,20",
-            "_kg_raw": 1974.2
+            "kilos": "1.614",
+            "_kg_raw": 1614.0
           },
           {
             "plla": "97",
             "fecha": "12/06/2026",
-            "kg_salida": "3.774,40",
-            "_kg_raw": 3774.4
+            "kilos": "3.100",
+            "_kg_raw": 3100.0
           },
           {
             "plla": "98",
             "fecha": "15/06/2026",
-            "kg_salida": "4.668,40",
-            "_kg_raw": 4668.4
+            "kilos": "3.790",
+            "_kg_raw": 3790.0
           },
           {
             "plla": "99",
             "fecha": "16/06/2026",
-            "kg_salida": "2.017,10",
-            "_kg_raw": 2017.1
+            "kilos": "1.674",
+            "_kg_raw": 1674.0
           }
         ],
         "tabla_headers": [],
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "22.482,70",
-          "_kg_raw": 22482.7
+          "kilos": "18.648",
+          "_kg_raw": 18648.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -75508,7 +75181,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "mini_tabla": [],
         "merma_kg": "—",
         "merma_pct": "—",
-        "tabla_total_general": "22.482,70"
+        "tabla_total_general": "18.648"
       },
       "DA 04-CV": {
         "rows": 210,
@@ -75541,7 +75214,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "—",
+          "kilos": "—",
           "_kg_raw": null
         },
         "tabla_quebrado": [],
@@ -75584,7 +75257,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "—",
+          "kilos": "—",
           "_kg_raw": null
         },
         "tabla_quebrado": [],
@@ -75627,7 +75300,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kg_salida": "—",
+          "kilos": "—",
           "_kg_raw": null
         },
         "tabla_quebrado": [],
@@ -105694,11 +105367,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               7.0,
               280726.0,
               3062026.0,
+              2.0,
+              5.0,
               0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              4.0,
+              11.0,
               2972026.0,
               172026.0,
               0.0,
@@ -105777,7 +105450,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 3062026.0,
-            "avg": 354462.0
+            "avg": 354462.4681
           },
           "CONV.14": {
             "valor": 0.0,
@@ -105792,11 +105465,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               50.0,
               175.0,
+              50.0,
+              125.0,
               0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              100.0,
+              275.0,
               0.0,
               0.0,
               0.0,
@@ -105890,8 +105563,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "TOTAL"
             ],
             "min": 0.0,
-            "max": 175.0,
-            "avg": 13.4615
+            "max": 275.0,
+            "avg": 24.0385
           },
           "Columna 4": {
             "valor": 0.0,
@@ -105912,11 +105585,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               51.0,
               7200.0,
               144.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              20.0,
+              1.0,
+              4.0,
+              9.0,
+              34.0,
               8000.0,
               160.0,
               0.0,
@@ -106005,7 +105678,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 8000.0,
-            "avg": 521.8846
+            "avg": 523.1923
           },
           "REGISTRO RENDIMIENTO DE ALMEDRA PELADA - CLASIFICADA (Tipo y Calidad) - RECORTADA": {
             "valor": 0.0,
@@ -106020,14 +105693,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               67.0,
               226.0,
+              70.0,
+              126.0,
+              4.0,
+              109.0,
               0.0,
               0.0,
               0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              309.0,
               0.0,
               0.0,
               0.0,
@@ -106100,8 +105773,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "TOTAL"
             ],
             "min": 0.0,
-            "max": 229.0,
-            "avg": 21.1628
+            "max": 309.0,
+            "avg": 35.5349
           },
           "Columna 6": {
             "valor": 0.0,
@@ -106208,11 +105881,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               4.1,
               20.7,
+              4.6,
+              7.8,
               0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              6.1,
+              18.5,
               0.0,
               0.0,
               0.0,
@@ -106277,7 +105950,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 26400.0,
-            "avg": 715.1892
+            "avg": 716.1892
           },
           "Columna 8": {
             "valor": 0.0,
@@ -106301,14 +105974,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               134.3,
               2554.6,
               13.7,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              564.6,
+              1267.8,
+              40.0,
+              987.1,
+              147.0,
+              325.0,
+              162.5,
+              3494.0,
               14.3,
               0.0,
               0.0,
@@ -106424,8 +106097,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "TOTAL"
             ],
             "min": 0.0,
-            "max": 2554.6,
-            "avg": 146.9522
+            "max": 3494.0,
+            "avg": 248.2275
           },
           "Firma Firma RG 06-CV": {
             "valor": 1.0,
@@ -106467,10 +106140,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               134.3,
               2416.6,
               4.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              2859.5,
+              325.0,
+              162.5,
+              3347.0,
               7.0,
               0.0,
               0.0,
@@ -106534,8 +106207,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "TOTAL"
             ],
             "min": 0.0,
-            "max": 2416.6,
-            "avg": 257.7378
+            "max": 3347.0,
+            "avg": 438.6568
           },
           "Columna 11": {
             "valor": 0.0,
@@ -106550,11 +106223,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               4.5,
               2.4,
               44.8,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              39.7,
+              2.0,
+              4.5,
+              2.3,
+              48.5,
               0.0,
               0.0,
               0.0,
@@ -106624,8 +106297,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "TOTAL"
             ],
             "min": 0.0,
-            "max": 44.8,
-            "avg": 4.475
+            "max": 48.5,
+            "avg": 6.9
           },
           "Columna 12": {
             "valor": 21.0,
@@ -106646,6 +106319,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               100.0,
               130.0,
               23.0,
+              81.8,
+              4.2,
+              9.3,
+              4.7,
+              100.0,
               131.0,
               23.0,
               23.0,
@@ -106670,6 +106348,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "TOTAL",
               "Fecha Sancochado",
               "TIPO",
+              "MEDIUM",
+              "PODRIDA",
+              "CHÍA",
+              "PEDAZOS",
+              "TOTAL",
               "Fecha Sancochado",
               "TIPO",
               "TIPO",
@@ -106679,7 +106362,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 3.8,
             "max": 131.0,
-            "avg": 50.0
+            "avg": 48.1481
           },
           "Columna 14": {
             "valor": 0.0,
@@ -106723,7 +106406,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total_general": "—"
       },
       "RC.PD.09": {
-        "rows": 132,
+        "rows": 131,
         "metrics": {
           "BENEFICIADORA Responsable de control dìa Responsable de control noche Responsable de Seguimiento: Lote de Proveedor": {
             "valor": 900.0,
@@ -107037,9 +106720,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               1.0,
               47.0,
               67.0,
-              0.0,
-              0.0,
-              0.0,
+              3022.0,
+              3022.0,
+              100.0,
               0.14,
               2072026.0,
               1.0,
@@ -107082,18 +106765,18 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M95",
               "M97",
               "M98",
+              "M105",
               "M106",
               "M107",
-              "M108",
               "18:00",
               "8:00",
-              "M128",
-              "M130",
-              "M131"
+              "M127",
+              "M129",
+              "M130"
             ],
             "min": 0.0,
             "max": 30062026.0,
-            "avg": 2040119.7737
+            "avg": 2040311.7737
           },
           "Org": {
             "valor": 3.2,
@@ -107131,9 +106814,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               155.7,
               155.7,
               100.0,
-              0.0,
-              0.0,
-              0.0,
+              325.0,
+              325.0,
+              100.0,
               0.0,
               0.0,
               0.0,
@@ -107152,17 +106835,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M95",
               "M97",
               "M98",
+              "M127",
               "M128",
               "M129",
-              "M130",
-              "M131"
+              "M130"
             ],
             "min": -410.0,
             "max": 410.0,
-            "avg": 31.6462
+            "avg": 89.3385
           },
           "Firma Firma Firma Conv.": {
-            "valor": 0.0,
+            "valor": -410.0,
             "hist": [
               128.0,
               2326.3,
@@ -107170,18 +106853,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               2326.3,
               100.0,
               130.0,
+              3347.0,
               0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              3347.0,
+              100.0,
               0.0,
               0.0,
               0.0,
               0.0,
               410.0,
-              -410.0,
-              0.0
+              -410.0
             ],
             "labels": [
               "M2",
@@ -107197,15 +106878,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M95",
               "M96",
               "M97",
-              "M98",
+              "M127",
               "M128",
-              "M129",
-              "M130",
-              "M131"
+              "M129"
             ],
             "min": -410.0,
-            "max": 2326.3,
-            "avg": 278.3667
+            "max": 3347.0,
+            "avg": 737.7875
           },
           "Lote de Proveedor": {
             "valor": 900.0,
@@ -107340,8 +107019,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M61",
               "M95",
               "M97",
-              "M128",
-              "M130"
+              "M127",
+              "M129"
             ],
             "min": 0.0,
             "max": 2160.0,
@@ -107461,7 +107140,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "7:00",
               "8:00",
               "9:00",
-              "M106"
+              "M105"
             ],
             "min": 0.14,
             "max": 78.0,
@@ -107562,8 +107241,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M99",
               "M100",
               "M101",
-              "M130",
-              "M131"
+              "M129",
+              "M130"
             ],
             "min": 0.0,
             "max": 50126.0,
@@ -107608,10 +107287,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M97",
               "M98",
               "M102",
+              "M127",
               "M128",
               "M129",
-              "M130",
-              "M131"
+              "M130"
             ],
             "min": 0.0,
             "max": 2416.6,
@@ -108901,7 +108580,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "hist": [
           395.8182,
           6.0,
-          354462.0,
+          354462.4681,
           68.6232
         ],
         "labels": [
@@ -108911,8 +108590,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.09"
         ],
         "min": 6.0,
-        "max": 354462.0,
-        "avg": 88733.1104
+        "max": 354462.4681,
+        "avg": 88733.2274
       },
       "Columna 4": {
         "valor": 1173891.4093,
@@ -108921,7 +108600,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           14.3333,
           3.6467,
           5325.0,
-          521.8846,
+          523.1923,
           102.5,
           1173891.4093
         ],
@@ -108936,7 +108615,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 3.6467,
         "max": 1173891.4093,
-        "avg": 168552.0326
+        "avg": 168552.2194
       },
       "Columna 5": {
         "valor": 6751498.0,
@@ -108987,7 +108666,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           212.4444,
           98.3333,
           6.75,
-          146.9522,
+          248.2275,
           6751498.0,
           37.8571
         ],
@@ -109002,7 +108681,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 6.75,
         "max": 6751498.0,
-        "avg": 964627.1858
+        "avg": 964641.6537
       },
       "Columna 10": {
         "valor": -28.0,
@@ -109033,7 +108712,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           631.6933,
           4885.7143,
           -2.7778,
-          4.475,
+          6.9,
           6334231.7562
         ],
         "labels": [
@@ -109046,7 +108725,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -2.7778,
         "max": 6334231.7562,
-        "avg": 1056694.4398
+        "avg": 1056694.844
       },
       "Columna 13": {
         "valor": 1.3333,
@@ -109209,7 +108888,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "hist": [
           21.6667,
           9030.0,
-          50.0,
+          48.1481,
           -12.5,
           156.75
         ],
@@ -109222,7 +108901,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -12.5,
         "max": 9030.0,
-        "avg": 1849.1833
+        "avg": 1848.813
       },
       "Columna 14": {
         "valor": -6.7333,
@@ -110037,40 +109716,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "CONV.14": {
         "valor": 110.0,
         "hist": [
-          13.4615,
+          24.0385,
           110.0
         ],
         "labels": [
           "RC.PD.08",
           "RC.PD.10"
         ],
-        "min": 13.4615,
+        "min": 24.0385,
         "max": 110.0,
-        "avg": 61.7308
+        "avg": 67.0192
       },
       "REGISTRO RENDIMIENTO DE ALMEDRA PELADA - CLASIFICADA (Tipo y Calidad) - RECORTADA": {
-        "valor": 21.1628,
+        "valor": 35.5349,
         "hist": [
-          21.1628
+          35.5349
         ],
         "labels": [
           "RC.PD.08"
         ],
-        "min": 21.1628,
-        "max": 21.1628,
-        "avg": 21.1628
+        "min": 35.5349,
+        "max": 35.5349,
+        "avg": 35.5349
       },
       "No. Lote Proveedor": {
-        "valor": 715.1892,
+        "valor": 716.1892,
         "hist": [
-          715.1892
+          716.1892
         ],
         "labels": [
           "RC.PD.08"
         ],
-        "min": 715.1892,
-        "max": 715.1892,
-        "avg": 715.1892
+        "min": 716.1892,
+        "max": 716.1892,
+        "avg": 716.1892
       },
       "Firma Firma RG 06-CV": {
         "valor": 1.0,
@@ -110085,16 +109764,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 1.0
       },
       "RC.PD.08 No. Revisión: 02 Vigente a partir del 01-04-24": {
-        "valor": 257.7378,
+        "valor": 438.6568,
         "hist": [
-          257.7378
+          438.6568
         ],
         "labels": [
           "RC.PD.08"
         ],
-        "min": 257.7378,
-        "max": 257.7378,
-        "avg": 257.7378
+        "min": 438.6568,
+        "max": 438.6568,
+        "avg": 438.6568
       },
       "BENEFICIADORA Responsable de control dìa Responsable de control noche Responsable de Seguimiento: Lote de Proveedor": {
         "valor": 1078.2609,
@@ -110109,16 +109788,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 1078.2609
       },
       "REGISTRO CONTROL DE ALMENDRA PELADA DESHIDRATADA René Beyuma Cuéllar Hugo Dumay Cuata Elmo F. Espinoza Trujillo RG 06-CV": {
-        "valor": 2040119.7737,
+        "valor": 2040311.7737,
         "hist": [
-          2040119.7737
+          2040311.7737
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 2040119.7737,
-        "max": 2040119.7737,
-        "avg": 2040119.7737
+        "min": 2040311.7737,
+        "max": 2040311.7737,
+        "avg": 2040311.7737
       },
       "Org": {
         "valor": 7.94,
@@ -110133,28 +109812,28 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 7.94
       },
       "FT": {
-        "valor": 31.6462,
+        "valor": 89.3385,
         "hist": [
-          31.6462
+          89.3385
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 31.6462,
-        "max": 31.6462,
-        "avg": 31.6462
+        "min": 89.3385,
+        "max": 89.3385,
+        "avg": 89.3385
       },
       "Firma Firma Firma Conv.": {
-        "valor": 278.3667,
+        "valor": 737.7875,
         "hist": [
-          278.3667
+          737.7875
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 278.3667,
-        "max": 278.3667,
-        "avg": 278.3667
+        "min": 737.7875,
+        "max": 737.7875,
+        "avg": 737.7875
       },
       "Lote de Proveedor": {
         "valor": 1078.4314,

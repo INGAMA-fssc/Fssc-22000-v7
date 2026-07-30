@@ -197,6 +197,36 @@
     "cajas_recepcion": 2573,
     "cp_min": "52",
     "cp_max": "58",
+    "exportado": "400 MED -  MID 400"
+  },
+  "DA 06-CV": {
+    "lote_proveedor": "DA 06-CV",
+    "lote_trazabilidad": "CONV.13",
+    "recepcion_mp": 60794.0,
+    "recepciones_count": 9,
+    "cajas_recepcion": 2511,
+    "cp_min": "000160",
+    "cp_max": "000168",
+    "exportado": "300 MED - 500 MID"
+  },
+  "RG 06-CV": {
+    "lote_proveedor": "RG 06-CV",
+    "lote_trazabilidad": "CONV.14",
+    "recepcion_mp": 61116.2,
+    "recepciones_count": 8,
+    "cajas_recepcion": 2842,
+    "cp_min": "000169",
+    "cp_max": "000176",
+    "exportado": null
+  },
+  "BSI 06-26": {
+    "lote_proveedor": "BSI 06-26",
+    "lote_trazabilidad": "ORG. 09",
+    "recepcion_mp": 56351.8,
+    "recepciones_count": 7,
+    "cajas_recepcion": 2450,
+    "cp_min": "144",
+    "cp_max": "150",
     "exportado": null
   }
 }

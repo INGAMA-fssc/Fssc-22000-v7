@@ -76,7 +76,7 @@ window.onunhandledrejection = function(event) {
 <script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc.js?v=4"></script>
 <script src="backend/src/core/memoria_calculos/configuracion_rangos_registros.js?v=4"></script>
 <script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js?v=4"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=5"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=6"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js?v=4"></script>
 <script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js?v=4"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=4"></script>
@@ -83344,7 +83344,7 @@ function renderTrazTabContent() {
     const pd02 = getTabData('RC.PD.02', currentTrazLote);
     let html02 = sectionHdr('RC.PD.02','Resumen Recepción Materia Prima','sec-blue');
     if (pd02 && pd02.tabla_rows && pd02.tabla_rows.length) {
-      const hdrs02 = ['FECHA', 'Nº GUIA', 'PROVEEDOR', 'PROCEDENCIA', 'Nº CP.', 'Nº SACOS', 'KILOS', 'PESO CAJA', 'TOTAL CAJAS', 'CFO'];
+      const hdrs02 = ['FECHA', 'Nº GUIA', 'PROVEEDOR', 'PROCEDENCIA', 'Nº CP.', 'Nº SACOS', 'KILOS', 'PESO CAJA', 'TOTAL CAJAS'];
       
       const fmtNum = (val) => {
         if (val === null || val === undefined || val === '') return '—';
@@ -83361,8 +83361,7 @@ function renderTrazTabContent() {
         r['Nº SACOS'] || r.sacos || '—',
         fmtNum(r.KILOS || r.kilos),
         r['PESO CAJA'] || r.peso_caja || '—',
-        fmtNum(r['TOTAL CAJAS'] || r.total_cajas),
-        r.CFO || r.cfo || '—'
+        fmtNum(r['TOTAL CAJAS'] || r.total_cajas)
       ]);
       const tot02 = pd02.tabla_total ? [
         pd02.tabla_total.FECHA, 
@@ -83373,10 +83372,9 @@ function renderTrazTabContent() {
         pd02.tabla_total['Nº SACOS'],
         fmtNum(pd02.tabla_total.KILOS), 
         pd02.tabla_total['PESO CAJA'], 
-        fmtNum(pd02.tabla_total['TOTAL CAJAS']),
-        pd02.tabla_total.CFO
+        fmtNum(pd02.tabla_total['TOTAL CAJAS'])
       ] : null;
-      const aligns02 = ['center', 'center', 'left', 'left', 'center', 'right', 'right', 'right', 'right', 'center'];
+      const aligns02 = ['center', 'center', 'left', 'left', 'center', 'right', 'right', 'right', 'right'];
       html02 += buildTableHtml(hdrs02, rows02, tot02, null, '', aligns02);
     } else {
       html02 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
