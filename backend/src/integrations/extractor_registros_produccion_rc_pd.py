@@ -1670,7 +1670,14 @@ def parse_rc_pd_10_tabla(rows):
         {"tipo": "Chala", "kg": _fmt_num(mini_chala)},
         {"tipo": "Sobrón", "kg": _fmt_num(mini_sobron)},
     ]
-    base["merma_kg"] = _fmt_num(merma)
+    if merma is not None:
+        if merma == int(merma):
+            merma_str = str(int(merma))
+        else:
+            merma_str = f"{merma:.1f}".replace(".", ",")
+    else:
+        merma_str = "—"
+    base["merma_kg"] = merma_str
     base["merma_pct"] = f"{merma_pct}%" if merma_pct is not None else "—"
     return base
 
