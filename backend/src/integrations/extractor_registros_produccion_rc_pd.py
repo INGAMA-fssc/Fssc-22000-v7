@@ -1275,7 +1275,7 @@ def parse_rc_pd_09_tabla(rows):
 
     blocks = []
     cur_block = None
-    kg_row_pending = 0
+    kg_row_state = 0
     
     i = 0
     while i < len(rows):
@@ -1285,20 +1285,30 @@ def parse_rc_pd_09_tabla(rows):
         k10 = _cell(row, 10)
         n13 = _cell(row, 13)
 
-        if kg_row_pending:
-            kg_impar = _pn(row, 6)
-            kg_par   = _pn(row, 12)
-            if cur_block is not None:
-                cur_block["kg_impar"] = kg_impar
-                cur_block["kg_par"]   = kg_par
-                blocks.append(cur_block)
-                cur_block = None
-            kg_row_pending = False
-            i += 1
-            continue
+        if kg_row_state > 0:
+            if kg_row_state == 1:
+                ingreso_impar = _pn(row, 2)
+                ingreso_par = _pn(row, 8)
+                if cur_block is not None:
+                    cur_block["ingreso_impar"] = ingreso_impar
+                    cur_block["ingreso_par"] = ingreso_par
+                kg_row_state = 2
+                i += 1
+                continue
+            elif kg_row_state == 2:
+                kg_impar = _pn(row, 2)
+                kg_par   = _pn(row, 8)
+                if cur_block is not None:
+                    cur_block["kg_impar"] = kg_impar
+                    cur_block["kg_par"]   = kg_par
+                    blocks.append(cur_block)
+                    cur_block = None
+                kg_row_state = 0
+                i += 1
+                continue
 
         if "KILOGRAMOS" in c2.upper() or "TOTAL" in g6.upper():
-            kg_row_pending = True
+            kg_row_state = 1
             i += 1
             continue
 
@@ -1361,6 +1371,8 @@ def parse_rc_pd_09_tabla(rows):
                 "hum_ingreso_par": hum_ingreso_par,
                 "hum_salida_par": hum_salida_par,
                 
+                "ingreso_impar": None,
+                "ingreso_par": None,
                 "kg_impar": None,
                 "kg_par": None,
             }
@@ -1373,6 +1385,7 @@ def parse_rc_pd_09_tabla(rows):
     flat_rows = []
     latest, latest_ts = "", 0
     kg_vals = []
+    ingreso_vals = []
     
     # Collect these for Quality metrics
     f_ing = []
@@ -1391,6 +1404,8 @@ def parse_rc_pd_09_tabla(rows):
                 "_plla_num": int(b["plla_impar"]) if b["plla_impar"].isdigit() else 999
             })
             kg_vals.append(b["kg_impar"])
+            if b.get("ingreso_impar") is not None:
+                ingreso_vals.append(b["ingreso_impar"])
             
             # For Quality report
             f_ing.append(b["fecha_impar"] or "—")
@@ -1413,6 +1428,8 @@ def parse_rc_pd_09_tabla(rows):
                 "_plla_num": int(b["plla_par"]) if b["plla_par"].isdigit() else 999
             })
             kg_vals.append(b["kg_par"])
+            if b.get("ingreso_par") is not None:
+                ingreso_vals.append(b["ingreso_par"])
             
             # For Quality report
             f_ing.append(b["fecha_par"] or "—")
@@ -1430,15 +1447,25 @@ def parse_rc_pd_09_tabla(rows):
         del r["_plla_num"]
 
     total_kg = _safe_sum(kg_vals)
+    total_ingreso = _safe_sum(ingreso_vals)
+    
+    merma = None
+    merma_pct = None
+    if total_ingreso and total_kg:
+        merma = round(total_ingreso - total_kg, 4)
+        if total_ingreso > 0:
+            merma_pct = round(merma / total_ingreso * 100, 2)
 
     base["tabla_rows"] = flat_rows
     base["tabla_total"] = {
         "plla": "TOTAL",
         "fecha": "",
-        "kilos": _fmt_num(total_kg),
+        "kg_salida": _fmt_num(total_kg),
         "_kg_raw": total_kg,
     }
     base["tabla_total_general"] = _fmt_num(total_kg)
+    base["merma_kg"] = _fmt_num(merma)
+    base["merma_pct"] = f"{merma_pct}%" if merma_pct is not None else "—"
     
     # Store Quality fields into metrics
     if "metrics" not in base: base["metrics"] = {}

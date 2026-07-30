@@ -72935,49 +72935,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "1",
             "fecha": "14/01/2026",
-            "kilos": "1.560",
+            "kg_salida": "1.560",
             "_kg_raw": 1560.0
           },
           {
             "plla": "2",
             "fecha": "15-01-26",
-            "kilos": "2.496",
+            "kg_salida": "2.496",
             "_kg_raw": 2496.0
           },
           {
             "plla": "3",
             "fecha": "19/01/2026",
-            "kilos": "3.210",
+            "kg_salida": "3.210",
             "_kg_raw": 3210.0
           },
           {
             "plla": "4",
             "fecha": "20/1/2026",
-            "kilos": "2.074",
+            "kg_salida": "2.074",
             "_kg_raw": 2074.0
           },
           {
             "plla": "5",
             "fecha": "21/01/2026",
-            "kilos": "1.984",
+            "kg_salida": "1.984",
             "_kg_raw": 1984.0
           },
           {
             "plla": "6",
             "fecha": "23/01/2026",
-            "kilos": "2.680",
+            "kg_salida": "2.680",
             "_kg_raw": 2680.0
           },
           {
             "plla": "7",
             "fecha": "26/01/2026",
-            "kilos": "2.356",
+            "kg_salida": "2.356",
             "_kg_raw": 2356.0
           },
           {
             "plla": "8",
             "fecha": "27/1/2026",
-            "kilos": "2.924",
+            "kg_salida": "2.924",
             "_kg_raw": 2924.0
           }
         ],
@@ -72985,7 +72985,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "19.284",
+          "kg_salida": "19.284",
           "_kg_raw": 19284.0
         },
         "tabla_quebrado": [],
@@ -72993,8 +72993,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.639,40",
+        "merma_pct": "12.04%",
         "tabla_total_general": "19.284"
       },
       "RG 02-CV": {
@@ -73083,37 +73083,37 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "9",
             "fecha": "29/01/2026",
-            "kilos": "2.985",
+            "kg_salida": "2.985",
             "_kg_raw": 2985.0
           },
           {
             "plla": "10",
             "fecha": "31-01-26",
-            "kilos": "3.002",
+            "kg_salida": "3.002",
             "_kg_raw": 3002.0
           },
           {
             "plla": "11",
             "fecha": "9/02/2026",
-            "kilos": "2.910",
+            "kg_salida": "2.910",
             "_kg_raw": 2910.0
           },
           {
             "plla": "12",
             "fecha": "10/2/2026",
-            "kilos": "2.916",
+            "kg_salida": "2.916",
             "_kg_raw": 2916.0
           },
           {
             "plla": "13",
             "fecha": "11/02/2026",
-            "kilos": "2.090",
+            "kg_salida": "2.090",
             "_kg_raw": 2090.0
           },
           {
             "plla": "14",
             "fecha": "12/01/2026",
-            "kilos": "3.410",
+            "kg_salida": "3.410",
             "_kg_raw": 3410.0
           }
         ],
@@ -73121,7 +73121,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "17.313",
+          "kg_salida": "17.313",
           "_kg_raw": 17313.0
         },
         "tabla_quebrado": [],
@@ -73129,8 +73129,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.208,20",
+        "merma_pct": "11.31%",
         "tabla_total_general": "17.313"
       },
       "BSI 01-26": {
@@ -73227,43 +73227,43 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "15",
             "fecha": "13/02/2026",
-            "kilos": "2.685",
+            "kg_salida": "2.685",
             "_kg_raw": 2685.0
           },
           {
             "plla": "16",
             "fecha": "18-02-26",
-            "kilos": "2.361",
+            "kg_salida": "2.361",
             "_kg_raw": 2361.0
           },
           {
             "plla": "17",
             "fecha": "19/02/2026",
-            "kilos": "2.180",
+            "kg_salida": "2.180",
             "_kg_raw": 2180.0
           },
           {
             "plla": "18",
             "fecha": "20/2/2026",
-            "kilos": "3.660",
+            "kg_salida": "3.660",
             "_kg_raw": 3660.0
           },
           {
             "plla": "19",
             "fecha": "23/02/2026",
-            "kilos": "1.950",
+            "kg_salida": "1.950",
             "_kg_raw": 1950.0
           },
           {
             "plla": "20",
             "fecha": "24/02/2026",
-            "kilos": "2.510",
+            "kg_salida": "2.510",
             "_kg_raw": 2510.0
           },
           {
             "plla": "21",
             "fecha": "25/02/2026",
-            "kilos": "3.130",
+            "kg_salida": "3.130",
             "_kg_raw": 3130.0
           }
         ],
@@ -73271,7 +73271,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "18.476",
+          "kg_salida": "18.476",
           "_kg_raw": 18476.0
         },
         "tabla_quebrado": [],
@@ -73279,8 +73279,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.135,40",
+        "merma_pct": "10.36%",
         "tabla_total_general": "18.476"
       },
       "DA 01-CV": {
@@ -73377,43 +73377,43 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "22",
             "fecha": "27/02/2026",
-            "kilos": "2.386",
+            "kg_salida": "2.386",
             "_kg_raw": 2386.0
           },
           {
             "plla": "23",
             "fecha": "2/3/2026",
-            "kilos": "3.119",
+            "kg_salida": "3.119",
             "_kg_raw": 3119.0
           },
           {
             "plla": "24",
             "fecha": "3/03/2026",
-            "kilos": "3.126",
+            "kg_salida": "3.126",
             "_kg_raw": 3126.0
           },
           {
             "plla": "25",
             "fecha": "4/3/2026",
-            "kilos": "3.155",
+            "kg_salida": "3.155",
             "_kg_raw": 3155.0
           },
           {
             "plla": "26",
             "fecha": "6/03/2026",
-            "kilos": "3.050",
+            "kg_salida": "3.050",
             "_kg_raw": 3050.0
           },
           {
             "plla": "27",
             "fecha": "9/03/2026",
-            "kilos": "2.945",
+            "kg_salida": "2.945",
             "_kg_raw": 2945.0
           },
           {
             "plla": "28",
             "fecha": "10/03/2026",
-            "kilos": "3.010",
+            "kg_salida": "3.010",
             "_kg_raw": 3010.0
           }
         ],
@@ -73421,7 +73421,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "20.791",
+          "kg_salida": "20.791",
           "_kg_raw": 20791.0
         },
         "tabla_quebrado": [],
@@ -73429,8 +73429,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.665,15",
+        "merma_pct": "11.36%",
         "tabla_total_general": "20.791"
       },
       "AA 01-26": {
@@ -73519,37 +73519,37 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "29",
             "fecha": "11/03/2026",
-            "kilos": "2.556",
+            "kg_salida": "2.556",
             "_kg_raw": 2556.0
           },
           {
             "plla": "30",
             "fecha": "12/3/2026",
-            "kilos": "2.985",
+            "kg_salida": "2.985",
             "_kg_raw": 2985.0
           },
           {
             "plla": "31",
             "fecha": "13/03/2026",
-            "kilos": "2.826",
+            "kg_salida": "2.826",
             "_kg_raw": 2826.0
           },
           {
             "plla": "32",
             "fecha": "14/3/2026",
-            "kilos": "2.645",
+            "kg_salida": "2.645",
             "_kg_raw": 2645.0
           },
           {
             "plla": "33",
             "fecha": "16/03/2026",
-            "kilos": "3.280",
+            "kg_salida": "3.280",
             "_kg_raw": 3280.0
           },
           {
             "plla": "34",
             "fecha": "17/03/2026",
-            "kilos": "3.325",
+            "kg_salida": "3.325",
             "_kg_raw": 3325.0
           }
         ],
@@ -73557,7 +73557,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "17.617",
+          "kg_salida": "17.617",
           "_kg_raw": 17617.0
         },
         "tabla_quebrado": [],
@@ -73565,8 +73565,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "1.780,20",
+        "merma_pct": "9.18%",
         "tabla_total_general": "17.617"
       },
       "AA 02-26": {
@@ -73655,37 +73655,37 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "35",
             "fecha": "18/03/2026",
-            "kilos": "2.987",
+            "kg_salida": "2.987",
             "_kg_raw": 2987.0
           },
           {
             "plla": "36",
             "fecha": "19/3/2026",
-            "kilos": "2.953",
+            "kg_salida": "2.953",
             "_kg_raw": 2953.0
           },
           {
             "plla": "37",
             "fecha": "23/03/2026",
-            "kilos": "4.835",
+            "kg_salida": "4.835",
             "_kg_raw": 4835.0
           },
           {
             "plla": "38",
             "fecha": "24/3/2026",
-            "kilos": "3.125",
+            "kg_salida": "3.125",
             "_kg_raw": 3125.0
           },
           {
             "plla": "39",
             "fecha": "25/03/2026",
-            "kilos": "2.880",
+            "kg_salida": "2.880",
             "_kg_raw": 2880.0
           },
           {
             "plla": "40",
             "fecha": "26/03/2026",
-            "kilos": "2.874",
+            "kg_salida": "2.874",
             "_kg_raw": 2874.0
           }
         ],
@@ -73693,7 +73693,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "19.654",
+          "kg_salida": "19.654",
           "_kg_raw": 19654.0
         },
         "tabla_quebrado": [],
@@ -73701,8 +73701,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.448,80",
+        "merma_pct": "11.08%",
         "tabla_total_general": "19.654"
       },
       "RG 03-CV": {
@@ -73791,37 +73791,37 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "41",
             "fecha": "27/03/2026",
-            "kilos": "2.145",
+            "kg_salida": "2.145",
             "_kg_raw": 2145.0
           },
           {
             "plla": "42",
             "fecha": "28/3/2026",
-            "kilos": "3.298",
+            "kg_salida": "3.298",
             "_kg_raw": 3298.0
           },
           {
             "plla": "43",
             "fecha": "30/03/2026",
-            "kilos": "3.320",
+            "kg_salida": "3.320",
             "_kg_raw": 3320.0
           },
           {
             "plla": "44",
             "fecha": "31/3/2026",
-            "kilos": "3.801",
+            "kg_salida": "3.801",
             "_kg_raw": 3801.0
           },
           {
             "plla": "45",
             "fecha": "1/04/2026",
-            "kilos": "2.086",
+            "kg_salida": "2.086",
             "_kg_raw": 2086.0
           },
           {
             "plla": "46",
             "fecha": "2/04/2026",
-            "kilos": "2.997",
+            "kg_salida": "2.997",
             "_kg_raw": 2997.0
           }
         ],
@@ -73829,7 +73829,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "17.647",
+          "kg_salida": "17.647",
           "_kg_raw": 17647.0
         },
         "tabla_quebrado": [],
@@ -73837,8 +73837,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "1.979,70",
+        "merma_pct": "10.09%",
         "tabla_total_general": "17.647"
       },
       "RG 04-CV": {
@@ -73919,31 +73919,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "47",
             "fecha": "6/04/2026",
-            "kilos": "3.780",
+            "kg_salida": "3.780",
             "_kg_raw": 3780.0
           },
           {
             "plla": "48",
             "fecha": "7/4/2026",
-            "kilos": "5.460",
+            "kg_salida": "5.460",
             "_kg_raw": 5460.0
           },
           {
             "plla": "49",
             "fecha": "8/04/2026",
-            "kilos": "2.543",
+            "kg_salida": "2.543",
             "_kg_raw": 2543.0
           },
           {
             "plla": "50",
             "fecha": "9/4/2026",
-            "kilos": "2.586",
+            "kg_salida": "2.586",
             "_kg_raw": 2586.0
           },
           {
             "plla": "51",
             "fecha": "10/04/2026",
-            "kilos": "3.874",
+            "kg_salida": "3.874",
             "_kg_raw": 3874.0
           }
         ],
@@ -73951,7 +73951,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "18.243",
+          "kg_salida": "18.243",
           "_kg_raw": 18243.0
         },
         "tabla_quebrado": [],
@@ -73959,8 +73959,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.344,90",
+        "merma_pct": "11.39%",
         "tabla_total_general": "18.243"
       },
       "FV 01-CV": {
@@ -74033,25 +74033,25 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "52",
             "fecha": "11/04/2026",
-            "kilos": "4.013",
+            "kg_salida": "4.013",
             "_kg_raw": 4013.0
           },
           {
             "plla": "53",
             "fecha": "13/4/2026",
-            "kilos": "5.124",
+            "kg_salida": "5.124",
             "_kg_raw": 5124.0
           },
           {
             "plla": "54",
             "fecha": "14/04/2026",
-            "kilos": "3.355",
+            "kg_salida": "3.355",
             "_kg_raw": 3355.0
           },
           {
             "plla": "55",
             "fecha": "15/4/2026",
-            "kilos": "5.320",
+            "kg_salida": "5.320",
             "_kg_raw": 5320.0
           }
         ],
@@ -74059,7 +74059,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "17.812",
+          "kg_salida": "17.812",
           "_kg_raw": 17812.0
         },
         "tabla_quebrado": [],
@@ -74067,8 +74067,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.147",
+        "merma_pct": "10.76%",
         "tabla_total_general": "17.812"
       },
       "DA 02-CV": {
@@ -74149,31 +74149,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "56",
             "fecha": "16/04/2026",
-            "kilos": "3.140",
+            "kg_salida": "3.140",
             "_kg_raw": 3140.0
           },
           {
             "plla": "57",
             "fecha": "17/4/2026",
-            "kilos": "5.720",
+            "kg_salida": "5.720",
             "_kg_raw": 5720.0
           },
           {
             "plla": "58",
             "fecha": "20/04/2026",
-            "kilos": "5.014",
+            "kg_salida": "5.014",
             "_kg_raw": 5014.0
           },
           {
             "plla": "59",
             "fecha": "21/04/2026",
-            "kilos": "2.901",
+            "kg_salida": "2.901",
             "_kg_raw": 2901.0
           },
           {
             "plla": "60",
             "fecha": "22/04/2026",
-            "kilos": "4.250",
+            "kg_salida": "4.250",
             "_kg_raw": 4250.0
           }
         ],
@@ -74181,7 +74181,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "21.025",
+          "kg_salida": "21.025",
           "_kg_raw": 21025.0
         },
         "tabla_quebrado": [],
@@ -74189,8 +74189,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.942,20",
+        "merma_pct": "12.28%",
         "tabla_total_general": "21.025"
       },
       "RE 01-CV": {
@@ -74351,31 +74351,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "61",
             "fecha": "23/04/2026",
-            "kilos": "4.289",
+            "kg_salida": "4.289",
             "_kg_raw": 4289.0
           },
           {
             "plla": "62",
             "fecha": "24/4/2026",
-            "kilos": "4.689",
+            "kg_salida": "4.689",
             "_kg_raw": 4689.0
           },
           {
             "plla": "63",
             "fecha": "25/04/2026",
-            "kilos": "1.560",
+            "kg_salida": "1.560",
             "_kg_raw": 1560.0
           },
           {
             "plla": "64",
             "fecha": "27/4/2026",
-            "kilos": "3.845",
+            "kg_salida": "3.845",
             "_kg_raw": 3845.0
           },
           {
             "plla": "65",
             "fecha": "28/04/2026",
-            "kilos": "2.778",
+            "kg_salida": "2.778",
             "_kg_raw": 2778.0
           }
         ],
@@ -74383,7 +74383,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "17.161",
+          "kg_salida": "17.161",
           "_kg_raw": 17161.0
         },
         "tabla_quebrado": [],
@@ -74391,8 +74391,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.427,70",
+        "merma_pct": "12.39%",
         "tabla_total_general": "17.161"
       },
       "BSI 02-26": {
@@ -74473,31 +74473,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "66",
             "fecha": "29/04/2026",
-            "kilos": "5.060",
+            "kg_salida": "5.060",
             "_kg_raw": 5060.0
           },
           {
             "plla": "67",
             "fecha": "30/4/2026",
-            "kilos": "4.865",
+            "kg_salida": "4.865",
             "_kg_raw": 4865.0
           },
           {
             "plla": "68",
             "fecha": "2/05/2026",
-            "kilos": "2.815",
+            "kg_salida": "2.815",
             "_kg_raw": 2815.0
           },
           {
             "plla": "69",
             "fecha": "4/5/2026",
-            "kilos": "2.094",
+            "kg_salida": "2.094",
             "_kg_raw": 2094.0
           },
           {
             "plla": "70",
             "fecha": "5/05/2026",
-            "kilos": "4.442",
+            "kg_salida": "4.442",
             "_kg_raw": 4442.0
           }
         ],
@@ -74505,7 +74505,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "19.276",
+          "kg_salida": "19.276",
           "_kg_raw": 19276.0
         },
         "tabla_quebrado": [],
@@ -74513,8 +74513,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.435",
+        "merma_pct": "11.22%",
         "tabla_total_general": "19.276"
       },
       "BSI 03-26": {
@@ -74595,31 +74595,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "71",
             "fecha": "6/05/2026",
-            "kilos": "4.508",
+            "kg_salida": "4.508",
             "_kg_raw": 4508.0
           },
           {
             "plla": "72",
             "fecha": "7/5/2026",
-            "kilos": "3.435",
+            "kg_salida": "3.435",
             "_kg_raw": 3435.0
           },
           {
             "plla": "73",
             "fecha": "8/05/2026",
-            "kilos": "2.835",
+            "kg_salida": "2.835",
             "_kg_raw": 2835.0
           },
           {
             "plla": "74",
             "fecha": "11/5/2026",
-            "kilos": "3.231",
+            "kg_salida": "3.231",
             "_kg_raw": 3231.0
           },
           {
             "plla": "75",
             "fecha": "12/05/2026",
-            "kilos": "4.100",
+            "kg_salida": "4.100",
             "_kg_raw": 4100.0
           }
         ],
@@ -74627,7 +74627,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "18.109",
+          "kg_salida": "18.109",
           "_kg_raw": 18109.0
         },
         "tabla_quebrado": [],
@@ -74635,8 +74635,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.109,90",
+        "merma_pct": "10.44%",
         "tabla_total_general": "18.109"
       },
       "BSI 04-26": {
@@ -74717,31 +74717,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "76",
             "fecha": "12/05/2026",
-            "kilos": "3.413",
+            "kg_salida": "3.413",
             "_kg_raw": 3413.0
           },
           {
             "plla": "77",
             "fecha": "13/5/2026",
-            "kilos": "4.435",
+            "kg_salida": "4.435",
             "_kg_raw": 4435.0
           },
           {
             "plla": "78",
             "fecha": "14/05/2026",
-            "kilos": "4.893",
+            "kg_salida": "4.893",
             "_kg_raw": 4893.0
           },
           {
             "plla": "79",
             "fecha": "15/5/2026",
-            "kilos": "3.064",
+            "kg_salida": "3.064",
             "_kg_raw": 3064.0
           },
           {
             "plla": "80",
             "fecha": "16/05/2026",
-            "kilos": "1.762",
+            "kg_salida": "1.762",
             "_kg_raw": 1762.0
           }
         ],
@@ -74749,7 +74749,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "17.567",
+          "kg_salida": "17.567",
           "_kg_raw": 17567.0
         },
         "tabla_quebrado": [],
@@ -74757,8 +74757,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "1.947,90",
+        "merma_pct": "9.98%",
         "tabla_total_general": "17.567"
       },
       "BSI 05-26": {
@@ -74847,37 +74847,37 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "81",
             "fecha": "18/05/2026",
-            "kilos": "3.825",
+            "kg_salida": "3.825",
             "_kg_raw": 3825.0
           },
           {
             "plla": "82",
             "fecha": "19/5/2026",
-            "kilos": "3.301",
+            "kg_salida": "3.301",
             "_kg_raw": 3301.0
           },
           {
             "plla": "83",
             "fecha": "20/05/2026",
-            "kilos": "2.997",
+            "kg_salida": "2.997",
             "_kg_raw": 2997.0
           },
           {
             "plla": "84",
             "fecha": "21/5/2026",
-            "kilos": "2.955",
+            "kg_salida": "2.955",
             "_kg_raw": 2955.0
           },
           {
             "plla": "85",
             "fecha": "22/05/2026",
-            "kilos": "2.100",
+            "kg_salida": "2.100",
             "_kg_raw": 2100.0
           },
           {
             "plla": "86",
             "fecha": "23/05/2026",
-            "kilos": "2.790",
+            "kg_salida": "2.790",
             "_kg_raw": 2790.0
           }
         ],
@@ -74885,7 +74885,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "17.968",
+          "kg_salida": "17.968",
           "_kg_raw": 17968.0
         },
         "tabla_quebrado": [],
@@ -74893,8 +74893,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.096,50",
+        "merma_pct": "10.45%",
         "tabla_total_general": "17.968"
       },
       "RG 05-CV": {
@@ -74983,37 +74983,37 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "87",
             "fecha": "25/05/2026",
-            "kilos": "3.201",
+            "kg_salida": "3.201",
             "_kg_raw": 3201.0
           },
           {
             "plla": "88",
             "fecha": "28/5/2026",
-            "kilos": "2.106",
+            "kg_salida": "2.106",
             "_kg_raw": 2106.0
           },
           {
             "plla": "89",
             "fecha": "29/05/2026",
-            "kilos": "3.083",
+            "kg_salida": "3.083",
             "_kg_raw": 3083.0
           },
           {
             "plla": "90",
             "fecha": "30/5/2026",
-            "kilos": "3.015",
+            "kg_salida": "3.015",
             "_kg_raw": 3015.0
           },
           {
             "plla": "91",
             "fecha": "1/06/2026",
-            "kilos": "2.989",
+            "kg_salida": "2.989",
             "_kg_raw": 2989.0
           },
           {
             "plla": "92",
             "fecha": "2/06/2026",
-            "kilos": "3.287",
+            "kg_salida": "3.287",
             "_kg_raw": 3287.0
           }
         ],
@@ -75021,7 +75021,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "17.681",
+          "kg_salida": "17.681",
           "_kg_raw": 17681.0
         },
         "tabla_quebrado": [],
@@ -75029,8 +75029,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.191,10",
+        "merma_pct": "11.03%",
         "tabla_total_general": "17.681"
       },
       "DA 03-CV": {
@@ -75127,43 +75127,43 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           {
             "plla": "93",
             "fecha": "8/06/2026",
-            "kilos": "2.678",
+            "kg_salida": "2.678",
             "_kg_raw": 2678.0
           },
           {
             "plla": "94",
             "fecha": "9/6/2026",
-            "kilos": "3.070",
+            "kg_salida": "3.070",
             "_kg_raw": 3070.0
           },
           {
             "plla": "95",
             "fecha": "10/06/2026",
-            "kilos": "2.722",
+            "kg_salida": "2.722",
             "_kg_raw": 2722.0
           },
           {
             "plla": "96",
             "fecha": "11/6/2026",
-            "kilos": "1.614",
+            "kg_salida": "1.614",
             "_kg_raw": 1614.0
           },
           {
             "plla": "97",
             "fecha": "12/06/2026",
-            "kilos": "3.100",
+            "kg_salida": "3.100",
             "_kg_raw": 3100.0
           },
           {
             "plla": "98",
             "fecha": "15/06/2026",
-            "kilos": "3.790",
+            "kg_salida": "3.790",
             "_kg_raw": 3790.0
           },
           {
             "plla": "99",
             "fecha": "16/06/2026",
-            "kilos": "1.674",
+            "kg_salida": "1.674",
             "_kg_raw": 1674.0
           }
         ],
@@ -75171,7 +75171,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "18.648",
+          "kg_salida": "18.648",
           "_kg_raw": 18648.0
         },
         "tabla_quebrado": [],
@@ -75179,8 +75179,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_clasificada": [],
         "tabla_clasificada_total": {},
         "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
+        "merma_kg": "2.203,30",
+        "merma_pct": "10.57%",
         "tabla_total_general": "18.648"
       },
       "DA 04-CV": {
@@ -75214,7 +75214,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "—",
+          "kg_salida": "—",
           "_kg_raw": null
         },
         "tabla_quebrado": [],
@@ -75257,7 +75257,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "—",
+          "kg_salida": "—",
           "_kg_raw": null
         },
         "tabla_quebrado": [],
@@ -75300,7 +75300,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total": {
           "plla": "TOTAL",
           "fecha": "",
-          "kilos": "—",
+          "kg_salida": "—",
           "_kg_raw": null
         },
         "tabla_quebrado": [],

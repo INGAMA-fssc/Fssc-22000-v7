@@ -80572,7 +80572,7 @@ const PROD_DATA = [
 
   {codigo:'RC.PD.01',nombre:'Recepción de Materia Prima',tipo:'FISICO',desc:'Control condiciones transporte, peso neto, lote proveedor y conformidad.',dato:'8 recepciones · 832 sacos · 52,952 kg · Prov: Ricardo Gamarra Tellez',stat:'Activo'},
 
-  {codigo:'RC.PD.02',nombre:'Resumen Recepción Materia Prima',tipo:'DIGITAL',desc:'Consolidado digital de todas las recepciones por lote: fecha, guía, proveedor, lote IA, CFO, kg.',dato:'Lotes: RG.01-CV, RG.02-CV, BSI-01, DA-01 · CONV + ORG',stat:'Activo'},
+  {codigo:'RC.PD.02',nombre:'Resumen Recepción Materia Prima',tipo:'DIGITAL',desc:'Consolidado digital de todas las recepciones por lote: fecha, guía, proveedor, lote IA, kg.',dato:'Lotes: RG.01-CV, RG.02-CV, BSI-01, DA-01 · CONV + ORG',stat:'Activo'},
 
   {codigo:'RC.PD.03',nombre:'Pre-Limpieza y Clasificado',tipo:'FISICO',desc:'Control por zaranda tipo 2: Large, Medium, Mezclada, Midget, Tiny. Pérdida y kg acumulados.',dato:'BSI 01: 943 bolsas · 56,580 kg · L:5.4t · M:12.7t · Mid:20.9t · T:15t',stat:'Activo'},
 
@@ -83489,10 +83489,11 @@ function renderTrazTabContent() {
     const pd09 = getTabData('RC.PD.09', currentTrazLote);
     let html09 = sectionHdr('RC.PD.09','Control de Almendra Pelada Deshidratada (Ingreso esta cantidad de Kilos por que no ingresa las podridas, y chia)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
-      const rows09 = pd09.tabla_rows.map(r => [r.plla || '—', r.fecha || '—', r.kg_salida || '—']);
-      const tot09 = pd09.tabla_total ? [pd09.tabla_total.plla || 'TOTAL', pd09.tabla_total.fecha || '', pd09.tabla_total.kg_salida || '—'] : null;
-      const hdrs09 = ['N° PLLA', 'FECHA', 'KG SALIDA'];
-      html09 += buildTableHtml(hdrs09, rows09, tot09, null, '', ['center', 'center', 'right']);
+      const rows09 = pd09.tabla_rows.map(r => [r.fecha || '—', r.plla || '—', r.kg_salida || r.kilos || '—']);
+      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—'] : null;
+      const hdrs09 = ['FECHA', 'N° PLLA', 'KG SALIDA'];
+      const merma09 = pd09.merma_kg ? ['Mermas', pd09.merma_pct || '', pd09.merma_kg] : null;
+      html09 += buildTableHtml(hdrs09, rows09, tot09, merma09, '', ['center', 'center', 'right']);
     } else {
       html09 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
