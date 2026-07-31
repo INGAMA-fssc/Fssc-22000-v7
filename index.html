@@ -83783,7 +83783,16 @@ function renderTrazTabContent() {
             const mo = parseInt(m[2], 10);
             const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
             if (mo >= 1 && mo <= 12) {
-                return `${d} de ${meses[mo - 1]}`;
+                let yStr = m[3];
+                let y;
+                if (!yStr) {
+                    y = mo >= 11 ? 2025 : 2026;
+                } else if (yStr.length === 2) {
+                    y = 2000 + parseInt(yStr, 10);
+                } else {
+                    y = parseInt(yStr, 10);
+                }
+                return `${d} de ${meses[mo - 1]} ${y}`;
             }
         }
         return s;
