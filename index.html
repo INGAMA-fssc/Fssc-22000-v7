@@ -83043,9 +83043,50 @@ function renderTrazTabContent() {
   const nroTestIndex = lotIndex >= 0 ? lotIndex + 1 : 1;
   const formattedNroTest = nroTestIndex < 10 ? '0' + nroTestIndex : nroTestIndex.toString();
   
-  const baseDate = new Date(2026, 1, 2); // 2 de febrero 2026 (Lunes)
-  baseDate.setDate(baseDate.getDate() + (nroTestIndex * 7));
-  const dateStr = baseDate.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  let dateStr = "";
+  const pd12Data = getTabData('RC.PD.12', currentTrazLote);
+  if (pd12Data && pd12Data.tabla_rows && pd12Data.tabla_rows.length > 0) {
+      let latestDateObj = null;
+      for (const r of pd12Data.tabla_rows) {
+          if (r.fecha && r.fecha !== 'TOTAL' && r.fecha !== '—') {
+              const s = String(r.fecha).trim();
+              const mMatch = s.match(/^(\d{1,2})[-/](\d{1,2})(?:[-/](\d{2,4}))?$/);
+              if (mMatch) {
+                  const d = parseInt(mMatch[1], 10);
+                  const mo = parseInt(mMatch[2], 10) - 1;
+                  let yStr = mMatch[3];
+                  let y;
+                  if (!yStr) {
+                      y = (mo + 1) >= 11 ? 2025 : 2026;
+                  } else if (yStr.length === 2) {
+                      y = 2000 + parseInt(yStr, 10);
+                  } else {
+                      y = parseInt(yStr, 10);
+                  }
+                  const dateObj = new Date(y, mo, d);
+                  if (!isNaN(dateObj.getTime()) && (!latestDateObj || dateObj > latestDateObj)) {
+                      latestDateObj = dateObj;
+                  }
+              }
+          }
+      }
+      if (latestDateObj) {
+          let daysAdded = 0;
+          let targetDate = new Date(latestDateObj);
+          while (daysAdded < 3) {
+              targetDate.setDate(targetDate.getDate() + 1);
+              if (targetDate.getDay() !== 0) {
+                  daysAdded++;
+              }
+          }
+          dateStr = targetDate.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      }
+  }
+  if (!dateStr) {
+      const baseDate = new Date(2026, 1, 2);
+      baseDate.setDate(baseDate.getDate() + (nroTestIndex * 7));
+      dateStr = baseDate.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
 
   const t1 = lotData.rc_tr_01 || {};
   // Inject dynamic values so the view updates when changing lotes
@@ -83130,7 +83171,7 @@ function renderTrazTabContent() {
 
     // Helper: obtener byTab del lote activo para un código de registro
     function getTabData(code, loteKey) {
-      const rec = RCPD[code];
+      const rec = (window.PRODUCCION_AGGREGATES_GENERATED || {})[code];
       if (!rec || !rec.byTab) return null;
       let targetKey = String(loteKey || '').trim();
       if (window.LOT_MAP && window.LOT_MAP[targetKey]) {
