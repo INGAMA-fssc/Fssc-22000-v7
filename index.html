@@ -83091,7 +83091,7 @@ function renderTrazTabContent() {
   const t1 = lotData.rc_tr_01 || {};
   // Inject dynamic values so the view updates when changing lotes
   const dynamicT1 = {
-      fecha: t1.fecha || `${dateStr}`,
+      fecha: dateStr || t1.fecha,
       hora_inicio: t1.hora_inicio || `14:54 Pm.`,
       nro_test: t1.nro_test || formattedNroTest,
       hora_fin: t1.hora_fin || `17:48 Pm.`,
@@ -83428,7 +83428,7 @@ function renderTrazTabContent() {
 
     // ── RC.PD.03: Fecha + Producción Acumulada MPHC Kg ──────────────────────
     const pd03 = getTabData('RC.PD.03', currentTrazLote);
-    let html03 = sectionHdr('RC.PD.03','Pre-Limpieza y Clasificado','sec-blue');
+    let html03 = `<div style="font-weight:bold; margin: 8px 0 4px 0; font-size: 13px;">_ RC.PD.03 Pre-Limpieza y Clasificación</div>`;
     if (pd03 && pd03.tabla_rows && pd03.tabla_rows.length) {
       const rows03 = pd03.tabla_rows.map(r => [r.fecha, r.prod_acum_kg]);
       const tot03 = pd03.tabla_total ? [pd03.tabla_total.fecha, pd03.tabla_total.prod_acum_kg] : null;
@@ -83441,7 +83441,7 @@ function renderTrazTabContent() {
         const kgStr = Math.round(diff).toString();
         merma03 = ['MERMA ' + pct, kgStr];
       }
-      html03 += buildTableHtml(['Fecha','Producción Acum. MPHC (Kg)'], rows03, tot03, merma03, '', ['center', 'right']);
+      html03 += buildTableHtml(['FECHA','KILOS'], rows03, tot03, merma03, '', ['center', 'right']);
     } else {
       html03 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
     }
@@ -83507,14 +83507,14 @@ function renderTrazTabContent() {
 
     // ── RC.PD.08: 2 tablas — Total Quebrado + Clasificada ────────────────────
     const pd08 = getTabData('RC.PD.08', currentTrazLote);
-    let html08a = sectionHdr('RC.PD.08','Total Quebrado — Almendra Sancochada','sec-blue');
+    let html08a = `<div style="font-weight:bold; margin: 8px 0 4px 0; font-size: 13px;">_ RC.PD.08 Total Quebrado</div>`;
     let html08b = sectionHdr('RC.PD.08','Rendimiento Almendra Pelada — Clasificada (Tipo y Calidad) — Recortada','sec-yellow');
     if (pd08) {
       if (pd08.tabla_quebrado && pd08.tabla_quebrado.length) {
         const rA = pd08.tabla_quebrado.map(r => [r.fecha, r.plla, r.kg_sancochada]);
         const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, pd08.tabla_quebrado_total.kg_sancochada] : null;
         const mA = null;
-        html08a += buildTableHtml(['Fecha (Col C)','PLLA','Almendra Sancochada Kg'], rA, tA, mA, '', ['center', 'center', 'right']);
+        html08a += buildTableHtml(['FECHA', 'Nº PLLA', 'KILOS'], rA, tA, mA, '', ['center', 'center', 'right']);
       } else {
         html08a += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
       }
@@ -83764,9 +83764,57 @@ function renderTrazTabContent() {
 
 
     // ── Ensamblar layout final ─────────────────────────────────────────────────
+    
+    let firstDate02 = '—';
+    if (pd02 && pd02.tabla_rows && pd02.tabla_rows.length > 0) {
+        firstDate02 = pd02.tabla_rows[0].FECHA || pd02.tabla_rows[0].fecha || '—';
+    }
+    let firstDate07 = '—';
+    if (pd07 && pd07.tabla_rows && pd07.tabla_rows.length > 0) {
+        firstDate07 = pd07.tabla_rows[0].fecha || '—';
+    }
+    
+    function toSpanishDateText(dateStr) {
+        if (!dateStr || dateStr === '—') return '—';
+        const s = String(dateStr).trim();
+        const m = s.match(/^(\d{1,2})[-/](\d{1,2})(?:[-/](\d{2,4}))?$/);
+        if (m) {
+            const d = parseInt(m[1], 10);
+            const mo = parseInt(m[2], 10);
+            const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+            if (mo >= 1 && mo <= 12) {
+                return `${d} de ${meses[mo - 1]}`;
+            }
+        }
+        return s;
+    }
+    
+    const fecha02Texto = toSpanishDateText(firstDate02);
+    const fecha07Texto = toSpanishDateText(firstDate07);
+    
+    const fmtNum02 = (val) => {
+        if (val === null || val === undefined || val === '') return '—';
+        const num = safeNum(val);
+        return (!isNaN(num) && isFinite(num)) ? num.toLocaleString('es-ES', {minimumFractionDigits:1, maximumFractionDigits:1}) : val;
+    };
+    const totalKg02 = pd02 && pd02.tabla_total ? fmtNum02(pd02.tabla_total.KILOS || pd02.tabla_total.kilos) : '0';
+
+    const bannerProduccion = `
+      <div style="grid-column: 1 / -1; margin: 16px 0 0 0; text-align: center; border: 1px solid #000; padding: 6px; background: #e5e7eb; font-weight: bold; font-size: 13px; font-family: Arial, sans-serif;">
+        FECHA Y RESULTADOS DE LOS CONTROLES EN PRODUCCIÓN DESDE LA ALIMENTACIÓN DE MP HASTA PT CORRESPONDIENTE AL NUMERO DE LOTE EN CUESTIÓN
+      </div>
+      <div style="grid-column: 1 / -1; border: 1px solid #000; border-top: none; padding: 8px 12px; font-size: 12px; text-align: center; margin-bottom: 8px; font-family: Arial, sans-serif;">
+        Esta materia prima ha sido manipulada desde el <span style="font-weight:bold;">${fecha02Texto}</span>, hasta el <span style="font-weight:bold;">${fecha07Texto}</span> que entro a sancochado, pasando por las siguientes etapas:<br>
+        <div style="text-align: left; padding-left: 20px; font-weight: bold; margin-top: 4px;">
+          _ Recepción de Materia &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${totalKg02} KG
+        </div>
+      </div>
+    `;
+
     const mainContent = `
       ${html02}
       
+      ${bannerProduccion}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
         <div>
           ${html03}
