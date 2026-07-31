@@ -83085,7 +83085,7 @@ function renderTrazTabContent() {
 
   const RCPD = window.PRODUCCION_AGGREGATES_GENERATED || {};
     function safeNum(val) {
-        if (!val) return 0;
+        if (val === undefined || val === null || val === '') return 0;
         if (typeof val === 'number') return val;
         let s = String(val).trim();
         if (s.includes(',') && s.includes('.')) {
@@ -83095,14 +83095,19 @@ function renderTrazTabContent() {
                 s = s.replace(/\./g, '').replace(',', '.');
             }
         } else if (s.includes(',')) {
-            if (/,\d{3}$/.test(s)) {
+            if (s.split(',').length === 2 && /,\d{3}$/.test(s)) {
                 s = s.replace(/,/g, '');
             } else {
                 s = s.replace(/,/g, '.');
             }
         } else if (s.includes('.')) {
-            if (/\.\d{3}$/.test(s) && (s.match(/\./g) || []).length === 1) {
+            if (s.split('.').length > 2) {
                 s = s.replace(/\./g, '');
+            } else {
+                const parts = s.split('.');
+                if (parts[1].length === 3) {
+                    s = s.replace(/\./g, '');
+                }
             }
         }
         return parseFloat(s) || 0;
@@ -83115,7 +83120,7 @@ function renderTrazTabContent() {
         const diff = vB - vA;
         if (diff < 0.1) return '';
         const pct = ((diff / vB) * 100).toFixed(1);
-        const kgStr = Math.round(diff).toLocaleString('es-ES');
+        const kgStr = Math.round(diff).toString();
         return `<div style="background-color:#fee2e2; border:1px solid #fca5a5; color:#ef4444; border-radius:4px; padding:4px 8px; font-size:11px; font-weight:600; display:inline-flex; align-items:center; gap:4px; margin: -8px 0 12px 12px; position:relative; z-index:10;">
                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                    ${label} ${kgStr} Kg (${pct}%)
@@ -83392,7 +83397,7 @@ function renderTrazTabContent() {
       if (vB03 && vA03 && vA03 < vB03) {
         const diff = vB03 - vA03;
         const pct = ((diff / vB03) * 100).toFixed(2) + '%';
-        const kgStr = Math.round(diff).toLocaleString('es-ES');
+        const kgStr = Math.round(diff).toString();
         merma03 = ['MERMA ' + pct, kgStr];
       }
       html03 += buildTableHtml(['Fecha','Producción Acum. MPHC (Kg)'], rows03, tot03, merma03, '', ['center', 'right']);
@@ -83412,7 +83417,7 @@ function renderTrazTabContent() {
       if (vB05 && vA05 && vB05 > vA05) {
         const diff = vB05 - vA05;
         const pct = ((diff / vB05) * 100).toFixed(2) + '%';
-        const kgStr = Math.round(diff).toLocaleString('es-ES');
+        const kgStr = Math.round(diff).toString();
         merma05 = ['MERMA ' + pct, kgStr];
       }
       html05 += buildTableHtml(['Fecha','Total Secado (Kg)'], rows05, tot05, merma05, '', ['center', 'right']);
@@ -83432,7 +83437,7 @@ function renderTrazTabContent() {
       const vB06 = safeNum(pd05?.tabla_total?.total_kg);
       const vA06 = safeNum(pd06from07?.tabla_total?.total_kg_despacho);
       if (vB06 && vA06 && vB06 > vA06) {
-          merma06Row = ['Merma (Podrida - Ombligo - Tierra - Humedad)', Math.round(vB06 - vA06).toLocaleString('es-ES')];
+          merma06Row = ['Merma (Podrida - Ombligo - Tierra - Humedad)', Math.round(vB06 - vA06).toString()];
       }
       html06 += buildTableHtml(['FECHA','KILOS'], rows06, tot06, merma06Row, '', ['center', 'right']);
 
@@ -83451,7 +83456,7 @@ function renderTrazTabContent() {
       const vB07 = safeNum(pd06from07?.tabla_total?.total_kg_despacho);
       const vA07 = safeNum(pd07?.tabla_total?.kg);
       if (vB07 && vA07 && vB07 > vA07) {
-          merma07Row = ['Merma ( Humedad)', '', Math.round(vB07 - vA07).toLocaleString('es-ES')];
+          merma07Row = ['Merma ( Humedad)', '', Math.round(vB07 - vA07).toString()];
       }
       html07 += buildTableHtml(['FECHA','Nº PLLA','KILOS'], rows07, tot07, merma07Row, '', ['center', 'center', 'right']);
 
@@ -83475,7 +83480,21 @@ function renderTrazTabContent() {
       if (pd08.tabla_clasificada && pd08.tabla_clasificada.length) {
         const rB = pd08.tabla_clasificada.map(r => [r.fecha, r.plla, r.kg_clasificada]);
         const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, pd08.tabla_clasificada_total.kg_clasificada] : null;
-        const mB = pd08.merma_kg && pd08.merma_kg !== '—' ? ['MERMA', pd08.merma_pct, pd08.merma_kg] : null;
+        
+        let mB = null;
+        if (pd08.tabla_quebrado_total && pd08.tabla_quebrado_total.kg_sancochada && tB) {
+            const inKg08 = safeNum(pd08.tabla_quebrado_total.kg_sancochada);
+            const outKg08 = safeNum(tB[2]);
+            if (inKg08 > 0) {
+                const diff08 = inKg08 - outKg08;
+                const diffPct08 = (diff08 / inKg08) * 100;
+                mB = ['MERMA', diffPct08.toFixed(2) + '%', (diff08 % 1 === 0 ? diff08.toString() : diff08.toFixed(1).replace('.', ','))];
+            }
+        }
+        if (!mB && pd08.merma_kg && pd08.merma_kg !== '—') {
+            mB = ['MERMA', pd08.merma_pct, pd08.merma_kg];
+        }
+        
         html08b += buildTableHtml(['Fecha','Nº PLLA','KILOS'], rB, tB, mB, '', ['center', 'center', 'right']);
       } else {
         html08b += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
@@ -83492,7 +83511,22 @@ function renderTrazTabContent() {
       const rows09 = pd09.tabla_rows.map(r => [r.fecha || '—', r.plla || '—', r.kg_salida || r.kilos || '—']);
       const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—'] : null;
       const hdrs09 = ['FECHA', 'N° PLLA', 'KG SALIDA'];
-      const merma09 = pd09.merma_kg ? ['Mermas', pd09.merma_pct || '', pd09.merma_kg] : null;
+      
+      let merma09 = null;
+      if (pd08 && pd08.tabla_clasificada_total && pd08.tabla_clasificada_total.kg_clasificada && tot09) {
+          const inKg09 = safeNum(pd08.tabla_clasificada_total.kg_clasificada);
+          const outKg09 = safeNum(tot09[2]);
+          if (inKg09 > 0) {
+              const diff09 = inKg09 - outKg09;
+              const diffPct09 = (diff09 / inKg09) * 100;
+              const formattedDiff09 = (diff09 % 1 === 0) ? diff09.toString() : diff09.toFixed(1).replace('.', ',');
+              merma09 = ['Mermas', diffPct09.toFixed(2) + '%', formattedDiff09];
+          }
+      }
+      if (!merma09 && pd09.merma_kg && pd09.merma_kg !== '—') {
+          merma09 = ['Mermas', pd09.merma_pct || '', pd09.merma_kg];
+      }
+      
       html09 += buildTableHtml(hdrs09, rows09, tot09, merma09, '', ['center', 'center', 'right']);
     } else {
       html09 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
@@ -83510,13 +83544,14 @@ function renderTrazTabContent() {
         let calcMermaKg = pd10.merma_kg;
         let calcMermaPct = pd10.merma_pct;
 
-        if (pd09 && pd09.tabla_total && (pd09.tabla_total.kg_salida || pd09.tabla_total.kilos) && pd10.tabla_total && pd10.tabla_total.total_kg) {
-             const inKg = safeNum(pd09.tabla_total.kg_salida || pd09.tabla_total.kilos);
-             const outKg = safeNum(pd10.tabla_total.total_kg);
+        if (pd09 && pd09.tabla_total && (pd09.tabla_total._kg_raw !== undefined || pd09.tabla_total.kg_salida || pd09.tabla_total.kilos) && pd10.tabla_total && (pd10.tabla_total._total_kg_raw !== undefined || pd10.tabla_total.total_kg)) {
+             const inKg = pd09.tabla_total._kg_raw !== undefined ? safeNum(pd09.tabla_total._kg_raw) : safeNum(pd09.tabla_total.kg_salida || pd09.tabla_total.kilos);
+             const outKg = pd10.tabla_total._total_kg_raw !== undefined ? safeNum(pd10.tabla_total._total_kg_raw) : safeNum(pd10.tabla_total.total_kg);
              if (inKg > 0) {
                  const diff = inKg - outKg;
                  const diffPct = (diff / inKg) * 100;
-                 calcMermaKg = diff.toLocaleString('es-ES', {minimumFractionDigits: 3, maximumFractionDigits: 3});
+                 // Usar SIEMPRE los calculados (registro 09 - registro 10) según requerimiento
+                 calcMermaKg = (diff % 1 === 0) ? diff.toString() : diff.toFixed(1).replace('.', ',');
                  calcMermaPct = diffPct.toFixed(2) + '%';
              }
         }
@@ -83539,7 +83574,7 @@ function renderTrazTabContent() {
           }
         });
         if (sumaEspecial > 0) {
-            mini10 += `<tr><td style="font-weight:800; color:#b45309;">Total (Chía, Sobrón, Chala)</td><td style="text-align:right; font-weight:800; color:#b45309;">${sumaEspecial.toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2})}</td></tr>`;
+            mini10 += `<tr><td style="font-weight:800; color:#b45309;">Total</td><td style="text-align:right; font-weight:800; color:#b45309;">${sumaEspecial.toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2})}</td></tr>`;
         }
         mini10 += `</tbody></table>`;
       }
@@ -83591,7 +83626,7 @@ function renderTrazTabContent() {
     if (pd11 && pd11.tabla_rows && pd11.tabla_rows.length) {
       // Renderizar filas individualmente 1 a 1 tal como vienen del extractor
       const rows11 = pd11.tabla_rows.map(r => {
-        const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? Math.round(r._cajas_raw).toLocaleString('es-ES') : '—';
+        const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? Math.round(r._cajas_raw).toString() : '—';
         const kilosStr = (r._kilos_raw !== undefined && r._kilos_raw !== null && r._kilos_raw !== 0) ? Number(r._kilos_raw).toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' kg' : '—';
         const fechaFmt = formatTrazFecha(r.fecha);
         return [fechaFmt, r.plla || '—', (r.lote && r.lote !== '—') ? r.lote : '—', cajasStr, kilosStr];
@@ -83605,7 +83640,7 @@ function renderTrazTabContent() {
       });
       const tot11 = [
         'TOTAL', '', '',
-        totalCajas !== 0 ? Math.round(totalCajas).toLocaleString('es-ES') : '—',
+        totalCajas !== 0 ? Math.round(totalCajas).toString() : '—',
         totalKilos !== 0 ? totalKilos.toLocaleString('es-ES', {minimumFractionDigits: 0, maximumFractionDigits: 2}) + ' kg' : '—'
       ];
       const hdrs11 = ['Fecha Control', 'N° PLLA', 'Conformación Lote', 'Cajas Selladas', 'Kg Sellados'];
@@ -83615,7 +83650,7 @@ function renderTrazTabContent() {
      else if (pd11 && pd11.metrics) {
       const cTot = pd11.metrics['Total Cajas Selladas'] ? pd11.metrics['Total Cajas Selladas'].valor : 0;
       const kTot = pd11.metrics['Kg Sellados'] ? pd11.metrics['Kg Sellados'].valor : 0;
-      const rows11 = [['Controles Consolidados', currentTrazLote, cTot ? Math.round(cTot).toLocaleString('es-ES') : '—', kTot ? kTot.toLocaleString('es-ES') + ' kg' : '—']];
+      const rows11 = [['Controles Consolidados', currentTrazLote, cTot ? Math.round(cTot).toString() : '—', kTot ? kTot.toString() + ' kg' : '—']];
       html11 += buildTableHtml(['Concepto', 'Lote', 'Cajas Selladas', 'Kg Sellados'], rows11, null, null, '', ['left', 'center', 'right', 'right']);
     } else {
       html11 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
@@ -83632,7 +83667,7 @@ function renderTrazTabContent() {
         <thead><tr><th>Parámetro</th><th style="text-align:right;">Valor</th><th style="text-align:center;">Estado</th></tr></thead><tbody>`;
       mk.forEach(k => {
         const v = tab.metrics[k].valor;
-        h += `<tr><td style="font-weight:700;">${k}</td><td style="text-align:right;font-family:monospace;">${typeof v==='number'?v.toLocaleString('es-ES'):v}</td><td style="text-align:center;"><span class="badge-ok">CONFORME</span></td></tr>`;
+        h += `<tr><td style="font-weight:700;">${k}</td><td style="text-align:right;font-family:monospace;">${typeof v==='number'?v.toString():v}</td><td style="text-align:center;"><span class="badge-ok">CONFORME</span></td></tr>`;
       });
       h += `</tbody></table>`;
       return h;
@@ -83643,15 +83678,15 @@ function renderTrazTabContent() {
     let html12 = sectionHdr('RC.PD.12', 'Almacen de Producto Terminado', 'sec-blue');
     if (pd12 && pd12.tabla_rows && pd12.tabla_rows.length) {
       const rows12 = pd12.tabla_rows.map(r => {
-        const cajasIng = r.caja_ing ? Math.round(r.caja_ing).toLocaleString('es-ES') : '0';
-        const cajasSal = r.caja_sal ? Math.round(r.caja_sal).toLocaleString('es-ES') : '0';
-        const saldo = r.saldo ? Math.round(r.saldo).toLocaleString('es-ES') : '0';
+        const cajasIng = r.caja_ing ? Math.round(r.caja_ing).toString() : '0';
+        const cajasSal = r.caja_sal ? Math.round(r.caja_sal).toString() : '0';
+        const saldo = r.saldo ? Math.round(r.saldo).toString() : '0';
         return [r.fecha || '—', r.plla || '—', cajasIng, cajasSal, saldo, r.lotes || ''];
       });
       
       const tot12 = [
         'TOTAL SALDO DE CAJAS', '', '', '',
-        pd12.tabla_total && pd12.tabla_total.saldo ? Math.round(pd12.tabla_total.saldo).toLocaleString('es-ES') : '0',
+        pd12.tabla_total && pd12.tabla_total.saldo ? Math.round(pd12.tabla_total.saldo).toString() : '0',
         ''
       ];
       
@@ -83667,7 +83702,7 @@ function renderTrazTabContent() {
     let html13 = sectionHdr('RC.PD.13', 'Conocimiento de Carga', 'sec-blue');
     if (pd13 && pd13.tabla_rows && pd13.tabla_rows.length) {
       const rows13 = pd13.tabla_rows.map(r => {
-        const cant = r.cantidad ? Math.round(r.cantidad).toLocaleString('es-ES') : '0';
+        const cant = r.cantidad ? Math.round(r.cantidad).toString() : '0';
         return [r.fecha || '—', r.num_cc || '—', r.num_insp || '—', r.tipo || '—', cant, r.lote_exp || '—'];
       });
       

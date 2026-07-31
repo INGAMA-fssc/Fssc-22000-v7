@@ -1550,7 +1550,9 @@ def parse_rc_pd_11_tabla(rows, tab_idx=0):
         "plla": "",
         "lote": "",
         "cajas": _fmt_num(tot_cajas),
-        "kilos": _fmt_num(tot_kilos)
+        "kilos": _fmt_num(tot_kilos),
+        "_cajas_raw": tot_cajas,
+        "_kilos_raw": tot_kilos
     }
     if latest:
         base["latestDate"] = latest
@@ -1663,7 +1665,9 @@ def parse_rc_pd_10_tabla(rows):
         "plla": "",
         "cajas": _fmt_num(total_cajas),
         "kilos": "20",
-        "total_kg": _fmt_num(total_kg_all)
+        "total_kg": _fmt_num(total_kg_all),
+        "_cajas_raw": total_cajas,
+        "_total_kg_raw": total_kg_all
     }
     base["mini_tabla"] = [
         {"tipo": "Chía", "kg": _fmt_num(mini_chia)},

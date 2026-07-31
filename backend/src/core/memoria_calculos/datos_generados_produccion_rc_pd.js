@@ -75935,7 +75935,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kg": "38,50"
           }
         ],
-        "merma_kg": "1.284",
+        "merma_kg": "1284",
         "merma_pct": "6.66%",
         "tabla_total_general": "—"
       },
@@ -76386,7 +76386,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kg": "41"
           }
         ],
-        "merma_kg": "3.213",
+        "merma_kg": "3213",
         "merma_pct": "18.56%",
         "tabla_total_general": "—"
       },
@@ -82120,7 +82120,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kg": "12"
           }
         ],
-        "merma_kg": "-19.080",
+        "merma_kg": "-19080",
         "merma_pct": "—",
         "tabla_total_general": "—"
       },
@@ -82580,7 +82580,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kg": "35"
           }
         ],
-        "merma_kg": "-18.620",
+        "merma_kg": "-18620",
         "merma_pct": "—",
         "tabla_total_general": "—"
       },
