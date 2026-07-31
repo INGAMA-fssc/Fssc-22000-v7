@@ -84071,8 +84071,8 @@ function renderTrazTabContent() {
                 </tr>`;
                 
                 let specificMetric = null;
-                if (window.prodDataGlobal && window.prodDataGlobal['RC.CC.14'] && window.prodDataGlobal['RC.CC.14'].byTab && window.prodDataGlobal['RC.CC.14'].byTab[currentTrazLote]) {
-                    specificMetric = window.prodDataGlobal['RC.CC.14'].byTab[currentTrazLote].metrics['% Humedad Salida Proceso'];
+                if (qualityLoteData && qualityLoteData['RC.CC.14'] && qualityLoteData['RC.CC.14'].controles) {
+                    specificMetric = qualityLoteData['RC.CC.14'].controles['% Humedad Salida Proceso'];
                 }
                 
                 if (specificMetric && specificMetric.labels && specificMetric.labels.length > 0) {
@@ -84204,16 +84204,16 @@ function renderTrazTabContent() {
                 labels = getCcLabels(def.code);
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">% HUMEDAD<br>INGRESO</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">% HUMEDAD<br>SALIDA</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DAÑADAS<br>< 5%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEVERAMENTE<br>DAÑADAS<br>< 4%</th>
                 </tr>`;
                 labels.forEach((L, i) => {
-                    let humIngreso = getCcVal(def.code, '% Humedad Recepcion', i);
-                    let humSalida = getCcVal(def.code, '% Humedad Salida Proceso', i);
+                    let danadas = getCcVal(def.code, '% Dannadas', i);
+                    let sevDanadas = getCcVal(def.code, '% Severamente Dannadas', i);
                     rowsHtml += `<tr>
-                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold;">${L}</td>
-                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">${humIngreso !== '-' ? humIngreso + '%' : '-'}</td>
-                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">${humSalida !== '-' ? humSalida + '%' : '-'}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#ffffff;">${L}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">${danadas}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">${sevDanadas}</td>
                     </tr>`;
                 });
 
