@@ -855,9 +855,21 @@ def parse_rc_cc_08(rows):
     labels_pre_ok = []
     
     latest = find_latest_date_in_rows(rows)
+    last_seen_date_display = None
+    
     for row in rows[1:]:
         if len(row) < 16:
             continue
+            
+        raw_fecha_current = str(row[1] or '').strip() if len(row) > 1 else ''
+        if raw_fecha_current:
+            parsed = None
+            for match in DATE_PATTERN.finditer(raw_fecha_current):
+                parsed = parse_date_value(match.group(1), match.group(2), match.group(3))
+                break
+            if parsed:
+                last_seen_date_display = parsed['display']
+                
         periodo = normalize_text(row[4])
         
         # 1. Pre-operational check: Pase de patrones antes de iniciar el proceso
@@ -875,7 +887,7 @@ def parse_rc_cc_08(rows):
             si_ok = all(not _is_fail_cell(row[idx]) for idx in [8, 10, 12, 14] if len(row) > idx)
             if si_ok:
                 pre_pases_ok += 1
-                fecha = str(row[0] or '').strip() or f"M{pre_pases_ok}"
+                fecha = last_seen_date_display or f"M{pre_pases_ok}"
                 hist_pre_ok.append(1)
                 labels_pre_ok.append(fecha)
                 
