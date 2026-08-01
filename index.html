@@ -83920,16 +83920,21 @@ function renderTrazTabContent() {
     `;
     } else if (currentTrazTab === 3) {
     try {
-        const qualityLoteData = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[currentTrazLote]) || {};
+        let qTargetKey = String(currentTrazLote || '').trim();
+        if (window.LOT_MAP && window.LOT_MAP[qTargetKey]) {
+            qTargetKey = window.LOT_MAP[qTargetKey];
+        }
+
+        const qualityLoteData = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey]) || {};
         const prodDataGlobal = (window.PRODUCCION_AGGREGATES_GENERATED) || {};
         
         let provLoteText = currentTrazLote;
-        const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
+        const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[qTargetKey] : null;
         const loteTipoRaw = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
         const loteTipo = (typeof loteTipoRaw === 'string' && (loteTipoRaw.includes('MED') || loteTipoRaw.includes('MID'))) ? loteTipoRaw : '200 MED - 600 MID';
         let trazLoteText = "";
         if (window.LOT_MAP) {
-            let foundK = Object.keys(window.LOT_MAP).find(k => window.LOT_MAP[k] === currentTrazLote);
+            let foundK = Object.keys(window.LOT_MAP).find(k => window.LOT_MAP[k] === qTargetKey);
             if (foundK) trazLoteText = foundK;
         }
 
@@ -83961,7 +83966,7 @@ function renderTrazTabContent() {
             
             // Helper to get labels from PD
             const getPdLabels = (pdCode, dateCol) => {
-                let pdData = prodDataGlobal[pdCode]?.byTab?.[currentTrazLote];
+                let pdData = prodDataGlobal[pdCode]?.byTab?.[qTargetKey];
                 if (pdData && pdData.metrics && pdData.metrics[dateCol] && pdData.metrics[dateCol].labels) {
                     return pdData.metrics[dateCol].labels;
                 }
@@ -84014,7 +84019,7 @@ function renderTrazTabContent() {
             };
 
             const getPdVal = (pdCode, colName, idx) => {
-                let pdData = prodDataGlobal[pdCode]?.byTab?.[currentTrazLote];
+                let pdData = prodDataGlobal[pdCode]?.byTab?.[qTargetKey];
                 if (!pdData || !pdData.metrics || !pdData.metrics[colName]) return '-';
                 let v = pdData.metrics[colName];
                 let val = '-';
@@ -84156,8 +84161,7 @@ function renderTrazTabContent() {
                 </tr>`;
                 labels.forEach((L, i) => {
                     // Extracting the generic Chias for Lona 1 and 2
-                    let v1 = getCcVal(def.code, '% Chias Lona 1', i);
-                    if (v1 === '-') v1 = getCcVal(def.code, '% Chias Lona 1 Mesa', i);
+                    let v1 = getCcVal(def.code, '% Chias Lona 1 Mesa', i);
                     let v2 = getCcVal(def.code, '% Chias Lona 2', i);
                     
                     rowsHtml += `<tr>
@@ -84313,7 +84317,7 @@ function renderTrazTabContent() {
             return html;
         };
 
-        let contentHtml = `
+        let contentHtml = `<div style="color:blue; font-size:11px; padding:10px; border:1px dashed blue; margin-bottom:10px;">DEBUG INFO: currentTrazLote = ${currentTrazLote}, qTargetKey = ${qTargetKey}, qualityLoteData keys = ${Object.keys(qualityLoteData).length}</div>
           <div style="font-weight:bold; font-size:12px; margin-bottom:5px; margin-top:20px; text-transform:uppercase;">RESULTADOS CONTROL DE CALIDAD EN MATERIA PRIMA CORRESPONDIENTE AL LOTE</div>
           <hr style="border: 1px solid #000;">
         `;
