@@ -269,34 +269,56 @@ def parse_rc_cc_02(rows):
     l1_mesa_pct = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
     l2_pct = {'PRIMERA': [], 'PEDAZOS': [], 'CHIAS': [], 'PODRIDA': []}
     
+    sample_w_caida = 20000.0
+    sample_w_mesa = 20000.0
+    sample_w_l2 = 20000.0
+    
     for row in rows:
-        # Check Banadera / Caida Lona 1 at indices 1 and 3
+        # Check for sample weight (usually right before the defects)
+        # Caida Lona 1 weight is in Col D (index 3)
+        # Mesa Lona 1 weight is in Col I (index 8)
+        # Lona 2 weight is in Col N (index 13)
+        if len(row) > 13 and 'Tiempo llenado balde' in str(row):
+            w_c = to_float(row[3])
+            w_m = to_float(row[8])
+            w_l2 = to_float(row[13])
+            if w_c and w_c > 0: sample_w_caida = w_c
+            if w_m and w_m > 0: sample_w_mesa = w_m
+            if w_l2 and w_l2 > 0: sample_w_l2 = w_l2
+            
+        # Check Banadera / Caida Lona 1
         if len(row) > 3:
             lbl = normalize_text(row[1])
-            val_pct = to_float(row[3])
-            if val_pct is not None:
-                if lbl in l1_caida_pct: l1_caida_pct[lbl].append(val_pct)
-                elif lbl in {'CHIA'}: l1_caida_pct['CHIAS'].append(val_pct)
+            if not lbl or lbl not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
+                pass
+            else:
+                val_g = to_float(row[2]) # Col C is grams
+                if val_g is not None:
+                    pct = (val_g / sample_w_caida) * 100
+                    if lbl in l1_caida_pct: l1_caida_pct[lbl].append(pct)
+                    elif lbl in {'CHIA'}: l1_caida_pct['CHIAS'].append(pct)
                 
-        # Check Mesa Lona 1 at indices 6 and 8
+        # Check Mesa Lona 1
         if len(row) > 8:
             lbl = normalize_text(row[6]) if len(row) > 6 else ""
             if not lbl or lbl not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
                 lbl = normalize_text(row[1])
-            val_pct = to_float(row[8])
-            if val_pct is not None:
-                if lbl in l1_mesa_pct: l1_mesa_pct[lbl].append(val_pct)
-                elif lbl in {'CHIA'}: l1_mesa_pct['CHIAS'].append(val_pct)
+            val_g = to_float(row[5]) # Col F is grams
+            if val_g is not None:
+                pct = (val_g / sample_w_mesa) * 100
+                if lbl in l1_mesa_pct: l1_mesa_pct[lbl].append(pct)
+                elif lbl in {'CHIA'}: l1_mesa_pct['CHIAS'].append(pct)
                 
-        # Check Caida Lona 2 at indices 10/11 and 13
+        # Check Caida Lona 2
         if len(row) > 13:
             lbl = normalize_text(row[10]) if len(row) > 10 else ""
             if not lbl or lbl not in {'PRIMERA', 'PEDAZOS', 'CHIAS', 'PODRIDA', 'CHIA'}:
                 lbl = normalize_text(row[1])
-            val_pct = to_float(row[13])
-            if val_pct is not None:
-                if lbl in l2_pct: l2_pct[lbl].append(val_pct)
-                elif lbl in {'CHIA'}: l2_pct['CHIAS'].append(val_pct)
+            val_g = to_float(row[11]) # Col L is grams
+            if val_g is not None:
+                pct = (val_g / sample_w_l2) * 100
+                if lbl in l2_pct: l2_pct[lbl].append(pct)
+                elif lbl in {'CHIA'}: l2_pct['CHIAS'].append(pct)
                 
     def calc_mean(pct_list):
         if not pct_list: return 0.0
