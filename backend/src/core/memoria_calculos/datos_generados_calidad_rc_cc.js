@@ -2894,7 +2894,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "29-01-2026"
         }
       }
     },
@@ -7118,7 +7118,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "13-02-2026"
         }
       }
     },
@@ -10958,7 +10958,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "27-02-2026"
         }
       }
     },
@@ -13528,7 +13528,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "12-03-2026"
         }
       }
     },
@@ -15495,7 +15495,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "19-03-2026"
         }
       }
     },
@@ -17282,7 +17282,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "28-03-2026"
         }
       }
     },
@@ -19294,7 +19294,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "06-04-2026"
         }
       }
     },
@@ -21101,7 +21101,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "13-04-2026"
         }
       }
     },
@@ -22741,7 +22741,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "17-04-2026"
         }
       }
     },
@@ -24369,7 +24369,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "24-04-2026"
         }
       }
     },
@@ -26170,7 +26170,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "30-04-2026"
         }
       }
     },
@@ -27789,7 +27789,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "07-05-2026"
         }
       }
     },
@@ -29756,7 +29756,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "14-05-2026"
         }
       }
     },
@@ -31678,7 +31678,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "18-05-2026"
         }
       }
     },
@@ -33178,7 +33178,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "25-05-2026"
         }
       }
     },
@@ -35256,7 +35256,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "05-06-2026"
         }
       }
     },
@@ -69087,7 +69087,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "10-07-2026"
         }
       }
     },
@@ -70471,7 +70471,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "27-06-2026"
         }
       }
     },
@@ -71844,7 +71844,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "08-07-2026"
         }
       }
     },
@@ -73834,7 +73834,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "27-07-2026"
         }
       }
     },
@@ -75386,7 +75386,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "10-10-2026"
+          "valor": "17-07-2026"
         }
       }
     },

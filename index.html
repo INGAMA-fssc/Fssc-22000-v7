@@ -84208,16 +84208,12 @@ function renderTrazTabContent() {
                 labels = getCcLabels(def.code);
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DAÑADAS<br>< 5%</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEVERAMENTE<br>DAÑADAS<br>< 4%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
                 </tr>`;
                 labels.forEach((L, i) => {
-                    let danadas = getCcVal(def.code, '% Dannadas', i);
-                    let sevDanadas = getCcVal(def.code, '% Severamente Dannadas', i);
                     rowsHtml += `<tr>
                         <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#ffffff;">${L}</td>
-                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">${danadas}</td>
-                        <td style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">${sevDanadas}</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Se realiza el correspondiente control para determinar el % de Almendras Dañadas, Severamente Dañadas y el peso por libra con el que ingresa a la etapa de Seleccionado Almendra Pelada Deshidratada.</td>
                     </tr>`;
                 });
 
@@ -84317,7 +84313,7 @@ function renderTrazTabContent() {
             return html;
         };
 
-        let contentHtml = `<div style="color:blue; font-size:11px; padding:10px; border:1px dashed blue; margin-bottom:10px;">DEBUG INFO: currentTrazLote = ${currentTrazLote}, qTargetKey = ${qTargetKey}, qualityLoteData keys = ${Object.keys(qualityLoteData).length}</div>
+        let contentHtml = `
           <div style="font-weight:bold; font-size:12px; margin-bottom:5px; margin-top:20px; text-transform:uppercase;">RESULTADOS CONTROL DE CALIDAD EN MATERIA PRIMA CORRESPONDIENTE AL LOTE</div>
           <hr style="border: 1px solid #000;">
         `;

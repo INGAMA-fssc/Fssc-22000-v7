@@ -93,7 +93,9 @@ def get_tabs(sheet_id):
 
 @lru_cache(maxsize=None)
 def get_table(sheet_id, gid):
-    text = fetch_text(f'https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:html&gid={gid}&t={int(time.time())}')
+    import urllib.parse
+    gid_encoded = urllib.parse.quote(str(gid))
+    text = fetch_text(f'https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:html&gid={gid_encoded}&t={int(time.time())}')
     parser = TableParser()
     parser.feed(text)
     return parser.tables[0] if parser.tables else []
@@ -231,16 +233,18 @@ def parse_date_value(day, month, year):
 
 
 def find_latest_date_in_rows(rows):
-    latest = None
+    last_valid = None
     for row in rows:
         for cell in row:
-            for match in DATE_PATTERN.finditer(str(cell or '')):
+            cell_str = str(cell or '')
+            if 'vigente' in cell_str.lower() or 'revis' in cell_str.lower() or 'vers' in cell_str.lower():
+                continue
+            for match in DATE_PATTERN.finditer(cell_str):
                 parsed = parse_date_value(match.group(1), match.group(2), match.group(3))
                 if not parsed:
                     continue
-                if latest is None or parsed['sort_key'] > latest['sort_key']:
-                    latest = parsed
-    return latest
+                last_valid = parsed
+    return last_valid
 
 
 def parse_rc_cc_13(rows):
@@ -419,7 +423,6 @@ def parse_rc_cc_011(rows):
         '% Corte Chias': make_series_payload(corte, labels, 'mean'),
     }
 
-
 def parse_rc_cc_04(rows):
     danadas = []
     severas = []
@@ -446,7 +449,7 @@ def parse_rc_cc_04(rows):
         elif 'CHIA' in active_label:
             chias.extend(row_values)
             
-    # Parsear calibres de la fila 30 (Muestra Final) si están disponibles
+    # Parsear calibres de la fila 30 (Muestra Final) si estn disponibles
     cal_m = None
     cal_mi1 = None
     cal_mi2 = None
@@ -459,7 +462,11 @@ def parse_rc_cc_04(rows):
             cal_mi2 = to_float(row30[8])
             cal_t = to_float(row30[12])
             
+    latest = find_latest_date_in_rows(rows)
+    fecha_str = latest['display'] if latest else None
+            
     return {
+        '__fecha__': fecha_str,
         '% Dannadas': mean(danadas),
         '% Severamente Dannadas': mean(severas),
         '% Chias': mean(chias),
