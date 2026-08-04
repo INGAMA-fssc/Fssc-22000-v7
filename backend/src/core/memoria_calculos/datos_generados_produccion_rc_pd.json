@@ -94292,10 +94292,11 @@
       "RA 03-CVC",
       "RG 04-CV",
       "FV 01-CV",
-      "DA 02-CV"
+      "DA 02-CV",
+      "RE 01-CV"
     ],
-    "tabsCount": 10,
-    "latestTab": "DA 02-CV",
+    "tabsCount": 11,
+    "latestTab": "RE 01-CV",
     "latestDate": "",
     "byTab": {
       "RG 01-CV": {
@@ -94306,7 +94307,7 @@
         "tabla_rows": [
           {
             "fecha": "31/1/2026",
-            "num_cc": "001/2026",
+            "num_cc": "",
             "num_insp": "01",
             "tipo": "Medium",
             "cantidad": 200.0,
@@ -94314,7 +94315,7 @@
           },
           {
             "fecha": "31/1/2026",
-            "num_cc": "001/2026",
+            "num_cc": "",
             "num_insp": "01",
             "tipo": "Midget",
             "cantidad": 600.0,
@@ -94322,7 +94323,7 @@
           },
           {
             "fecha": "31/1/2026",
-            "num_cc": "001/2026",
+            "num_cc": "",
             "num_insp": "01",
             "tipo": "-",
             "cantidad": 800.0,
@@ -94383,7 +94384,7 @@
         "tabla_total_general": "—"
       },
       "BSI 01-26": {
-        "rows": 53,
+        "rows": 30,
         "metrics": {},
         "latestDate": "",
         "runs_detail": [],
@@ -94391,7 +94392,7 @@
           {
             "fecha": "3/3/2026",
             "num_cc": "",
-            "num_insp": "",
+            "num_insp": "03",
             "tipo": "Medium",
             "cantidad": 300.0,
             "lote_exp": "IA-003"
@@ -94399,7 +94400,7 @@
           {
             "fecha": "3/3/2026",
             "num_cc": "",
-            "num_insp": "",
+            "num_insp": "03",
             "tipo": "Midget",
             "cantidad": 500.0,
             "lote_exp": "IA-003"
@@ -94407,7 +94408,7 @@
           {
             "fecha": "3/3/2026",
             "num_cc": "",
-            "num_insp": "",
+            "num_insp": "03",
             "tipo": "-",
             "cantidad": 800.0,
             "lote_exp": "-"
@@ -94772,6 +94773,64 @@
           },
           {
             "fecha": "20/4/2026",
+            "num_cc": "",
+            "num_insp": "",
+            "tipo": "-",
+            "cantidad": 900.0,
+            "lote_exp": "-"
+          }
+        ],
+        "tabla_headers": [],
+        "tabla_total": {},
+        "tabla_quebrado": [],
+        "tabla_quebrado_total": {},
+        "tabla_clasificada": [],
+        "tabla_clasificada_total": {},
+        "mini_tabla": [],
+        "merma_kg": "—",
+        "merma_pct": "—",
+        "tabla_total_general": "—"
+      },
+      "RE 01-CV": {
+        "rows": 53,
+        "metrics": {},
+        "latestDate": "",
+        "runs_detail": [],
+        "tabla_rows": [
+          {
+            "fecha": "16/5/2026",
+            "num_cc": "",
+            "num_insp": "",
+            "tipo": "Medium",
+            "cantidad": 400.0,
+            "lote_exp": "IA-010"
+          },
+          {
+            "fecha": "16/5/2026",
+            "num_cc": "",
+            "num_insp": "",
+            "tipo": "Midget",
+            "cantidad": 400.0,
+            "lote_exp": "IA-010"
+          },
+          {
+            "fecha": "16/5/2026",
+            "num_cc": "",
+            "num_insp": "",
+            "tipo": "Chipped",
+            "cantidad": 26.0,
+            "lote_exp": "IA-012"
+          },
+          {
+            "fecha": "16/5/2026",
+            "num_cc": "",
+            "num_insp": "",
+            "tipo": "Broken\"A\"",
+            "cantidad": 74.0,
+            "lote_exp": "IA-023"
+          },
+          {
+            "fecha": "16/5/2026",
             "num_cc": "",
             "num_insp": "",
             "tipo": "-",
