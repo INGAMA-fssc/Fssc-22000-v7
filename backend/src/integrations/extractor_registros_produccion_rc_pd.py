@@ -491,12 +491,12 @@ def parse_rc_pd_09(rows):
     current_run = None
     
     for r_idx, row in enumerate(rows):
-        row_str_1 = _cell(row, 1).upper()
-        row_str_9 = _cell(row, 9).upper() if len(row) > 9 else ""
-        row_str_2 = _cell(row, 2).upper() if len(row) > 2 else ""
+        row_str_1 = re.sub(r'\s+', ' ', _cell(row, 1).upper())
+        row_str_9 = re.sub(r'\s+', ' ', _cell(row, 9).upper()) if len(row) > 9 else ""
+        row_str_2 = re.sub(r'\s+', ' ', _cell(row, 2).upper()) if len(row) > 2 else ""
         
         # Check if we hit a header row
-        if "TEMP DE H" in row_str_1 or "TEMP." in row_str_1 or "TEMP DE H" in row_str_9 or "TEMP." in row_str_9:
+        if "TEMP DE H" in row_str_1 or "TEMP." in row_str_1 or "TEMP DE H" in row_str_9 or "TEMP." in row_str_9 or "TEMP" in row_str_1 or "TEMP" in row_str_9:
             in_data = True
             current_run = {
                 'plla1_temps': [],

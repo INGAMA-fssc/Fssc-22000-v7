@@ -72836,6 +72836,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "RG 01-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 66.8112,
+            "hist": [
+              66.8112
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 66.8112,
+            "max": 66.8112,
+            "avg": 66.8112,
+            "sum": 66.8112
+          },
+          "% Humedad Final": {
+            "valor": 3.35,
+            "hist": [
+              3.35
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.35,
+            "max": 3.35,
+            "avg": 3.35,
+            "sum": 3.35
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -72930,7 +72969,72 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "27/1/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.0,
+            "hum_final": 3.9,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 67.0,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 65.56,
+            "hum_final": 3.3,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 66.16,
+            "hum_final": 3.5,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 80.0,
+            "temp_avg": 70.59,
+            "hum_final": 3.4,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 80.0,
+            "temp_avg": 69.24,
+            "hum_final": 3.3,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 65.21,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.26,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "1",
@@ -73000,6 +73104,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "RG 02-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 64.1579,
+            "hist": [
+              64.1579
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 64.1579,
+            "max": 64.1579,
+            "avg": 64.1579,
+            "sum": 64.1579
+          },
+          "% Humedad Final": {
+            "valor": 3.3,
+            "hist": [
+              3.3
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.3,
+            "max": 3.3,
+            "avg": 3.3,
+            "sum": 3.3
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -73078,7 +73221,56 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "12/01/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 62.68,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.26,
+            "hum_final": 3.3,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.63,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.16,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 62.68,
+            "hum_final": 3.8,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 62.53,
+            "hum_final": 3.5,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "9",
@@ -73136,6 +73328,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "BSI 01-26": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 65.7424,
+            "hist": [
+              65.7424
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 65.7424,
+            "max": 65.7424,
+            "avg": 65.7424,
+            "sum": 65.7424
+          },
+          "% Humedad Final": {
+            "valor": 3.1571,
+            "hist": [
+              3.1571
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.1571,
+            "max": 3.1571,
+            "avg": 3.1571,
+            "sum": 3.1571
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -73222,7 +73453,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "25/02/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.0,
+            "hum_final": 3.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.42,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.94,
+            "hum_final": 3.2,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.89,
+            "hum_final": 3.0,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 66.32,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 64.53,
+            "hum_final": 3.1,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 67.05,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "15",
@@ -73286,6 +73574,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "DA 01-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 64.4516,
+            "hist": [
+              64.4516
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 64.4516,
+            "max": 64.4516,
+            "avg": 64.4516,
+            "sum": 64.4516
+          },
+          "% Humedad Final": {
+            "valor": 3.1714,
+            "hist": [
+              3.1714
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.1714,
+            "max": 3.1714,
+            "avg": 3.1714,
+            "sum": 3.1714
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -73372,7 +73699,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "10/03/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 62.35,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 64.11,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.88,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.41,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 63.06,
+            "hum_final": 3.5,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 63.44,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 67.87,
+            "hum_final": 3.0,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "22",
@@ -73436,6 +73820,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "AA 01-26": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 65.5333,
+            "hist": [
+              65.5333
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 65.5333,
+            "max": 65.5333,
+            "avg": 65.5333,
+            "sum": 65.5333
+          },
+          "% Humedad Final": {
+            "valor": 3.2333,
+            "hist": [
+              3.2333
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.2333,
+            "max": 3.2333,
+            "avg": 3.2333,
+            "sum": 3.2333
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -73514,7 +73937,56 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "12/3/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 60.12,
+            "hum_final": 3.5,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 63.41,
+            "hum_final": 3.2,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.94,
+            "hum_final": 3.3,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 68.06,
+            "hum_final": 3.3,
+            "consec_75c": 7,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.63,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "29",
@@ -73572,6 +74044,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "AA 02-26": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 65.4286,
+            "hist": [
+              65.4286
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 65.4286,
+            "max": 65.4286,
+            "avg": 65.4286,
+            "sum": 65.4286
+          },
+          "% Humedad Final": {
+            "valor": 3.25,
+            "hist": [
+              3.25
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.25,
+            "max": 3.25,
+            "avg": 3.25,
+            "sum": 3.25
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -73650,7 +74161,56 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "26/03/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.84,
+            "hum_final": 3.3,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.58,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 62.72,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 62.32,
+            "hum_final": 3.5,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 79.0,
+            "temp_avg": 69.94,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 66.26,
+            "hum_final": 3.2,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "35",
@@ -73708,6 +74268,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "RG 03-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 65.376,
+            "hist": [
+              65.376
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 65.376,
+            "max": 65.376,
+            "avg": 65.376,
+            "sum": 65.376
+          },
+          "% Humedad Final": {
+            "valor": 2.8471,
+            "hist": [
+              2.8471
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 2.8471,
+            "max": 2.8471,
+            "avg": 2.8471,
+            "sum": 2.8471
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -73786,7 +74385,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "2/04/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 63.9,
+            "hum_final": 3.6,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.0,
+            "hum_final": 3.5,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.88,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.41,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 63.06,
+            "hum_final": 3.5,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 65.05,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 67.87,
+            "hum_final": 0.13,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "41",
@@ -73844,6 +74500,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "RG 04-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 66.3708,
+            "hist": [
+              66.3708
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 66.3708,
+            "max": 66.3708,
+            "avg": 66.3708,
+            "sum": 66.3708
+          },
+          "% Humedad Final": {
+            "valor": 3.32,
+            "hist": [
+              3.32
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.32,
+            "max": 3.32,
+            "avg": 3.32,
+            "sum": 3.32
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -73914,7 +74609,48 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "10/04/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 66.88,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.29,
+            "hum_final": 3.5,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 65.53,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.11,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.17,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "47",
@@ -73966,6 +74702,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "FV 01-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 66.0541,
+            "hist": [
+              66.0541
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 66.0541,
+            "max": 66.0541,
+            "avg": 66.0541,
+            "sum": 66.0541
+          },
+          "% Humedad Final": {
+            "valor": 3.1333,
+            "hist": [
+              3.1333
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.1333,
+            "max": 3.1333,
+            "avg": 3.1333,
+            "sum": 3.1333
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -74028,7 +74803,72 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "11/04/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.89,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.89,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.78,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 64.79,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.89,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": null,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 64.53,
+            "hum_final": null,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "52",
@@ -74074,6 +74914,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "DA 02-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 67.7143,
+            "hist": [
+              67.7143
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 67.7143,
+            "max": 67.7143,
+            "avg": 67.7143,
+            "sum": 67.7143
+          },
+          "% Humedad Final": {
+            "valor": 3.2,
+            "hist": [
+              3.2
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.2,
+            "max": 3.2,
+            "avg": 3.2,
+            "sum": 3.2
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -74144,7 +75023,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "22/04/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 69.17,
+            "hum_final": 3.4,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 67.67,
+            "hum_final": 3.2,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 79.0,
+            "temp_avg": 70.07,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.73,
+            "hum_final": 3.2,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 79.0,
+            "temp_avg": 70.12,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": null,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 64.53,
+            "hum_final": null,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "56",
@@ -74398,6 +75334,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "BSI 02-26": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 66.8682,
+            "hist": [
+              66.8682
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 66.8682,
+            "max": 66.8682,
+            "avg": 66.8682,
+            "sum": 66.8682
+          },
+          "% Humedad Final": {
+            "valor": 3.16,
+            "hist": [
+              3.16
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.16,
+            "max": 3.16,
+            "avg": 3.16,
+            "sum": 3.16
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -74468,7 +75443,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "5/05/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 68.18,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 64.84,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.41,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.89,
+            "hum_final": 3.3,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 70.19,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": null,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 64.78,
+            "hum_final": null,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "66",
@@ -74520,6 +75552,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "BSI 03-26": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 65.121,
+            "hist": [
+              65.121
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 65.121,
+            "max": 65.121,
+            "avg": 65.121,
+            "sum": 65.121
+          },
+          "% Humedad Final": {
+            "valor": 2.8186,
+            "hist": [
+              2.8186
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 2.8186,
+            "max": 2.8186,
+            "avg": 2.8186,
+            "sum": 2.8186
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -74590,7 +75661,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "12/05/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.95,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.78,
+            "hum_final": 3.4,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 64.88,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.81,
+            "hum_final": 3.2,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 62.79,
+            "hum_final": 3.3,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 63.56,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 76.0,
+            "temp_avg": 67.87,
+            "hum_final": 0.13,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "71",
@@ -74642,6 +75770,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "BSI 04-26": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 69.5781,
+            "hist": [
+              69.5781
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 69.5781,
+            "max": 69.5781,
+            "avg": 69.5781,
+            "sum": 69.5781
+          },
+          "% Humedad Final": {
+            "valor": 3.16,
+            "hist": [
+              3.16
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.16,
+            "max": 3.16,
+            "avg": 3.16,
+            "sum": 3.16
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -74712,7 +75879,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "12/05/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 70.06,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 71.58,
+            "hum_final": 3.2,
+            "consec_75c": 10,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 70.8,
+            "hum_final": 3.2,
+            "consec_75c": 9,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 72.53,
+            "hum_final": 3.1,
+            "consec_75c": 10,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 70.79,
+            "hum_final": 3.1,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.39,
+            "hum_final": null,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 64.78,
+            "hum_final": null,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "76",
@@ -74764,6 +75988,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "BSI 05-26": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 66.8043,
+            "hist": [
+              66.8043
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 66.8043,
+            "max": 66.8043,
+            "avg": 66.8043,
+            "sum": 66.8043
+          },
+          "% Humedad Final": {
+            "valor": 3.34,
+            "hist": [
+              3.34
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.34,
+            "max": 3.34,
+            "avg": 3.34,
+            "sum": 3.34
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -74842,7 +76105,48 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "23/05/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 66.78,
+            "hum_final": 3.4,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.63,
+            "hum_final": 3.6,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 67.58,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.17,
+            "hum_final": 3.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.83,
+            "hum_final": 3.3,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "81",
@@ -74900,6 +76204,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "RG 05-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 68.9035,
+            "hist": [
+              68.9035
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 68.9035,
+            "max": 68.9035,
+            "avg": 68.9035,
+            "sum": 68.9035
+          },
+          "% Humedad Final": {
+            "valor": 3.15,
+            "hist": [
+              3.15
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.15,
+            "max": 3.15,
+            "avg": 3.15,
+            "sum": 3.15
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -74978,7 +76321,56 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "2/06/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 69.12,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 80.0,
+            "temp_avg": 69.74,
+            "hum_final": 3.1,
+            "consec_75c": 7,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 72.26,
+            "hum_final": 3.1,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 66.62,
+            "hum_final": 3.3,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 64.0,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 71.53,
+            "hum_final": 3.1,
+            "consec_75c": 9,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "87",
@@ -75036,6 +76428,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "DA 03-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 67.264,
+            "hist": [
+              67.264
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 67.264,
+            "max": 67.264,
+            "avg": 67.264,
+            "sum": 67.264
+          },
+          "% Humedad Final": {
+            "valor": 3.2333,
+            "hist": [
+              3.2333
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.2333,
+            "max": 3.2333,
+            "avg": 3.2333,
+            "sum": 3.2333
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [
@@ -75122,7 +76553,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "12/06/2026",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.18,
+            "hum_final": 3.4,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.0,
+            "hum_final": 3.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 67.79,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 67.78,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.28,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 66.94,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.83,
+            "hum_final": null,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [
           {
             "plla": "93",
@@ -75186,6 +76674,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "DA 04-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 68.7405,
+            "hist": [
+              68.7405
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 68.7405,
+            "max": 68.7405,
+            "avg": 68.7405,
+            "sum": 68.7405
+          },
+          "% Humedad Final": {
+            "valor": 3.1143,
+            "hist": [
+              3.1143
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.1143,
+            "max": 3.1143,
+            "avg": 3.1143,
+            "sum": 3.1143
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [],
@@ -75208,7 +76735,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 75.0,
+            "temp_avg": 69.71,
+            "hum_final": 3.2,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 75.0,
+            "temp_avg": 71.16,
+            "hum_final": 3.1,
+            "consec_75c": 10,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 70.6,
+            "hum_final": 3.0,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 65.84,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 70.19,
+            "hum_final": 3.1,
+            "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 66.5,
+            "hum_final": 3.1,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 66.71,
+            "hum_final": 3.2,
+            "consec_75c": 7,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [],
         "tabla_headers": [],
         "tabla_total": {
@@ -75229,6 +76813,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "DA 05-CV": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 68.4917,
+            "hist": [
+              68.4917
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 68.4917,
+            "max": 68.4917,
+            "avg": 68.4917,
+            "sum": 68.4917
+          },
+          "% Humedad Final": {
+            "valor": 3.1429,
+            "hist": [
+              3.1429
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.1429,
+            "max": 3.1429,
+            "avg": 3.1429,
+            "sum": 3.1429
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [],
@@ -75251,7 +76874,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 69.12,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 69.94,
+            "hum_final": 3.0,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 68.53,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 67.5,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 65.95,
+            "hum_final": 3.2,
+            "consec_75c": 7,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 77.0,
+            "temp_avg": 67.35,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 71.24,
+            "hum_final": 3.2,
+            "consec_75c": 8,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [],
         "tabla_headers": [],
         "tabla_total": {
@@ -75272,6 +76952,45 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
       "AA 03-26": {
         "rows": 210,
         "metrics": {
+          "Temp Deshidratacion C": {
+            "valor": 68.7105,
+            "hist": [
+              68.7105
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 68.7105,
+            "max": 68.7105,
+            "avg": 68.7105,
+            "sum": 68.7105
+          },
+          "% Humedad Final": {
+            "valor": 3.1833,
+            "hist": [
+              3.1833
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 3.1833,
+            "max": 3.1833,
+            "avg": 3.1833,
+            "sum": 3.1833
+          },
+          "% Cumplimiento PCC-01": {
+            "valor": 100.0,
+            "hist": [
+              100.0
+            ],
+            "labels": [
+              "Proceso"
+            ],
+            "min": 100.0,
+            "max": 100.0,
+            "avg": 100.0,
+            "sum": 100.0
+          },
           "Fecha Ingreso": {
             "valor": "-",
             "hist": [],
@@ -75294,7 +77013,64 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           }
         },
         "latestDate": "",
-        "runs_detail": [],
+        "runs_detail": [
+          {
+            "nombre": "Planilla 1 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.56,
+            "hum_final": 3.1,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 1 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 70.2,
+            "hum_final": 3.2,
+            "consec_75c": 7,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 1 (Día)",
+            "temp_max": 77.0,
+            "temp_avg": 69.0,
+            "hum_final": 3.2,
+            "consec_75c": 5,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 2 - PLLA 2 (Noche)",
+            "temp_max": 78.0,
+            "temp_avg": 68.25,
+            "hum_final": 3.3,
+            "consec_75c": 6,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 69.94,
+            "hum_final": 3.2,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 76.0,
+            "temp_avg": 68.33,
+            "hum_final": 3.1,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 4 - PLLA 1 (Día)",
+            "temp_max": 78.0,
+            "temp_avg": 67.87,
+            "hum_final": null,
+            "consec_75c": 4,
+            "cumple_2h_75c": true
+          }
+        ],
         "tabla_rows": [],
         "tabla_headers": [],
         "tabla_total": {
@@ -75315,36 +77091,150 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
     },
     "metrics": {
       "Temp Deshidratacion C": {
-        "valor": 66.7283,
+        "valor": 68.7105,
         "hist": [
-          66.7283
+          66.8112,
+          64.1579,
+          65.7424,
+          64.4516,
+          65.5333,
+          65.4286,
+          65.376,
+          66.3708,
+          66.0541,
+          67.7143,
+          66.7283,
+          66.8682,
+          65.121,
+          69.5781,
+          66.8043,
+          68.9035,
+          67.264,
+          68.7405,
+          68.4917,
+          68.7105
         ],
         "labels": [
-          "RE 01-CV"
+          "RG 01-CV",
+          "RG 02-CV",
+          "BSI 01-26",
+          "DA 01-CV",
+          "AA 01-26",
+          "AA 02-26",
+          "RG 03-CV",
+          "RG 04-CV",
+          "FV 01-CV",
+          "DA 02-CV",
+          "RE 01-CV",
+          "BSI 02-26",
+          "BSI 03-26",
+          "BSI 04-26",
+          "BSI 05-26",
+          "RG 05-CV",
+          "DA 03-CV",
+          "DA 04-CV",
+          "DA 05-CV",
+          "AA 03-26"
         ],
-        "min": 66.7283,
-        "max": 66.7283,
-        "avg": 66.7283
+        "min": 64.1579,
+        "max": 69.5781,
+        "avg": 66.7425
       },
       "% Humedad Final": {
-        "valor": 3.4,
+        "valor": 3.1833,
         "hist": [
-          3.4
+          3.35,
+          3.3,
+          3.1571,
+          3.1714,
+          3.2333,
+          3.25,
+          2.8471,
+          3.32,
+          3.1333,
+          3.2,
+          3.4,
+          3.16,
+          2.8186,
+          3.16,
+          3.34,
+          3.15,
+          3.2333,
+          3.1143,
+          3.1429,
+          3.1833
         ],
         "labels": [
-          "RE 01-CV"
+          "RG 01-CV",
+          "RG 02-CV",
+          "BSI 01-26",
+          "DA 01-CV",
+          "AA 01-26",
+          "AA 02-26",
+          "RG 03-CV",
+          "RG 04-CV",
+          "FV 01-CV",
+          "DA 02-CV",
+          "RE 01-CV",
+          "BSI 02-26",
+          "BSI 03-26",
+          "BSI 04-26",
+          "BSI 05-26",
+          "RG 05-CV",
+          "DA 03-CV",
+          "DA 04-CV",
+          "DA 05-CV",
+          "AA 03-26"
         ],
-        "min": 3.4,
+        "min": 2.8186,
         "max": 3.4,
-        "avg": 3.4
+        "avg": 3.1832
       },
       "% Cumplimiento PCC-01": {
         "valor": 100.0,
         "hist": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
           100.0
         ],
         "labels": [
-          "RE 01-CV"
+          "RG 01-CV",
+          "RG 02-CV",
+          "BSI 01-26",
+          "DA 01-CV",
+          "AA 01-26",
+          "AA 02-26",
+          "RG 03-CV",
+          "RG 04-CV",
+          "FV 01-CV",
+          "DA 02-CV",
+          "RE 01-CV",
+          "BSI 02-26",
+          "BSI 03-26",
+          "BSI 04-26",
+          "BSI 05-26",
+          "RG 05-CV",
+          "DA 03-CV",
+          "DA 04-CV",
+          "DA 05-CV",
+          "AA 03-26"
         ],
         "min": 100.0,
         "max": 100.0,

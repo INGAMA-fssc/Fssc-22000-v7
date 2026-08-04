@@ -1,1 +1,0 @@
-# Módulo Python Gemini Architecture
