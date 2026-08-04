@@ -623,6 +623,9 @@ def parse_rc_cc_11(rows):
     podrida = []
     chias = []
     punto_cafe = []
+    broken_a = []
+    broken_n = []
+    sev_danadas = []
     samples_detail = []
     
     def normalize_pct(val, sample_size=20000.0):
@@ -666,6 +669,17 @@ def parse_rc_cc_11(rows):
                 chias.append(chias_value)
             if punto_cafe_value is not None and 0 <= punto_cafe_value <= 100:
                 punto_cafe.append(punto_cafe_value)
+                
+            # Broken extraction
+            if tipo_broken_val in {"A", "N"}:
+                b_val = to_float(str(row[10]).replace('%', '')) if len(row) > 10 else None
+                s_val = to_float(str(row[22]).replace('%', '')) if len(row) > 22 else None
+                if tipo_broken_val == "A" and b_val is not None:
+                    broken_a.append(b_val)
+                elif tipo_broken_val == "N" and b_val is not None:
+                    broken_n.append(b_val)
+                if s_val is not None:
+                    sev_danadas.append(s_val)
                 
             # Foreign materials check: Col 21
             f_mat_raw = str(row[21] or "").strip()
@@ -729,6 +743,18 @@ def parse_rc_cc_11(rows):
             if punto_cafe_value is not None and 0 <= punto_cafe_value <= 100:
                 punto_cafe.append(punto_cafe_value)
                 
+            # Broken extraction
+            tipo = str(row[3]).strip().upper()
+            if tipo in {"A", "N"}:
+                b_val = to_float(str(row[8]).replace('%', '')) if len(row) > 8 else None
+                s_val = to_float(str(row[20]).replace('%', '')) if len(row) > 20 else None
+                if tipo == "A" and b_val is not None:
+                    broken_a.append(b_val)
+                elif tipo == "N" and b_val is not None:
+                    broken_n.append(b_val)
+                if s_val is not None:
+                    sev_danadas.append(s_val)
+                
             # Foreign materials check: Col 17 (Piedra), 18 (Vidrio), 19 (Madera)
             p = str(row[17] or "").strip()
             v = str(row[18] or "").strip()
@@ -767,6 +793,9 @@ def parse_rc_cc_11(rows):
         'Chias Broken': round_half_up(sum(chias) / len(chias), 2) if chias else None,
         'Punto Cafe': round_half_up(sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else None,
         'Mat. Extranos': 'AUSENTE',
+        '% Broken A': round_half_up(sum(broken_a) / len(broken_a), 2) if broken_a else None,
+        '% Broken N': round_half_up(sum(broken_n) / len(broken_n), 2) if broken_n else None,
+        '% Sev. Danadas': round_half_up(sum(sev_danadas) / len(sev_danadas), 2) if sev_danadas else None,
         '__samples_detail__': samples_detail
     }
 
