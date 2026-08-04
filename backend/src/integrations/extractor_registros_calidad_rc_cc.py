@@ -613,75 +613,160 @@ def parse_rc_cc_11(rows):
     # Format B has columns for Date/Planilla, and Column 5 is "A", "N", "E" (tipo_broken)
     is_format_b = False
     for row in rows:
-        if len(row) > 5 and str(row[0]).strip().isdigit():
+        if len(row) > 5 and row[0].strip().isdigit():
             col5 = str(row[5] or "").strip().upper()
             col2 = str(row[2] or "").strip()
             if col5 in {"A", "N", "E"} or (col2.isdigit() and len(row) > 25):
                 is_format_b = True
                 break
         
-    broken_a = []
-    broken_n = []
-    sev_danadas = []
+    podrida = []
+    chias = []
+    punto_cafe = []
     samples_detail = []
+    
+    def normalize_pct(val, sample_size=20000.0):
+        if val is None:
+            return 0.0
+        if sample_size is None or sample_size <= 0:
+            sample_size = 20000.0
+        # If the parsed value is greater than 10.0, it is a raw gram weight. Convert to percentage.
+        if val > 10.0:
+            return round_half_up((val / sample_size) * 100, 2)
+        return val
 
     if is_format_b:
         # Format B (Lot tab layout, e.g. DA 01-CV)
-        data_rows = [row for row in rows[1:] if len(row) > 22 and str(row[0]).strip().isdigit()]
+        # Data rows start at row 1
+        data_rows = [row for row in rows[1:] if len(row) > 21 and row[0].strip().isdigit()]
         for row in data_rows:
-            p_num = str(row[2]).strip()
+            # Planilla is in Col 2
+            p_num = row[2].strip()
             pll_label = f"PLL {p_num}" if p_num else "PLL"
             
-            tipo = str(row[5]).strip().upper()
-            if tipo not in {"A", "N"}:
-                continue
-                
-            broken_val = to_float(str(row[10]).replace('%', '')) if len(row) > 10 else None
-            sev_val = to_float(str(row[22]).replace('%', '')) if len(row) > 22 else None
+            hora_val = str(row[3] or "").strip()
+            operador_val = str(row[4] or "").strip()
+            tipo_broken_val = str(row[5] or "").strip()
             
-            if tipo == "A" and broken_val is not None:
-                broken_a.append(broken_val)
-            elif tipo == "N" and broken_val is not None:
-                broken_n.append(broken_val)
+            # Sample size in grams: Col 8
+            tamano_g = to_float(row[8]) if len(row) > 8 else 20000.0
+            if tamano_g is None or tamano_g <= 0:
+                tamano_g = 20000.0
+            
+            # Defect percentages (Format B columns are shifted)
+            podrida_value = normalize_pct(to_float(row[10]), tamano_g) if len(row) > 10 else 0.0
+            chias_value = normalize_pct(to_float(row[12]), tamano_g) if len(row) > 12 else 0.0
+            chusas_value = normalize_pct(to_float(row[14]), tamano_g) if len(row) > 14 else 0.0
+            punto_cafe_value = normalize_pct(to_float(row[16]), tamano_g) if len(row) > 16 else 0.0
+            cascarilla_value = normalize_pct(to_float(row[18]), tamano_g) if len(row) > 18 else 0.0
+            
+            if podrida_value is not None and 0 <= podrida_value <= 100:
+                podrida.append(podrida_value)
+            if chias_value is not None and 0 <= chias_value <= 100:
+                chias.append(chias_value)
+            if punto_cafe_value is not None and 0 <= punto_cafe_value <= 100:
+                punto_cafe.append(punto_cafe_value)
                 
-            if sev_val is not None:
-                sev_danadas.append(sev_val)
+            # Foreign materials check: Col 21
+            f_mat_raw = str(row[21] or "").strip()
+            has_extrano = False
+            if f_mat_raw and f_mat_raw not in {"-", "0", "AUSENTE", "✓", "Ausente", "ausente"}:
+                has_extrano = True
                 
+            mat_extranos_status = "PRESENTE" if has_extrano else "AUSENTE"
+            
+            # Compliance calculation based on limits for A (1.0%) vs N/E (2.0%)
+            limit = 1.0 if tipo_broken_val == "A" else 2.0
+            is_ok = True
+            if chias_value is not None and chias_value > limit:
+                is_ok = False
+            if podrida_value is not None and podrida_value > limit:
+                is_ok = False
+            # Serious damages (sum of podrida, chias, chusas, punto_cafe) <= 4.0%
+            damages_sum = (podrida_value or 0) + (chias_value or 0) + (chusas_value or 0) + (punto_cafe_value or 0)
+            if damages_sum > 4.0:
+                is_ok = False
+            if has_extrano:
+                is_ok = False
+                
+            estado_conforme = "APROBADO" if is_ok else "RECHAZADO"
+            
             samples_detail.append({
-                'tipo_broken': tipo,
-                'broken_pct': broken_val,
-                'sev_danadas_pct': sev_val,
+                'n_muestra': row[0].strip(),
+                'hora': hora_val,
+                'operador': operador_val,
+                'tipo_broken': tipo_broken_val,
+                'tamano_g': tamano_g,
+                'podrida_pct': podrida_value,
+                'chias_pct': chias_value,
+                'chusas_pct': chusas_value,
+                'punto_cafe_pct': punto_cafe_value,
+                'cascarilla_pct': cascarilla_value,
+                'mat_extranos': mat_extranos_status,
+                'estado': estado_conforme,
                 'planilla_override': pll_label
             })
     else:
         # Format A (PLL tab layout, e.g. PLL 1)
-        data_rows = [row for row in rows[6:] if len(row) > 20 and str(row[0]).strip().isdigit()]
+        # Data rows start at row 6
+        data_rows = [row for row in rows[6:] if len(row) > 21 and row[0].strip().isdigit()]
         for row in data_rows:
-            tipo = str(row[3]).strip().upper()
-            if tipo not in {"A", "N"}:
-                continue
-                
-            broken_val = to_float(str(row[8]).replace('%', '')) if len(row) > 8 else None
-            sev_val = to_float(str(row[20]).replace('%', '')) if len(row) > 20 else None
+            # Sample size in grams: Col 6
+            tamano_g = to_float(row[6]) if len(row) > 6 else 20000.0
+            if tamano_g is None or tamano_g <= 0:
+                tamano_g = 20000.0
+
+            podrida_value = normalize_pct(to_float(row[8]), tamano_g) if len(row) > 8 else 0.0
+            chias_value = normalize_pct(to_float(row[10]), tamano_g) if len(row) > 10 else 0.0
+            punto_cafe_value = normalize_pct(to_float(row[14]), tamano_g) if len(row) > 14 else 0.0
+            chusas_value = normalize_pct(to_float(row[12]), tamano_g) if len(row) > 12 else 0.0
+            cascarilla_value = normalize_pct(to_float(row[16]), tamano_g) if len(row) > 16 else 0.0
             
-            if tipo == "A" and broken_val is not None:
-                broken_a.append(broken_val)
-            elif tipo == "N" and broken_val is not None:
-                broken_n.append(broken_val)
+            if podrida_value is not None and 0 <= podrida_value <= 100:
+                podrida.append(podrida_value)
+            if chias_value is not None and 0 <= chias_value <= 100:
+                chias.append(chias_value)
+            if punto_cafe_value is not None and 0 <= punto_cafe_value <= 100:
+                punto_cafe.append(punto_cafe_value)
                 
-            if sev_val is not None:
-                sev_danadas.append(sev_val)
+            # Foreign materials check: Col 17 (Piedra), 18 (Vidrio), 19 (Madera)
+            p = str(row[17] or "").strip()
+            v = str(row[18] or "").strip()
+            m = str(row[19] or "").strip()
+            has_extrano = False
+            if p and p not in {"-", "0", "✓", ""}:
+                has_extrano = True
+            if v and v not in {"-", "0", "✓", ""}:
+                has_extrano = True
+            if m and m not in {"-", "0", "✓", ""}:
+                has_extrano = True
                 
+            mat_extranos_status = "PRESENTE" if has_extrano else "AUSENTE"
+            
+            # Approval status Col 21
+            aprob_status = str(row[21] or "").strip()
+            estado_conforme = "APROBADO" if ("✓" in aprob_status or "OK" in aprob_status.upper()) else "RECHAZADO"
+            
             samples_detail.append({
-                'tipo_broken': tipo,
-                'broken_pct': broken_val,
-                'sev_danadas_pct': sev_val
+                'n_muestra': row[0].strip(),
+                'hora': str(row[1] or "").strip(),
+                'operador': str(row[2] or "").strip(),
+                'tipo_broken': str(row[3] or "").strip(),
+                'tamano_g': tamano_g,
+                'podrida_pct': podrida_value,
+                'chias_pct': chias_value,
+                'chusas_pct': chusas_value,
+                'punto_cafe_pct': punto_cafe_value,
+                'cascarilla_pct': cascarilla_value,
+                'mat_extranos': mat_extranos_status,
+                'estado': estado_conforme
             })
             
     return {
-        '% Broken A': round_half_up(sum(broken_a) / len(broken_a), 2) if broken_a else None,
-        '% Broken N': round_half_up(sum(broken_n) / len(broken_n), 2) if broken_n else None,
-        '% Sev. Danadas': round_half_up(sum(sev_danadas) / len(sev_danadas), 2) if sev_danadas else None,
+        '% Podrida Broken N': round_half_up(sum(podrida) / len(podrida), 2) if podrida else None,
+        'Chias Broken': round_half_up(sum(chias) / len(chias), 2) if chias else None,
+        'Punto Cafe': round_half_up(sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else None,
+        'Mat. Extranos': 'AUSENTE',
         '__samples_detail__': samples_detail
     }
 
