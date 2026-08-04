@@ -83529,11 +83529,20 @@ function renderTrazTabContent() {
             if (inKg08 > 0) {
                 const diff08 = inKg08 - outKg08;
                 const diffPct08 = (diff08 / inKg08) * 100;
+                const rendPct08 = 100 - diffPct08;
                 mB = ['MERMA', diffPct08.toFixed(2) + '%', (diff08 % 1 === 0 ? diff08.toString() : diff08.toFixed(1).replace('.', ','))];
+                tB[1] = `<span style="color:var(--status-success);font-weight:600;font-size:12px;">${rendPct08.toFixed(2)}% REND.</span>`;
             }
         }
         if (!mB && pd08.merma_kg && pd08.merma_kg !== '—') {
             mB = ['MERMA', pd08.merma_pct, pd08.merma_kg];
+            if (pd08.merma_pct && pd08.merma_pct.includes('%')) {
+                const mermaVal = parseFloat(pd08.merma_pct.replace('%', ''));
+                if (!isNaN(mermaVal)) {
+                    const rendPct08 = 100 - mermaVal;
+                    tB[1] = `<span style="color:var(--status-success);font-weight:600;font-size:12px;">${rendPct08.toFixed(2)}% REND.</span>`;
+                }
+            }
         }
         
         html08b += buildTableHtml(['Fecha','Nº PLLA','KILOS'], rB, tB, mB, '', ['center', 'center', 'right']);
