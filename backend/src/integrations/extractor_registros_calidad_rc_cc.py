@@ -428,6 +428,17 @@ def parse_rc_cc_04(rows):
     severas = []
     chias = []
     pending_label = ''
+
+    # Extraer la fecha específica de esta planilla (fila 2, columna 7)
+    fecha_pll = ''
+    if len(rows) > 2 and len(rows[2]) > 7:
+        raw_fecha = str(rows[2][7]).strip()
+        # Normalizar de dd-mm-yyyy a dd/mm/yyyy
+        raw_fecha = raw_fecha.replace('-', '/')
+        import re as _re
+        if _re.match(r'\d{1,2}/\d{1,2}/\d{2,4}', raw_fecha):
+            fecha_pll = raw_fecha
+
     for row in rows:
         if len(row) < 4:
             continue
@@ -463,7 +474,7 @@ def parse_rc_cc_04(rows):
             cal_t = to_float(row30[12])
             
     latest = find_latest_date_in_rows(rows)
-    fecha_str = latest['display'] if latest else None
+    fecha_str = fecha_pll if fecha_pll else (latest['display'] if latest else None)
             
     return {
         '__fecha__': fecha_str,
