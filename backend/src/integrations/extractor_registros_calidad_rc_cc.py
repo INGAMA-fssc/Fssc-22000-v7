@@ -723,7 +723,7 @@ def parse_rc_cc_11(rows):
     else:
         # Format A (PLL tab layout, e.g. PLL 1)
         # Data rows start at row 6
-        data_rows = [row for row in rows[6:] if len(row) > 21 and row[0].strip().isdigit()]
+        data_rows = [row for row in rows[6:] if len(row) > 5 and str(row[0]).strip().isdigit()]
         for row in data_rows:
             # Sample size in grams: Col 6
             tamano_g = to_float(row[6]) if len(row) > 6 else 20000.0
@@ -746,8 +746,11 @@ def parse_rc_cc_11(rows):
             # Broken extraction
             tipo = str(row[3]).strip().upper()
             if tipo in {"A", "N"}:
-                b_val = to_float(str(row[8]).replace('%', '')) if len(row) > 8 else None
-                s_val = to_float(str(row[20]).replace('%', '')) if len(row) > 20 else None
+                b_val_raw = to_float(str(row[8]).replace('%', '')) if len(row) > 8 else None
+                s_val_raw = to_float(str(row[20]).replace('%', '')) if len(row) > 20 else None
+                b_val = normalize_pct(b_val_raw, tamano_g) if b_val_raw is not None else None
+                s_val = normalize_pct(s_val_raw, tamano_g) if s_val_raw is not None else None
+                
                 if tipo == "A" and b_val is not None:
                     broken_a.append(b_val)
                 elif tipo == "N" and b_val is not None:
@@ -789,13 +792,13 @@ def parse_rc_cc_11(rows):
             })
             
     return {
-        '% Podrida Broken N': round_half_up(sum(podrida) / len(podrida), 2) if podrida else None,
-        'Chias Broken': round_half_up(sum(chias) / len(chias), 2) if chias else None,
-        'Punto Cafe': round_half_up(sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else None,
+        '% Podrida Broken N': round_half_up(sum(podrida) / len(podrida), 2) if podrida else 0.0,
+        'Chias Broken': round_half_up(sum(chias) / len(chias), 2) if chias else 0.0,
+        'Punto Cafe': round_half_up(sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else 0.0,
         'Mat. Extranos': 'AUSENTE',
-        '% Broken A': round_half_up(sum(broken_a) / len(broken_a), 2) if broken_a else None,
-        '% Broken N': round_half_up(sum(broken_n) / len(broken_n), 2) if broken_n else None,
-        '% Sev. Danadas': round_half_up(sum(sev_danadas) / len(sev_danadas), 2) if sev_danadas else None,
+        '% Broken A': round_half_up(sum(broken_a) / len(broken_a), 2) if broken_a else 0.0,
+        '% Broken N': round_half_up(sum(broken_n) / len(broken_n), 2) if broken_n else 0.0,
+        '% Sev. Danadas': round_half_up(sum(sev_danadas) / len(sev_danadas), 2) if sev_danadas else 0.0,
         '__samples_detail__': samples_detail
     }
 
