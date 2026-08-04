@@ -94307,7 +94307,7 @@
         "tabla_rows": [
           {
             "fecha": "31/1/2026",
-            "num_cc": "",
+            "num_cc": "001/2026",
             "num_insp": "01",
             "tipo": "Medium",
             "cantidad": 200.0,
@@ -94315,7 +94315,7 @@
           },
           {
             "fecha": "31/1/2026",
-            "num_cc": "",
+            "num_cc": "001/2026",
             "num_insp": "01",
             "tipo": "Midget",
             "cantidad": 600.0,
@@ -94323,7 +94323,7 @@
           },
           {
             "fecha": "31/1/2026",
-            "num_cc": "",
+            "num_cc": "001/2026",
             "num_insp": "01",
             "tipo": "-",
             "cantidad": 800.0,
@@ -94349,7 +94349,7 @@
         "tabla_rows": [
           {
             "fecha": "18/2/2026",
-            "num_cc": "",
+            "num_cc": "002/2026",
             "num_insp": "02",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -94357,7 +94357,7 @@
           },
           {
             "fecha": "18/2/2026",
-            "num_cc": "",
+            "num_cc": "002/2026",
             "num_insp": "02",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -94365,7 +94365,7 @@
           },
           {
             "fecha": "18/2/2026",
-            "num_cc": "",
+            "num_cc": "002/2026",
             "num_insp": "02",
             "tipo": "-",
             "cantidad": 800.0,
@@ -94391,7 +94391,7 @@
         "tabla_rows": [
           {
             "fecha": "3/3/2026",
-            "num_cc": "",
+            "num_cc": "003/2026",
             "num_insp": "03",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -94399,7 +94399,7 @@
           },
           {
             "fecha": "3/3/2026",
-            "num_cc": "",
+            "num_cc": "003/2026",
             "num_insp": "03",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -94407,7 +94407,7 @@
           },
           {
             "fecha": "3/3/2026",
-            "num_cc": "",
+            "num_cc": "003/2026",
             "num_insp": "03",
             "tipo": "-",
             "cantidad": 800.0,
@@ -94433,7 +94433,7 @@
         "tabla_rows": [
           {
             "fecha": "25/3/2026",
-            "num_cc": "",
+            "num_cc": "004/2026",
             "num_insp": "04",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -94441,7 +94441,7 @@
           },
           {
             "fecha": "25/3/2026",
-            "num_cc": "",
+            "num_cc": "004/2026",
             "num_insp": "04",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -94449,7 +94449,7 @@
           },
           {
             "fecha": "25/3/2026",
-            "num_cc": "",
+            "num_cc": "004/2026",
             "num_insp": "04",
             "tipo": "Chipped",
             "cantidad": 47.0,
@@ -94457,7 +94457,7 @@
           },
           {
             "fecha": "25/3/2026",
-            "num_cc": "",
+            "num_cc": "004/2026",
             "num_insp": "04",
             "tipo": "Broken\"A\"",
             "cantidad": 53.0,
@@ -94465,7 +94465,7 @@
           },
           {
             "fecha": "25/3/2026",
-            "num_cc": "",
+            "num_cc": "004/2026",
             "num_insp": "04",
             "tipo": "-",
             "cantidad": 900.0,

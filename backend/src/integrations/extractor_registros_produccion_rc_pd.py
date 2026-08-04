@@ -815,10 +815,13 @@ def parse_rc_pd_13(rows, tab_idx=0):
             fecha_insp = _cell(r, 3) or _cell(r, 2)
             num_insp = _cell(r, 7) or _cell(r, 6)
         # Num CC
-        if "001" in _cell(r, 9) and "/" in _cell(r, 9):
-            num_cc = _cell(r, 9)
-        elif "N°" in _cell(r, 8) and "/" in _cell(r, 9):
-            num_cc = _cell(r, 9)
+        # Buscar el formato XXX/XXXX (ej: 002/2026) en las columnas superiores derecha
+        for col in [8, 9, 10, 7]:
+            val = _cell(r, col)
+            m = re.search(r'(\d{3}/\d{4})', val)
+            if m:
+                num_cc = m.group(1)
+                break
             
     header_idx = -1
     for idx, r in enumerate(rows):
