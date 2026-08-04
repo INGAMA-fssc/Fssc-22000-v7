@@ -499,7 +499,17 @@ def parse_rc_cc_05(rows):
     if len(rows) > 4 and len(rows[4]) > 15 and rows[4][15] is not None:
         fecha = str(rows[4][15]).strip()
         
-    data_rows = [row for row in rows[7:] if len(row) > 23 and row[0].strip().isdigit() and row[1].strip()]
+    # Detectar dinámicamente dónde empiezan las filas de datos
+    # (col 0 = número de muestra, col 1 = hora) — varía por PLL
+    data_start = 0
+    for _i, _r in enumerate(rows):
+        c0 = str(_r[0]).strip() if len(_r) > 0 else ''
+        c1 = str(_r[1]).strip() if len(_r) > 1 else ''
+        if c0.isdigit() and c1:
+            data_start = _i
+            break
+
+    data_rows = [row for row in rows[data_start:] if len(row) > 23 and str(row[0]).strip().isdigit() and str(row[1]).strip()]
     danadas = []
     severas = []
     chipped = []
