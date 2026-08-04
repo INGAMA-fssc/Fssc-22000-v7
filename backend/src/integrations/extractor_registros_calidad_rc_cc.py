@@ -525,8 +525,9 @@ def parse_rc_cc_05(rows):
         cajas_prod = to_float(c[3])
         cajas_muest = to_float(c[4])
         calibre = to_float(c[6])
-        pct_dan = to_float(c[8])
-        pct_sev = to_float(c[10])
+        # Columnas 21 y 22 son el TOTAL % Dañadas y % Sev. Dañadas consolidado por muestra
+        pct_dan = to_float(str(c[21]).replace('%', '').strip()) if len(c) > 21 else None
+        pct_sev = to_float(str(c[22]).replace('%', '').strip()) if len(c) > 22 else None
         pct_chipped = to_float(c[12])
         pct_pedazos = to_float(c[14])
         pct_chias = to_float(c[16])
