@@ -83751,22 +83751,31 @@ function renderTrazTabContent() {
     const pd13 = getTabData('RC.PD.13', currentTrazLote);
     let html13 = sectionHdr('RC.PD.13', 'Conocimiento de Carga', 'sec-blue');
     if (pd13 && pd13.tabla_rows && pd13.tabla_rows.length) {
-      const rows13 = pd13.tabla_rows.map(r => {
-        const cant = r.cantidad ? Math.round(r.cantidad).toString() : '0';
-        return [r.fecha || '—', r.num_cc || '—', r.num_insp || '—', r.tipo || '—', cant, r.lote_exp || '—'];
+      // Filtrar para mostrar unicamente Medium y Midget
+      const filteredPd13Rows = pd13.tabla_rows.filter(r => {
+        if (!r.tipo) return false;
+        const t = r.tipo.toLowerCase();
+        return t.includes('medium') || t.includes('midget');
       });
-      
-      
-      const hdrs13 = ['FECHA', 'N°/ CC', 'N° DE INSPECCION', 'TIPO', 'CANTIDAD', 'LOTE DE EXPORTACION'];
-      const aligns13 = ['center', 'center', 'center', 'left', 'right', 'center'];
-      html13 += buildTableHtml(hdrs13, rows13, null, null, '', aligns13);
-      
-      let pd13Date = pd13.tabla_rows[0]?.fecha || '—';
-      html13 += `<table style="width:100%; border-collapse:collapse; border:1px solid #e2e8f0; border-top:none; font-size:12px; margin-bottom:12px;">
-         <tr><td colspan="6" style="text-align:center; padding:8px; border:1px solid #e2e8f0; font-weight:bold;">SE DEBE ANEXAR A ESTE DOCUMENTO TODOS LOS REGISTROS Y DOCUMENTOS COMO EVIDENCIAS</td></tr>
-         <tr><td colspan="6" style="padding:8px; border:1px solid #e2e8f0; font-weight:bold;">FECHA: <span style="font-weight:normal; margin-left:12px;">${pd13Date}</span></td></tr>
-      </table>`;
 
+      if (filteredPd13Rows.length > 0) {
+        const rows13 = filteredPd13Rows.map(r => {
+          const cant = r.cantidad ? Math.round(r.cantidad).toString() : '0';
+          return [r.fecha || '—', r.num_cc || '—', r.num_insp || '—', r.tipo || '—', cant, r.lote_exp || '—'];
+        });
+        
+        const hdrs13 = ['FECHA', 'N°/ CC', 'N° DE INSPECCION', 'TIPO', 'CANTIDAD', 'LOTE DE EXPORTACION'];
+        const aligns13 = ['center', 'center', 'center', 'left', 'right', 'center'];
+        html13 += buildTableHtml(hdrs13, rows13, null, null, '', aligns13);
+        
+        let pd13Date = filteredPd13Rows[0]?.fecha || '—';
+        html13 += `<table style="width:100%; border-collapse:collapse; border:1px solid #e2e8f0; border-top:none; font-size:12px; margin-bottom:12px;">
+           <tr><td colspan="6" style="text-align:center; padding:8px; border:1px solid #e2e8f0; font-weight:bold;">SE DEBE ANEXAR A ESTE DOCUMENTO TODOS LOS REGISTROS Y DOCUMENTOS COMO EVIDENCIAS</td></tr>
+           <tr><td colspan="6" style="padding:8px; border:1px solid #e2e8f0; font-weight:bold;">FECHA: <span style="font-weight:normal; margin-left:12px;">${pd13Date}</span></td></tr>
+        </table>`;
+      } else {
+        html13 += `<p class="traz-no-data">Sin datos de almendras de primera (Medium/Midget) para este lote.</p>`;
+      }
     } else {
       html13 += `<p class="traz-no-data">Sin datos de RC.PD.13 para este lote.</p>`;
     }
