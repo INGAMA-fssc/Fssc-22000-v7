@@ -722,6 +722,24 @@ def parse_rc_cc_11(rows):
             })
     else:
         # Format A (PLL tab layout, e.g. PLL 1)
+        fecha_val = ""
+        for r in rows[:10]:
+            r_str = [str(x).strip().upper() for x in r]
+            if "FECHA:" in r_str:
+                idx = r_str.index("FECHA:")
+                for offset in range(1, 4):
+                    if len(r) > idx + offset and str(r[idx + offset]).strip():
+                        fecha_val = str(r[idx + offset]).strip()
+                        break
+                if fecha_val: break
+            elif "FECHA" in r_str:
+                idx = r_str.index("FECHA")
+                for offset in range(1, 4):
+                    if len(r) > idx + offset and str(r[idx + offset]).strip():
+                        fecha_val = str(r[idx + offset]).strip()
+                        break
+                if fecha_val: break
+                    
         # Data rows start at row 6
         data_rows = [row for row in rows[6:] if len(row) > 5 and str(row[0]).strip().isdigit()]
         for row in data_rows:
@@ -799,7 +817,8 @@ def parse_rc_cc_11(rows):
         '% Broken A': round_half_up(sum(broken_a) / len(broken_a), 2) if broken_a else 0.0,
         '% Broken N': round_half_up(sum(broken_n) / len(broken_n), 2) if broken_n else 0.0,
         '% Sev. Danadas': round_half_up(sum(sev_danadas) / len(sev_danadas), 2) if sev_danadas else 0.0,
-        '__samples_detail__': samples_detail
+        '__samples_detail__': samples_detail,
+        '__fecha__': fecha_val if not is_format_b else ''
     }
 
 
