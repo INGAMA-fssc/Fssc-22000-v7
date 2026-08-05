@@ -1415,7 +1415,8 @@ REFERENCE_TAB_ORDER = [
 RANGOS_PLANILLAS_LOTES = {
     'RG 01-CV': (1, 8),
     'RG 02-CV': (9, 14),
-    'BSI 01-26': (15, 21)
+    'BSI 01-26': (15, 21),
+    'DA 01-CV': (22, 28)
 }
 
 
@@ -1451,12 +1452,12 @@ def group_name(code, tab_name, tab_index=0, rows=None):
         if inicio <= number <= fin:
             return lote
             
-    # Si la planilla es >= 22, cada planilla representa un lote entero
+    # Si la planilla es >= 29, cada planilla representa un lote entero
     # Calculamos el índice en REFERENCE_TAB_ORDER asumiendo que:
-    # Planilla 22 = DA 01-CV (Índice 3)
-    # Planilla 23 = AA 01-26 (Índice 4), etc.
-    if number >= 22:
-        idx = (number - 22) + 3
+    # Planilla 29 = AA 01-26 (Índice 4)
+    # Planilla 30 = FV 01-CV (Índice 5), etc.
+    if number >= 29:
+        idx = (number - 29) + 4
         if 0 <= idx < len(REFERENCE_TAB_ORDER):
             return REFERENCE_TAB_ORDER[idx]
         
