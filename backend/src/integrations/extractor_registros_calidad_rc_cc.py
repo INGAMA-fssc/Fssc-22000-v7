@@ -639,24 +639,31 @@ def parse_rc_cc_11(rows):
         return val
 
     if is_format_b:
-        # Format B (Lot tab layout, e.g. DA 01-CV)
-        # Data rows start at row 1
+        # Group by date
+        from collections import defaultdict
+        by_date = defaultdict(lambda: {
+            'podrida': [], 'chias': [], 'punto_cafe': [],
+            'broken_a': [], 'broken_n': [], 'sev_danadas': [],
+            'samples_detail': []
+        })
+        
         data_rows = [row for row in rows[1:] if len(row) > 21 and row[0].strip().isdigit()]
         for row in data_rows:
-            # Planilla is in Col 2
             p_num = row[2].strip()
             pll_label = f"PLL {p_num}" if p_num else "PLL"
+            fecha_val = str(row[1]).strip()
+            if not fecha_val:
+                fecha_val = "Sin Fecha"
+                
+            grp = by_date[fecha_val]
             
             hora_val = str(row[3] or "").strip()
             operador_val = str(row[4] or "").strip()
             tipo_broken_val = str(row[5] or "").strip()
-            
-            # Sample size in grams: Col 8
             tamano_g = to_float(row[8]) if len(row) > 8 else 20000.0
             if tamano_g is None or tamano_g <= 0:
                 tamano_g = 20000.0
             
-            # Defect percentages (Format B columns are shifted)
             podrida_value = normalize_pct(to_float(row[10]), tamano_g) if len(row) > 10 else 0.0
             chias_value = normalize_pct(to_float(row[12]), tamano_g) if len(row) > 12 else 0.0
             chusas_value = normalize_pct(to_float(row[14]), tamano_g) if len(row) > 14 else 0.0
@@ -664,24 +671,22 @@ def parse_rc_cc_11(rows):
             cascarilla_value = normalize_pct(to_float(row[18]), tamano_g) if len(row) > 18 else 0.0
             
             if podrida_value is not None and 0 <= podrida_value <= 100:
-                podrida.append(podrida_value)
+                grp['podrida'].append(podrida_value)
             if chias_value is not None and 0 <= chias_value <= 100:
-                chias.append(chias_value)
+                grp['chias'].append(chias_value)
             if punto_cafe_value is not None and 0 <= punto_cafe_value <= 100:
-                punto_cafe.append(punto_cafe_value)
+                grp['punto_cafe'].append(punto_cafe_value)
                 
-            # Broken extraction
             if tipo_broken_val in {"A", "N"}:
                 b_val = to_float(str(row[10]).replace('%', '')) if len(row) > 10 else None
                 s_val = to_float(str(row[22]).replace('%', '')) if len(row) > 22 else None
                 if tipo_broken_val == "A" and b_val is not None:
-                    broken_a.append(b_val)
+                    grp['broken_a'].append(b_val)
                 elif tipo_broken_val == "N" and b_val is not None:
-                    broken_n.append(b_val)
+                    grp['broken_n'].append(b_val)
                 if s_val is not None:
-                    sev_danadas.append(s_val)
+                    grp['sev_danadas'].append(s_val)
                 
-            # Foreign materials check: Col 21
             f_mat_raw = str(row[21] or "").strip()
             has_extrano = False
             if f_mat_raw and f_mat_raw not in {"-", "0", "AUSENTE", "✓", "Ausente", "ausente"}:
@@ -689,14 +694,12 @@ def parse_rc_cc_11(rows):
                 
             mat_extranos_status = "PRESENTE" if has_extrano else "AUSENTE"
             
-            # Compliance calculation based on limits for A (1.0%) vs N/E (2.0%)
             limit = 1.0 if tipo_broken_val == "A" else 2.0
             is_ok = True
             if chias_value is not None and chias_value > limit:
                 is_ok = False
             if podrida_value is not None and podrida_value > limit:
                 is_ok = False
-            # Serious damages (sum of podrida, chias, chusas, punto_cafe) <= 4.0%
             damages_sum = (podrida_value or 0) + (chias_value or 0) + (chusas_value or 0) + (punto_cafe_value or 0)
             if damages_sum > 4.0:
                 is_ok = False
@@ -705,7 +708,7 @@ def parse_rc_cc_11(rows):
                 
             estado_conforme = "APROBADO" if is_ok else "RECHAZADO"
             
-            samples_detail.append({
+            grp['samples_detail'].append({
                 'n_muestra': row[0].strip(),
                 'hora': hora_val,
                 'operador': operador_val,
@@ -720,6 +723,21 @@ def parse_rc_cc_11(rows):
                 'estado': estado_conforme,
                 'planilla_override': pll_label
             })
+            
+        results = []
+        for f_val, grp in by_date.items():
+            results.append({
+                '% Podrida Broken N': round_half_up(sum(grp['podrida']) / len(grp['podrida']), 2) if grp['podrida'] else 0.0,
+                'Chias Broken': round_half_up(sum(grp['chias']) / len(grp['chias']), 2) if grp['chias'] else 0.0,
+                'Punto Cafe': round_half_up(sum(grp['punto_cafe']) / len(grp['punto_cafe']), 2) if grp['punto_cafe'] else 0.0,
+                'Mat. Extranos': 'AUSENTE',
+                '% Broken A': round_half_up(sum(grp['broken_a']) / len(grp['broken_a']), 2) if grp['broken_a'] else 0.0,
+                '% Broken N': round_half_up(sum(grp['broken_n']) / len(grp['broken_n']), 2) if grp['broken_n'] else 0.0,
+                '% Sev. Danadas': round_half_up(sum(grp['sev_danadas']) / len(grp['sev_danadas']), 2) if grp['sev_danadas'] else 0.0,
+                '__samples_detail__': grp['samples_detail'],
+                '__fecha__': f_val
+            })
+        return results
     else:
         # Format A (PLL tab layout, e.g. PLL 1)
         fecha_val = ""
