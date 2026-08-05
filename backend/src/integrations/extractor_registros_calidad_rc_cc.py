@@ -248,35 +248,62 @@ def find_latest_date_in_rows(rows):
 
 
 def parse_rc_cc_13(rows):
-    data_rows = []
+    groups = {}
     for row in rows[1:]:
         if len(row) > 26:
             c0 = str(row[0] or '').strip()
-            # Formato A: c0 is '1', '2' (N° Muestra)
-            # Formato B: c0 is '05-03-2026' (Fecha)
-            if c0.isdigit() or re.match(r'^\d{2}[-/]\d{2}[-/]\d{4}$', c0):
-                data_rows.append(row)
-                
-    tara = []
-    neto = []
-    labels = []
-    for row in data_rows:
-        t_val = to_float(row[24])
-        n_val = to_float(row[23])
-        if t_val is not None and n_val is not None:
-            tara.append(t_val)
-            neto.append(n_val)
-            c0 = str(row[0] or '').strip()
-            # If Formato B (date), we can use the date or the Plla (row[1]) as label
-            # Let's use the original column 0 (Muestra or Fecha) as label
-            labels.append(c0 or f"M{len(tara)}")
+            c1 = str(row[1] or '').strip()
+            date_val = None
+            if re.match(r'^\d{1,2}[-/]\d{1,2}[-/]\d{4}$', c0):
+                date_val = c0
+            elif re.match(r'^\d{1,2}[-/]\d{1,2}[-/]\d{4}$', c1):
+                date_val = c1
             
-    cumple = all((row[26] or '').strip().upper() == 'SI' for row in data_rows if len(row) > 26)
-    return {
-        'Tara Promedio (kg)': make_series_payload(tara, labels, 'mean'),
-        'Peso Neto (kg)': make_series_payload(neto, labels, 'mean'),
-        'Cumple': 'SI' if cumple else 'NO',
-    }
+            if date_val:
+                if date_val not in groups:
+                    groups[date_val] = []
+                groups[date_val].append(row)
+                
+    if not groups:
+        return {}
+        
+    results = []
+    for date_val, g_rows in groups.items():
+        tara = []
+        neto = []
+        difs = []
+        labels = []
+        
+        for row in g_rows:
+            t_val = to_float(row[24])
+            n_val = to_float(row[23])
+            dif_val = to_float(row[6])
+            
+            if t_val is not None and n_val is not None:
+                tara.append(t_val)
+                neto.append(n_val)
+                if dif_val is not None:
+                    difs.append(dif_val)
+                time_val = str(row[2] or '').strip()
+                labels.append(time_val or f"M{len(tara)}")
+                
+        if not tara:
+            continue
+            
+        cumple = all((row[26] or '').strip().upper() == 'SI' for row in g_rows)
+        
+        res = {
+            'Tara Promedio (kg)': make_series_payload(tara, labels, 'mean'),
+            'Peso Neto (kg)': make_series_payload(neto, labels, 'mean'),
+            'Cumple': 'SI' if cumple else 'NO',
+            '__fecha__': date_val
+        }
+        if difs:
+            res['Diferencia Balanza (kg)'] = make_series_payload(difs, labels, 'mean')
+            
+        results.append(res)
+        
+    return results
 
 def parse_rc_cc_02(rows):
     # Dictionaries to hold a list of percentages for each defect
