@@ -1492,9 +1492,15 @@ def summarize_code(code):
         if code == 'RC.CC.05':
             rows.append(['__tab_name__', tab['name']])
         summary = parser(rows)
-        summary['__tab_name__'] = tab['name']
-        buckets[bucket].append(summary)
-        samples[bucket] += 1
+        if isinstance(summary, list):
+            for item in summary:
+                item['__tab_name__'] = tab['name']
+                buckets[bucket].append(item)
+                samples[bucket] += 1
+        else:
+            summary['__tab_name__'] = tab['name']
+            buckets[bucket].append(summary)
+            samples[bucket] += 1
 
     output = {}
     for bucket, values in buckets.items():
