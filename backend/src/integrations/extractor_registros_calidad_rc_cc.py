@@ -248,7 +248,15 @@ def find_latest_date_in_rows(rows):
 
 
 def parse_rc_cc_13(rows):
-    data_rows = [row for row in rows[1:] if len(row) > 26 and row[0].strip().isdigit()]
+    data_rows = []
+    for row in rows[1:]:
+        if len(row) > 26:
+            c0 = str(row[0] or '').strip()
+            # Formato A: c0 is '1', '2' (N° Muestra)
+            # Formato B: c0 is '05-03-2026' (Fecha)
+            if c0.isdigit() or re.match(r'^\d{2}[-/]\d{2}[-/]\d{4}$', c0):
+                data_rows.append(row)
+                
     tara = []
     neto = []
     labels = []
@@ -258,7 +266,10 @@ def parse_rc_cc_13(rows):
         if t_val is not None and n_val is not None:
             tara.append(t_val)
             neto.append(n_val)
-            labels.append(str(row[0] or '').strip() or f"M{len(tara)}")
+            c0 = str(row[0] or '').strip()
+            # If Formato B (date), we can use the date or the Plla (row[1]) as label
+            # Let's use the original column 0 (Muestra or Fecha) as label
+            labels.append(c0 or f"M{len(tara)}")
             
     cumple = all((row[26] or '').strip().upper() == 'SI' for row in data_rows if len(row) > 26)
     return {
@@ -1423,7 +1434,7 @@ RANGOS_PLANILLAS_LOTES = {
 
 def group_name(code, tab_name, tab_index=0, rows=None):
     direct_name = canonical_tab_name(tab_name)
-    if code in {'RC.CC.01', 'RC.CC.1.1', 'RC.CC.06', 'RC.CC.08', 'RC.CC.09', 'RC.CC.10', 'RC.CC.13', 'RC.CC.14', 'RC.CC.17'}:
+    if code in {'RC.CC.01', 'RC.CC.1.1', 'RC.CC.06', 'RC.CC.08', 'RC.CC.09', 'RC.CC.10', 'RC.CC.14', 'RC.CC.17'}:
         if direct_name:
             return direct_name
         if 1 <= tab_index <= len(REFERENCE_TAB_ORDER):
