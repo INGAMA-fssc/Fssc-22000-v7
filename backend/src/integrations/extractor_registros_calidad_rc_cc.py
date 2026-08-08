@@ -1578,6 +1578,13 @@ def summarize_code(code):
             for v in values:
                 fecha = v.get('__fecha__')
                 if fecha:
+                    match = DATE_PATTERN.search(fecha)
+                    if match:
+                        parsed = parse_date_value(match.group(1), match.group(2), match.group(3))
+                        if parsed:
+                            fecha = parsed['display']
+                            v['__fecha__'] = fecha
+                    
                     if fecha in seen_dates:
                         continue
                     seen_dates.add(fecha)
