@@ -4457,7 +4457,9 @@
       "muestras": 10,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -8597,7 +8599,9 @@
       "muestras": 6,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -12799,7 +12803,9 @@
       "muestras": 7,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -16760,7 +16766,9 @@
       "muestras": 7,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -18675,7 +18683,9 @@
       "muestras": 6,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -20771,7 +20781,9 @@
       "muestras": 6,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -22744,7 +22756,9 @@
       "muestras": 6,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -24652,7 +24666,9 @@
       "muestras": 5,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -26529,15 +26545,16 @@
       ]
     },
     "RC.CC.13": {
-      "muestras": 4,
+      "muestras": 3,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
           "hist": [
-            0.01,
             0.01,
             0.01,
             0.01
@@ -26545,7 +26562,6 @@
           "labels": [
             "14-04-2026",
             "15-04-2026",
-            "16-04-2026",
             "16-04-2026"
           ]
         },
@@ -26554,13 +26570,11 @@
           "hist": [
             19.96,
             19.96,
-            19.96,
             19.96
           ],
           "labels": [
             "14-04-2026",
             "15-04-2026",
-            "16-04-2026",
             "16-04-2026"
           ]
         },
@@ -26569,13 +26583,11 @@
           "hist": [
             0.59,
             0.59,
-            0.59,
             0.59
           ],
           "labels": [
             "14-04-2026",
             "15-04-2026",
-            "16-04-2026",
             "16-04-2026"
           ]
         }
@@ -28499,7 +28511,9 @@
       "muestras": 5,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -30340,7 +30354,9 @@
       "muestras": 5,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -32393,7 +32409,9 @@
       "muestras": 5,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -34439,7 +34457,9 @@
       "muestras": 5,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -36289,7 +36309,9 @@
       "muestras": 5,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -37851,7 +37873,9 @@
       "muestras": 6,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -40084,7 +40108,9 @@
       "muestras": 6,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -74395,7 +74421,9 @@
       "muestras": 7,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -75928,7 +75956,9 @@
       "muestras": 7,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,
@@ -77435,7 +77465,9 @@
       "muestras": 7,
       "controles": {
         "Cumple": {
-          "valor": "SI"
+          "valor": {
+            "valor": "SI"
+          }
         },
         "Diferencia Balanza (kg)": {
           "valor": 0.01,

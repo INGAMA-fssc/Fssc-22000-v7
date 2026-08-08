@@ -2,9 +2,9 @@
   "latestRecords": [
     {
       "codigo": "RC.CC.02",
-      "ultimaFecha": "04-08-2026",
-      "ultimaHoja": "PLL 135",
-      "timestamp": "2026-08-04"
+      "ultimaFecha": "05-08-2026",
+      "ultimaHoja": "PLL 136",
+      "timestamp": "2026-08-05"
     },
     {
       "codigo": "RC.CC.05",
@@ -150,13 +150,13 @@
         "RC.CC.07",
         "RC.CC.08",
         "RC.CC.11",
-        "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
         "RC.CC.09",
         "RC.CC.10",
+        "RC.CC.13",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false

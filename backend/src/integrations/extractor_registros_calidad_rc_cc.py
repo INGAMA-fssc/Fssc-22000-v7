@@ -248,6 +248,31 @@ def find_latest_date_in_rows(rows):
 
 
 def parse_rc_cc_13(rows):
+    import re
+    direct_lot = None
+    for row in rows[:15]:
+        for i, cell in enumerate(row):
+            s = str(cell).strip().upper()
+            if 'LOTE DE PROVEEDOR' in s:
+                m_prov = re.search(r'LOTE DE PROVEEDOR\s*[:\.]?\s*([A-Z0-9\s-]+)', s)
+                if m_prov:
+                    val = m_prov.group(1).strip()
+                    if val not in ('NO.', 'FECHA', 'NO', ''):
+                        direct_lot = val
+                        break
+                if i + 1 < len(row):
+                    next_val = str(row[i+1]).strip().upper()
+                    if next_val and next_val not in ('NO.', 'FECHA', 'NO', '') and 'VERIFICACI' not in next_val:
+                        direct_lot = next_val
+                        break
+            if 'PRODUCTO TERMINADO' in s:
+                m_title = re.search(r'PRODUCTO TERMINADO\s+([A-Z0-9\s-]+?)(?:\s+C[ÓO]DIGO|\s+C[A-Z]*DIGO|\s+C\w+DIGO|\s*$)', s)
+                if m_title:
+                    direct_lot = m_title.group(1).strip()
+                    break
+        if direct_lot:
+            break
+
     groups = {}
     for row in rows[1:]:
         if len(row) > 26:
@@ -295,11 +320,13 @@ def parse_rc_cc_13(rows):
         res = {
             'Tara Promedio (kg)': make_series_payload(tara, labels, 'mean'),
             'Peso Neto (kg)': make_series_payload(neto, labels, 'mean'),
-            'Cumple': 'SI' if cumple else 'NO',
+            'Cumple': {'valor': 'SI' if cumple else 'NO'},
             '__fecha__': date_val
         }
         if difs:
             res['Diferencia Balanza (kg)'] = make_series_payload(difs, labels, 'mean')
+        if direct_lot:
+            res['direct_lot'] = direct_lot
             
         results.append(res)
         
@@ -1534,15 +1561,30 @@ def summarize_code(code):
         if isinstance(summary, list):
             for item in summary:
                 item['__tab_name__'] = tab['name']
-                buckets[bucket].append(item)
-                samples[bucket] += 1
+                item_bucket = item.pop('direct_lot', bucket)
+                buckets[item_bucket].append(item)
+                samples[item_bucket] += 1
         else:
             summary['__tab_name__'] = tab['name']
-            buckets[bucket].append(summary)
-            samples[bucket] += 1
+            item_bucket = summary.pop('direct_lot', bucket)
+            buckets[item_bucket].append(summary)
+            samples[item_bucket] += 1
 
     output = {}
     for bucket, values in buckets.items():
+        if code == 'RC.CC.13':
+            seen_dates = set()
+            dedup_values = []
+            for v in values:
+                fecha = v.get('__fecha__')
+                if fecha:
+                    if fecha in seen_dates:
+                        continue
+                    seen_dates.add(fecha)
+                dedup_values.append(v)
+            values = dedup_values
+            samples[bucket] = len(values)
+
         merged = {}
         all_keys = set()
         for item in values:
