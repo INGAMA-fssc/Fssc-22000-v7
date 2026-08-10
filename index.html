@@ -84501,7 +84501,34 @@ function renderTrazTabContent() {
 
 
 
-} else if (currentTrazTab === 4) {
+  } else if (currentTrazTab === 4) {
+    const t4 = lotData.rc_tr_04 || {};
+    let totalCustodia = t4.custodia_cliente_cajas || 0;
+    let desg = t4.desglose_calidades || {};
+    let med = desg.medium || 0;
+    let mid = desg.midget || 0;
+    let bab = desg.broken_ab || 0;
+    let bn = desg.broken_n || 0;
+    let be = desg.broken_e || 0;
+    let chipped = desg.chipped || 0;
+    
+    let row1 = '';
+    if (med > 0 || mid > 0) {
+        row1 = `<tr><td style="border:1px solid #000; padding:4px; text-align:right;">En custodia del cliente =</td><td style="border:1px solid #000; padding:4px; text-align:left;">
+            ${med + mid} cajas : &nbsp;&nbsp;&nbsp;&nbsp; ${med} <strong>MEDIUM</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${mid} <strong>MIDGET</strong>
+        </td></tr>`;
+    }
+    let row2 = '';
+    if (bab > 0 || bn > 0 || be > 0 || chipped > 0) {
+        row2 = `<tr><td style="border:1px solid #000; padding:4px; text-align:right;">En custodia del cliente =</td><td style="border:1px solid #000; padding:4px; text-align:left;">
+            ${bab + bn + be + chipped} cajas : &nbsp;&nbsp;&nbsp;&nbsp; ${chipped} <strong>CHIPPED</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${bab} <strong>BRO KEN A &amp; B</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${bn} <strong>BRO KEN N</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${be} <strong>BRO KEN E</strong>
+        </td></tr>`;
+    }
+    if (!row1 && !row2) {
+        row1 = `<tr><td style="border:1px solid #000; padding:4px; text-align:right;">En custodia del cliente =</td><td style="border:1px solid #000; padding:4px; text-align:left;">
+            ${totalCustodia} cajas
+        </td></tr>`;
+    }
     // 📦 RC.TR.04 ALMACENES
     panel.innerHTML = kpiBar + `
       <div class="official-report-sheet" style="font-family:'Times New Roman', Times, serif; font-size:12px; color:#000;">
