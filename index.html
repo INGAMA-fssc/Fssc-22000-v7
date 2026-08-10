@@ -84518,15 +84518,39 @@ function renderTrazTabContent() {
             <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
             <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${loteTraz}</span></div>
         </div>
-        <div class="report-section-hdr sec-green"><span>1. SALDOS DE CAJAS Y UBICACIÓN FÍSICA DEL LOTE (${currentTrazLote})</span></div>
-        <table class="report-data-table">
-          <thead><tr><th>UBICACIÓN FÍSICA DEL LOTE</th><th style="text-align:right;">SALDOS EN CAJAS</th><th style="text-align:right;">KILOS NETOS (kg)</th><th style="text-align:center;">ESTADO DE EMBARQUE</th></tr></thead>
-          <tbody>
-            <tr><td>En almacenes Riberalta =</td> <td style="text-align:right;">0 Cajas</td> <td style="text-align:right;">0.0 kg</td> <td style="text-align:center;">Sin saldo local</td></tr>
-            <tr><td>En almacenes La Paz =</td> <td style="text-align:right;">0 Cajas</td> <td style="text-align:right;">0.0 kg</td> <td style="text-align:center;">Despachado a puerto</td></tr>
-            <tr><td>En tránsito =</td> <td style="text-align:right;">0 Cajas</td> <td style="text-align:right;">0.0 kg</td> <td style="text-align:center;">Entregado naviera</td></tr>
-            <tr class="row-total" style="background-color: #ffff00; color: #1d4ed8;"><td style="font-weight:bold;">En custodia del cliente =</td><td style="text-align:right; font-weight:bold;">851 Cajas</td><td style="text-align:right; font-weight:bold;">19.573,0 kg</td><td style="text-align:center;"><span class="badge-ok">RECIBIDO CONFORME</span></td></tr>
-          </tbody>
+        <table style="width:100%; border-collapse:collapse; border:1px solid #000; font-size:11px; margin-bottom:15px;">
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE MPH EN ALMACENES DEL LOTE EN CUESTIÓN</td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">_ El Almacen 01: Toda la MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>\${currentTrazLote}</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Salio proceso<br>
+            _ El Almacen 02: No cuenta con esta MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>\${currentTrazLote}</strong></td></tr>
+            
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE PRODUCTO EN PROCESO LOTE EN CUESTIÓN</td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center; color:red;">_ No se cuenta con producto de este Lote IA - 001 en ninguna de las etapa de proceso</td></tr>
+            
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE PRODUCTO TERMINADO EN ALMACENES DEL LOTE EN CUESTIÓN</td></tr>
+            <tr><td style="border:1px solid #000; padding:4px; text-align:right; width:30%;">En almacenes Riberalta =</td><td style="border:1px solid #000; padding:4px; text-align:left;">0</td></tr>
+            <tr><td style="border:1px solid #000; padding:4px; text-align:right;">En almacenes La Paz =</td><td style="border:1px solid #000; padding:4px; text-align:left;">0</td></tr>
+            <tr><td style="border:1px solid #000; padding:4px; text-align:right;">En transito =</td><td style="border:1px solid #000; padding:4px; text-align:left;">0</td></tr>
+            <tr><td style="border:1px solid #000; padding:4px; text-align:right;">En custodia del cliente =</td><td style="border:1px solid #000; padding:4px; text-align:left;">
+                851 cajas : &nbsp;&nbsp;&nbsp;&nbsp; 216 <strong>MEDIUM</strong> &nbsp;&nbsp;&nbsp;&nbsp; 635 <strong>MIDGET</strong>
+            </td></tr>
+            <tr><td style="border:1px solid #000; padding:4px; text-align:right;">En custodia del cliente =</td><td style="border:1px solid #000; padding:4px; text-align:left;">
+                109 cajas : &nbsp;&nbsp;&nbsp;&nbsp; 19 <strong>CHIPPED</strong> &nbsp;&nbsp;&nbsp;&nbsp; 18 <strong>BRO KEN A &amp; B</strong> &nbsp;&nbsp;&nbsp;&nbsp; 64 <strong>BRO KEN N</strong> &nbsp;&nbsp;&nbsp;&nbsp; 8.0 <strong>BRO KEN E</strong>
+            </td></tr>
+            
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROL DE CANTIDADES DE LOS MATERIALES DE EMBALAJE UTILIZADOS EN EL LOTE EN CUESTIÓN</td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">
+                _ Bolsas &nbsp;&nbsp;&nbsp;&nbsp; 1,005.0 utilizadas para envasar el lote <span style="color:red;">IA-001</span> de las cuales 54 fueron reembasada (Pinchadas) total de bolsas 1005 bolsas<br>
+                _ Cartones &nbsp;&nbsp;&nbsp;&nbsp; 951.0<br>
+                _ Cinta encogmada &nbsp;&nbsp;&nbsp;&nbsp; 8
+            </td></tr>
+
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE LOS CONTROLES EN LA RECEPCION DE LOS MATERIALES DE EMBALAJE</td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">_ Los materiales se encuentra con sus respectivos Registro de control de Recepción de Material de Embalaje RC.EP.09</td></tr>
+
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROL DE CANTIDADES DE LOS MATERIALES DE EMBALAJE</td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">_ Se controlan las Cantidades de Material de Embalaje en el RC.IS. 02</td></tr>
+
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center; text-transform:uppercase;">SE DEBE ANEXAR A ESTE DOCUMENTO TODOS LOS REGISTROS Y DOCUMENTOS COMO EVIDENCIAS</td></tr>
         </table>
         <div class="signature-grid">
           <div class="signature-box"><div class="signature-line"></div>Gerente Administrativo</div>
