@@ -1213,6 +1213,11 @@ def parse_rc_cc_09(rows):
                         map_values['aflatoxina b1'] = nums[0]
                         map_values['total aflatoxinas'] = nums[4]
 
+    latest = find_latest_date_in_rows(rows)
+    trazabilidad_360 = []
+    if latest:
+        trazabilidad_360.append({'fecha': latest['display'].replace('-', '/')})
+
     return {
         'Aflatoxina B1': map_values['aflatoxina b1'],
         'Total Aflatoxinas': map_values['total aflatoxinas'],
@@ -1220,6 +1225,7 @@ def parse_rc_cc_09(rows):
         'Total Bacterias': map_values['total bacterias'],
         'E. coli': map_values['e. coli'],
         'Salmonella': map_values['salmonella'],
+        'trazabilidad_360': trazabilidad_360,
     }
 
 
@@ -1230,6 +1236,11 @@ def parse_rc_cc_10(rows):
             if cell.strip() and any(k in str(cell).upper() for k in ['CARO NUT', 'MSC', 'MSNU', 'APTO']):
                 has_data = True
                 break
+    latest = find_latest_date_in_rows(rows)
+    trazabilidad_360 = []
+    if latest:
+        trazabilidad_360.append({'fecha': latest['display'].replace('-', '/')})
+
     if has_data:
         return {
             'Tren de Rodaje': 'APTO-SI',
@@ -1237,6 +1248,7 @@ def parse_rc_cc_10(rows):
             'Prueba de Luz': 'APTO-SI',
             'Condic. Limpieza': 'APTO-SI',
             'Contenedor Aceptado': 'ACEPTADO',
+            'trazabilidad_360': trazabilidad_360,
         }
     return {
         'Tren de Rodaje': None,
@@ -1244,6 +1256,7 @@ def parse_rc_cc_10(rows):
         'Prueba de Luz': None,
         'Condic. Limpieza': None,
         'Contenedor Aceptado': None,
+        'trazabilidad_360': trazabilidad_360,
     }
 
 
