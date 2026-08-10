@@ -84510,13 +84510,14 @@ function renderTrazTabContent() {
     let desg = t4.desglose_calidades || {};
     let med = desg.medium || 0;
     let mid = desg.midget || 0;
+      let tinny = desg.tinny || 0;
     let bab = desg.broken_ab || 0;
     let bn = desg.broken_n || 0;
     let be = desg.broken_e || 0;
     let chipped = desg.chipped || 0;
     
     let row1 = '';
-    if (med > 0 || mid > 0) {
+    if (med > 0 || mid > 0 || tinny > 0) {
         row1 = `<tr><td style="border:1px solid #000; padding:4px; text-align:right;">En custodia del cliente =</td><td style="border:1px solid #000; padding:4px; text-align:left;">
             ${med + mid} cajas : &nbsp;&nbsp;&nbsp;&nbsp; ${med} <strong>MEDIUM</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${mid} <strong>MIDGET</strong>
         </td></tr>`;
