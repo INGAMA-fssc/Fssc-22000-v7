@@ -84334,6 +84334,11 @@ function renderTrazTabContent() {
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
                 </tr>`;
+                
+                if (def.code === 'RC.CC.09' && traz360.length > 0 && traz360[0].report_num) {
+                    window.CURRENT_COA_REPORT_NUM = traz360[0].report_num;
+                }
+
                 if (traz360.length > 0) {
                     traz360.forEach(item => {
                         rowsHtml += `<tr>
@@ -84379,6 +84384,7 @@ function renderTrazTabContent() {
             contentHtml += renderTable(def);
         }
 
+        window.CURRENT_COA_REPORT_NUM = null;
         for (let def of reportDefPT) {
             contentHtml += renderTable(def);
         }
@@ -84392,7 +84398,7 @@ function renderTrazTabContent() {
                 <td style="border:1px solid #000; padding:4px;">
                     COA con todos sus respaldos de todo ese lote<br>
                     _ El lote se encuentra dentro de los límites permisible &lt; al 5% de Almendra Dañada y &lt; 4 % de Almendra Severamente Dañada RC.CC.05 Producto Terminado<br>
-                    _ El resultado de laboratorio N° 634/26, muestra que los resultados se encuentran dentro los límites aceptables: Toxicologico, Químico,Organoleptico, Físico y Microbiologico.
+                    _ El resultado de laboratorio N° ${window.CURRENT_COA_REPORT_NUM || '634/26'}, muestra que los resultados se encuentran dentro los límites aceptables: Toxicologico, Químico,Organoleptico, Físico y Microbiologico.
                 </td>
             </tr>
           </table>

@@ -1134,6 +1134,27 @@ def parse_rc_cc_09(rows):
         'e. coli': 'AUSENTE',
         'salmonella': 'AUSENTE',
     }
+    
+    report_num = 'S/N'
+    issue_date = None
+    
+    if len(rows) > 0:
+        row0 = rows[0]
+        offset_0 = 1 if (not str(row0[0] if len(row0)>0 else '').strip() and str(row0[1] if len(row0)>1 else '').strip()) else 0
+        report_text = str(row0[offset_0]) if len(row0) > offset_0 else ''
+        m_rep = __import__('re').search(r'Report N[^:]*:\s*([\w\d]+/\d+)', report_text, __import__('re').IGNORECASE)
+        if m_rep:
+            report_num = m_rep.group(1)
+            
+        date_text = str(row0[5+offset_0]) if len(row0) > 5+offset_0 else ''
+        m_date = __import__('re').search(r'(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})[,\s]+(\d{4})', date_text, __import__('re').IGNORECASE)
+        if m_date:
+            months = {'january':'01','february':'02','march':'03','april':'04','may':'05','june':'06','july':'07','august':'08','september':'09','october':'10','november':'11','december':'12'}
+            m_str = months[m_date.group(1).lower()]
+            d_str = f"{int(m_date.group(2)):02d}"
+            y_str = m_date.group(3)
+            issue_date = f"{d_str}/{m_str}/{y_str}"
+
     for row in rows:
         if not row or len(row) < 1:
             continue
@@ -1213,10 +1234,13 @@ def parse_rc_cc_09(rows):
                         map_values['aflatoxina b1'] = nums[0]
                         map_values['total aflatoxinas'] = nums[4]
 
-    latest = find_latest_date_in_rows(rows)
     trazabilidad_360 = []
-    if latest:
-        trazabilidad_360.append({'fecha': latest['display'].replace('-', '/')})
+    if issue_date:
+        trazabilidad_360.append({'fecha': issue_date, 'report_num': report_num})
+    else:
+        latest = find_latest_date_in_rows(rows)
+        if latest:
+            trazabilidad_360.append({'fecha': latest['display'].replace('-', '/'), 'report_num': report_num})
 
     return {
         'Aflatoxina B1': map_values['aflatoxina b1'],
