@@ -84503,6 +84503,9 @@ function renderTrazTabContent() {
 
   } else if (currentTrazTab === 4) {
     const t4 = lotData.rc_tr_04 || {};
+    const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
+    const loteTipoRaw = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
+    const loteTipo = (typeof loteTipoRaw === 'string' && loteTipoRaw.trim().length > 0) ? loteTipoRaw : '200 MED - 600 MID';
     let totalCustodia = t4.custodia_cliente_cajas || 0;
     let desg = t4.desglose_calidades || {};
     let med = desg.medium || 0;
