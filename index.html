@@ -84590,12 +84590,10 @@ function renderTrazTabContent() {
             _ El Almacen 02: No cuenta con esta MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>${currentTrazLote}</strong></td></tr>
             
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE PRODUCTO EN PROCESO LOTE EN CUESTIÓN</td></tr>
-            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center; color:red;">_ No se cuenta con producto de este Lote IA - 001 en ninguna de las etapa de proceso</td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center; color:red;">_ No se cuenta con producto de este Lote ${currentTrazLote} en ninguna de las etapa de proceso</td></tr>
             
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE PRODUCTO TERMINADO EN ALMACENES DEL LOTE EN CUESTIÓN</td></tr>
-            <tr><td style="border:1px solid #000; padding:4px; text-align:right; width:30%;">En almacenes Riberalta =</td><td style="border:1px solid #000; padding:4px; text-align:left;">${t4.almacen_riberalta_cajas || 0}</td></tr>
-            <tr><td style="border:1px solid #000; padding:4px; text-align:right;">En almacenes La Paz =</td><td style="border:1px solid #000; padding:4px; text-align:left;">${t4.almacen_lapaz_cajas || 0}</td></tr>
-            <tr><td style="border:1px solid #000; padding:4px; text-align:right;">En transito =</td><td style="border:1px solid #000; padding:4px; text-align:left;">${t4.en_transito_cajas || 0}</td></tr>
+            <tr><td style="border:1px solid #000; padding:4px; text-align:right; width:30%;">En almacenes Riberalta =</td><td style="border:1px solid #000; padding:4px; text-align:left;">${t4.almacen_riberalta_cajas || 0} Cajas</td></tr>
             ${row1}
             ${row2}
             
