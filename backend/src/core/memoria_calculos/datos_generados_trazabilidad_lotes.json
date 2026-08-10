@@ -569,20 +569,21 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1010,
+      "custodia_cliente_cajas": 951,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 353,
-        "midget": 656,
-        "broken_ab": 0,
-        "broken_n": 0,
-        "broken_e": 0
+        "medium": 216,
+        "midget": 635,
+        "chipped": 10,
+        "broken_ab": 18,
+        "broken_n": 64,
+        "broken_e": 8
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1010,
-        "cartones_usados": 1010,
+        "bolsas_usadas": 951,
+        "cartones_usados": 951,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
