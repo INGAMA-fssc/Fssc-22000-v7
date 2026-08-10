@@ -908,14 +908,35 @@ def parse_rc_cc_11(rows):
 def parse_rc_cc_06(rows):
     reembazadas = []
     labels = []
+    
+    # Para Trazabilidad 360
+    from collections import defaultdict
+    trazabilidad_por_fecha = defaultdict(lambda: 0.0)
+
     for row in rows[1:]:
         if len(row) < 13:
             continue
+            
+        # Lógica original (Tendencias)
         value = to_float(row[11])
         if value is not None:
             reembazadas.append(value)
             label = ' '.join(part for part in [str(row[2] or '').strip(), str(row[4] or '').strip()] if part)
             labels.append(label or f'M{len(reembazadas)}')
+            
+        # Lógica Trazabilidad 360 (Verificadas + Reembazadas) agrupadas por fecha
+        raw_fecha = str(row[2]).strip()
+        m = DATE_PATTERN.search(raw_fecha)
+        if m:
+            day, month, year = m.groups()
+            year = int(year)
+            if year < 100: year += 2000
+            fecha_norm = f"{int(day):02d}/{int(month):02d}/{year}"
+            
+            reemb = to_float(row[11]) or 0.0
+            verif = to_float(row[12]) or 0.0
+            trazabilidad_por_fecha[fecha_norm] += (reemb + verif)
+
     promedio = mean(reembazadas)
     if promedio is None:
         status = 'NO REGISTRA'
@@ -923,9 +944,18 @@ def parse_rc_cc_06(rows):
         status = 'CONTROLADO'
     else:
         status = 'OBSERVAR'
+        
+    trazabilidad_360 = []
+    for fecha_norm, total in trazabilidad_por_fecha.items():
+        trazabilidad_360.append({
+            'fecha': fecha_norm,
+            'total_cajas': total
+        })
+
     return {
         'Cajas Reembazadas (Promedio)': make_series_payload(reembazadas, labels, 'mean'),
         'Estado Reemplazo': status,
+        'trazabilidad_360': trazabilidad_360
     }
 
 
