@@ -83037,7 +83037,8 @@ function renderTrazTabContent() {
   const panel = document.getElementById('trazContentPanel');
   if (!panel) return;
 
-  const lotData = (window.TRAZABILIDAD_DATA_BY_LOTE && window.TRAZABILIDAD_DATA_BY_LOTE[currentTrazLote]) || window.TRAZABILIDAD_DATA || {};
+  const lotDataRaw = window.DATOS_GENERADOS_TRAZABILIDAD_LOTES || window.TRAZABILIDAD_DATA || {};
+  const lotData = lotDataRaw[currentTrazLote] || {};
   const CANONICAL_LOT_ORDER = ["RG 01-CV", "RG 02-CV", "BSI 01-26", "DA 01-CV", "AA 01-26", "AA 02-26", "RG 03-CV", "RG 04-CV", "FV 01-CV", "DA 02-CV", "RE 01-CV", "BSI 02-26", "BSI 03-26", "BSI 04-26", "BSI 05-26", "RG 05-CV", "DA 03-CV", "DA 04-CV", "DA 05-CV", "AA 03-26", "FV 02-CV", "DA 06-CV"];
   const lotIndex = CANONICAL_LOT_ORDER.indexOf(currentTrazLote);
   const nroTestIndex = lotIndex >= 0 ? lotIndex + 1 : 1;
