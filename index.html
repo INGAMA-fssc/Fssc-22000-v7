@@ -4694,7 +4694,7 @@ html[data-theme="light"] .login-error {
         <button class="tab-btn" id="btnTrazTab2" onclick="setTrazTab(2)">🏭 RC.TR.02 - Producción</button>
         <button class="tab-btn" id="btnTrazTab3" onclick="setTrazTab(3)">🔬 RC.TR.03 - Calidad</button>
         <button class="tab-btn" id="btnTrazTab4" onclick="setTrazTab(4)">📦 RC.TR.04 - Almacenes</button>
-        <button class="tab-btn" id="btnTrazTab5" onclick="setTrazTab(5)">🚢 RC.TR.05 - Despacho</button>
+        <button class="tab-btn" id="btnTrazTab5" onclick="setTrazTab(5)">🚢 RC.TR.05 - Comercialización</button>
       </div>
         </div>
       </div>
@@ -4751,7 +4751,7 @@ html[data-theme="light"] .login-error {
         <button class="tab-btn" id="btnTrazTab2" onclick="setTrazTab(2)">🏭 RC.TR.02 - Producción</button>
         <button class="tab-btn" id="btnTrazTab3" onclick="setTrazTab(3)">🔬 RC.TR.03 - Calidad</button>
         <button class="tab-btn" id="btnTrazTab4" onclick="setTrazTab(4)">📦 RC.TR.04 - Almacenes</button>
-        <button class="tab-btn" id="btnTrazTab5" onclick="setTrazTab(5)">🚢 RC.TR.05 - Despacho</button>
+        <button class="tab-btn" id="btnTrazTab5" onclick="setTrazTab(5)">🚢 RC.TR.05 - Comercialización</button>
       </div>
 
       <!-- PANEL CONTENIDO RC.TR -->
@@ -84658,12 +84658,13 @@ function renderTrazTabContent() {
           <table style="border-collapse:collapse; width:100%; border:2px solid #000; margin-bottom:5px;">
             <tr>
               <td style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
-                  <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#475569;">BENEFICIADORA</div>
-                  <div style="display:flex; justify-content:center; align-items:center; gap:8px;">
-                      <div style="width:30px; height:30px; border-radius:50%; background:#1e3a8a; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:18px;">G</div>
-                      <div style="font-size:13px; font-weight:bold; color:#1e3a8a; font-family:sans-serif;">INGAMA</div>
-                  </div>
-              </td>
+                      <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#475569;">BENEFICIADORA</div>
+                      <div style="position:relative; display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px;">
+                          <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span>
+                          <span style="position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:32px; color:#dc2626; z-index:2;">I</span>
+                      </div>
+                      <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#475569;">INGAMA</div>
+                  </td>
               <td style="width:50%; border:1px solid #000; text-align:center; padding:4px;">
                   <div style="font-size:12px; font-weight:bold; margin-bottom:4px;">REGISTRO</div>
                   <div style="font-size:14px; font-weight:bold;">TEST DE TRAZABILIDAD - COMERCIALIZACIÓN</div>
@@ -84699,7 +84700,7 @@ function renderTrazTabContent() {
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Proveedor:</td>
                   <td style="border:1px solid #000; padding:4px; color:#2563eb; width:10%;">${currentTrazLote}</td>
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Trazabilidad:</td>
-                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:15%;">${loteTraz}</td>
+                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:15%; white-space:nowrap;">${loteTraz}</td>
               </tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROLES REALIZADOS EN EL DESPACHO DE PRODUCTO TERMINADO</td></tr>
