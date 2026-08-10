@@ -978,6 +978,10 @@ def parse_rc_cc_07(rows):
     hist_ok = []
     labels_ok = []
     
+    # Para Trazabilidad 360
+    seen_dates_360 = set()
+    trazabilidad_360 = []
+    
     for row in rows[1:]:
         if len(row) < 6 or not row[0].strip().isdigit():
             continue
@@ -985,6 +989,17 @@ def parse_rc_cc_07(rows):
         
         fecha = str(row[1] or '').strip()
         if not fecha: fecha = f"M{samples}"
+        
+        # Lógica Trazabilidad 360
+        m = DATE_PATTERN.search(fecha)
+        if m:
+            day, month, year = m.groups()
+            year = int(year)
+            if year < 100: year += 2000
+            fecha_norm = f"{int(day):02d}/{int(month):02d}/{year}"
+            if fecha_norm not in seen_dates_360:
+                seen_dates_360.add(fecha_norm)
+                trazabilidad_360.append({'fecha': fecha_norm})
         
         fe_fail = _is_fail_cell(row[3])
         no_fe_fail = _is_fail_cell(row[4])
@@ -1024,6 +1039,7 @@ def parse_rc_cc_07(rows):
         'Acero Inox 4mm': 'ATRAPA ok' if inox_ok else 'REVISAR',
         'Pasajes Verificados': make_series_payload(hist_ok, labels_ok, 'sum'),
         'Ultima Fecha Registro': latest['display'] if latest else 'SIN FECHA',
+        'trazabilidad_360': trazabilidad_360,
     }
     if primera_total > 0:
         result['Cajas Almendra 1ra'] = round_half_up(primera_total, 0)
