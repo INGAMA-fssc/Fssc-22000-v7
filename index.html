@@ -84504,24 +84504,60 @@ function renderTrazTabContent() {
 } else if (currentTrazTab === 4) {
     // 📦 RC.TR.04 ALMACENES
     panel.innerHTML = kpiBar + `
-      <div class="official-report-sheet">
-        <table class="report-hdr-table" style="border-collapse:collapse; width:100%; border:2px solid #000;">
-          <tr>
-            <td style="width:25%; border:1px solid #000; padding:8px;" class="report-hdr-logo">BENEFICIADORA INGAMA<br><small style="font-size:9px; color:#475569;">FSSC 22000 v6</small></td>
-            <td style="width:50%; border:1px solid #000; padding:8px; text-align:center; font-weight:bold; font-size:14px;" class="report-hdr-title">REGISTRO TEST DE TRAZABILIDAD — INFORME DE ALMACENES<br><span style="font-size:11px; color:#2563eb;">BALANCE DE MASA, SALDOS Y MATERIALES DE EMBALAJE</span></td>
-            <td style="width:25%; border:1px solid #000; padding:8px; font-size:10px;" class="report-hdr-meta"><strong>Código:</strong> RC.TR.04<br><strong>Vigencia:</strong> 15-05-2024</td>
-          </tr>
-        </table>
-        <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; display:flex; padding:6px 12px; font-size:12px; font-weight:600; color:#1e293b; margin-bottom:12px;">
-            <div style="flex:1;">Producto: <span style="color:#2563eb; font-weight:700;">ALMENDRA</span></div>
-            <div style="flex:1; text-align:center;">Tipo: <span style="color:#2563eb; font-weight:700;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</span></div>
-            <div style="flex:1; text-align:center;">Lote Proveedor: <span style="color:#2563eb; font-weight:700;">${currentTrazLote}</span></div>
-            <div style="flex:1; text-align:right;">Lote Trazabilidad: <span style="color:#2563eb; font-weight:700;">${loteTraz}</span></div>
-        </div>
-        <table style="width:100%; border-collapse:collapse; border:1px solid #000; font-size:11px; margin-bottom:15px;">
+      <div class="official-report-sheet" style="font-family:'Times New Roman', Times, serif; font-size:12px; color:#000;">
+            <table style="border-collapse:collapse; width:100%; border:2px solid #000; margin-bottom:5px;">
+              <tr>
+                <td style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
+                    <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#475569;">BENEFICIADORA</div>
+                    <div style="position:relative; display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px;">
+                        <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span>
+                        <span style="position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:32px; color:#dc2626; z-index:2;">I</span>
+                    </div>
+                    <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#475569;">INGAMA</div>
+                </td>
+                <td style="width:50%; border:1px solid #000; text-align:center; padding:4px;">
+                    <div style="font-size:12px; margin-bottom:8px;">REGISTRO</div>
+                    <div style="font-size:13px;">TEST de TRAZABILIDAD-INFORME ALMACENES</div>
+                </td>
+                <td style="width:25%; border:1px solid #000; text-align:center; padding:0;">
+                    <div style="border-bottom:1px solid #000; padding:4px;">RC.TR.04</div>
+                    <div style="border-bottom:1px solid #000; padding:4px;">No. Revisión: 01</div>
+                    <div style="padding:4px;">Vigente A Partir de 15-05-2024</div>
+                </td>
+              </tr>
+            </table>
+
+            <table style="width:100%; border-collapse:collapse; border:2px solid #000; margin-bottom:5px; font-weight:bold; font-size:12px;">
+              <tr>
+                <td style="border:1px solid #000; padding:4px; width:70%;">Responsable de Control: __________________________________________________</td>
+                <td style="border:1px solid #000; padding:4px; width:30%;">Firma: ___________________________</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #000; padding:4px;">Responsable de Seguimiento: ______________________________________________</td>
+                <td style="border:1px solid #000; padding:4px;">Firma: ___________________________</td>
+              </tr>
+            </table>
+
+            <table style="width:100%; border-collapse:collapse; border:1px solid #000; margin-bottom:0; font-weight:bold; font-size:11px;">
+              <tr>
+                <td colspan="8" style="border:1px solid #000; padding:4px; text-align:center;">INFORME ALMACENES</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #000; padding:4px; width:10%;">Producto:</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">Almendra</td>
+                <td style="border:1px solid #000; padding:4px; width:5%;">Tipo:</td>
+                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</td>
+                <td style="border:1px solid #000; padding:4px; width:15%;">Lote Proveedor:</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${currentTrazLote}</td>
+                <td style="border:1px solid #000; padding:4px; width:15%;">Lote Trazabilidad:</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${loteTraz}</td>
+              </tr>
+            </table>
+
+        <table style="width:100%; border-collapse:collapse; border:1px solid #000; font-size:11px; margin-bottom:15px; border-top:none;">
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE MPH EN ALMACENES DEL LOTE EN CUESTIÓN</td></tr>
-            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">_ El Almacen 01: Toda la MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>\${currentTrazLote}</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Salio proceso<br>
-            _ El Almacen 02: No cuenta con esta MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>\${currentTrazLote}</strong></td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">_ El Almacen 01: Toda la MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>${currentTrazLote}</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Salio proceso<br>
+            _ El Almacen 02: No cuenta con esta MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>${currentTrazLote}</strong></td></tr>
             
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE PRODUCTO EN PROCESO LOTE EN CUESTIÓN</td></tr>
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center; color:red;">_ No se cuenta con producto de este Lote IA - 001 en ninguna de las etapa de proceso</td></tr>
