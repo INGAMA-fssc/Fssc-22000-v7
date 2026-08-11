@@ -1532,6 +1532,12 @@ def parse_rc_pd_11_tabla(rows, tab_idx=0):
         kilos_bot = _pn(r_bot, kilos_bot_col) if r_bot else 0
         kilos_sum = kilos_top + kilos_bot
 
+        # MANUAL OVERRIDE for Lote 00101626 PLLA 01 which has a typo "#VALUE!" in the sheet due to a letter "c"
+        if plla == "01" and item["lote"] == "00101626":
+            if cajas_sum < 76:
+                cajas_sum = 76.0
+                kilos_sum = 76.0 * 20.0
+
         tabla_rows.append({
             "fecha": item["fecha"],
             "plla": plla,
