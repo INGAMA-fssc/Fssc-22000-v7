@@ -53,22 +53,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1340,
+      "custodia_cliente_cajas": 991,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
         "medium": 300.0,
-        "midget": 559.0,
-        "tinny": 78.0,
-        "chipped": 117.0,
-        "broken_ab": 94.0,
-        "broken_n": 192.0,
-        "broken_e": 0
+        "midget": 500.0,
+        "tinny": 30.0,
+        "chipped": 50.0,
+        "broken_ab": 50.0,
+        "broken_n": 46.0,
+        "broken_e": 15.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1340,
-        "cartones_usados": 1340,
+        "bolsas_usadas": 991,
+        "cartones_usados": 991,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -141,22 +141,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 4323,
+      "custodia_cliente_cajas": 1006,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 1300.0,
-        "midget": 1959.0,
-        "tinny": 277.0,
-        "chipped": 181.0,
-        "broken_ab": 297.0,
-        "broken_n": 302.0,
-        "broken_e": 7.0
+        "medium": 300.0,
+        "midget": 500.0,
+        "tinny": 52.0,
+        "chipped": 61.0,
+        "broken_ab": 40.0,
+        "broken_n": 41.0,
+        "broken_e": 12.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 4323,
-        "cartones_usados": 4323,
+        "bolsas_usadas": 1006,
+        "cartones_usados": 1006,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -229,22 +229,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1338,
+      "custodia_cliente_cajas": 1027,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
         "medium": 300.0,
         "midget": 560.0,
-        "tinny": 48.0,
-        "chipped": 141.0,
-        "broken_ab": 120.0,
-        "broken_n": 155.0,
+        "tinny": 2.0,
+        "chipped": 75.0,
+        "broken_ab": 17.0,
+        "broken_n": 59.0,
         "broken_e": 14.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1338,
-        "cartones_usados": 1338,
+        "bolsas_usadas": 1027,
+        "cartones_usados": 1027,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -317,22 +317,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1479,
+      "custodia_cliente_cajas": 868,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 300.0,
-        "midget": 558.0,
-        "tinny": 214.0,
-        "chipped": 85.0,
-        "broken_ab": 86.0,
-        "broken_n": 230.0,
-        "broken_e": 6.0
+        "medium": 225.0,
+        "midget": 500.0,
+        "tinny": 55.0,
+        "chipped": 29.0,
+        "broken_ab": 11.0,
+        "broken_n": 33.0,
+        "broken_e": 15.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1479,
-        "cartones_usados": 1479,
+        "bolsas_usadas": 868,
+        "cartones_usados": 868,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -405,22 +405,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 3366,
+      "custodia_cliente_cajas": 939,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 1000.0,
-        "midget": 1459.0,
-        "tinny": 239.0,
-        "chipped": 60.0,
-        "broken_ab": 216.0,
-        "broken_n": 380.0,
+        "medium": 300.0,
+        "midget": 500.0,
+        "tinny": 3.0,
+        "chipped": 46.0,
+        "broken_ab": 38.0,
+        "broken_n": 40.0,
         "broken_e": 12.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 3366,
-        "cartones_usados": 3366,
+        "bolsas_usadas": 939,
+        "cartones_usados": 939,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -493,22 +493,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 3330,
+      "custodia_cliente_cajas": 943,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 1000.0,
-        "midget": 1459.0,
-        "tinny": 225.0,
-        "chipped": 120.0,
-        "broken_ab": 257.0,
-        "broken_n": 261.0,
-        "broken_e": 8.0
+        "medium": 300.0,
+        "midget": 500.0,
+        "tinny": 23.0,
+        "chipped": 58.0,
+        "broken_ab": 16.0,
+        "broken_n": 22.0,
+        "broken_e": 24.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 3330,
-        "cartones_usados": 3330,
+        "bolsas_usadas": 943,
+        "cartones_usados": 943,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -581,7 +581,7 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 951,
+      "custodia_cliente_cajas": 963,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
@@ -592,11 +592,11 @@
         "chipped": 19.0,
         "broken_ab": 18.0,
         "broken_n": 32.0,
-        "broken_e": 8.0
+        "broken_e": 20.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 951,
-        "cartones_usados": 951,
+        "bolsas_usadas": 963,
+        "cartones_usados": 963,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -755,22 +755,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 3339,
+      "custodia_cliente_cajas": 915,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 1000.0,
-        "midget": 1459.0,
-        "tinny": 236.0,
-        "chipped": 114.0,
-        "broken_ab": 178.0,
-        "broken_n": 340.0,
-        "broken_e": 12.0
+        "medium": 300.0,
+        "midget": 501.0,
+        "tinny": 3.0,
+        "chipped": 13.0,
+        "broken_ab": 38.0,
+        "broken_n": 46.0,
+        "broken_e": 14.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 3339,
-        "cartones_usados": 3339,
+        "bolsas_usadas": 915,
+        "cartones_usados": 915,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -843,22 +843,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 633,
+      "custodia_cliente_cajas": 1048,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 75.0,
-        "midget": 58.0,
-        "tinny": 159.0,
-        "chipped": 56.0,
-        "broken_ab": 75.0,
-        "broken_n": 197.0,
-        "broken_e": 13.0
+        "medium": 475.0,
+        "midget": 400.0,
+        "tinny": 30.0,
+        "chipped": 38.0,
+        "broken_ab": 30.0,
+        "broken_n": 57.0,
+        "broken_e": 18.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 633,
-        "cartones_usados": 633,
+        "bolsas_usadas": 1048,
+        "cartones_usados": 1048,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -931,22 +931,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 2164,
+      "custodia_cliente_cajas": 891,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 600.0,
-        "midget": 1059.0,
-        "tinny": 48.0,
-        "chipped": 167.0,
-        "broken_ab": 144.0,
-        "broken_n": 146.0,
-        "broken_e": 0
+        "medium": 300.0,
+        "midget": 500.0,
+        "tinny": 0,
+        "chipped": 26.0,
+        "broken_ab": 24.0,
+        "broken_n": 29.0,
+        "broken_e": 12.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 2164,
-        "cartones_usados": 2164,
+        "bolsas_usadas": 891,
+        "cartones_usados": 891,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1019,22 +1019,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1123,
+      "custodia_cliente_cajas": 930,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
         "medium": 300.0,
         "midget": 500.0,
-        "tinny": 46.0,
-        "chipped": 66.0,
-        "broken_ab": 103.0,
-        "broken_n": 96.0,
+        "tinny": 1.0,
+        "chipped": 21.0,
+        "broken_ab": 61.0,
+        "broken_n": 35.0,
         "broken_e": 12.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1123,
-        "cartones_usados": 1123,
+        "bolsas_usadas": 930,
+        "cartones_usados": 930,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1107,22 +1107,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1341,
+      "custodia_cliente_cajas": 863,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
         "medium": 415.0,
-        "midget": 424.0,
-        "tinny": 85.0,
-        "chipped": 156.0,
-        "broken_ab": 105.0,
-        "broken_n": 154.0,
-        "broken_e": 2.0
+        "midget": 365.0,
+        "tinny": 7.0,
+        "chipped": 39.0,
+        "broken_ab": 11.0,
+        "broken_n": 12.0,
+        "broken_e": 14.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1341,
-        "cartones_usados": 1341,
+        "bolsas_usadas": 863,
+        "cartones_usados": 863,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1195,22 +1195,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1297,
+      "custodia_cliente_cajas": 906,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
         "medium": 300.0,
-        "midget": 558.0,
-        "tinny": 129.0,
-        "chipped": 18.0,
-        "broken_ab": 119.0,
-        "broken_n": 166.0,
-        "broken_e": 7.0
+        "midget": 500.0,
+        "tinny": 25.0,
+        "chipped": 26.0,
+        "broken_ab": 10.0,
+        "broken_n": 24.0,
+        "broken_e": 21.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1297,
-        "cartones_usados": 1297,
+        "bolsas_usadas": 906,
+        "cartones_usados": 906,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1283,22 +1283,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 2419,
+      "custodia_cliente_cajas": 966,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 700.0,
-        "midget": 959.0,
-        "tinny": 202.0,
-        "chipped": 62.0,
-        "broken_ab": 241.0,
-        "broken_n": 244.0,
-        "broken_e": 11.0
+        "medium": 400.0,
+        "midget": 400.0,
+        "tinny": 13.0,
+        "chipped": 52.0,
+        "broken_ab": 50.0,
+        "broken_n": 39.0,
+        "broken_e": 12.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 2419,
-        "cartones_usados": 2419,
+        "bolsas_usadas": 966,
+        "cartones_usados": 966,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1371,22 +1371,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 2436,
+      "custodia_cliente_cajas": 969,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 700.0,
-        "midget": 958.0,
-        "tinny": 233.0,
-        "chipped": 101.0,
-        "broken_ab": 140.0,
-        "broken_n": 294.0,
-        "broken_e": 10.0
+        "medium": 400.0,
+        "midget": 400.0,
+        "tinny": 19.0,
+        "chipped": 16.0,
+        "broken_ab": 54.0,
+        "broken_n": 64.0,
+        "broken_e": 16.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 2436,
-        "cartones_usados": 2436,
+        "bolsas_usadas": 969,
+        "cartones_usados": 969,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1459,22 +1459,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 5307,
+      "custodia_cliente_cajas": 996,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 1944.0,
-        "midget": 2159.0,
-        "tinny": 284.0,
-        "chipped": 236.0,
-        "broken_ab": 334.0,
-        "broken_n": 341.0,
-        "broken_e": 9.0
+        "medium": 644.0,
+        "midget": 200.0,
+        "tinny": 7.0,
+        "chipped": 55.0,
+        "broken_ab": 37.0,
+        "broken_n": 39.0,
+        "broken_e": 14.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 5307,
-        "cartones_usados": 5307,
+        "bolsas_usadas": 996,
+        "cartones_usados": 996,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1547,22 +1547,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1356,
+      "custodia_cliente_cajas": 904,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
         "medium": 300.0,
-        "midget": 559.0,
-        "tinny": 104.0,
-        "chipped": 92.0,
-        "broken_ab": 109.0,
-        "broken_n": 180.0,
-        "broken_e": 12.0
+        "midget": 500.0,
+        "tinny": 21.0,
+        "chipped": 35.0,
+        "broken_ab": 4.0,
+        "broken_n": 22.0,
+        "broken_e": 22.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1356,
-        "cartones_usados": 1356,
+        "bolsas_usadas": 904,
+        "cartones_usados": 904,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1635,22 +1635,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 3183,
+      "custodia_cliente_cajas": 960,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 1203.0,
-        "midget": 659.0,
-        "tinny": 117.0,
-        "chipped": 326.0,
-        "broken_ab": 421.0,
-        "broken_n": 446.0,
-        "broken_e": 11.0
+        "medium": 400.0,
+        "midget": 400.0,
+        "tinny": 0,
+        "chipped": 15.0,
+        "broken_ab": 58.0,
+        "broken_n": 74.0,
+        "broken_e": 13.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 3183,
-        "cartones_usados": 3183,
+        "bolsas_usadas": 960,
+        "cartones_usados": 960,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1723,22 +1723,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 1005,
+      "custodia_cliente_cajas": 866,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 300.0,
-        "midget": 500.0,
-        "tinny": 45.0,
-        "chipped": 45.0,
-        "broken_ab": 42.0,
-        "broken_n": 61.0,
-        "broken_e": 12.0
+        "medium": 284.0,
+        "midget": 465.0,
+        "tinny": 22.0,
+        "chipped": 26.0,
+        "broken_ab": 24.0,
+        "broken_n": 29.0,
+        "broken_e": 16.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 1005,
-        "cartones_usados": 1005,
+        "bolsas_usadas": 866,
+        "cartones_usados": 866,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
@@ -1811,22 +1811,22 @@
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 3086,
+      "custodia_cliente_cajas": 1143,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 1403.0,
-        "midget": 459.0,
-        "tinny": 167.0,
-        "chipped": 311.0,
-        "broken_ab": 363.0,
-        "broken_n": 372.0,
-        "broken_e": 11.0
+        "medium": 759.0,
+        "midget": 200.0,
+        "tinny": 33.0,
+        "chipped": 75.0,
+        "broken_ab": 29.0,
+        "broken_n": 31.0,
+        "broken_e": 16.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 3086,
-        "cartones_usados": 3086,
+        "bolsas_usadas": 1143,
+        "cartones_usados": 1143,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },
