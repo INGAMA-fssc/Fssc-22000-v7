@@ -1401,7 +1401,7 @@ def parse_rc_pd_09_tabla(rows):
             # For Production report
             flat_rows.append({
                 "plla": b["plla_impar"],
-                "fecha": b["fecha_impar"] or "—",
+                "fecha": b["f_salida_impar"] or "—",
                 "kg_salida": _fmt_num(b["kg_impar"]),
                 "_kg_raw": b["kg_impar"],
                 "_plla_num": int(b["plla_impar"]) if b["plla_impar"].isdigit() else 999
@@ -1416,16 +1416,16 @@ def parse_rc_pd_09_tabla(rows):
             h_ing.append(f"{b['hum_ingreso_impar']}%" if b['hum_ingreso_impar'] is not None else "—")
             h_sal.append(f"{b['hum_salida_impar']}%" if b['hum_salida_impar'] is not None else "—")
             
-            dt = parse_date(b["fecha_impar"])
+            dt = parse_date(b["f_salida_impar"])
             if dt and dt.timestamp() > latest_ts:
                 latest_ts = dt.timestamp()
-                latest = b["fecha_impar"]
+                latest = b["f_salida_impar"]
 
         if b["plla_par"] and b["kg_par"] is not None:
             # For Production report
             flat_rows.append({
                 "plla": b["plla_par"],
-                "fecha": b["fecha_par"] or "—",
+                "fecha": b["f_salida_par"] or "—",
                 "kg_salida": _fmt_num(b["kg_par"]),
                 "_kg_raw": b["kg_par"],
                 "_plla_num": int(b["plla_par"]) if b["plla_par"].isdigit() else 999
