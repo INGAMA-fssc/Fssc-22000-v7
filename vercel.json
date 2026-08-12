@@ -5,5 +5,15 @@
       "source": "/api/(.*)",
       "destination": "https://ingama-backend.onrender.com/api/$1"
     }
+  ],
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "api/sync.js",
+      "use": "@vercel/node"
+    }
   ]
 }
