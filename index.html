@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html lang="es">
 
@@ -80976,11 +80976,13 @@ function triggerSyncAll() {
       targetContext = currentRCCC;
     } else if (currentView === 'trazabilidad' && typeof currentTrazTab !== 'undefined') {
       targetContext = 'trazabilidad_' + currentTrazTab;
+    } else if (currentView === 'produccion') {
+      targetContext = 'RC.PD.01'; // or whatever default for produccion
     }
   }
 
   if (el) {
-    el.textContent = '🔄 Sincronizando ' + targetContext + '...';
+    el.textContent = '↻ Sincronizando ' + targetContext + '...';
     el.style.color = 'var(--sb-cyan)';
   }
   
@@ -80998,7 +81000,7 @@ function triggerSyncAll() {
       if (res.ok) {
         console.log("✅ Sincronizacion de " + targetContext + " iniciada en GitHub Actions");
         setTimeout(async function() {
-          if (el) { el.textContent = '✅ Última act. justo ahora'; el.style.color = 'var(--success)'; }
+          if (el) { el.textContent = '✅ Ultima act. justo ahora'; el.style.color = 'var(--success)'; }
           if (typeof reloadAllData === 'function') await reloadAllData(true);
         }, 40000);
       }
@@ -81008,152 +81010,6 @@ function triggerSyncAll() {
       if (el) { el.textContent = '❌ Error de red'; el.style.color = 'var(--fail)'; }
     });
 }
-
-  
-
-  fetch(syncUrl, { 
-
-    method: 'POST',
-
-    headers: {
-
-      'X-Sync-Token': 'ingama2026'
-
-    }
-
-  })
-
-    .then(function(res) {
-
-      if (res.status === 401) {
-
-        if (el) {
-
-          el.textContent = '🔒 Token Inválido';
-
-          el.style.color = 'var(--fail)';
-
-        }
-
-        alert("🔒 Error de Ciberseguridad: Token de sincronización inválido o no autorizado.");
-
-        return null;
-
-      }
-
-      if (res.ok) {
-
-        console.log("✅ Sincronización iniciada en segundo plano");
-
-        setTimeout(async function() {
-
-          try {
-
-            var [resCalidad, resProd] = await Promise.all([
-
-              fetch(apiBase + '/api/data/calidad').catch(() => null),
-
-              fetch(apiBase + '/api/data/produccion').catch(() => null)
-
-            ]);
-
-            
-
-            if (resCalidad && resCalidad.ok) {
-
-              var calData = await resCalidad.json();
-
-              if (!calData.error && calData.aggregates) {
-
-                 window.AGGREGATES_BY_TAB_GENERATED = calData.aggregates;
-
-                 if (calData.meta) window.DASHBOARD_META_GENERATED = calData.meta;
-
-                 console.log("🔄 Datos de Calidad actualizados");
-
-              }
-
-            }
-
-            if (resProd && resProd.ok) {
-
-              var prodData = await resProd.json();
-
-              if (!prodData.error) {
-
-                 window.PRODUCCION_AGGREGATES_GENERATED = prodData;
-
-                 console.log("🔄 Datos de Producción actualizados");
-
-              }
-
-            }
-
-            if (typeof updateLotsList === 'function') updateLotsList();
-
-            if (typeof renderSBLotes === 'function') renderSBLotes();
-
-            if (el) {
-
-              el.textContent = '✅ Sincronizado';
-
-              el.style.color = 'var(--ok)';
-
-              setTimeout(() => {
-
-                const now = new Date();
-
-                const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-
-                el.textContent = 'Actualizado: ' + timeStr;
-
-                el.style.color = '';
-
-              }, 3000);
-
-            }
-
-            if (typeof setTab === 'function') setTab(selectedTab);
-
-          } catch(e) {
-
-            console.error("Error al recargar tras sync", e);
-
-          }
-
-        }, 5000);
-
-      } else {
-
-        if (el) {
-
-          el.textContent = '⚠️ Error Sync';
-
-          el.style.color = 'var(--fail)';
-
-        }
-
-      }
-
-    })
-
-    .catch(function(err) {
-
-      console.error(err);
-
-      if (el) {
-
-        el.textContent = '❌ Sin Conexión';
-
-        el.style.color = 'var(--fail)';
-
-      }
-
-    });
-
-}
-
-
 
 function getTabAggregates(tabName) {
 
