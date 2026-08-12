@@ -84486,8 +84486,8 @@ function renderTrazTabContent() {
                     if (window.LOT_MAP && window.LOT_MAP[qTargetKey]) {
                         qTargetKey = window.LOT_MAP[qTargetKey];
                     }
-                    if (window.CALIDAD_DATA_RAW && window.CALIDAD_DATA_RAW[qTargetKey] && window.CALIDAD_DATA_RAW[qTargetKey]['RC.CC.06']) {
-                        const rc06 = window.CALIDAD_DATA_RAW[qTargetKey]['RC.CC.06'].controles;
+                    if (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey] && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey]['RC.CC.06']) {
+                        const rc06 = window.AGGREGATES_BY_TAB_GENERATED[qTargetKey]['RC.CC.06'].controles;
                         if (rc06 && rc06['Cajas Reembazadas (Promedio)'] && rc06['Cajas Reembazadas (Promedio)'].hist) {
                             totalReembazadas = rc06['Cajas Reembazadas (Promedio)'].hist.reduce((a,b)=>a+b, 0);
                         }
