@@ -6,7 +6,6 @@
       "destination": "https://ingama-backend.onrender.com/api/$1"
     }
   ],
-  "framework": null,
   "buildCommand": "echo \"Building static site...\"",
   "devCommand": "echo \"No dev command\""
 }
