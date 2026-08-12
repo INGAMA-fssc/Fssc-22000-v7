@@ -1,0 +1,64 @@
+name: Sync Data Selectively
+
+on:
+  repository_dispatch:
+    types: [sync_data]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run Extraction Script
+        env:
+          TARGET: ${{ github.event.client_payload.target }}
+        run: |
+          echo "Sync target is: $TARGET"
+          
+          if [[ "$TARGET" == RC.CC.* ]]; then
+            echo "Running quality extractor for $TARGET"
+            python backend/src/integrations/extractor_registros_calidad_rc_cc.py build-dashboard --only "$TARGET"
+          elif [[ "$TARGET" == RC.PD.* ]]; then
+            echo "Running production extractor for $TARGET"
+            python backend/src/integrations/extractor_registros_produccion_rc_pd.py --only "$TARGET"
+          elif [[ "$TARGET" == trazabilidad_* ]]; then
+            INFORME_NUM="${TARGET#trazabilidad_}"
+            echo "Running traceability extractor for informe $INFORME_NUM"
+            python backend/src/integrations/extractor_trazabilidad_lotes_rc_tr.py --informe "$INFORME_NUM"
+          else
+            echo "Unknown or all target: $TARGET, running all scripts..."
+            python backend/src/integrations/extractor_registros_calidad_rc_cc.py build-dashboard
+            python backend/src/integrations/extractor_registros_produccion_rc_pd.py
+            python backend/src/integrations/extractor_trazabilidad_lotes_rc_tr.py
+          fi
+
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add backend/src/core/memoria_calculos/
+          git add Produccion/
+          git status
+          # Only commit if there are changes
+          if ! git diff-index --quiet HEAD; then
+            git commit -m "Auto-sync data for ${TARGET}"
+            git push
+          else
+            echo "No changes to commit"
+          fi

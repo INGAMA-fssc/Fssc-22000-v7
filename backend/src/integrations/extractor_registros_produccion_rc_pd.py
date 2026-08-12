@@ -1988,9 +1988,30 @@ def write_lote_info(payload):
 
 
 if __name__ == "__main__":
-    data = build_all()
-    write_files(data)
-    lote_data = build_lote_info_pd02()
-    write_lote_info(lote_data)
-    ok_count = sum(1 for item in data.values() if item.get("status") == "ok")
-    print(json.dumps({"registros": len(data), "ok": ok_count, "lotes_info": len(lote_data)}, ensure_ascii=False))
+    only_code = None
+    if len(sys.argv) >= 3 and sys.argv[1] == '--only':
+        only_code = sys.argv[2]
+        
+    if only_code and only_code in PRODUCTION_SHEETS:
+        out_dir = Path(__file__).parent.parent / "core" / "memoria_calculos"
+        agg_file = out_dir / "datos_generados_produccion_rc_pd.json"
+        if agg_file.exists():
+            data = json.loads(agg_file.read_text(encoding="utf-8"))
+        else:
+            data = {}
+        
+        data[only_code] = summarize_record(only_code, PRODUCTION_SHEETS[only_code])
+        write_files(data)
+        
+        if only_code == "RC.PD.02":
+            lote_data = build_lote_info_pd02()
+            write_lote_info(lote_data)
+            
+        print(json.dumps({"updated_code": only_code, "status": "ok"}, ensure_ascii=False))
+    else:
+        data = build_all()
+        write_files(data)
+        lote_data = build_lote_info_pd02()
+        write_lote_info(lote_data)
+        ok_count = sum(1 for item in data.values() if item.get("status") == "ok")
+        print(json.dumps({"registros": len(data), "ok": ok_count, "lotes_info": len(lote_data)}, ensure_ascii=False))

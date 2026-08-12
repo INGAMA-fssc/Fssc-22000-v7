@@ -150,28 +150,48 @@ def parse_rc_tr_05(rows):
 
 def main():
     print("\n=======================================================")
-    print("  scrape_trazabilidad.py — Extracción de Trazabilidad 360°")
+    print("  scrape_trazabilidad.py - Extracción de Trazabilidad 360°")
     print("=======================================================\n")
 
-    rows_tr1 = fetch_gviz_rows("RC.TR.01")
-    rows_tr2 = fetch_gviz_rows("RC.TR.02 PRODUCCION")
-    rows_tr3 = fetch_gviz_rows("RC.TR.03 CALIDAD")
-    rows_tr4 = fetch_gviz_rows("RC.TR.04 ALMACENES")
-    rows_tr5 = fetch_gviz_rows("RC.TR.05 COMERCIALIZACIÓN")
-
-    trazabilidad_data = {
-        "lote_activo": "CONV. 01",
-        "lote_proveedor": "RG 01-CV",
-        "fecha_actualizacion": datetime.now().strftime("%d/%m/%Y %H:%M"),
-        "rc_tr_01": parse_rc_tr_01(rows_tr1),
-        "rc_tr_02": parse_rc_tr_02(rows_tr2),
-        "rc_tr_03": parse_rc_tr_03(rows_tr3),
-        "rc_tr_04": parse_rc_tr_04(rows_tr4),
-        "rc_tr_05": parse_rc_tr_05(rows_tr5)
-    }
+    only_informe = None
+    if len(sys.argv) >= 3 and sys.argv[1] == '--informe':
+        only_informe = sys.argv[2]
 
     out_json = ROOT_DIR / "Produccion" / "trazabilidad_lote_generated.json"
     out_js   = ROOT_DIR / "Produccion" / "trazabilidad_lote_generated.js"
+
+    # Load existing data if only_informe is specified
+    if only_informe and out_json.exists():
+        with open(out_json, "r", encoding="utf-8") as f:
+            trazabilidad_data = json.load(f)
+    else:
+        trazabilidad_data = {
+            "lote_activo": "CONV. 01",
+            "lote_proveedor": "RG 01-CV",
+            "fecha_actualizacion": datetime.now().strftime("%d/%m/%Y %H:%M"),
+        }
+
+    trazabilidad_data["fecha_actualizacion"] = datetime.now().strftime("%d/%m/%Y %H:%M")
+
+    if not only_informe or only_informe == "1":
+        rows_tr1 = fetch_gviz_rows("RC.TR.01")
+        trazabilidad_data["rc_tr_01"] = parse_rc_tr_01(rows_tr1)
+        
+    if not only_informe or only_informe == "2":
+        rows_tr2 = fetch_gviz_rows("RC.TR.02 PRODUCCION")
+        trazabilidad_data["rc_tr_02"] = parse_rc_tr_02(rows_tr2)
+        
+    if not only_informe or only_informe == "3":
+        rows_tr3 = fetch_gviz_rows("RC.TR.03 CALIDAD")
+        trazabilidad_data["rc_tr_03"] = parse_rc_tr_03(rows_tr3)
+        
+    if not only_informe or only_informe == "4":
+        rows_tr4 = fetch_gviz_rows("RC.TR.04 ALMACENES")
+        trazabilidad_data["rc_tr_04"] = parse_rc_tr_04(rows_tr4)
+        
+    if not only_informe or only_informe == "5":
+        rows_tr5 = fetch_gviz_rows("RC.TR.05 COMERCIALIZACIÓN")
+        trazabilidad_data["rc_tr_05"] = parse_rc_tr_05(rows_tr5)
 
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(trazabilidad_data, f, ensure_ascii=False, indent=2)

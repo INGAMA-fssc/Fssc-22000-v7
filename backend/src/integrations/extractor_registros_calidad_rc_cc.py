@@ -1840,8 +1840,36 @@ def write_files(data):
     }
 
 
-def build_dashboard_files():
-    data = build_all()
+def build_dashboard_files(only_code=None):
+    if only_code:
+        # Load existing data
+        out_dir = Path(__file__).parent.parent / "core" / "memoria_calculos"
+        agg_file = out_dir / 'datos_generados_calidad_rc_cc.json'
+        meta_file = out_dir / 'metadatos_planta_calidad.json'
+        
+        if agg_file.exists():
+            aggregate_payload = json.loads(agg_file.read_text(encoding='utf-8'))
+        else:
+            aggregate_payload = {}
+            
+        if meta_file.exists():
+            metadata_payload = json.loads(meta_file.read_text(encoding='utf-8'))
+        else:
+            metadata_payload = {'lotAudit': {}, 'latestRecords': {}}
+
+        populate_lot_mapping()
+        # Update ONLY the requested code
+        if only_code in SHEETS:
+            aggregate_payload[only_code] = summarize_code(only_code)
+        
+        data = {
+            'aggregates': aggregate_payload,
+            'meta': metadata_payload
+        }
+    else:
+        # Build everything
+        data = build_all()
+        
     return write_files(data)
 
 
@@ -1904,7 +1932,10 @@ if __name__ == '__main__':
         else:
             print(output)
     elif command == 'build-dashboard':
-        result = build_dashboard_files()
+        only_code = None
+        if len(sys.argv) >= 4 and sys.argv[2] == '--only':
+            only_code = sys.argv[3]
+        result = build_dashboard_files(only_code=only_code)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         raise SystemExit(f'unknown command: {command}')

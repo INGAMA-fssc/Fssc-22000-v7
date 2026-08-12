@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="es">
 
@@ -80967,18 +80967,47 @@ const apiBase = (window.location.protocol === 'file:' || window.location.hostnam
 
 
 function triggerSyncAll() {
-
-  const syncUrl = apiBase + '/api/sync/all';
-
+  const syncUrl = apiBase + '/api/sync';
   var el = document.getElementById('sbSyncDate');
+  
+  let targetContext = 'ALL';
+  if (typeof currentView !== 'undefined') {
+    if (currentView === 'tendencias' && typeof currentRCCC !== 'undefined') {
+      targetContext = currentRCCC;
+    } else if (currentView === 'trazabilidad' && typeof currentTrazTab !== 'undefined') {
+      targetContext = 'trazabilidad_' + currentTrazTab;
+    }
+  }
 
   if (el) {
-
-    el.textContent = '⏳ Sincronizando...';
-
+    el.textContent = '🔄 Sincronizando ' + targetContext + '...';
     el.style.color = 'var(--sb-cyan)';
-
   }
+  
+  fetch(syncUrl, { 
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ target: targetContext })
+  })
+    .then(function(res) {
+      if (res.status === 401 || res.status === 500) {
+        if (el) { el.textContent = '❌ Error'; el.style.color = 'var(--fail)'; }
+        res.json().then(data => alert("⚠️ Error: " + (data.message || "No se pudo sincronizar.")));
+        return null;
+      }
+      if (res.ok) {
+        console.log("✅ Sincronizacion de " + targetContext + " iniciada en GitHub Actions");
+        setTimeout(async function() {
+          if (el) { el.textContent = '✅ Última act. justo ahora'; el.style.color = 'var(--success)'; }
+          if (typeof reloadAllData === 'function') await reloadAllData(true);
+        }, 40000);
+      }
+    })
+    .catch(function(err) {
+      console.error(err);
+      if (el) { el.textContent = '❌ Error de red'; el.style.color = 'var(--fail)'; }
+    });
+}
 
   
 
