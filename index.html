@@ -80967,7 +80967,7 @@ const apiBase = (window.location.protocol === 'file:' || window.location.hostnam
 
 
 function triggerSyncAll() {
-  const syncUrl = apiBase + '/api/sync';
+  const syncUrl = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:3000/api/sync' : 'https://ingama.vercel.app/api/sync';
   var el = document.getElementById('sbSyncDate');
   
   let targetContext = 'ALL';
