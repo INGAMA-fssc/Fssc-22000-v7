@@ -84480,7 +84480,16 @@ function renderTrazTabContent() {
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">
                 ${(function(){
                     const base = (lotData && lotData.pt && lotData.pt.cajasProducidas) ? lotData.pt.cajasProducidas : 951;
-                    const repacked = (lotData && lotData.pt && lotData.pt.cajasReembazadas) ? lotData.pt.cajasReembazadas : 54;
+                    
+                    let totalReembazadas = 0;
+                    if (window.CALIDAD_DATA_RAW && window.CALIDAD_DATA_RAW[currentTrazLote] && window.CALIDAD_DATA_RAW[currentTrazLote]['RC.CC.06']) {
+                        const rc06 = window.CALIDAD_DATA_RAW[currentTrazLote]['RC.CC.06'].controles;
+                        if (rc06 && rc06['Cajas Reembazadas (Promedio)'] && rc06['Cajas Reembazadas (Promedio)'].hist) {
+                            totalReembazadas = rc06['Cajas Reembazadas (Promedio)'].hist.reduce((a,b)=>a+b, 0);
+                        }
+                    }
+                    
+                    const repacked = totalReembazadas;
                     const totalBags = base + repacked;
                     
                     let dynamicIA = 'IA-001';
