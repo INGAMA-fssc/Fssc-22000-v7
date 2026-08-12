@@ -3,7 +3,7 @@ services:
     name: ingama-backend
     env: python
     region: ohio
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: SYNC_TOKEN
