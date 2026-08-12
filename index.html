@@ -84479,15 +84479,15 @@ function renderTrazTabContent() {
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROL DE CANTIDADES DE LOS MATERIALES DE EMBALAJE UTILIZADOS EN EL LOTE EN CUESTIÓN</td></tr>
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">
                 ${(function(){
+                    const base = (lotData && lotData.pt && lotData.pt.cajasProducidas) ? lotData.pt.cajasProducidas : 951;
                     const repacked = (lotData && lotData.pt && lotData.pt.cajasReembazadas) ? lotData.pt.cajasReembazadas : 54;
-                    const base = (t4.materiales_embalaje && t4.materiales_embalaje.cartones_usados) ? t4.materiales_embalaje.cartones_usados : (totalCustodia || 951);
                     const totalBags = base + repacked;
                     
                     let dynamicIA = 'IA-001';
                     if (currentTrazLote && currentTrazLote.match(/RG (\d+)/)) {
                         dynamicIA = 'IA-' + currentTrazLote.match(/RG (\d+)/)[1].padStart(3, '0');
                     }
-                    return `_ Bolsas &nbsp;&nbsp;&nbsp;&nbsp; ${totalBags} utilizadas para envasar el lote <span style="color:red;">${dynamicIA}</span> de las cuales ${repacked} fueron reembasada (Pinchadas) total de bolsas ${totalBags} bolsas<br>
+                    return `_ Bolsas &nbsp;&nbsp;&nbsp;&nbsp; ${base} utilizadas para envasar el lote <span style="color:red;">${dynamicIA}</span> de las cuales ${repacked} fueron reembasada (Pinchadas) total de bolsas ${totalBags} bolsas<br>
                   _ Cartones &nbsp;&nbsp;&nbsp;&nbsp; ${base}<br>
                   _ Cinta encogmada &nbsp;&nbsp;&nbsp;&nbsp; 8`;
                 })()}
