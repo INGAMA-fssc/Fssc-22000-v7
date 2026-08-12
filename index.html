@@ -84479,7 +84479,7 @@ function renderTrazTabContent() {
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROL DE CANTIDADES DE LOS MATERIALES DE EMBALAJE UTILIZADOS EN EL LOTE EN CUESTIÓN</td></tr>
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">
                 ${(function(){
-                    const base = (lotData && lotData.pt && lotData.pt.cajasProducidas) ? lotData.pt.cajasProducidas : 951;
+                    const base = (t4 && t4.materiales_embalaje && t4.materiales_embalaje.bolsas_usadas) ? t4.materiales_embalaje.bolsas_usadas : ((lotData && lotData.pt && lotData.pt.cajasProducidas) ? lotData.pt.cajasProducidas : 951);
                     
                     let totalReembazadas = 0;
                     let qTargetKey = String(currentTrazLote || '').trim();
