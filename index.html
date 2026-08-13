@@ -84497,8 +84497,8 @@ function renderTrazTabContent() {
                     const totalBags = base + repacked;
                     
                     let dynamicIA = 'IA-001';
-                    if (window.ALL_LOTS_DATA && currentTrazLote) {
-                        const lotIndex = window.ALL_LOTS_DATA.findIndex(l => l.proveedorCorto === currentTrazLote || l.trazabilidad === currentTrazLote);
+                    if (window.TAB_REFERENCE && currentTrazLote) {
+                        const lotIndex = window.TAB_REFERENCE.indexOf(currentTrazLote);
                         if (lotIndex !== -1) {
                             dynamicIA = 'IA-' + String(lotIndex + 1).padStart(3, '0');
                         }
