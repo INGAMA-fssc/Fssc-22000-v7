@@ -84502,7 +84502,7 @@ function renderTrazTabContent() {
                     }
                     return `_ Bolsas &nbsp;&nbsp;&nbsp;&nbsp; ${base} utilizadas para envasar el lote <span style="color:red;">${dynamicIA}</span> de las cuales ${repacked} fueron reembasada (Pinchadas) total de bolsas ${totalBags} bolsas<br>
                   _ Cartones &nbsp;&nbsp;&nbsp;&nbsp; ${base}<br>
-                  _ Cinta encogmada &nbsp;&nbsp;&nbsp;&nbsp; 8`;
+                  _ Cinta encogmada &nbsp;&nbsp;&nbsp;&nbsp; ${Math.round(base / 120)}`;
                 })()}
             </td></tr>
 
