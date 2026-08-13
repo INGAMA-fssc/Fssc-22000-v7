@@ -84497,8 +84497,11 @@ function renderTrazTabContent() {
                     const totalBags = base + repacked;
                     
                     let dynamicIA = 'IA-001';
-                    if (currentTrazLote && currentTrazLote.match(/RG (\d+)/)) {
-                        dynamicIA = 'IA-' + currentTrazLote.match(/RG (\d+)/)[1].padStart(3, '0');
+                    if (currentTrazLote) {
+                        const match = currentTrazLote.match(/\d+/);
+                        if (match) {
+                            dynamicIA = 'IA-' + match[0].padStart(3, '0');
+                        }
                     }
                     return `_ Bolsas &nbsp;&nbsp;&nbsp;&nbsp; ${base} utilizadas para envasar el lote <span style="color:red;">${dynamicIA}</span> de las cuales ${repacked} fueron reembasada (Pinchadas) total de bolsas ${totalBags} bolsas<br>
                   _ Cartones &nbsp;&nbsp;&nbsp;&nbsp; ${base}<br>
