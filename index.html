@@ -84398,10 +84398,7 @@ function renderTrazTabContent() {
       }
       let has10 = false;
       if (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310] && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310]['RC.CC.10']) {
-          const rc10 = window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310]['RC.CC.10'].controles;
-          if (rc10 && rc10['Condic. Limpieza'] && rc10['Condic. Limpieza'].valor) {
-              has10 = true;
-          }
+          has10 = true;
       }
       let has13 = false;
       if (window.PRODUCCION_AGGREGATES_GENERATED && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'] && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'].byTab) {
@@ -84409,6 +84406,7 @@ function renderTrazTabContent() {
               has13 = true;
           }
       }
+      console.log(`[TR.04 Logic] Lote: ${qTargetKey1310}, has13: ${has13}, has10: ${has10}`);
 
       let labelTarget = "En custodia del cliente =";
       if (!has13 && !has10) labelTarget = "En almacenes Riberalta =";
@@ -84562,10 +84560,7 @@ function renderTrazTabContent() {
       }
       let has10_5 = false;
       if (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310_5] && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310_5]['RC.CC.10']) {
-          const rc10 = window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310_5]['RC.CC.10'].controles;
-          if (rc10 && rc10['Condic. Limpieza'] && rc10['Condic. Limpieza'].valor) {
-              has10_5 = true;
-          }
+          has10_5 = true;
       }
       let has13_5 = false;
       if (window.PRODUCCION_AGGREGATES_GENERATED && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'] && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'].byTab) {
