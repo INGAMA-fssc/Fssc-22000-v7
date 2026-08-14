@@ -4,10 +4,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Ombligo (Lona)": {
-          "valor": 1.3,
+          "valor": 1.34,
           "hist": [
             1.32,
-            1.29,
+            1.49,
             1.22,
             1.13,
             1.53
@@ -2814,7 +2814,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "Cajas Reembazadas (Promedio)": {
-          "valor": 0.53,
+          "valor": 1.03,
           "hist": [
             3.0,
             1.0,
@@ -2853,7 +2853,8 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             0.0,
             0.0,
             0.0,
-            0.0
+            0.0,
+            20.0
           ],
           "labels": [
             "17/1/2026 IA-001",
@@ -2893,11 +2894,48 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "30/1/2026 IA-012",
             "30/1/2026 IA-013",
             "30/1/2026 IA-014",
-            "30/1/2026 IA-015"
+            "30/1/2026 IA-015",
+            "M39"
           ]
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "17/01/2026",
+              "total_cajas": 79.0
+            },
+            {
+              "fecha": "21/01/2026",
+              "total_cajas": 125.0
+            },
+            {
+              "fecha": "22/01/2026",
+              "total_cajas": 163.0
+            },
+            {
+              "fecha": "23/01/2026",
+              "total_cajas": 104.0
+            },
+            {
+              "fecha": "24/01/2026",
+              "total_cajas": 100.0
+            },
+            {
+              "fecha": "27/01/2026",
+              "total_cajas": 136.0
+            },
+            {
+              "fecha": "29/01/2026",
+              "total_cajas": 118.0
+            },
+            {
+              "fecha": "30/01/2026",
+              "total_cajas": 146.0
+            }
+          ]
         }
       }
     },
@@ -2986,6 +3024,34 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "30-01-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "17/01/2026"
+            },
+            {
+              "fecha": "21/01/2026"
+            },
+            {
+              "fecha": "22/01/2026"
+            },
+            {
+              "fecha": "23/01/2026"
+            },
+            {
+              "fecha": "26/01/2026"
+            },
+            {
+              "fecha": "28/01/2026"
+            },
+            {
+              "fecha": "29/01/2026"
+            },
+            {
+              "fecha": "30/01/2026"
+            }
+          ]
         }
       }
     },
@@ -3082,6 +3148,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "labels": [
             "RG 01-CV"
           ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "04/02/2026",
+              "report_num": "083/26"
+            }
+          ]
         }
       }
     },
@@ -3102,6 +3176,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "10/02/2026"
+            }
+          ]
         }
       }
     },
@@ -7302,7 +7383,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "Cajas Reembazadas (Promedio)": {
-          "valor": 1.68,
+          "valor": 3.24,
           "hist": [
             1.0,
             4.0,
@@ -7331,7 +7412,8 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             2.0,
             1.0,
             2.0,
-            1.0
+            1.0,
+            47.0
           ],
           "labels": [
             "2/2/2026 IA-002",
@@ -7361,11 +7443,40 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "16/2/2026 IA-002",
             "16/2/2026 IA-012",
             "16/2/2026 IA-013",
-            "16/2/2026 IA-014"
+            "16/2/2026 IA-014",
+            "M29"
           ]
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "02/02/2026",
+              "total_cajas": 158.0
+            },
+            {
+              "fecha": "09/02/2026",
+              "total_cajas": 151.0
+            },
+            {
+              "fecha": "11/02/2026",
+              "total_cajas": 154.0
+            },
+            {
+              "fecha": "12/02/2026",
+              "total_cajas": 150.0
+            },
+            {
+              "fecha": "13/02/2026",
+              "total_cajas": 112.0
+            },
+            {
+              "fecha": "16/02/2026",
+              "total_cajas": 176.0
+            }
+          ]
         }
       }
     },
@@ -7444,6 +7555,28 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "16-02-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "02/02/2026"
+            },
+            {
+              "fecha": "09/02/2026"
+            },
+            {
+              "fecha": "11/02/2026"
+            },
+            {
+              "fecha": "12/02/2026"
+            },
+            {
+              "fecha": "13/02/2026"
+            },
+            {
+              "fecha": "16/02/2026"
+            }
+          ]
         }
       }
     },
@@ -7536,6 +7669,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "labels": [
             "RG 02-CV"
           ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "18/02/2026",
+              "report_num": "135/26"
+            }
+          ]
         }
       }
     },
@@ -7556,6 +7697,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": null
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "24/02/2026"
+            }
+          ]
         }
       }
     },
@@ -11414,6 +11562,38 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "20/02/2026",
+              "total_cajas": 138.0
+            },
+            {
+              "fecha": "21/02/2026",
+              "total_cajas": 122.0
+            },
+            {
+              "fecha": "23/02/2026",
+              "total_cajas": 114.0
+            },
+            {
+              "fecha": "25/02/2026",
+              "total_cajas": 191.0
+            },
+            {
+              "fecha": "26/02/2026",
+              "total_cajas": 102.0
+            },
+            {
+              "fecha": "27/02/2026",
+              "total_cajas": 134.0
+            },
+            {
+              "fecha": "28/02/2026",
+              "total_cajas": 161.0
+            }
+          ]
         }
       }
     },
@@ -11496,6 +11676,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "28-02-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "20/02/2026"
+            },
+            {
+              "fecha": "21/02/2026"
+            },
+            {
+              "fecha": "23/02/2026"
+            },
+            {
+              "fecha": "25/02/2026"
+            },
+            {
+              "fecha": "26/02/2026"
+            },
+            {
+              "fecha": "27/02/2026"
+            },
+            {
+              "fecha": "28/02/2026"
+            }
+          ]
         }
       }
     },
@@ -11578,6 +11783,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Total Bacterias": {
           "valor": null
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "09/03/2026",
+              "report_num": "184/26"
+            }
+          ]
         }
       }
     },
@@ -11598,6 +11811,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "13/03/2026"
+            }
+          ]
         }
       }
     },
@@ -16048,6 +16268,38 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "04/03/2026",
+              "total_cajas": 126.0
+            },
+            {
+              "fecha": "05/03/2026",
+              "total_cajas": 158.0
+            },
+            {
+              "fecha": "06/03/2026",
+              "total_cajas": 159.0
+            },
+            {
+              "fecha": "09/03/2026",
+              "total_cajas": 164.0
+            },
+            {
+              "fecha": "11/03/2026",
+              "total_cajas": 159.0
+            },
+            {
+              "fecha": "12/03/2026",
+              "total_cajas": 159.0
+            },
+            {
+              "fecha": "13/03/2026",
+              "total_cajas": 163.0
+            }
+          ]
         }
       }
     },
@@ -16132,6 +16384,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "13-03-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "04/03/2026"
+            },
+            {
+              "fecha": "05/03/2026"
+            },
+            {
+              "fecha": "06/03/2026"
+            },
+            {
+              "fecha": "09/03/2026"
+            },
+            {
+              "fecha": "11/03/2026"
+            },
+            {
+              "fecha": "12/03/2026"
+            },
+            {
+              "fecha": "13/03/2026"
+            }
+          ]
         }
       }
     },
@@ -16216,6 +16493,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Total Bacterias": {
           "valor": null
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "18/03/2026",
+              "report_num": "234/26"
+            }
+          ]
         }
       }
     },
@@ -16236,6 +16521,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "28/03/2026"
+            }
+          ]
         }
       }
     },
@@ -18107,6 +18399,34 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "14/03/2026",
+              "total_cajas": 135.0
+            },
+            {
+              "fecha": "16/03/2026",
+              "total_cajas": 152.0
+            },
+            {
+              "fecha": "17/03/2026",
+              "total_cajas": 145.0
+            },
+            {
+              "fecha": "18/03/2026",
+              "total_cajas": 136.0
+            },
+            {
+              "fecha": "19/03/2026",
+              "total_cajas": 184.0
+            },
+            {
+              "fecha": "20/03/2026",
+              "total_cajas": 179.0
+            }
+          ]
         }
       }
     },
@@ -18185,6 +18505,28 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "20-03-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "14/03/2026"
+            },
+            {
+              "fecha": "16/03/2026"
+            },
+            {
+              "fecha": "17/03/2026"
+            },
+            {
+              "fecha": "18/03/2026"
+            },
+            {
+              "fecha": "19/03/2026"
+            },
+            {
+              "fecha": "20/03/2026"
+            }
+          ]
         }
       }
     },
@@ -18265,6 +18607,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Total Bacterias": {
           "valor": null
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "23/03/2026",
+              "report_num": "266/26"
+            }
+          ]
         }
       }
     },
@@ -18285,6 +18635,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": null
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "06/04/2026"
+            }
+          ]
         }
       }
     },
@@ -20026,6 +20383,34 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "21/03/2026",
+              "total_cajas": 157.0
+            },
+            {
+              "fecha": "23/03/2026",
+              "total_cajas": 156.0
+            },
+            {
+              "fecha": "26/03/2026",
+              "total_cajas": 254.0
+            },
+            {
+              "fecha": "27/03/2026",
+              "total_cajas": 164.0
+            },
+            {
+              "fecha": "28/03/2026",
+              "total_cajas": 156.0
+            },
+            {
+              "fecha": "29/03/2026",
+              "total_cajas": 157.0
+            }
+          ]
         }
       }
     },
@@ -20106,6 +20491,28 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "30-03-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "21/03/2026"
+            },
+            {
+              "fecha": "25/03/2026"
+            },
+            {
+              "fecha": "26/03/2026"
+            },
+            {
+              "fecha": "27/03/2026"
+            },
+            {
+              "fecha": "28/03/2026"
+            },
+            {
+              "fecha": "30/03/2026"
+            }
+          ]
         }
       }
     },
@@ -20198,6 +20605,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "labels": [
             "AA 02-26"
           ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "08/04/2026",
+              "report_num": "315/26"
+            }
+          ]
         }
       }
     },
@@ -20218,6 +20633,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "13/04/2026"
+            }
+          ]
         }
       }
     },
@@ -22168,6 +22590,34 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "31/03/2026",
+              "total_cajas": 111.0
+            },
+            {
+              "fecha": "01/04/2026",
+              "total_cajas": 173.0
+            },
+            {
+              "fecha": "02/04/2026",
+              "total_cajas": 171.0
+            },
+            {
+              "fecha": "04/04/2026",
+              "total_cajas": 191.0
+            },
+            {
+              "fecha": "06/04/2026",
+              "total_cajas": 108.0
+            },
+            {
+              "fecha": "07/04/2026",
+              "total_cajas": 153.0
+            }
+          ]
         }
       }
     },
@@ -22246,6 +22696,28 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "07-04-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "31/03/2026"
+            },
+            {
+              "fecha": "01/04/2026"
+            },
+            {
+              "fecha": "02/04/2026"
+            },
+            {
+              "fecha": "04/04/2026"
+            },
+            {
+              "fecha": "06/04/2026"
+            },
+            {
+              "fecha": "07/04/2026"
+            }
+          ]
         }
       }
     },
@@ -22338,6 +22810,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "labels": [
             "RG 03-CV"
           ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "11/04/2026",
+              "report_num": "353/26"
+            }
+          ]
         }
       }
     },
@@ -22358,6 +22838,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "18/04/2026"
+            }
+          ]
         }
       }
     },
@@ -24139,6 +24626,34 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "09/04/2026",
+              "total_cajas": 193.0
+            },
+            {
+              "fecha": "10/04/2026",
+              "total_cajas": 279.0
+            },
+            {
+              "fecha": "11/04/2026",
+              "total_cajas": 133.0
+            },
+            {
+              "fecha": "12/04/2026",
+              "total_cajas": 130.0
+            },
+            {
+              "fecha": "14/04/2026",
+              "total_cajas": 16.0
+            },
+            {
+              "fecha": "13/04/2026",
+              "total_cajas": 170.0
+            }
+          ]
         }
       }
     },
@@ -24213,6 +24728,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "14-04-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "09/04/2025"
+            },
+            {
+              "fecha": "10/04/2026"
+            },
+            {
+              "fecha": "11/04/2026"
+            },
+            {
+              "fecha": "13/04/2026"
+            },
+            {
+              "fecha": "14/04/2026"
+            }
+          ]
         }
       }
     },
@@ -24305,6 +24839,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
           "labels": [
             "RG 04-CV"
           ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "24/04/2026",
+              "report_num": "396/26"
+            }
+          ]
         }
       }
     },
@@ -24325,6 +24867,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "25/04/2026"
+            }
+          ]
         }
       }
     },
@@ -26099,6 +26648,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "15/04/2026",
+              "total_cajas": 208.0
+            },
+            {
+              "fecha": "16/04/2026",
+              "total_cajas": 266.0
+            },
+            {
+              "fecha": "17/04/2026",
+              "total_cajas": 174.0
+            },
+            {
+              "fecha": "18/04/2026",
+              "total_cajas": 270.0
+            }
+          ]
         }
       }
     },
@@ -26169,6 +26738,22 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "18-04-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "15/04/2026"
+            },
+            {
+              "fecha": "16/04/2026"
+            },
+            {
+              "fecha": "17/04/2026"
+            },
+            {
+              "fecha": "18/04/2026"
+            }
+          ]
         }
       }
     },
@@ -26234,6 +26819,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "26/05/2026"
+            }
+          ]
         }
       }
     },
@@ -27875,6 +28467,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "20/04/2026",
+              "total_cajas": 160.0
+            },
+            {
+              "fecha": "21/04/2026",
+              "total_cajas": 291.0
+            },
+            {
+              "fecha": "23/04/2026",
+              "total_cajas": 250.0
+            },
+            {
+              "fecha": "24/04/2026",
+              "total_cajas": 148.0
+            },
+            {
+              "fecha": "25/04/2026",
+              "total_cajas": 212.0
+            }
+          ]
         }
       }
     },
@@ -27955,6 +28571,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "25-04-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "20/04/2026"
+            },
+            {
+              "fecha": "21/04/2026"
+            },
+            {
+              "fecha": "23/04/2026"
+            },
+            {
+              "fecha": "24/04/2026"
+            },
+            {
+              "fecha": "25/04/2026"
+            }
+          ]
         }
       }
     },
@@ -28020,6 +28655,13 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "24/06/2026"
+            }
+          ]
         }
       }
     },
@@ -29864,6 +30506,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "27/04/2026",
+              "total_cajas": 219.0
+            },
+            {
+              "fecha": "28/04/2026",
+              "total_cajas": 239.0
+            },
+            {
+              "fecha": "29/04/2026",
+              "total_cajas": 79.0
+            },
+            {
+              "fecha": "30/04/2026",
+              "total_cajas": 191.0
+            },
+            {
+              "fecha": "02/05/2026",
+              "total_cajas": 142.0
+            }
+          ]
         }
       }
     },
@@ -29938,6 +30604,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "02-05-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "27/04/2026"
+            },
+            {
+              "fecha": "28/04/2026"
+            },
+            {
+              "fecha": "29/04/2026"
+            },
+            {
+              "fecha": "30/04/2026"
+            },
+            {
+              "fecha": "02/05/2026"
+            }
+          ]
         }
       }
     },
@@ -31693,6 +32378,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "04/05/2026",
+              "total_cajas": 264.0
+            },
+            {
+              "fecha": "05/05/2026",
+              "total_cajas": 258.0
+            },
+            {
+              "fecha": "06/05/2026",
+              "total_cajas": 152.0
+            },
+            {
+              "fecha": "07/05/2026",
+              "total_cajas": 112.0
+            },
+            {
+              "fecha": "08/05/2026",
+              "total_cajas": 238.0
+            }
+          ]
         }
       }
     },
@@ -31771,6 +32480,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "08-05-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "04/05/2026"
+            },
+            {
+              "fecha": "05/05/2026"
+            },
+            {
+              "fecha": "06/05/2026"
+            },
+            {
+              "fecha": "07/05/2026"
+            },
+            {
+              "fecha": "08/05/2026"
+            }
+          ]
         }
       }
     },
@@ -33820,6 +34548,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "09/05/2026",
+              "total_cajas": 233.0
+            },
+            {
+              "fecha": "11/05/2026",
+              "total_cajas": 177.0
+            },
+            {
+              "fecha": "12/05/2026",
+              "total_cajas": 152.0
+            },
+            {
+              "fecha": "13/05/2026",
+              "total_cajas": 171.0
+            },
+            {
+              "fecha": "14/05/2026",
+              "total_cajas": 221.0
+            }
+          ]
         }
       }
     },
@@ -33894,6 +34646,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "14-05-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "09/05/2026"
+            },
+            {
+              "fecha": "11/05/2026"
+            },
+            {
+              "fecha": "12/05/2026"
+            },
+            {
+              "fecha": "13/05/2026"
+            },
+            {
+              "fecha": "14/05/2026"
+            }
+          ]
         }
       }
     },
@@ -35742,6 +36513,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "15/05/2026",
+              "total_cajas": 186.0
+            },
+            {
+              "fecha": "16/05/2026",
+              "total_cajas": 248.0
+            },
+            {
+              "fecha": "18/05/2026",
+              "total_cajas": 265.0
+            },
+            {
+              "fecha": "19/05/2026",
+              "total_cajas": 171.0
+            },
+            {
+              "fecha": "20/05/2026",
+              "total_cajas": 94.0
+            }
+          ]
         }
       }
     },
@@ -35818,6 +36613,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "20-05-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "15/05/2026"
+            },
+            {
+              "fecha": "16/05/2026"
+            },
+            {
+              "fecha": "18/05/2026"
+            },
+            {
+              "fecha": "19/05/2026"
+            },
+            {
+              "fecha": "20/05/2026"
+            }
+          ]
         }
       }
     },
@@ -37262,6 +38076,26 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "21/05/2026",
+              "total_cajas": 389.0
+            },
+            {
+              "fecha": "23/05/2026",
+              "total_cajas": 167.0
+            },
+            {
+              "fecha": "25/05/2026",
+              "total_cajas": 280.0
+            },
+            {
+              "fecha": "29/05/2026",
+              "total_cajas": 155.0
+            }
+          ]
         }
       }
     },
@@ -37340,6 +38174,25 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "28-05-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "21/05/2026"
+            },
+            {
+              "fecha": "22/05/2026"
+            },
+            {
+              "fecha": "23/05/2026"
+            },
+            {
+              "fecha": "25/05/2026"
+            },
+            {
+              "fecha": "28/05/2026"
+            }
+          ]
         }
       }
     },
@@ -39572,6 +40425,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "30/05/2026",
+              "total_cajas": 175.0
+            },
+            {
+              "fecha": "01/06/2026",
+              "total_cajas": 116.0
+            },
+            {
+              "fecha": "02/06/2026",
+              "total_cajas": 168.0
+            },
+            {
+              "fecha": "03/06/2026",
+              "total_cajas": 166.0
+            },
+            {
+              "fecha": "05/06/2026",
+              "total_cajas": 161.0
+            }
+          ]
         }
       }
     },
@@ -39650,6 +40527,28 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "06-06-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "29/05/2026"
+            },
+            {
+              "fecha": "01/06/2026"
+            },
+            {
+              "fecha": "02/06/2026"
+            },
+            {
+              "fecha": "03/06/2026"
+            },
+            {
+              "fecha": "05/06/2026"
+            },
+            {
+              "fecha": "06/06/2026"
+            }
+          ]
         }
       }
     },
@@ -40837,10 +41736,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.04": {
-      "muestras": 90,
+      "muestras": 93,
       "controles": {
         "% Chias": {
-          "valor": 5.07,
+          "valor": 5.11,
           "hist": [
             3.48,
             2.8,
@@ -40929,9 +41828,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             6.6,
             4.0,
             4.15,
-            3.28,
-            4.15,
-            4.15
+            6.08,
+            4.18,
+            4.35,
+            4.6,
+            5.23,
+            5.78
           ],
           "labels": [
             "01/04/2026",
@@ -41023,11 +41925,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "Copia de Copia de  PLL 129",
             "Copia de Copia de Copia de  PLL 130",
             "Copia de Copia de Copia de Copia de  PLL 131",
-            "PLL 132"
+            "PLL 132",
+            "Copia de  PLL 133",
+            "Copia de Copia de  PLL 134",
+            "Copia de Copia de Copia de  PLL 135"
           ]
         },
         "% Dannadas": {
-          "valor": 7.27,
+          "valor": 7.35,
           "hist": [
             5.23,
             4.73,
@@ -41116,9 +42021,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             10.5,
             5.8,
             9.8,
-            7.25,
-            9.8,
-            9.8
+            11.08,
+            8.5,
+            10.23,
+            8.03,
+            7.4,
+            10.5
           ],
           "labels": [
             "01/04/2026",
@@ -41210,11 +42118,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "Copia de Copia de  PLL 129",
             "Copia de Copia de Copia de  PLL 130",
             "Copia de Copia de Copia de Copia de  PLL 131",
-            "PLL 132"
+            "PLL 132",
+            "Copia de  PLL 133",
+            "Copia de Copia de  PLL 134",
+            "Copia de Copia de Copia de  PLL 135"
           ]
         },
         "% Severamente Dannadas": {
-          "valor": 5.12,
+          "valor": 5.16,
           "hist": [
             3.48,
             2.8,
@@ -41303,9 +42214,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             6.6,
             4.2,
             4.15,
-            3.28,
-            4.15,
-            4.15
+            6.08,
+            4.18,
+            4.35,
+            4.6,
+            5.23,
+            5.78
           ],
           "labels": [
             "01/04/2026",
@@ -41397,11 +42311,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "Copia de Copia de  PLL 129",
             "Copia de Copia de Copia de  PLL 130",
             "Copia de Copia de Copia de Copia de  PLL 131",
-            "PLL 132"
+            "PLL 132",
+            "Copia de  PLL 133",
+            "Copia de Copia de  PLL 134",
+            "Copia de Copia de Copia de  PLL 135"
           ]
         },
         "Calibre Medium (110-129)": {
-          "valor": 125.07,
+          "valor": 124.93,
           "hist": [
             116.0,
             129.0,
@@ -41488,9 +42405,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             123.0,
             126.0,
             130.0,
-            130.0,
-            130.0,
-            130.0
+            129.0,
+            127.0,
+            122.0,
+            122.0,
+            124.0,
+            129.0
           ],
           "labels": [
             "01/04/2026",
@@ -41580,11 +42500,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "Copia de Copia de  PLL 129",
             "Copia de Copia de Copia de  PLL 130",
             "Copia de Copia de Copia de Copia de  PLL 131",
-            "PLL 132"
+            "PLL 132",
+            "Copia de  PLL 133",
+            "Copia de Copia de  PLL 134",
+            "Copia de Copia de Copia de  PLL 135"
           ]
         },
         "Calibre Midget (140-160)": {
-          "valor": 147.79,
+          "valor": 147.64,
           "hist": [
             136.0,
             133.0,
@@ -41673,9 +42596,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             152.0,
             139.0,
             141.0,
-            141.0,
-            141.0,
-            141.0
+            137.0,
+            142.0,
+            139.0,
+            142.0,
+            149.0,
+            143.0
           ],
           "labels": [
             "01/04/2026",
@@ -41767,11 +42693,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "Copia de Copia de  PLL 129",
             "Copia de Copia de Copia de  PLL 130",
             "Copia de Copia de Copia de Copia de  PLL 131",
-            "PLL 132"
+            "PLL 132",
+            "Copia de  PLL 133",
+            "Copia de Copia de  PLL 134",
+            "Copia de Copia de Copia de  PLL 135"
           ]
         },
         "Calibre Midget (160-180)": {
-          "valor": 171.97,
+          "valor": 171.76,
           "hist": [
             174.0,
             180.0,
@@ -41860,9 +42789,12 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             169.0,
             172.0,
             173.0,
+            177.0,
             173.0,
+            171.0,
+            161.0,
             173.0,
-            173.0
+            160.0
           ],
           "labels": [
             "01/04/2026",
@@ -41954,11 +42886,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "Copia de Copia de  PLL 129",
             "Copia de Copia de Copia de  PLL 130",
             "Copia de Copia de Copia de Copia de  PLL 131",
-            "PLL 132"
+            "PLL 132",
+            "Copia de  PLL 133",
+            "Copia de Copia de  PLL 134",
+            "Copia de Copia de Copia de  PLL 135"
           ]
         },
         "Calibre Super/Tiny (181-220)": {
-          "valor": 94.52,
+          "valor": 98.55,
           "hist": [
             0.0,
             0.0,
@@ -42034,8 +42969,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             208.0,
             0.0,
             0.0,
+            197.0,
             0.0,
+            199.0,
             0.0,
+            210.0,
             0.0
           ],
           "labels": [
@@ -42115,7 +43053,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "Copia de Copia de  PLL 129",
             "Copia de Copia de Copia de  PLL 130",
             "Copia de Copia de Copia de Copia de  PLL 131",
-            "PLL 132"
+            "PLL 132",
+            "Copia de  PLL 133",
+            "Copia de Copia de  PLL 134",
+            "Copia de Copia de Copia de  PLL 135"
           ]
         }
       }
@@ -73751,6 +74692,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "11/06/2026",
+              "total_cajas": 144.0
+            },
+            {
+              "fecha": "12/06/2026",
+              "total_cajas": 168.0
+            },
+            {
+              "fecha": "13/06/2026",
+              "total_cajas": 152.0
+            },
+            {
+              "fecha": "15/06/2026",
+              "total_cajas": 92.0
+            },
+            {
+              "fecha": "16/06/2026",
+              "total_cajas": 171.0
+            }
+          ]
         }
       }
     },
@@ -73835,6 +74800,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "18-06-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "10/06/2026"
+            },
+            {
+              "fecha": "11/06/2026"
+            },
+            {
+              "fecha": "12/06/2026"
+            },
+            {
+              "fecha": "13/06/2026"
+            },
+            {
+              "fecha": "15/06/2026"
+            },
+            {
+              "fecha": "17/06/2026"
+            },
+            {
+              "fecha": "18/06/2026"
+            }
+          ]
         }
       }
     },
@@ -75311,6 +76301,30 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "20/06/2026",
+              "total_cajas": 241.0
+            },
+            {
+              "fecha": "23/06/2026",
+              "total_cajas": 96.0
+            },
+            {
+              "fecha": "24/06/2026",
+              "total_cajas": 162.0
+            },
+            {
+              "fecha": "25/06/2026",
+              "total_cajas": 155.0
+            },
+            {
+              "fecha": "26/06/2026",
+              "total_cajas": 156.0
+            }
+          ]
         }
       }
     },
@@ -75397,6 +76411,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "27-06-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "19/06/2026"
+            },
+            {
+              "fecha": "22/06/2026"
+            },
+            {
+              "fecha": "23/06/2026"
+            },
+            {
+              "fecha": "24/06/2026"
+            },
+            {
+              "fecha": "25/06/2026"
+            },
+            {
+              "fecha": "26/06/2026"
+            },
+            {
+              "fecha": "27/06/2026"
+            }
+          ]
         }
       }
     },
@@ -76850,6 +77889,38 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "30/06/2026",
+              "total_cajas": 167.0
+            },
+            {
+              "fecha": "02/07/2026",
+              "total_cajas": 230.0
+            },
+            {
+              "fecha": "03/07/2026",
+              "total_cajas": 134.0
+            },
+            {
+              "fecha": "04/07/2026",
+              "total_cajas": 139.0
+            },
+            {
+              "fecha": "06/07/2026",
+              "total_cajas": 149.0
+            },
+            {
+              "fecha": "07/07/2026",
+              "total_cajas": 150.0
+            },
+            {
+              "fecha": "09/07/2026",
+              "total_cajas": 209.0
+            }
+          ]
         }
       }
     },
@@ -76936,6 +78007,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "09-07-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "30/06/2026"
+            },
+            {
+              "fecha": "02/07/2026"
+            },
+            {
+              "fecha": "03/07/2026"
+            },
+            {
+              "fecha": "04/07/2026"
+            },
+            {
+              "fecha": "06/07/2026"
+            },
+            {
+              "fecha": "07/07/2026"
+            },
+            {
+              "fecha": "09/07/2026"
+            }
+          ]
         }
       }
     },
@@ -78944,6 +80040,38 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "10/07/2026",
+              "total_cajas": 83.0
+            },
+            {
+              "fecha": "11/07/2026",
+              "total_cajas": 151.0
+            },
+            {
+              "fecha": "13/07/2026",
+              "total_cajas": 168.0
+            },
+            {
+              "fecha": "14/07/2026",
+              "total_cajas": 145.0
+            },
+            {
+              "fecha": "16/07/2026",
+              "total_cajas": 145.0
+            },
+            {
+              "fecha": "17/07/2026",
+              "total_cajas": 143.0
+            },
+            {
+              "fecha": "18/07/2026",
+              "total_cajas": 154.0
+            }
+          ]
         }
       }
     },
@@ -79028,6 +80156,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "18-07-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "10/07/2026"
+            },
+            {
+              "fecha": "11/07/2026"
+            },
+            {
+              "fecha": "13/07/2026"
+            },
+            {
+              "fecha": "14/07/2026"
+            },
+            {
+              "fecha": "16/07/2026"
+            },
+            {
+              "fecha": "17/07/2026"
+            },
+            {
+              "fecha": "18/07/2026"
+            }
+          ]
         }
       }
     },
@@ -80569,6 +81722,42 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Estado Reemplazo": {
           "valor": "CONTROLADO"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "20/07/2026",
+              "total_cajas": 158.0
+            },
+            {
+              "fecha": "21/07/2026",
+              "total_cajas": 164.0
+            },
+            {
+              "fecha": "23/07/2026",
+              "total_cajas": 149.0
+            },
+            {
+              "fecha": "13/07/2026",
+              "total_cajas": 0.0
+            },
+            {
+              "fecha": "24/07/2026",
+              "total_cajas": 145.0
+            },
+            {
+              "fecha": "25/07/2026",
+              "total_cajas": 158.0
+            },
+            {
+              "fecha": "26/07/2026",
+              "total_cajas": 137.0
+            },
+            {
+              "fecha": "28/07/2026",
+              "total_cajas": 128.0
+            }
+          ]
         }
       }
     },
@@ -80653,6 +81842,31 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "28-07-2026"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "20/07/2026"
+            },
+            {
+              "fecha": "22/07/2026"
+            },
+            {
+              "fecha": "23/07/2026"
+            },
+            {
+              "fecha": "24/07/2026"
+            },
+            {
+              "fecha": "25/07/2026"
+            },
+            {
+              "fecha": "27/07/2026"
+            },
+            {
+              "fecha": "28/07/2026"
+            }
+          ]
         }
       }
     },
@@ -81508,10 +82722,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.02": {
-      "muestras": 9,
+      "muestras": 13,
       "controles": {
         "% Chias Lona 1": {
-          "valor": 1712.4,
+          "valor": 1727.74,
           "hist": [
             1406.15,
             1620.21,
@@ -81521,7 +82735,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1878.82,
             1788.74,
             1923.66,
-            1889.01
+            1889.01,
+            1842.31,
+            1735.55,
+            1735.55,
+            1735.55
           ],
           "labels": [
             "27-07-2026",
@@ -81532,11 +82750,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Chias Lona 1 Caida": {
-          "valor": 1712.4,
+          "valor": 1727.74,
           "hist": [
             1406.15,
             1620.21,
@@ -81546,7 +82768,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1878.82,
             1788.74,
             1923.66,
-            1889.01
+            1889.01,
+            1842.31,
+            1735.55,
+            1735.55,
+            1735.55
           ],
           "labels": [
             "27-07-2026",
@@ -81557,11 +82783,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Chias Lona 1 Mesa": {
-          "valor": 0.72,
+          "valor": 0.73,
           "hist": [
             0.81,
             0.74,
@@ -81571,7 +82801,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             0.76,
             0.74,
             0.67,
-            0.73
+            0.73,
+            0.76,
+            0.72,
+            0.72,
+            0.72
           ],
           "labels": [
             "27-07-2026",
@@ -81582,7 +82816,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Chias Lona 2": {
@@ -81596,6 +82834,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             0.0,
             0.0,
             0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             0.0
           ],
           "labels": [
@@ -81607,11 +82849,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Pedazos Lona 1": {
-          "valor": 1146.75,
+          "valor": 1154.46,
           "hist": [
             1098.02,
             1138.05,
@@ -81621,7 +82867,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1190.17,
             1190.93,
             1121.25,
-            1189.05
+            1189.05,
+            1170.62,
+            1172.2,
+            1172.2,
+            1172.2
           ],
           "labels": [
             "27-07-2026",
@@ -81632,11 +82882,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Pedazos Lona 1 Caida": {
-          "valor": 1146.75,
+          "valor": 1154.46,
           "hist": [
             1098.02,
             1138.05,
@@ -81646,7 +82900,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1190.17,
             1190.93,
             1121.25,
-            1189.05
+            1189.05,
+            1170.62,
+            1172.2,
+            1172.2,
+            1172.2
           ],
           "labels": [
             "27-07-2026",
@@ -81657,11 +82915,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Pedazos Lona 1 Mesa": {
-          "valor": 0.33,
+          "valor": 0.32,
           "hist": [
             0.26,
             0.27,
@@ -81671,7 +82933,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             0.33,
             0.39,
             0.42,
-            0.32
+            0.32,
+            0.34,
+            0.31,
+            0.31,
+            0.31
           ],
           "labels": [
             "27-07-2026",
@@ -81682,7 +82948,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Pedazos Lona 2": {
@@ -81696,6 +82966,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             0.0,
             0.0,
             0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             0.0
           ],
           "labels": [
@@ -81707,11 +82981,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Podrida": {
-          "valor": 1238.86,
+          "valor": 1283.85,
           "hist": [
             1205.2,
             1075.0,
@@ -81721,7 +82999,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1370.53,
             1298.82,
             1396.29,
-            1317.8
+            1317.8,
+            1284.98,
+            1418.45,
+            1418.45,
+            1418.45
           ],
           "labels": [
             "27-07-2026",
@@ -81732,11 +83014,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Podrida Lona 1 Caida": {
-          "valor": 1238.86,
+          "valor": 1283.85,
           "hist": [
             1205.2,
             1075.0,
@@ -81746,7 +83032,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             1370.53,
             1298.82,
             1396.29,
-            1317.8
+            1317.8,
+            1284.98,
+            1418.45,
+            1418.45,
+            1418.45
           ],
           "labels": [
             "27-07-2026",
@@ -81757,7 +83047,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Podrida Lona 1 Mesa": {
@@ -81771,6 +83065,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             0.0,
             0.0,
             0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             0.0
           ],
           "labels": [
@@ -81782,7 +83080,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Podrida Lona 2": {
@@ -81796,6 +83098,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             0.0,
             0.0,
             0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             0.0
           ],
           "labels": [
@@ -81807,11 +83113,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Primera Banadera": {
-          "valor": 69.6,
+          "valor": 69.26,
           "hist": [
             70.5,
             69.39,
@@ -81821,7 +83131,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             68.64,
             69.08,
             68.76,
-            68.48
+            68.48,
+            67.93,
+            68.7,
+            68.7,
+            68.7
           ],
           "labels": [
             "27-07-2026",
@@ -81832,11 +83146,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Primera Lona 1 Caida": {
-          "valor": 69.6,
+          "valor": 69.26,
           "hist": [
             70.5,
             69.39,
@@ -81846,7 +83164,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             68.64,
             69.08,
             68.76,
-            68.48
+            68.48,
+            67.93,
+            68.7,
+            68.7,
+            68.7
           ],
           "labels": [
             "27-07-2026",
@@ -81857,11 +83179,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Primera Lona 1 Mesa": {
-          "valor": 90.4,
+          "valor": 90.52,
           "hist": [
             90.34,
             90.11,
@@ -81871,7 +83197,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             90.91,
             90.21,
             89.91,
-            90.35
+            90.35,
+            90.29,
+            90.94,
+            90.94,
+            90.94
           ],
           "labels": [
             "27-07-2026",
@@ -81882,7 +83212,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Primera Lona 2": {
@@ -81896,6 +83230,10 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             0.0,
             0.0,
             0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
             0.0
           ],
           "labels": [
@@ -81907,11 +83245,15 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         },
         "% Primera Promedio Lonas": {
-          "valor": 53.33,
+          "valor": 53.26,
           "hist": [
             53.61,
             53.17,
@@ -81921,7 +83263,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             53.18,
             53.1,
             52.89,
-            52.94
+            52.94,
+            52.74,
+            53.21,
+            53.21,
+            53.21
           ],
           "labels": [
             "27-07-2026",
@@ -81932,7 +83278,11 @@ window.AGGREGATES_BY_TAB_GENERATED = {
             "01-08-2026",
             "03-08-2026",
             "04-08-2026",
-            "05-08-2026"
+            "05-08-2026",
+            "08-08-2026",
+            "10-08-2026",
+            "11-08-2026",
+            "12-08-2026"
           ]
         }
       }
