@@ -80646,7 +80646,7 @@ const qualityAliasMap = {};
 
 function rebuildAliases(){
   TAB_REFERENCE.forEach(function(tab, idx){
-    let dynamicIA = 'IA-' + String(idx + 1).padStart(3, '0');
+    let dynamicIA = null;
     try {
       if (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[tab]) {
          let rccc10 = window.AGGREGATES_BY_TAB_GENERATED[tab]['RC.CC.10'];
@@ -82878,7 +82878,7 @@ function populateTrazLotesDropdown() {
   let html = "";
   lots.forEach(lote => {
     const isSel = (lote === currentTrazLote) ? "selected" : "";
-    html += `<option value="${lote}" ${isSel} style="background-color:#0f172a; color:#ffffff; font-weight:700; padding:10px;">📦 Lote: ${lote} (${qualityAliasMap[lote] || "IA-001"})</option>`;
+    html += `<option value="${lote}" ${isSel} style="background-color:#0f172a; color:#ffffff; font-weight:700; padding:10px;">📦 Lote: ${lote} ${qualityAliasMap[lote] ? ` (${qualityAliasMap[lote]})` : ''}</option>`;
   });
   sel.innerHTML = html;
 }
@@ -84518,13 +84518,7 @@ function renderTrazTabContent() {
                     const repacked = totalReembazadas;
                     const totalBags = base + repacked;
                     
-                    let dynamicIA = 'IA-001';
-                    if (window.TAB_REFERENCE && currentTrazLote) {
-                        const lotIndex = window.TAB_REFERENCE.indexOf(currentTrazLote);
-                        if (lotIndex !== -1) {
-                            dynamicIA = 'IA-' + String(lotIndex + 1).padStart(3, '0');
-                        }
-                    }
+                    let dynamicIA = qualityAliasMap[currentTrazLote] || 'N/A';
                     return `_ Bolsas &nbsp;&nbsp;&nbsp;&nbsp; ${base} utilizadas para envasar el lote <span style="color:red;">${dynamicIA}</span> de las cuales ${repacked} fueron reembasada (Pinchadas) total de bolsas ${totalBags} bolsas<br>
                   _ Cartones &nbsp;&nbsp;&nbsp;&nbsp; ${base}<br>
                   _ Cinta encogmada &nbsp;&nbsp;&nbsp;&nbsp; ${Math.round(base / 120)}`;
@@ -85047,7 +85041,7 @@ function renderSBLotes(){
 
     btn.className='sb-lote'+(t===selectedTab?' al':'');
 
-    btn.textContent = t === 'TODAS' ? t : t + ' (' + (qualityAliasMap[t] || 'IA-001') + ')';
+    btn.textContent = t === 'TODAS' ? t : (qualityAliasMap[t] ? t + ' (' + qualityAliasMap[t] + ')' : t);
 
     btn.onclick=function(){setTab(t);};
 
@@ -87947,7 +87941,7 @@ function renderTabRow(){
 
     btn.className='tab-btn'+(t===selectedTab?' active':'');
 
-    btn.textContent = t === 'TODAS' ? t : t + ' (' + (qualityAliasMap[t] || 'IA-001') + ')';
+    btn.textContent = t === 'TODAS' ? t : (qualityAliasMap[t] ? t + ' (' + qualityAliasMap[t] + ')' : t);
 
     btn.onclick=function(){setTab(t);};
 
@@ -89767,7 +89761,7 @@ function renderProduccion(){
 
       const idx = (window.TAB_REFERENCE || TAB_REFERENCE || []).indexOf(selectedTab);
 
-      const alias = qualityAliasMap[selectedTab] || 'IA-001';
+      const alias = qualityAliasMap[selectedTab] || 'N/A';
 
       loteExpValEl.textContent = alias;
 
@@ -98037,7 +98031,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
                     <option value="TODAS" ${selectedTab === "TODAS" ? "selected" : ""}>TODAS (Ver todos)</option>
 
-                    ${realLots.map(lot => `<option value="${lot}" ${selectedTab === lot ? "selected" : ""}>${lot} (${qualityAliasMap[lot] || "IA-001"})</option>`).join('')}
+                    ${realLots.map(lot => `<option value="${lot}" ${selectedTab === lot ? "selected" : ""}>${lot} ${qualityAliasMap[lot] ? ` (${qualityAliasMap[lot]})` : ''}</option>`).join('')}
 
                   </select>
 
