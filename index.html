@@ -82873,7 +82873,7 @@ function populateTrazLotesDropdown() {
   let html = "";
   lots.forEach(lote => {
     const isSel = (lote === currentTrazLote) ? "selected" : "";
-    html += `<option value="${lote}" ${isSel} style="background-color:#0f172a; color:#ffffff; font-weight:700; padding:10px;">📦 Lote: ${lote}</option>`;
+    html += `<option value="${lote}" ${isSel} style="background-color:#0f172a; color:#ffffff; font-weight:700; padding:10px;">📦 Lote: ${lote} (${qualityAliasMap[lote] || "IA-001"})</option>`;
   });
   sel.innerHTML = html;
 }
@@ -85042,7 +85042,7 @@ function renderSBLotes(){
 
     btn.className='sb-lote'+(t===selectedTab?' al':'');
 
-    btn.textContent=t;
+    btn.textContent = t === 'TODAS' ? t : t + ' (' + (qualityAliasMap[t] || 'IA-001') + ')';
 
     btn.onclick=function(){setTab(t);};
 
@@ -87942,7 +87942,7 @@ function renderTabRow(){
 
     btn.className='tab-btn'+(t===selectedTab?' active':'');
 
-    btn.textContent=t;
+    btn.textContent = t === 'TODAS' ? t : t + ' (' + (qualityAliasMap[t] || 'IA-001') + ')';
 
     btn.onclick=function(){setTab(t);};
 
@@ -98032,7 +98032,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
                     <option value="TODAS" ${selectedTab === "TODAS" ? "selected" : ""}>TODAS (Ver todos)</option>
 
-                    ${realLots.map(lot => `<option value="${lot}" ${selectedTab === lot ? "selected" : ""}>${lot}</option>`).join('')}
+                    ${realLots.map(lot => `<option value="${lot}" ${selectedTab === lot ? "selected" : ""}>${lot} (${qualityAliasMap[lot] || "IA-001"})</option>`).join('')}
 
                   </select>
 
