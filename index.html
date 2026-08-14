@@ -80645,13 +80645,18 @@ const SHEET_TAB_MAP = {
 const qualityAliasMap = {};
 
 function rebuildAliases(){
-
   TAB_REFERENCE.forEach(function(tab, idx){
-
-    qualityAliasMap[tab] = 'IA-' + String(idx + 1).padStart(3, '0');
-
+    let dynamicIA = 'IA-' + String(idx + 1).padStart(3, '0');
+    try {
+      if (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[tab]) {
+         let rccc10 = window.AGGREGATES_BY_TAB_GENERATED[tab]['RC.CC.10'];
+         if (rccc10 && rccc10['lote_exportacion_ia']) {
+            dynamicIA = rccc10['lote_exportacion_ia'];
+         }
+      }
+    } catch (e) {}
+    qualityAliasMap[tab] = dynamicIA;
   });
-
 }
 
 rebuildAliases();
@@ -89762,7 +89767,7 @@ function renderProduccion(){
 
       const idx = (window.TAB_REFERENCE || TAB_REFERENCE || []).indexOf(selectedTab);
 
-      const alias = idx !== -1 ? 'IA-' + String(idx + 1).padStart(3, '0') : 'IA-001';
+      const alias = qualityAliasMap[selectedTab] || 'IA-001';
 
       loteExpValEl.textContent = alias;
 
