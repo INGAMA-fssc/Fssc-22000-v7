@@ -80650,8 +80650,8 @@ function rebuildAliases(){
     try {
       if (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[tab]) {
          let rccc10 = window.AGGREGATES_BY_TAB_GENERATED[tab]['RC.CC.10'];
-         if (rccc10 && rccc10['lote_exportacion_ia']) {
-            dynamicIA = rccc10['lote_exportacion_ia'];
+         if (rccc10 && rccc10.controles && rccc10.controles['lote_exportacion_ia']) {
+            dynamicIA = rccc10.controles['lote_exportacion_ia'].valor;
          }
       }
     } catch (e) {}
