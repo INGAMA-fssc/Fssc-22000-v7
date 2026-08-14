@@ -3177,6 +3177,9 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "lote_exportacion_ia": {
+          "valor": "IA - 001"
+        },
         "trazabilidad_360": {
           "valor": [
             {
@@ -7683,27 +7686,8 @@
     "RC.CC.10": {
       "muestras": 1,
       "controles": {
-        "Condic. Limpieza": {
-          "valor": null
-        },
-        "Contenedor Aceptado": {
-          "valor": null
-        },
-        "Prueba de Luz": {
-          "valor": null
-        },
-        "Puertas Int. y Ext.": {
-          "valor": null
-        },
-        "Tren de Rodaje": {
-          "valor": null
-        },
-        "trazabilidad_360": {
-          "valor": [
-            {
-              "fecha": "24/02/2026"
-            }
-          ]
+        "lote_exportacion_ia": {
+          "valor": "IA - 002"
         }
       }
     },
@@ -11811,6 +11795,9 @@
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "lote_exportacion_ia": {
+          "valor": "IA - 003"
         },
         "trazabilidad_360": {
           "valor": [
@@ -16522,6 +16509,9 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "lote_exportacion_ia": {
+          "valor": "IA - 004"
+        },
         "trazabilidad_360": {
           "valor": [
             {
@@ -18621,27 +18611,8 @@
     "RC.CC.10": {
       "muestras": 1,
       "controles": {
-        "Condic. Limpieza": {
-          "valor": null
-        },
-        "Contenedor Aceptado": {
-          "valor": null
-        },
-        "Prueba de Luz": {
-          "valor": null
-        },
-        "Puertas Int. y Ext.": {
-          "valor": null
-        },
-        "Tren de Rodaje": {
-          "valor": null
-        },
-        "trazabilidad_360": {
-          "valor": [
-            {
-              "fecha": "06/04/2026"
-            }
-          ]
+        "lote_exportacion_ia": {
+          "valor": "IA - 005"
         }
       }
     },
@@ -20633,6 +20604,9 @@
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "lote_exportacion_ia": {
+          "valor": "IA - 006"
         },
         "trazabilidad_360": {
           "valor": [
@@ -22839,6 +22813,9 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "lote_exportacion_ia": {
+          "valor": "IA - 007"
+        },
         "trazabilidad_360": {
           "valor": [
             {
@@ -24868,6 +24845,9 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "lote_exportacion_ia": {
+          "valor": "IA - 008"
+        },
         "trazabilidad_360": {
           "valor": [
             {
@@ -26820,6 +26800,9 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "lote_exportacion_ia": {
+          "valor": "IA - 009"
+        },
         "trazabilidad_360": {
           "valor": [
             {
@@ -28655,6 +28638,9 @@
         },
         "Tren de Rodaje": {
           "valor": "APTO-SI"
+        },
+        "lote_exportacion_ia": {
+          "valor": "IA - 010"
         },
         "trazabilidad_360": {
           "valor": [
