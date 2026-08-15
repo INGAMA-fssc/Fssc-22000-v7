@@ -39,8 +39,14 @@ window.DASHBOARD_META_GENERATED = {
     {
       "codigo": "RC.CC.08",
       "ultimaFecha": "27-07-2026",
-      "ultimaHoja": "AA 03-26",
+      "ultimaHoja": "DA 06-CV",
       "timestamp": "2026-07-27"
+    },
+    {
+      "codigo": "RC.CC.10",
+      "ultimaFecha": "14-07-2026",
+      "ultimaHoja": "BSI 02-26",
+      "timestamp": "2026-07-14"
     },
     {
       "codigo": "RC.CC.13",
@@ -53,12 +59,6 @@ window.DASHBOARD_META_GENERATED = {
       "ultimaFecha": "01-07-2026",
       "ultimaHoja": "AA 03-26",
       "timestamp": "2026-07-01"
-    },
-    {
-      "codigo": "RC.CC.10",
-      "ultimaFecha": "24-06-2026",
-      "ultimaHoja": "DA 02-CV",
-      "timestamp": "2026-06-24"
     },
     {
       "codigo": "RC.CC.04",
@@ -218,6 +218,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.10",
         "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
@@ -225,7 +226,6 @@ window.DASHBOARD_META_GENERATED = {
       ],
       "missing": [
         "RC.CC.09",
-        "RC.CC.10",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -241,6 +241,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.10",
         "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
@@ -248,7 +249,6 @@ window.DASHBOARD_META_GENERATED = {
       ],
       "missing": [
         "RC.CC.09",
-        "RC.CC.10",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -586,6 +586,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.10",
         "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
@@ -593,7 +594,6 @@ window.DASHBOARD_META_GENERATED = {
       ],
       "missing": [
         "RC.CC.09",
-        "RC.CC.10",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
