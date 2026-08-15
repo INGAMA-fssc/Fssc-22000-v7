@@ -3,6 +3,7 @@
 <html lang="es">
 
 <head>
+<meta charset="UTF-8">
 <script>
 window.onerror = function(message, source, lineno, colno, error) {
   var errDiv = document.createElement('div');
@@ -50,9 +51,6 @@ window.onunhandledrejection = function(event) {
   window.onerror(message, 'PromiseRejection', 0, 0, event.reason);
 };
 </script>
-
-
-<meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -80671,7 +80669,11 @@ function qualityDisplayName(tabName){
 
   var key = TAB_REFERENCE.find(function(name){ return sameTab(name, clean); }) || clean;
 
-  return qualityAliasMap[key] || key;
+  var ia = qualityAliasMap[key];
+  if (ia) {
+    return key + " (" + ia + ")";
+  }
+  return key;
 
 }
 
@@ -84551,6 +84553,7 @@ function renderTrazTabContent() {
           c10_data = window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310_5]['RC.CC.10'].controles || {};
       }
       const get_c10 = (key, fallback) => (c10_data[key] && c10_data[key].valor) ? c10_data[key].valor : fallback;
+      
       const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
       const loteTipoRaw = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
       const loteTipo = (typeof loteTipoRaw === 'string' && loteTipoRaw.trim().length > 0) ? loteTipoRaw : '200 MED - 600 MID';
@@ -84564,14 +84567,6 @@ function renderTrazTabContent() {
       let bn = desg.broken_n || 0;
       let be = desg.broken_e || 0;
       
-      let qTargetKey1310_5 = String(currentTrazLote || '').trim();
-      if (window.LOT_MAP && window.LOT_MAP[qTargetKey1310_5]) {
-          qTargetKey1310_5 = window.LOT_MAP[qTargetKey1310_5];
-      }
-      let has10_5 = false;
-      if (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310_5] && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310_5]['RC.CC.10']) {
-          has10_5 = true;
-      }
       let has13_5 = false;
       if (window.PRODUCCION_AGGREGATES_GENERATED && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'] && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'].byTab) {
           if (window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'].byTab[qTargetKey1310_5]) {
