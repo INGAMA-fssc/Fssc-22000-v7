@@ -3177,8 +3177,32 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "DERAL"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 001"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "DANIEL CHOQUE JUACKO"
+        },
+        "numero_contenedor": {
+          "valor": "MSNU-310035-9"
+        },
+        "placa": {
+          "valor": "5168-CKS"
+        },
+        "precinto_naviera": {
+          "valor": "EU 29277568"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
         },
         "trazabilidad_360": {
           "valor": [
@@ -5311,7 +5335,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -5330,7 +5354,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -5349,7 +5373,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -5368,7 +5392,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -5387,7 +5411,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -5406,7 +5430,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -5425,7 +5449,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -5454,7 +5478,7 @@
           "labels": [
             "31-01-26",
             "02-02-26",
-            "09-02-26",
+            "10-02-26",
             "11-02-26",
             "12-02-26",
             "13-02-26"
@@ -5473,7 +5497,7 @@
           "labels": [
             "31-01-26",
             "02-02-26",
-            "09-02-26",
+            "10-02-26",
             "11-02-26",
             "12-02-26",
             "13-02-26"
@@ -5492,7 +5516,7 @@
           "labels": [
             "31-01-26",
             "02-02-26",
-            "09-02-26",
+            "10-02-26",
             "11-02-26",
             "12-02-26",
             "13-02-26"
@@ -5511,7 +5535,7 @@
           "labels": [
             "31-01-26",
             "02-02-26",
-            "09-02-26",
+            "10-02-26",
             "11-02-26",
             "12-02-26",
             "13-02-26"
@@ -5530,7 +5554,7 @@
           "labels": [
             "31-01-26",
             "02-02-26",
-            "09-02-26",
+            "10-02-26",
             "11-02-26",
             "12-02-26",
             "13-02-26"
@@ -5549,7 +5573,7 @@
           "labels": [
             "31-01-26",
             "02-02-26",
-            "09-02-26",
+            "10-02-26",
             "11-02-26",
             "12-02-26",
             "13-02-26"
@@ -5568,7 +5592,7 @@
           "labels": [
             "31-01-26",
             "02-02-26",
-            "09-02-26",
+            "10-02-26",
             "11-02-26",
             "12-02-26",
             "13-02-26"
@@ -5587,7 +5611,7 @@
           "labels": [
             "31-01-26",
             "02-02-26",
-            "09-02-26",
+            "10-02-26",
             "11-02-26",
             "12-02-26",
             "13-02-26"
@@ -6241,7 +6265,7 @@
             {
               "num": "1",
               "hora": "8:30",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Medium",
               "cajas_prod": 10.0,
@@ -6261,7 +6285,7 @@
             {
               "num": "2",
               "hora": "9:05",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Medium",
               "cajas_prod": 1.0,
@@ -6281,7 +6305,7 @@
             {
               "num": "3",
               "hora": "9:25",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6301,7 +6325,7 @@
             {
               "num": "4",
               "hora": "9:50",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6321,7 +6345,7 @@
             {
               "num": "5",
               "hora": "10:20",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6341,7 +6365,7 @@
             {
               "num": "6",
               "hora": "10:45",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6361,7 +6385,7 @@
             {
               "num": "7",
               "hora": "11:30",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6381,7 +6405,7 @@
             {
               "num": "8",
               "hora": "11:50",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6401,7 +6425,7 @@
             {
               "num": "9",
               "hora": "12:45",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6421,7 +6445,7 @@
             {
               "num": "10",
               "hora": "13:10",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6441,7 +6465,7 @@
             {
               "num": "11",
               "hora": "13:40",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6461,7 +6485,7 @@
             {
               "num": "12",
               "hora": "14:10",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6481,7 +6505,7 @@
             {
               "num": "13",
               "hora": "14:50",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 10.0,
@@ -6501,7 +6525,7 @@
             {
               "num": "14",
               "hora": "15:20",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "Midget",
               "cajas_prod": 5.0,
@@ -6521,7 +6545,7 @@
             {
               "num": "15",
               "hora": "15:50",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "tiny",
               "cajas_prod": 2.0,
@@ -6541,7 +6565,7 @@
             {
               "num": "16",
               "hora": "16:15",
-              "fecha": "09-02-26",
+              "fecha": "10-02-26",
               "planilla": "PLL11",
               "tipo": "chipped",
               "cajas_prod": 4.0,
@@ -7611,7 +7635,7 @@
           "labels": [
             "31-01-2026",
             "02-02-2026",
-            "09-02-2026",
+            "10-02-2026",
             "11-02-2026",
             "12-02-2026",
             "13-02-2026"
@@ -7686,8 +7710,54 @@
     "RC.CC.10": {
       "muestras": 1,
       "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
+        },
+        "empresa_naviera": {
+          "valor": "HAPAG LLOYD"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 002"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "IVAN GREGORIO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "CAAU-238802-3"
+        },
+        "placa": {
+          "valor": "2079-KZE"
+        },
+        "precinto_naviera": {
+          "valor": "HLK 1769377"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "24/02/2026"
+            }
+          ]
         }
       }
     },
@@ -7707,7 +7777,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -7726,7 +7796,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -7745,7 +7815,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -7764,7 +7834,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -7783,7 +7853,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -7805,7 +7875,7 @@
           "labels": [
             "31/01/2026",
             "02/02/2026",
-            "09/02/2026",
+            "10/02/2026",
             "11/02/2026",
             "12/02/2026",
             "13/02/2026"
@@ -8736,7 +8806,7 @@
           "labels": [
             "31-01-2026",
             "02-02-2026",
-            "09-02-2026",
+            "10-02-2026",
             "11-02-2026",
             "12-02-2026",
             "13-02-2026"
@@ -8755,7 +8825,7 @@
           "labels": [
             "31-01-2026",
             "02-02-2026",
-            "09-02-2026",
+            "10-02-2026",
             "11-02-2026",
             "12-02-2026",
             "13-02-2026"
@@ -8774,7 +8844,7 @@
           "labels": [
             "31-01-2026",
             "02-02-2026",
-            "09-02-2026",
+            "10-02-2026",
             "11-02-2026",
             "12-02-2026",
             "13-02-2026"
@@ -11796,8 +11866,32 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "empresa_naviera": {
+          "valor": "HAPAG LLOYD"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 003"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "IVAN GREGORIO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "MSNU-867960-2"
+        },
+        "placa": {
+          "valor": "2079-KZE"
+        },
+        "precinto_naviera": {
+          "valor": "EU31094005"
+        },
+        "tamano_contenedor": {
+          "valor": "40'"
         },
         "trazabilidad_360": {
           "valor": [
@@ -16509,8 +16603,32 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 004"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "SAMUEL ALEJANDRO LUNA SALAZAR"
+        },
+        "numero_contenedor": {
+          "valor": "MSBU-207647-7"
+        },
+        "placa": {
+          "valor": "4421-ERI"
+        },
+        "precinto_naviera": {
+          "valor": "EU31094018"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
         },
         "trazabilidad_360": {
           "valor": [
@@ -18611,8 +18729,54 @@
     "RC.CC.10": {
       "muestras": 1,
       "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
+        },
+        "empresa_naviera": {
+          "valor": "HAPAG LLOYD"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 005"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "IVAN GREGORIO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "HAMU-298120-3"
+        },
+        "placa": {
+          "valor": "2931-RAA"
+        },
+        "precinto_naviera": {
+          "valor": "HLK1770780"
+        },
+        "tamano_contenedor": {
+          "valor": "40'"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "06/04/2026"
+            }
+          ]
         }
       }
     },
@@ -20605,8 +20769,32 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 006"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "SAMUEL ALEJANDRO LUNA SALAZAR"
+        },
+        "numero_contenedor": {
+          "valor": "MSBU-342900-7"
+        },
+        "placa": {
+          "valor": "4421-FRI"
+        },
+        "precinto_naviera": {
+          "valor": "EU 31094886"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
         },
         "trazabilidad_360": {
           "valor": [
@@ -22813,8 +23001,32 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 007"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "IVAN GREGORIO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "MSNU-165587-2"
+        },
+        "placa": {
+          "valor": "2079-KZE"
+        },
+        "precinto_naviera": {
+          "valor": "EU 31094858"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
         },
         "trazabilidad_360": {
           "valor": [
@@ -24845,8 +25057,32 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 008"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "RODOLFO AUGUSTO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "MSBU-288431-0"
+        },
+        "placa": {
+          "valor": "2931-RAA"
+        },
+        "precinto_naviera": {
+          "valor": "EU 31095040"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
         },
         "trazabilidad_360": {
           "valor": [
@@ -26800,8 +27036,32 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 009"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "IVAN GREGORIO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "MSBU-142728-4"
+        },
+        "placa": {
+          "valor": "2079-KZE"
+        },
+        "precinto_naviera": {
+          "valor": "EU 31095080"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
         },
         "trazabilidad_360": {
           "valor": [
@@ -28639,8 +28899,32 @@
         "Tren de Rodaje": {
           "valor": "APTO-SI"
         },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
         "lote_exportacion_ia": {
           "valor": "IA - 010"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "SAMUEL ALEJANDRO LUNA SALAZAR"
+        },
+        "numero_contenedor": {
+          "valor": "SEGU-397629-5"
+        },
+        "placa": {
+          "valor": "4421-ERI"
+        },
+        "precinto_naviera": {
+          "valor": "EU 31095101"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
         },
         "trazabilidad_360": {
           "valor": [
@@ -30657,6 +30941,60 @@
         }
       }
     },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
+        },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
+        "lote_exportacion_ia": {
+          "valor": "IA - 016"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "IVAN GREGORIO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "TGBU-131977-0"
+        },
+        "placa": {
+          "valor": "279-KZE"
+        },
+        "precinto_naviera": {
+          "valor": "EU 31098347"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "13/07/2026"
+            }
+          ]
+        }
+      }
+    },
     "RC.CC.11": {
       "muestras": 5,
       "controles": {
@@ -32530,6 +32868,60 @@
         },
         "Ultima Fecha Registro": {
           "valor": "07-05-2026"
+        }
+      }
+    },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
+        },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
+        "lote_exportacion_ia": {
+          "valor": "IA - 017"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "RODOLFO AUGUSTO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "MSBU-330175-7"
+        },
+        "placa": {
+          "valor": "4421-ERI"
+        },
+        "precinto_naviera": {
+          "valor": "EU 31098288"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "14/07/2026"
+            }
+          ]
         }
       }
     },
@@ -34696,6 +35088,60 @@
         },
         "Ultima Fecha Registro": {
           "valor": "14-05-2026"
+        }
+      }
+    },
+    "RC.CC.10": {
+      "muestras": 1,
+      "controles": {
+        "Condic. Limpieza": {
+          "valor": "APTO-SI"
+        },
+        "Contenedor Aceptado": {
+          "valor": "ACEPTADO"
+        },
+        "Prueba de Luz": {
+          "valor": "APTO-SI"
+        },
+        "Puertas Int. y Ext.": {
+          "valor": "APTO-SI"
+        },
+        "Tren de Rodaje": {
+          "valor": "APTO-SI"
+        },
+        "empresa_naviera": {
+          "valor": "MSC"
+        },
+        "empresa_transportadora": {
+          "valor": "TRUCK MEAVE"
+        },
+        "lote_exportacion_ia": {
+          "valor": "IA - 018"
+        },
+        "marca": {
+          "valor": "VOLVO"
+        },
+        "nombre_chofer": {
+          "valor": "RODOLFO AUGUSTO MEAVE CHOQUE"
+        },
+        "numero_contenedor": {
+          "valor": "MSBU-312688-3"
+        },
+        "placa": {
+          "valor": "2931-RRA"
+        },
+        "precinto_naviera": {
+          "valor": "EU 31098288"
+        },
+        "tamano_contenedor": {
+          "valor": "20'"
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "14/07/2026"
+            }
+          ]
         }
       }
     },
@@ -80197,13 +80643,13 @@
             1.0
           ],
           "labels": [
-            "18-07-2026",
-            "20-07-2026",
-            "22-07-2026",
-            "23-07-2026",
-            "24-07-2026",
-            "25-07-2026",
-            "27-07-2026"
+            "09-07-2026",
+            "10-07-2026",
+            "11-07-2026",
+            "13-07-2026",
+            "15-07-2026",
+            "16-07-2026",
+            "17-07-2026"
           ]
         },
         "Perno Patron Pre": {
@@ -80213,7 +80659,7 @@
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "27-07-2026"
+          "valor": "17-07-2026"
         }
       }
     },
@@ -81883,13 +82329,13 @@
             1.0
           ],
           "labels": [
-            "09-07-2026",
-            "10-07-2026",
-            "11-07-2026",
-            "13-07-2026",
-            "15-07-2026",
-            "16-07-2026",
-            "17-07-2026"
+            "18-07-2026",
+            "20-07-2026",
+            "22-07-2026",
+            "23-07-2026",
+            "24-07-2026",
+            "25-07-2026",
+            "27-07-2026"
           ]
         },
         "Perno Patron Pre": {
@@ -81899,7 +82345,7 @@
           "valor": "AUSENTE"
         },
         "Ultima Fecha Registro": {
-          "valor": "17-07-2026"
+          "valor": "27-07-2026"
         }
       }
     },
