@@ -84553,6 +84553,20 @@ function renderTrazTabContent() {
           c10_data = window.AGGREGATES_BY_TAB_GENERATED[qTargetKey1310_5]['RC.CC.10'].controles || {};
       }
       const get_c10 = (key, fallback) => (c10_data[key] && c10_data[key].valor) ? c10_data[key].valor : fallback;
+      const get_c10_date = () => {
+          if (c10_data['trazabilidad_360'] && c10_data['trazabilidad_360'].valor && c10_data['trazabilidad_360'].valor.length > 0) {
+              return c10_data['trazabilidad_360'].valor[0].fecha;
+          }
+          return '1/31/2026';
+      };
+      const get_c10_ia_num = () => {
+          let ia = get_c10('lote_exportacion_ia', '');
+          if (ia) {
+              let match = ia.match(/(\d+)/);
+              if (match) return match[1].padStart(3, '0') + '/2026';
+          }
+          return '001/2026';
+      };
       
       const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
       const loteTipoRaw = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
@@ -84645,8 +84659,8 @@ function renderTrazTabContent() {
               </tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROLES REALIZADOS EN EL DESPACHO DE PRODUCTO TERMINADO</td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ Conocimiento de Carga &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N° &nbsp;&nbsp;&nbsp;&nbsp; 001/2026</strong></td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ Inspeccion &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N° &nbsp;&nbsp;&nbsp;&nbsp; 01 &nbsp;&nbsp;&nbsp;&nbsp; 1/31/2026</strong></td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ Conocimiento de Carga &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N° &nbsp;&nbsp;&nbsp;&nbsp; ${get_c10_ia_num()}</strong></td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ Inspeccion &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N° &nbsp;&nbsp;&nbsp;&nbsp; 01 &nbsp;&nbsp;&nbsp;&nbsp; ${get_c10_date()}</strong></td></tr>
               <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ RC.CC. 10 Inspección de Contenedor previa aceptación</strong></td></tr>
                 <tr><td colspan="3" style="border:1px solid #000; padding:4px; border-right:none;"><strong>_ N° Precinto de Naviera:</strong></td> <td colspan="5" style="border:1px solid #000; padding:4px; border-left:none;">${get_c10('precinto_naviera', t5.precinto_naviera || 'EU 29277568')}</td></tr>
                 <tr><td colspan="3" style="border:1px solid #000; padding:4px; border-right:none;"><strong>_ Tamaño del Contenedor:</strong></td> <td colspan="5" style="border:1px solid #000; padding:4px; border-left:none;">${get_c10('tamano_contenedor', t5.tamano_contenedor || "20'")}</td></tr>
