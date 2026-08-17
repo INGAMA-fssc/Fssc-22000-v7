@@ -1,0 +1,46 @@
+function onTrazLoteChange(loteName) {
+  currentTrazLote = loteName;
+  if (window.TRAZABILIDAD_DATA_BY_LOTE && window.TRAZABILIDAD_DATA_BY_LOTE[loteName]) {
+    window.TRAZABILIDAD_DATA = window.TRAZABILIDAD_DATA_BY_LOTE[loteName];
+  }
+  const headerLote = document.getElementById('trazLoteActivo');
+  const headerLoteProv = document.getElementById('trazLoteProv');
+  if (headerLote) headerLote.textContent = loteName + " (Lote Activo)";
+  if (headerLoteProv) headerLoteProv.textContent = loteName;
+  renderTrazTabContent();
+}
+
+function setTrazViewMode(mode) {
+  currentTrazViewMode = mode;
+  const btnDash = document.getElementById('btnTrazModeDash');
+  const btnSheet = document.getElementById('btnTrazModeSheet');
+  if (btnDash && btnSheet) {
+    if (mode === 'dashboard') {
+      btnDash.classList.add('active');
+      btnSheet.classList.remove('active');
+    } else {
+      btnSheet.classList.add('active');
+      btnDash.classList.remove('active');
+    }
+  }
+  renderTrazTabContent();
+}
+
+function setTrazTab(num) {
+  currentTrazTab = num;
+  for (let i = 1; i <= 5; i++) {
+    const btn = document.getElementById('btnTrazTab' + i);
+    if (btn) {
+      if (i === num) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+  }
+  renderTrazTabContent();
+}
+
+function renderTrazTabContent() {
+  const panel = document.getElementById('trazContentPanel');
+  if (!panel) return;
+
+  const lotDataRaw = window.DATOS_GENERADOS_TRAZABILIDAD_LOTES || window.TRAZABILIDAD_DATA || {};
+ 

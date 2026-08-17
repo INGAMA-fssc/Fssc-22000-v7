@@ -1883,6 +1883,7 @@ def extract_lote_info_from_csv(rows):
     total_kilos = 0
     recepciones_count = 0
     total_cajas = 0
+    proveedor = ""
     for r_idx in range(5, len(rows)):
         row = rows[r_idx]
         if len(row) > 8:
@@ -1896,6 +1897,9 @@ def extract_lote_info_from_csv(rows):
                         total_kilos += kilos
                         recepciones_count += 1
                     
+                    if not proveedor and prov_val:
+                        proveedor = prov_val
+                    
                     if len(row) > cajas_idx and cajas_idx != -1:
                         cajas_val = row[cajas_idx].strip()
                         cajas = parse_number(cajas_val)
@@ -1905,6 +1909,7 @@ def extract_lote_info_from_csv(rows):
     return {
         "lote_proveedor": lote_proveedor,
         "lote_trazabilidad": lote_trazabilidad,
+        "proveedor": proveedor,
         "recepcion_mp": total_kilos if total_kilos > 0 else None,
         "recepciones_count": recepciones_count,
         "cajas_recepcion": int(total_cajas) if total_cajas > 0 else None,
@@ -1930,9 +1935,10 @@ def extract_exportado_pd11_from_csv(rows):
 
 
 def build_lote_info_pd02():
-    """Para cada pestaña combina RC.PD.02(D6,E6,last I) + RC.PD.11(D23 exportado)."""
+    """Para cada pestaña combina RC.PD.02(D6,E6,last I) + RC.PD.11(D23 exportado) + RC.PD.13(num_cc, num_insp)."""
     sheet_id = PRODUCTION_SHEETS["RC.PD.02"]
     sheet11_id = PRODUCTION_SHEETS["RC.PD.11"]
+    sheet13_id = PRODUCTION_SHEETS.get("RC.PD.13", "")
     result = {}
     try:
         tabs = get_tabs(sheet_id)
@@ -1940,23 +1946,48 @@ def build_lote_info_pd02():
         tabs = [t for t in tabs if not re.search(r'\d{8}', t["name"])]
         tabs11 = get_tabs(sheet11_id)
         tabs11_by_name = {t["name"]: t for t in tabs11}
+        
+        tabs13 = get_tabs(sheet13_id) if sheet13_id else []
+        tabs13_by_name = {t["name"]: t for t in tabs13}
+
         for tab in tabs:
             try:
                 rows = get_sheet_rows_csv(sheet_id, tab["gid"])
                 info = extract_lote_info_from_csv(rows)
+                
+                # Integrar RC.PD.11
                 tab11 = tabs11_by_name.get(tab["name"])
                 if tab11:
                     rows11 = get_sheet_rows_csv(sheet11_id, tab11["gid"])
                     info["exportado"] = extract_exportado_pd11_from_csv(rows11)
                 else:
                     info["exportado"] = None
+                    
+                # Integrar RC.PD.13 (Conocimiento de Carga e Inspeccion)
+                tab13 = tabs13_by_name.get(tab["name"])
+                if tab13:
+                    rows13 = get_sheet_rows_csv(sheet13_id, tab13["gid"])
+                    info13 = parse_rc_pd_13(rows13)
+                    if info13.get("tabla_rows"):
+                        info["conocimiento_carga"] = info13["tabla_rows"][0].get("num_cc", "")
+                        info["inspeccion_num"] = info13["tabla_rows"][0].get("num_insp", "")
+                    else:
+                        info["conocimiento_carga"] = ""
+                        info["inspeccion_num"] = ""
+                else:
+                    info["conocimiento_carga"] = ""
+                    info["inspeccion_num"] = ""
+
                 result[tab["name"]] = info
             except Exception as exc:
                 result[tab["name"]] = {
                     "lote_proveedor": "",
                     "lote_trazabilidad": "",
+                    "proveedor": "",
                     "recepcion_mp": None,
                     "exportado": None,
+                    "conocimiento_carga": "",
+                    "inspeccion_num": "",
                     "cp_min": "",
                     "cp_max": "",
                     "error": str(exc),

@@ -2,9 +2,9 @@ window.DASHBOARD_META_GENERATED = {
   "latestRecords": [
     {
       "codigo": "RC.CC.02",
-      "ultimaFecha": "12-08-2026",
-      "ultimaHoja": "PLL 140",
-      "timestamp": "2026-08-12"
+      "ultimaFecha": "17-08-2026",
+      "ultimaHoja": "PLL 142",
+      "timestamp": "2026-08-17"
     },
     {
       "codigo": "RC.CC.05",

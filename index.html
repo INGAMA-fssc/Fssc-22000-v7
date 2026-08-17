@@ -84582,11 +84582,48 @@ function renderTrazTabContent() {
       let be = desg.broken_e || 0;
       
       let has13_5 = false;
+      let pd13_data = null;
       if (window.PRODUCCION_AGGREGATES_GENERATED && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'] && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'].byTab) {
           if (window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'].byTab[qTargetKey1310_5]) {
               has13_5 = true;
+              pd13_data = window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'].byTab[qTargetKey1310_5];
           }
       }
+
+      let pd02_data = null;
+      if (window.PRODUCCION_AGGREGATES_GENERATED && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.02'] && window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.02'].byTab) {
+          if (window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.02'].byTab[qTargetKey1310_5]) {
+              pd02_data = window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.02'].byTab[qTargetKey1310_5];
+          }
+      }
+
+      const get_proveedor = () => {
+          if (pd02_data && pd02_data.tabla_rows && pd02_data.tabla_rows.length > 0) {
+              return pd02_data.tabla_rows[0].PROVEEDOR || t5.proveedor || 'PENDIENTE';
+          }
+          return t5.proveedor || 'PENDIENTE';
+      };
+
+      const get_pd13_conocimiento = () => {
+          if (pd13_data && pd13_data.tabla_rows && pd13_data.tabla_rows.length > 0) {
+              return pd13_data.tabla_rows[0].num_cc || t5.conocimiento_carga || get_c10_ia_num();
+          }
+          return t5.conocimiento_carga || get_c10_ia_num();
+      };
+
+      const get_pd13_inspeccion_num = () => {
+          if (pd13_data && pd13_data.tabla_rows && pd13_data.tabla_rows.length > 0) {
+              return pd13_data.tabla_rows[0].num_insp || t5.inspeccion_num || '01';
+          }
+          return t5.inspeccion_num || '01';
+      };
+
+      const get_pd13_inspeccion_date = () => {
+          if (pd13_data && pd13_data.tabla_rows && pd13_data.tabla_rows.length > 0) {
+              return pd13_data.tabla_rows[0].fecha || get_c10_date();
+          }
+          return get_c10_date();
+      };
 
       let labelTarget5 = "En custodia del cliente =";
       if (!has13_5 && !has10_5) labelTarget5 = "En almacenes Riberalta =";
@@ -84659,8 +84696,8 @@ function renderTrazTabContent() {
               </tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROLES REALIZADOS EN EL DESPACHO DE PRODUCTO TERMINADO</td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ Conocimiento de Carga &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N° &nbsp;&nbsp;&nbsp;&nbsp; ${get_c10_ia_num()}</strong></td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ Inspeccion &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N° &nbsp;&nbsp;&nbsp;&nbsp; 01 &nbsp;&nbsp;&nbsp;&nbsp; ${get_c10_date()}</strong></td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ Conocimiento de Carga &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N° &nbsp;&nbsp;&nbsp;&nbsp; ${get_pd13_conocimiento()}</strong></td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ Inspeccion &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; N° &nbsp;&nbsp;&nbsp;&nbsp; ${get_pd13_inspeccion_num()} &nbsp;&nbsp;&nbsp;&nbsp; ${get_pd13_inspeccion_date()}</strong></td></tr>
               <tr><td colspan="8" style="border:1px solid #000; padding:4px;"><strong>_ RC.CC. 10 Inspección de Contenedor previa aceptación</strong></td></tr>
                 <tr><td colspan="3" style="border:1px solid #000; padding:4px; border-right:none;"><strong>_ N° Precinto de Naviera:</strong></td> <td colspan="5" style="border:1px solid #000; padding:4px; border-left:none;">${get_c10('precinto_naviera', t5.precinto_naviera || 'EU 29277568')}</td></tr>
                 <tr><td colspan="3" style="border:1px solid #000; padding:4px; border-right:none;"><strong>_ Tamaño del Contenedor:</strong></td> <td colspan="5" style="border:1px solid #000; padding:4px; border-left:none;">${get_c10('tamano_contenedor', t5.tamano_contenedor || "20'")}</td></tr>
@@ -84672,10 +84709,10 @@ function renderTrazTabContent() {
                 <tr><td colspan="3" style="border:1px solid #000; padding:4px; border-right:none;"><strong>_ Marca:</strong></td> <td colspan="5" style="border:1px solid #000; padding:4px; border-left:none;">${get_c10('marca', t5.marca_camion || 'VOLVO')}</td></tr>
                 
                 <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px;">CONTRATO DE COMPRA DEL LOTE Y ESPECIFICACIONES DE INOCUIDAD - CALIDAD - LEGALIDAD</td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">Proveedor de MP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ricardo Gamarra Tellez &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Contrato N° 01</td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">Proveedor de MP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${get_proveedor()} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Contrato N° PENDIENTE</td></tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px;">LISTADO DE CLIENTES A LOS QUE SE ENTREGO EL LOTE EN CUESTIÓN</td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">NOMBRE DEL CLIENTE:<br><strong>${t5.cliente || 'CARO NUT COMPANY'}</strong><br>${t5.factura || 'Factura # 88'}<br>Contrato: ${t5.contrato || 'PO-CAR-25-2071'}</td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">NOMBRE DEL CLIENTE:<br><strong>${t5.cliente || 'PENDIENTE'}</strong><br>${t5.factura || 'Factura: PENDIENTE'}<br>Contrato: ${t5.contrato || 'PENDIENTE'}</td></tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px;">UBICACIÓN DEL LOTE OBSERVADO</td></tr>
                 ${ribHtml5}
