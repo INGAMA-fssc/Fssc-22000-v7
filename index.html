@@ -83112,6 +83112,21 @@ function renderTrazTabContent() {
 
     // ── Sección auxiliar: encabezado de sección ──────────────────────────────
     
+    // --- LÓGICA UNIFICADA PARA ENCABEZADOS DE TRAZABILIDAD ---
+    let qTargetKeyGlobal = String(currentTrazLote || '').trim();
+    if (window.LOT_MAP && window.LOT_MAP[qTargetKeyGlobal]) {
+        qTargetKeyGlobal = window.LOT_MAP[qTargetKeyGlobal];
+    }
+    let provLoteTextGlobal = currentTrazLote;
+    const loteMetaGlobal = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[qTargetKeyGlobal] : null;
+    const loteTipoRawGlobal = loteMetaGlobal && loteMetaGlobal.exportado ? loteMetaGlobal.exportado : '';
+    const loteTipoGlobal = (typeof loteTipoRawGlobal === 'string' && loteTipoRawGlobal.trim().length > 0) ? loteTipoRawGlobal : '200 MED - 600 MID';
+    let trazLoteTextGlobal = "N/A";
+    if (window.LOT_MAP) {
+        let foundK = Object.keys(window.LOT_MAP).find(k => window.LOT_MAP[k] === qTargetKeyGlobal);
+        if (foundK) trazLoteTextGlobal = foundK;
+    }
+
     if (currentTrazTab === 1) {
     // 📋 RC.TR.01 HALLAZGOS
     panel.innerHTML = kpiBar + `
@@ -83155,7 +83170,7 @@ function renderTrazTabContent() {
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:20%;">Hora Inicio del Test:</td>
                <td style="border:1px solid #000; padding:4px; width:15%;">${dynamicT1.hora_inicio}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:20%;">Lote de Proveedor:</td>
-               <td style="border:1px solid #000; padding:4px; width:15%;">${currentTrazLote}</td>
+               <td style="border:1px solid #000; padding:4px; width:15%;">${provLoteTextGlobal}</td>
            </tr>
            <tr>
                <td rowspan="2" style="border:1px solid #000; padding:4px; font-weight:bold;">N° de Test:</td>
@@ -83163,7 +83178,7 @@ function renderTrazTabContent() {
                <td style="border:1px solid #000; padding:4px; font-weight:bold;">Hora de Finalizacion del Test:</td>
                <td style="border:1px solid #000; padding:4px;">${dynamicT1.hora_fin}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold;">Lote de Trazabilidad:</td>
-               <td style="border:1px solid #000; padding:4px;">${loteTraz}</td>
+               <td style="border:1px solid #000; padding:4px;">${trazLoteTextGlobal}</td>
            </tr>
            <tr>
                <td style="border:1px solid #000; padding:4px; font-weight:bold;">Duracion del Test:</td>
@@ -83809,11 +83824,11 @@ function renderTrazTabContent() {
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Producto:</td>
                <td style="border:1px solid #000; padding:4px; width:15%; color:#0284c7; font-weight:bold; text-align:center;">ALMENDRA</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Tipo:</td>
-               <td style="border:1px solid #000; padding:4px; width:20%; color:#0284c7; font-weight:bold; text-align:center;">${loteTipo}</td>
+               <td style="border:1px solid #000; padding:4px; width:20%; color:#0284c7; font-weight:bold; text-align:center;">${loteTipoGlobal}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Proveedor:</td>
-               <td style="border:1px solid #000; padding:4px; width:15%; color:#0284c7; font-weight:bold; text-align:center;">${currentTrazLote}</td>
+               <td style="border:1px solid #000; padding:4px; width:15%; color:#0284c7; font-weight:bold; text-align:center;">${provLoteTextGlobal}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%; white-space:nowrap;">Lote Trazabilidad:</td>
-               <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; font-weight:bold; text-align:center; white-space:nowrap;">${loteTraz}</td>
+               <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; font-weight:bold; text-align:center; white-space:nowrap;">${trazLoteTextGlobal}</td>
            </tr>
            <tr>
                <td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; text-align:left;">FECHAS Y RESULTADOS DE CONTROLES DE LA RECEPCION DE MATERIA PRIMA</td>
@@ -83826,23 +83841,8 @@ function renderTrazTabContent() {
     `;
     } else if (currentTrazTab === 3) {
     try {
-        let qTargetKey = String(currentTrazLote || '').trim();
-        if (window.LOT_MAP && window.LOT_MAP[qTargetKey]) {
-            qTargetKey = window.LOT_MAP[qTargetKey];
-        }
-
-        const qualityLoteData = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey]) || {};
+        const qualityLoteData = (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[qTargetKeyGlobal]) || {};
         const prodDataGlobal = (window.PRODUCCION_AGGREGATES_GENERATED) || {};
-        
-        let provLoteText = currentTrazLote;
-        const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[qTargetKey] : null;
-        const loteTipoRaw = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
-        const loteTipo = (typeof loteTipoRaw === 'string' && loteTipoRaw.trim().length > 0) ? loteTipoRaw : '200 MED - 600 MID';
-        let trazLoteText = "";
-        if (window.LOT_MAP) {
-            let foundK = Object.keys(window.LOT_MAP).find(k => window.LOT_MAP[k] === qTargetKey);
-            if (foundK) trazLoteText = foundK;
-        }
 
         const reportDefMP = [
             { code: 'RC.CC.1.1', title: 'CONTROL DE CALIDAD % CORTE (Chías)' }
@@ -84358,11 +84358,11 @@ function renderTrazTabContent() {
                 <td style="border:1px solid #000; padding:4px; width:10%;">Producto:</td>
                 <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">Almendra</td>
                 <td style="border:1px solid #000; padding:4px; width:5%;">Tipo:</td>
-                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${loteTipo}</td>
+                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${loteTipoGlobal}</td>
                 <td style="border:1px solid #000; padding:4px; width:15%;">Lote Proveedor:</td>
-                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${provLoteText}</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${provLoteTextGlobal}</td>
                 <td style="border:1px solid #000; padding:4px; width:15%; white-space:nowrap;">Lote Trazabilidad:</td>
-                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center; white-space:nowrap;">${trazLoteText}</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center; white-space:nowrap;">${trazLoteTextGlobal}</td>
               </tr>
             </table>
 
@@ -84386,9 +84386,6 @@ function renderTrazTabContent() {
 
   } else if (currentTrazTab === 4) {
     const t4 = lotData.rc_tr_04 || {};
-    const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
-    const loteTipoRaw = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
-    const loteTipo = (typeof loteTipoRaw === 'string' && loteTipoRaw.trim().length > 0) ? loteTipoRaw : '200 MED - 600 MID';
     let totalCustodia = t4.custodia_cliente_cajas || 0;
     let desg = t4.desglose_calidades || {};
     let med = desg.medium || 0;
@@ -84478,21 +84475,21 @@ function renderTrazTabContent() {
                 <td style="border:1px solid #000; padding:4px; width:10%;">Producto:</td>
                 <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">Almendra</td>
                 <td style="border:1px solid #000; padding:4px; width:5%;">Tipo:</td>
-                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${typeof loteTipo !== 'undefined' ? (loteTipo || '200 MED - 600 MID') : '200 MED - 600 MID'}</td>
+                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${loteTipoGlobal}</td>
                 <td style="border:1px solid #000; padding:4px; width:15%;">Lote Proveedor:</td>
-                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${currentTrazLote}</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${provLoteTextGlobal}</td>
                 <td style="border:1px solid #000; padding:4px; width:15%;">Lote Trazabilidad:</td>
-                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${loteTraz}</td>
+                <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${trazLoteTextGlobal}</td>
               </tr>
             </table>
 
         <table style="width:100%; border-collapse:collapse; border:1px solid #000; font-size:11px; margin-bottom:15px; border-top:none;">
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE MPH EN ALMACENES DEL LOTE EN CUESTIÓN</td></tr>
-            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">_ El Almacen 01: Toda la MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>${currentTrazLote}</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Salio proceso<br>
-            _ El Almacen 02: No cuenta con esta MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>${currentTrazLote}</strong></td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">_ El Almacen 01: Toda la MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>${provLoteTextGlobal}</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Salio proceso<br>
+            _ El Almacen 02: No cuenta con esta MPH del Lote de Proveedor: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>${provLoteTextGlobal}</strong></td></tr>
             
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE PRODUCTO EN PROCESO LOTE EN CUESTIÓN</td></tr>
-            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center; color:red;">_ No se cuenta con producto de este Lote ${currentTrazLote} en ninguna de las etapa de proceso</td></tr>
+            <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center; color:red;">_ No se cuenta con producto de este Lote ${provLoteTextGlobal} en ninguna de las etapa de proceso</td></tr>
             
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CANTIDADES DE PRODUCTO TERMINADO EN ALMACENES DEL LOTE EN CUESTIÓN</td></tr>
               ${ribHtml}
@@ -84567,10 +84564,6 @@ function renderTrazTabContent() {
           }
           return '001/2026';
       };
-      
-      const loteMeta = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
-      const loteTipoRaw = loteMeta && loteMeta.exportado ? loteMeta.exportado : '';
-      const loteTipo = (typeof loteTipoRaw === 'string' && loteTipoRaw.trim().length > 0) ? loteTipoRaw : '200 MED - 600 MID';
       
       let desg = t4.desglose_calidades || {};
       let med = desg.medium || 0;
@@ -84688,11 +84681,11 @@ function renderTrazTabContent() {
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Producto:</td>
                   <td style="border:1px solid #000; padding:4px; color:#2563eb; width:15%;">Almendra</td>
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Tipo:</td>
-                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:20%;">${loteTipo}</td>
+                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:20%;">${loteTipoGlobal}</td>
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Proveedor:</td>
-                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:10%;">${currentTrazLote}</td>
+                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:10%;">${provLoteTextGlobal}</td>
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Trazabilidad:</td>
-                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:15%; white-space:nowrap;">${loteTraz}</td>
+                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:15%; white-space:nowrap;">${trazLoteTextGlobal}</td>
               </tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROLES REALIZADOS EN EL DESPACHO DE PRODUCTO TERMINADO</td></tr>
