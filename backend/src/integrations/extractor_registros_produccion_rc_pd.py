@@ -1967,13 +1967,16 @@ def parse_rc_pd_15_oferta(rows):
             if text.startswith('IA-') or 'Conv' in text or 'Org' in text or 'FT' in text:
                 lotes.append(text)
                 
-        if lotes or factura or cliente:
+        lote_proveedor_oficial = str(row[25]).strip() if len(row) > 25 else ""
+        
+        if lotes or factura or cliente or lote_proveedor_oficial:
             records.append({
                 'factura': factura,
                 'cliente': cliente,
                 'contrato': contrato,
                 'contrato_mp': contrato_mp,
-                'lotes_encontrados': lotes
+                'lotes_encontrados': lotes,
+                'lote_proveedor_oficial': lote_proveedor_oficial
             })
     return records
 
@@ -2066,7 +2069,25 @@ def build_lote_info_pd02():
             traz = str(info.get('lote_trazabilidad', ''))
             lote_to_prov[norm_lote(traz)] = prov_lote
             
+        def normalize_prov(p):
+            return p.upper().replace(' ', '').replace('/', '-').replace('_', '-')
+            
+        norm_result_keys = {normalize_prov(k): k for k in result.keys()}
+            
         for rec in records15:
+            oficial_prov = rec.get('lote_proveedor_oficial', '')
+            norm_oficial = normalize_prov(oficial_prov)
+            
+            if norm_oficial and norm_oficial in norm_result_keys:
+                real_prov = norm_result_keys[norm_oficial]
+                result[real_prov]["comercializacion"] = {
+                    "factura": rec.get('factura', ''),
+                    "cliente": rec.get('cliente', ''),
+                    "contrato": rec.get('contrato', ''),
+                    "contrato_mp": rec.get('contrato_mp', '')
+                }
+                continue
+
             lotes_str = " ".join(rec.get('lotes_encontrados', [])).upper().replace('.', '')
             is_conv = 'CONV' in lotes_str
             is_org = 'ORG' in lotes_str
