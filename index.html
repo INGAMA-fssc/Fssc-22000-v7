@@ -84702,7 +84702,7 @@ function renderTrazTabContent() {
                 <tr><td colspan="3" style="border:1px solid #000; padding:4px; border-right:none;"><strong>_ Marca:</strong></td> <td colspan="5" style="border:1px solid #000; padding:4px; border-left:none;">${get_c10('marca', t5.marca_camion || 'VOLVO')}</td></tr>
                 
                 <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px;">CONTRATO DE COMPRA DEL LOTE Y ESPECIFICACIONES DE INOCUIDAD - CALIDAD - LEGALIDAD</td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">Proveedor de MP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${get_proveedor()} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Contrato N° PENDIENTE</td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">Proveedor de MP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${get_proveedor()} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Contrato N° ${t5.contrato_proveedor || 'PENDIENTE'}</td></tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px;">LISTADO DE CLIENTES A LOS QUE SE ENTREGO EL LOTE EN CUESTIÓN</td></tr>
               <tr><td colspan="8" style="border:1px solid #000; padding:4px;">NOMBRE DEL CLIENTE:<br><strong>${t5.cliente || 'PENDIENTE'}</strong><br>${t5.factura || 'Factura: PENDIENTE'}<br>Contrato: ${t5.contrato || 'PENDIENTE'}</td></tr>
