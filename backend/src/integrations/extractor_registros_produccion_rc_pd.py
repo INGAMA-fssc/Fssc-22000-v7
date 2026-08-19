@@ -1990,7 +1990,7 @@ def build_lote_info_pd02():
             try:
                 # OFERTA sheet tab gid is 0 by default, or we can fetch by name, but usually it's the first tab or we can just fetch without gid to get first tab
                 tabs15 = get_tabs(sheet15_id)
-                oferta_tab = next((t for t in tabs15 if t["name"].upper() == "OFERTA"), None)
+                oferta_tab = next((t for t in tabs15 if "OFERTA" in t["name"].upper()), None)
                 if oferta_tab:
                     rows15 = get_sheet_rows_csv(sheet15_id, oferta_tab["gid"])
                     records15 = parse_rc_pd_15_oferta(rows15)
