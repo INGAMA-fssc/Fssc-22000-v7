@@ -2057,8 +2057,20 @@ def build_lote_info_pd02():
             lote_to_prov[norm_lote(traz)] = prov_lote
             
         for rec in records15:
-            for lote_encontrado in rec.get('lotes_encontrados', []):
-                nl = norm_lote(lote_encontrado)
+            lotes_str = " ".join(rec.get('lotes_encontrados', [])).upper().replace('.', '')
+            is_conv = 'CONV' in lotes_str
+            is_org = 'ORG' in lotes_str
+            
+            nums = re.findall(r'\d+', lotes_str)
+            nums = list(dict.fromkeys(nums))
+            
+            normalized_lotes = []
+            for num in nums:
+                if len(num) <= 3 and int(num) > 0:
+                    if is_conv: normalized_lotes.append(f'CONV{int(num)}')
+                    if is_org: normalized_lotes.append(f'ORG{int(num)}')
+                    
+            for nl in normalized_lotes:
                 if nl in lote_to_prov:
                     prov_lote = lote_to_prov[nl]
                     result[prov_lote]["comercializacion"] = {
