@@ -83877,7 +83877,7 @@ function renderTrazTabContent() {
             
             // Helper to get labels from PD
             const getPdLabels = (pdCode, dateCol) => {
-                let pdData = prodDataGlobal[pdCode]?.byTab?.[qTargetKey];
+                let pdData = prodDataGlobal[pdCode]?.byTab?.[qTargetKeyGlobal];
                 if (pdData && pdData.metrics && pdData.metrics[dateCol] && pdData.metrics[dateCol].labels) {
                     return pdData.metrics[dateCol].labels;
                 }
@@ -83930,7 +83930,7 @@ function renderTrazTabContent() {
             };
 
             const getPdVal = (pdCode, colName, idx) => {
-                let pdData = prodDataGlobal[pdCode]?.byTab?.[qTargetKey];
+                let pdData = prodDataGlobal[pdCode]?.byTab?.[qTargetKeyGlobal];
                 if (!pdData || !pdData.metrics || !pdData.metrics[colName]) return '-';
                 let v = pdData.metrics[colName];
                 let val = '-';
