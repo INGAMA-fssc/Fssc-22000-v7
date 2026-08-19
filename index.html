@@ -80102,6 +80102,9 @@ window.SHEETS=[
 
 ];
 
+function getLoteInfo(tabName) {
+  if (!tabName) return null;
+  const clean = String(tabName).replace(/\s+/g, '').toUpperCase();
   const keys = Object.keys(window.METADATOS_LOTES_PRODUCCION || {});
 
   const exactKey = keys.find(k => k.replace(/\s+/g, '').toUpperCase() === clean);
