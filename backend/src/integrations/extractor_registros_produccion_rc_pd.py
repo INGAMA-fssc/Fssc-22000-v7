@@ -1717,6 +1717,7 @@ def parse_tab(code, rows, tab_idx=0):
 
 
 def summarize_record(code, sheet_id):
+    time.sleep(2.0)
     record = {
         "codigo": code,
         "sheetId": sheet_id,
