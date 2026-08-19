@@ -67,7 +67,13 @@
     "cp_max": "000037",
     "exportado": "300 MED - 500 MID",
     "conocimiento_carga": "004/2026",
-    "inspeccion_num": "04"
+    "inspeccion_num": "04",
+    "comercializacion": {
+      "factura": "91",
+      "cliente": "REDRIVER",
+      "contrato": "P51311",
+      "contrato_mp": "04"
+    }
   },
   "AA 01-26": {
     "lote_proveedor": "AA 01-26",
@@ -80,7 +86,13 @@
     "cp_max": "000016",
     "exportado": "300 MED - 500 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº05"
+    "inspeccion_num": "Nº05",
+    "comercializacion": {
+      "factura": "92",
+      "cliente": "FREEWORLD",
+      "contrato": "P050703",
+      "contrato_mp": "05"
+    }
   },
   "AA 02-26": {
     "lote_proveedor": "AA 02-26",
@@ -93,7 +105,13 @@
     "cp_max": "000030",
     "exportado": "300 MED -500 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº06"
+    "inspeccion_num": "Nº06",
+    "comercializacion": {
+      "factura": "93",
+      "cliente": "REDRIVER",
+      "contrato": "P51317",
+      "contrato_mp": "06"
+    }
   },
   "RG 03-CV": {
     "lote_proveedor": "RG 03-CV",
@@ -108,10 +126,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº07",
     "comercializacion": {
-      "factura": "91",
+      "factura": "94",
       "cliente": "REDRIVER",
-      "contrato": "P51311",
-      "contrato_mp": "04"
+      "contrato": "P51312",
+      "contrato_mp": "07"
     }
   },
   "RG 04-CV": {
@@ -125,7 +143,13 @@
     "cp_max": "000066",
     "exportado": "300 MED -  MID 500",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº08"
+    "inspeccion_num": "Nº08",
+    "comercializacion": {
+      "factura": "95",
+      "cliente": "REDRIVER",
+      "contrato": "P51313",
+      "contrato_mp": "08"
+    }
   },
   "FV 01-CV": {
     "lote_proveedor": "FV 01-CV",
@@ -138,7 +162,13 @@
     "cp_max": "000074",
     "exportado": "300 MED - 500 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº09"
+    "inspeccion_num": "Nº09",
+    "comercializacion": {
+      "factura": "96",
+      "cliente": "REDRIVER",
+      "contrato": "P51314",
+      "contrato_mp": "09"
+    }
   },
   "DA 02-CV": {
     "lote_proveedor": "DA 02-CV",
@@ -153,10 +183,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº10",
     "comercializacion": {
-      "factura": "94",
+      "factura": "97",
       "cliente": "REDRIVER",
-      "contrato": "P51312",
-      "contrato_mp": "07"
+      "contrato": "P51315",
+      "contrato_mp": "10"
     }
   },
   "RE 01-CV": {
@@ -172,10 +202,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº11",
     "comercializacion": {
-      "factura": "95",
+      "factura": "98",
       "cliente": "REDRIVER",
-      "contrato": "P51313",
-      "contrato_mp": "08"
+      "contrato": "P51316",
+      "contrato_mp": "11"
     }
   },
   "BSI 02-26": {
@@ -191,10 +221,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº12",
     "comercializacion": {
-      "factura": "92",
-      "cliente": "FREEWORLD",
-      "contrato": "P050703",
-      "contrato_mp": "05"
+      "factura": "99",
+      "cliente": "CERTIFIED ORIGINS",
+      "contrato": "BN202600011(1)/PO CAR-26-0584",
+      "contrato_mp": "12"
     }
   },
   "BSI 03-26": {
@@ -210,10 +240,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº13",
     "comercializacion": {
-      "factura": "93",
-      "cliente": "REDRIVER",
-      "contrato": "P51317",
-      "contrato_mp": "06"
+      "factura": "100",
+      "cliente": "CERTIFIED ORIGINS",
+      "contrato": "BN202600011(1)/PO CAR-26-0585",
+      "contrato_mp": "13"
     }
   },
   "BSI 04-26": {
@@ -227,7 +257,13 @@
     "cp_max": "000136",
     "exportado": "300 MED - 500 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº14"
+    "inspeccion_num": "Nº14",
+    "comercializacion": {
+      "factura": "103",
+      "cliente": "CERTIFIED ORIGINS",
+      "contrato": "BN202600011(1)/PO CAR-26-0586",
+      "contrato_mp": "14"
+    }
   },
   "BSI 05-26": {
     "lote_proveedor": "BSI 05-26",
@@ -240,7 +276,13 @@
     "cp_max": "143",
     "exportado": "400 MED -  MID 400",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº15"
+    "inspeccion_num": "Nº15",
+    "comercializacion": {
+      "factura": "104",
+      "cliente": "CERTIFIED ORIGINS",
+      "contrato": "BN202600011(1)/PO CAR-26-0587",
+      "contrato_mp": "15"
+    }
   },
   "RG 05-CV": {
     "lote_proveedor": "RG 05-CV",
@@ -274,10 +316,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº17",
     "comercializacion": {
-      "factura": "96",
-      "cliente": "REDRIVER",
-      "contrato": "P51314",
-      "contrato_mp": "09"
+      "factura": "102",
+      "cliente": "FREEWORLD",
+      "contrato": "PO63493",
+      "contrato_mp": "17"
     }
   },
   "DA 04-CV": {
@@ -293,10 +335,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº18",
     "comercializacion": {
-      "factura": "97",
-      "cliente": "REDRIVER",
-      "contrato": "P51315",
-      "contrato_mp": "10"
+      "factura": "105",
+      "cliente": "FREEWORLD",
+      "contrato": "PO63539",
+      "contrato_mp": "18"
     }
   },
   "DA 05-CV": {
@@ -312,10 +354,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº19",
     "comercializacion": {
-      "factura": "106",
+      "factura": "107",
       "cliente": "FREEWORLD",
-      "contrato": "POPC040343 /40390)",
-      "contrato_mp": "19"
+      "contrato": "PO63494",
+      "contrato_mp": "20"
     }
   },
   "AA 03-26": {
@@ -329,7 +371,13 @@
     "cp_max": "58",
     "exportado": "400 MED -  MID 400",
     "conocimiento_carga": "",
-    "inspeccion_num": ""
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "",
+      "cliente": "NATURAL ANDES",
+      "contrato": "PO-IGG001-1026FLO",
+      "contrato_mp": "21"
+    }
   },
   "DA 06-CV": {
     "lote_proveedor": "DA 06-CV",
@@ -342,7 +390,13 @@
     "cp_max": "000168",
     "exportado": "300 MED - 500 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº20"
+    "inspeccion_num": "Nº20",
+    "comercializacion": {
+      "factura": "108",
+      "cliente": "FREEWORLD",
+      "contrato": "PO63495",
+      "contrato_mp": "22"
+    }
   },
   "RG 06-CV": {
     "lote_proveedor": "RG 06-CV",
@@ -355,7 +409,13 @@
     "cp_max": "000176",
     "exportado": "310 MED - 300 MID-138 TINNY",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº16"
+    "inspeccion_num": "Nº16",
+    "comercializacion": {
+      "factura": "109",
+      "cliente": "FREEWORLD",
+      "contrato": "PO63557",
+      "contrato_mp": "23"
+    }
   },
   "BSI 06-26": {
     "lote_proveedor": "BSI 06-26",
@@ -368,7 +428,13 @@
     "cp_max": "150",
     "exportado": null,
     "conocimiento_carga": "",
-    "inspeccion_num": ""
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "",
+      "cliente": "FREEWORLD",
+      "contrato": "PO63560",
+      "contrato_mp": "26"
+    }
   },
   "RG 06-CV 2026": {
     "lote_proveedor": "RG 06-CV",
