@@ -76,7 +76,7 @@ window.onunhandledrejection = function(event) {
 <script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js?v=7"></script>
-<script src="backend/src/core/memoria_calculos/metadatos_lotes_produccion.js?v=7"></script>
+<script src="backend/src/core/memoria_calculos/metadatos_lotes_produccion.js?v=8"></script>
 <script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js?v=7"></script>
@@ -84467,6 +84467,7 @@ function renderTrazTabContent() {
           comercializacion = window.METADATOS_LOTES_PRODUCCION[currentTrazLote].comercializacion;
       }
       
+      let final_contrato_mp = (comercializacion && comercializacion.contrato_mp) ? comercializacion.contrato_mp : 'PENDIENTE';
       let final_contrato = (comercializacion && comercializacion.contrato) ? comercializacion.contrato : (t5.contrato_proveedor || 'PENDIENTE');
       let final_cliente = (comercializacion && comercializacion.cliente) ? comercializacion.cliente : (t5.cliente || 'PENDIENTE');
       let final_factura = (comercializacion && comercializacion.factura) ? comercializacion.factura : (t5.factura || 'Factura: PENDIENTE');
@@ -84555,10 +84556,10 @@ function renderTrazTabContent() {
                 <tr><td colspan="3" style="border:1px solid #000; padding:4px; border-right:none;"><strong>_ Marca:</strong></td> <td colspan="5" style="border:1px solid #000; padding:4px; border-left:none;">${get_c10('marca', t5.marca_camion || 'VOLVO')}</td></tr>
                 
                 <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px;">CONTRATO DE COMPRA DEL LOTE Y ESPECIFICACIONES DE INOCUIDAD - CALIDAD - LEGALIDAD</td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">Proveedor de MP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${get_proveedor()} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Contrato N° ${final_contrato}</td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">Proveedor de MP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${get_proveedor()} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Contrato N° ${final_contrato_mp}</td></tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px;">LISTADO DE CLIENTES A LOS QUE SE ENTREGO EL LOTE EN CUESTIÓN</td></tr>
-              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">NOMBRE DEL CLIENTE:<br><strong>${final_cliente}</strong><br>${final_factura}<br>Contrato: ${final_contrato}</td></tr>
+              <tr><td colspan="8" style="border:1px solid #000; padding:4px;">NOMBRE DEL CLIENTE:<br><strong>${final_cliente}</strong><br>Factura ${final_factura}<br>Contrato: ${final_contrato}</td></tr>
               
               <tr><td colspan="8" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px;">UBICACIÓN DEL LOTE OBSERVADO</td></tr>
                 ${ribHtml5}

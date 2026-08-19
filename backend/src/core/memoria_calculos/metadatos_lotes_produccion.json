@@ -12,9 +12,10 @@
     "conocimiento_carga": "001/2026",
     "inspeccion_num": "01",
     "comercializacion": {
-      "factura": "Febrero",
-      "cliente": "PO CAR25-2071",
-      "contrato": "F-88"
+      "factura": "88",
+      "cliente": "CERTIFIED ORIGINS",
+      "contrato": "PO CAR25-2071",
+      "contrato_mp": "01"
     }
   },
   "RG 02-CV": {
@@ -30,9 +31,10 @@
     "conocimiento_carga": "002/2026",
     "inspeccion_num": "02",
     "comercializacion": {
-      "factura": "Febrero",
-      "cliente": "251.105.488",
-      "contrato": "F-89"
+      "factura": "89",
+      "cliente": "CHELMER FOODS",
+      "contrato": "251.105.488",
+      "contrato_mp": "02"
     }
   },
   "BSI 01-26": {
@@ -48,9 +50,10 @@
     "conocimiento_carga": "003/2026",
     "inspeccion_num": "03",
     "comercializacion": {
-      "factura": "Marzo",
-      "cliente": "P51159",
-      "contrato": "F-90"
+      "factura": "90",
+      "cliente": "REDRIVER",
+      "contrato": "P51159",
+      "contrato_mp": "03"
     }
   },
   "DA 01-CV": {
@@ -105,9 +108,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº07",
     "comercializacion": {
-      "factura": "Marzo",
-      "cliente": "P51311",
-      "contrato": "F-91"
+      "factura": "91",
+      "cliente": "REDRIVER",
+      "contrato": "P51311",
+      "contrato_mp": "04"
     }
   },
   "RG 04-CV": {
@@ -149,9 +153,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº10",
     "comercializacion": {
-      "factura": "Abril",
-      "cliente": "P51312",
-      "contrato": "F-94"
+      "factura": "94",
+      "cliente": "REDRIVER",
+      "contrato": "P51312",
+      "contrato_mp": "07"
     }
   },
   "RE 01-CV": {
@@ -167,9 +172,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº11",
     "comercializacion": {
-      "factura": "Abril",
-      "cliente": "P51313",
-      "contrato": "F-95"
+      "factura": "95",
+      "cliente": "REDRIVER",
+      "contrato": "P51313",
+      "contrato_mp": "08"
     }
   },
   "BSI 02-26": {
@@ -185,9 +191,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº12",
     "comercializacion": {
-      "factura": "Abril",
-      "cliente": "P050703",
-      "contrato": "F-92"
+      "factura": "92",
+      "cliente": "FREEWORLD",
+      "contrato": "P050703",
+      "contrato_mp": "05"
     }
   },
   "BSI 03-26": {
@@ -203,9 +210,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº13",
     "comercializacion": {
-      "factura": "Abril",
-      "cliente": "P51317",
-      "contrato": "F-93"
+      "factura": "93",
+      "cliente": "REDRIVER",
+      "contrato": "P51317",
+      "contrato_mp": "06"
     }
   },
   "BSI 04-26": {
@@ -247,9 +255,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "",
     "comercializacion": {
-      "factura": "JULIO",
-      "cliente": "POPC040343 /40390)",
-      "contrato": "F-106"
+      "factura": "106",
+      "cliente": "FREEWORLD",
+      "contrato": "POPC040343 /40390)",
+      "contrato_mp": "19"
     }
   },
   "DA 03-CV": {
@@ -265,9 +274,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº17",
     "comercializacion": {
-      "factura": "Mayo",
-      "cliente": "P51314",
-      "contrato": "F-96"
+      "factura": "96",
+      "cliente": "REDRIVER",
+      "contrato": "P51314",
+      "contrato_mp": "09"
     }
   },
   "DA 04-CV": {
@@ -283,9 +293,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº18",
     "comercializacion": {
-      "factura": "Mayo",
-      "cliente": "P51315",
-      "contrato": "F-97"
+      "factura": "97",
+      "cliente": "REDRIVER",
+      "contrato": "P51315",
+      "contrato_mp": "10"
     }
   },
   "DA 05-CV": {
@@ -301,9 +312,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "Nº19",
     "comercializacion": {
-      "factura": "JULIO",
-      "cliente": "POPC040343 /40390)",
-      "contrato": "F-106"
+      "factura": "106",
+      "cliente": "FREEWORLD",
+      "contrato": "POPC040343 /40390)",
+      "contrato_mp": "19"
     }
   },
   "AA 03-26": {

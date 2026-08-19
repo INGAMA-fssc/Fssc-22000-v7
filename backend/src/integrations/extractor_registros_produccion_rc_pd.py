@@ -1935,15 +1935,24 @@ def extract_exportado_pd11_from_csv(rows):
 
 
 def parse_rc_pd_15_oferta(rows):
+    import re
     records = []
     for row in rows:
-        if len(row) < 5: continue
+        if len(row) < 6: continue
         
-        factura = str(row[1] or "").strip()
-        cliente = str(row[2] or "").strip()
-        contrato = str(row[3] or "").strip()
+        raw_contrato_mp = str(row[0] or "").strip()
+        contrato_mp = ""
+        if raw_contrato_mp.isdigit():
+            contrato_mp = raw_contrato_mp.zfill(2)
+            
+        contrato = str(row[2] or "").strip()
         
-        if not cliente and not factura:
+        raw_factura = str(row[3] or "").strip()
+        factura = re.sub(r'^[A-Za-z]+[- ]*', '', raw_factura)
+        
+        cliente = str(row[5] or "").strip()
+        
+        if not cliente and not factura and not contrato:
             continue
             
         if "saldos 2024" in cliente.lower() or "ingresos almacenes" in cliente.lower():
@@ -1963,6 +1972,7 @@ def parse_rc_pd_15_oferta(rows):
                 'factura': factura,
                 'cliente': cliente,
                 'contrato': contrato,
+                'contrato_mp': contrato_mp,
                 'lotes_encontrados': lotes
             })
     return records
@@ -2076,7 +2086,8 @@ def build_lote_info_pd02():
                     result[prov_lote]["comercializacion"] = {
                         "factura": rec.get("factura", ""),
                         "cliente": rec.get("cliente", ""),
-                        "contrato": rec.get("contrato", "")
+                        "contrato": rec.get("contrato", ""),
+                        "contrato_mp": rec.get("contrato_mp", "")
                     }
                     
     except Exception as exc:

@@ -2,9 +2,15 @@ window.DASHBOARD_META_GENERATED = {
   "latestRecords": [
     {
       "codigo": "RC.CC.02",
-      "ultimaFecha": "17-08-2026",
-      "ultimaHoja": "PLL 142",
-      "timestamp": "2026-08-17"
+      "ultimaFecha": "18-08-2026",
+      "ultimaHoja": "PLL 143",
+      "timestamp": "2026-08-18"
+    },
+    {
+      "codigo": "RC.CC.10",
+      "ultimaFecha": "15-08-2026",
+      "ultimaHoja": "DA 05- CV",
+      "timestamp": "2026-08-15"
     },
     {
       "codigo": "RC.CC.05",
@@ -41,12 +47,6 @@ window.DASHBOARD_META_GENERATED = {
       "ultimaFecha": "27-07-2026",
       "ultimaHoja": "DA 06-CV",
       "timestamp": "2026-07-27"
-    },
-    {
-      "codigo": "RC.CC.10",
-      "ultimaFecha": "14-07-2026",
-      "ultimaHoja": "BSI 02-26",
-      "timestamp": "2026-07-14"
     },
     {
       "codigo": "RC.CC.13",
@@ -264,6 +264,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.10",
         "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
@@ -271,7 +272,6 @@ window.DASHBOARD_META_GENERATED = {
       ],
       "missing": [
         "RC.CC.09",
-        "RC.CC.10",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -286,6 +286,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.10",
         "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
@@ -294,7 +295,6 @@ window.DASHBOARD_META_GENERATED = {
       "missing": [
         "RC.CC.02",
         "RC.CC.09",
-        "RC.CC.10",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
@@ -423,6 +423,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
+        "RC.CC.10",
         "RC.CC.11",
         "RC.CC.13",
         "RC.CC.14",
@@ -432,7 +433,6 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.04",
         "RC.CC.05",
         "RC.CC.09",
-        "RC.CC.10",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
