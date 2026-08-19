@@ -100621,7 +100621,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "31/1/2026",
-            "num_cc": "001/2026",
+            "num_cc": "15/05",
             "num_insp": "01",
             "tipo": "Medium",
             "cantidad": 200.0,
@@ -100629,7 +100629,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "31/1/2026",
-            "num_cc": "001/2026",
+            "num_cc": "15/05",
             "num_insp": "01",
             "tipo": "Midget",
             "cantidad": 600.0,
@@ -100637,7 +100637,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "31/1/2026",
-            "num_cc": "001/2026",
+            "num_cc": "15/05",
             "num_insp": "01",
             "tipo": "-",
             "cantidad": 800.0,
@@ -100663,7 +100663,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "18/2/2026",
-            "num_cc": "002/2026",
+            "num_cc": "15/05",
             "num_insp": "02",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -100671,7 +100671,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "18/2/2026",
-            "num_cc": "002/2026",
+            "num_cc": "15/05",
             "num_insp": "02",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -100679,7 +100679,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "18/2/2026",
-            "num_cc": "002/2026",
+            "num_cc": "15/05",
             "num_insp": "02",
             "tipo": "-",
             "cantidad": 800.0,
@@ -100705,7 +100705,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "3/3/2026",
-            "num_cc": "003/2026",
+            "num_cc": "15/05",
             "num_insp": "03",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -100713,7 +100713,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "3/3/2026",
-            "num_cc": "003/2026",
+            "num_cc": "15/05",
             "num_insp": "03",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -100721,7 +100721,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "3/3/2026",
-            "num_cc": "003/2026",
+            "num_cc": "15/05",
             "num_insp": "03",
             "tipo": "-",
             "cantidad": 800.0,
@@ -100747,7 +100747,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "25/3/2026",
-            "num_cc": "004/2026",
+            "num_cc": "15/05",
             "num_insp": "04",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -100755,7 +100755,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "25/3/2026",
-            "num_cc": "004/2026",
+            "num_cc": "15/05",
             "num_insp": "04",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -100763,7 +100763,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "25/3/2026",
-            "num_cc": "004/2026",
+            "num_cc": "15/05",
             "num_insp": "04",
             "tipo": "Chipped",
             "cantidad": 47.0,
@@ -100771,7 +100771,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "25/3/2026",
-            "num_cc": "004/2026",
+            "num_cc": "15/05",
             "num_insp": "04",
             "tipo": "Broken\"A\"",
             "cantidad": 53.0,
@@ -100779,7 +100779,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "25/3/2026",
-            "num_cc": "004/2026",
+            "num_cc": "15/05",
             "num_insp": "04",
             "tipo": "-",
             "cantidad": 900.0,
@@ -100805,7 +100805,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "27/03/26",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -100813,7 +100813,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "27/03/26",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -100821,7 +100821,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "27/03/26",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Chipped",
             "cantidad": 30.0,
@@ -100829,7 +100829,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "27/03/26",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Broken\"A\"",
             "cantidad": 70.0,
@@ -100837,7 +100837,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "27/03/26",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -100863,7 +100863,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "4/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -100871,7 +100871,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "4/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -100879,7 +100879,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "4/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 800.0,
@@ -100905,7 +100905,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "7/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 350.0,
@@ -100913,7 +100913,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "7/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 450.0,
@@ -100921,7 +100921,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "7/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Chipped",
             "cantidad": 100.0,
@@ -100929,7 +100929,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "7/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -100955,7 +100955,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "14/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -100963,7 +100963,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "14/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -100971,7 +100971,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "14/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Chipped",
             "cantidad": 40.0,
@@ -100979,7 +100979,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "14/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Broken\"A\"",
             "cantidad": 60.0,
@@ -100987,7 +100987,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "14/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -101013,7 +101013,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "20/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -101021,7 +101021,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "20/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -101029,7 +101029,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "20/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 800.0,
@@ -101055,7 +101055,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "20/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 400.0,
@@ -101063,7 +101063,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "20/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 400.0,
@@ -101071,7 +101071,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "20/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Chipped",
             "cantidad": 26.0,
@@ -101079,7 +101079,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "20/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Broken\"A\"",
             "cantidad": 74.0,
@@ -101087,7 +101087,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "20/4/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -101113,7 +101113,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "16/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -101121,7 +101121,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "16/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -101129,7 +101129,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "16/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Chipped",
             "cantidad": 100.0,
@@ -101137,7 +101137,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "16/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -101163,7 +101163,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 400.0,
@@ -101171,7 +101171,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 400.0,
@@ -101179,7 +101179,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Broken\"A\"",
             "cantidad": 25.0,
@@ -101187,7 +101187,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Broken\"N\"",
             "cantidad": 75.0,
@@ -101195,7 +101195,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -101221,7 +101221,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -101229,7 +101229,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -101237,7 +101237,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Tinny",
             "cantidad": 50.0,
@@ -101245,7 +101245,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Chipped",
             "cantidad": 50.0,
@@ -101253,7 +101253,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "22/5/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -101279,7 +101279,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "4/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -101287,7 +101287,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "4/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -101295,7 +101295,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "4/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Tinny",
             "cantidad": 100.0,
@@ -101303,7 +101303,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "4/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -101329,7 +101329,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "4/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 400.0,
@@ -101337,7 +101337,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "4/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 400.0,
@@ -101345,7 +101345,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "4/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Tinny",
             "cantidad": 50.0,
@@ -101353,7 +101353,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "4/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 850.0,
@@ -101379,7 +101379,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "8/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -101387,7 +101387,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "8/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -101395,7 +101395,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "8/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -101403,7 +101403,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "8/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 500.0,
@@ -101411,7 +101411,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "8/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 1600.0,
@@ -101437,7 +101437,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "17/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 600.0,
@@ -101445,7 +101445,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "17/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 200.0,
@@ -101453,7 +101453,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "17/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Tinny",
             "cantidad": 50.0,
@@ -101461,7 +101461,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "17/7/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 850.0,
@@ -101487,7 +101487,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "1/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 44.0,
@@ -101495,7 +101495,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "1/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 456.0,
@@ -101503,7 +101503,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "1/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Tinny",
             "cantidad": 50.0,
@@ -101511,7 +101511,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "1/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Chipped",
             "cantidad": 350.0,
@@ -101519,7 +101519,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "1/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -101545,7 +101545,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "3/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -101553,7 +101553,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "3/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 200.0,
@@ -101561,7 +101561,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "3/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 200.0,
@@ -101569,7 +101569,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "3/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 200.0,
@@ -101577,7 +101577,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "3/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 900.0,
@@ -101603,7 +101603,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_rows": [
           {
             "fecha": "10/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 300.0,
@@ -101611,7 +101611,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "10/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Medium",
             "cantidad": 200.0,
@@ -101619,7 +101619,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "10/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 100.0,
@@ -101627,7 +101627,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "10/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Midget",
             "cantidad": 200.0,
@@ -101635,7 +101635,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "10/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "Chipped",
             "cantidad": 50.0,
@@ -101643,7 +101643,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "10/8/2026",
-            "num_cc": "",
+            "num_cc": "15/05",
             "num_insp": "",
             "tipo": "-",
             "cantidad": 850.0,
@@ -135103,6 +135103,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               7.0,
               1882026.0,
               0.0,
+              190826.0,
               2972026.0,
               0.0,
               0.0,
@@ -135121,6 +135122,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "TOTAL",
               "Fecha Sancochado",
               "TOTAL",
+              "Fecha Sancochado",
               "Fecha Quebrado",
               "TOTAL",
               "TOTAL",
@@ -135131,7 +135133,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "min": 0.0,
             "max": 2972026.0,
-            "avg": 431682.375
+            "avg": 417514.3529
           },
           "CONV.16": {
             "valor": 0.0,
@@ -138151,7 +138153,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "hist": [
           395.8182,
           2.0,
-          431682.375,
+          417514.3529,
           67.6552
         ],
         "labels": [
@@ -138161,8 +138163,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.09"
         ],
         "min": 2.0,
-        "max": 431682.375,
-        "avg": 108036.9621
+        "max": 417514.3529,
+        "avg": 104494.9566
       },
       "Columna 4": {
         "valor": 190.6844,
@@ -144276,10 +144278,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total_general": "—"
       },
       "RC.PD.09": {
-        "rows": 142,
+        "rows": 130,
         "metrics": {
           "BENEFICIADORA Responsable de control dìa Responsable de control noche Responsable de Seguimiento: Lote de Proveedor": {
-            "valor": 275.0,
+            "valor": 800.0,
             "hist": [
               1900.0,
               2000.0,
@@ -144296,9 +144298,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               700.0,
               800.0,
               900.0,
-              275.0,
-              1.0,
-              1800.0,
               1900.0,
               2000.0,
               2100.0,
@@ -144315,8 +144314,26 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               800.0,
               900.0,
               1000.0,
-              275.0,
-              1.0,
+              1100.0,
+              1200.0,
+              1300.0,
+              1400.0,
+              2300.0,
+              0.0,
+              100.0,
+              200.0,
+              300.0,
+              400.0,
+              500.0,
+              600.0,
+              700.0,
+              800.0,
+              900.0,
+              1000.0,
+              1100.0,
+              1200.0,
+              1300.0,
+              1400.0,
               1800.0,
               1900.0,
               2000.0,
@@ -144331,28 +144348,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               500.0,
               600.0,
               700.0,
-              800.0,
-              900.0,
-              1000.0,
-              275.0,
-              1800.0,
-              1900.0,
-              2000.0,
-              2100.0,
-              2200.0,
-              2300.0,
-              0.0,
-              100.0,
-              200.0,
-              300.0,
-              400.0,
-              500.0,
-              600.0,
-              700.0,
-              800.0,
-              900.0,
-              1000.0,
-              275.0
+              800.0
             ],
             "labels": [
               "19:00",
@@ -144370,9 +144366,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "7:00",
               "8:00",
               "9:00",
-              "NOTA: La temperatura de los hornos debe mantenerce minimamente por 2 horas 75 °C, para reducir la carga microbiana a niveles aceptable",
-              "Horno: Nº 1",
-              "18:00",
               "19:00",
               "20:00",
               "21:00",
@@ -144389,8 +144382,26 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "8:00",
               "9:00",
               "10:00",
-              "NOTA: La temperatura de los hornos debe mantenerce minimamente por 2 horas 75 °C, para reducir la carga microbiana a niveles aceptable",
-              "Horno: Nº 1",
+              "11:00",
+              "12:00",
+              "13:00",
+              "14:00",
+              "23:00",
+              "0:00",
+              "1:00",
+              "2:00",
+              "3:00",
+              "4:00",
+              "5:00",
+              "6:00",
+              "7:00",
+              "8:00",
+              "9:00",
+              "10:00",
+              "11:00",
+              "12:00",
+              "13:00",
+              "14:00",
               "18:00",
               "19:00",
               "20:00",
@@ -144405,35 +144416,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "5:00",
               "6:00",
               "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "NOTA: La temperatura de los hornos debe mantenerce minimamente por 2 horas 75 °C, para reducir la carga microbiana a niveles aceptable",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "NOTA: La temperatura de los hornos debe mantenerce minimamente por 2 horas 75 °C, para reducir la carga microbiana a niveles aceptable"
+              "8:00"
             ],
             "min": 0.0,
             "max": 2300.0,
-            "avg": 965.3056
+            "avg": 980.303
           },
           "Columna 2": {
-            "valor": 55.0,
+            "valor": 50.0,
             "hist": [
               40.0,
               55.0,
@@ -144450,57 +144440,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               63.0,
               60.0,
               57.0,
-              27.0,
-              46.0,
-              63.0,
-              66.0,
-              69.0,
+              26.0,
+              44.0,
+              56.0,
+              62.0,
+              70.0,
               73.0,
               76.0,
               76.0,
-              77.0,
-              78.0,
+              76.0,
+              70.0,
+              65.0,
+              53.0,
+              59.0,
+              60.0,
+              75.0,
               75.0,
               72.0,
-              69.0,
               70.0,
-              69.0,
+              71.0,
               65.0,
-              62.0,
-              40.0,
-              56.0,
-              64.0,
-              67.0,
-              70.0,
-              73.0,
-              76.0,
-              76.0,
-              76.0,
-              77.0,
-              78.0,
-              76.0,
-              74.0,
-              70.0,
-              68.0,
-              65.0,
-              60.0,
+              38.0,
               50.0,
-              52.0,
-              55.0,
-              64.0,
+              58.0,
+              66.0,
+              76.0,
+              76.0,
+              76.0,
+              78.0,
+              77.0,
+              65.0,
               70.0,
+              73.0,
+              75.0,
+              75.0,
+              73.0,
+              67.0,
+              33.0,
+              50.0,
+              59.0,
+              68.0,
               73.0,
               76.0,
               76.0,
+              76.0,
+              78.0,
               77.0,
-              75.0,
-              75.0,
               70.0,
               65.0,
-              60.0,
-              60.0,
-              55.0,
-              55.0
+              58.0,
+              54.0,
+              50.0
             ],
             "labels": [
               "19:00",
@@ -144518,7 +144508,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "7:00",
               "8:00",
               "9:00",
-              "18:00",
               "19:00",
               "20:00",
               "21:00",
@@ -144535,11 +144524,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "8:00",
               "9:00",
               "10:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
+              "11:00",
+              "12:00",
+              "13:00",
+              "14:00",
               "23:00",
               "0:00",
               "1:00",
@@ -144552,6 +144540,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "8:00",
               "9:00",
               "10:00",
+              "11:00",
+              "12:00",
+              "13:00",
+              "14:00",
               "18:00",
               "19:00",
               "20:00",
@@ -144566,16 +144558,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "5:00",
               "6:00",
               "7:00",
-              "8:00",
-              "9:00",
-              "10:00"
+              "8:00"
             ],
-            "min": 27.0,
+            "min": 26.0,
             "max": 78.0,
-            "avg": 66.9091
+            "avg": 66.0455
           },
           "REGISTRO CONTROL DE ALMENDRA PELADA DESHIDRATADA René Beyuma Cuéllar Hugo Dumay Cuata Elmo f. Espinoza Trujillo MB 01-CV": {
-            "valor": 100.0,
+            "valor": 10.4,
             "hist": [
               0.15,
               5082026.0,
@@ -144592,8 +144582,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               13082026.0,
               2.0,
               27.0,
-              69.0,
-              62.0,
               3570.7,
               3126.0,
               444.7,
@@ -144601,102 +144589,92 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.15,
               12082026.0,
               150826.0,
-              40.0,
+              39.0,
               68.0,
-              60.0,
               3242.2,
-              2912.0,
-              330.2,
-              10.18,
+              2916.0,
+              326.2,
+              10.06,
               0.15,
               17082026.0,
               19082026.0,
               2.0,
               51.0,
-              60.0,
-              55.0,
+              51.0,
               3395.2,
-              3395.2,
-              100.0
+              3042.0,
+              353.2,
+              10.4
             ],
             "labels": [
-              "Lote de Trazabilidad",
-              "Fecha Ingreso a Hornos",
-              "Fecha Salida a Hornos",
-              "Horno: Nº",
+              "M1",
+              "M2",
+              "M3",
+              "M4",
               "19:00",
               "9:00",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Lote de Trazabilidad",
-              "Fecha Ingreso a Hornos",
-              "Fecha Salida a Hornos",
-              "Horno: Nº 1",
+              "M23",
+              "M24",
+              "M25",
+              "M26",
+              "M34",
+              "M35",
+              "M36",
+              "M37",
+              "19:00",
+              "M60",
+              "M61",
+              "M62",
+              "M63",
+              "M71",
+              "M72",
+              "M73",
+              "23:00",
+              "14:00",
+              "M92",
+              "M93",
+              "M94",
+              "M95",
+              "M103",
+              "M104",
+              "M105",
+              "M106",
               "18:00",
               "8:00",
-              "10:00",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Lote de Trazabilidad",
-              "Fecha Ingreso a Hornos",
-              "Fecha Salida a Hornos",
-              "18:00",
-              "8:00",
-              "10:00",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Lote de Trazabilidad",
-              "Fecha Ingreso a Hornos",
-              "Fecha Salida a Hornos",
-              "Horno: Nº",
-              "18:00",
-              "8:00",
-              "10:00",
-              "Ingreso kg a Hornos",
-              "Merma kg",
-              "Merma %"
+              "M126",
+              "M127",
+              "M128",
+              "M129"
             ],
             "min": 0.15,
             "max": 19082026.0,
-            "avg": 2140292.4771
+            "avg": 2309253.8379
           },
           "Org": {
             "valor": 3.3,
             "hist": [
               14.0,
-              3.4,
               14.3,
-              3.8,
+              6.0,
               3.3,
               15.8,
-              3.5,
-              3.2,
+              3.4,
               18.6,
-              4.0,
               3.3
             ],
             "labels": [
               "19:00",
-              "9:00",
-              "18:00",
+              "19:00",
               "8:00",
-              "10:00",
+              "14:00",
+              "23:00",
+              "14:00",
               "18:00",
-              "8:00",
-              "10:00",
-              "18:00",
-              "8:00",
-              "10:00"
+              "8:00"
             ],
-            "min": 3.2,
+            "min": 3.3,
             "max": 18.6,
-            "avg": 7.9273
+            "avg": 9.8375
           },
           "FT": {
             "valor": 100.0,
@@ -144718,28 +144696,28 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               100.0
             ],
             "labels": [
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Ingreso kg a Hornos",
-              "Merma kg",
-              "Merma %"
+              "M23",
+              "M24",
+              "M25",
+              "M26",
+              "M60",
+              "M61",
+              "M62",
+              "M63",
+              "M92",
+              "M93",
+              "M94",
+              "M95",
+              "M126",
+              "M128",
+              "M129"
             ],
             "min": 11.18,
             "max": 444.7,
             "avg": 209.4513
           },
           "Firma Firma Firma Conv.": {
-            "valor": 100.0,
+            "valor": 17.97,
             "hist": [
               136.0,
               3221.4,
@@ -144753,40 +144731,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               12.31,
               140.0,
               3683.2,
-              3301.0,
-              382.2,
-              10.38,
+              3305.0,
+              378.2,
+              10.27,
               142.0,
               3708.2,
-              0.0,
-              3708.2,
-              100.0
+              3042.0,
+              666.2,
+              17.97
             ],
             "labels": [
-              "Fecha Ingreso a Hornos",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Fecha Ingreso a Hornos",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Fecha Ingreso a Hornos",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Fecha Ingreso a Hornos",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %"
+              "M2",
+              "M23",
+              "M24",
+              "M25",
+              "M26",
+              "M35",
+              "M60",
+              "M61",
+              "M62",
+              "M63",
+              "M72",
+              "M92",
+              "M93",
+              "M94",
+              "M95",
+              "M104",
+              "M126",
+              "M127",
+              "M128",
+              "M129"
             ],
-            "min": 0.0,
+            "min": 10.27,
             "max": 4015.4,
-            "avg": 1497.3295
+            "avg": 1493.2225
           },
           "Lote de Proveedor": {
             "valor": 1000.0,
@@ -144822,14 +144800,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               600.0,
               700.0,
               800.0,
-              900.0,
               1000.0,
               1100.0,
-              1800.0,
-              1900.0,
-              2000.0,
-              2100.0,
-              2200.0,
               2300.0,
               0.0,
               100.0,
@@ -144876,12 +144848,24 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "7:00",
               "8:00",
               "9:00",
-              "M22",
-              "18:00",
+              "M21",
               "19:00",
               "20:00",
               "21:00",
               "22:00",
+              "23:00",
+              "0:00",
+              "1:00",
+              "2:00",
+              "3:00",
+              "4:00",
+              "5:00",
+              "6:00",
+              "7:00",
+              "8:00",
+              "9:00",
+              "11:00",
+              "12:00",
               "23:00",
               "0:00",
               "1:00",
@@ -144894,7 +144878,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "8:00",
               "9:00",
               "10:00",
-              "M60",
               "18:00",
               "19:00",
               "20:00",
@@ -144910,29 +144893,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "6:00",
               "7:00",
               "8:00",
-              "9:00",
-              "10:00",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00"
+              "M123",
+              "M124"
             ],
             "min": 0.0,
             "max": 2300.0,
-            "avg": 1048.5294
+            "avg": 974.1935
           },
           "Columna 9": {
             "valor": 0.0,
@@ -144946,31 +144912,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               309.1,
               11.39,
               2626.1,
-              2316.0,
-              310.1,
-              11.81,
+              2375.0,
+              251.1,
+              9.56,
               0.0,
               0.0
             ],
             "labels": [
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Ingreso kg a Hornos",
-              "Merma kg"
+              "M23",
+              "M24",
+              "M25",
+              "M26",
+              "M60",
+              "M61",
+              "M62",
+              "M63",
+              "M92",
+              "M93",
+              "M94",
+              "M95",
+              "M126",
+              "M128"
             ],
             "min": 0.0,
             "max": 2713.1,
-            "avg": 1135.2436
+            "avg": 1135.0829
           },
           "MB 01-CV": {
             "valor": 0.15,
@@ -144993,46 +144959,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               60.0,
               57.0,
               0.15,
-              40.0,
-              53.0,
-              60.0,
-              65.0,
-              69.0,
-              72.0,
-              76.0,
-              76.0,
-              77.0,
-              78.0,
-              76.0,
-              76.0,
+              32.0,
+              44.0,
+              57.0,
+              66.0,
               73.0,
+              76.0,
+              76.0,
+              76.0,
+              78.0,
+              77.0,
               70.0,
-              68.0,
-              65.0,
+              67.0,
+              63.0,
+              60.0,
+              60.0,
               67.0,
               60.0,
               0.15,
               30.0,
-              44.0,
-              56.0,
+              50.0,
               60.0,
-              67.0,
-              72.0,
-              76.0,
-              76.0,
-              77.0,
-              76.0,
-              76.0,
-              75.0,
-              73.0,
-              70.0,
-              70.0,
               68.0,
-              65.0,
+              76.0,
+              76.0,
+              76.0,
+              70.0,
+              57.0,
+              60.0,
+              63.0,
+              67.0,
               0.15
             ],
             "labels": [
-              "Lote de Trazabilidad",
+              "M1",
               "19:00",
               "20:00",
               "21:00",
@@ -145048,13 +145008,26 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "7:00",
               "8:00",
               "9:00",
-              "M22",
-              "Lote de Trazabilidad",
-              "18:00",
+              "M21",
+              "M34",
               "19:00",
               "20:00",
               "21:00",
               "22:00",
+              "23:00",
+              "0:00",
+              "1:00",
+              "2:00",
+              "3:00",
+              "4:00",
+              "5:00",
+              "6:00",
+              "7:00",
+              "8:00",
+              "9:00",
+              "11:00",
+              "12:00",
+              "M71",
               "23:00",
               "0:00",
               "1:00",
@@ -145067,33 +145040,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "8:00",
               "9:00",
               "10:00",
-              "M60",
-              "Lote de Trazabilidad",
-              "18:00",
-              "19:00",
-              "20:00",
-              "21:00",
-              "22:00",
-              "23:00",
-              "0:00",
-              "1:00",
-              "2:00",
-              "3:00",
-              "4:00",
-              "5:00",
-              "6:00",
-              "7:00",
-              "8:00",
-              "9:00",
-              "10:00",
-              "Lote de Trazabilidad"
+              "M103"
             ],
             "min": 0.15,
             "max": 78.0,
-            "avg": 61.1382
+            "avg": 58.4816
           },
           "Límite crítico: Límite Operacional:": {
-            "valor": 65.0,
+            "valor": 31.0,
             "hist": [
               882026.0,
               12082026.0,
@@ -145101,34 +145055,30 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               29.0,
               1182026.0,
               140826.0,
-              40.0,
-              68.0,
+              33.0,
+              62.0,
               60.0,
               14082026.0,
               17082026.0,
-              30.0,
-              70.0,
-              65.0
+              31.0
             ],
             "labels": [
-              "Fecha Ingreso a Hornos",
-              "Fecha Salida a Hornos",
-              "Horno: Nº",
+              "M2",
+              "M3",
+              "M4",
               "19:00",
-              "Fecha Ingreso a Hornos",
-              "Fecha Salida a Hornos",
-              "18:00",
-              "8:00",
-              "M60",
-              "Fecha Ingreso a Hornos",
-              "Fecha Salida a Hornos",
-              "18:00",
-              "8:00",
-              "10:00"
+              "M35",
+              "M36",
+              "19:00",
+              "9:00",
+              "12:00",
+              "M72",
+              "M73",
+              "23:00"
             ],
             "min": 2.0,
             "max": 17082026.0,
-            "avg": 3246522.8571
+            "avg": 3787597.75
           },
           "RC.PD.09 No. Revisión: 02 Vigente a partir del 05/01/26 Org": {
             "valor": 0.0,
@@ -145143,7 +145093,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.02,
               50126.0,
               15.5,
-              3.8,
+              3.4,
               3.1,
               285.0,
               250.0,
@@ -145153,8 +145103,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.02,
               50126.0,
               18.0,
-              3.5,
-              3.3,
+              3.4,
               208.0,
               184.0,
               24.0,
@@ -145167,40 +145116,39 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             ],
             "labels": [
               "19:00",
-              "M22",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "BENEFICIADORA",
-              "M31",
-              "M32",
-              "18:00",
-              "8:00",
+              "M21",
+              "M23",
+              "M24",
+              "M25",
+              "M26",
+              "M27",
+              "M28",
+              "M29",
+              "19:00",
+              "9:00",
+              "12:00",
               "M60",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "BENEFICIADORA",
-              "M69",
-              "M70",
-              "18:00",
-              "8:00",
+              "M61",
+              "M62",
+              "M63",
+              "M64",
+              "M65",
+              "M66",
+              "23:00",
               "10:00",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "BENEFICIADORA",
-              "M106",
-              "M107",
-              "Merma kg",
-              "Merma %"
+              "M92",
+              "M93",
+              "M94",
+              "M95",
+              "M96",
+              "M97",
+              "M98",
+              "M128",
+              "M129"
             ],
             "min": 0.0,
             "max": 50126.0,
-            "avg": 4904.4252
+            "avg": 5067.7793
           },
           "75 °C 75 - 80 °C FT": {
             "valor": 0.0,
@@ -145216,9 +145164,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               11.48,
               75.0,
               2834.1,
-              2500.0,
-              334.1,
-              11.79,
+              2559.0,
+              275.1,
+              9.71,
               75.0,
               0.0,
               0.0,
@@ -145226,29 +145174,29 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0
             ],
             "labels": [
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Responsable de control dìa",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Responsable de control dìa",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %",
-              "Responsable de control dìa",
-              "Ingreso kg a Hornos",
-              "Salida kg a Embalado",
-              "Merma kg",
-              "Merma %"
+              "M23",
+              "M24",
+              "M25",
+              "M26",
+              "M30",
+              "M60",
+              "M61",
+              "M62",
+              "M63",
+              "M67",
+              "M92",
+              "M93",
+              "M94",
+              "M95",
+              "M99",
+              "M126",
+              "M127",
+              "M128",
+              "M129"
             ],
             "min": 0.0,
             "max": 2998.1,
-            "avg": 928.9316
+            "avg": 928.8221
           }
         },
         "latestDate": "",
@@ -145313,15 +145261,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 139.0
           },
           "Columna 4": {
-            "valor": 17167.0,
+            "valor": 20272.0,
             "hist": [
               2851.0,
               2524.0,
               3521.0,
               2654.0,
-              3301.0,
-              2316.0,
-              17167.0
+              3305.0,
+              2375.0,
+              3042.0,
+              20272.0
             ],
             "labels": [
               "M2",
@@ -145330,23 +145279,24 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M5",
               "M6",
               "M7",
+              "M8",
               "M11"
             ],
-            "min": 2316.0,
-            "max": 17167.0,
-            "avg": 4904.8571
+            "min": 2375.0,
+            "max": 20272.0,
+            "avg": 5068.0
           },
           "Columna 5": {
-            "valor": 198.0,
+            "valor": 185.0,
             "hist": [
-              30.0,
+              17.0,
               15.0,
               28.0,
               31.0,
               31.0,
               39.0,
               24.0,
-              198.0
+              185.0
             ],
             "labels": [
               "M2",
@@ -145359,20 +145309,20 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M11"
             ],
             "min": 15.0,
-            "max": 198.0,
-            "avg": 49.5
+            "max": 185.0,
+            "avg": 46.25
           },
           "CONV.15": {
-            "valor": 17341.0,
+            "valor": 17391.0,
             "hist": [
-              2881.0,
+              2868.0,
               2539.0,
               3549.0,
               2685.0,
-              3332.0,
-              2355.0,
-              24.0,
-              17341.0
+              3336.0,
+              2414.0,
+              3066.0,
+              17391.0
             ],
             "labels": [
               "M2",
@@ -145384,9 +145334,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M8",
               "M11"
             ],
-            "min": 24.0,
-            "max": 17341.0,
-            "avg": 4338.25
+            "min": 2414.0,
+            "max": 17391.0,
+            "avg": 4731.0
           },
           "Columna 7": {
             "valor": -32.0,
@@ -145413,7 +145363,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": -32.0
           },
           "Columna 8": {
-            "valor": 360.0,
+            "valor": 377.0,
             "hist": [
               100.0,
               24.0,
@@ -145421,8 +145371,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               54.0,
               33.0,
               58.0,
-              49.0,
-              360.0
+              66.0,
+              377.0
             ],
             "labels": [
               "M2",
@@ -145435,8 +145385,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M11"
             ],
             "min": 24.0,
-            "max": 360.0,
-            "avg": 90.0
+            "max": 377.0,
+            "avg": 94.25
           },
           "REGISTRO CONTROL DE ALMENDRA EMBALADA": {
             "valor": 32.0,
@@ -145489,16 +145439,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": -32.0
           },
           "Columna 11": {
-            "valor": 444.0,
+            "valor": 455.0,
             "hist": [
               25.0,
               80.0,
               108.0,
               50.0,
               104.0,
-              55.0,
-              22.0,
-              444.0
+              38.0,
+              50.0,
+              455.0
             ],
             "labels": [
               "M2",
@@ -145510,9 +145460,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M8",
               "M11"
             ],
-            "min": 22.0,
-            "max": 444.0,
-            "avg": 111.0
+            "min": 25.0,
+            "max": 455.0,
+            "avg": 113.75
           },
           "Columna 12": {
             "valor": 29.0,
@@ -145793,16 +145743,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": -14.0
           },
           "Columna 23": {
-            "valor": 29.0,
+            "valor": 25.0,
             "hist": [
               2.0,
               4.0,
               5.0,
               7.0,
               4.0,
-              4.0,
               3.0,
-              29.0
+              25.0
             ],
             "labels": [
               "M2",
@@ -145810,13 +145759,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M4",
               "M5",
               "M6",
-              "M7",
               "M8",
               "M11"
             ],
             "min": 2.0,
-            "max": 29.0,
-            "avg": 7.25
+            "max": 25.0,
+            "avg": 7.1429
           },
           "Columna 24": {
             "valor": 36.0,
@@ -145921,26 +145869,24 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 4.5
           },
           "Columna 28": {
-            "valor": 196.3,
+            "valor": 131.1,
             "hist": [
-              24.7,
+              11.7,
               29.6,
               37.1,
               52.7,
-              52.2,
-              196.3
+              131.1
             ],
             "labels": [
               "M2",
               "M3",
               "M4",
               "M5",
-              "M6",
               "M11"
             ],
-            "min": 24.7,
-            "max": 196.3,
-            "avg": 65.4333
+            "min": 11.7,
+            "max": 131.1,
+            "avg": 52.44
           },
           "Columna 29": {
             "valor": 196.0,
@@ -145995,16 +145941,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 1.9
           },
           "Columna 31": {
-            "valor": 963.0,
+            "valor": 987.0,
             "hist": [
               142.0,
               124.0,
               174.0,
               130.0,
               162.0,
+              117.0,
               138.0,
-              93.0,
-              963.0
+              987.0
             ],
             "labels": [
               "M2",
@@ -146016,21 +145962,21 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M8",
               "M11"
             ],
-            "min": 93.0,
-            "max": 963.0,
-            "avg": 240.75
+            "min": 117.0,
+            "max": 987.0,
+            "avg": 246.75
           },
           "Columna 32": {
-            "valor": 19659.9,
+            "valor": 20074.7,
             "hist": [
-              2881.0,
+              2868.0,
               2539.0,
               3549.0,
               2685.0,
-              3332.0,
-              2785.2,
-              1888.7,
-              19659.9
+              3279.8,
+              2365.2,
+              2788.7,
+              20074.7
             ],
             "labels": [
               "M2",
@@ -146042,9 +145988,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M8",
               "M11"
             ],
-            "min": 1888.7,
-            "max": 19659.9,
-            "avg": 4914.975
+            "min": 2365.2,
+            "max": 20074.7,
+            "avg": 5018.675
           },
           "Columna 33": {
             "valor": 0.0,
@@ -146053,9 +145999,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0,
               0.0,
               0.0,
-              0.0,
-              430.2,
-              1864.7,
+              -56.2,
+              -48.8,
+              -277.3,
               0.0,
               0.0
             ],
@@ -146070,9 +146016,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M9",
               "M10"
             ],
-            "min": 0.0,
-            "max": 1864.7,
-            "avg": 254.9889
+            "min": -277.3,
+            "max": 0.0,
+            "avg": -42.4778
           }
         },
         "latestDate": "",
@@ -146255,8 +146201,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               54.0,
               33.0,
               58.0,
-              49.0,
-              360.0,
+              66.0,
+              377.0,
               13.0,
               13.0,
               16.0,
@@ -146285,8 +146231,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M24"
             ],
             "min": 13.0,
-            "max": 360.0,
-            "avg": 57.875
+            "max": 377.0,
+            "avg": 60.0
           },
           "Columna 8": {
             "valor": 6751498.0,
@@ -146372,9 +146318,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               108.0,
               50.0,
               104.0,
-              55.0,
-              22.0,
-              444.0,
+              38.0,
+              50.0,
+              455.0,
               2.0,
               3.0,
               3.0,
@@ -146403,8 +146349,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M24"
             ],
             "min": 2.0,
-            "max": 444.0,
-            "avg": 58.75
+            "max": 455.0,
+            "avg": 60.125
           },
           "Columna 11": {
             "valor": 6751498.0,
@@ -146485,7 +146431,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": -23.0
           },
           "Columna 13": {
-            "valor": 29.0,
+            "valor": 25.0,
             "hist": [
               0.0,
               0.0,
@@ -146500,9 +146446,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               5.0,
               7.0,
               4.0,
-              4.0,
               3.0,
-              29.0
+              25.0
             ],
             "labels": [
               "M5",
@@ -146518,27 +146463,26 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M18",
               "M19",
               "M20",
-              "M21",
               "M22",
               "M24"
             ],
             "min": 0.0,
-            "max": 29.0,
-            "avg": 3.625
+            "max": 25.0,
+            "avg": 3.3333
           },
           "Columna 14": {
-            "valor": 804.0,
+            "valor": 832.0,
             "hist": [
               125.0,
               104.0,
               150.0,
               104.0,
               137.0,
-              113.0,
-              71.0,
+              96.0,
+              116.0,
               0.0,
               0.0,
-              804.0
+              832.0
             ],
             "labels": [
               "M5",
@@ -146553,8 +146497,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M14"
             ],
             "min": 0.0,
-            "max": 804.0,
-            "avg": 160.8
+            "max": 832.0,
+            "avg": 166.4
           },
           "Firma: ________________ Firma: _________________": {
             "valor": 1.0,
@@ -146583,17 +146527,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "avg": 0.25
           },
           "RC.PD.11 No. Revisión: 02 Vigente a partir del 05-01-26": {
-            "valor": 159.0,
+            "valor": 155.0,
             "hist": [
               17.0,
               20.0,
               24.0,
               26.0,
               25.0,
-              25.0,
+              21.0,
               22.0,
               0.0,
-              159.0
+              155.0
             ],
             "labels": [
               "M16",
@@ -146607,31 +146551,31 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M24"
             ],
             "min": 0.0,
-            "max": 159.0,
-            "avg": 35.3333
+            "max": 155.0,
+            "avg": 34.4444
           },
           "Columna 17": {
-            "valor": 3180.0,
+            "valor": 3100.0,
             "hist": [
               2500.0,
               2080.0,
               3000.0,
               2080.0,
               2740.0,
-              2260.0,
-              1420.0,
+              1920.0,
+              2320.0,
               0.0,
               0.0,
-              16080.0,
+              16640.0,
               340.0,
               400.0,
               480.0,
               520.0,
               500.0,
-              500.0,
+              420.0,
               440.0,
               0.0,
-              3180.0
+              3100.0
             ],
             "labels": [
               "M5",
@@ -146655,8 +146599,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M24"
             ],
             "min": 0.0,
-            "max": 16080.0,
-            "avg": 2027.3684
+            "max": 16640.0,
+            "avg": 2077.8947
           }
         },
         "latestDate": "",
@@ -146674,7 +146618,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total_general": "—"
       },
       "RC.PD.12": {
-        "rows": 15,
+        "rows": 16,
         "metrics": {
           "Columna 3": {
             "valor": 142.0,
@@ -146688,20 +146632,20 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               142.0
             ],
             "labels": [
-              "M4",
               "M5",
               "M6",
               "M7",
               "M8",
               "M9",
-              "M10"
+              "M10",
+              "M11"
             ],
             "min": 136.0,
             "max": 142.0,
             "avg": 139.0
           },
           "Columna 4": {
-            "valor": 360.0,
+            "valor": 377.0,
             "hist": [
               100.0,
               24.0,
@@ -146709,39 +146653,38 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               54.0,
               33.0,
               58.0,
-              49.0,
-              360.0
+              66.0,
+              377.0
             ],
             "labels": [
-              "M4",
               "M5",
               "M6",
               "M7",
               "M8",
               "M9",
               "M10",
-              "M13"
+              "M11",
+              "M14"
             ],
             "min": 24.0,
-            "max": 360.0,
-            "avg": 90.0
+            "max": 377.0,
+            "avg": 94.25
           },
           "Columna 6": {
-            "valor": 2063.0,
+            "valor": 690.0,
             "hist": [
-              1703.0,
-              1803.0,
-              1827.0,
-              1869.0,
-              1923.0,
-              1956.0,
-              2014.0,
-              2063.0,
-              2063.0,
-              2063.0
+              613.0,
+              713.0,
+              737.0,
+              779.0,
+              833.0,
+              866.0,
+              924.0,
+              690.0,
+              690.0,
+              690.0
             ],
             "labels": [
-              "M3",
               "M4",
               "M5",
               "M6",
@@ -146750,54 +146693,54 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M9",
               "M10",
               "M11",
-              "M12"
+              "M12",
+              "M13"
             ],
-            "min": 1703.0,
-            "max": 2063.0,
-            "avg": 1928.4
+            "min": 613.0,
+            "max": 924.0,
+            "avg": 753.5
           },
           "CONV.15": {
-            "valor": 444.0,
+            "valor": 455.0,
             "hist": [
               25.0,
               80.0,
               108.0,
               50.0,
               104.0,
-              55.0,
-              22.0,
-              444.0
+              38.0,
+              50.0,
+              455.0
             ],
             "labels": [
-              "M4",
               "M5",
               "M6",
               "M7",
               "M8",
               "M9",
               "M10",
-              "M13"
+              "M11",
+              "M14"
             ],
-            "min": 22.0,
-            "max": 444.0,
-            "avg": 111.0
+            "min": 25.0,
+            "max": 455.0,
+            "avg": 113.75
           },
           "Columna 9": {
-            "valor": 1403.0,
+            "valor": 514.0,
             "hist": [
-              959.0,
-              984.0,
-              1064.0,
-              1172.0,
-              1222.0,
-              1326.0,
-              1381.0,
-              1403.0,
-              1403.0,
-              1403.0
+              459.0,
+              484.0,
+              564.0,
+              672.0,
+              722.0,
+              826.0,
+              864.0,
+              514.0,
+              514.0,
+              514.0
             ],
             "labels": [
-              "M3",
               "M4",
               "M5",
               "M6",
@@ -146806,11 +146749,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M9",
               "M10",
               "M11",
-              "M12"
+              "M12",
+              "M13"
             ],
-            "min": 959.0,
-            "max": 1403.0,
-            "avg": 1231.7
+            "min": 459.0,
+            "max": 864.0,
+            "avg": 613.3
           },
           "Columna 10": {
             "valor": 0.0,
@@ -146825,14 +146769,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               0.0
             ],
             "labels": [
-              "M4",
               "M5",
               "M6",
               "M7",
               "M8",
               "M9",
               "M10",
-              "M13"
+              "M11",
+              "M14"
             ],
             "min": 0.0,
             "max": 0.0,
@@ -146841,20 +146785,19 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "Columna 12": {
             "valor": 443.0,
             "hist": [
-              155.0,
-              155.0,
-              155.0,
-              155.0,
-              155.0,
-              155.0,
-              155.0,
-              155.0,
-              155.0,
-              155.0,
+              243.0,
+              243.0,
+              243.0,
+              243.0,
+              243.0,
+              243.0,
+              243.0,
+              243.0,
+              243.0,
+              243.0,
               443.0
             ],
             "labels": [
-              "M3",
               "M4",
               "M5",
               "M6",
@@ -146864,11 +146807,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M10",
               "M11",
               "M12",
-              "M14"
+              "M13",
+              "M15"
             ],
-            "min": 155.0,
+            "min": 243.0,
             "max": 443.0,
-            "avg": 181.1818
+            "avg": 261.1818
           },
           "Columna 13": {
             "valor": 103.0,
@@ -146883,35 +146827,34 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               103.0
             ],
             "labels": [
-              "M4",
               "M5",
               "M6",
               "M7",
               "M8",
               "M9",
               "M10",
-              "M13"
+              "M11",
+              "M14"
             ],
             "min": 13.0,
             "max": 103.0,
             "avg": 25.75
           },
           "Columna 15": {
-            "valor": 487.0,
+            "valor": 63.0,
             "hist": [
-              384.0,
-              397.0,
-              410.0,
-              426.0,
-              442.0,
-              458.0,
-              473.0,
-              487.0,
-              487.0,
-              487.0
+              110.0,
+              123.0,
+              136.0,
+              152.0,
+              168.0,
+              184.0,
+              199.0,
+              63.0,
+              63.0,
+              63.0
             ],
             "labels": [
-              "M3",
               "M4",
               "M5",
               "M6",
@@ -146920,11 +146863,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M9",
               "M10",
               "M11",
-              "M12"
+              "M12",
+              "M13"
             ],
-            "min": 384.0,
-            "max": 487.0,
-            "avg": 445.1
+            "min": 63.0,
+            "max": 199.0,
+            "avg": 126.1
           },
           "Columna 16": {
             "valor": 26.0,
@@ -146939,35 +146883,34 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               26.0
             ],
             "labels": [
-              "M4",
               "M5",
               "M6",
               "M7",
               "M8",
               "M9",
               "M10",
-              "M13"
+              "M11",
+              "M14"
             ],
             "min": 2.0,
             "max": 26.0,
             "avg": 6.5
           },
           "Firma: _____________________________________________________ Firma: _____________________________________________________": {
-            "valor": 474.0,
+            "valor": 496.0,
             "hist": [
-              448.0,
-              450.0,
-              453.0,
-              456.0,
-              459.0,
-              463.0,
-              469.0,
-              474.0,
-              474.0,
-              474.0
+              470.0,
+              472.0,
+              475.0,
+              478.0,
+              481.0,
+              485.0,
+              491.0,
+              496.0,
+              496.0,
+              496.0
             ],
             "labels": [
-              "M3",
               "M4",
               "M5",
               "M6",
@@ -146976,54 +146919,52 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M9",
               "M10",
               "M11",
-              "M12"
+              "M12",
+              "M13"
             ],
-            "min": 448.0,
-            "max": 474.0,
-            "avg": 462.0
+            "min": 470.0,
+            "max": 496.0,
+            "avg": 484.0
           },
           "No. Lote Proveedor": {
-            "valor": 29.0,
+            "valor": 25.0,
             "hist": [
               2.0,
               4.0,
               5.0,
               7.0,
               4.0,
-              4.0,
               3.0,
-              29.0
+              25.0
             ],
             "labels": [
-              "M4",
               "M5",
               "M6",
               "M7",
               "M8",
               "M9",
-              "M10",
-              "M13"
+              "M11",
+              "M14"
             ],
             "min": 2.0,
-            "max": 29.0,
-            "avg": 7.25
+            "max": 25.0,
+            "avg": 7.1429
           },
           "Columna 21": {
-            "valor": 511.0,
+            "valor": 577.0,
             "hist": [
-              482.0,
-              484.0,
-              488.0,
-              493.0,
-              500.0,
-              504.0,
-              508.0,
-              511.0,
-              511.0,
-              511.0
+              552.0,
+              554.0,
+              558.0,
+              563.0,
+              570.0,
+              574.0,
+              574.0,
+              577.0,
+              577.0,
+              577.0
             ],
             "labels": [
-              "M3",
               "M4",
               "M5",
               "M6",
@@ -147032,11 +146973,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M9",
               "M10",
               "M11",
-              "M12"
+              "M12",
+              "M13"
             ],
-            "min": 482.0,
-            "max": 511.0,
-            "avg": 499.2
+            "min": 552.0,
+            "max": 577.0,
+            "avg": 567.6
           },
           "RC.PD.12 No. Revisión: 02 Vigente a partir del 15-12-25 MB 01-CV": {
             "valor": 1.0,
@@ -147051,36 +146993,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               1.0
             ],
             "labels": [
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M13"
-            ],
-            "min": 0.0,
-            "max": 1.0,
-            "avg": 0.25
-          },
-          "Columna 24": {
-            "valor": 20.0,
-            "hist": [
-              19.0,
-              19.0,
-              19.0,
-              19.0,
-              19.0,
-              20.0,
-              20.0,
-              20.0,
-              20.0,
-              20.0
-            ],
-            "labels": [
-              "M3",
-              "M4",
               "M5",
               "M6",
               "M7",
@@ -147088,29 +147000,27 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M9",
               "M10",
               "M11",
-              "M12"
+              "M14"
             ],
-            "min": 19.0,
-            "max": 20.0,
-            "avg": 19.5
+            "min": 0.0,
+            "max": 1.0,
+            "avg": 0.25
           },
-          "Columna 25": {
-            "valor": 963.0,
+          "Columna 24": {
+            "valor": 32.0,
             "hist": [
-              4150.0,
-              4292.0,
-              4416.0,
-              4590.0,
-              4720.0,
-              4882.0,
-              5020.0,
-              5113.0,
-              5113.0,
-              5113.0,
-              963.0
+              31.0,
+              31.0,
+              31.0,
+              31.0,
+              31.0,
+              32.0,
+              32.0,
+              32.0,
+              32.0,
+              32.0
             ],
             "labels": [
-              "M3",
               "M4",
               "M5",
               "M6",
@@ -147122,9 +147032,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "M12",
               "M13"
             ],
-            "min": 963.0,
-            "max": 5113.0,
-            "avg": 4397.4545
+            "min": 31.0,
+            "max": 32.0,
+            "avg": 31.5
+          },
+          "Columna 25": {
+            "valor": 987.0,
+            "hist": [
+              2478.0,
+              2620.0,
+              2744.0,
+              2918.0,
+              3048.0,
+              3210.0,
+              3327.0,
+              2615.0,
+              2615.0,
+              2615.0,
+              987.0
+            ],
+            "labels": [
+              "M4",
+              "M5",
+              "M6",
+              "M7",
+              "M8",
+              "M9",
+              "M10",
+              "M11",
+              "M12",
+              "M13",
+              "M14"
+            ],
+            "min": 987.0,
+            "max": 3327.0,
+            "avg": 2652.4545
           }
         },
         "latestDate": "",
@@ -147288,11 +147230,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 5.0833
       },
       "Columna 2": {
-        "valor": 66.9091,
+        "valor": 66.0455,
         "hist": [
           388.5455,
           2.0,
-          66.9091
+          66.0455
         ],
         "labels": [
           "RC.PD.01",
@@ -147301,18 +147243,18 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 2.0,
         "max": 388.5455,
-        "avg": 152.4849
+        "avg": 152.197
       },
       "Columna 4": {
-        "valor": 90.0,
+        "valor": 94.25,
         "hist": [
           5.4545,
           19.3333,
           3.9,
           6466.6667,
-          4904.8571,
+          5068.0,
           1201560.3433,
-          90.0
+          94.25
         ],
         "labels": [
           "RC.PD.01",
@@ -147325,16 +147267,16 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 3.9,
         "max": 1201560.3433,
-        "avg": 173292.9364
+        "avg": 173316.8497
       },
       "Columna 5": {
-        "valor": 49.5,
+        "valor": 46.25,
         "hist": [
           333.9231,
           0.15,
           9166.6667,
           1038.1731,
-          49.5
+          46.25
         ],
         "labels": [
           "RC.PD.01",
@@ -147345,10 +147287,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 0.15,
         "max": 9166.6667,
-        "avg": 2117.6826
+        "avg": 2117.0326
       },
       "Columna 7": {
-        "valor": 57.875,
+        "valor": 60.0,
         "hist": [
           5.4545,
           180.5,
@@ -147357,7 +147299,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           17487.6667,
           32.7233,
           -32.0,
-          57.875
+          60.0
         ],
         "labels": [
           "RC.PD.01",
@@ -147371,7 +147313,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -32.0,
         "max": 17487.6667,
-        "avg": 3924.9203
+        "avg": 3925.1859
       },
       "Columna 8": {
         "valor": 37.8571,
@@ -147380,7 +147322,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           202.0,
           105.0,
           6.75,
-          90.0,
+          94.25,
           6751498.0,
           37.8571
         ],
@@ -147395,7 +147337,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 6.75,
         "max": 6751498.0,
-        "avg": 964618.5986
+        "avg": 964619.2058
       },
       "Columna 10": {
         "valor": 0.0,
@@ -147406,7 +147348,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           10.8,
           1108.0,
           -32.0,
-          58.75,
+          60.125,
           0.0
         ],
         "labels": [
@@ -147421,7 +147363,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -32.0,
         "max": 2335173.8333,
-        "avg": 292055.9646
+        "avg": 292056.1364
       },
       "Columna 11": {
         "valor": 6751498.0,
@@ -147430,7 +147372,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           606.277,
           5468.5714,
           -2.7778,
-          111.0,
+          113.75,
           6751498.0
         ],
         "labels": [
@@ -147443,7 +147385,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -2.7778,
         "max": 6751498.0,
-        "avg": 1126345.7239
+        "avg": 1126346.1822
       },
       "Columna 13": {
         "valor": 25.75,
@@ -147455,7 +147397,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           3.6429,
           51.7184,
           -32.0,
-          3.625,
+          3.3333,
           25.75
         ],
         "labels": [
@@ -147471,7 +147413,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -32.0,
         "max": 1148.5714,
-        "avg": 135.8978
+        "avg": 135.8654
       },
       "RC.PD.01 No. Revisión: 01 Vigente a partir del 01-04-24 Firma: _________________ Firma: _________________": {
         "valor": 42.5556,
@@ -147510,15 +147452,15 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 9062026.0
       },
       "Columna 9": {
-        "valor": 1231.7,
+        "valor": 613.3,
         "hist": [
           13335.4,
           5400.0,
           501.2667,
           731.2779,
-          1135.2436,
+          1135.0829,
           -22.5,
-          1231.7
+          613.3
         ],
         "labels": [
           "RC.PD.02",
@@ -147531,17 +147473,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -22.5,
         "max": 13335.4,
-        "avg": 3187.484
+        "avg": 3099.1182
       },
       "Columna 17": {
-        "valor": 2027.3684,
+        "valor": 2077.8947,
         "hist": [
           181.0,
           18428.5714,
           13.6667,
           3.4,
           25.75,
-          2027.3684
+          2077.8947
         ],
         "labels": [
           "RC.PD.02",
@@ -147553,7 +147495,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 3.4,
         "max": 18428.5714,
-        "avg": 3446.6261
+        "avg": 3455.0471
       },
       "Columna 3": {
         "valor": 139.0,
@@ -147592,13 +147534,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 994.2857
       },
       "Columna 6": {
-        "valor": 1928.4,
+        "valor": 753.5,
         "hist": [
           105.3333,
           5.4,
           719.8571,
           -27.0,
-          1928.4
+          753.5
         ],
         "labels": [
           "RC.PD.03",
@@ -147608,11 +147550,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.12"
         ],
         "min": -27.0,
-        "max": 1928.4,
-        "avg": 546.3981
+        "max": 753.5,
+        "avg": 311.4181
       },
       "Columna 12": {
-        "valor": 181.1818,
+        "valor": 261.1818,
         "hist": [
           22.3333,
           9480.0,
@@ -147620,7 +147562,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           18.9314,
           7.25,
           -23.0,
-          181.1818
+          261.1818
         ],
         "labels": [
           "RC.PD.03",
@@ -147633,17 +147575,17 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -23.0,
         "max": 9480.0,
-        "avg": 1384.7281
+        "avg": 1396.1566
       },
       "Columna 14": {
-        "valor": 160.8,
+        "valor": 166.4,
         "hist": [
           373.3333,
           14.0,
           1712026.0,
           23.0,
           0.0,
-          160.8
+          166.4
         ],
         "labels": [
           "RC.PD.03",
@@ -147655,7 +147597,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 0.0,
         "max": 1712026.0,
-        "avg": 285432.8556
+        "avg": 285433.7889
       },
       "Lote Proveedor: Lote Trazabilidad:": {
         "valor": 352.3333,
@@ -148040,13 +147982,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 16562026.0
       },
       "Columna 15": {
-        "valor": 445.1,
+        "valor": 126.1,
         "hist": [
           9450.0,
           -3.1818,
           7760.0,
           7.0,
-          445.1
+          126.1
         ],
         "labels": [
           "RC.PD.05",
@@ -148057,7 +147999,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -3.1818,
         "max": 9450.0,
-        "avg": 3531.7836
+        "avg": 3467.9836
       },
       "Columna 16": {
         "valor": 6.5,
@@ -148106,12 +148048,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 21.25
       },
       "Columna 24": {
-        "valor": 19.5,
+        "valor": 31.5,
         "hist": [
           8062.5,
           5232.9787,
           9.0,
-          19.5
+          31.5
         ],
         "labels": [
           "RC.PD.05",
@@ -148121,7 +148063,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 9.0,
         "max": 8062.5,
-        "avg": 3330.9947
+        "avg": 3333.9947
       },
       "SALIDA DE CILINDRO": {
         "valor": 17487.6667,
@@ -148164,20 +148106,20 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 789.45
       },
       "Columna 28": {
-        "valor": 65.4333,
+        "valor": 52.44,
         "hist": [
           2838.8,
           1537.3846,
-          65.4333
+          52.44
         ],
         "labels": [
           "RC.PD.05",
           "RC.PD.07",
           "RC.PD.10"
         ],
-        "min": 65.4333,
+        "min": 52.44,
         "max": 2838.8,
-        "avg": 1480.5393
+        "avg": 1476.2082
       },
       "Columna 29": {
         "valor": 49.0,
@@ -148208,11 +148150,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 4012.3333
       },
       "Columna 31": {
-        "valor": 240.75,
+        "valor": 246.75,
         "hist": [
           18.625,
           1087.0,
-          240.75
+          246.75
         ],
         "labels": [
           "RC.PD.05",
@@ -148221,37 +148163,37 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 18.625,
         "max": 1087.0,
-        "avg": 448.7917
+        "avg": 450.7917
       },
       "Columna 32": {
-        "valor": 4914.975,
+        "valor": 5018.675,
         "hist": [
           12900.0,
           26820.5385,
-          4914.975
+          5018.675
         ],
         "labels": [
           "RC.PD.05",
           "RC.PD.07",
           "RC.PD.10"
         ],
-        "min": 4914.975,
+        "min": 5018.675,
         "max": 26820.5385,
-        "avg": 14878.5045
+        "avg": 14913.0712
       },
       "Columna 33": {
-        "valor": 254.9889,
+        "valor": -42.4778,
         "hist": [
           1615.4223,
-          254.9889
+          -42.4778
         ],
         "labels": [
           "RC.PD.05",
           "RC.PD.10"
         ],
-        "min": 254.9889,
+        "min": -42.4778,
         "max": 1615.4223,
-        "avg": 935.2056
+        "avg": 786.4723
       },
       "Columna 34": {
         "valor": 18.625,
@@ -148350,11 +148292,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": -4.0909
       },
       "Columna 21": {
-        "valor": 499.2,
+        "valor": 567.6,
         "hist": [
           301.2,
           7.0,
-          499.2
+          567.6
         ],
         "labels": [
           "RC.PD.06",
@@ -148362,8 +148304,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.12"
         ],
         "min": 7.0,
-        "max": 499.2,
-        "avg": 269.1333
+        "max": 567.6,
+        "avg": 291.9333
       },
       "Columna 22": {
         "valor": -14.0,
@@ -148382,25 +148324,25 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 284.1429
       },
       "Columna 23": {
-        "valor": 7.25,
+        "valor": 7.1429,
         "hist": [
           2129.1,
-          7.25
+          7.1429
         ],
         "labels": [
           "RC.PD.06",
           "RC.PD.10"
         ],
-        "min": 7.25,
+        "min": 7.1429,
         "max": 2129.1,
-        "avg": 1068.175
+        "avg": 1068.1214
       },
       "Columna 25": {
-        "valor": 4397.4545,
+        "valor": 2652.4545,
         "hist": [
           10492.6,
           -15.0,
-          4397.4545
+          2652.4545
         ],
         "labels": [
           "RC.PD.06",
@@ -148409,7 +148351,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": -15.0,
         "max": 10492.6,
-        "avg": 4958.3515
+        "avg": 4376.6848
       },
       "REGISTRO INGRESO Y SALIDA DE MPSC A SANCOCHADO": {
         "valor": 139.0,
@@ -148462,11 +148404,11 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 7504.7962
       },
       "CONV.15": {
-        "valor": 111.0,
+        "valor": 113.75,
         "hist": [
           78.8889,
-          4338.25,
-          111.0
+          4731.0,
+          113.75
         ],
         "labels": [
           "RC.PD.08",
@@ -148474,8 +148416,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RC.PD.12"
         ],
         "min": 78.8889,
-        "max": 4338.25,
-        "avg": 1509.3796
+        "max": 4731.0,
+        "avg": 1641.213
       },
       "REGISTRO RENDIMIENTO DE ALMEDRA PELADA - CLASIFICADA (Tipo y Calidad) - RECORTADA": {
         "valor": 109.65,
@@ -148490,18 +148432,18 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 109.65
       },
       "No. Lote Proveedor": {
-        "valor": 7.25,
+        "valor": 7.1429,
         "hist": [
           1424.3189,
-          7.25
+          7.1429
         ],
         "labels": [
           "RC.PD.08",
           "RC.PD.12"
         ],
-        "min": 7.25,
+        "min": 7.1429,
         "max": 1424.3189,
-        "avg": 715.7844
+        "avg": 715.7309
       },
       "Firma Firma MB 01-CV": {
         "valor": 1.0,
@@ -148528,40 +148470,40 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 1228.8016
       },
       "BENEFICIADORA Responsable de control dìa Responsable de control noche Responsable de Seguimiento: Lote de Proveedor": {
-        "valor": 965.3056,
+        "valor": 980.303,
         "hist": [
-          965.3056
+          980.303
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 965.3056,
-        "max": 965.3056,
-        "avg": 965.3056
+        "min": 980.303,
+        "max": 980.303,
+        "avg": 980.303
       },
       "REGISTRO CONTROL DE ALMENDRA PELADA DESHIDRATADA René Beyuma Cuéllar Hugo Dumay Cuata Elmo f. Espinoza Trujillo MB 01-CV": {
-        "valor": 2140292.4771,
+        "valor": 2309253.8379,
         "hist": [
-          2140292.4771
+          2309253.8379
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 2140292.4771,
-        "max": 2140292.4771,
-        "avg": 2140292.4771
+        "min": 2309253.8379,
+        "max": 2309253.8379,
+        "avg": 2309253.8379
       },
       "Org": {
-        "valor": 7.9273,
+        "valor": 9.8375,
         "hist": [
-          7.9273
+          9.8375
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 7.9273,
-        "max": 7.9273,
-        "avg": 7.9273
+        "min": 9.8375,
+        "max": 9.8375,
+        "avg": 9.8375
       },
       "FT": {
         "valor": 209.4513,
@@ -148576,76 +148518,76 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 209.4513
       },
       "Firma Firma Firma Conv.": {
-        "valor": 1497.3295,
+        "valor": 1493.2225,
         "hist": [
-          1497.3295
+          1493.2225
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 1497.3295,
-        "max": 1497.3295,
-        "avg": 1497.3295
+        "min": 1493.2225,
+        "max": 1493.2225,
+        "avg": 1493.2225
       },
       "Lote de Proveedor": {
-        "valor": 1048.5294,
+        "valor": 974.1935,
         "hist": [
-          1048.5294
+          974.1935
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 1048.5294,
-        "max": 1048.5294,
-        "avg": 1048.5294
+        "min": 974.1935,
+        "max": 974.1935,
+        "avg": 974.1935
       },
       "MB 01-CV": {
-        "valor": 61.1382,
+        "valor": 58.4816,
         "hist": [
-          61.1382
+          58.4816
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 61.1382,
-        "max": 61.1382,
-        "avg": 61.1382
+        "min": 58.4816,
+        "max": 58.4816,
+        "avg": 58.4816
       },
       "Límite crítico: Límite Operacional:": {
-        "valor": 3246522.8571,
+        "valor": 3787597.75,
         "hist": [
-          3246522.8571
+          3787597.75
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 3246522.8571,
-        "max": 3246522.8571,
-        "avg": 3246522.8571
+        "min": 3787597.75,
+        "max": 3787597.75,
+        "avg": 3787597.75
       },
       "RC.PD.09 No. Revisión: 02 Vigente a partir del 05/01/26 Org": {
-        "valor": 4904.4252,
+        "valor": 5067.7793,
         "hist": [
-          4904.4252
+          5067.7793
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 4904.4252,
-        "max": 4904.4252,
-        "avg": 4904.4252
+        "min": 5067.7793,
+        "max": 5067.7793,
+        "avg": 5067.7793
       },
       "75 °C 75 - 80 °C FT": {
-        "valor": 928.9316,
+        "valor": 928.8221,
         "hist": [
-          928.9316
+          928.8221
         ],
         "labels": [
           "RC.PD.09"
         ],
-        "min": 928.9316,
-        "max": 928.9316,
-        "avg": 928.9316
+        "min": 928.8221,
+        "max": 928.8221,
+        "avg": 928.8221
       },
       "BENEFICIADORA Responsable de Control : BISMARK FORERO SAUCEDO Responsable de Seguimiento : ELMO FELIPE ESPINOZA TRUJILLO No. Lote Trazabilidad": {
         "valor": 13082026.0,
@@ -148720,28 +148662,28 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "avg": 0.25
       },
       "RC.PD.11 No. Revisión: 02 Vigente a partir del 05-01-26": {
-        "valor": 35.3333,
+        "valor": 34.4444,
         "hist": [
-          35.3333
+          34.4444
         ],
         "labels": [
           "RC.PD.11"
         ],
-        "min": 35.3333,
-        "max": 35.3333,
-        "avg": 35.3333
+        "min": 34.4444,
+        "max": 34.4444,
+        "avg": 34.4444
       },
       "Firma: _____________________________________________________ Firma: _____________________________________________________": {
-        "valor": 462.0,
+        "valor": 484.0,
         "hist": [
-          462.0
+          484.0
         ],
         "labels": [
           "RC.PD.12"
         ],
-        "min": 462.0,
-        "max": 462.0,
-        "avg": 462.0
+        "min": 484.0,
+        "max": 484.0,
+        "avg": 484.0
       },
       "RC.PD.12 No. Revisión: 02 Vigente a partir del 15-12-25 MB 01-CV": {
         "valor": 0.25,
