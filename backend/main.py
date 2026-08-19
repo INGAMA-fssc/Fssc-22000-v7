@@ -134,6 +134,15 @@ def get_trazabilidad():
     return JSONResponse(content=data)
 
 
+@app.get("/api/data/lote_info")
+def get_lote_info():
+    """Metadatos de lotes y comercialización."""
+    data = _load_json(MEMORIA / "metadatos_lotes_produccion.json")
+    if not data:
+        raise HTTPException(status_code=503, detail="Datos de lote info no disponibles aún.")
+    return JSONResponse(content=data)
+
+
 @app.post("/api/sync/produccion")
 def sync_produccion():
     """Fuerza resincronización de datos de Producción desde Google Sheets."""
