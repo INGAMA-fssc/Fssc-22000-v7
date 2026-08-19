@@ -10,7 +10,12 @@
     "cp_max": "000008",
     "exportado": "200 MED - 600 MID",
     "conocimiento_carga": "001/2026",
-    "inspeccion_num": "01"
+    "inspeccion_num": "01",
+    "comercializacion": {
+      "factura": "Febrero",
+      "cliente": "PO CAR25-2071",
+      "contrato": "F-88"
+    }
   },
   "RG 02-CV": {
     "lote_proveedor": "RG 02-CV",
@@ -23,7 +28,12 @@
     "cp_max": "000023",
     "exportado": "200 MED - 600 MID",
     "conocimiento_carga": "002/2026",
-    "inspeccion_num": "02"
+    "inspeccion_num": "02",
+    "comercializacion": {
+      "factura": "Febrero",
+      "cliente": "251.105.488",
+      "contrato": "F-89"
+    }
   },
   "BSI 01-26": {
     "lote_proveedor": "BSI 01-26",
@@ -36,7 +46,12 @@
     "cp_max": "000051",
     "exportado": "300 MED - 500 MID",
     "conocimiento_carga": "003/2026",
-    "inspeccion_num": "03"
+    "inspeccion_num": "03",
+    "comercializacion": {
+      "factura": "Marzo",
+      "cliente": "P51159",
+      "contrato": "F-90"
+    }
   },
   "DA 01-CV": {
     "lote_proveedor": "DA 01-CV",
@@ -88,7 +103,12 @@
     "cp_max": "000044",
     "exportado": "350 MED - 450 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº07"
+    "inspeccion_num": "Nº07",
+    "comercializacion": {
+      "factura": "Marzo",
+      "cliente": "P51311",
+      "contrato": "F-91"
+    }
   },
   "RG 04-CV": {
     "lote_proveedor": "RG 04-CV",
@@ -127,7 +147,12 @@
     "cp_max": "000081",
     "exportado": "400 MED - 400 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº10"
+    "inspeccion_num": "Nº10",
+    "comercializacion": {
+      "factura": "Abril",
+      "cliente": "P51312",
+      "contrato": "F-94"
+    }
   },
   "RE 01-CV": {
     "lote_proveedor": "RE 01-CV",
@@ -140,7 +165,12 @@
     "cp_max": "000095",
     "exportado": "300 MED -  MID 500( 75 Midget del Lote DA 02-CV)",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº11"
+    "inspeccion_num": "Nº11",
+    "comercializacion": {
+      "factura": "Abril",
+      "cliente": "P51313",
+      "contrato": "F-95"
+    }
   },
   "BSI 02-26": {
     "lote_proveedor": "BSI 02-26",
@@ -153,7 +183,12 @@
     "cp_max": "000109",
     "exportado": "400 MED - 400 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº12"
+    "inspeccion_num": "Nº12",
+    "comercializacion": {
+      "factura": "Abril",
+      "cliente": "P050703",
+      "contrato": "F-92"
+    }
   },
   "BSI 03-26": {
     "lote_proveedor": "BSI 03-26",
@@ -166,7 +201,12 @@
     "cp_max": "000123",
     "exportado": "475 MED - 400 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº13"
+    "inspeccion_num": "Nº13",
+    "comercializacion": {
+      "factura": "Abril",
+      "cliente": "P51317",
+      "contrato": "F-93"
+    }
   },
   "BSI 04-26": {
     "lote_proveedor": "BSI 04-26",
@@ -205,7 +245,12 @@
     "cp_max": "000129",
     "exportado": "475 MED - 400 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": ""
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "JULIO",
+      "cliente": "POPC040343 /40390)",
+      "contrato": "F-106"
+    }
   },
   "DA 03-CV": {
     "lote_proveedor": "DA 03-CV",
@@ -218,7 +263,12 @@
     "cp_max": "88",
     "exportado": "400 MED -  MID 400",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº17"
+    "inspeccion_num": "Nº17",
+    "comercializacion": {
+      "factura": "Mayo",
+      "cliente": "P51314",
+      "contrato": "F-96"
+    }
   },
   "DA 04-CV": {
     "lote_proveedor": "DA 04-CV",
@@ -231,7 +281,12 @@
     "cp_max": "000102",
     "exportado": "300 MED - 500 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº18"
+    "inspeccion_num": "Nº18",
+    "comercializacion": {
+      "factura": "Mayo",
+      "cliente": "P51315",
+      "contrato": "F-97"
+    }
   },
   "DA 05-CV": {
     "lote_proveedor": "DA 05-CV",
@@ -244,7 +299,12 @@
     "cp_max": "000159",
     "exportado": "759 MED - 200 MID",
     "conocimiento_carga": "",
-    "inspeccion_num": "Nº19"
+    "inspeccion_num": "Nº19",
+    "comercializacion": {
+      "factura": "JULIO",
+      "cliente": "POPC040343 /40390)",
+      "contrato": "F-106"
+    }
   },
   "AA 03-26": {
     "lote_proveedor": "AA 03-26",
@@ -281,7 +341,7 @@
     "cajas_recepcion": 2842,
     "cp_min": "000169",
     "cp_max": "000176",
-    "exportado": null,
+    "exportado": "310 MED - 300 MID-138 TINNY",
     "conocimiento_carga": "",
     "inspeccion_num": "Nº16"
   },
@@ -294,6 +354,19 @@
     "cajas_recepcion": 2450,
     "cp_min": "144",
     "cp_max": "150",
+    "exportado": null,
+    "conocimiento_carga": "",
+    "inspeccion_num": ""
+  },
+  "RG 06-CV 2026": {
+    "lote_proveedor": "RG 06-CV",
+    "lote_trazabilidad": "CONV.14",
+    "proveedor": "Ricardo Gamarra T.",
+    "recepcion_mp": 61116.2,
+    "recepciones_count": 8,
+    "cajas_recepcion": 2842,
+    "cp_min": "000169",
+    "cp_max": "000176",
     "exportado": null,
     "conocimiento_carga": "",
     "inspeccion_num": ""
