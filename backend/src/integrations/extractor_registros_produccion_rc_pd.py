@@ -1934,11 +1934,46 @@ def extract_exportado_pd11_from_csv(rows):
     return None
 
 
+def parse_rc_pd_15_oferta(rows):
+    records = []
+    for row in rows:
+        if len(row) < 5: continue
+        
+        factura = str(row[1] or "").strip()
+        cliente = str(row[2] or "").strip()
+        contrato = str(row[3] or "").strip()
+        
+        if not cliente and not factura:
+            continue
+            
+        if "saldos 2024" in cliente.lower() or "ingresos almacenes" in cliente.lower():
+            continue
+            
+        if cliente == 'Transportista /CLIENTE':
+            continue
+            
+        lotes = []
+        for cell in row[4:]:
+            text = str(cell or "").strip()
+            if text.startswith('IA-') or 'Conv' in text or 'Org' in text or 'FT' in text:
+                lotes.append(text)
+                
+        if lotes or factura or cliente:
+            records.append({
+                'factura': factura,
+                'cliente': cliente,
+                'contrato': contrato,
+                'lotes_encontrados': lotes
+            })
+    return records
+
+
 def build_lote_info_pd02():
     """Para cada pestaña combina RC.PD.02(D6,E6,last I) + RC.PD.11(D23 exportado) + RC.PD.13(num_cc, num_insp)."""
     sheet_id = PRODUCTION_SHEETS["RC.PD.02"]
     sheet11_id = PRODUCTION_SHEETS["RC.PD.11"]
     sheet13_id = PRODUCTION_SHEETS.get("RC.PD.13", "")
+    sheet15_id = PRODUCTION_SHEETS.get("RC.PD.15", "")
     result = {}
     try:
         tabs = get_tabs(sheet_id)
@@ -1949,6 +1984,18 @@ def build_lote_info_pd02():
         
         tabs13 = get_tabs(sheet13_id) if sheet13_id else []
         tabs13_by_name = {t["name"]: t for t in tabs13}
+        
+        records15 = []
+        if sheet15_id:
+            try:
+                # OFERTA sheet tab gid is 0 by default, or we can fetch by name, but usually it's the first tab or we can just fetch without gid to get first tab
+                tabs15 = get_tabs(sheet15_id)
+                oferta_tab = next((t for t in tabs15 if t["name"].upper() == "OFERTA"), None)
+                if oferta_tab:
+                    rows15 = get_sheet_rows_csv(sheet15_id, oferta_tab["gid"])
+                    records15 = parse_rc_pd_15_oferta(rows15)
+            except Exception as exc:
+                print(f"Error fetching RC.PD.15: {exc}")
 
         for tab in tabs:
             try:
@@ -1992,6 +2039,34 @@ def build_lote_info_pd02():
                     "cp_max": "",
                     "error": str(exc),
                 }
+
+        # Mapear RC.PD.15 a los lotes en result
+        def norm_lote(text):
+            text = text.upper().replace(' ', '').replace('.', '')
+            if 'CONV' in text:
+                nums = re.findall(r'\d+', text)
+                if nums: return f'CONV{int(nums[0])}'
+            if 'ORG' in text:
+                nums = re.findall(r'\d+', text)
+                if nums: return f'ORG{int(nums[0])}'
+            return text
+            
+        lote_to_prov = {}
+        for prov_lote, info in result.items():
+            traz = str(info.get('lote_trazabilidad', ''))
+            lote_to_prov[norm_lote(traz)] = prov_lote
+            
+        for rec in records15:
+            for lote_encontrado in rec.get('lotes_encontrados', []):
+                nl = norm_lote(lote_encontrado)
+                if nl in lote_to_prov:
+                    prov_lote = lote_to_prov[nl]
+                    result[prov_lote]["comercializacion"] = {
+                        "factura": rec.get("factura", ""),
+                        "cliente": rec.get("cliente", ""),
+                        "contrato": rec.get("contrato", "")
+                    }
+                    
     except Exception as exc:
         result["_error"] = str(exc)
     return result
