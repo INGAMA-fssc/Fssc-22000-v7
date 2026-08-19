@@ -2070,7 +2070,9 @@ def build_lote_info_pd02():
             lote_to_prov[norm_lote(traz)] = prov_lote
             
         def normalize_prov(p):
-            return p.upper().replace(' ', '').replace('/', '-').replace('_', '-')
+            s = p.upper().replace(' ', '').replace('/', '-').replace('_', '-')
+            s = s.replace('-CV', '').replace('-26', '')
+            return s
             
         norm_result_keys = {normalize_prov(k): k for k in result.keys()}
             
