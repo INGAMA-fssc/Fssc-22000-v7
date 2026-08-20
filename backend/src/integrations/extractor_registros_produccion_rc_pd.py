@@ -813,12 +813,20 @@ def parse_rc_pd_13(rows, tab_idx=0):
         # Fecha Inspeccion
         if "FECHA DE INSPECC" in _cell(r, 1).upper() or "FECHA DE INSPECC" in _cell(r, 0).upper():
             fecha_insp = _cell(r, 3) or _cell(r, 2)
-            num_insp = _cell(r, 7) or _cell(r, 6)
+            raw_insp = _cell(r, 7) or _cell(r, 6)
+            m_insp = re.search(r'\d+', raw_insp)
+            if m_insp:
+                num_insp = m_insp.group(0)
+                if len(num_insp) == 1:
+                    num_insp = "0" + num_insp
         # Num CC
         # Buscar el formato XXX/XXXX (ej: 002/2026) en las columnas superiores derecha
+        # Evitar sobreescribir si ya encontramos un match en filas anteriores y estamos en filas de abajo
         for col in [8, 9, 10, 7]:
             val = _cell(r, col)
-            m = re.search(r'(\d{3}/\d{4})', val)
+            if "vigente" in val.lower() or "partir de" in val.lower():
+                continue
+            m = re.search(r'(\d{1,3}/\d{2,4})', val)
             if m:
                 num_cc = m.group(1)
                 break
@@ -1745,7 +1753,7 @@ def summarize_record(code, sheet_id):
 
         for tab_idx, tab in enumerate(tabs):
             try:
-                if code == "RC.PD.09":
+                if code in ("RC.PD.09", "RC.PD.13"):
                     rows = get_sheet_rows_csv(sheet_id, tab["gid"])
                 else:
                     rows = get_table(sheet_id, tab["gid"])
@@ -2012,6 +2020,8 @@ def build_lote_info_pd02():
                 print(f"Error fetching RC.PD.15: {exc}")
 
         for tab in tabs:
+            import time
+            time.sleep(1.0)
             try:
                 rows = get_sheet_rows_csv(sheet_id, tab["gid"])
                 info = extract_lote_info_from_csv(rows)
