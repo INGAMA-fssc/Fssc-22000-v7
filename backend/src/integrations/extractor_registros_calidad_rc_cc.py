@@ -1277,9 +1277,12 @@ def parse_rc_cc_10(rows):
 
     for row in rows[:15]:
         if len(row) > 0 and isinstance(row[0], str) and 'LOTE DE EXPORTACI' in str(row[0]).upper():
-            if len(row) > 8 and str(row[8]).strip():
+            if ':' in str(row[0]):
+                val = str(row[0]).split(':', 1)[1].strip()
+                if val: ia_alias = val
+            if not ia_alias and len(row) > 8 and str(row[8]).strip():
                 ia_alias = str(row[8]).strip()
-            elif len(row) > 1:
+            elif not ia_alias and len(row) > 1:
                 for cell in row[1:]:
                     if str(cell).strip():
                         ia_alias = str(cell).strip()
