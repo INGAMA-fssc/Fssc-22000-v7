@@ -2,15 +2,27 @@
   "latestRecords": [
     {
       "codigo": "RC.CC.02",
-      "ultimaFecha": "18-08-2026",
-      "ultimaHoja": "PLL 143",
-      "timestamp": "2026-08-18"
+      "ultimaFecha": "24-08-2026",
+      "ultimaHoja": "PLL 148",
+      "timestamp": "2026-08-24"
     },
     {
       "codigo": "RC.CC.10",
       "ultimaFecha": "15-08-2026",
       "ultimaHoja": "DA 05- CV",
       "timestamp": "2026-08-15"
+    },
+    {
+      "codigo": "RC.CC.06",
+      "ultimaFecha": "11-08-2026",
+      "ultimaHoja": "RG 06-CV",
+      "timestamp": "2026-08-11"
+    },
+    {
+      "codigo": "RC.CC.07",
+      "ultimaFecha": "11-08-2026",
+      "ultimaHoja": "RG 06-CV",
+      "timestamp": "2026-08-11"
     },
     {
       "codigo": "RC.CC.05",
@@ -29,18 +41,6 @@
       "ultimaFecha": "29-07-2026",
       "ultimaHoja": "RG 06-CV",
       "timestamp": "2026-07-29"
-    },
-    {
-      "codigo": "RC.CC.06",
-      "ultimaFecha": "28-07-2026",
-      "ultimaHoja": "DA 06.CV",
-      "timestamp": "2026-07-28"
-    },
-    {
-      "codigo": "RC.CC.07",
-      "ultimaFecha": "28-07-2026",
-      "ultimaHoja": "DA 06-CV",
-      "timestamp": "2026-07-28"
     },
     {
       "codigo": "RC.CC.08",
@@ -718,6 +718,8 @@
       "present": [
         "RC.CC.1.1",
         "RC.CC.02",
+        "RC.CC.06",
+        "RC.CC.07",
         "RC.CC.11",
         "RC.CC.14",
         "RC.CC.17"
@@ -726,8 +728,6 @@
         "RC.CC.01",
         "RC.CC.04",
         "RC.CC.05",
-        "RC.CC.06",
-        "RC.CC.07",
         "RC.CC.08",
         "RC.CC.09",
         "RC.CC.10",
