@@ -81,6 +81,7 @@ window.onunhandledrejection = function(event) {
 <script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/metadatos_planta_calidad.js?v=7"></script>
+<script src="backend/src/core/memoria_calculos/datos_balance_flujo_zafra.js"></script>
 
 <style>
 
@@ -4188,6 +4189,8 @@ html[data-theme="light"] .login-error {
 
         <button class="tab-btn" id="btnProdTabHACCP" onclick="setProdTab('haccp')">🛡️ Sala de Control FSSC 22000</button>
 
+        <button class="tab-btn" id="btnProdTabFlujo" onclick="setProdTab('flujo')">📊 Flujo de Cantidades</button>
+
       </div>
 
 
@@ -4672,7 +4675,83 @@ html[data-theme="light"] .login-error {
 
 
 
-    <!-- ═══════════ PPR ═══════════ -->
+    
+
+      <!-- ═══ FLUJO DE CANTIDADES (RC.PD.01 ZAFRA 2025-2026) ═══ -->
+      <div class="prod-tab-sec" id="prodTabContentFlujo" style="display:none">
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="margin:0; font-size:20px; font-weight:800; color:var(--ink-900);">
+              📊 Balance de Flujo de Cantidades · ZAFRA 2025-2026
+            </h2>
+            <p style="margin:4px 0 0 0; font-size:12px; color:var(--ink-600);">
+              Fuente: RC.PD.01 · <span id="flujoTotalRegistros">—</span> registros · <span id="flujoTotalLotes">—</span> grupos de lote
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <input type="text" id="flujoSearchInput" placeholder="🔍 Buscar proveedor, lote, CFO..."
+              oninput="filterFlujoTable()"
+              style="padding:7px 14px; border-radius:8px; background:rgba(15,23,42,0.8); color:var(--ink-900);
+                     border:1px solid var(--accent); font-size:13px; width:260px;">
+          </div>
+        </div>
+
+        <!-- KPIs rápidos -->
+        <div class="kpi-row" style="margin-bottom:20px;" id="flujoKpiRow">
+          <div class="kpi">
+            <div class="kpi-lbl">Total KILOS Neto</div>
+            <div class="kpi-val" id="flujoKpiKilos" style="font-size:28px;color:var(--ok)">—</div>
+            <div class="kpi-sub">Suma peso neto recibido</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total CAJAS</div>
+            <div class="kpi-val" id="flujoKpiCajas" style="font-size:28px;color:var(--accent)">—</div>
+            <div class="kpi-sub">Equivalente en cajas</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total SACOS</div>
+            <div class="kpi-val" id="flujoKpiSacos" style="font-size:28px;">—</div>
+            <div class="kpi-sub">Sacos recibidos</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Grupos de Lote</div>
+            <div class="kpi-val" id="flujoKpiGrupos" style="font-size:28px;">—</div>
+            <div class="kpi-sub">Proveedores/Lotes distintos</div>
+          </div>
+        </div>
+
+        <!-- Tabla principal -->
+        <div class="card-dark" style="overflow-x:auto; padding:0;">
+          <table id="tblFlujoZafra" style="width:100%; border-collapse:collapse; font-size:12px; min-width:900px;">
+            <thead>
+              <tr style="background:linear-gradient(135deg,#1e3a5f,#0f2744); color:#e2e8f0; position:sticky; top:0; z-index:2;">
+                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">N° Guía</th>
+                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">Fecha Recepción</th>
+                <th style="padding:10px 8px; text-align:left;   white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">PROVEEDOR</th>
+                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">LOTE Proveedor</th>
+                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">Lote Trazabilidad</th>
+                <th style="padding:10px 8px; text-align:left;   white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">Procedencia</th>
+                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">N° Guía Transp.</th>
+                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">CFO</th>
+                <th style="padding:10px 8px; text-align:right;  white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">N° SACOS</th>
+                <th style="padding:10px 8px; text-align:right;  white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">KILOS Neto</th>
+                <th style="padding:10px 8px; text-align:right;  white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">P/Cja (kg)</th>
+                <th style="padding:10px 8px; text-align:right;  white-space:nowrap;">CAJAS</th>
+              </tr>
+            </thead>
+            <tbody id="tblFlujoBody">
+              <tr><td colspan="12" style="padding:40px; text-align:center; color:var(--ink-600);">Cargando datos…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:11px; color:var(--ink-500); margin-top:8px; text-align:right;">
+          Filas naranjas = TOTALES por lote &nbsp;|&nbsp; Fila granate = TOTAL GENERAL
+        </p>
+
+      </div><!-- end prodTabContentFlujo -->
+
+<!-- ═══════════ PPR ═══════════ -->
 
     
     <!-- ═══════════ TRAZABILIDAD 360° ═══════════ -->
@@ -89546,6 +89625,12 @@ function getProdDato(p, L) {
 
 function renderProduccion(){
 
+  // Si la pestaña activa es Flujo de Cantidades, renderizar esa vista
+  if (typeof currentProdTab !== 'undefined' && currentProdTab === 'flujo') {
+    if (typeof renderFlujoZafra === 'function') renderFlujoZafra();
+    return;
+  }
+
   // 1. Actualizar KPIs Superiores
 
   const L = getCurrentLotObject();
@@ -89844,6 +89929,120 @@ function renderProdTabTrazabilidad(L) {
 
 }
 
+
+
+
+// ── FLUJO DE CANTIDADES (RC.PD.01 ZAFRA 2025-2026) ──────────────────────
+
+function renderFlujoZafra() {
+  const data = window.DATOS_BALANCE_FLUJO_ZAFRA;
+  if (!data) {
+    document.getElementById('tblFlujoBody').innerHTML =
+      '<tr><td colspan="12" style="padding:30px;text-align:center;color:#f87171;">Datos no disponibles. Ejecute la sincronización.</td></tr>';
+    return;
+  }
+
+  const filas = data.filas || [];
+
+  // KPIs
+  let totalKilos = 0, totalCajas = 0, totalSacos = 0, totalGrupos = 0;
+  let enGrupo = false;
+  for (const r of filas) {
+    if (r._tipo === 'dato') {
+      totalKilos += parseFloat(String(r.peso_neto_kg || '0').replace(/,/g,'')) || 0;
+      totalCajas += parseFloat(String(r.cajas || '0').replace(/,/g,'')) || 0;
+      totalSacos += parseFloat(String(r.n_sacos || '0').replace(/,/g,'')) || 0;
+    }
+    if (r._tipo === 'TOTALES') totalGrupos++;
+  }
+
+  const fmt = (n, dec=2) => n.toLocaleString('es-PE', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  document.getElementById('flujoKpiKilos').textContent = fmt(totalKilos) + ' kg';
+  document.getElementById('flujoKpiCajas').textContent = fmt(totalCajas);
+  document.getElementById('flujoKpiSacos').textContent = fmt(totalSacos, 0);
+  document.getElementById('flujoKpiGrupos').textContent = totalGrupos;
+  document.getElementById('flujoTotalRegistros').textContent = filas.filter(r=>r._tipo==='dato').length;
+  document.getElementById('flujoTotalLotes').textContent = totalGrupos;
+
+  window._flujoFilasAll = filas;
+  filterFlujoTable();
+}
+
+function filterFlujoTable() {
+  const filas = window._flujoFilasAll || [];
+  const q = (document.getElementById('flujoSearchInput')?.value || '').trim().toLowerCase();
+
+  const tbody = document.getElementById('tblFlujoBody');
+  if (!tbody) return;
+
+  const rows = [];
+  for (const r of filas) {
+    const tipo = r._tipo || 'dato';
+
+    // For TOTALES/TOTAL_GENERAL always show (no filter)
+    if (tipo !== 'dato') {
+      rows.push(r);
+      continue;
+    }
+
+    // Filter check
+    if (q) {
+      const haystack = [r.proveedor, r.lote_proveedor, r.lote_trazabilidad, r.cfo, r.numero, r.procedencia]
+        .map(v => String(v||'').toLowerCase()).join(' ');
+      if (!haystack.includes(q)) continue;
+    }
+    rows.push(r);
+  }
+
+  tbody.innerHTML = rows.map(r => buildFlujoRow(r)).join('');
+}
+
+function buildFlujoRow(r) {
+  const tipo = r._tipo || 'dato';
+
+  let bg = 'transparent';
+  let fw = 'normal';
+  let color = 'inherit';
+  let fontSize = '12px';
+
+  if (tipo === 'TOTALES') {
+    bg = 'rgba(255,184,100,0.25)';
+    fw = '700';
+    color = '#FFD19A';
+  } else if (tipo === 'TOTAL_GENERAL') {
+    bg = 'rgba(244,136,100,0.35)';
+    fw = '800';
+    color = '#F4B183';
+    fontSize = '13px';
+  }
+
+  const td = (v, align='center') =>
+    `<td style="padding:7px 8px;text-align:${align};border-bottom:1px solid rgba(255,255,255,0.05);white-space:nowrap;">${v||'—'}</td>`;
+
+  const num = v => {
+    const n = parseFloat(String(v||'').replace(/,/g,''));
+    if (isNaN(n) || n === 0) return v || '';
+    return n.toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
+  };
+
+  return `<tr style="background:${bg};font-weight:${fw};color:${color};font-size:${fontSize};">
+    ${td(r.numero)}
+    ${td(r.fecha_recepcion)}
+    ${td(r.proveedor, 'left')}
+    ${td(r.lote_proveedor)}
+    ${td(r.lote_trazabilidad)}
+    ${td(r.procedencia, 'left')}
+    ${td(r.no_guia)}
+    ${td(r.cfo)}
+    ${td(num(r.n_sacos), 'right')}
+    ${td(num(r.peso_neto_kg), 'right')}
+    ${td(num(r.precio_caja), 'right')}
+    ${td(num(r.cajas), 'right')}
+  </tr>`;
+}
+
+// Hook into setProdTab
+const _origSetProdTab = typeof setProdTab === 'function' ? setProdTab : null;
 
 
 function renderProdTabHACCP(L) {
