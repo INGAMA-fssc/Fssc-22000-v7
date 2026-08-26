@@ -151,6 +151,11 @@ def build_all():
         rows_out.append(tot_row)
 
     for i, tab in enumerate(tabs):
+        tab_name_upper = tab['name'].strip().upper()
+        if 'CALCULO' in tab_name_upper or 'RESUMEN' in tab_name_upper:
+            print(f'  Saltando tab no-CP: {tab["name"]}')
+            continue
+            
         try:
             sheet_rows = get_csv_table(RC_PD_01_ID, tab['gid'])
         except Exception as e:

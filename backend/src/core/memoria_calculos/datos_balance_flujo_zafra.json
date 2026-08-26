@@ -3505,36 +3505,6 @@
       "_tipo": "TOTALES"
     },
     {
-      "numero": "",
-      "fecha_recepcion": "",
-      "proveedor": "",
-      "lote_proveedor": "",
-      "lote_trazabilidad": "",
-      "procedencia": "",
-      "no_guia": "",
-      "cfo": "",
-      "n_sacos": "0",
-      "peso_neto_kg": "0",
-      "precio_caja": "0",
-      "cajas": "0",
-      "_tipo": "dato",
-      "_tab": "CALCULO LOTES"
-    },
-    {
-      "numero": "TOTALES",
-      "fecha_recepcion": "",
-      "proveedor": "",
-      "lote_proveedor": "",
-      "lote_trazabilidad": "",
-      "procedencia": "",
-      "cfo": "",
-      "n_sacos": "",
-      "peso_neto_kg": "",
-      "precio_caja": "",
-      "cajas": "",
-      "_tipo": "TOTALES"
-    },
-    {
       "numero": "TOTAL GENERAL",
       "fecha_recepcion": "",
       "proveedor": "",
