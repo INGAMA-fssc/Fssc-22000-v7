@@ -81,16 +81,9 @@ def _extract_row(sheet_rows):
     # -- No. Registro (fila 1, col P=15)
     rec['numero'] = _val(sheet_rows, 0, 15)
 
-    # -- Fecha de Recepcion (fila 3: valor en col 9, si no buscar a la derecha de la etiqueta)
+    # -- Fecha de Recepcion (fila 3: valor en col 9)
     if len(sheet_rows) > 2:
-        row3 = sheet_rows[2]
-        fecha_val = _val(sheet_rows, 2, 9)
-        if not fecha_val:
-            for ci, cell in enumerate(row3):
-                if 'fecha' in str(cell).lower():
-                    fecha_val = _find_value_right(row3, ci)
-                    break
-        rec['fecha_recepcion'] = fecha_val
+        rec['fecha_recepcion'] = _val(sheet_rows, 2, 9)
 
     # -- Proveedor, Lote Proveedor, Lote Trazabilidad (fila 4)
     # Estructura: Proveedor col2, Lote Prov label col5 -> valor col9, Lote Traz label col12 -> valor col14+
@@ -121,16 +114,9 @@ def _extract_row(sheet_rows):
     # -- Guia de transporte / Nota de Venta (fila 6, col 9)
     rec['no_guia'] = _val(sheet_rows, 5, 9)
 
-    # -- CFO (fila 7: col 9 o buscar a la derecha)
+    # -- CFO (fila 7: col 9)
     if len(sheet_rows) > 6:
-        row7 = sheet_rows[6]
-        cfo_val = _val(sheet_rows, 6, 9)
-        if not cfo_val:
-            for ci, cell in enumerate(row7):
-                if 'cfo' in str(cell).lower():
-                    cfo_val = _find_value_right(row7, ci)
-                    break
-        rec['cfo'] = cfo_val
+        rec['cfo'] = _val(sheet_rows, 6, 9)
 
     # -- Total Sacos y KILOS brutos (fila 19: Resumen total)
     if len(sheet_rows) > 18:

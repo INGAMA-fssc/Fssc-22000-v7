@@ -4723,25 +4723,46 @@ html[data-theme="light"] .login-error {
 
         <!-- Tabla principal -->
         <div class="card-dark" style="overflow-x:auto; padding:0;">
-          <table id="tblFlujoZafra" style="width:100%; border-collapse:collapse; font-size:12px; min-width:900px;">
+          <table id="tblFlujoZafra" style="width:100%; border-collapse:collapse; font-size:12px; min-width:1800px;">
             <thead>
-              <tr style="background:linear-gradient(135deg,#1e3a5f,#0f2744); color:#e2e8f0; position:sticky; top:0; z-index:2;">
-                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">N° Guía</th>
-                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">Fecha Recepción</th>
-                <th style="padding:10px 8px; text-align:left;   white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">PROVEEDOR</th>
-                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">LOTE Proveedor</th>
-                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">Lote Trazabilidad</th>
-                <th style="padding:10px 8px; text-align:left;   white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">Procedencia</th>
-                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">N° Guía Transp.</th>
-                <th style="padding:10px 8px; text-align:center; white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">CFO</th>
-                <th style="padding:10px 8px; text-align:right;  white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">N° SACOS</th>
-                <th style="padding:10px 8px; text-align:right;  white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">KILOS Neto</th>
-                <th style="padding:10px 8px; text-align:right;  white-space:nowrap; border-right:1px solid rgba(255,255,255,0.1);">P/Cja (kg)</th>
-                <th style="padding:10px 8px; text-align:right;  white-space:nowrap;">CAJAS</th>
+              <tr style="background:linear-gradient(135deg,#1e3a5f,#0f2744); color:#e2e8f0; position:sticky; top:0; z-index:2; font-size:11px;">
+                <th colspan="14" style="padding:10px 8px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); border-bottom:1px solid rgba(255,255,255,0.1);">DETALLE DE CANTIDADES DE MP RECIBIDAS</th>
+                <th colspan="6" style="padding:10px 8px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); border-bottom:1px solid rgba(255,255,255,0.1);">DETALLE DE CANTIDADES INGRESADO A PROCESO y OBTENIDO DE PT</th>
+                <th colspan="3" style="padding:10px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.1);">DETALLE DE CANTIDADES VENDIDAS Y SALDOS</th>
+              </tr>
+              <tr style="background:#0f2744; color:#e2e8f0; position:sticky; top:35px; z-index:2; font-size:10px;">
+                <!-- MP RECIBIDAS -->
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:70px;">Fecha de recepción</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:60px;">N° Guía</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:nowrap; width:150px;">PROVEEDOR</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:90px;">LOTE-Proveedor</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:90px;">Lote Trazabilidad</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:100px;">Procedencia</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:60px;">N° CP</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:60px;">N° SACOS</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:70px;">KILOS</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:60px;">P/Cja</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:60px;">CAJAS</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:60px;">N° TC</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:90px;">CFO</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:40px;">IA</th>
+                
+                <!-- INGRESADO A PROCESO -->
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:80px;">Cantidad de Cajas Utilizada para proceso</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:80px;">Cantidad Kg Utilizada para proceso</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:80px;">Sobrante MP Kg</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:80px;">Saldo MP final Kg</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:80px;">Cantidad de PT Cajas de 44 libras o 20kg</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:80px;">Cantidad de PT Kg</th>
+                
+                <!-- VENDIDAS Y SALDOS -->
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:80px;">Cantidad vendido PT cajas de 44 libras o 20kg</th>
+                <th style="padding:10px 4px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); white-space:normal; width:80px;">Cantidad vendido PT kilos</th>
+                <th style="padding:10px 4px; text-align:center; white-space:normal; width:80px;">Saldo de PT</th>
               </tr>
             </thead>
             <tbody id="tblFlujoBody">
-              <tr><td colspan="12" style="padding:40px; text-align:center; color:var(--ink-600);">Cargando datos…</td></tr>
+              <tr><td colspan="23" style="padding:40px; text-align:center; color:var(--ink-600);">Cargando datos…</td></tr>
             </tbody>
           </table>
         </div>
@@ -90026,18 +90047,29 @@ function buildFlujoRow(r) {
   };
 
   return `<tr style="background:${bg};font-weight:${fw};color:${color};font-size:${fontSize};">
-    ${td(r.numero)}
     ${td(r.fecha_recepcion)}
+    ${td(r.numero)}
     ${td(r.proveedor, 'left')}
     ${td(r.lote_proveedor)}
     ${td(r.lote_trazabilidad)}
     ${td(r.procedencia, 'left')}
     ${td(r.no_guia)}
-    ${td(r.cfo)}
     ${td(num(r.n_sacos), 'right')}
     ${td(num(r.peso_neto_kg), 'right')}
     ${td(num(r.precio_caja), 'right')}
     ${td(num(r.cajas), 'right')}
+    ${td('')} <!-- N TC -->
+    ${td(r.cfo)}
+    ${td('')} <!-- IA -->
+    ${td('')}
+    ${td('')}
+    ${td('')}
+    ${td('')}
+    ${td('')}
+    ${td('')}
+    ${td('')}
+    ${td('')}
+    ${td('')}
   </tr>`;
 }
 
