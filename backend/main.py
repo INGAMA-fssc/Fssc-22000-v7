@@ -134,6 +134,15 @@ def get_trazabilidad():
     return JSONResponse(content=data)
 
 
+@app.get("/api/data/balance")
+def get_balance():
+    """Datos de Balance de Flujo Zafra RC.PD.01 — generados desde Google Sheets."""
+    data = _load_json(MEMORIA / "datos_balance_flujo_zafra.json")
+    if not data:
+        raise HTTPException(status_code=503, detail="Datos de balance no disponibles aún.")
+    return JSONResponse(content=data)
+
+
 @app.get("/api/data/lote_info")
 def get_lote_info():
     """Metadatos de lotes y comercialización."""
@@ -182,3 +191,4 @@ def serve_dashboard():
 # Servir archivos estáticos (JS, JSON generados)
 if MEMORIA.exists():
     app.mount("/static/data", StaticFiles(directory=str(MEMORIA)), name="data")
+    app.mount("/backend/src/core/memoria_calculos", StaticFiles(directory=str(MEMORIA)), name="memoria_calculos_compat")

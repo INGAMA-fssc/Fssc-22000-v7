@@ -81,7 +81,7 @@ window.onunhandledrejection = function(event) {
 <script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/metadatos_planta_calidad.js?v=7"></script>
-<script src="backend/src/core/memoria_calculos/datos_balance_flujo_zafra.js?v=11" onerror="window._flujoNetworkError = true;"></script>
+<script src="backend/src/core/memoria_calculos/datos_balance_flujo_zafra.js?v=11"></script>
 
 <style>
 
@@ -89643,13 +89643,16 @@ function getProdDato(p, L) {
 }
 
 
-
 function renderProduccion(){
 
   // Si la pestaña activa es Flujo de Cantidades, renderizar esa vista
+
   if (typeof currentProdTab !== 'undefined' && currentProdTab === 'flujo') {
+
     if (typeof renderFlujoZafra === 'function') renderFlujoZafra();
+
     return;
+
   }
 
   // 1. Actualizar KPIs Superiores
@@ -89956,16 +89959,10 @@ function renderProdTabTrazabilidad(L) {
 // ── FLUJO DE CANTIDADES (RC.PD.01 ZAFRA 2025-2026) ──────────────────────
 
 function renderFlujoZafra() {
-  if (window._flujoNetworkError) {
-    document.getElementById('tblFlujoBody').innerHTML =
-      '<tr><td colspan="12" style="padding:30px;text-align:center;color:#f87171;">Error de red: No se pudo cargar el archivo de datos (posible caché o despliegue incompleto). Presione Ctrl+F5 o recargue la página.</td></tr>';
-    return;
-  }
-
   const data = window.DATOS_BALANCE_FLUJO_ZAFRA;
   if (!data) {
     document.getElementById('tblFlujoBody').innerHTML =
-      '<tr><td colspan="12" style="padding:30px;text-align:center;color:#f87171;">Datos no disponibles (Archivo cargado pero sin datos). Ejecute la sincronización.</td></tr>';
+      '<tr><td colspan="12" style="padding:30px;text-align:center;color:#f87171;">Datos no disponibles (Esperando actualización del backend). Ejecute la sincronización.</td></tr>';
     return;
   }
 
@@ -90054,28 +90051,28 @@ function buildFlujoRow(r) {
 
   return `<tr style="background:${bg};font-weight:${fw};color:${color};font-size:${fontSize};">
     ${td(r.fecha_recepcion)}
-    ${td(r.numero)}
+    ${td(r.no_guia)}
     ${td(r.proveedor, 'left')}
     ${td(r.lote_proveedor)}
     ${td(r.lote_trazabilidad)}
     ${td(r.procedencia, 'left')}
-    ${td(r.no_guia)}
+    ${td(r.numero)}
     ${td(num(r.n_sacos), 'right')}
     ${td(num(r.peso_neto_kg), 'right')}
     ${td(num(r.precio_caja), 'right')}
     ${td(num(r.cajas), 'right')}
-    ${td('')} <!-- N TC -->
+    ${td(r.n_tc)}
     ${td(r.cfo)}
-    ${td('')} <!-- IA -->
-    ${td('')}
-    ${td('')}
-    ${td('')}
-    ${td('')}
-    ${td('')}
-    ${td('')}
-    ${td('')}
-    ${td('')}
-    ${td('')}
+    ${td(r.ia)}
+    ${td(num(r.cant_cajas_proceso), 'right')}
+    ${td(num(r.cant_kg_proceso), 'right')}
+    ${td(num(r.sobrante_mp_kg), 'right')}
+    ${td(num(r.saldo_mp_final_kg), 'right')}
+    ${td(num(r.cant_pt_cajas), 'right')}
+    ${td(num(r.cant_pt_kg), 'right')}
+    ${td(num(r.cant_vendido_pt_cajas), 'right')}
+    ${td(num(r.cant_vendido_pt_kg), 'right')}
+    ${td(num(r.saldo_pt), 'right')}
   </tr>`;
 }
 
@@ -99294,6 +99291,7 @@ async function loadLiveDataAndInit() {
     const prodRes = await fetch('/api/data/produccion').catch(() => null);
     const calRes = await fetch('/api/data/calidad').catch(() => null);
     const trazRes = await fetch('/api/data/trazabilidad').catch(() => null);
+    const balRes = await fetch('/api/data/balance').catch(() => null);
 
     if (prodRes && prodRes.ok) {
       const prodData = await prodRes.json();
@@ -99313,6 +99311,13 @@ async function loadLiveDataAndInit() {
       const trazData = await trazRes.json();
       if (trazData && Object.keys(trazData).length > 0) {
         window.DATOS_GENERADOS_TRAZABILIDAD_LOTES = trazData;
+      }
+    }
+    
+    if (balRes && balRes.ok) {
+      const balData = await balRes.json();
+      if (balData && Object.keys(balData).length > 0) {
+        window.DATOS_BALANCE_FLUJO_ZAFRA = balData;
       }
     }
     console.log("[LiveSync] Datos actualizados desde el backend exitosamente.");
