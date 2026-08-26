@@ -7,9 +7,22 @@ Replica en Python la logica del Google Apps Script "ZAFRA" de INGAMA.
 import json
 import os
 import sys
+import urllib.request
+import csv
+import io
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from extractor_registros_calidad_rc_cc import get_tabs, get_table
+from extractor_registros_calidad_rc_cc import get_tabs
+
+def get_csv_table(sheet_id, gid):
+    url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv&gid={gid}"
+    req = urllib.request.Request(url)
+    try:
+        with urllib.request.urlopen(req) as response:
+            return list(csv.reader(io.StringIO(response.read().decode('utf-8'))))
+    except Exception as e:
+        print(f"Error fetching CSV for gid {gid}: {e}")
+        return []
 
 # ── ID del spreadsheet fuente (RC.PD.01) ─────────────────────────────────
 RC_PD_01_ID = '14E6s93GykPGqpVJH9f4gyKiXYV5yutpIvWOAFF7OmYg'
@@ -62,76 +75,50 @@ def _norm_key(v):
     return str(v or '').strip().upper()
 
 
-def _extract_row(sheet_rows):
+def _extract_row(rows):
     """
-    Extrae un dict con los campos que necesitamos de una hoja del RC.PD.01.
-    Basado en la estructura observada:
-      Fila 1  (idx 0): No. = col 15
-      Fila 3  (idx 2): "Fecha de Recepcion:" en col 5, valor a la derecha
-      Fila 4  (idx 3): Proveedor en col 2, Lote Prov en col 9 aprox, Lote Traz col 14
-      Fila 5  (idx 4): Provincia / Procedencia en col 8
-      Fila 6  (idx 5): Guia de transporte col 5, valor a derecha
-      Fila 7  (idx 6): CFO col 5, valor a derecha
-      Fila 19 (idx 18): Resumen total sacos en col 13, kg col 15
-      Fila 25 (idx 24): Peso Neto col 15
-      Fila 26 (idx 25): Precio/Caja col 4, col H=7 cajas
+    Extrae un dict con los campos que necesitamos de una hoja del RC.PD.01 usando formato CSV crudo.
     """
     rec = {}
+    rec['numero'] = ''
+    rec['fecha_recepcion'] = ''
+    rec['proveedor'] = ''
+    rec['lote_proveedor'] = ''
+    rec['lote_trazabilidad'] = ''
+    rec['procedencia'] = ''
+    rec['no_guia'] = ''
+    rec['cfo'] = ''
+    rec['n_sacos'] = '0'
+    rec['peso_neto_kg'] = '0'
+    rec['precio_caja'] = '0'
+    rec['cajas'] = '0'
 
-    # -- No. Registro (fila 1, col P=15)
-    rec['numero'] = _val(sheet_rows, 0, 15)
-
-    # -- Fecha de Recepcion (fila 3: valor en col 9)
-    if len(sheet_rows) > 2:
-        rec['fecha_recepcion'] = _val(sheet_rows, 2, 9)
-
-    # -- Proveedor, Lote Proveedor, Lote Trazabilidad (fila 4)
-    # Estructura: Proveedor col2, Lote Prov label col5 -> valor col9, Lote Traz label col12 -> valor col14+
-    if len(sheet_rows) > 3:
-        row4 = sheet_rows[3]
-        rec['proveedor'] = _val(sheet_rows, 3, 2)
-        # Lote proveedor: col 9 directamente
-        rec['lote_proveedor'] = _val(sheet_rows, 3, 9)
-        # Lote trazabilidad: buscar valor a la derecha de la etiqueta (col 12+)
-        rec['lote_trazabilidad'] = ''
-        for ci, cell in enumerate(row4):
-            cs = str(cell).lower()
-            if 'trazabilidad' in cs and ci >= 10:
-                rec['lote_trazabilidad'] = _find_value_right(row4, ci)
-                break
-
-    # -- Procedencia (fila 5, col I=8: municipio/lugar)
-    if len(sheet_rows) > 4:
-        row5 = sheet_rows[4]
-        # Buscar MUNICIPIO o tomar col 8
-        for ci, cell in enumerate(row5):
-            if 'municipio' in str(cell).lower():
-                rec['procedencia'] = _find_value_right(row5, ci)
-                break
-        else:
-            rec['procedencia'] = _val(sheet_rows, 4, 8)
-
-    # -- Guia de transporte / Nota de Venta (fila 6, col 9)
-    rec['no_guia'] = _val(sheet_rows, 5, 9)
-
-    # -- CFO (fila 7: col 9)
-    if len(sheet_rows) > 6:
-        rec['cfo'] = _val(sheet_rows, 6, 9)
-
-    # -- Total Sacos y KILOS brutos (fila 19: Resumen total)
-    if len(sheet_rows) > 18:
-        row19 = sheet_rows[18]
-        # col 12=Orden "Total", col 13=n_sacos, col 15=kilos
-        rec['n_sacos'] = _val(sheet_rows, 18, 13)
-
-    # -- Peso Neto Kg (fila 25 idx 24, col P=15)
-    rec['peso_neto_kg'] = _val(sheet_rows, 24, 15)
-
-    # -- Precio / Caja (fila 26 idx 25, col E=4)
-    rec['precio_caja'] = _val(sheet_rows, 25, 4)
-
-    # -- Cajas (fila 26 idx 25, col H=7)
-    rec['cajas'] = _val(sheet_rows, 25, 7)
+    for i, row in enumerate(rows):
+        row_ext = row + [''] * max(0, 16 - len(row))
+        
+        if 'No.' in str(row_ext[14]): 
+            rec['numero'] = str(row_ext[15]).strip()
+        if 'Fecha de' in str(row_ext[5]): 
+            rec['fecha_recepcion'] = str(row_ext[9]).strip()
+        if 'Proveedor:' in str(row_ext[0]):
+            rec['proveedor'] = str(row_ext[2]).strip()
+            rec['lote_proveedor'] = str(row_ext[9]).strip()
+            rec['lote_trazabilidad'] = str(row_ext[15]).strip()
+        if 'MUNICIPIO:' in str(row_ext[12]): 
+            rec['procedencia'] = str(row_ext[14]).strip()
+        if 'GUÍA DE TRANSPORTE:' in str(row_ext[0]) or 'GUA DE TRANSPORTE:' in str(row_ext[0]) or 'GUIA DE TRANSPORTE' in str(row_ext[0].upper()): 
+            rec['no_guia'] = str(row_ext[4]).strip()
+        if 'CFO:' in str(row_ext[0]): 
+            rec['cfo'] = str(row_ext[1]).strip()
+            
+        # Totals
+        if 'Total' in str(row_ext[12]) and 'Descuentos' not in str(row_ext[12]): 
+            rec['n_sacos'] = str(row_ext[13]).strip()
+        if 'Peso Neto' in str(row_ext[12]): 
+            rec['peso_neto_kg'] = str(row_ext[15]).strip()
+        if 'Peso de Compra' in str(row_ext[0]):
+            rec['precio_caja'] = str(row_ext[4]).strip()
+            rec['cajas'] = str(row_ext[7]).strip()
 
     return rec
 
@@ -165,7 +152,7 @@ def build_all():
 
     for i, tab in enumerate(tabs):
         try:
-            sheet_rows = get_table(RC_PD_01_ID, tab['gid'])
+            sheet_rows = get_csv_table(RC_PD_01_ID, tab['gid'])
         except Exception as e:
             print(f'  Error tab {tab["name"]}: {e}')
             continue
