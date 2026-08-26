@@ -4683,7 +4683,7 @@ html[data-theme="light"] .login-error {
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:12px;">
           <div>
             <h2 style="margin:0; font-size:20px; font-weight:800; color:var(--ink-900);">
-              📊 Balance de Flujo de Cantidades · ZAFRA 2025-2026
+              📊 Balance de Flujo de Cantidades · ZAFRA 2026
             </h2>
             <p style="margin:4px 0 0 0; font-size:12px; color:var(--ink-600);">
               Fuente: RC.PD.01 · <span id="flujoTotalRegistros">—</span> registros · <span id="flujoTotalLotes">—</span> grupos de lote
@@ -89956,7 +89956,7 @@ function renderProdTabTrazabilidad(L) {
 
 
 
-// ── FLUJO DE CANTIDADES (RC.PD.01 ZAFRA 2025-2026) ──────────────────────
+// ── FLUJO DE CANTIDADES (RC.PD.01 ZAFRA 2026) ──────────────────────
 
 function renderFlujoZafra() {
   const data = window.DATOS_BALANCE_FLUJO_ZAFRA;
@@ -90030,13 +90030,13 @@ function buildFlujoRow(r) {
   let fontSize = '12px';
 
   if (tipo === 'TOTALES') {
-    bg = 'rgba(255,184,100,0.25)';
-    fw = '700';
-    color = '#FFD19A';
-  } else if (tipo === 'TOTAL_GENERAL') {
-    bg = 'rgba(244,136,100,0.35)';
+    bg = 'rgba(245, 158, 11, 0.45)';
     fw = '800';
-    color = '#F4B183';
+    color = '#fbbf24';
+  } else if (tipo === 'TOTAL_GENERAL') {
+    bg = 'rgba(220, 38, 38, 0.5)';
+    fw = '800';
+    color = '#fca5a5';
     fontSize = '13px';
   }
 
