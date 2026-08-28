@@ -89992,6 +89992,20 @@ function renderFlujoZafra() {
   filterFlujoTable();
 }
 
+function getIaForLoteZafra(loteProv) {
+  if (!window.DATOS_PRODUCCION_RC_PD || !window.DATOS_PRODUCCION_RC_PD['RC.PD.13']) return '';
+  const tabData = window.DATOS_PRODUCCION_RC_PD['RC.PD.13'].byTab[loteProv];
+  if (tabData && tabData.tabla_rows && tabData.tabla_rows.length > 0) {
+    const firstValid = tabData.tabla_rows.find(x => {
+      if (!x.lote_exp || x.lote_exp === '-') return false;
+      const tipo = String(x.tipo || '').toLowerCase();
+      return tipo.includes('medium') || tipo.includes('midget');
+    });
+    if (firstValid) return firstValid.lote_exp;
+  }
+  return '';
+}
+
 function filterFlujoTable() {
   const filas = window._flujoFilasAll || [];
   const q = (document.getElementById('flujoSearchInput')?.value || '').trim().toLowerCase();
@@ -90016,6 +90030,36 @@ function filterFlujoTable() {
       if (!haystack.includes(q)) continue;
     }
     rows.push(r);
+  }
+
+  // Pre-calculate rowspan for IA
+  let i = 0;
+  while (i < rows.length) {
+    let r = rows[i];
+    if (r._tipo === 'TOTAL_GENERAL') {
+      r._isFirst = true;
+      r._rowspan = 1;
+      i++;
+      continue;
+    }
+    
+    let groupLote = r.lote_proveedor;
+    let span = 1;
+    let j = i + 1;
+    while (j < rows.length && rows[j].lote_proveedor === groupLote && rows[j]._tipo !== 'TOTAL_GENERAL') {
+      span++;
+      j++;
+    }
+    
+    r._isFirst = true;
+    r._rowspan = span;
+    r.ia = getIaForLoteZafra(groupLote);
+    
+    for (let k = i + 1; k < j; k++) {
+      rows[k]._isFirst = false;
+      rows[k].ia = r.ia;
+    }
+    i = j;
   }
 
   tbody.innerHTML = rows.map(r => buildFlujoRow(r)).join('');
@@ -90049,6 +90093,16 @@ function buildFlujoRow(r) {
     return n.toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
   };
 
+  let iaHtml = '';
+  if (r._tipo === 'TOTAL_GENERAL') {
+    iaHtml = td('');
+  } else if (r._isFirst) {
+    const iaText = r.ia || '—';
+    iaHtml = `<td rowspan="${r._rowspan}" style="padding:0; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); background: rgba(30, 58, 95, 0.4); vertical-align:middle; width:40px; min-width:40px;">
+      <div style="writing-mode: vertical-rl; transform: rotate(180deg); margin: 0 auto; font-weight:800; color:var(--accent); font-size:15px; letter-spacing:2px; height:100%; display:flex; align-items:center; justify-content:center;">${iaText}</div>
+    </td>`;
+  }
+
   return `<tr style="background:${bg};font-weight:${fw};color:${color};font-size:${fontSize};">
     ${td(r.fecha_recepcion)}
     ${td(r.no_guia)}
@@ -90063,7 +90117,7 @@ function buildFlujoRow(r) {
     ${td(num(r.cajas), 'right')}
     ${td(r.n_tc)}
     ${td(r.cfo)}
-    ${td(r.ia)}
+    ${iaHtml}
     ${td(num(r.cant_cajas_proceso), 'right')}
     ${td(num(r.cant_kg_proceso), 'right')}
     ${td(num(r.sobrante_mp_kg), 'right')}
