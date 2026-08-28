@@ -1590,6 +1590,7 @@ def parse_rc_pd_10_tabla(rows):
     mini_chia = None
     mini_chala = None
     total_salida_horno = None
+    explicit_total_cajas = None
 
     for row in rows:
         # Soporte para el nuevo formato compacto
@@ -1611,13 +1612,21 @@ def parse_rc_pd_10_tabla(rows):
             v_ab = _pn(row, 27)
             v_ad = _pn(row, 29)
             v_salida = _pn(row, 3)
-            if v_ab is not None or v_ad is not None or v_salida is not None:
+            
+            v_cajas_tot = _pn(row, 30)
+            if v_cajas_tot is None:
+                v_cajas_tot = _pn(row, 4)
+
+            if v_ab is not None or v_ad is not None or v_salida is not None or v_cajas_tot is not None:
                 if mini_chia is None and v_ab is not None:
                     mini_chia = v_ab
                 if mini_chala is None and v_ad is not None:
                     mini_chala = v_ad
                 if total_salida_horno is None and v_salida is not None:
                     total_salida_horno = v_salida
+                if v_cajas_tot is not None and v_cajas_tot > 0:
+                    if explicit_total_cajas is None:
+                        explicit_total_cajas = v_cajas_tot
             continue
 
         plla = _cell(row, plla_idx)
@@ -1656,8 +1665,8 @@ def parse_rc_pd_10_tabla(rows):
         if v_ac is not None:
             ac_vals.append(v_ac)
 
-    total_cajas = _safe_sum(cajas_vals)
-    total_kg_all = _safe_sum(kg_vals)
+    total_cajas = explicit_total_cajas if explicit_total_cajas is not None else _safe_sum(cajas_vals)
+    total_kg_all = round(total_cajas * 20, 4) if total_cajas else None
 
     # Sobrón = último valor de AC de las filas de datos
     # (el dato que está justo antes de la fila de totales)
