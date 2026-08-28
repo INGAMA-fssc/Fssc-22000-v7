@@ -90045,15 +90045,18 @@ function filterFlujoTable() {
     
     let groupLote = r.lote_proveedor;
     let span = 1;
+    let sumCajas = parseFloat(String(r.cajas||'0').replace(/,/g,'')) || 0;
     let j = i + 1;
     while (j < rows.length && rows[j].lote_proveedor === groupLote && rows[j]._tipo === 'dato') {
       span++;
+      sumCajas += parseFloat(String(rows[j].cajas||'0').replace(/,/g,'')) || 0;
       j++;
     }
     
     r._isFirst = true;
     r._rowspan = span;
     r.ia = getIaForLoteZafra(groupLote);
+    r._sumCajas = sumCajas;
     
     for (let k = i + 1; k < j; k++) {
       rows[k]._isFirst = false;
@@ -90094,13 +90097,18 @@ function buildFlujoRow(r) {
   };
 
   let iaHtml = '';
+  let cajasProcesoHtml = '';
   if (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES') {
     iaHtml = td('');
+    cajasProcesoHtml = td(num(r.cajas), 'right');
   } else if (r._isFirst) {
     const iaText = r.ia || '-';
     iaHtml = `<td rowspan="${r._rowspan}" style="padding:15px 0; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; width:40px; min-width:40px;">
       <div style="writing-mode: vertical-rl; transform: rotate(180deg); margin: auto; display:flex; justify-content:center; align-items:center; min-height: 80px; width:100%; white-space:nowrap;">${iaText}</div>
     </td>`;
+    
+    const sumCajasFmt = r._sumCajas ? r._sumCajas.toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2}) : '-';
+    cajasProcesoHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${sumCajasFmt}</td>`;
   }
 
   const isTotal = (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES');
@@ -90119,8 +90127,8 @@ function buildFlujoRow(r) {
     ${td(isTotal ? '' : r.n_tc)}
     ${td(isTotal ? '' : r.cfo)}
     ${iaHtml}
-    ${td(isTotal ? '' : num(r.cant_cajas_proceso), 'right')}
-    ${td(isTotal ? '' : num(r.cant_kg_proceso), 'right')}
+    ${cajasProcesoHtml}
+    ${td(num(r.peso_neto_kg), 'right')}
     ${td(isTotal ? '' : num(r.sobrante_mp_kg), 'right')}
     ${td(isTotal ? '' : num(r.saldo_mp_final_kg), 'right')}
     ${td(isTotal ? '' : num(r.cant_pt_cajas), 'right')}
