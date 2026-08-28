@@ -90112,7 +90112,15 @@ function buildFlujoRow(r) {
   }
 
   const isTotal = (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES');
-  return `<tr style="background:${bg};font-weight:${fw};color:${color};font-size:${fontSize};">
+    let strSobrante = '';
+    if (!isTotal) {
+      const kilos = parseFloat(String(r.peso_neto_kg || '0').replace(/,/g, '')) || 0;
+      const cantKgUtilizada = kilos; // since it mirrors kilos column
+      const sobrante = kilos - cantKgUtilizada;
+      strSobrante = sobrante === 0 ? '0' : sobrante.toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+
+    return `<tr style="background:${bg};font-weight:${fw};color:${color};font-size:${fontSize};">
     ${td(isTotal ? '' : r.fecha_recepcion)}
     ${td(isTotal ? '' : r.no_guia)}
     ${td(isTotal ? '' : r.proveedor, 'left')}
@@ -90129,8 +90137,8 @@ function buildFlujoRow(r) {
     ${iaHtml}
     ${cajasProcesoHtml}
     ${td(num(r.peso_neto_kg), 'right')}
-    ${td(isTotal ? '' : num(r.sobrante_mp_kg), 'right')}
-    ${td(isTotal ? '' : num(r.saldo_mp_final_kg), 'right')}
+    ${td(strSobrante, 'right')}
+    ${td(strSobrante, 'right')}
     ${td(isTotal ? '' : num(r.cant_pt_cajas), 'right')}
     ${td(isTotal ? '' : num(r.cant_pt_kg), 'right')}
     ${td(isTotal ? '' : num(r.cant_vendido_pt_cajas), 'right')}
