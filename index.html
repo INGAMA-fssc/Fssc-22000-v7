@@ -90100,8 +90100,8 @@ function buildFlujoRow(r) {
     iaHtml = td('');
   } else if (r._isFirst) {
     const iaText = r.ia || '-';
-    iaHtml = `<td rowspan="${r._rowspan}" style="padding:15px 0; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); background: rgba(30, 58, 95, 0.4); vertical-align:middle; width:40px; min-width:40px;">
-      <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-weight:800; color:var(--accent); font-size:14px; letter-spacing:2px; margin: auto; display:flex; justify-content:center; align-items:center; min-height: 80px; width:100%; white-space:nowrap;">${iaText}</div>
+    iaHtml = `<td rowspan="${r._rowspan}" style="padding:15px 0; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; width:40px; min-width:40px;">
+      <div style="writing-mode: vertical-rl; transform: rotate(180deg); margin: auto; display:flex; justify-content:center; align-items:center; min-height: 80px; width:100%; white-space:nowrap;">${iaText}</div>
     </td>`;
   }
 
