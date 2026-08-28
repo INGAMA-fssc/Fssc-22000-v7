@@ -147,14 +147,12 @@ def build_all():
         tot_row['numero'] = 'TOTALES'
         
         if grp:
-            tot_row['fecha_recepcion'] = grp[0].get('fecha_recepcion', '')
-            tot_row['proveedor'] = grp[0].get('proveedor', '')
             tot_row['lote_proveedor'] = grp[0].get('lote_proveedor', '')
-            tot_row['lote_trazabilidad'] = grp[0].get('lote_trazabilidad', '')
-            tot_row['procedencia'] = grp[0].get('procedencia', '')
-            tot_row['cfo'] = grp[0].get('cfo', '')
 
         for k in NUMERIC_KEYS:
+            if k == 'precio_caja':
+                tot_row[k] = ''
+                continue
             v = round(total[k], 2)
             tot_row[k] = v if v else ''
         rows_out.append(tot_row)

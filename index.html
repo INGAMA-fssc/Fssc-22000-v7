@@ -89993,8 +89993,8 @@ function renderFlujoZafra() {
 }
 
 function getIaForLoteZafra(loteProv) {
-  if (!window.DATOS_PRODUCCION_RC_PD || !window.DATOS_PRODUCCION_RC_PD['RC.PD.13']) return '';
-  const tabData = window.DATOS_PRODUCCION_RC_PD['RC.PD.13'].byTab[loteProv];
+  if (!window.PRODUCCION_AGGREGATES_GENERATED || !window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13']) return '';
+  const tabData = window.PRODUCCION_AGGREGATES_GENERATED['RC.PD.13'].byTab[loteProv];
   if (tabData && tabData.tabla_rows && tabData.tabla_rows.length > 0) {
     const firstValid = tabData.tabla_rows.find(x => {
       if (!x.lote_exp || x.lote_exp === '-') return false;
@@ -90036,7 +90036,7 @@ function filterFlujoTable() {
   let i = 0;
   while (i < rows.length) {
     let r = rows[i];
-    if (r._tipo === 'TOTAL_GENERAL') {
+    if (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES') {
       r._isFirst = true;
       r._rowspan = 1;
       i++;
@@ -90046,7 +90046,7 @@ function filterFlujoTable() {
     let groupLote = r.lote_proveedor;
     let span = 1;
     let j = i + 1;
-    while (j < rows.length && rows[j].lote_proveedor === groupLote && rows[j]._tipo !== 'TOTAL_GENERAL') {
+    while (j < rows.length && rows[j].lote_proveedor === groupLote && rows[j]._tipo === 'dato') {
       span++;
       j++;
     }
@@ -90094,39 +90094,40 @@ function buildFlujoRow(r) {
   };
 
   let iaHtml = '';
-  if (r._tipo === 'TOTAL_GENERAL') {
+  if (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES') {
     iaHtml = td('');
   } else if (r._isFirst) {
     const iaText = r.ia || '-';
     iaHtml = `<td rowspan="${r._rowspan}" style="padding:15px 0; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); background: rgba(30, 58, 95, 0.4); vertical-align:middle; width:40px; min-width:40px;">
-      <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-weight:800; color:var(--accent); font-size:14px; letter-spacing:2px; display:inline-block; white-space:nowrap;">${iaText}</span>
+      <div style="writing-mode: vertical-rl; transform: rotate(180deg); font-weight:800; color:var(--accent); font-size:14px; letter-spacing:2px; margin: auto; display:flex; justify-content:center; align-items:center; min-height: 80px; width:100%; white-space:nowrap;">${iaText}</div>
     </td>`;
   }
 
+  const isTotal = (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES');
   return `<tr style="background:${bg};font-weight:${fw};color:${color};font-size:${fontSize};">
-    ${td(r.fecha_recepcion)}
-    ${td(r.no_guia)}
-    ${td(r.proveedor, 'left')}
-    ${td(r.lote_proveedor)}
-    ${td(r.lote_trazabilidad)}
-    ${td(r.procedencia, 'left')}
+    ${td(isTotal ? '' : r.fecha_recepcion)}
+    ${td(isTotal ? '' : r.no_guia)}
+    ${td(isTotal ? '' : r.proveedor, 'left')}
+    ${td(isTotal ? '' : r.lote_proveedor)}
+    ${td(isTotal ? '' : r.lote_trazabilidad)}
+    ${td(isTotal ? '' : r.procedencia, 'left')}
     ${td(r.numero)}
     ${td(num(r.n_sacos), 'right')}
     ${td(num(r.peso_neto_kg), 'right')}
-    ${td(num(r.precio_caja), 'right')}
+    ${td(isTotal ? '' : num(r.precio_caja), 'right')}
     ${td(num(r.cajas), 'right')}
-    ${td(r.n_tc)}
-    ${td(r.cfo)}
+    ${td(isTotal ? '' : r.n_tc)}
+    ${td(isTotal ? '' : r.cfo)}
     ${iaHtml}
-    ${td(num(r.cant_cajas_proceso), 'right')}
-    ${td(num(r.cant_kg_proceso), 'right')}
-    ${td(num(r.sobrante_mp_kg), 'right')}
-    ${td(num(r.saldo_mp_final_kg), 'right')}
-    ${td(num(r.cant_pt_cajas), 'right')}
-    ${td(num(r.cant_pt_kg), 'right')}
-    ${td(num(r.cant_vendido_pt_cajas), 'right')}
-    ${td(num(r.cant_vendido_pt_kg), 'right')}
-    ${td(num(r.saldo_pt), 'right')}
+    ${td(isTotal ? '' : num(r.cant_cajas_proceso), 'right')}
+    ${td(isTotal ? '' : num(r.cant_kg_proceso), 'right')}
+    ${td(isTotal ? '' : num(r.sobrante_mp_kg), 'right')}
+    ${td(isTotal ? '' : num(r.saldo_mp_final_kg), 'right')}
+    ${td(isTotal ? '' : num(r.cant_pt_cajas), 'right')}
+    ${td(isTotal ? '' : num(r.cant_pt_kg), 'right')}
+    ${td(isTotal ? '' : num(r.cant_vendido_pt_cajas), 'right')}
+    ${td(isTotal ? '' : num(r.cant_vendido_pt_kg), 'right')}
+    ${td(isTotal ? '' : num(r.saldo_pt), 'right')}
   </tr>`;
 }
 
