@@ -76,7 +76,7 @@ window.onunhandledrejection = function(event) {
 <script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=10"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js?v=8"></script>
-<script src="backend/src/core/memoria_calculos/metadatos_lotes_produccion.js?v=8"></script>
+<script src="backend/src/core/memoria_calculos/metadatos_lotes_produccion.js?v=9"></script>
 <script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js?v=7"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=8"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js?v=8"></script>
@@ -90114,11 +90114,13 @@ function buildFlujoRow(r) {
   let cajasProcesoHtml = '';
   let ptCajasHtml = '';
   let ptKgHtml = '';
+  let cantVendidoHtml = '';
   if (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES') {
     iaHtml = td('');
     cajasProcesoHtml = td(num(r.cajas), 'right');
     ptCajasHtml = td(''); // Leave total blank for PT cajas as it's merged
     ptKgHtml = td(''); // Leave total blank for PT kg as it's merged
+    cantVendidoHtml = td(''); // Leave total blank for Cant Vendido
   } else if (r._isFirst) {
     const iaText = r.ia || '-';
     iaHtml = `<td rowspan="${r._rowspan}" style="padding:15px 0; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; width:40px; min-width:40px;">
@@ -90130,6 +90132,15 @@ function buildFlujoRow(r) {
     
     ptCajasHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${r._ptCajasStr || '-'}</td>`;
     ptKgHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${r._ptKgStr || '-'}</td>`;
+
+    let cantVendidoVal = '-';
+    if (window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION['_almacen_pt_el_alto'] && r.ia) {
+        const rawVal = window.METADATOS_LOTES_PRODUCCION['_almacen_pt_el_alto'][r.ia];
+        if (rawVal !== undefined && rawVal !== null) {
+            cantVendidoVal = rawVal.toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:2});
+        }
+    }
+    cantVendidoHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${cantVendidoVal}</td>`;
   }
 
   const isTotal = (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES');
@@ -90162,7 +90173,7 @@ function buildFlujoRow(r) {
     ${td(strSobrante, 'right')}
     ${ptCajasHtml}
     ${ptKgHtml}
-    ${td(isTotal ? '' : num(r.cant_vendido_pt_cajas), 'right')}
+    ${cantVendidoHtml}
     ${td(isTotal ? '' : num(r.cant_vendido_pt_kg), 'right')}
     ${td(isTotal ? '' : num(r.saldo_pt), 'right')}
   </tr>`;

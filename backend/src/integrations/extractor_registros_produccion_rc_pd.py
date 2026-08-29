@@ -1947,6 +1947,21 @@ def extract_exportado_pd11_from_csv(rows):
     return None
 
 
+def parse_rc_pd_15_almacen(rows):
+    records = {}
+    for row in rows:
+        if len(row) > 32:
+            ia_val = str(row[21] or "").strip() if len(row) > 21 else ""
+            if not ia_val and len(row) > 23:
+                ia_val = str(row[23] or "").strip()
+            
+            if ia_val:
+                val_cajas = parse_number(row[32])
+                if val_cajas is not None:
+                    records[ia_val] = val_cajas
+    return records
+
+
 def parse_rc_pd_15_oferta(rows):
     import re
     records = []
@@ -2012,14 +2027,19 @@ def build_lote_info_pd02():
         tabs13_by_name = {t["name"]: t for t in tabs13}
         
         records15 = []
+        almacen15 = {}
         if sheet15_id:
             try:
-                # OFERTA sheet tab gid is 0 by default, or we can fetch by name, but usually it's the first tab or we can just fetch without gid to get first tab
                 tabs15 = get_tabs(sheet15_id)
                 oferta_tab = next((t for t in tabs15 if "OFERTA" in t["name"].upper()), None)
                 if oferta_tab:
                     rows15 = get_sheet_rows_csv(sheet15_id, oferta_tab["gid"])
                     records15 = parse_rc_pd_15_oferta(rows15)
+                
+                almacen_tab = next((t for t in tabs15 if "ALMACEN DE PT EL ALTO-2026" in t["name"].upper()), None)
+                if almacen_tab:
+                    rows15_alm = get_sheet_rows_csv(sheet15_id, almacen_tab["gid"])
+                    almacen15 = parse_rc_pd_15_almacen(rows15_alm)
             except Exception as exc:
                 print(f"Error fetching RC.PD.15: {exc}")
 
@@ -2127,6 +2147,8 @@ def build_lote_info_pd02():
                         "contrato": rec.get("contrato", ""),
                         "contrato_mp": rec.get("contrato_mp", "")
                     }
+                    
+        result["_almacen_pt_el_alto"] = almacen15
                     
     except Exception as exc:
         result["_error"] = str(exc)
