@@ -1635,8 +1635,13 @@ def parse_rc_pd_10_tabla(rows, tab_idx=0, tab_name=""):
         if cajas is None:
             continue
 
-        kilos_fijo = 20
-        total_kg = round(cajas * kilos_fijo, 4) if cajas else None
+        kg_af = _pn(row, 31)
+        if kg_af is not None:
+            total_kg = kg_af
+            kilos_fijo = round(kg_af / cajas, 2) if cajas else 20
+        else:
+            kilos_fijo = 20
+            total_kg = round(cajas * kilos_fijo, 4) if cajas else None
 
         tabla_rows.append({
             "fecha": fecha,

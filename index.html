@@ -90054,11 +90054,13 @@ function filterFlujoTable() {
     }
     
     let ptCajasStr = '-';
+    let ptKgStr = '-';
     try {
       if (window.PRODUCCION_AGGREGATES && window.PRODUCCION_AGGREGATES['RC.PD.10']) {
         const rcPd10 = window.PRODUCCION_AGGREGATES['RC.PD.10'].byTab || {};
-        if (rcPd10[groupLote] && rcPd10[groupLote].tabla_total && rcPd10[groupLote].tabla_total.cajas) {
-          ptCajasStr = rcPd10[groupLote].tabla_total.cajas;
+        if (rcPd10[groupLote] && rcPd10[groupLote].tabla_total) {
+          if (rcPd10[groupLote].tabla_total.cajas) ptCajasStr = rcPd10[groupLote].tabla_total.cajas;
+          if (rcPd10[groupLote].tabla_total.total_kg) ptKgStr = rcPd10[groupLote].tabla_total.total_kg;
         }
       }
     } catch (e) { console.warn(e); }
@@ -90068,6 +90070,7 @@ function filterFlujoTable() {
     r.ia = getIaForLoteZafra(groupLote);
     r._sumCajas = sumCajas;
     r._ptCajasStr = ptCajasStr;
+    r._ptKgStr = ptKgStr;
     
     for (let k = i + 1; k < j; k++) {
       rows[k]._isFirst = false;
@@ -90110,10 +90113,12 @@ function buildFlujoRow(r) {
   let iaHtml = '';
   let cajasProcesoHtml = '';
   let ptCajasHtml = '';
+  let ptKgHtml = '';
   if (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES') {
     iaHtml = td('');
     cajasProcesoHtml = td(num(r.cajas), 'right');
     ptCajasHtml = td(''); // Leave total blank for PT cajas as it's merged
+    ptKgHtml = td(''); // Leave total blank for PT kg as it's merged
   } else if (r._isFirst) {
     const iaText = r.ia || '-';
     iaHtml = `<td rowspan="${r._rowspan}" style="padding:15px 0; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; width:40px; min-width:40px;">
@@ -90124,6 +90129,7 @@ function buildFlujoRow(r) {
     cajasProcesoHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${sumCajasFmt}</td>`;
     
     ptCajasHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${r._ptCajasStr || '-'}</td>`;
+    ptKgHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${r._ptKgStr || '-'}</td>`;
   }
 
   const isTotal = (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES');
@@ -90155,7 +90161,7 @@ function buildFlujoRow(r) {
     ${td(strSobrante, 'right')}
     ${td(strSobrante, 'right')}
     ${ptCajasHtml}
-    ${td(isTotal ? '' : num(r.cant_pt_kg), 'right')}
+    ${ptKgHtml}
     ${td(isTotal ? '' : num(r.cant_vendido_pt_cajas), 'right')}
     ${td(isTotal ? '' : num(r.cant_vendido_pt_kg), 'right')}
     ${td(isTotal ? '' : num(r.saldo_pt), 'right')}
