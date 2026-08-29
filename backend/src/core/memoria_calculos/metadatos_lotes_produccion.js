@@ -46,7 +46,7 @@ window.METADATOS_LOTES_PRODUCCION = {
     "cajas_recepcion": 2506,
     "cp_min": "000045",
     "cp_max": "000051",
-    "exportado": "300 MED - 500 MID",
+    "exportado": 300.0,
     "conocimiento_carga": "003/2026",
     "inspeccion_num": "03",
     "comercializacion": {
@@ -373,7 +373,7 @@ window.METADATOS_LOTES_PRODUCCION = {
     "conocimiento_carga": "",
     "inspeccion_num": "",
     "comercializacion": {
-      "factura": "",
+      "factura": "110",
       "cliente": "NATURAL ANDES",
       "contrato": "PO-IGG001-1026FLO",
       "contrato_mp": "21"
@@ -448,5 +448,44 @@ window.METADATOS_LOTES_PRODUCCION = {
     "exportado": null,
     "conocimiento_carga": "",
     "inspeccion_num": ""
+  },
+  "MB 01-CV": {
+    "lote_proveedor": "MB 01-CV",
+    "lote_trazabilidad": "CONV.15",
+    "proveedor": "Mario Bezerra",
+    "recepcion_mp": 66677.0,
+    "recepciones_count": 9,
+    "cajas_recepcion": 3032,
+    "cp_min": "000177",
+    "cp_max": "000185",
+    "exportado": "200 MED - 680 MID",
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "111",
+      "cliente": "FREEWORLD",
+      "contrato": "PO63558",
+      "contrato_mp": "24"
+    }
+  },
+  "_almacen_pt_el_alto": {
+    "IA-001 Conv.": 800.0,
+    "IA-002 Conv.": 800.0,
+    "IA-003 Org.": 800.0,
+    "IA-004 Conv.": 800.0,
+    "IA-005 Org.": 800.0,
+    "IA-006 Org.": 800.0,
+    "IA-007Conv.": 800.0,
+    "IA-008Conv.": 800.0,
+    "IA-009Conv.": 800.0,
+    "IA-010 Org.": 800.0,
+    "IA-016Conv.": 800.0,
+    "IA-017Conv.": 800.0,
+    "IA-018 Org.": 800.0,
+    "IA-025Conv.": 800.0,
+    "IA-026Conv.": 800.0,
+    "IA-019 Org": 800.0,
+    "IA-020 Org": 800.0,
+    "IA-027Conv.": 800.0
   }
 };
