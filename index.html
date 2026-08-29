@@ -90115,12 +90115,16 @@ function buildFlujoRow(r) {
   let ptCajasHtml = '';
   let ptKgHtml = '';
   let cantVendidoHtml = '';
+  let cantVendidoKgHtml = '';
+  let saldoPTHtml = '';
   if (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES') {
     iaHtml = td('');
     cajasProcesoHtml = td(num(r.cajas), 'right');
     ptCajasHtml = td(''); // Leave total blank for PT cajas as it's merged
     ptKgHtml = td(''); // Leave total blank for PT kg as it's merged
     cantVendidoHtml = td(''); // Leave total blank for Cant Vendido
+    cantVendidoKgHtml = td('');
+    saldoPTHtml = td('');
   } else if (r._isFirst) {
     const iaText = r.ia || '-';
     iaHtml = `<td rowspan="${r._rowspan}" style="padding:15px 0; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; width:40px; min-width:40px;">
@@ -90134,6 +90138,8 @@ function buildFlujoRow(r) {
     ptKgHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${r._ptKgStr || '-'}</td>`;
 
     let cantVendidoVal = '-';
+    let cantVendidoKgVal = '-';
+    let saldoPTVal = '-';
     if (window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION['_almacen_pt_el_alto'] && r.ia) {
         const almacen = window.METADATOS_LOTES_PRODUCCION['_almacen_pt_el_alto'];
         let rawVal = almacen[r.ia];
@@ -90143,9 +90149,16 @@ function buildFlujoRow(r) {
         }
         if (rawVal !== undefined && rawVal !== null) {
             cantVendidoVal = rawVal.toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:2});
+            let kgVal = rawVal * 20;
+            cantVendidoKgVal = kgVal.toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
+            let saldoVal = (r._sumCajas || 0) - rawVal;
+            saldoPTVal = saldoVal.toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:2});
         }
     }
-    cantVendidoHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700; color:inherit;">${cantVendidoVal}</td>`;
+    const groupedStyle = `padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700; color:inherit;`;
+    cantVendidoHtml = `<td rowspan="${r._rowspan}" style="${groupedStyle}">${cantVendidoVal}</td>`;
+    cantVendidoKgHtml = `<td rowspan="${r._rowspan}" style="${groupedStyle}">${cantVendidoKgVal}</td>`;
+    saldoPTHtml = `<td rowspan="${r._rowspan}" style="${groupedStyle}">${saldoPTVal}</td>`;
   }
 
   const isTotal = (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES');
@@ -90179,8 +90192,8 @@ function buildFlujoRow(r) {
     ${ptCajasHtml}
     ${ptKgHtml}
     ${cantVendidoHtml}
-    ${td(isTotal ? '' : num(r.cant_vendido_pt_kg), 'right')}
-    ${td(isTotal ? '' : num(r.saldo_pt), 'right')}
+    ${cantVendidoKgHtml}
+    ${saldoPTHtml}
   </tr>`;
 }
 
