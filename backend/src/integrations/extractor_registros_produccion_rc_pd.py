@@ -1571,7 +1571,7 @@ def parse_rc_pd_11_tabla(rows, tab_idx=0):
         base["latestDateTs"] = latest_ts
     return base
 
-def parse_rc_pd_10_tabla(rows):
+def parse_rc_pd_10_tabla(rows, tab_idx=0, tab_name=""):
     """
     RC.PD.10:
       Col B(1)=Fecha, Col C(2)=N°PLLA, Col AE(30)=Total Cajas
@@ -1590,7 +1590,6 @@ def parse_rc_pd_10_tabla(rows):
     mini_chia = None
     mini_chala = None
     total_salida_horno = None
-    explicit_total_cajas = None
 
     for row in rows:
         # Soporte para el nuevo formato compacto
@@ -1613,25 +1612,18 @@ def parse_rc_pd_10_tabla(rows):
             v_ad = _pn(row, 29)
             v_salida = _pn(row, 3)
             
-            v_cajas_tot = _pn(row, 30)
-            if v_cajas_tot is None:
-                v_cajas_tot = _pn(row, 4)
-
-            if v_ab is not None or v_ad is not None or v_salida is not None or v_cajas_tot is not None:
+            if v_ab is not None or v_ad is not None or v_salida is not None:
                 if mini_chia is None and v_ab is not None:
                     mini_chia = v_ab
                 if mini_chala is None and v_ad is not None:
                     mini_chala = v_ad
                 if total_salida_horno is None and v_salida is not None:
                     total_salida_horno = v_salida
-                if v_cajas_tot is not None and v_cajas_tot > 0:
-                    if explicit_total_cajas is None:
-                        explicit_total_cajas = v_cajas_tot
             continue
 
         plla = _cell(row, plla_idx)
         plla_str = str(plla).strip().split('.')[0].lstrip('0')
-        if plla_str == '9':
+        if plla_str == '9' and tab_name == 'RG 01-CV':
             continue
 
         cajas = _pn(row, cajas_idx)
@@ -1665,8 +1657,8 @@ def parse_rc_pd_10_tabla(rows):
         if v_ac is not None:
             ac_vals.append(v_ac)
 
-    total_cajas = explicit_total_cajas if explicit_total_cajas is not None else _safe_sum(cajas_vals)
-    total_kg_all = round(total_cajas * 20, 4) if total_cajas else None
+    total_cajas = _safe_sum(cajas_vals)
+    total_kg_all = _safe_sum(kg_vals)
 
     # Sobrón = último valor de AC de las filas de datos
     # (el dato que está justo antes de la fila de totales)
@@ -1722,14 +1714,17 @@ _CUSTOM_PARSERS = {
 }
 
 
-def parse_tab(code, rows, tab_idx=0):
+def parse_tab(code, rows, tab_idx=0, tab_name=""):
     """Usa parser especializado si existe, sino el genérico."""
     fn = _CUSTOM_PARSERS.get(code)
     if fn:
         try:
-            return fn(rows, tab_idx=tab_idx)
+            return fn(rows, tab_idx=tab_idx, tab_name=tab_name)
         except TypeError:
-            return fn(rows)
+            try:
+                return fn(rows, tab_idx=tab_idx)
+            except TypeError:
+                return fn(rows)
     return extract_tab_metrics(rows)
 
 
@@ -1766,7 +1761,7 @@ def summarize_record(code, sheet_id):
                     rows = get_sheet_rows_csv(sheet_id, tab["gid"])
                 else:
                     rows = get_table(sheet_id, tab["gid"])
-                info = parse_tab(code, rows, tab_idx=tab_idx)
+                info = parse_tab(code, rows, tab_idx=tab_idx, tab_name=tab["name"])
                 record["byTab"][tab["name"]] = {
                     "rows": info["rows"],
                     "metrics": info["metrics"],

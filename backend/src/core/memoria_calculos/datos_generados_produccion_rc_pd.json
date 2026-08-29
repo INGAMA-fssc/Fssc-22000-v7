@@ -83143,11 +83143,11 @@
         "tabla_total": {
           "fecha": "TOTAL",
           "plla": "",
-          "cajas": "951",
+          "cajas": "900",
           "kilos": "20",
-          "total_kg": "19.020",
-          "_cajas_raw": 951.0,
-          "_total_kg_raw": 19020.0
+          "total_kg": "18.000",
+          "_cajas_raw": 900.0,
+          "_total_kg_raw": 18000.0
         },
         "tabla_quebrado": [],
         "tabla_quebrado_total": {},
@@ -83167,8 +83167,8 @@
             "kg": "38,50"
           }
         ],
-        "merma_kg": "264",
-        "merma_pct": "1.37%",
+        "merma_kg": "1284",
+        "merma_pct": "6.66%",
         "tabla_total_general": "—"
       },
       "RG 02-CV": {
@@ -83546,6 +83546,15 @@
         "latestDate": "",
         "runs_detail": [],
         "tabla_rows": [
+          {
+            "fecha": "31-1",
+            "plla": "9",
+            "cajas": "149",
+            "kilos": "20",
+            "total_kg": "2.980",
+            "_cajas_raw": 149.0,
+            "_totalkg_raw": 2980.0
+          },
           {
             "fecha": "2-2",
             "plla": "10",
