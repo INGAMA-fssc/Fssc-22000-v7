@@ -90135,12 +90135,17 @@ function buildFlujoRow(r) {
 
     let cantVendidoVal = '-';
     if (window.METADATOS_LOTES_PRODUCCION && window.METADATOS_LOTES_PRODUCCION['_almacen_pt_el_alto'] && r.ia) {
-        const rawVal = window.METADATOS_LOTES_PRODUCCION['_almacen_pt_el_alto'][r.ia];
+        const almacen = window.METADATOS_LOTES_PRODUCCION['_almacen_pt_el_alto'];
+        let rawVal = almacen[r.ia];
+        if (rawVal === undefined) {
+           const matchKey = Object.keys(almacen).find(k => k.replace(/\s+/g, '').includes(r.ia.replace(/\s+/g, '')));
+           if (matchKey) rawVal = almacen[matchKey];
+        }
         if (rawVal !== undefined && rawVal !== null) {
             cantVendidoVal = rawVal.toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:2});
         }
     }
-    cantVendidoHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700;">${cantVendidoVal}</td>`;
+    cantVendidoHtml = `<td rowspan="${r._rowspan}" style="padding:15px 8px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.05); border-right:1px solid rgba(255,255,255,0.1); border-left:1px solid rgba(255,255,255,0.1); vertical-align:middle; white-space:nowrap; font-weight:700; color:inherit;">${cantVendidoVal}</td>`;
   }
 
   const isTotal = (r._tipo === 'TOTAL_GENERAL' || r._tipo === 'TOTALES');
