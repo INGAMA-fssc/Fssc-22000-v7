@@ -90151,7 +90151,8 @@ function buildFlujoRow(r) {
             cantVendidoVal = rawVal.toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:2});
             let kgVal = rawVal * 20;
             cantVendidoKgVal = kgVal.toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
-            let saldoVal = (r._sumCajas || 0) - rawVal;
+            let numPtCajas = parseFloat(String(r._ptCajasStr || '0').replace(/,/g, '')) || 0;
+            let saldoVal = numPtCajas - rawVal;
             saldoPTVal = saldoVal.toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:2});
         }
     }
