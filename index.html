@@ -90151,7 +90151,7 @@ function buildFlujoRow(r) {
             cantVendidoVal = rawVal.toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:2});
             let kgVal = rawVal * 20;
             cantVendidoKgVal = kgVal.toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
-            let numPtCajas = parseFloat(String(r._ptCajasStr || '0').replace(/,/g, '')) || 0;
+            let numPtCajas = parseFloat(String(r._ptCajasStr || '0').replace(/[,.]/g, '')) || 0;
             let saldoVal = numPtCajas - rawVal;
             saldoPTVal = saldoVal.toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:2});
         }
@@ -92840,41 +92840,57 @@ function renderSBTendencias() {
 
 
 
-  const registers = [
-
-    { code: "RC.CC.14", icon: "🌾", name: "Humedad Materia Prima" },
-
-    { code: "RC.CC.01", icon: "🍂", name: "Calidad Materia Prima" },
-
-    { code: "RC.CC.1.1", icon: "✂️", name: "Corte de Chías" },
-
-    { code: "RC.CC.08", icon: "🧲", name: "Trampas Magnéticas" },
-
-    { code: "RC.CC.17", icon: "💨", name: "Sancochado Autoclave" },
-
-    { code: "RC.PD.05", icon: "☀️", name: "Humedad Secado" },
-
-    { code: "RC.CC.02", icon: "🔍", name: "Calidad Selección Pelada" },
-
-    { code: "RC.CC.04", icon: "🔥", name: "Calidad Hornos" },
-
-    { code: "RC.PD.09", icon: "🧪", name: "Humedad Final (Horno)" },
-
-    { code: "RC.CC.05", icon: "🛡️", name: "Calidad Selección PT" },
-
-    { code: "RC.CC.11", icon: "📦", name: "Calidad Broken PT" },
-
-    { code: "RC.CC.07", icon: "🛡️", name: "Detector de Metales" },
-
-    { code: "RC.CC.13", icon: "⚖️", name: "Peso Cajas Exportación" },
-
-    { code: "RC.CC.06", icon: "🔄", name: "Reenvasado PT" },
-
-    { code: "RC.CC.09", icon: "🔬", name: "Análisis Aflatoxinas" },
-
-    { code: "RC.CC.10", icon: "🚢", name: "Inspección Contenedores" }
-
+  // Orden del flujo de proceso de planta INGAMA
+  const REGISTER_ORDER = [
+    "RC.CC.14",   // Humedad MPH Almacenada (PPROP-02)
+    "RC.CC.01",   // Calidad Recepcion Lona (PPROP-04)
+    "RC.CC.1.1",  // Corte de Chias en Lona
+    "RC.CC.08",   // Control Trampas Magnéticas (Vaciado)
+    "RC.CC.17",   // Control Sancochado Autoclave
+    "RC.PD.05",   // Humedad de Salida de Secado (PPROP-03)
+    "RC.CC.02",   // Calidad Seleccionado Almendra Pelada Cruda (PPROP-05)
+    "RC.CC.04",   // Calidad en Deshidratado (Hornos)
+    "RC.PD.09",   // Humedad Final de Deshidratado (PCC-01)
+    "RC.CC.05",   // Calidad Selección PT (PPROP-06)
+    "RC.CC.11",   // Calidad Embalado de Broken (PPROP-07)
+    "RC.CC.07",   // Detector de Metales PCC-02
+    "RC.CC.13",   // Control Peso Cajas Exportacion
+    "RC.CC.06",   // Reenvasados y No Conformes
+    "RC.CC.09",   // Certificado de Análisis (COA) — LABCAR
+    "RC.CC.10",   // Inspeccion del Contenedor
   ];
+
+  const ICONS = {
+    "RC.CC.14": "🌾",
+    "RC.CC.01": "🍂",
+    "RC.CC.1.1": "✂️",
+    "RC.CC.08": "🧲",
+    "RC.CC.17": "💨",
+    "RC.PD.05": "☀️",
+    "RC.CC.02": "🔍",
+    "RC.CC.04": "🔥",
+    "RC.PD.09": "🧪",
+    "RC.CC.05": "🛡️",
+    "RC.CC.11": "📦",
+    "RC.CC.07": "🔩",
+    "RC.CC.13": "⚖️",
+    "RC.CC.06": "🔄",
+    "RC.CC.09": "🔬",
+    "RC.CC.10": "🚢",
+  };
+
+  // Leer nombres reales desde RCCC_METADATA (fuente de verdad)
+  const registers = REGISTER_ORDER.map(code => {
+    const meta = (typeof RCCC_METADATA !== 'undefined') ? RCCC_METADATA[code] : null;
+    // Nombre real: extraer la parte después del guión del titulo, o usar el titulo completo
+    let name = code;
+    if (meta && meta.titulo) {
+      // El titulo tiene formato "RC.CC.XX - Nombre Real", extraemos el nombre real
+      const dashIdx = meta.titulo.indexOf(' - ');
+      name = dashIdx >= 0 ? meta.titulo.substring(dashIdx + 3) : meta.titulo;
+    }
+    return { code, icon: ICONS[code] || "📋", name };
+  });
 
 
 
