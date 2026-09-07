@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent))
 from configuracion_ids_google_sheets import RC_PD_SHEETS
 
 # RC.PD.01 es la hoja maestra/consolidado — no se scrapea directamente aquí

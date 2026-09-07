@@ -13,7 +13,8 @@ from pathlib import Path
 from datetime import datetime
 
 ROOT_DIR = Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT_DIR))
+sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent))
 from configuracion_ids_google_sheets import SISTEMA_INGAMA_2026
 
 # ID del Google Sheet de Trazabilidad

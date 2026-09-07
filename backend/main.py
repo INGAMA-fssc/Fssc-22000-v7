@@ -76,9 +76,15 @@ def _auto_sync():
 @app.on_event("startup")
 def on_startup():
     print("=" * 55)
-    print("  INGAMA API v3.0 — Iniciando sincronización...")
+    print("  INGAMA API v3.0 — Iniciando sincronización (retrasada)...")
     print("=" * 55)
-    t = threading.Thread(target=_auto_sync, daemon=True)
+    
+    def delayed_sync():
+        import time
+        time.sleep(15)  # Dar tiempo a Uvicorn para abrir el puerto en Render
+        _auto_sync()
+        
+    t = threading.Thread(target=delayed_sync, daemon=True)
     t.start()
 
 

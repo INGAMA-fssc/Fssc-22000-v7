@@ -11,6 +11,7 @@ from pathlib import Path
 import unicodedata
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent))
 from configuracion_ids_google_sheets import RC_CC_SHEETS
 
 # Subconjunto de RC.CC que usa este dashboard (excluye RC.CC.16 — alias de RC.CC.14)
