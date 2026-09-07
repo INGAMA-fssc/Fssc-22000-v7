@@ -184,7 +184,14 @@ def sync_all():
 @app.get("/")
 def serve_dashboard():
     if DASHBOARD_HTML.exists():
-        return FileResponse(str(DASHBOARD_HTML))
+        return FileResponse(
+            str(DASHBOARD_HTML),
+            headers={
+                "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                "Pragma": "no-cache",
+                "Expires": "0",
+            }
+        )
     raise HTTPException(status_code=404, detail="Dashboard HTML no encontrado.")
 
 
