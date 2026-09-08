@@ -42,13 +42,15 @@ async function descargarInformeWord() {
             // Esperar un frame para que Chart.js dibuje el canvas
             await new Promise(r => setTimeout(r, 200));
             
-            const canvas = document.getElementById('tendenciasRCCCChart');
-            if(!canvas) continue;
+            const canvases = Array.from(document.querySelectorAll('#tendenciasRcccContent canvas'));
+            if(canvases.length === 0) continue;
             
-            const chart = Chart.getChart(canvas);
-            if(!chart) continue;
-            
-            const base64 = chart.toBase64Image('image/png', 1.0);
+            const base64Images = [];
+            for(const canvas of canvases) {
+                const chart = Chart.getChart(canvas);
+                if(chart) base64Images.push(chart.toBase64Image('image/png', 1.0));
+            }
+            if(base64Images.length === 0) continue;
             
             const meta = (window.RCCC_METADATA && window.RCCC_METADATA[code]) ? window.RCCC_METADATA[code] : null;
             const tituloCompleto = meta ? meta.titulo : code;
@@ -60,19 +62,20 @@ async function descargarInformeWord() {
                 spacing: { before: i > 0 ? 600 : 200, after: 200 }
             }));
 
-            // 2. Gráfico
-            // Recortar cabecera base64
-            const imageBuffer = Uint8Array.from(atob(base64.split(',')[1]), c => c.charCodeAt(0));
-            docChildren.push(new docx.Paragraph({
-                children: [
-                    new docx.ImageRun({
-                        data: imageBuffer,
-                        transformation: { width: 620, height: 260 } // Ajustado para encajar bien horizontalmente
-                    })
-                ],
-                alignment: docx.AlignmentType.CENTER,
-                spacing: { after: 200 }
-            }));
+            // 2. Gráfico(s)
+            for(const base64 of base64Images) {
+                const imageBuffer = Uint8Array.from(atob(base64.split(',')[1]), c => c.charCodeAt(0));
+                docChildren.push(new docx.Paragraph({
+                    children: [
+                        new docx.ImageRun({
+                            data: imageBuffer,
+                            transformation: { width: 620, height: 260 } 
+                        })
+                    ],
+                    alignment: docx.AlignmentType.CENTER,
+                    spacing: { after: 200 }
+                }));
+            }
 
             // 3. Resumen APA 7ma (Justificado, sangría primera línea)
             const resumenGenerico = `En la figura superior se presenta la tendencia histórica de los indicadores registrados en el formato ${code}. Este gráfico permite evaluar la estabilidad del proceso y la capacidad de mantener los parámetros críticos de calidad dentro de los límites preestablecidos. Los datos representados evidencian la variabilidad del proceso productivo, siendo de vital importancia realizar un seguimiento continuo para detectar e investigar desviaciones atípicas que superen los rangos de tolerancia permitidos.`;
