@@ -1,0 +1,128 @@
+async function descargarInformeWord() {
+    try {
+        const btn = event.currentTarget;
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '⏳ Generando Informe (Espere...)';
+        btn.disabled = true;
+
+        // Desactivar animaciones para captura rápida
+        let oldAnim = null;
+        if(window.Chart && Chart.defaults) {
+            oldAnim = Chart.defaults.animation;
+            Chart.defaults.animation = false;
+        }
+
+        // Extraer los códigos en orden desde la barra lateral (usamos querySelectorAll con la clase de los botones)
+        const codes = Array.from(document.querySelectorAll('#sbTendenciasAccordion button[onclick^="switchRCCC"]'))
+                           .map(el => {
+                               const match = el.getAttribute('onclick').match(/switchRCCC\('([^']+)'\)/);
+                               return match ? match[1] : null;
+                           }).filter(Boolean);
+
+        const originalRCCC = window.currentRCCC;
+        
+        const docChildren = [];
+        
+        // Título del documento
+        docChildren.push(new docx.Paragraph({
+            children: [new docx.TextRun({ text: "INFORME DE TENDENCIAS Y CONTROL ESTADÍSTICO", bold: true, font: "Times New Roman", size: 32 })],
+            alignment: docx.AlignmentType.CENTER,
+            spacing: { after: 400 }
+        }));
+
+        for (let i = 0; i < codes.length; i++) {
+            const code = codes[i];
+            
+            // Forzar renderizado
+            window.currentRCCC = code;
+            if (typeof renderTendenciasRCCC === 'function') {
+                renderTendenciasRCCC();
+            }
+            
+            // Esperar un frame para que Chart.js dibuje el canvas
+            await new Promise(r => setTimeout(r, 200));
+            
+            const canvas = document.getElementById('tendenciasRCCCChart');
+            if(!canvas) continue;
+            
+            const chart = Chart.getChart(canvas);
+            if(!chart) continue;
+            
+            const base64 = chart.toBase64Image('image/png', 1.0);
+            
+            const meta = (window.RCCC_METADATA && window.RCCC_METADATA[code]) ? window.RCCC_METADATA[code] : null;
+            const tituloCompleto = meta ? meta.titulo : code;
+
+            // 1. Título APA 7ma (Centrado, Negrita)
+            docChildren.push(new docx.Paragraph({
+                children: [new docx.TextRun({ text: tituloCompleto, bold: true, font: "Times New Roman", size: 24 })],
+                alignment: docx.AlignmentType.CENTER,
+                spacing: { before: i > 0 ? 600 : 200, after: 200 }
+            }));
+
+            // 2. Gráfico
+            // Recortar cabecera base64
+            const imageBuffer = Uint8Array.from(atob(base64.split(',')[1]), c => c.charCodeAt(0));
+            docChildren.push(new docx.Paragraph({
+                children: [
+                    new docx.ImageRun({
+                        data: imageBuffer,
+                        transformation: { width: 620, height: 260 } // Ajustado para encajar bien horizontalmente
+                    })
+                ],
+                alignment: docx.AlignmentType.CENTER,
+                spacing: { after: 200 }
+            }));
+
+            // 3. Resumen APA 7ma (Justificado, sangría primera línea)
+            const resumenGenerico = `En la figura superior se presenta la tendencia histórica de los indicadores registrados en el formato ${code}. Este gráfico permite evaluar la estabilidad del proceso y la capacidad de mantener los parámetros críticos de calidad dentro de los límites preestablecidos. Los datos representados evidencian la variabilidad del proceso productivo, siendo de vital importancia realizar un seguimiento continuo para detectar e investigar desviaciones atípicas que superen los rangos de tolerancia permitidos.`;
+            
+            docChildren.push(new docx.Paragraph({
+                children: [new docx.TextRun({ text: resumenGenerico, font: "Times New Roman", size: 24 })],
+                alignment: docx.AlignmentType.JUSTIFIED,
+                indent: { firstLine: 720 }, // 1.27 cm (media pulgada)
+                spacing: { after: 200, line: 480 } // Doble espacio (line: 480 twips)
+            }));
+        }
+
+        // Restaurar estado
+        if(window.Chart && Chart.defaults) {
+            Chart.defaults.animation = oldAnim;
+        }
+        window.currentRCCC = originalRCCC;
+        if (typeof renderTendenciasRCCC === 'function') {
+            renderTendenciasRCCC();
+        }
+
+        // Generar Documento
+        const doc = new docx.Document({
+            sections: [{
+                properties: {
+                    page: {
+                        margin: {
+                            top: 1440,
+                            right: 1440,
+                            bottom: 1440,
+                            left: 1440
+                        }
+                    }
+                },
+                children: docChildren
+            }]
+        });
+
+        const blob = await docx.Packer.toBlob(doc);
+        saveAs(blob, "Informe_Tendencias.docx");
+
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+
+    } catch (e) {
+        console.error(e);
+        alert("Ocurrió un error al generar el informe: " + e.message);
+        if(event && event.currentTarget) {
+            event.currentTarget.innerHTML = "Descargar Informe (Word)";
+            event.currentTarget.disabled = false;
+        }
+    }
+}
