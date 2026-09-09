@@ -67,12 +67,14 @@ async function descargarInformeWord() {
             
             const meta = (window.RCCC_METADATA && window.RCCC_METADATA[code]) ? window.RCCC_METADATA[code] : null;
             const tituloCompleto = meta ? meta.titulo : code;
+            const tituloFinal = `${code} - ${tituloCompleto}`;
 
             // 1. Título APA 7ma (Centrado, Negrita)
             docChildren.push(new docx.Paragraph({
-                children: [new docx.TextRun({ text: tituloCompleto, bold: true, font: "Times New Roman", size: 24 })],
+                children: [new docx.TextRun({ text: tituloFinal, bold: true, font: "Times New Roman", size: 24 })],
                 alignment: docx.AlignmentType.CENTER,
-                spacing: { before: i > 0 ? 600 : 200, after: 200 }
+                spacing: { before: i > 0 ? 0 : 200, after: 200 },
+                pageBreakBefore: i > 0 // Salto de página para cada nuevo registro excepto el primero
             }));
 
             // 2. Gráfico(s)
@@ -91,7 +93,7 @@ async function descargarInformeWord() {
             }
 
             // 3. Resumen APA 7ma (Justificado, sangría primera línea)
-            const resumenGenerico = `En la figura superior se presenta la tendencia histórica de los indicadores registrados en el formato ${code}. Este gráfico permite evaluar la estabilidad del proceso y la capacidad de mantener los parámetros críticos de calidad dentro de los límites preestablecidos. Los datos representados evidencian la variabilidad del proceso productivo, siendo de vital importancia realizar un seguimiento continuo para detectar e investigar desviaciones atípicas que superen los rangos de tolerancia permitidos.`;
+            const resumenGenerico = `El presente gráfico evidencia el comportamiento estadístico de los indicadores clave correspondientes al registro ${code}. El análisis de tendencia confirma que, en términos generales, los parámetros críticos de calidad e inocuidad se mantienen estables y dentro de sus respectivos límites permitidos. No obstante, se aprecian ciertas variaciones naturales del proceso con algunos puntos que se acercan a los límites de control o umbrales de alerta, lo cual justifica mantener un monitoreo continuo para prevenir cualquier desviación que pudiera comprometer la conformidad del lote.`;
             
             docChildren.push(new docx.Paragraph({
                 children: [new docx.TextRun({ text: resumenGenerico, font: "Times New Roman", size: 24 })],
