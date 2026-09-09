@@ -19,6 +19,9 @@ async function descargarInformeWord() {
                                return match ? match[1] : null;
                            }).filter(Boolean);
 
+        const originalRCCC = window.currentRCCC;
+        const docChildren = [];
+        
         if(codes.length === 0) {
             docChildren.push(new docx.Paragraph({
                 children: [new docx.TextRun({ text: "No se encontraron registros configurados en la barra lateral.", font: "Times New Roman", size: 24, color: "FF0000" })],
@@ -26,10 +29,6 @@ async function descargarInformeWord() {
                 spacing: { after: 400 }
             }));
         }
-        
-        const originalRCCC = window.currentRCCC;
-        
-        const docChildren = [];
         
         // Título del documento
         docChildren.push(new docx.Paragraph({
