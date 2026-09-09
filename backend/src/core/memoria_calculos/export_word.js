@@ -19,6 +19,14 @@ async function descargarInformeWord() {
                                return match ? match[1] : null;
                            }).filter(Boolean);
 
+        if(codes.length === 0) {
+            docChildren.push(new docx.Paragraph({
+                children: [new docx.TextRun({ text: "No se encontraron registros configurados en la barra lateral.", font: "Times New Roman", size: 24, color: "FF0000" })],
+                alignment: docx.AlignmentType.CENTER,
+                spacing: { after: 400 }
+            }));
+        }
+        
         const originalRCCC = window.currentRCCC;
         
         const docChildren = [];
@@ -40,17 +48,23 @@ async function descargarInformeWord() {
             }
             
             // Esperar un frame para que Chart.js dibuje el canvas
-            await new Promise(r => setTimeout(r, 200));
+            await new Promise(r => setTimeout(r, 600));
             
             const canvases = Array.from(document.querySelectorAll('#tendenciasRcccContent canvas'));
-            if(canvases.length === 0) continue;
+            
             
             const base64Images = [];
             for(const canvas of canvases) {
                 const chart = Chart.getChart(canvas);
                 if(chart) base64Images.push(chart.toBase64Image('image/png', 1.0));
             }
-            if(base64Images.length === 0) continue;
+            if(base64Images.length === 0) {
+                docChildren.push(new docx.Paragraph({
+                    children: [new docx.TextRun({ text: "Sin datos registrados para este indicador en el lote actual.", font: "Times New Roman", size: 24, italics: true, color: "777777" })],
+                    alignment: docx.AlignmentType.CENTER,
+                    spacing: { after: 400 }
+                }));
+            }
             
             const meta = (window.RCCC_METADATA && window.RCCC_METADATA[code]) ? window.RCCC_METADATA[code] : null;
             const tituloCompleto = meta ? meta.titulo : code;
