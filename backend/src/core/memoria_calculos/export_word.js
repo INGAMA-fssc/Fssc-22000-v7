@@ -48,6 +48,18 @@ async function descargarInformeWord() {
         docChildren.push(new docx.Paragraph({
             children: [new docx.TextRun({ text: "INFORME DE PPRO Y PCC", bold: true, font: "Times New Roman", size: 32 })],
             alignment: docx.AlignmentType.CENTER,
+            spacing: { after: 100 }
+        }));
+
+        const d = new Date();
+        d.setMonth(d.getMonth() - 1);
+        const mesAnterior = d.toLocaleString('es-ES', { month: 'long' }).toUpperCase();
+        const anio = d.getFullYear();
+        const periodoText = `(PERIODO: ENERO - ${mesAnterior} ${anio})`;
+
+        docChildren.push(new docx.Paragraph({
+            children: [new docx.TextRun({ text: periodoText, bold: true, font: "Times New Roman", size: 28 })],
+            alignment: docx.AlignmentType.CENTER,
             spacing: { after: 200 }
         }));
 
