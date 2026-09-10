@@ -40,10 +40,12 @@ async function descargarInformeWord() {
         for (let i = 0; i < codes.length; i++) {
             const code = codes[i];
             
-            // Forzar renderizado
-            window.currentRCCC = code;
-            if (typeof renderTendenciasRCCC === 'function') {
-                renderTendenciasRCCC();
+            // Forzar renderizado usando la función nativa para evitar problemas de scope con variables 'let'
+            if (typeof switchRCCC === 'function') {
+                switchRCCC(code);
+            } else {
+                window.currentRCCC = code;
+                if (typeof renderTendenciasRCCC === 'function') renderTendenciasRCCC();
             }
             
             // Esperar un frame para que Chart.js dibuje el canvas
@@ -65,9 +67,16 @@ async function descargarInformeWord() {
                 }));
             }
             
-            const meta = (window.RCCC_METADATA && window.RCCC_METADATA[code]) ? window.RCCC_METADATA[code] : null;
-            const tituloCompleto = meta ? meta.titulo : code;
-            const tituloFinal = `${code} - ${tituloCompleto}`;
+            let tituloCompleto = code;
+            const btnEl = document.querySelector(`#sbTendenciasAccordion button[onclick^="switchRCCC('${code}')"]`);
+            if (btnEl) {
+                const titleAttr = btnEl.getAttribute('title');
+                if (titleAttr) {
+                    tituloCompleto = titleAttr.split(' | ')[0];
+                }
+            }
+            
+            const tituloFinal = tituloCompleto.startsWith(code) ? tituloCompleto : `${code} - ${tituloCompleto}`;
 
             // 1. Título APA 7ma (Centrado, Negrita)
             docChildren.push(new docx.Paragraph({
@@ -107,9 +116,11 @@ async function descargarInformeWord() {
         if(window.Chart && Chart.defaults) {
             Chart.defaults.animation = oldAnim;
         }
-        window.currentRCCC = originalRCCC;
-        if (typeof renderTendenciasRCCC === 'function') {
-            renderTendenciasRCCC();
+        if (typeof switchRCCC === 'function') {
+            switchRCCC(originalRCCC);
+        } else {
+            window.currentRCCC = originalRCCC;
+            if (typeof renderTendenciasRCCC === 'function') renderTendenciasRCCC();
         }
 
         // Generar Documento
