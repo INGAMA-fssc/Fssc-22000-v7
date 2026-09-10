@@ -13,11 +13,18 @@ async function descargarInformeWord() {
         }
 
         // Extraer los códigos en orden desde la barra lateral (usamos querySelectorAll con la clase de los botones)
-        const codes = Array.from(document.querySelectorAll('#sbTendenciasAccordion button[onclick^="switchRCCC"]'))
+        let codes = Array.from(document.querySelectorAll('#sbTendenciasAccordion button[onclick^="switchRCCC"]'))
                            .map(el => {
                                const match = el.getAttribute('onclick').match(/switchRCCC\('([^']+)'\)/);
                                return match ? match[1] : null;
                            }).filter(Boolean);
+                           
+        // Forzar RC.CC.1.1 para que vaya primero
+        const idx11 = codes.indexOf("RC.CC.1.1");
+        if (idx11 > 0) {
+            codes.splice(idx11, 1);
+            codes.unshift("RC.CC.1.1");
+        }
 
         const originalRCCC = window.currentRCCC;
         const docChildren = [];
@@ -133,7 +140,14 @@ async function descargarInformeWord() {
                 }
             }
             
-            const tituloFinal = tituloCompleto.startsWith(code) ? tituloCompleto : `${code} - ${tituloCompleto}`;
+            // Extraer tag PCC o PPRO si existe en la metadata
+            const meta = (typeof RCCC_METADATA !== 'undefined' && RCCC_METADATA[code]) ? RCCC_METADATA[code] : null;
+            let tipoTag = "";
+            if (meta && meta.tipoControl && (meta.tipoControl === "PCC" || meta.tipoControl === "PPRO" || meta.tipoControl === "PPR-Op")) {
+                tipoTag = ` (${meta.tipoControl})`;
+            }
+            
+            const tituloFinal = tituloCompleto.startsWith(code) ? tituloCompleto + tipoTag : `${code} - ${tituloCompleto}${tipoTag}`;
 
             // 1. Título APA 7ma (Centrado, Negrita)
             docChildren.push(new docx.Paragraph({
