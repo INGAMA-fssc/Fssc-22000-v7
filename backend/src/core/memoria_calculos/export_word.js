@@ -59,6 +59,23 @@ async function descargarInformeWord() {
                 const chart = Chart.getChart(canvas);
                 if(chart) base64Images.push(chart.toBase64Image('image/png', 1.0));
             }
+            
+            // Si no hay gráficos canvas, intentar capturar los paneles HTML (ej. RC.CC.07, 08, 17)
+            if (base64Images.length === 0 && typeof html2canvas !== 'undefined') {
+                const panelIds = ['cc07_trap_panel', 'cc08_trap_panel', 'cc17_autoclave_panel'];
+                for (const pid of panelIds) {
+                    const panel = document.getElementById(pid);
+                    if (panel && panel.innerHTML.trim() !== '') {
+                        try {
+                            const htmlCanvas = await html2canvas(panel, { scale: 2 });
+                            base64Images.push(htmlCanvas.toDataURL('image/png', 1.0));
+                        } catch (e) {
+                            console.error("Error al capturar el panel HTML:", e);
+                        }
+                    }
+                }
+            }
+            
             if(base64Images.length === 0) {
                 docChildren.push(new docx.Paragraph({
                     children: [new docx.TextRun({ text: "Sin datos registrados para este indicador en el lote actual.", font: "Times New Roman", size: 24, italics: true, color: "777777" })],
@@ -108,7 +125,7 @@ async function descargarInformeWord() {
                 children: [new docx.TextRun({ text: resumenGenerico, font: "Times New Roman", size: 24 })],
                 alignment: docx.AlignmentType.JUSTIFIED,
                 indent: { firstLine: 720 }, // 1.27 cm (media pulgada)
-                spacing: { after: 200, line: 480 } // Doble espacio (line: 480 twips)
+                spacing: { after: 200 } // Espaciado sencillo (se omite 'line: 480')
             }));
         }
 
