@@ -94498,6 +94498,15 @@ const RCCC_METADATA = {
 
 
 
+
+// --- SYNC TITLES CON NOMBRES REALES DE SHEETS ---
+Object.keys(RCCC_METADATA).forEach(code => {
+    const s = (window.SHEETS || []).find(x => x.codigo === code);
+    if (s && s.nombre) {
+        RCCC_METADATA[code].titulo = code + " - " + s.nombre.toUpperCase();
+    }
+});
+
 let currentRCCC = "RC.CC.01";
 
 
@@ -99546,7 +99555,7 @@ if (document.readyState === 'loading') {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="backend/src/core/memoria_calculos/export_word.js?v=14"></script>
+<script src="backend/src/core/memoria_calculos/export_word.js?v=15"></script>
 </body>
 
 </html>

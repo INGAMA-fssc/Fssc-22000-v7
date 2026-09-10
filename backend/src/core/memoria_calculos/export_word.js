@@ -140,14 +140,8 @@ async function descargarInformeWord() {
                 }
             }
             
-            // Extraer tag PCC o PPRO si existe en la metadata
-            const meta = (typeof RCCC_METADATA !== 'undefined' && RCCC_METADATA[code]) ? RCCC_METADATA[code] : null;
-            let tipoTag = "";
-            if (meta && meta.tipoControl && (meta.tipoControl === "PCC" || meta.tipoControl === "PPRO" || meta.tipoControl === "PPR-Op")) {
-                tipoTag = ` (${meta.tipoControl})`;
-            }
-            
-            const tituloFinal = tituloCompleto.startsWith(code) ? tituloCompleto + tipoTag : `${code} - ${tituloCompleto}${tipoTag}`;
+            // Usamos el tituloCompleto que ya viene sincronizado con el nombre real de la hoja (que incluye PCC/PPRO)
+            const tituloFinal = tituloCompleto.startsWith(code) ? tituloCompleto : `${code} - ${tituloCompleto}`;
 
             // 1. Título APA 7ma (Centrado, Negrita)
             docChildren.push(new docx.Paragraph({
