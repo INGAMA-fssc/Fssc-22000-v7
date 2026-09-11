@@ -94503,10 +94503,23 @@ const RCCC_METADATA = {
 
 // --- SYNC TITLES CON NOMBRES REALES DE SHEETS ---
 Object.keys(RCCC_METADATA).forEach(code => {
+    const meta = RCCC_METADATA[code];
+    let newTitle = meta.titulo; // Default from metadata
+
+    // 1. Sync with real Google Sheet name if available
     const s = (window.SHEETS || []).find(x => x.codigo === code);
     if (s && s.nombre) {
-        RCCC_METADATA[code].titulo = code + " - " + s.nombre.toUpperCase();
+        newTitle = code + " - " + s.nombre.toUpperCase();
     }
+
+    // 2. Append (PCC) or (PPRO) if defined in metadata and not already in the title
+    if (meta.tipoControl && (meta.tipoControl === "PCC" || meta.tipoControl === "PPRO" || meta.tipoControl === "PPR-Op")) {
+        if (!newTitle.includes(`(${meta.tipoControl})`)) {
+            newTitle = newTitle + ` (${meta.tipoControl})`;
+        }
+    }
+
+    meta.titulo = newTitle;
 });
 
 let currentRCCC = "RC.CC.01";
@@ -99557,7 +99570,7 @@ if (document.readyState === 'loading') {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="backend/src/core/memoria_calculos/export_word.js?v=16"></script>
+<script src="backend/src/core/memoria_calculos/export_word.js?v=17"></script>
 </body>
 
 </html>
