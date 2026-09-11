@@ -93864,7 +93864,7 @@ const RCCC_METADATA = {
 
   "RC.CC.01": {
 
-    titulo: "RC.CC.01 - CONTROL DE CALIDAD % DE CHIA - OMBLIGOS Y TIPO DE ALMENDRA EN EL SELECCIONADO DE MPS",
+    titulo: "RC.CC.01 - CONTROL DE CALIDAD % DE CHIA - OMBLIGOS Y TIPO DE ALMENDRA EN EL SELECCIONADO DE MPS (PPRO-04)",
 
     desc: "Control del porcentaje de castaña podrida en la materia prima recibida al ingresar a la lona de selección.",
 
@@ -93900,7 +93900,7 @@ const RCCC_METADATA = {
 
   "RC.CC.1.1": {
 
-    titulo: "RC.CC.1.1 - CONTROL DE CALIDAD % CORTE (Chías)",
+    titulo: "RC.CC.1.1 - CONTROL DE CALIDAD % CORTE (Chías) (PPRO-05)",
 
     desc: "Control del porcentaje de corte de chías en lona durante la recepción.",
 
@@ -93982,7 +93982,7 @@ const RCCC_METADATA = {
 
   },  "RC.CC.04": {
 
-    titulo: "RC.CC.04 - CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DAÑADAS Y SEVERAMENTE DAÑADAS",
+    titulo: "RC.CC.04 - CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DAÑADAS Y SEVERAMENTE DAÑADAS (PPRO-06)",
 
     desc: "Control de nueces dañadas y calibres al salir de los hornos para evaluar rendimiento comercial y daños térmicos.",
 
@@ -94026,7 +94026,7 @@ const RCCC_METADATA = {
 
   "RC.CC.05": {
 
-    titulo: "RC.CC.05 - PRODUCTO TERMINADO",
+    titulo: "RC.CC.05 - PRODUCTO TERMINADO (PPRO-06)",
 
     desc: "Filtro final de clasificación de defectos físicos antes del empaque, controlando almendras dañadas y severamente dañadas.",
 
@@ -94102,7 +94102,7 @@ const RCCC_METADATA = {
 
   "RC.CC.07": {
 
-    titulo: "RC.CC.07 - CONTROL CALIDAD DEL DETECTOR DE METALES",
+    titulo: "RC.CC.07 - CONTROL CALIDAD DEL DETECTOR DE METALES (PCC-02)",
 
     desc: "Verificación pre-operativa y operacional del detector de metales mediante el pase de patrones homologados.",
 
@@ -94260,7 +94260,7 @@ const RCCC_METADATA = {
 
   "RC.CC.11": {
 
-    titulo: "RC.CC.11 - EMBALADO DE BROKEN",
+    titulo: "RC.CC.11 - EMBALADO DE BROKEN (PPRO-08)",
 
     desc: "Control del porcentaje de defectos (chías y podrida) en la etapa de embalaje y envasado de subproductos (quebrados y broken).",
 
@@ -94340,7 +94340,7 @@ const RCCC_METADATA = {
 
   "RC.CC.14": {
 
-    titulo: "RC.CC.14 - CONTROL DE % DE HUMEDAD DE LA MPH ALMACENADA",
+    titulo: "RC.CC.14 - CONTROL DE % DE HUMEDAD DE LA MPH ALMACENADA (PPRO-02)",
 
     desc: "Monitoreo de la humedad de la materia prima en cáscara (MPH) al ingreso al depósito y a la salida hacia la línea de proceso.",
 
@@ -94380,7 +94380,7 @@ const RCCC_METADATA = {
 
   "RC.CC.17": {
 
-    titulo: "RC.CC.17 - CONTROL DEL SANCOCHADO DE ALMENDRA EN CASCARA",
+    titulo: "RC.CC.17 - CONTROL DEL SANCOCHADO DE ALMENDRA EN CASCARA (PCC-01)",
 
     desc: "Control del porcentaje de corte físico del grano posterior a la etapa de sancochado en autoclave.",
 
@@ -94457,7 +94457,7 @@ const RCCC_METADATA = {
 
   "RC.PD.09": {
 
-    titulo: "RC.PD.09 - CONTROL DE ALMENDRA PELADA DESHIDRATADA (PCC)",
+    titulo: "RC.PD.09 - CONTROL DE ALMENDRA PELADA DESHIDRATADA (PCC-01)",
     tipoControl: "PCC",
 
     desc: "Control de la humedad final y parámetros térmicos (temperatura y tiempo) durante la etapa de deshidratación en cámaras.",
@@ -94504,7 +94504,8 @@ const RCCC_METADATA = {
 // --- SYNC TITLES CON NOMBRES REALES DE SHEETS ---
 Object.keys(RCCC_METADATA).forEach(code => {
     const meta = RCCC_METADATA[code];
-    let newTitle = meta.titulo; // Default from metadata
+    const originalTitle = meta.titulo; // Default from metadata (which we hardcoded perfectly with PCC-X/PPRO-X)
+    let newTitle = originalTitle; 
 
     // 1. Sync with real Google Sheet name if available
     const s = (window.SHEETS || []).find(x => x.codigo === code);
@@ -94512,7 +94513,19 @@ Object.keys(RCCC_METADATA).forEach(code => {
         newTitle = code + " - " + s.nombre.toUpperCase();
     }
 
-    // NO forzamos sufijos genéricos. El nombre real de la hoja debe incluir el (PCC-1) o (PPRO-2) si aplica.
+    // 2. Si el título original (hardcodeado en metadata) tenía una etiqueta específica (PCC-X o PPRO-X)
+    // y el nuevo título sincronizado NO la tiene, SE LA AGREGAMOS para no perderla.
+    const match = originalTitle.match(/\(PCC-\d+|\(PPRO-\d+|\(PPROP-\d+/);
+    if (match) {
+        // Encontramos que el original tenía un tag, ej: (PCC-01) o (PPRO-02)
+        // Extraemos la etiqueta completa del original, asumiendo que termina con un paréntesis de cierre
+        const tagMatch = originalTitle.match(/(\(PCC-[^)]+\)|\(PPRO-[^)]+\)|\(PPROP-[^)]+\))/);
+        if (tagMatch && !newTitle.includes(tagMatch[1].replace(')', ''))) {
+            // El nuevo título de Google Sheets NO lo traía, así que se lo concatenamos
+            newTitle = newTitle + ' ' + tagMatch[1];
+        }
+    }
+
     meta.titulo = newTitle;
 });
 
@@ -99564,7 +99577,7 @@ if (document.readyState === 'loading') {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="backend/src/core/memoria_calculos/export_word.js?v=19"></script>
+<script src="backend/src/core/memoria_calculos/export_word.js?v=20"></script>
 </body>
 
 </html>
