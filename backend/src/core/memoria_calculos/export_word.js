@@ -140,19 +140,9 @@ async function descargarInformeWord() {
                 }
             }
             
-            // Obtener el tipo de control (PCC o PPRO) de la metadata global
-            const meta = (typeof RCCC_METADATA !== 'undefined' && RCCC_METADATA[code]) ? RCCC_METADATA[code] : null;
-            let tipoTag = "";
-            if (meta && meta.tipoControl && (meta.tipoControl === "PCC" || meta.tipoControl === "PPRO" || meta.tipoControl === "PPR-Op")) {
-                tipoTag = ` (${meta.tipoControl})`;
-            }
-
-            let textWithTag = tituloCompleto;
-            if (tipoTag && !textWithTag.includes(`(${meta.tipoControl})`)) {
-                textWithTag += tipoTag;
-            }
-
-            const tituloFinal = textWithTag.startsWith(code) ? textWithTag : `${code} - ${textWithTag}`;
+            // Ya no forzamos sufijos genéricos. El título sincronizado desde la web (sidebar) 
+            // ya viene con el texto original de Google Sheets (ej: "PCC-1", "PPRO-2", o nada si no aplica).
+            const tituloFinal = tituloCompleto.startsWith(code) ? tituloCompleto : `${code} - ${tituloCompleto}`;
 
             // 1. Título APA 7ma (Centrado, Negrita)
             docChildren.push(new docx.Paragraph({

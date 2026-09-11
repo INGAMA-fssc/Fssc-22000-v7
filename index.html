@@ -92962,7 +92962,7 @@ function renderSBTendencias() {
 
     html += `
 
-      <button class="sb-reg-btn ${activeClass}" onclick="switchRCCC('${reg.code}')" style="width:100%; text-align:left; border:1px solid; border-radius:4px; padding:7px 10px; cursor:pointer; font-family:var(--sans); font-size:10.5px; display:flex; align-items:center; gap:8px; transition:all 0.15s; ${btnStyle}" title="${reg.fullTitle} | ${reg.code}">
+      <button class="sb-reg-btn ${activeClass}" onclick="switchRCCC('${reg.code}')" style="width:100%; text-align:left; border:1px solid; border-radius:4px; padding:7px 10px; cursor:pointer; font-family:var(--sans); font-size:10.5px; display:flex; align-items:center; gap:8px; transition:all 0.15s; ${btnStyle}" title="${(typeof RCCC_METADATA !== 'undefined' && RCCC_METADATA[reg.code] && RCCC_METADATA[reg.code].titulo) ? RCCC_METADATA[reg.code].titulo : reg.fullTitle} | ${reg.code}">
 
         <span style="font-size:12px;">${reg.icon}</span>
 
@@ -94512,13 +94512,7 @@ Object.keys(RCCC_METADATA).forEach(code => {
         newTitle = code + " - " + s.nombre.toUpperCase();
     }
 
-    // 2. Append (PCC) or (PPRO) if defined in metadata and not already in the title
-    if (meta.tipoControl && (meta.tipoControl === "PCC" || meta.tipoControl === "PPRO" || meta.tipoControl === "PPR-Op")) {
-        if (!newTitle.includes(`(${meta.tipoControl})`)) {
-            newTitle = newTitle + ` (${meta.tipoControl})`;
-        }
-    }
-
+    // NO forzamos sufijos genéricos. El nombre real de la hoja debe incluir el (PCC-1) o (PPRO-2) si aplica.
     meta.titulo = newTitle;
 });
 
@@ -99570,7 +99564,7 @@ if (document.readyState === 'loading') {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="backend/src/core/memoria_calculos/export_word.js?v=18"></script>
+<script src="backend/src/core/memoria_calculos/export_word.js?v=19"></script>
 </body>
 
 </html>
