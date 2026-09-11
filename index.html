@@ -94504,29 +94504,27 @@ const RCCC_METADATA = {
 // --- SYNC TITLES CON NOMBRES REALES DE SHEETS ---
 Object.keys(RCCC_METADATA).forEach(code => {
     const meta = RCCC_METADATA[code];
-    const originalTitle = meta.titulo; // Default from metadata (which we hardcoded perfectly with PCC-X/PPRO-X)
+    const originalTitle = meta.titulo; // Título hardcodeado perfecto como fuente de verdad para la etiqueta
     let newTitle = originalTitle; 
 
-    // 1. Sync with real Google Sheet name if available
+    // 1. Obtener nombre real de Google Sheets
     const s = (window.SHEETS || []).find(x => x.codigo === code);
     if (s && s.nombre) {
         newTitle = code + " - " + s.nombre.toUpperCase();
     }
 
-    // 2. Si el título original (hardcodeado en metadata) tenía una etiqueta específica (PCC-X o PPRO-X)
-    // y el nuevo título sincronizado NO la tiene, SE LA AGREGAMOS para no perderla.
-    const match = originalTitle.match(/\(PCC-\d+|\(PPRO-\d+|\(PPROP-\d+/);
-    if (match) {
-        // Encontramos que el original tenía un tag, ej: (PCC-01) o (PPRO-02)
-        // Extraemos la etiqueta completa del original, asumiendo que termina con un paréntesis de cierre
-        const tagMatch = originalTitle.match(/(\(PCC-[^)]+\)|\(PPRO-[^)]+\)|\(PPROP-[^)]+\))/);
-        if (tagMatch && !newTitle.includes(tagMatch[1].replace(')', ''))) {
-            // El nuevo título de Google Sheets NO lo traía, así que se lo concatenamos
-            newTitle = newTitle + ' ' + tagMatch[1];
-        }
+    // 2. Limpiar CUALQUIER etiqueta vieja o mal escrita que venga de Google Sheets
+    // Esto borra cosas como " - PPROP-02", "(PPRO-04)", " PCC-1", etc. para evitar duplicados.
+    newTitle = newTitle.replace(/\s*[-\(]*\s*PPROP?-\d+\s*\)?/g, '');
+    newTitle = newTitle.replace(/\s*[-\(]*\s*PCC-\d+\s*\)?/g, '');
+
+    // 3. Extraer la etiqueta CORRECTA del título original (si es que tiene una) y ponérsela
+    const tagMatch = originalTitle.match(/(\(PCC-\d+\)|\(PPRO-\d+\)|\(PPROP-\d+\))/);
+    if (tagMatch) {
+        newTitle = newTitle.trim() + ' ' + tagMatch[1];
     }
 
-    meta.titulo = newTitle;
+    meta.titulo = newTitle.trim();
 });
 
 let currentRCCC = "RC.CC.01";
@@ -99577,7 +99575,7 @@ if (document.readyState === 'loading') {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="backend/src/core/memoria_calculos/export_word.js?v=21"></script>
+<script src="backend/src/core/memoria_calculos/export_word.js?v=22"></script>
 </body>
 
 </html>
