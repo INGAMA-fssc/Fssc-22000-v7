@@ -373,7 +373,7 @@ window.METADATOS_LOTES_PRODUCCION = {
     "conocimiento_carga": "",
     "inspeccion_num": "",
     "comercializacion": {
-      "factura": "110",
+      "factura": "111",
       "cliente": "NATURAL ANDES",
       "contrato": "PO-IGG001-1026FLO",
       "contrato_mp": "21"
@@ -426,14 +426,14 @@ window.METADATOS_LOTES_PRODUCCION = {
     "cajas_recepcion": 2450,
     "cp_min": "144",
     "cp_max": "150",
-    "exportado": null,
+    "exportado": "400 MED -  MID 400",
     "conocimiento_carga": "",
     "inspeccion_num": "",
     "comercializacion": {
-      "factura": "",
-      "cliente": "FREEWORLD",
-      "contrato": "PO63560",
-      "contrato_mp": "26"
+      "factura": "114",
+      "cliente": "Atlantic Conmodities",
+      "contrato": "260708594",
+      "contrato_mp": "28"
     }
   },
   "RG 06-CV 2026": {
@@ -462,10 +462,48 @@ window.METADATOS_LOTES_PRODUCCION = {
     "conocimiento_carga": "",
     "inspeccion_num": "",
     "comercializacion": {
-      "factura": "111",
+      "factura": "112",
       "cliente": "FREEWORLD",
       "contrato": "PO63558",
       "contrato_mp": "24"
+    }
+  },
+  "AA 08-26": {
+    "lote_proveedor": "AA 08-26",
+    "lote_trazabilidad": "ORG.08",
+    "proveedor": "AARENARMAPA",
+    "recepcion_mp": 57170.9,
+    "recepciones_count": 7,
+    "cajas_recepcion": 2485,
+    "cp_min": "000110",
+    "cp_max": "000116",
+    "exportado": "400 MEDIUM--400 MIDGET",
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "115",
+      "cliente": "NATURAL ANDES",
+      "contrato": "PO-IGG0021-1026FLO",
+      "contrato_mp": "27"
+    }
+  },
+  "BSI 07-26": {
+    "lote_proveedor": "BSI 07-26",
+    "lote_trazabilidad": "ORG.11",
+    "proveedor": "Barraca San Ignacio",
+    "recepcion_mp": 59853.5,
+    "recepciones_count": 8,
+    "cajas_recepcion": 2603,
+    "cp_min": "000186",
+    "cp_max": "000193",
+    "exportado": null,
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "",
+      "cliente": "FREEWORLD",
+      "contrato": "PO63559",
+      "contrato_mp": "25"
     }
   },
   "_almacen_pt_el_alto": {
@@ -486,6 +524,7 @@ window.METADATOS_LOTES_PRODUCCION = {
     "IA-026Conv.": 800.0,
     "IA-019 Org": 800.0,
     "IA-020 Org": 800.0,
-    "IA-027Conv.": 800.0
+    "IA-027Conv.": 800.0,
+    "IA-027/28 CV": 800.0
   }
 };
