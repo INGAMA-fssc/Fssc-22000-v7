@@ -102,6 +102,24 @@ def get_table(sheet_id, gid):
     return parser.tables[0] if parser.tables else []
 
 
+@lru_cache(maxsize=None)
+def get_csv_head(sheet_id, gid):
+    import urllib.parse, urllib.request, ssl, csv
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    gid_encoded = urllib.parse.quote(str(gid))
+    url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv&gid={gid_encoded}"
+    req = urllib.request.Request(url)
+    try:
+        with urllib.request.urlopen(req, context=ctx, timeout=10) as r:
+            lines = r.read().decode('utf-8').splitlines()
+        reader = csv.reader(lines[:15])
+        return list(reader)
+    except Exception:
+        return []
+
+
 def inspect(code):
     sheet_id = SHEETS[code]
     tabs = get_tabs(sheet_id)
@@ -495,15 +513,29 @@ def parse_rc_cc_04(rows):
     chias = []
     pending_label = ''
 
-    # Extraer la fecha específica de esta planilla (fila 2, columna 7)
+    # Extraer la fecha específica de esta planilla
     fecha_pll = ''
+    
+    # Intentar con gviz primero (antiguas planillas)
     if len(rows) > 2 and len(rows[2]) > 7:
         raw_fecha = str(rows[2][7]).strip()
-        # Normalizar de dd-mm-yyyy a dd/mm/yyyy
         raw_fecha = raw_fecha.replace('-', '/')
         import re as _re
         if _re.match(r'\d{1,2}/\d{1,2}/\d{2,4}', raw_fecha):
             fecha_pll = raw_fecha
+            
+    # Intentar sacar la fecha del CSV raw (fila 7, col 8 en CSV) si gviz ha cortado filas
+    if not fecha_pll:
+        sheet_id = next((r[1] for r in rows if len(r) > 1 and r[0] == '__sheet_id__'), None)
+        gid = next((r[1] for r in rows if len(r) > 1 and r[0] == '__gid__'), None)
+        if sheet_id and gid:
+            csv_rows = get_csv_head(sheet_id, gid)
+            if csv_rows and len(csv_rows) > 6 and len(csv_rows[6]) > 7:
+                raw_fecha = str(csv_rows[6][7]).strip()
+                raw_fecha = raw_fecha.replace('-', '/')
+                import re as _re
+                if _re.match(r'\d{1,2}/\d{1,2}/\d{2,4}', raw_fecha):
+                    fecha_pll = raw_fecha
 
     for row in rows:
         if len(row) < 4:
@@ -541,12 +573,11 @@ def parse_rc_cc_04(rows):
             
     latest = find_latest_date_in_rows(rows)
     fecha_str = fecha_pll if fecha_pll else (latest['display'] if latest else None)
-            
     return {
         '__fecha__': fecha_str,
-        '% Dannadas': mean(danadas),
-        '% Severamente Dannadas': mean(severas),
-        '% Chias': mean(chias),
+        '% Dannadas': round_half_up(sum(danadas)/len(danadas), 2) if danadas else None,
+        '% Severamente Dannadas': round_half_up(sum(severas)/len(severas), 2) if severas else None,
+        '% Chias': round_half_up(sum(chias)/len(chias), 2) if chias else None,
         'Calibre Medium (110-129)': cal_m,
         'Calibre Midget (140-160)': cal_mi1,
         'Calibre Midget (160-180)': cal_mi2,
@@ -564,6 +595,14 @@ def parse_rc_cc_05(rows):
     fecha = ""
     if len(rows) > 4 and len(rows[4]) > 15 and rows[4][15] is not None:
         fecha = str(rows[4][15]).strip()
+        
+    if not fecha:
+        sheet_id = next((r[1] for r in rows if len(r) > 1 and r[0] == '__sheet_id__'), None)
+        gid = next((r[1] for r in rows if len(r) > 1 and r[0] == '__gid__'), None)
+        if sheet_id and gid:
+            csv_rows = get_csv_head(sheet_id, gid)
+            if csv_rows and len(csv_rows) > 4 and len(csv_rows[4]) > 15 and csv_rows[4][15] is not None:
+                fecha = str(csv_rows[4][15]).strip()
         
     # Detectar dinámicamente dónde empiezan las filas de datos
     # (col 0 = número de muestra, col 1 = hora) — varía por PLL
@@ -1486,6 +1525,7 @@ def _lot_from_rows(rows):
     for row in rows[:15]:
         for cell in row:
             s = str(cell).strip().upper()
+            s = re.sub(r'\s*-\s*', '-', s)
             
             # A. Intento de mapeo dinámico usando LOT_MAPPING pre-cargado
             m = re.search(r'\b(ORG|CONV)\.?\s*0*(\d+)\b', s)
@@ -1605,11 +1645,43 @@ REFERENCE_TAB_ORDER = [
 # Configuración de agrupación de planillas por lote para registros numéricos (RC.CC.02/04/05/07/11)
 # Define rangos explícitos para lotes que usaron múltiples planillas.
 # Desde la planilla 22 en adelante, cada planilla representa un lote completo y sigue el orden de REFERENCE_TAB_ORDER.
+# =====================================================================
+# RANGOS_PLANILLAS_LOTES
+# Mapeo de PLLA -> Lote para RC.CC.04 y RC.CC.05
+# Obtenido leyendo fechas directamente de cada pestaña del Google Sheet
+# y cruzándolas con los metadatos de producción.
+#
+# Última actualización: 2026-09-15
+# Para agregar un lote nuevo: identificar en qué PLLA comienza y termina
+# ese lote en el Google Sheet RC.CC.04 y añadir la entrada aquí.
+# =====================================================================
 RANGOS_PLANILLAS_LOTES = {
     'RG 01-CV': (1, 8),
     'RG 02-CV': (9, 14),
     'BSI 01-26': (15, 21),
-    'DA 01-CV': (22, 28)
+    'DA 01-CV': (22, 28),
+    'AA 01-26': (29, 34),
+    'AA 02-26': (35, 40),
+    'RG 03-CV': (41, 46),
+    'RG 04-CV': (47, 55),
+    'FV 01-CV': (56, 63),
+    'DA 02-CV': (64, 70),
+    'RE 01-CV': (71, 77),
+    'BSI 02-26': (78, 84),
+    'BSI 03-26': (85, 91),
+    'BSI 04-26': (92, 98),
+    'BSI 05-26': (99, 105),
+    'RG 05-CV': (106, 111),
+    'DA 03-CV': (112, 118),
+    'DA 04-CV': (119, 125),
+    'DA 05-CV': (126, 134),
+    'AA 03-26': (135, 141),
+    'DA 06-CV': (142, 150),
+    'RG 06-CV': (151, 158),
+    'BSI 06-26': (159, 161),
+    'MB 01-CV': (161, 161),
+    'AA 08-26': (161, 161),
+    'Copia de AA 08-26': (161, 161),
 }
 
 
@@ -1633,6 +1705,21 @@ def group_name(code, tab_name, tab_index=0, rows=None):
         row_lot = _lot_from_rows(rows)
         if row_lot:
             return row_lot
+            
+        # 2b. Fallback: la API de gviz/tq a veces omite las filas superiores si no 
+        # coinciden con la cuadrícula de datos (ej: RC.CC.04 y 05). Descargar CSV directamente.
+        if code in {'RC.CC.04', 'RC.CC.05'}:
+            try:
+                sheet_id = SHEETS[code]
+                for t in get_tabs(sheet_id):
+                    if t['name'] == tab_name:
+                        csv_rows = get_csv_head(sheet_id, t['gid'])
+                        if csv_rows:
+                            csv_lot = _lot_from_rows(csv_rows)
+                            if csv_lot: return csv_lot
+                        break
+            except Exception:
+                pass
 
     # 3. Fallback por rango numérico para tabs sin identificador explícito
     number = pll_number(tab_name)
@@ -1645,16 +1732,7 @@ def group_name(code, tab_name, tab_index=0, rows=None):
         if inicio <= number <= fin:
             return lote
             
-    # Si la planilla es >= 29, cada planilla representa un lote entero
-    # Calculamos el índice en REFERENCE_TAB_ORDER asumiendo que:
-    # Planilla 29 = AA 01-26 (Índice 4)
-    # Planilla 30 = FV 01-CV (Índice 5), etc.
-    if number >= 29:
-        idx = (number - 29) + 4
-        if 0 <= idx < len(REFERENCE_TAB_ORDER):
-            return REFERENCE_TAB_ORDER[idx]
-        
-    return REFERENCE_TAB_ORDER[-1] # Fallback
+    return None
 
 
 def summarize_code(code):
@@ -1683,7 +1761,9 @@ def summarize_code(code):
         bucket = group_name(code, tab['name'], index, rows=rows)
         if not bucket:
             continue
-        if code == 'RC.CC.05':
+        if code in {'RC.CC.04', 'RC.CC.05'}:
+            rows.append(['__sheet_id__', sheet_id])
+            rows.append(['__gid__', tab['gid']])
             rows.append(['__tab_name__', tab['name']])
         summary = parser(rows)
         if isinstance(summary, list):

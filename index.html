@@ -79861,7 +79861,7 @@ window.SHEETS=[
 
 /* ---- RC.CC.01 ---- */
 
-{id:1,codigo:"RC.CC.01",nombre:"Control % Podrida / Ombligo - Seleccionado MPS (PPROP-04)",
+{id:1,codigo:"RC.CC.01",nombre:"Control % Podrida / Ombligo - Seleccionado MPS (PPRO-04)",
 
  link:"https://docs.google.com/spreadsheets/d/1d0prT3LWszhEhg4zvmgBxQf4bxrLz_e7kF8AAhNijcE/edit",
 
@@ -79901,7 +79901,7 @@ window.SHEETS=[
 
 /* ---- RC.CC.02 ---- */
 
-{id:3,codigo:"RC.CC.02",nombre:"Control % Chias - Seleccionado Almendra Pelada Cruda (PPROP-05)",
+{id:3,codigo:"RC.CC.02",nombre:"Control % Chias - Seleccionado Almendra Pelada Cruda ",
 
  link:"https://docs.google.com/spreadsheets/d/180CSHCjVKgng9xKAYFTthUfNr_qhNKeGuEXjIPF7tLU/edit",
 
@@ -79947,7 +79947,7 @@ window.SHEETS=[
 
 /* ---- RC.CC.04 (antes en noData como RC.CC.03 - DATOS REALES RECUPERADOS) ---- */
 
-{id:4,codigo:"RC.CC.04",nombre:"Control Almendra Dannada y Severamente Dannada - Seleccionado (PPROP-05)",
+{id:4,codigo:"RC.CC.04",nombre:"Control Almendra Dannada y Severamente Dannada - Seleccionado ",
 
  link:"https://docs.google.com/spreadsheets/d/1HHW21Eql5j_AlgWrEg92hquBqkEo6t7wCiqpZ2fO_8g/edit",
 
@@ -79973,7 +79973,7 @@ window.SHEETS=[
 
 /* ---- RC.CC.05 ---- */
 
-{id:5,codigo:"RC.CC.05",nombre:"Control Calidad Producto Terminado (PPROP-06)",
+{id:5,codigo:"RC.CC.05",nombre:"Control Calidad Producto Terminado (PPRO-06)",
 
  link:"https://docs.google.com/spreadsheets/d/19tAPT8hR8gUziLQNxVL5V0eo866C4IUr9ljzXWI5mnA/edit",
 
@@ -80115,7 +80115,7 @@ window.SHEETS=[
 
 /* ---- RC.CC.11 - DATOS REALES RECUPERADOS ---- */
 
-{id:11,codigo:"RC.CC.11",nombre:"Control Embalado de Broken - PPROP-07",
+{id:11,codigo:"RC.CC.11",nombre:"Control Embalado de Broken - PPRO-07",
 
  link:"https://docs.google.com/spreadsheets/d/1apbRKPoVq8OXEYfGviZXBRkMvGc-W9Rdy--9RwDXVwI/edit",
 
@@ -84070,7 +84070,7 @@ function renderTrazTabContent() {
                 labels.forEach((L, i) => {
                     rowsHtml += `<tr>
                         <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#ffffff;">${L}</td>
-                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Se realiza el correspondiente control para determinar el % de Almendras Dañadas, Severamente Dañadas y el peso por libra con el que ingresa a la etapa de Seleccionado Almendra Pelada Deshidratada.</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Se realiza el correspondiente control para determinar el % de Almendras Da├▒adas, Severamente Da├▒adas y el peso por libra con el que ingresa a la etapa de Seleccionado Almendra Pelada Deshidratada.</td>
                     </tr>`;
                 });
 
@@ -84078,8 +84078,8 @@ function renderTrazTabContent() {
                 labels = getCcLabels(def.code);
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DAÑADAS<br>< 5%</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEVERAMENTE<br>DAÑADAS<br>< 4%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DA├æADAS<br>< 5%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEVERAMENTE<br>DA├æADAS<br>< 4%</th>
                 </tr>`;
                 labels.forEach((L, i) => {
                     let danadas = getCcVal(def.code, '% Danadas', i);
@@ -84097,7 +84097,7 @@ function renderTrazTabContent() {
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#dae3f3;">BROKEN<br>"A" <1%</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">BROKEN<br>"N" <2%</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">SEVERAMENTE<br>DAÑADAS<br><4%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">SEVERAMENTE<br>DA├æADAS<br><4%</th>
                 </tr>`;
                 labels.forEach((L, i) => {
                     let bA = getCcVal(def.code, '% Broken A', i);
@@ -92901,13 +92901,13 @@ function renderSBTendencias() {
     {
       code: "RC.CC.05",
       icon: "🛡️",
-      name: "Producto Terminado (Selección PT - PPROP-06)",
+      name: "Producto Terminado (Selección PT - PPRO-06)",
       fullTitle: "PRODUCTO TERMINADO"
     },
     {
       code: "RC.CC.11",
       icon: "📦",
-      name: "Embalado de Broken (PPROP-07)",
+      name: "Embalado de Broken (PPRO-07)",
       fullTitle: "EMBALADO DE BROKEN"
     },
     {
@@ -96409,7 +96409,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
       }
     });
 
-    // 3. Renderizar Panel de Cumplimiento de Broken (PPROP-07)
+    // 3. Renderizar Panel de Cumplimiento de Broken (PPRO-07)
     const panel = document.getElementById('pprop07_compliance_panel');
     if (panel) {
       let tableRowsHtml = '';
@@ -96463,10 +96463,10 @@ function drawGeneralRCCCChart(code, retries = 0) {
       panel.innerHTML = `
         <div style="display: flex; flex-direction: column; gap: 20px; width: 100%;">
           
-          <!-- TABLA RESUMEN POR LOTE (PPROP-07) -->
+          <!-- TABLA RESUMEN POR LOTE (PPRO-07) -->
           <div class="glass-card" style="padding:14px; background:rgba(30,41,59,0.25); border:1px solid var(--border-soft);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.04); padding-bottom:6px;">
-              <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">🔥 Resumen de Calidad por Lote: Embalado de Broken (PPROP-07)</h3>
+              <h3 style="font-size:11px; font-weight:800; margin:0; color:var(--ink-800); letter-spacing:0.5px; text-transform:uppercase;">🔥 Resumen de Calidad por Lote: Embalado de Broken (PPRO-07)</h3>
               <span style="font-size:9.5px; font-family:var(--mono); color:var(--accent2); font-weight:700;">Monitoreo Continuo</span>
             </div>
             
@@ -96481,7 +96481,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
                     <th style="padding:4px 8px; text-align:right;">% Cascarilla Promedio</th>
                     <th style="padding:4px 8px; text-align:right;">% Daños Serios (Lím < 4%)</th>
                     <th style="padding:4px 8px; text-align:center;">Materiales Extraños</th>
-                    <th style="padding:4px 8px; text-align:center;">Cumplimiento PPROP-07</th>
+                    <th style="padding:4px 8px; text-align:center;">Cumplimiento PPRO-07</th>
                   </tr>
                 </thead>
                 <tbody>
