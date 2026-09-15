@@ -8,9 +8,9 @@ window.DASHBOARD_META_GENERATED = {
     },
     {
       "codigo": "RC.CC.17",
-      "ultimaFecha": "14-09-2026",
+      "ultimaFecha": "15-09-2026",
       "ultimaHoja": "BSI 08-26",
-      "timestamp": "2026-09-14"
+      "timestamp": "2026-09-15"
     },
     {
       "codigo": "RC.CC.02",

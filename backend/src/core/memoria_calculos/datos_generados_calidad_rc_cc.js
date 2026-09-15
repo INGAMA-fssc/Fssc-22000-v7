@@ -97167,12 +97167,14 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       "muestras": 1,
       "controles": {
         "% Corte (max aceptable)": {
-          "valor": 10.0,
+          "valor": 9.0,
           "hist": [
-            10.0
+            10.0,
+            8.0
           ],
           "labels": [
-            "14-9-26"
+            "14-9-26",
+            "15-9-26"
           ]
         },
         "Filas Autoclave": {
@@ -97208,34 +97210,34 @@ window.AGGREGATES_BY_TAB_GENERATED = {
               "corte": "10,0%"
             },
             {
-              "fecha": "",
-              "planilla": "",
-              "hora": "",
-              "tipo": "",
+              "fecha": "15-9-26",
+              "planilla": "165",
+              "hora": "15:30",
+              "tipo": "LAR-MED",
               "man_dist": "7 bar",
               "man_auto": "4 bar",
               "tiempo": "2,09",
-              "corte": ""
+              "corte": "8,0%"
             },
             {
-              "fecha": "",
-              "planilla": "",
-              "hora": "",
-              "tipo": "",
+              "fecha": "15-9-26",
+              "planilla": "165",
+              "hora": "16:40",
+              "tipo": "LAR-MED",
               "man_dist": "7 bar",
               "man_auto": "4 bar",
               "tiempo": "2,10",
-              "corte": ""
+              "corte": "8,0%"
             },
             {
-              "fecha": "",
-              "planilla": "",
-              "hora": "",
-              "tipo": "",
+              "fecha": "15-9-26",
+              "planilla": "165",
+              "hora": "17:32",
+              "tipo": "LAR-MED",
               "man_dist": "7 bar",
               "man_auto": "4 bar",
               "tiempo": "2,10",
-              "corte": ""
+              "corte": "8,0%"
             },
             {
               "fecha": "",
@@ -97392,19 +97394,23 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "Manometro Autoclave": {
           "valor": 4.0,
           "hist": [
+            4.0,
             4.0
           ],
           "labels": [
-            "14-9-26"
+            "14-9-26",
+            "15-9-26"
           ]
         },
         "Manometro Distribuidor": {
           "valor": 7.0,
           "hist": [
+            7.0,
             7.0
           ],
           "labels": [
-            "14-9-26"
+            "14-9-26",
+            "15-9-26"
           ]
         }
       }
