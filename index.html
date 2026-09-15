@@ -3897,7 +3897,7 @@ html[data-theme="light"] .login-error {
 
               <div class="compact-chart-wrap"><canvas id="chart_exportacion_especifico_danadas_panel"></canvas></div>
 
-              <div class="compact-limit">Dañadas &lt;5% · Sev &lt;4% · PPRO-07</div>
+              <div class="compact-limit">Da&ntilde;adas &lt;5% · Sev &lt;4% · PPRO-07</div>
 
             </div>
 
@@ -80528,7 +80528,7 @@ const PROD_DATA = [
 
   {codigo:'RC.PD.07',nombre:'Ingreso y Salida MPSC a Sancochado',tipo:'FISICO',desc:'Control sancochado (autoclave). Tiempo: 2:05–2:15h. Presión distribución: 6–7 bar.',dato:'Presión: 6–7 bar · Tiempo: ~2:10 h · Hum entrada: 5% → salida: 4%',stat:'Activo'},
 
-  {codigo:'RC.PD.08',nombre:'Rendimiento Almendra Pelada-Clasificada',tipo:'FISICO',desc:'Rendimiento por tipo y calidad. Kg entrada vs salida pelado. Dañadas y sev. dañadas.',dato:'BSI-025: Dañadas 0.9% · Sev.Dañadas 0.7% · Chipped 0.2% · Chía 0.5%',stat:'Activo'},
+  {codigo:'RC.PD.08',nombre:'Rendimiento Almendra Pelada-Clasificada',tipo:'FISICO',desc:'Rendimiento por tipo y calidad. Kg entrada vs salida pelado. Da&ntilde;adas y sev. dañadas.',dato:'BSI-025: Da&ntilde;adas 0.9% · Sev.Da&ntilde;adas 0.7% · Chipped 0.2% · Chía 0.5%',stat:'Activo'},
 
   {codigo:'RC.PD.09',nombre:'Control Recorte Producción y Calidad',tipo:'FISICO',desc:'Control tiempo y temperatura en hornos de deshidratación. Lím. crítico: 75°C mínimo por 2h.',dato:'Hornos 1–4 · Turno día y noche · Lím: 75°C · Oper: 75–80°C',stat:'Activo'},
 
@@ -83808,7 +83808,7 @@ function renderTrazTabContent() {
             { code: 'RC.CC.02', title: 'SELECCIONADO DE ALMENDRA PELADA CRUDA' },
             { code: 'RC.PD.09', title: 'CONTROL DE ALMENDRA PELADA DESHIDRATADA', isPD: true },
             { code: 'RC.CC.08', title: 'CONTROL DE METALES MEDIANTE IMANES EN EL VACIADO DE ALMENDRA PELADA DESHIDRATADA' },
-            { code: 'RC.CC.04', title: 'CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DAÑADAS Y SEVERAMENTE DAÑADAS' },
+            { code: 'RC.CC.04', title: 'CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DA&Ntilde;ADAS Y SEVERAMENTE DA&Ntilde;ADAS' },
             { code: 'RC.CC.05', title: 'PRODUCTO TERMINADO' },
             { code: 'RC.CC.11', title: 'EMBALADO DE BROKEN' },
             { code: 'RC.CC.13', title: 'CONTROL DE PESO - PRODUCTO TERMINADO' },
@@ -84070,7 +84070,7 @@ function renderTrazTabContent() {
                 labels.forEach((L, i) => {
                     rowsHtml += `<tr>
                         <td style="text-align:center; border:1px solid #000; padding:4px; font-weight:bold; background:#ffffff;">${L}</td>
-                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Se realiza el correspondiente control para determinar el % de Almendras Da├▒adas, Severamente Da├▒adas y el peso por libra con el que ingresa a la etapa de Seleccionado Almendra Pelada Deshidratada.</td>
+                        <td style="text-align:center; border:1px solid #000; padding:4px; font-size:10px;">Se realiza el correspondiente control para determinar el % de Almendras Da&ntilde;adas, Severamente Da&ntilde;adas y el peso por libra con el que ingresa a la etapa de Seleccionado Almendra Pelada Deshidratada.</td>
                     </tr>`;
                 });
 
@@ -84078,8 +84078,8 @@ function renderTrazTabContent() {
                 labels = getCcLabels(def.code);
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DA├æADAS<br>< 5%</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEVERAMENTE<br>DA├æADAS<br>< 4%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DA&Ntilde;ADAS<br>< 5%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#fce4d6;">%<br>SEVERAMENTE<br>DA&Ntilde;ADAS<br>< 4%</th>
                 </tr>`;
                 labels.forEach((L, i) => {
                     let danadas = getCcVal(def.code, '% Danadas', i);
@@ -84097,7 +84097,7 @@ function renderTrazTabContent() {
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#dae3f3;">BROKEN<br>"A" <1%</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">BROKEN<br>"N" <2%</th>
-                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">SEVERAMENTE<br>DA├æADAS<br><4%</th>
+                    <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">SEVERAMENTE<br>DA&Ntilde;ADAS<br><4%</th>
                 </tr>`;
                 labels.forEach((L, i) => {
                     let bA = getCcVal(def.code, '% Broken A', i);
@@ -85398,13 +85398,13 @@ function renderStages(){
 
       indicators:[
 
-        {label:'% Dañadas (deshidratado)',val:d.danadas,unit:'%',limit:5,rc:'RC.CC.04',status:status(d.danadas,5)},
+        {label:'% Da&ntilde;adas (deshidratado)',val:d.danadas,unit:'%',limit:5,rc:'RC.CC.04',status:status(d.danadas,5)},
 
-        {label:'% Sev. Dañadas',val:d.sevDanadas,unit:'%',limit:4,rc:'RC.CC.04',status:status(d.sevDanadas,4)},
+        {label:'% Sev. Da&ntilde;adas',val:d.sevDanadas,unit:'%',limit:4,rc:'RC.CC.04',status:status(d.sevDanadas,4)},
 
-        {label:'% Dañadas (prod. terminado)',val:p.danadasPT,unit:'%',limit:5,rc:'RC.CC.05',status:status(p.danadasPT,5)},
+        {label:'% Da&ntilde;adas (prod. terminado)',val:p.danadasPT,unit:'%',limit:5,rc:'RC.CC.05',status:status(p.danadasPT,5)},
 
-        {label:'% Sev. Dañadas (PT)',val:p.sevDanadasPT,unit:'%',limit:4,rc:'RC.CC.05',status:status(p.sevDanadasPT,4)},
+        {label:'% Sev. Da&ntilde;adas (PT)',val:p.sevDanadasPT,unit:'%',limit:4,rc:'RC.CC.05',status:status(p.sevDanadasPT,4)},
 
       ]
 
@@ -85720,7 +85720,7 @@ function renderStages(){
 
               <div>
 
-                <div class="chart-title" style="font-size: 10px; margin-bottom: 6px; color: var(--accent2);">% Dañadas Hornos (Todos los Lotes)</div>
+                <div class="chart-title" style="font-size: 10px; margin-bottom: 6px; color: var(--accent2);">% Da&ntilde;adas Hornos (Todos los Lotes)</div>
 
                 <div class="chart-wrap" style="height: 180px;"><canvas id="chart_stage_${stg.key}"></canvas></div>
 
@@ -85924,7 +85924,7 @@ function renderV1Charts(){
 
   const cvR=document.getElementById('chartRadar');
 
-  if(cvR) charts.chartRadar=new Chart(cvR,{type:'radar',data:{labels:['% Podrida','% Ombligo','% Chía Lona','% Dañadas','% Chía PT','Cajas Pinch.','% Humedad'],datasets:[
+  if(cvR) charts.chartRadar=new Chart(cvR,{type:'radar',data:{labels:['% Podrida','% Ombligo','% Chía Lona','% Da&ntilde;adas','% Chía PT','Cajas Pinch.','% Humedad'],datasets:[
 
     {label:L.proveedorCorto,data:radarData,borderColor:COLORS.accent||'#2C4A3E',backgroundColor:'rgba(44,74,62,.1)',pointBackgroundColor:radarData.map(v=>v>100?COLORS.fail:v>78?COLORS.warn:COLORS.ok),pointRadius:3,borderWidth:2},
 
@@ -87014,7 +87014,7 @@ function renderDeshidratadoEspecifico(L) {
 
         {
 
-          label: '% Dañadas',
+          label: '% Da&ntilde;adas',
 
           data: [danMed, danMez, danMid, danTiny],
 
@@ -87030,7 +87030,7 @@ function renderDeshidratadoEspecifico(L) {
 
         {
 
-          label: '% Sev. Dañadas',
+          label: '% Sev. Da&ntilde;adas',
 
           data: [sevMed, sevMez, sevMid, sevTiny],
 
@@ -87178,7 +87178,7 @@ function renderExportacionDanadas(L) {
 
     data: {
 
-      labels: ['Dañadas', 'Sev. Dañadas'],
+      labels: ['Da&ntilde;adas', 'Sev. Da&ntilde;adas'],
 
       datasets: [
 
@@ -87402,7 +87402,7 @@ function renderStageChart(key) {
 
     case 'deshidratado':
 
-      label = '% Dañadas Hornos (PPRO-05)';
+      label = '% Da&ntilde;adas Hornos (PPRO-05)';
 
       subText = 'RC.CC.04 · Control de almendra dañada en hornos · Límite: ≤ 5%';
 
@@ -87410,7 +87410,7 @@ function renderStageChart(key) {
 
       if (subEl) subEl.textContent = subText;
 
-      renderSingleBarChart('chart_stage_deshidratado', allLots, currentLot, l => l.deshidratado.danadas, 5, '%', '% Dañadas');
+      renderSingleBarChart('chart_stage_deshidratado', allLots, currentLot, l => l.deshidratado.danadas, 5, '%', '% Da&ntilde;adas');
 
       renderDeshidratadoEspecifico(currentLot);
 
@@ -89232,7 +89232,7 @@ function renderExcelControlPanel(L) {
 
       data: {
 
-        labels: ['Dañadas', 'Sev. Dañadas'],
+        labels: ['Da&ntilde;adas', 'Sev. Da&ntilde;adas'],
 
         datasets: [{
 
@@ -89584,7 +89584,7 @@ function getProdDato(p, L) {
 
     }
 
-    return `${L.codigo}: Dañadas ${L.deshidratado.danadas}% · Sev.Dañadas ${L.deshidratado.sevDanadas}% · Chipped ${L.deshidratado.chipped}%`;
+    return `${L.codigo}: Da&ntilde;adas ${L.deshidratado.danadas}% · Sev.Da&ntilde;adas ${L.deshidratado.sevDanadas}% · Chipped ${L.deshidratado.chipped}%`;
 
   }
 
@@ -90236,7 +90236,7 @@ function renderProdTabHACCP(L) {
 
       <th style="text-align:center">PPRO-03: Humedad Secado<br><span style="font-size:9px;font-weight:400">(Rango: 12.0%-18.0%)</span></th>
 
-      <th style="text-align:center">PPRO-06: Selección PT<br><span style="font-size:9px;font-weight:400">(Dañadas &le;5.0%)</span></th>
+      <th style="text-align:center">PPRO-06: Selección PT<br><span style="font-size:9px;font-weight:400">(Da&ntilde;adas &le;5.0%)</span></th>
 
     </tr>
 
@@ -92889,8 +92889,8 @@ function renderSBTendencias() {
     {
       code: "RC.CC.04",
       icon: "🔥",
-      name: "Control Calidad Almendra Deshidratada Dañadas",
-      fullTitle: "CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DAÑADAS Y SEVERAMENTE DAÑADAS"
+      name: "Control Calidad Almendra Deshidratada Da&ntilde;adas",
+      fullTitle: "CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DA&Ntilde;ADAS Y SEVERAMENTE DA&Ntilde;ADAS"
     },
     {
       code: "RC.PD.09",
@@ -93982,7 +93982,7 @@ const RCCC_METADATA = {
 
   },  "RC.CC.04": {
 
-    titulo: "RC.CC.04 - CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DAÑADAS Y SEVERAMENTE DAÑADAS",
+    titulo: "RC.CC.04 - CONTROL DE CALIDAD DE ALMENDRA DESHIDRATADA DA&Ntilde;ADAS Y SEVERAMENTE DA&Ntilde;ADAS",
 
     desc: "Control de nueces dañadas y calibres al salir de los hornos para evaluar rendimiento comercial y daños térmicos.",
 
@@ -94014,9 +94014,9 @@ const RCCC_METADATA = {
 
     graficoMetricas: [
 
-      { key: "% Dannadas", label: "% Dañadas (Hornos)", color: "#fb923c", limit: null, op: "max", type: "Calidad" },
+      { key: "% Dannadas", label: "% Da&ntilde;adas (Hornos)", color: "#fb923c", limit: null, op: "max", type: "Calidad" },
 
-      { key: "% Severamente Dannadas", label: "% Sev. Dañadas (Hornos)", color: "#ef4444", limit: null, op: "max", type: "Calidad" }
+      { key: "% Severamente Dannadas", label: "% Sev. Da&ntilde;adas (Hornos)", color: "#ef4444", limit: null, op: "max", type: "Calidad" }
 
     ],
 
@@ -94046,17 +94046,17 @@ const RCCC_METADATA = {
 
     limites: [
 
-      { nombre: "Dañadas (PPRO-6)", valor: 5.0, unidad: "%", tipo: "max", fuente: "Plan HACCP RC.HC.03 PPRo-6" },
+      { nombre: "Da&ntilde;adas (PPRO-6)", valor: 5.0, unidad: "%", tipo: "max", fuente: "Plan HACCP RC.HC.03 PPRo-6" },
 
-      { nombre: "Severamente Dañadas (PPRO-6)", valor: 4.0, unidad: "%", tipo: "max", fuente: "Plan HACCP RC.HC.03 PPRo-6" }
+      { nombre: "Severamente Da&ntilde;adas (PPRO-6)", valor: 4.0, unidad: "%", tipo: "max", fuente: "Plan HACCP RC.HC.03 PPRo-6" }
 
     ],
 
     graficoMetricas: [
 
-      { key: "% Danadas", label: "% Dañadas (PT PPRO-6)", color: "#f97316", limit: 5.0, op: "max", type: "PPRO" },
+      { key: "% Danadas", label: "% Da&ntilde;adas (PT PPRO-6)", color: "#f97316", limit: 5.0, op: "max", type: "PPRO" },
 
-      { key: "% Sev. Danadas", label: "% Sev. Dañadas (PT PPRO-6)", color: "#dc2626", limit: 4.0, op: "max", type: "PPRO" }
+      { key: "% Sev. Danadas", label: "% Sev. Da&ntilde;adas (PT PPRO-6)", color: "#dc2626", limit: 4.0, op: "max", type: "PPRO" }
 
     ],
 
@@ -97014,9 +97014,9 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
         datasets: [
 
-          { label: '% Dañadas (Hornos)', data: danadasVals, borderColor: '#f97316', backgroundColor: '#f97316', borderWidth: 2, fill: false, tension: 0.35, pointRadius: 4 },
+          { label: '% Da&ntilde;adas (Hornos)', data: danadasVals, borderColor: '#f97316', backgroundColor: '#f97316', borderWidth: 2, fill: false, tension: 0.35, pointRadius: 4 },
 
-          { label: '% Severamente Dañadas', data: severasVals, borderColor: '#ef4444', backgroundColor: '#ef4444', borderWidth: 2, fill: false, tension: 0.35, pointRadius: 4 }
+          { label: '% Severamente Da&ntilde;adas', data: severasVals, borderColor: '#ef4444', backgroundColor: '#ef4444', borderWidth: 2, fill: false, tension: 0.35, pointRadius: 4 }
 
         ]
 
@@ -97328,9 +97328,9 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
                   <th style="padding:6px 8px;">Lote</th>
 
-                  <th style="padding:6px 8px; text-align:right;">% Dañadas</th>
+                  <th style="padding:6px 8px; text-align:right;">% Da&ntilde;adas</th>
 
-                  <th style="padding:6px 8px; text-align:right; color:#ef4444;">% Sev. Dañadas</th>
+                  <th style="padding:6px 8px; text-align:right; color:#ef4444;">% Sev. Da&ntilde;adas</th>
 
                   <th style="padding:6px 8px; text-align:right;">Carga Total Defectos</th>
 
@@ -97406,7 +97406,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
       {
 
-        label: "% Dañadas (PT PPRO-6)",
+        label: "% Da&ntilde;adas (PT PPRO-6)",
 
         data: danadasVals,
 
@@ -97424,7 +97424,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
       {
 
-        label: "% Sev. Dañadas (PT PPRO-6)",
+        label: "% Sev. Da&ntilde;adas (PT PPRO-6)",
 
         data: severasVals,
 
@@ -97442,7 +97442,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
       {
 
-        label: "Límite Crítico Dañadas (5.0%)",
+        label: "Límite Crítico Da&ntilde;adas (5.0%)",
 
         data: limitDanadas,
 
@@ -98150,7 +98150,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
               if (deviationText) deviationText += ' + ';
 
-              deviationText += `Defectos: ${s.pct_dan > 5.0 ? 'Dañadas ' + s.pct_dan.toFixed(2) + '%' : ''} ${s.pct_sev > 4.0 ? 'Severas ' + s.pct_sev.toFixed(2) + '%' : ''}`;
+              deviationText += `Defectos: ${s.pct_dan > 5.0 ? 'Da&ntilde;adas ' + s.pct_dan.toFixed(2) + '%' : ''} ${s.pct_sev > 4.0 ? 'Severas ' + s.pct_sev.toFixed(2) + '%' : ''}`;
 
             }
 
@@ -98414,7 +98414,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
                       <th style="padding: 6px 8px;">Lote</th>
 
-                      <th style="padding: 6px 8px; text-align: right;">% Dañadas</th>
+                      <th style="padding: 6px 8px; text-align: right;">% Da&ntilde;adas</th>
 
                       <th style="padding: 6px 8px; text-align: right;">% Severas</th>
 
