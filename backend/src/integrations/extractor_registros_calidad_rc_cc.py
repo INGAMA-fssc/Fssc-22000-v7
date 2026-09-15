@@ -84,6 +84,8 @@ def get_tabs(sheet_id):
         name_clean = name.strip()
         if re.search(r'\d{8}', name_clean):
             continue
+        if name_clean.upper() in {"DASHBOARD", "MAPA COA", "DATOS GENERAL", "DATOS GENERALES", "INSTRUCTIVO"}:
+            continue
         tabs.append({
             'name': name_clean,
             'gid': gid,
