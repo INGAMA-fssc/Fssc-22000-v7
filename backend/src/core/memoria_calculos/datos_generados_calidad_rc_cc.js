@@ -31541,7 +31541,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
       }
     },
     "RC.CC.09": {
-      "muestras": 2,
+      "muestras": 1,
       "controles": {
         "Aflatoxina B1": {
           "valor": 0.35,
@@ -31588,7 +31588,7 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         "trazabilidad_360": {
           "valor": [
             {
-              "fecha": "24/04/2026",
+              "fecha": "06/05/2026",
               "report_num": "396/26"
             }
           ]
@@ -35155,6 +35155,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "17-04-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "FV 01-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.7,
+          "hist": [
+            2.7
+          ],
+          "labels": [
+            "FV 01-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "FV 01-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "FV 01-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "06/05/2026",
+              "report_num": "491/26"
+            }
+          ]
         }
       }
     },
@@ -38727,6 +38782,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 4.11,
+          "hist": [
+            4.11
+          ],
+          "labels": [
+            "DA 02-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.7,
+          "hist": [
+            2.7
+          ],
+          "labels": [
+            "DA 02-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 4.96,
+          "hist": [
+            4.96
+          ],
+          "labels": [
+            "DA 02-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "DA 02-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "06/05/2026",
+              "report_num": "470/26"
+            }
+          ]
+        }
+      }
+    },
     "RC.CC.10": {
       "muestras": 1,
       "controles": {
@@ -42152,6 +42262,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "30-04-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.47,
+          "hist": [
+            0.47
+          ],
+          "labels": [
+            "RE 01-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.6,
+          "hist": [
+            2.6
+          ],
+          "labels": [
+            "RE 01-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "RE 01-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "RE 01-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "21/05/2026",
+              "report_num": "508/26"
+            }
+          ]
         }
       }
     },
@@ -45588,6 +45753,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "07-05-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 1.05,
+          "hist": [
+            1.05
+          ],
+          "labels": [
+            "BSI 02-26"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 3.0,
+          "hist": [
+            3.0
+          ],
+          "labels": [
+            "BSI 02-26"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 1.19,
+          "hist": [
+            1.19
+          ],
+          "labels": [
+            "BSI 02-26"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "BSI 02-26"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "23/06/2026",
+              "report_num": "539/26"
+            }
+          ]
         }
       }
     },
@@ -49329,6 +49549,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "BSI 03-26"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 3.0,
+          "hist": [
+            3.0
+          ],
+          "labels": [
+            "BSI 03-26"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "BSI 03-26"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "BSI 03-26"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "23/06/2026",
+              "report_num": "569/26"
+            }
+          ]
+        }
+      }
+    },
     "RC.CC.10": {
       "muestras": 1,
       "controles": {
@@ -52948,6 +53223,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.39,
+          "hist": [
+            0.39
+          ],
+          "labels": [
+            "BSI 04-26"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.8,
+          "hist": [
+            2.8
+          ],
+          "labels": [
+            "BSI 04-26"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "BSI 04-26"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 6000.0,
+          "hist": [
+            6000.0
+          ],
+          "labels": [
+            "BSI 04-26"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "30/06/2026",
+              "report_num": "614/26"
+            }
+          ]
+        }
+      }
+    },
     "RC.CC.10": {
       "muestras": 1,
       "controles": {
@@ -54065,6 +54395,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "25-05-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "BSI 05-26"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 3.0,
+          "hist": [
+            3.0
+          ],
+          "labels": [
+            "BSI 05-26"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "BSI 05-26"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "BSI 05-26"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "30/06/2026",
+              "report_num": "662/26"
+            }
+          ]
         }
       }
     },
@@ -62326,6 +62711,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "RG 05-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 3.0,
+          "hist": [
+            3.0
+          ],
+          "labels": [
+            "RG 05-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "RG 05-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 18000.0,
+          "hist": [
+            18000.0
+          ],
+          "labels": [
+            "RG 05-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "26/06/2026",
+              "report_num": "700/26"
+            }
+          ]
+        }
+      }
+    },
     "RC.CC.11": {
       "muestras": 6,
       "controles": {
@@ -66207,6 +66647,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "18-06-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "DA 03-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 3.0,
+          "hist": [
+            3.0
+          ],
+          "labels": [
+            "DA 03-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "DA 03-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 2000.0,
+          "hist": [
+            2000.0
+          ],
+          "labels": [
+            "DA 03-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "26/06/2026",
+              "report_num": "728/26"
+            }
+          ]
         }
       }
     },
@@ -70191,6 +70686,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "27-06-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "DA 04-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 3.1,
+          "hist": [
+            3.1
+          ],
+          "labels": [
+            "DA 04-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "DA 04-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "DA 04-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "09/07/2026",
+              "report_num": "769/26"
+            }
+          ]
         }
       }
     },
@@ -74617,6 +75167,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "DA 05-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.3,
+          "hist": [
+            2.3
+          ],
+          "labels": [
+            "DA 05-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "DA 05-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "DA 05-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "05/08/2026",
+              "report_num": "847/26"
+            }
+          ]
+        }
+      }
+    },
     "RC.CC.11": {
       "muestras": 8,
       "controles": {
@@ -78429,6 +79034,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "17-07-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "AA 03-26"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.3,
+          "hist": [
+            2.3
+          ],
+          "labels": [
+            "AA 03-26"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "AA 03-26"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "AA 03-26"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "26/08/2026",
+              "report_num": "928/26"
+            }
+          ]
         }
       }
     },
@@ -83174,6 +83834,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         }
       }
     },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.54,
+          "hist": [
+            0.54
+          ],
+          "labels": [
+            "DA 06-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.3,
+          "hist": [
+            2.3
+          ],
+          "labels": [
+            "DA 06-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 1.24,
+          "hist": [
+            1.24
+          ],
+          "labels": [
+            "DA 06-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "DA 06-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "13/08/2026",
+              "report_num": "979/26"
+            }
+          ]
+        }
+      }
+    },
     "RC.CC.11": {
       "muestras": 7,
       "controles": {
@@ -87430,6 +88145,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "27-07-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "RG 06-CV"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.7,
+          "hist": [
+            2.7
+          ],
+          "labels": [
+            "RG 06-CV"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "RG 06-CV"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "RG 06-CV"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "26/08/2026",
+              "report_num": "1030/26"
+            }
+          ]
         }
       }
     },
@@ -91783,6 +92553,61 @@ window.AGGREGATES_BY_TAB_GENERATED = {
         },
         "Ultima Fecha Registro": {
           "valor": "27-07-2026"
+        }
+      }
+    },
+    "RC.CC.09": {
+      "muestras": 1,
+      "controles": {
+        "Aflatoxina B1": {
+          "valor": 0.35,
+          "hist": [
+            0.35
+          ],
+          "labels": [
+            "BSI 06-26"
+          ]
+        },
+        "E. coli": {
+          "valor": "AUSENTE"
+        },
+        "Humedad": {
+          "valor": 2.6,
+          "hist": [
+            2.6
+          ],
+          "labels": [
+            "BSI 06-26"
+          ]
+        },
+        "Salmonella": {
+          "valor": "AUSENTE"
+        },
+        "Total Aflatoxinas": {
+          "valor": 0.9,
+          "hist": [
+            0.9
+          ],
+          "labels": [
+            "BSI 06-26"
+          ]
+        },
+        "Total Bacterias": {
+          "valor": 1000.0,
+          "hist": [
+            1000.0
+          ],
+          "labels": [
+            "BSI 06-26"
+          ]
+        },
+        "trazabilidad_360": {
+          "valor": [
+            {
+              "fecha": "07/09/2026",
+              "report_num": "1099/26"
+            }
+          ]
         }
       }
     },
