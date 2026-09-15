@@ -524,18 +524,23 @@ def parse_rc_cc_04(rows):
         if _re.match(r'\d{1,2}/\d{1,2}/\d{2,4}', raw_fecha):
             fecha_pll = raw_fecha
             
-    # Intentar sacar la fecha del CSV raw (fila 7, col 8 en CSV) si gviz ha cortado filas
+    # Intentar sacar la fecha del CSV raw si gviz ha cortado filas
     if not fecha_pll:
         sheet_id = next((r[1] for r in rows if len(r) > 1 and r[0] == '__sheet_id__'), None)
         gid = next((r[1] for r in rows if len(r) > 1 and r[0] == '__gid__'), None)
         if sheet_id and gid:
             csv_rows = get_csv_head(sheet_id, gid)
-            if csv_rows and len(csv_rows) > 6 and len(csv_rows[6]) > 7:
-                raw_fecha = str(csv_rows[6][7]).strip()
-                raw_fecha = raw_fecha.replace('-', '/')
+            if csv_rows:
                 import re as _re
-                if _re.match(r'\d{1,2}/\d{1,2}/\d{2,4}', raw_fecha):
-                    fecha_pll = raw_fecha
+                found_date = False
+                for r in csv_rows[:10]:
+                    for c in r:
+                        clean_c = str(c).strip().replace(' ', '').replace('-', '/')
+                        if _re.match(r'^\d{1,2}/\d{1,2}/\d{2,4}$', clean_c):
+                            fecha_pll = clean_c
+                            found_date = True
+                            break
+                    if found_date: break
 
     for row in rows:
         if len(row) < 4:
@@ -601,8 +606,17 @@ def parse_rc_cc_05(rows):
         gid = next((r[1] for r in rows if len(r) > 1 and r[0] == '__gid__'), None)
         if sheet_id and gid:
             csv_rows = get_csv_head(sheet_id, gid)
-            if csv_rows and len(csv_rows) > 4 and len(csv_rows[4]) > 15 and csv_rows[4][15] is not None:
-                fecha = str(csv_rows[4][15]).strip()
+            if csv_rows:
+                import re as _re
+                found_date = False
+                for r in csv_rows[:10]:
+                    for c in r:
+                        clean_c = str(c).strip().replace(' ', '').replace('/', '-')
+                        if _re.match(r'^\d{1,2}-\d{1,2}-\d{2,4}$', clean_c):
+                            fecha = clean_c
+                            found_date = True
+                            break
+                    if found_date: break
         
     # Detectar dinámicamente dónde empiezan las filas de datos
     # (col 0 = número de muestra, col 1 = hora) — varía por PLL
