@@ -24848,27 +24848,20 @@ function exportTrazabilidadToWord() {
     
     // Determinar orientación (RC.TR.01 es horizontal)
     const isLandscape = (currentTrazTab === 1);
-    const sectionClass = isLandscape ? "SectionLandscape" : "SectionPortrait";
+    const sectionClass = "WordSection1";
     
     // Estilos MSO para Word (Control de página, márgenes y sin espacios en párrafos)
     const msoStyles = `
     <style>
-        @page SectionPortrait {
-            size: 8.5in 13.0in; /* Oficio 8.5x13 */
+        @page WordSection1 {
+            size: ${isLandscape ? '13.0in 8.5in' : '8.5in 13.0in'};
             margin: 0.5in 0.5in 0.5in 0.5in;
             mso-header-margin: 0.5in;
             mso-footer-margin: 0.5in;
             mso-paper-source: 0;
+            ${isLandscape ? 'mso-page-orientation: landscape;' : ''}
         }
-        @page SectionLandscape {
-            size: 13.0in 8.5in; /* Oficio Horizontal */
-            margin: 0.5in 0.5in 0.5in 0.5in;
-            mso-header-margin: 0.5in;
-            mso-footer-margin: 0.5in;
-            mso-page-orientation: landscape;
-        }
-        div.SectionPortrait { page: SectionPortrait; }
-        div.SectionLandscape { page: SectionLandscape; }
+        div.WordSection1 { page: WordSection1; }
         
         /* Eliminar espacios y forzar que todo encaje en 1 */
         body, p, h1, h2, h3, h4, h5, h6, div {
