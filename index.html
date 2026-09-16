@@ -8664,13 +8664,17 @@ function renderTrazTabContent() {
       }
 
       if (t10 || mini10) {
-        html10 += `<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start;">
-          <div>${t10}</div>
-          <div>
-            <div class="report-section-hdr sec-blue" style="font-size:11px;margin-bottom:6px;visibility:hidden;"><span>&nbsp;</span></div>
-            ${mini10}
-          </div>
-        </div>`;
+        html10 += `<table style="width:100%; border:none; border-collapse:collapse; margin-bottom:0;">
+          <tr>
+            <td style="width:65%; vertical-align:top; padding-right:8px; border:none;">
+              ${t10}
+            </td>
+            <td style="width:35%; vertical-align:top; padding-left:8px; border:none;">
+              <div class="report-section-hdr sec-blue" style="font-size:11px;margin-bottom:6px;visibility:hidden;"><span>&nbsp;</span></div>
+              ${mini10}
+            </td>
+          </tr>
+        </table>`;
       }
     } else {
       html10 += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
