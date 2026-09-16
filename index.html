@@ -24839,13 +24839,7 @@ function exportTrazabilidadToWord() {
         el.style.display = 'block';
     });
     clone.querySelectorAll('.word-page-break').forEach(el => {
-        el.style.display = 'block';
-        el.style.pageBreakBefore = 'always';
-        el.style.margin = '0';
-        el.style.padding = '0';
-        el.style.height = '0';
-        el.style.lineHeight = '0';
-        el.style.clear = 'both';
+        el.outerHTML = '<br clear="all" style="page-break-before:always;" />';
     });
     const htmlContent = clone.innerHTML;
     
