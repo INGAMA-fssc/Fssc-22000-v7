@@ -8261,7 +8261,12 @@ function renderTrazTabContent() {
           <tr>
             <td rowspan="2" style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
                     <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#475569;">BENEFICIADORA</div>
-                    <div style="display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px; white-space:nowrap;">
+                    <div class="web-only-layout" style="position:relative; display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px;">
+                        <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span>
+                        <span style="position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:32px; color:#dc2626; z-index:2;">I</span>
+                    </div>
+                    <!-- Logo Word -->
+                    <div class="word-only-layout" style="display:none; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px; white-space:nowrap;">
                         <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span><span style="font-size:32px; color:#dc2626; margin-left:-25px; position:relative; z-index:2; vertical-align:top;">I</span>
                     </div>
                     <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#475569;">INGAMA</div>
@@ -8879,7 +8884,26 @@ function renderTrazTabContent() {
       ${html02}
       
       ${bannerProduccion}
-      <table width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%; border:none; border-collapse:collapse; margin-bottom:16px;">
+      <div class="web-only-layout" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
+        <div>
+          ${html03}
+          ${html05}
+          ${html06}
+          ${html07}
+        </div>
+        <div>
+          ${html08a}
+          ${html08b}
+          ${getMermaBadge(pd07?.tabla_total?.kg, pd08?.tabla_clasificada_total?.kg_clasificada, 'Merma/Cascara')}
+          ${html09}
+          ${getMermaBadge(pd08?.tabla_clasificada_total?.kg_clasificada, pd09?.tabla_total?.kg_salida, 'Merma-Desh')}
+          ${html10}
+          ${getMermaBadge(pd09?.tabla_total?.kg_salida, pd10?.tabla_total?.total_kg, 'MERMA')}
+        </div>
+      </div>
+      <div class="web-only-layout">${bannerEmbalado}</div>
+<div class="word-only-layout" style="display:none;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%; border:none; border-collapse:collapse; margin-bottom:16px;">
         <tr>
           <td width="50%" valign="top" style="width:50%; vertical-align:top; padding-right:10px; border:none;">
             ${html03}
@@ -8911,7 +8935,8 @@ function renderTrazTabContent() {
         </tr>
       </table>
       ${bannerEmbalado}
-      ${html11}
+      </div>
+${html11}
       <!-- Salto de página forzado antes de RC.PD.12 -->
       <br clear="all" style="page-break-before:always; mso-break-type:section-break;" />
       ${html12}
@@ -8928,7 +8953,12 @@ function renderTrazTabContent() {
           <tr>
             <td rowspan="2" style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
                     <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#475569;">BENEFICIADORA</div>
-                    <div style="display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px; white-space:nowrap;">
+                    <div class="web-only-layout" style="position:relative; display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px;">
+                        <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span>
+                        <span style="position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:32px; color:#dc2626; z-index:2;">I</span>
+                    </div>
+                    <!-- Logo Word -->
+                    <div class="word-only-layout" style="display:none; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px; white-space:nowrap;">
                         <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span><span style="font-size:32px; color:#dc2626; margin-left:-25px; position:relative; z-index:2; vertical-align:top;">I</span>
                     </div>
                     <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#475569;">INGAMA</div>
@@ -9457,7 +9487,12 @@ function renderTrazTabContent() {
               <tr>
                 <td style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
                     <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#475569;">BENEFICIADORA</div>
-                    <div style="display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px; white-space:nowrap;">
+                    <div class="web-only-layout" style="position:relative; display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px;">
+                        <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span>
+                        <span style="position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:32px; color:#dc2626; z-index:2;">I</span>
+                    </div>
+                    <!-- Logo Word -->
+                    <div class="word-only-layout" style="display:none; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px; white-space:nowrap;">
                         <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span><span style="font-size:32px; color:#dc2626; margin-left:-25px; position:relative; z-index:2; vertical-align:top;">I</span>
                     </div>
                     <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#475569;">INGAMA</div>
@@ -9573,7 +9608,12 @@ function renderTrazTabContent() {
               <tr>
                 <td style="width:25%; border:1px solid #000; text-align:center; padding:4px;">
                     <div style="font-size:11px; font-weight:bold; margin-bottom:4px; color:#475569;">BENEFICIADORA</div>
-                    <div style="display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px; white-space:nowrap;">
+                    <div class="web-only-layout" style="position:relative; display:inline-block; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px;">
+                        <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span>
+                        <span style="position:absolute; top:3px; left:50%; transform:translateX(-50%); font-size:32px; color:#dc2626; z-index:2;">I</span>
+                    </div>
+                    <!-- Logo Word -->
+                    <div class="word-only-layout" style="display:none; font-family:Arial, sans-serif; font-weight:900; line-height:1; margin-bottom:2px; white-space:nowrap;">
                         <span style="font-size:38px; color:#0f172a; letter-spacing:-2px;">G</span><span style="font-size:32px; color:#dc2626; margin-left:-25px; position:relative; z-index:2; vertical-align:top;">I</span>
                     </div>
                     <div style="font-size:16px; font-weight:bold; letter-spacing:1px; color:#475569;">INGAMA</div>
@@ -24787,7 +24827,13 @@ function exportTrazabilidadToWord() {
     if (!reportPanel) return;
     
     // Obtener el HTML
-    const htmlContent = reportPanel.innerHTML;
+    // Clonar para procesar layouts especficos
+    let clone = reportPanel.cloneNode(true);
+    clone.querySelectorAll('.web-only-layout').forEach(el => el.remove());
+    clone.querySelectorAll('.word-only-layout').forEach(el => {
+        el.style.display = 'block';
+    });
+    const htmlContent = clone.innerHTML;
     
     // Generar el nombre del archivo
     let fileName = `RC.TR.0${currentTrazTab} - ${currentTrazLote}.doc`;
