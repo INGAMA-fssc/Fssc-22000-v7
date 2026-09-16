@@ -8918,7 +8918,7 @@ function renderTrazTabContent() {
       </table>
 
       <!-- Salto de página forzado para Word -->
-      <br clear="all" style="page-break-before:always;" />
+      <br clear="all" style="page-break-before:always; mso-break-type:section-break;" />
       
       <table width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%; border:none; border-collapse:collapse; margin-bottom:16px;">
         <tr>
@@ -8938,7 +8938,7 @@ function renderTrazTabContent() {
       </div>
 ${html11}
       <!-- Salto de página forzado antes de RC.PD.12 -->
-      <br clear="all" style="page-break-before:always;" />
+      <br clear="all" style="page-break-before:always; mso-break-type:section-break;" />
       ${html12}
       ${html13}
     `;
@@ -24839,7 +24839,13 @@ function exportTrazabilidadToWord() {
         el.style.display = 'block';
     });
     clone.querySelectorAll('.word-page-break').forEach(el => {
-        el.outerHTML = '<br clear=\"all\" style=\"page-break-before:always; mso-break-type:section-break;\" />';
+        el.style.display = 'block';
+        el.style.pageBreakBefore = 'always';
+        el.style.margin = '0';
+        el.style.padding = '0';
+        el.style.height = '0';
+        el.style.lineHeight = '0';
+        el.style.clear = 'both';
     });
     const htmlContent = clone.innerHTML;
     
