@@ -9406,6 +9406,7 @@ ${html11}
             }
 
             let html = `
+                ${(def.code === 'RC.CC.17' || def.code === 'RC.CC.04' || def.code === 'RC.CC.06') ? '<br class="word-only-layout" clear="all" style="page-break-before:always; mso-break-type:section-break; display:none;" />' : ''}
                 <div style="font-weight:bold; color:#d32f2f; font-size:11px; margin-top:15px; text-transform:uppercase;">
                     _${def.code} ${def.title}
                 </div>
