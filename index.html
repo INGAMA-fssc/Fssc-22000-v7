@@ -9406,12 +9406,12 @@ ${html11}
             }
 
             let html = `
-                ${(def.code === 'RC.CC.17' || def.code === 'RC.CC.04' || def.code === 'RC.CC.06') ? '<div class=\"word-page-break\" style=\"display:none;\"></div>' : ''}
+                ${(def.code === 'RC.CC.17' || def.code === 'RC.CC.08' || def.code === 'RC.CC.06') ? '<div class=\"word-page-break\" style=\"display:none;\"></div>' : ''}
                 <div style="font-weight:bold; color:#d32f2f; font-size:11px; margin-top:15px; text-transform:uppercase;">
                     _${def.code} ${def.title}
                 </div>
                 ${def.code === 'RC.CC.1.1' ? `<div style="font-size:10px; font-weight:bold; margin-top:2px; margin-bottom:2px;">% Corte de todas las recepciones</div>` : ''}
-                <table class="report-data-table" style="font-size:11px; margin-top:2px; margin-bottom:4px; width:auto; min-width:300px; border-collapse:collapse; border:1px solid #000;">
+                <table class="report-data-table" style="font-size:11px; margin-top:2px; margin-bottom:4px; margin-left:0; width:auto; min-width:300px; border-collapse:collapse; border:1px solid #000;">
                     <thead>
                         ${theadHtml}
                     </thead>
@@ -24872,6 +24872,7 @@ function exportTrazabilidadToWord() {
         }
         table {
             border-collapse: collapse;
+            margin-left: 0 !important;
         }
         .report-data-table, .report-data-table tr, .report-data-table td, .report-data-table th, .report-data-table tbody, .report-data-table thead, .report-data-table tfoot {
             page-break-inside: avoid !important;
