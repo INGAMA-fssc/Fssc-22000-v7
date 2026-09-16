@@ -9743,7 +9743,23 @@ function renderTrazTabContent() {
           comercializacion = window.METADATOS_LOTES_PRODUCCION[currentTrazLote].comercializacion;
       }
       
-      let final_contrato_mp = (comercializacion && comercializacion.contrato_mp) ? comercializacion.contrato_mp : 'PENDIENTE';
+      let final_contrato_mp = 'PENDIENTE';
+      let lot_name_for_prefix = qTargetKey1310_5 || currentTrazLote || "";
+      let lot_prefix = lot_name_for_prefix.split(" ")[0].toUpperCase();
+      if (lot_prefix.includes("-")) {
+          lot_prefix = lot_prefix.split("-")[0];
+      }
+      
+      if (lot_prefix === 'RG') final_contrato_mp = '01';
+      else if (lot_prefix === 'RE') final_contrato_mp = '02';
+      else if (lot_prefix === 'DA') final_contrato_mp = '03';
+      else if (lot_prefix === 'MB') final_contrato_mp = '04';
+      else if (lot_prefix === 'BSI') final_contrato_mp = '01';
+      else if (lot_prefix === 'AA') final_contrato_mp = '02';
+      else if (lot_prefix === 'FV') final_contrato_mp = '03';
+      else if (comercializacion && comercializacion.contrato_mp) {
+          final_contrato_mp = comercializacion.contrato_mp;
+      }
       let final_contrato = (comercializacion && comercializacion.contrato) ? comercializacion.contrato : (t5.contrato_proveedor || 'PENDIENTE');
       let final_cliente = (comercializacion && comercializacion.cliente) ? comercializacion.cliente : (t5.cliente || 'PENDIENTE');
       let final_factura = (comercializacion && comercializacion.factura) ? comercializacion.factura : (t5.factura || 'Factura: PENDIENTE');
