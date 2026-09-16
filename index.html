@@ -8208,27 +8208,28 @@ function renderTrazTabContent() {
       if (!rows || !rows.length) {
         return `<p style="color:var(--ink-400); font-size:12px; padding:8px;">Sin datos para este lote.</p>`;
       }
-      let t = `<table class="report-data-table ${extraClass||''}" style="width:100%; margin-bottom:12px; font-size:12px;">`;
+      let t = `<table class="report-data-table ${extraClass||''}" style="width:100%; margin-bottom:12px; font-size:12px; border-collapse:collapse; border: 1px solid #94a3b8;">`;
       t += `<thead><tr>${headers.map((h, i) => {
         const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
-        return `<th style="text-align:${align};">${h}</th>`;
+        return `<th style="text-align:${align}; border: 1px solid #cbd5e1; padding: 4px; background-color: #f8fafc;">${h}</th>`;
       }).join('')}</tr></thead><tbody>`;
       rows.forEach(r => {
         t += `<tr>${r.map((c, i) => {
           const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
-          return `<td style="text-align:${align};">${c}</td>`;
+          return `<td style="text-align:${align}; border: 1px solid #e2e8f0; padding: 4px;">${c}</td>`;
         }).join('')}</tr>`;
       });
       if (totalRow) {
-        t += `<tr class="row-total" style="background-color: #ffff00; color: #1d4ed8;">${totalRow.map((c, i) => {
+        // Removed #ffff00 (yellow) and replaced with #f1f5f9 (slate-100) to combine nicely with the registry.
+        t += `<tr class="row-total" style="background-color: #f1f5f9; color: #0f172a;">${totalRow.map((c, i) => {
           const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
-          return `<td style="text-align:${align}; font-weight:800;">${c}</td>`;
+          return `<td style="text-align:${align}; font-weight:800; border: 1px solid #cbd5e1; padding: 4px;">${c}</td>`;
         }).join('')}</tr>`;
       }
       if (mermaRow) {
         t += `<tr class="row-merma">${mermaRow.map((c, i) => {
           const align = (alignments && alignments[i]) ? alignments[i] : (i === 0 ? 'left' : 'right');
-          return `<td style="text-align:${align}; color:#1d4ed8; font-weight:600; border:1px solid #e2e8f0; padding:4px;">${c}</td>`;
+          return `<td style="text-align:${align}; color:#1d4ed8; font-weight:600; border:1px solid #cbd5e1; padding:4px; background-color: #f8fafc;">${c}</td>`;
         }).join('')}</tr>`;
       }
       t += '</tbody></table>';
