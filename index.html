@@ -8898,11 +8898,11 @@ function renderTrazTabContent() {
       
       <table width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%; border:none; border-collapse:collapse; margin-bottom:16px;">
         <tr>
-          <td width="50%" valign="top" style="width:50%; vertical-align:top; padding-right:10px; border:none;">
+          <td width="40%" valign="top" style="width:40%; vertical-align:top; padding-right:10px; border:none;">
             ${html06}
             ${html07}
           </td>
-          <td width="50%" valign="top" style="width:50%; vertical-align:top; padding-left:10px; border:none;">
+          <td width="60%" valign="top" style="width:60%; vertical-align:top; padding-left:10px; border:none;">
             ${html09}
             ${getMermaBadge(pd08?.tabla_clasificada_total?.kg_clasificada, pd09?.tabla_total?.kg_salida, 'Merma-Desh')}
             ${html10}
@@ -8912,6 +8912,8 @@ function renderTrazTabContent() {
       </table>
       ${bannerEmbalado}
       ${html11}
+      <!-- Salto de página forzado antes de RC.PD.12 -->
+      <br clear="all" style="page-break-before:always; mso-break-type:section-break;" />
       ${html12}
       ${html13}
     `;
