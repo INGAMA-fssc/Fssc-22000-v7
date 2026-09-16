@@ -8880,31 +8880,33 @@ function renderTrazTabContent() {
       ${html02}
       
       ${bannerProduccion}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:16px;">
-        <div>
-          ${html03}
-          
-          
-          ${html05}
-          
-          ${html06}
-          
-          
-          ${html07}
-          
-        </div>
-        <div>
-          ${html08a}
-          ${html08b}
-          ${getMermaBadge(pd07?.tabla_total?.kg, pd08?.tabla_clasificada_total?.kg_clasificada, 'Merma/Cascara')}
-          
-          ${html09}
-          ${getMermaBadge(pd08?.tabla_clasificada_total?.kg_clasificada, pd09?.tabla_total?.kg_salida, 'Merma-Desh')}
-          
-          ${html10}
-          ${getMermaBadge(pd09?.tabla_total?.kg_salida, pd10?.tabla_total?.total_kg, 'MERMA')}
-        </div>
-      </div>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%; border:none; border-collapse:collapse; margin-bottom:16px;">
+        <tr>
+          <td width="50%" valign="top" style="width:50%; vertical-align:top; padding-right:10px; border:none;">
+            ${html03}
+            
+            
+            ${html05}
+            
+            ${html06}
+            
+            
+            ${html07}
+            
+          </td>
+          <td width="50%" valign="top" style="width:50%; vertical-align:top; padding-left:10px; border:none;">
+            ${html08a}
+            ${html08b}
+            ${getMermaBadge(pd07?.tabla_total?.kg, pd08?.tabla_clasificada_total?.kg_clasificada, 'Merma/Cascara')}
+            
+            ${html09}
+            ${getMermaBadge(pd08?.tabla_clasificada_total?.kg_clasificada, pd09?.tabla_total?.kg_salida, 'Merma-Desh')}
+            
+            ${html10}
+            ${getMermaBadge(pd09?.tabla_total?.kg_salida, pd10?.tabla_total?.total_kg, 'MERMA')}
+          </td>
+        </tr>
+      </table>
       ${bannerEmbalado}
       ${html11}
       ${html12}
