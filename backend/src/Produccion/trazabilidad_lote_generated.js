@@ -1,7 +1,7 @@
 window.TRAZABILIDAD_DATA = {
   "lote_activo": "CONV. 01",
   "lote_proveedor": "RG 01-CV",
-  "fecha_actualizacion": "15/09/2026 14:21",
+  "fecha_actualizacion": "17/09/2026 15:04",
   "rc_tr_01": {
     "fecha": "2/2/2026",
     "hora_inicio": "14:54 PM",
