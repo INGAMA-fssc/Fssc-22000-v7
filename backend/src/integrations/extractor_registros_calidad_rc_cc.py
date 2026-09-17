@@ -1121,6 +1121,7 @@ def parse_rc_cc_08(rows):
     
     latest = find_latest_date_in_rows(rows)
     last_seen_date_display = None
+    tipos_por_fecha = {}  # {fecha_display: set_of_tipos} for type filtering
     
     for row in rows[1:]:
         if len(row) < 16:
@@ -1135,6 +1136,13 @@ def parse_rc_cc_08(rows):
             if parsed:
                 last_seen_date_display = parsed['display']
                 
+        # Capture tipo_almendra (col 2) for type filtering
+        tipo_almendra = str(row[2] or '').strip().upper() if len(row) > 2 else ''
+        if tipo_almendra and last_seen_date_display:
+            if last_seen_date_display not in tipos_por_fecha:
+                tipos_por_fecha[last_seen_date_display] = set()
+            tipos_por_fecha[last_seen_date_display].add(tipo_almendra)
+
         periodo = normalize_text(row[4])
         
         # 1. Pre-operational check: Pase de patrones antes de iniciar el proceso
@@ -1178,6 +1186,7 @@ def parse_rc_cc_08(rows):
         'Clavo Patron Pre': 'ATRAPADO' if (clavo_pre_ok or clip_pre_ok) else 'NO ATRAPADO',
         'Pase Patrones Pre OK': make_series_payload(hist_pre_ok, labels_pre_ok, 'sum'),
         'Ultima Fecha Registro': latest['display'] if latest else 'SIN FECHA',
+        'tipos_por_fecha': {k: list(v) for k, v in tipos_por_fecha.items()},
     }
 
 

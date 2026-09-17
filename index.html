@@ -4791,6 +4791,12 @@ html[data-theme="light"] .login-error {
              <select id="trazLoteSelect" onchange="onTrazLoteChange(this.value)" style="padding:8px 16px; border-radius:6px; background:rgba(15,23,42,0.8); color:var(--ink-900); border:1px solid var(--accent); font-weight:700; font-size:13px; cursor:pointer;">
             <option value="RG 01-CV">📦 Lote: RG 01-CV</option>
           </select>
+          <span style="font-size:12px; font-weight:700; color:var(--ink-600); margin-left:14px;">TIPO:</span>
+          <select id="trazTipoSelect" onchange="onTrazTipoChange(this.value)" style="padding:8px 14px; border-radius:6px; background:rgba(15,23,42,0.8); color:var(--ink-900); border:1px solid var(--accent); font-weight:700; font-size:13px; cursor:pointer;">
+            <option value="TODOS">🌐 Todos</option>
+            <option value="MEDIUM">🟡 Solo Medium</option>
+            <option value="MIDGET">🔵 Solo Midget</option>
+          </select>
           </div>
           <div class="tab-row" style="margin-bottom:10px; border-bottom:none;">
         <button class="tab-btn active" id="btnTrazTab1" onclick="setTrazTab(1)">📋 RC.TR.01 - Hallazgos</button>
@@ -7968,6 +7974,7 @@ function renderFSSCModules() {
 // ═══════════════════════════════════════════════════════════════════════════════
 var currentTrazTab = 1;
 var currentTrazLote = "RG 01-CV";
+var currentTrazTipo = "TODOS"; // 'TODOS' | 'MEDIUM' | 'MIDGET'
 var currentTrazViewMode = "dashboard"; // 'dashboard' o 'sheet'
 
 function initTrazabilidadUI() {
@@ -8019,6 +8026,13 @@ function onTrazLoteChange(loteName) {
   const headerLoteProv = document.getElementById('trazLoteProv');
   if (headerLote) headerLote.textContent = loteName + " (Lote Activo)";
   if (headerLoteProv) headerLoteProv.textContent = loteName;
+  renderTrazTabContent();
+}
+
+function onTrazTipoChange(tipo) {
+  currentTrazTipo = tipo;
+  const sel = document.getElementById('trazTipoSelect');
+  if (sel) sel.value = tipo;
   renderTrazTabContent();
 }
 
@@ -8990,7 +9004,7 @@ ${html11}
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Producto:</td>
                <td style="border:1px solid #000; padding:4px; width:15%; color:#0284c7; font-weight:bold; text-align:center;">ALMENDRA</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Tipo:</td>
-               <td style="border:1px solid #000; padding:4px; width:20%; color:#0284c7; font-weight:bold; text-align:center;">${loteTipoGlobal}</td>
+               <td style="border:1px solid #000; padding:4px; width:20%; color:#0284c7; font-weight:bold; text-align:center;">${currentTrazTipo === 'TODOS' ? loteTipoGlobal : currentTrazTipo}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Proveedor:</td>
                <td style="border:1px solid #000; padding:4px; width:15%; color:#0284c7; font-weight:bold; text-align:center;">${provLoteTextGlobal}</td>
                <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%; white-space:nowrap;">Lote Trazabilidad:</td>
@@ -9111,21 +9125,82 @@ ${html11}
                 return val;
             };
 
-            // Helper to get unique dates
-            const getUniquePd03Dates = () => {
+            // Helper to get valid dates by tipo (TODOS / MEDIUM / MIDGET) - fuentes maestras
+            const getDatesByTipo = () => {
+                if (currentTrazTipo === 'TODOS') return null;
+                let validDates = new Set();
                 let pd03Data = getTabData('RC.PD.03', currentTrazLote);
-                let labels = [];
-                if (pd03Data && pd03Data.tabla_rows && pd03Data.tabla_rows.length > 0) {
-                    labels = pd03Data.tabla_rows.map(r => r.fecha);
+                if (pd03Data && pd03Data.tabla_rows) {
+                    pd03Data.tabla_rows.forEach(r => {
+                        let ok = (currentTrazTipo === 'MEDIUM' && (r.medium_kg||0) > 0) ||
+                                 (currentTrazTipo === 'MIDGET' && (r.midget_kg||0) > 0);
+                        if (ok && r.fecha) validDates.add(r.fecha.trim());
+                    });
                 }
-                let unq = [...new Set(labels)];
-                return unq.filter(d => d && !d.startsWith('M'));
+                let pd05Data = getTabData('RC.PD.05', currentTrazLote);
+                if (pd05Data && pd05Data.tabla_rows) {
+                    pd05Data.tabla_rows.forEach(r => {
+                        let ok = (currentTrazTipo === 'MEDIUM' && (r.medium_kg||0) > 0) ||
+                                 (currentTrazTipo === 'MIDGET' && (r.midget_kg||0) > 0);
+                        if (ok && r.fecha) validDates.add(r.fecha.trim());
+                    });
+                }
+                let cc08Raw = getTabData('RC.CC.08', currentTrazLote);
+                if (cc08Raw && cc08Raw.tipos_por_fecha) {
+                    Object.entries(cc08Raw.tipos_por_fecha).forEach(([fecha, tipos]) => {
+                        if (tipos.some(t => t.toUpperCase().includes(currentTrazTipo)))
+                            validDates.add(fecha.trim());
+                    });
+                }
+                let cc17Raw = getTabData('RC.CC.17', currentTrazLote);
+                if (cc17Raw && cc17Raw['Filas Autoclave']) {
+                    cc17Raw['Filas Autoclave'].forEach(r => {
+                        if (r.tipo && r.tipo.toUpperCase().includes(currentTrazTipo) && r.fecha)
+                            validDates.add(r.fecha.trim());
+                    });
+                }
+                return validDates;
             };
+
+            const filterLabelsByTipo = (labels) => {
+                if (currentTrazTipo === 'TODOS' || !labels || labels.length === 0) return labels;
+                const valid = getDatesByTipo();
+                if (!valid || valid.size === 0) return labels;
+                return labels.filter(L => {
+                    const norm = L.trim().replace(/-/g, '/');
+                    return valid.has(L.trim()) || valid.has(norm) ||
+                           [...valid].some(vd => vd.replace(/-/g, '/') === norm ||
+                                                 vd.replace(/\//g, '-') === L.trim());
+                });
+            };
+
+            // Helper to get unique dates
+                const getUniquePd03Dates = () => {
+        let pd03Data = getTabData('RC.PD.03', currentTrazLote);
+        let labels = [];
+        if (pd03Data && pd03Data.tabla_rows && pd03Data.tabla_rows.length > 0) {
+            let filteredRows = pd03Data.tabla_rows;
+            if (currentTrazTipo === 'MEDIUM') {
+                filteredRows = filteredRows.filter(r => r.medium_kg > 0);
+            } else if (currentTrazTipo === 'MIDGET') {
+                filteredRows = filteredRows.filter(r => r.midget_kg > 0);
+            }
+            labels = filteredRows.map(r => r.fecha);
+        }
+        let unq = [...new Set(labels)];
+        return unq.filter(d => d && !d.startsWith('M'));
+    };
             const getUniquePd05Dates = () => {
                 let pdData = getTabData('RC.PD.05', currentTrazLote);
                 let labels = [];
                 if (pdData && pdData.tabla_rows && pdData.tabla_rows.length > 0) {
-                    labels = pdData.tabla_rows.map(r => r.fecha);
+                    let filteredRows = pdData.tabla_rows;
+                    if (currentTrazTipo === 'MEDIUM') {
+                        filteredRows = filteredRows.filter(r => (r.medium_kg || 0) > 0);
+                    } else if (currentTrazTipo === 'MIDGET') {
+                        filteredRows = filteredRows.filter(r => (r.midget_kg || 0) > 0);
+                    }
+                    labels = filteredRows.map(r => r.fecha);
                 }
                 let unq = [...new Set(labels)];
                 return unq.filter(d => d && !d.startsWith('M'));
@@ -9133,7 +9208,7 @@ ${html11}
 
             // Switch structure based on def.code
             if (def.code === 'RC.CC.1.1') {
-                labels = getCcLabels(def.code);
+                labels = filterLabelsByTipo(getCcLabels(def.code));
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#fff2cc;">% CORTE</th>
@@ -9200,7 +9275,7 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.01') {
-                labels = getCcLabels(def.code);
+                labels = filterLabelsByTipo(getCcLabels(def.code));
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">%<br>OMBLIGO<br>< 2 %</th>
@@ -9217,7 +9292,16 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.17') {
-                labels = getCcLabels(def.code);
+                let cc17Raw = getTabData('RC.CC.17', currentTrazLote);
+                let filasAuto = (cc17Raw && cc17Raw['Filas Autoclave']) ? cc17Raw['Filas Autoclave'] : null;
+                if (currentTrazTipo !== 'TODOS' && filasAuto && filasAuto.length > 0) {
+                    let filteredFilas = filasAuto.filter(r => r.tipo && r.tipo.toUpperCase().includes(currentTrazTipo));
+                    let filteredFechas = [...new Set(filteredFilas.map(r => r.fecha).filter(f => f))];
+                    labels = filteredFechas.length > 0 ? filteredFechas : ['-'];
+                } else {
+                    labels = getCcLabels(def.code);
+                }
+                if (labels.length === 0) labels = ['-'];
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:2px; font-size:8pt; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:2px; font-size:8pt; background:#ffffff;">RESULTADO</th>
@@ -9230,7 +9314,7 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.02') {
-                labels = getCcLabels(def.code);
+                labels = filterLabelsByTipo(getCcLabels(def.code));
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#e6b8b7;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">LONA 1<br>< 3%</th>
@@ -9249,7 +9333,7 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.PD.09') {
-                labels = getPdLabels(def.code, 'Fecha Ingreso');
+                labels = filterLabelsByTipo(getPdLabels(def.code, 'Fecha Ingreso'));
                 theadHtml = `<tr>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#e6b8b7;">FECHA<br>INGRESO</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#e2efda;">%<br>HUMEDAD</th>
@@ -9269,7 +9353,16 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.08') {
+                let cc08Raw = getTabData('RC.CC.08', currentTrazLote);
+                let tiposPorFecha08 = (cc08Raw && cc08Raw.tipos_por_fecha) ? cc08Raw.tipos_por_fecha : {};
                 labels = getCcLabels(def.code);
+                if (currentTrazTipo !== 'TODOS') {
+                    labels = labels.filter(L => {
+                        const tipos = tiposPorFecha08[L] || [];
+                        return tipos.some(t => t.toUpperCase().includes(currentTrazTipo));
+                    });
+                }
+                if (labels.length === 0) labels = ['-'];
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:2px; font-size:8pt; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:2px; font-size:8pt; background:#ffffff;">RESULTADO</th>
@@ -9282,7 +9375,7 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.04') {
-                labels = getCcLabels(def.code);
+                labels = filterLabelsByTipo(getCcLabels(def.code));
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
@@ -9295,7 +9388,7 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.05') {
-                labels = getCcLabels(def.code);
+                labels = filterLabelsByTipo(getCcLabels(def.code));
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DA&Ntilde;ADAS<br>< 5%</th>
@@ -9312,7 +9405,7 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.11') {
-                labels = getCcLabels(def.code);
+                labels = filterLabelsByTipo(getCcLabels(def.code));
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#dae3f3;">BROKEN<br>"A" <1%</th>
@@ -9333,7 +9426,7 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.13') {
-                labels = getCcLabels(def.code);
+                labels = filterLabelsByTipo(getCcLabels(def.code));
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">RESULTADO</th>
@@ -9529,7 +9622,7 @@ ${html11}
                 <td style="border:1px solid #000; padding:4px; width:10%;">Producto:</td>
                 <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">Almendra</td>
                 <td style="border:1px solid #000; padding:4px; width:5%;">Tipo:</td>
-                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${loteTipoGlobal}</td>
+                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${currentTrazTipo === 'TODOS' ? loteTipoGlobal : currentTrazTipo}</td>
                 <td style="border:1px solid #000; padding:4px; width:15%;">Lote Proveedor:</td>
                 <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${provLoteTextGlobal}</td>
                 <td style="border:1px solid #000; padding:4px; width:15%; white-space:nowrap;">Lote Trazabilidad:</td>
@@ -9650,7 +9743,7 @@ ${html11}
                 <td style="border:1px solid #000; padding:4px; width:10%;">Producto:</td>
                 <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">Almendra</td>
                 <td style="border:1px solid #000; padding:4px; width:5%;">Tipo:</td>
-                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${loteTipoGlobal}</td>
+                <td style="border:1px solid #000; padding:4px; width:25%; color:#0284c7; text-align:center;">${currentTrazTipo === 'TODOS' ? loteTipoGlobal : currentTrazTipo}</td>
                 <td style="border:1px solid #000; padding:4px; width:15%;">Lote Proveedor:</td>
                 <td style="border:1px solid #000; padding:4px; width:10%; color:#0284c7; text-align:center;">${provLoteTextGlobal}</td>
                 <td style="border:1px solid #000; padding:4px; width:15%;">Lote Trazabilidad:</td>
@@ -9888,7 +9981,7 @@ ${html11}
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Producto:</td>
                   <td style="border:1px solid #000; padding:4px; color:#2563eb; width:15%;">Almendra</td>
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:10%;">Tipo:</td>
-                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:20%;">${loteTipoGlobal}</td>
+                  <td style="border:1px solid #000; padding:4px; color:#2563eb; width:20%;">${currentTrazTipo === 'TODOS' ? loteTipoGlobal : currentTrazTipo}</td>
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Proveedor:</td>
                   <td style="border:1px solid #000; padding:4px; color:#2563eb; width:10%;">${provLoteTextGlobal}</td>
                   <td style="border:1px solid #000; padding:4px; font-weight:bold; width:15%;">Lote Trazabilidad:</td>

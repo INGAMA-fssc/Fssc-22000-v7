@@ -1010,7 +1010,10 @@ def parse_rc_pd_03_tabla(rows):
             continue
 
         kg_str = _fmt_num(kg)
-        tabla_rows.append({"fecha": fecha, "prod_acum_kg": kg_str, "_kg_raw": kg})
+        # Extract Medium (Bolsas col 6) and Midget (Bolsas col 10) for type filtering
+        medium_kg = _pn(row, 6) or 0
+        midget_kg = _pn(row, 10) or 0
+        tabla_rows.append({"fecha": fecha, "prod_acum_kg": kg_str, "_kg_raw": kg, "medium_kg": medium_kg, "midget_kg": midget_kg})
         kg_vals.append(kg)
 
         dt = parse_date(fecha)
@@ -1072,6 +1075,26 @@ def parse_rc_pd_05_tabla(rows):
         else:
             tabla_rows.append({"fecha": fecha, "total_kg": _fmt_num(total_kg), "_kg_raw": total_kg})
             kg_vals.append(total_kg)
+
+    # Enriquecer con medium_kg y midget_kg por fecha (Medium col 11, Midget col 17)
+    medium_by_fecha = {}
+    midget_by_fecha = {}
+    for row in rows:
+        fecha_tmp = ""
+        for ci in (5, 1, 0, 2):
+            v = _cell(row, ci)
+            if v and re.search(r"\d{1,2}[/-]\d{1,2}", v):
+                fecha_tmp = v
+                break
+        if not fecha_tmp:
+            continue
+        m_kg = _pn(row, 11) or 0
+        mid_kg = _pn(row, 17) or 0
+        medium_by_fecha[fecha_tmp] = medium_by_fecha.get(fecha_tmp, 0) + m_kg
+        midget_by_fecha[fecha_tmp] = midget_by_fecha.get(fecha_tmp, 0) + mid_kg
+    for r in tabla_rows:
+        r["medium_kg"] = medium_by_fecha.get(r["fecha"], 0)
+        r["midget_kg"] = midget_by_fecha.get(r["fecha"], 0)
 
     total = _safe_sum(kg_vals)
     base["tabla_rows"] = tabla_rows
