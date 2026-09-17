@@ -496,7 +496,7 @@
     "cajas_recepcion": 2603,
     "cp_min": "000186",
     "cp_max": "000193",
-    "exportado": null,
+    "exportado": "400 MED - 400 MID",
     "conocimiento_carga": "",
     "inspeccion_num": "",
     "comercializacion": {
@@ -525,6 +525,13 @@
     "IA-019 Org": 800.0,
     "IA-020 Org": 800.0,
     "IA-027Conv.": 800.0,
-    "IA-027/28 CV": 800.0
+    "IA-027/28 CV": 800.0,
+    "IA-028 CV": 800.0,
+    "IA-030Conv.": 800.0,
+    "IA-031Conv.": 800.0,
+    "IA-029 Org": 800.0,
+    "IA-032Conv.": 800.0,
+    "IA-033Conv": 800.0,
+    "IA-034 Org": 0.0
   }
 }

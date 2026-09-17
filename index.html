@@ -9146,15 +9146,15 @@ ${html11}
                     });
                 }
                 let cc08Raw = getTabData('RC.CC.08', currentTrazLote);
-                if (cc08Raw && cc08Raw.tipos_por_fecha) {
-                    Object.entries(cc08Raw.tipos_por_fecha).forEach(([fecha, tipos]) => {
+                if (cc08Raw && cc08Raw.controles && cc08Raw.controles.tipos_por_fecha && cc08Raw.controles.tipos_por_fecha.valor) {
+                    Object.entries(cc08Raw.controles.tipos_por_fecha.valor).forEach(([fecha, tipos]) => {
                         if (tipos.some(t => t.toUpperCase().includes(currentTrazTipo)))
                             validDates.add(fecha.trim());
                     });
                 }
                 let cc17Raw = getTabData('RC.CC.17', currentTrazLote);
-                if (cc17Raw && cc17Raw['Filas Autoclave']) {
-                    cc17Raw['Filas Autoclave'].forEach(r => {
+                if (cc17Raw && cc17Raw.controles && cc17Raw.controles['Filas Autoclave'] && cc17Raw.controles['Filas Autoclave'].valor) {
+                    cc17Raw.controles['Filas Autoclave'].valor.forEach(r => {
                         if (r.tipo && r.tipo.toUpperCase().includes(currentTrazTipo) && r.fecha)
                             validDates.add(r.fecha.trim());
                     });
