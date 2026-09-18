@@ -3460,7 +3460,7 @@ html[data-theme="light"] .login-error {
     <div style="display:flex; justify-content:flex-end; margin-bottom:10px; margin-right:15px; margin-top:-20px;">
       <div style="display:flex; align-items:center; gap:10px; background:rgba(15,23,42,0.6); padding:6px 12px; border-radius:8px; border:1px solid var(--border-soft);">
         <span style="font-size:12px; font-weight:700; color:var(--ink-600);">TIPO (Filtro Calidad RC.CC.05):</span>
-        <select id="calidadTipoSelect" onchange="onCalidadTipoChange(this.value)" style="padding:6px 12px; border-radius:6px; background:rgba(15,23,42,0.8); color:var(--ink-900); border:1px solid var(--accent); font-weight:700; font-size:12px; cursor:pointer;">
+        <select id="calidadTipoSelect" onchange="onTrazTipoChange(this.value)" style="padding:6px 12px; border-radius:6px; background:rgba(15,23,42,0.8); color:var(--ink-900); border:1px solid var(--accent); font-weight:700; font-size:12px; cursor:pointer;">
           <option value="TODOS">📦 Todos</option>
           <option value="MEDIUM">🟢 Solo Medium</option>
           <option value="MIDGET">🟡 Solo Midget</option>
@@ -7984,14 +7984,7 @@ function renderFSSCModules() {
 var currentTrazTab = 1;
 var currentTrazLote = "RG 01-CV";
 var currentTrazTipo = "TODOS"; // 'TODOS' | 'MEDIUM' | 'MIDGET'
-var currentCalidadTipo = "TODOS"; // 'TODOS' | 'MEDIUM' | 'MIDGET'
 
-function onCalidadTipoChange(tipo) {
-  currentCalidadTipo = tipo;
-  const selCal = document.getElementById('calidadTipoSelect');
-  if (selCal) selCal.value = tipo;
-  if (typeof renderCalidadTabContent === 'function') renderCalidadTabContent();
-}
 var currentTrazViewMode = "dashboard"; // 'dashboard' o 'sheet'
 
 function initTrazabilidadUI() {
@@ -8050,7 +8043,10 @@ function onTrazTipoChange(tipo) {
   currentTrazTipo = tipo;
   const sel = document.getElementById('trazTipoSelect');
   if (sel) sel.value = tipo;
+  const selCal = document.getElementById('calidadTipoSelect');
+  if (selCal) selCal.value = tipo;
   if (typeof renderTrazTabContent === 'function') renderTrazTabContent();
+  if (typeof renderCalidadTabContent === 'function') renderCalidadTabContent();
 }
 
 function setTrazViewMode(mode) {
@@ -9253,41 +9249,7 @@ ${html11}
             };
 
             // Helper to get valid dates by tipo (TODOS / MEDIUM / MIDGET) - fuentes maestras
-            const getDatesByTipo = () => {
-                if (currentTrazTipo === 'TODOS') return null;
-                let validDates = new Set();
-                let pd03Data = getTabData('RC.PD.03', currentTrazLote);
-                if (pd03Data && pd03Data.tabla_rows) {
-                    pd03Data.tabla_rows.forEach(r => {
-                        let ok = (currentTrazTipo === 'MEDIUM' && (r.medium_kg||0) > 0) ||
-                                 (currentTrazTipo === 'MIDGET' && (r.midget_kg||0) > 0);
-                        if (ok && r.fecha) validDates.add(r.fecha.trim());
-                    });
-                }
-                let pd05Data = getTabData('RC.PD.05', currentTrazLote);
-                if (pd05Data && pd05Data.tabla_rows) {
-                    pd05Data.tabla_rows.forEach(r => {
-                        let ok = (currentTrazTipo === 'MEDIUM' && (r.medium_kg||0) > 0) ||
-                                 (currentTrazTipo === 'MIDGET' && (r.midget_kg||0) > 0);
-                        if (ok && r.fecha) validDates.add(r.fecha.trim());
-                    });
-                }
-                let cc08Raw = getTabData('RC.CC.08', currentTrazLote);
-                if (cc08Raw && cc08Raw.controles && cc08Raw.controles.tipos_por_fecha && cc08Raw.controles.tipos_por_fecha.valor) {
-                    Object.entries(cc08Raw.controles.tipos_por_fecha.valor).forEach(([fecha, tipos]) => {
-                        if (tipos.some(t => t.toUpperCase().includes(currentTrazTipo)))
-                            validDates.add(fecha.trim());
-                    });
-                }
-                let cc17Raw = getTabData('RC.CC.17', currentTrazLote);
-                if (cc17Raw && cc17Raw.controles && cc17Raw.controles['Filas Autoclave'] && cc17Raw.controles['Filas Autoclave'].valor) {
-                    cc17Raw.controles['Filas Autoclave'].valor.forEach(r => {
-                        if (r.tipo && r.tipo.toUpperCase().includes(currentTrazTipo) && r.fecha)
-                            validDates.add(r.fecha.trim());
-                    });
-                }
-                return validDates;
-            };
+            const getDatesByTipo = () => { return null; };
 
             const filterLabelsByTipo = (labels) => {
                 if (currentTrazTipo === 'TODOS' || !labels || labels.length === 0) return labels;
@@ -9307,11 +9269,7 @@ ${html11}
         let labels = [];
         if (pd03Data && pd03Data.tabla_rows && pd03Data.tabla_rows.length > 0) {
             let filteredRows = pd03Data.tabla_rows;
-            if (currentTrazTipo === 'MEDIUM') {
-                filteredRows = filteredRows.filter(r => r.medium_kg > 0);
-            } else if (currentTrazTipo === 'MIDGET') {
-                filteredRows = filteredRows.filter(r => r.midget_kg > 0);
-            }
+
             labels = filteredRows.map(r => r.fecha);
         }
         let unq = [...new Set(labels)];
@@ -9322,11 +9280,7 @@ ${html11}
                 let labels = [];
                 if (pdData && pdData.tabla_rows && pdData.tabla_rows.length > 0) {
                     let filteredRows = pdData.tabla_rows;
-                    if (currentTrazTipo === 'MEDIUM') {
-                        filteredRows = filteredRows.filter(r => (r.medium_kg || 0) > 0);
-                    } else if (currentTrazTipo === 'MIDGET') {
-                        filteredRows = filteredRows.filter(r => (r.midget_kg || 0) > 0);
-                    }
+
                     labels = filteredRows.map(r => r.fecha);
                 }
                 let unq = [...new Set(labels)];
@@ -9421,13 +9375,7 @@ ${html11}
             } else if (def.code === 'RC.CC.17') {
                 let cc17Raw = getTabData('RC.CC.17', currentTrazLote);
                 let filasAuto = (cc17Raw && cc17Raw['Filas Autoclave']) ? cc17Raw['Filas Autoclave'] : null;
-                if (currentTrazTipo !== 'TODOS' && filasAuto && filasAuto.length > 0) {
-                    let filteredFilas = filasAuto.filter(r => r.tipo && r.tipo.toUpperCase().includes(currentTrazTipo));
-                    let filteredFechas = [...new Set(filteredFilas.map(r => r.fecha).filter(f => f))];
-                    labels = filteredFechas.length > 0 ? filteredFechas : ['-'];
-                } else {
-                    labels = getCcLabels(def.code);
-                }
+                labels = getCcLabels(def.code);
                 if (labels.length === 0) labels = ['-'];
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:2px; font-size:8pt; background:#ffffff;">FECHA</th>
@@ -9483,12 +9431,7 @@ ${html11}
                 let cc08Raw = getTabData('RC.CC.08', currentTrazLote);
                 let tiposPorFecha08 = (cc08Raw && cc08Raw.tipos_por_fecha) ? cc08Raw.tipos_por_fecha : {};
                 labels = getCcLabels(def.code);
-                if (currentTrazTipo !== 'TODOS') {
-                    labels = labels.filter(L => {
-                        const tipos = tiposPorFecha08[L] || [];
-                        return tipos.some(t => t.toUpperCase().includes(currentTrazTipo));
-                    });
-                }
+
                 if (labels.length === 0) labels = ['-'];
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:2px; font-size:8pt; background:#ffffff;">FECHA</th>
@@ -20101,14 +20044,14 @@ function getRCCCValForLot(lotName, code, metricName) {
   if (!matchedKey) return null;
 
   // --- FILTRO DINAMICO RC.CC.05 ---
-  if (code === 'RC.CC.05' && typeof currentCalidadTipo !== 'undefined' && currentCalidadTipo !== 'TODOS') {
+  if (code === 'RC.CC.05' && typeof currentTrazTipo !== 'undefined' && currentTrazTipo !== 'TODOS') {
     const mkUp = String(matchedKey).toUpperCase();
     if (mkUp === '% DANADAS' || mkUp === '% SEV. DANADAS' || mkUp === '% CHIPPED' || mkUp === '% PEDAZOS') {
       const allMuestras = (recordData.controles['muestras_detalle'] && recordData.controles['muestras_detalle'].valor) ? recordData.controles['muestras_detalle'].valor : [];
       const filtered = allMuestras.filter(s => {
         const t = String(s.tipo || '').toUpperCase();
-        if (currentCalidadTipo === 'MEDIUM') return t.includes('MEDIUM');
-        if (currentCalidadTipo === 'MIDGET') return t.includes('MIDGET');
+        if (currentTrazTipo === 'MEDIUM') return t.includes('MEDIUM');
+        if (currentTrazTipo === 'MIDGET') return t.includes('MIDGET');
         return true;
       });
       if (filtered.length === 0) return null;
@@ -23214,11 +23157,11 @@ function drawGeneralRCCCChart(code, retries = 0) {
         let samples = (lotCC05 && lotCC05.controles && lotCC05.controles.muestras_detalle && lotCC05.controles.muestras_detalle.valor) ? lotCC05.controles.muestras_detalle.valor : [];
         
         // --- FILTRO DINAMICO RC.CC.05 ---
-        if (typeof currentCalidadTipo !== 'undefined' && currentCalidadTipo !== 'TODOS') {
+        if (typeof currentTrazTipo !== 'undefined' && currentTrazTipo !== 'TODOS') {
           samples = samples.filter(s => {
             const t = String(s.tipo || '').toUpperCase();
-            if (currentCalidadTipo === 'MEDIUM') return t.includes('MEDIUM');
-            if (currentCalidadTipo === 'MIDGET') return t.includes('MIDGET');
+            if (currentTrazTipo === 'MEDIUM') return t.includes('MEDIUM');
+            if (currentTrazTipo === 'MIDGET') return t.includes('MIDGET');
             return true;
           });
         }
