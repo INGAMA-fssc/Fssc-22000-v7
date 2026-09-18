@@ -8089,16 +8089,6 @@ function renderTrazTabContent() {
     if (validPllas) {
       filtered = filtered.filter(r => r.plla && validPllas.has(r.plla.toString()));
     }
-    // Filtro por tipo (desde PD.07 en adelante, leyendo r.tipo directamente)
-    if (currentTrazTipo !== 'TODOS') {
-      filtered = filtered.filter(r => {
-        if (!r.tipo) return false;
-        const t = String(r.tipo).toLowerCase();
-        if (currentTrazTipo === 'MEDIUM') return t.includes('medium');
-        if (currentTrazTipo === 'MIDGET') return t.includes('midget');
-        return true;
-      });
-    }
     return filtered;
   }
 
