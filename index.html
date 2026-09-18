@@ -8892,11 +8892,12 @@ function renderTrazTabContent() {
       });
       
       let totalSaldo12 = 0;
-      pd12.tabla_rows.forEach(r => {
-        if (isMedium) totalSaldo12 += (r.medium_saldo || 0);
-        else if (isMidget) totalSaldo12 += (r.midget_saldo || 0);
-        else totalSaldo12 += (r.saldo || 0);
-      });
+      if (pd12.tabla_rows && pd12.tabla_rows.length > 0) {
+        const lastRow = pd12.tabla_rows[pd12.tabla_rows.length - 1];
+        if (isMedium) totalSaldo12 = lastRow.medium_saldo || 0;
+        else if (isMidget) totalSaldo12 = lastRow.midget_saldo || 0;
+        else totalSaldo12 = lastRow.saldo || 0;
+      }
       const tot12 = [
         'TOTAL SALDO DE CAJAS', '', '', '',
         totalSaldo12 > 0 ? Math.round(totalSaldo12).toString() : '0',
