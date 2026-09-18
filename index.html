@@ -3460,7 +3460,7 @@ html[data-theme="light"] .login-error {
     <div style="display:flex; justify-content:flex-end; margin-bottom:10px; margin-right:15px; margin-top:-20px;">
       <div style="display:flex; align-items:center; gap:10px; background:rgba(15,23,42,0.6); padding:6px 12px; border-radius:8px; border:1px solid var(--border-soft);">
         <span style="font-size:12px; font-weight:700; color:var(--ink-600);">TIPO (Filtro Calidad RC.CC.05):</span>
-        <select id="calidadTipoSelect" onchange="onTrazTipoChange(this.value)" style="padding:6px 12px; border-radius:6px; background:rgba(15,23,42,0.8); color:var(--ink-900); border:1px solid var(--accent); font-weight:700; font-size:12px; cursor:pointer;">
+        <select id="calidadTipoSelect" onchange="onCalidadTipoChange(this.value)" style="padding:6px 12px; border-radius:6px; background:rgba(15,23,42,0.8); color:var(--ink-900); border:1px solid var(--accent); font-weight:700; font-size:12px; cursor:pointer;">
           <option value="TODOS">📦 Todos</option>
           <option value="MEDIUM">🟢 Solo Medium</option>
           <option value="MIDGET">🟡 Solo Midget</option>
@@ -7984,6 +7984,14 @@ function renderFSSCModules() {
 var currentTrazTab = 1;
 var currentTrazLote = "RG 01-CV";
 var currentTrazTipo = "TODOS"; // 'TODOS' | 'MEDIUM' | 'MIDGET'
+var currentCalidadTipo = "TODOS"; // 'TODOS' | 'MEDIUM' | 'MIDGET'
+
+function onCalidadTipoChange(tipo) {
+  currentCalidadTipo = tipo;
+  const selCal = document.getElementById('calidadTipoSelect');
+  if (selCal) selCal.value = tipo;
+  if (typeof renderCalidadTabContent === 'function') renderCalidadTabContent();
+}
 var currentTrazViewMode = "dashboard"; // 'dashboard' o 'sheet'
 
 function initTrazabilidadUI() {
@@ -8042,10 +8050,7 @@ function onTrazTipoChange(tipo) {
   currentTrazTipo = tipo;
   const sel = document.getElementById('trazTipoSelect');
   if (sel) sel.value = tipo;
-  const selCal = document.getElementById('calidadTipoSelect');
-  if (selCal) selCal.value = tipo;
   if (typeof renderTrazTabContent === 'function') renderTrazTabContent();
-  if (typeof renderCalidadTabContent === 'function') renderCalidadTabContent();
 }
 
 function setTrazViewMode(mode) {
@@ -20096,14 +20101,14 @@ function getRCCCValForLot(lotName, code, metricName) {
   if (!matchedKey) return null;
 
   // --- FILTRO DINAMICO RC.CC.05 ---
-  if (code === 'RC.CC.05' && typeof currentTrazTipo !== 'undefined' && currentTrazTipo !== 'TODOS') {
+  if (code === 'RC.CC.05' && typeof currentCalidadTipo !== 'undefined' && currentCalidadTipo !== 'TODOS') {
     const mkUp = String(matchedKey).toUpperCase();
     if (mkUp === '% DANADAS' || mkUp === '% SEV. DANADAS' || mkUp === '% CHIPPED' || mkUp === '% PEDAZOS') {
       const allMuestras = (recordData.controles['muestras_detalle'] && recordData.controles['muestras_detalle'].valor) ? recordData.controles['muestras_detalle'].valor : [];
       const filtered = allMuestras.filter(s => {
         const t = String(s.tipo || '').toUpperCase();
-        if (currentTrazTipo === 'MEDIUM') return t.includes('MEDIUM');
-        if (currentTrazTipo === 'MIDGET') return t.includes('MIDGET');
+        if (currentCalidadTipo === 'MEDIUM') return t.includes('MEDIUM');
+        if (currentCalidadTipo === 'MIDGET') return t.includes('MIDGET');
         return true;
       });
       if (filtered.length === 0) return null;
@@ -23209,11 +23214,11 @@ function drawGeneralRCCCChart(code, retries = 0) {
         let samples = (lotCC05 && lotCC05.controles && lotCC05.controles.muestras_detalle && lotCC05.controles.muestras_detalle.valor) ? lotCC05.controles.muestras_detalle.valor : [];
         
         // --- FILTRO DINAMICO RC.CC.05 ---
-        if (typeof currentTrazTipo !== 'undefined' && currentTrazTipo !== 'TODOS') {
+        if (typeof currentCalidadTipo !== 'undefined' && currentCalidadTipo !== 'TODOS') {
           samples = samples.filter(s => {
             const t = String(s.tipo || '').toUpperCase();
-            if (currentTrazTipo === 'MEDIUM') return t.includes('MEDIUM');
-            if (currentTrazTipo === 'MIDGET') return t.includes('MIDGET');
+            if (currentCalidadTipo === 'MEDIUM') return t.includes('MEDIUM');
+            if (currentCalidadTipo === 'MIDGET') return t.includes('MIDGET');
             return true;
           });
         }
