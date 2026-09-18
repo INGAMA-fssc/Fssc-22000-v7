@@ -766,6 +766,14 @@ def parse_rc_pd_12(rows, tab_idx=0):
             
             if caja_ing == 0 and saldo > 0 and caja_sal == 0:
                 caja_ing = saldo
+            
+            medium_caja_ing = _pn(r, 3) or 0
+            medium_caja_sal = _pn(r, 4) or 0
+            medium_saldo = _pn(r, 5) or 0
+            
+            midget_caja_ing = _pn(r, 6) or 0
+            midget_caja_sal = _pn(r, 7) or 0
+            midget_saldo = _pn(r, 8) or 0
                 
             tabla_rows.append({
                 "fecha": col_b,
@@ -773,7 +781,13 @@ def parse_rc_pd_12(rows, tab_idx=0):
                 "caja_ing": caja_ing,
                 "caja_sal": caja_sal,
                 "saldo": saldo,
-                "lotes": "" 
+                "lotes": "",
+                "medium_caja_ing": medium_caja_ing,
+                "medium_caja_sal": medium_caja_sal,
+                "medium_saldo": medium_saldo,
+                "midget_caja_ing": midget_caja_ing,
+                "midget_caja_sal": midget_caja_sal,
+                "midget_saldo": midget_saldo
             })
             tot_ing += caja_ing
             tot_sal += caja_sal
@@ -1587,6 +1601,8 @@ def parse_rc_pd_11_tabla(rows, tab_idx=0):
         kilos_bot = _pn(r_bot, kilos_bot_col) if r_bot else 0
         kilos_sum = kilos_top + kilos_bot
 
+        medium_cajas = (_pn(r_top, 6) or 0) + (_pn(r_bot, 6) if r_bot else 0)
+        midget_cajas = (_pn(r_top, 9) or 0) + (_pn(r_bot, 9) if r_bot else 0)
 
         tabla_rows.append({
             "fecha": item["fecha"],
@@ -1595,7 +1611,11 @@ def parse_rc_pd_11_tabla(rows, tab_idx=0):
             "cajas": _fmt_num(cajas_sum),
             "kilos": _fmt_num(kilos_sum),
             "_cajas_raw": cajas_sum,
-            "_kilos_raw": kilos_sum
+            "_kilos_raw": kilos_sum,
+            "medium_cajas": medium_cajas,
+            "medium_kg": medium_cajas * 20 if medium_cajas else 0,
+            "midget_cajas": midget_cajas,
+            "midget_kg": midget_cajas * 20 if midget_cajas else 0
         })
         cajas_vals.append(cajas_sum)
         kilos_vals.append(kilos_sum)
