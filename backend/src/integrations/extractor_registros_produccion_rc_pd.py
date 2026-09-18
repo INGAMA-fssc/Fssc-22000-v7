@@ -1705,6 +1705,8 @@ def parse_rc_pd_10_tabla(rows, tab_idx=0, tab_name=""):
         kilos_fijo = 20
         total_kg = round(cajas * kilos_fijo, 4) if cajas else None
 
+        medium_cajas = _pn(row, 7) or 0
+        midget_cajas = _pn(row, 10) or 0
         tabla_rows.append({
             "fecha": fecha,
             "plla": plla or "—",
@@ -1713,6 +1715,11 @@ def parse_rc_pd_10_tabla(rows, tab_idx=0, tab_name=""):
             "total_kg": _fmt_num(total_kg),
             "_cajas_raw": cajas,
             "_totalkg_raw": total_kg
+        ,
+            "medium_cajas": medium_cajas,
+            "medium_kg": medium_cajas * 20 if medium_cajas else 0,
+            "midget_cajas": midget_cajas,
+            "midget_kg": midget_cajas * 20 if midget_cajas else 0
         })
         if cajas:
             cajas_vals.append(cajas)

@@ -8695,7 +8695,22 @@ function renderTrazTabContent() {
         else if (isMidget) { cVal = r.midget_cajas || 0; kVal = r.midget_kg || 0; }
         return [r.fecha || '-', r.plla || '-', cVal || '-', r.kg || '-', kVal || '-'];
       });
-        const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,(isMedium||isMidget) ? getFilteredTotal(filtered10, rx => (isMedium ? (rx.medium_kg||0) : (rx.midget_kg||0))) : pd10.tabla_total.total_kg] : null;
+        const tot10 = pd10.tabla_total ? (() => {
+          let tCajas = pd10.tabla_total.cajas;
+          let tKilos = pd10.tabla_total.total_kg;
+          if (isMedium) {
+            const sumC = filtered10.reduce((acc, r) => acc + (r.medium_cajas || 0), 0);
+            const sumK = filtered10.reduce((acc, r) => acc + (r.medium_kg || 0), 0);
+            if (sumC > 0) tCajas = sumC.toString();
+            if (sumK > 0) tKilos = sumK.toLocaleString('en-US');
+          } else if (isMidget) {
+            const sumC = filtered10.reduce((acc, r) => acc + (r.midget_cajas || 0), 0);
+            const sumK = filtered10.reduce((acc, r) => acc + (r.midget_kg || 0), 0);
+            if (sumC > 0) tCajas = sumC.toString();
+            if (sumK > 0) tKilos = sumK.toLocaleString('en-US');
+          }
+          return [pd10.tabla_total.fecha, '', tCajas, pd10.tabla_total.kilos, tKilos];
+        })() : null;
         
         let calcMermaKg = pd10.merma_kg;
         let calcMermaPct = pd10.merma_pct;
