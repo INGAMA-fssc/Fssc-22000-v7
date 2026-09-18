@@ -8919,6 +8919,8 @@ function renderTrazTabContent() {
       const filteredPd13Rows = pd13.tabla_rows.filter(r => {
         if (!r.tipo) return false;
         const t = r.tipo.toLowerCase();
+        if (isMedium) return t.includes('medium');
+        if (isMidget) return t.includes('midget');
         return t.includes('medium') || t.includes('midget');
       });
 
