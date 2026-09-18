@@ -8586,8 +8586,8 @@ function renderTrazTabContent() {
     let html07 = sectionHdr('RC.PD.07','Ingreso y Salida de MPSC a Sancochado','sec-green');
     if (pd07 && pd07.tabla_rows && pd07.tabla_rows.length) {
       const filtered07 = filterPllas(pd07.tabla_rows);
-      const rows07 = filtered07.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg)]);
-      const tot07 = pd07.tabla_total ? [pd07.tabla_total.fecha, pd07.tabla_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered07, pd07.tabla_total.kg) : pd07.tabla_total.kg] : null;
+      const rows07 = filtered07.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg, r._kg_raw)]);
+      const tot07 = pd07.tabla_total ? [pd07.tabla_total.fecha, pd07.tabla_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered07, rx => isMedium ? rx.medium_kg : rx.midget_kg) : pd07.tabla_total.kg] : null;
       
       let merma07Row = null;
       const vB07 = safeNum(pd06from07?.tabla_total?.total_kg_despacho);
@@ -8608,8 +8608,8 @@ function renderTrazTabContent() {
     if (pd08) {
       if (pd08.tabla_quebrado && pd08.tabla_quebrado.length) {
         const filtered08a = filterPllas(pd08.tabla_quebrado);
-        const rA = filtered08a.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_sancochada)]);
-        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08a, pd08.tabla_quebrado_total.kg_sancochada) : pd08.tabla_quebrado_total.kg_sancochada] : null;
+        const rA = filtered08a.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_sancochada, r._kg_raw)]);
+        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08a, rx => (rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : pd08.tabla_quebrado_total.kg_sancochada] : null;
         const mA = null;
         html08a += buildTableHtml(['FECHA', 'Nº PLLA', 'KILOS'], rA, tA, mA, '', ['center', 'center', 'right']);
       } else {
@@ -8617,8 +8617,8 @@ function renderTrazTabContent() {
       }
       if (pd08.tabla_clasificada && pd08.tabla_clasificada.length) {
         const filtered08b = filterPllas(pd08.tabla_clasificada);
-        const rB = filtered08b.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_clasificada)]);
-        const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08b, pd08.tabla_clasificada_total.kg_clasificada) : pd08.tabla_clasificada_total.kg_clasificada] : null;
+        const rB = filtered08b.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_clasificada, r._kg_raw)]);
+        const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08b, rx => isMedium ? rx.medium_kg : rx.midget_kg) : pd08.tabla_clasificada_total.kg_clasificada] : null;
         
         let mB = null;
         if (pd08.tabla_quebrado_total && pd08.tabla_quebrado_total.kg_sancochada && tB) {
@@ -8657,8 +8657,8 @@ function renderTrazTabContent() {
     let html09 = sectionHdr('RC.PD.09','Control de Almendra Pelada Deshidratada (Ingreso esta cantidad de Kilos por que no ingresa las podridas, y chia)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
       const filtered09 = filterPllas(pd09.tabla_rows);
-      const rows09 = filtered09.map(r => [r.fecha || '-', r.plla || '-', r.kg_salida || r.kilos || '-']);
-      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—'] : null;
+      const rows09 = filtered09.map(r => [r.fecha || '-', r.plla || '-', getTipoKg(r, r.kg_salida || r.kilos || '-', r._kg_raw || 0)]);
+      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', (isMedium||isMidget) ? getFilteredTotal(filtered09, rx => (rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : (pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—')] : null;
       const hdrs09 = ['FECHA', 'N° PLLA', 'KG SALIDA'];
       
       let merma09 = null;
@@ -8688,8 +8688,8 @@ function renderTrazTabContent() {
       let t10 = '';
       if (pd10.tabla_rows && pd10.tabla_rows.length) {
         const filtered10 = filterPllas(pd10.tabla_rows);
-      const rows10 = filtered10.map(r => [r.fecha || '-', r.plla || '-', r.cajas || '-', r.kg || '-']);
-        const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,pd10.tabla_total.total_kg] : null;
+      const rows10 = filtered10.map(r => [r.fecha || '-', r.plla || '-', r.cajas || '-', getTipoKg(r, r.kg || '-', r.total_kg || r._kg_raw || 0)]);
+        const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,(isMedium||isMidget) ? getFilteredTotal(filtered10, rx => (rx.total_kg || rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : pd10.tabla_total.total_kg] : null;
         
         let calcMermaKg = pd10.merma_kg;
         let calcMermaPct = pd10.merma_pct;
@@ -8781,8 +8781,12 @@ function renderTrazTabContent() {
       // Renderizar filas individualmente 1 a 1 tal como vienen del extractor
       const filtered11 = filterPllas(pd11.tabla_rows);
       const rows11 = filtered11.map(r => {
-        const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? Math.round(r._cajas_raw).toString() : '—';
-        const kilosStr = (r._kilos_raw !== undefined && r._kilos_raw !== null && r._kilos_raw !== 0) ? Number(r._kilos_raw).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kg' : '—';
+        let ratio = 1;
+        if (isMedium || isMidget) {
+          ratio = isMedium ? (pllaRatios[r.plla]?.medium || 0) : (pllaRatios[r.plla]?.midget || 0);
+        }
+        const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? (Math.round((r._cajas_raw || 0) * ratio) > 0 ? Math.round((r._cajas_raw || 0) * ratio).toString() : '—') : '—';
+        const kilosStr = (r._kilos_raw !== undefined && r._kilos_raw !== null && r._kilos_raw !== 0) ? getTipoKg(r, Number(r._kilos_raw).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kg', r._kilos_raw) + ' kg' : '—';
         const fechaFmt = formatTrazFecha(r.fecha);
         return [fechaFmt, r.plla || '—', (r.lote && r.lote !== '—') ? r.lote : '—', cajasStr, kilosStr];
       });
@@ -8834,10 +8838,18 @@ function renderTrazTabContent() {
     if (pd12 && pd12.tabla_rows && pd12.tabla_rows.length) {
       const filtered12 = filterPllas(pd12.tabla_rows);
       const rows12 = filtered12.map(r => {
-        const cajasIng = r.caja_ing ? Math.round(r.caja_ing).toString() : '0';
-        const cajasSal = r.caja_sal ? Math.round(r.caja_sal).toString() : '0';
-        const saldo = r.saldo ? Math.round(r.saldo).toString() : '0';
-        return [r.fecha || '—', r.plla || '—', cajasIng, cajasSal, saldo, r.lotes || ''];
+        let ratio = 1;
+        if (isMedium || isMidget) {
+          ratio = isMedium ? (pllaRatios[r.plla]?.medium || 0) : (pllaRatios[r.plla]?.midget || 0);
+        }
+        const cajasIng = (r.caja_ing || 0) * ratio;
+        const cajasSal = (r.caja_sal || 0) * ratio;
+        const saldo = (r.saldo || 0) * ratio;
+        return [r.fecha || '—', r.plla || '—', 
+          cajasIng > 0 ? Math.round(cajasIng).toString() : '0', 
+          cajasSal > 0 ? Math.round(cajasSal).toString() : '0', 
+          saldo > 0 ? Math.round(saldo).toString() : '0', 
+          r.lotes || ''];
       });
       
       const tot12 = [
