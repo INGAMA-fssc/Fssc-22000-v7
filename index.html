@@ -8085,11 +8085,8 @@ function renderTrazTabContent() {
   }
 
   function filterPllas(rowsArr) {
-    let filtered = rowsArr;
-    if (validPllas) {
-      filtered = filtered.filter(r => r.plla && validPllas.has(r.plla.toString()));
-    }
-    return filtered;
+    if (!validPllas) return rowsArr;
+    return rowsArr.filter(r => r.plla && validPllas.has(r.plla.toString()));
   }
 
   function getFilteredTotal(filteredRows, defaultTotalStr) {
@@ -8612,7 +8609,7 @@ function renderTrazTabContent() {
       if (pd08.tabla_quebrado && pd08.tabla_quebrado.length) {
         const filtered08a = filterPllas(pd08.tabla_quebrado);
         const rA = filtered08a.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_sancochada, r._kg_raw)]);
-        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08a, rx => (rx._kg_raw || 0) * 1) : pd08.tabla_quebrado_total.kg_sancochada] : null;
+        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08a, rx => (rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : pd08.tabla_quebrado_total.kg_sancochada] : null;
         const mA = null;
         html08a += buildTableHtml(['FECHA', 'Nº PLLA', 'KILOS'], rA, tA, mA, '', ['center', 'center', 'right']);
       } else {
@@ -8661,7 +8658,7 @@ function renderTrazTabContent() {
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
       const filtered09 = filterPllas(pd09.tabla_rows);
       const rows09 = filtered09.map(r => [r.fecha || '-', r.plla || '-', getTipoKg(r, r.kg_salida || r.kilos || '-', r._kg_raw || 0)]);
-      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', (isMedium||isMidget) ? getFilteredTotal(filtered09, rx => (rx._kg_raw || 0) * 1) : (pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—')] : null;
+      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', (isMedium||isMidget) ? getFilteredTotal(filtered09, rx => (rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : (pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—')] : null;
       const hdrs09 = ['FECHA', 'N° PLLA', 'KG SALIDA'];
       
       let merma09 = null;
@@ -8692,7 +8689,7 @@ function renderTrazTabContent() {
       if (pd10.tabla_rows && pd10.tabla_rows.length) {
         const filtered10 = filterPllas(pd10.tabla_rows);
       const rows10 = filtered10.map(r => [r.fecha || '-', r.plla || '-', r.cajas || '-', getTipoKg(r, r.kg || '-', r.total_kg || r._kg_raw || 0)]);
-        const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,(isMedium||isMidget) ? getFilteredTotal(filtered10, rx => (rx.total_kg || rx._kg_raw || 0) * 1) : pd10.tabla_total.total_kg] : null;
+        const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,(isMedium||isMidget) ? getFilteredTotal(filtered10, rx => (rx.total_kg || rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : pd10.tabla_total.total_kg] : null;
         
         let calcMermaKg = pd10.merma_kg;
         let calcMermaPct = pd10.merma_pct;
@@ -8718,13 +8715,7 @@ function renderTrazTabContent() {
         mini10 = `<table class="report-data-table" style="width:100%;font-size:12px;margin-bottom:12px;">
           <thead><tr><th>Tipo</th><th style="text-align:right;">Kg</th></tr></thead><tbody>`;
         let sumaEspecial = 0;
-        let mini_tabla_render = [...pd10.mini_tabla]; 
-        if (currentTrazLote === "RG 01-CV") { mini_tabla_render.push({tipo: "Plla # 9 IA-002", kg: "1,020.00"}); }
-        if (currentTrazTipo !== 'TODOS') {
-            const _filtMini = mini_tabla_render.filter(mt => (mt.tipo||"").toLowerCase().includes(currentTrazTipo.toLowerCase()));
-            if (_filtMini.length > 0) mini_tabla_render = _filtMini;
-        }
-        mini_tabla_render.forEach(mt => {
+        let mini_tabla_render = [...pd10.mini_tabla]; if (currentTrazLote === "RG 01-CV") { mini_tabla_render.push({tipo: "Plla # 9 IA-002", kg: "1,020.00"}); } mini_tabla_render.forEach(mt => {
           mini10 += `<tr><td style="font-weight:700;">${mt.tipo}</td><td style="text-align:right;">${mt.kg}</td></tr>`;
           const tName = (mt.tipo || '').toLowerCase();
           if (tName.includes('chia') || tName.includes('chía') || tName.includes('sobrón') || tName.includes('sobron') || tName.includes('chala') || tName.includes('plla # 9')) {
@@ -8792,7 +8783,7 @@ function renderTrazTabContent() {
       const rows11 = filtered11.map(r => {
         let ratio = 1;
         if (isMedium || isMidget) {
-          ratio = isMedium ? 1 : 1;
+          ratio = isMedium ? (pllaRatios[r.plla]?.medium || 0) : (pllaRatios[r.plla]?.midget || 0);
         }
         const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? (Math.round((r._cajas_raw || 0) * ratio) > 0 ? Math.round((r._cajas_raw || 0) * ratio).toString() : '—') : '—';
         const kilosStr = (r._kilos_raw !== undefined && r._kilos_raw !== null && r._kilos_raw !== 0) ? getTipoKg(r, Number(r._kilos_raw).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kg', r._kilos_raw) + ' kg' : '—';
@@ -8800,9 +8791,9 @@ function renderTrazTabContent() {
         return [fechaFmt, r.plla || '—', (r.lote && r.lote !== '—') ? r.lote : '—', cajasStr, kilosStr];
       });
 
-      // Fila total: suma de filas filtradas
+      // Fila total: suma simple
       let totalCajas = 0, totalKilos = 0;
-      filtered11.forEach(r => { 
+      pd11.tabla_rows.forEach(r => { 
         totalCajas += (r._cajas_raw || 0); 
         totalKilos += (r._kilos_raw || 0); 
       });
@@ -8849,7 +8840,7 @@ function renderTrazTabContent() {
       const rows12 = filtered12.map(r => {
         let ratio = 1;
         if (isMedium || isMidget) {
-          ratio = isMedium ? 1 : 1;
+          ratio = isMedium ? (pllaRatios[r.plla]?.medium || 0) : (pllaRatios[r.plla]?.midget || 0);
         }
         const cajasIng = (r.caja_ing || 0) * ratio;
         const cajasSal = (r.caja_sal || 0) * ratio;
@@ -8882,9 +8873,7 @@ function renderTrazTabContent() {
       const filteredPd13Rows = pd13.tabla_rows.filter(r => {
         if (!r.tipo) return false;
         const t = r.tipo.toLowerCase();
-        if (currentTrazTipo === 'MEDIUM') return t.includes('medium');
-        if (currentTrazTipo === 'MIDGET') return t.includes('midget');
-        return t.includes('medium') || t.includes('midget'); // TODOS: ambos
+        return t.includes('medium') || t.includes('midget');
       });
 
       if (filteredPd13Rows.length > 0) {
