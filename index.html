@@ -8687,7 +8687,7 @@ function renderTrazTabContent() {
     if (pd10) {
       let t10 = '';
       if (pd10.tabla_rows && pd10.tabla_rows.length) {
-        const filtered10 = filterPllas(pd10.tabla_rows);
+        const filtered10 = pd10.tabla_rows;
       const rows10 = filtered10.map(r => {
         let cVal = r._cajas_raw || r.cajas || 0;
         let kVal = r._totalkg_raw || r._total_kg_raw || 0;
@@ -8800,23 +8800,36 @@ function renderTrazTabContent() {
     let html11 = sectionHdr('RC.PD.11','Control de Sellado','sec-green');
     if (pd11 && pd11.tabla_rows && pd11.tabla_rows.length) {
       // Renderizar filas individualmente 1 a 1 tal como vienen del extractor
-      const filtered11 = filterPllas(pd11.tabla_rows);
+      const filtered11 = pd11.tabla_rows;
       const rows11 = filtered11.map(r => {
-        let ratio = 1;
-        if (isMedium || isMidget) {
-          ratio = isMedium ? (pllaRatios[r.plla]?.medium || 0) : (pllaRatios[r.plla]?.midget || 0);
+        let cajasVal = r._cajas_raw || 0;
+        let kilosVal = r._kilos_raw || 0;
+        if (isMedium) {
+          cajasVal = r.medium_cajas || 0;
+          kilosVal = r.medium_kg || 0;
+        } else if (isMidget) {
+          cajasVal = r.midget_cajas || 0;
+          kilosVal = r.midget_kg || 0;
         }
-        const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? (Math.round((r._cajas_raw || 0) * ratio) > 0 ? Math.round((r._cajas_raw || 0) * ratio).toString() : '—') : '—';
-        const kilosStr = (r._kilos_raw !== undefined && r._kilos_raw !== null && r._kilos_raw !== 0) ? getTipoKg(r, Number(r._kilos_raw).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kg', r._kilos_raw) + ' kg' : '—';
+        const cajasStr = cajasVal > 0 ? cajasVal.toString() : '-';
+        const kilosStr = kilosVal > 0 ? kilosVal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kg' : '-';
         const fechaFmt = formatTrazFecha(r.fecha);
-        return [fechaFmt, r.plla || '—', (r.lote && r.lote !== '—') ? r.lote : '—', cajasStr, kilosStr];
+        return [fechaFmt, r.plla || '-', (r.lote && r.lote !== '-') ? r.lote : '-', cajasStr, kilosStr];
       });
 
       // Fila total: suma simple
       let totalCajas = 0, totalKilos = 0;
       pd11.tabla_rows.forEach(r => { 
-        totalCajas += (r._cajas_raw || 0); 
-        totalKilos += (r._kilos_raw || 0); 
+        if (isMedium) {
+          totalCajas += (r.medium_cajas || 0); 
+          totalKilos += (r.medium_kg || 0); 
+        } else if (isMidget) {
+          totalCajas += (r.midget_cajas || 0); 
+          totalKilos += (r.midget_kg || 0); 
+        } else {
+          totalCajas += (r._cajas_raw || 0); 
+          totalKilos += (r._kilos_raw || 0); 
+        }
       });
       const tot11 = [
         'TOTAL', '', '',
@@ -8857,7 +8870,7 @@ function renderTrazTabContent() {
     const pd12 = getTabData('RC.PD.12', currentTrazLote);
     let html12 = sectionHdr('RC.PD.12', 'Almacen de Producto Terminado', 'sec-blue');
     if (pd12 && pd12.tabla_rows && pd12.tabla_rows.length) {
-      const filtered12 = filterPllas(pd12.tabla_rows);
+      const filtered12 = pd12.tabla_rows;
       const rows12 = filtered12.map(r => {
         let cajasIng = r.caja_ing || 0;
         let cajasSal = r.caja_sal || 0;
@@ -8878,9 +8891,15 @@ function renderTrazTabContent() {
           r.lotes || ''];
       });
       
+      let totalSaldo12 = 0;
+      pd12.tabla_rows.forEach(r => {
+        if (isMedium) totalSaldo12 += (r.medium_saldo || 0);
+        else if (isMidget) totalSaldo12 += (r.midget_saldo || 0);
+        else totalSaldo12 += (r.saldo || 0);
+      });
       const tot12 = [
         'TOTAL SALDO DE CAJAS', '', '', '',
-        pd12.tabla_total && pd12.tabla_total.saldo ? Math.round(pd12.tabla_total.saldo).toString() : '0',
+        totalSaldo12 > 0 ? Math.round(totalSaldo12).toString() : '0',
         ''
       ];
       
