@@ -644,6 +644,7 @@ def parse_rc_cc_05(rows):
     muestras_detalle = []
     
     labels = []
+    by_tipo = {}
     for row in data_rows:
         # pad row to len 25
         c = [cell if cell is not None else '' for cell in row]
@@ -690,7 +691,22 @@ def parse_rc_cc_05(rows):
             
         estado = "RECH" if c[23].strip().upper() == 'X' else "APROB"
         observaciones = c[24].strip()
-        labels.append(f"{fecha} {hora}".strip() or f"M{len(labels)+1}")
+        
+        lbl = f"{fecha} {hora}".strip() or f"M{len(labels)+1}"
+        labels.append(lbl)
+        
+        t_key = tipo.strip().upper()
+        if t_key:
+            if t_key not in by_tipo:
+                by_tipo[t_key] = {'danadas':[], 'severas':[], 'chipped':[], 'pedazos':[], 'chias':[], 'podrida':[], 'cascarilla':[], 'labels':[]}
+            if pct_dan is not None: by_tipo[t_key]['danadas'].append(pct_dan)
+            if pct_sev is not None: by_tipo[t_key]['severas'].append(pct_sev)
+            if pct_chipped is not None: by_tipo[t_key]['chipped'].append(pct_chipped)
+            if pct_pedazos is not None: by_tipo[t_key]['pedazos'].append(pct_pedazos)
+            if pct_chias is not None: by_tipo[t_key]['chias'].append(pct_chias)
+            if pct_podrida is not None: by_tipo[t_key]['podrida'].append(pct_podrida)
+            if pct_cascarilla is not None: by_tipo[t_key]['cascarilla'].append(pct_cascarilla)
+            by_tipo[t_key]['labels'].append(lbl)
         
         muestras_detalle.append({
             'num': num,
@@ -713,7 +729,7 @@ def parse_rc_cc_05(rows):
             'observaciones': observaciones
         })
         
-    return {
+    res = {
         '__fecha__': fecha if 'fecha' in locals() else '',
         '% Danadas': make_series_payload(danadas, labels[:len(danadas)], 'mean'),
         '% Sev. Danadas': make_series_payload(severas, labels[:len(severas)], 'mean'),
@@ -727,6 +743,17 @@ def parse_rc_cc_05(rows):
         'Mat. Extranos': 'AUSENTE' if ausente else 'OBSERVAR',
         'muestras_detalle': muestras_detalle
     }
+    
+    for t_key, metrics in by_tipo.items():
+        res[f'% Danadas_{t_key}'] = make_series_payload(metrics['danadas'], metrics['labels'][:len(metrics['danadas'])], 'mean')
+        res[f'% Sev. Danadas_{t_key}'] = make_series_payload(metrics['severas'], metrics['labels'][:len(metrics['severas'])], 'mean')
+        res[f'% Chipped_{t_key}'] = make_series_payload(metrics['chipped'], metrics['labels'][:len(metrics['chipped'])], 'mean')
+        res[f'% Pedazos_{t_key}'] = make_series_payload(metrics['pedazos'], metrics['labels'][:len(metrics['pedazos'])], 'mean')
+        res[f'% Chias PT_{t_key}'] = make_series_payload(metrics['chias'], metrics['labels'][:len(metrics['chias'])], 'mean')
+        res[f'% Podrida PT_{t_key}'] = make_series_payload(metrics['podrida'], metrics['labels'][:len(metrics['podrida'])], 'mean')
+        res[f'% Cascarilla PT_{t_key}'] = make_series_payload(metrics['cascarilla'], metrics['labels'][:len(metrics['cascarilla'])], 'mean')
+        
+    return res
 
 
 def parse_rc_cc_11(rows):

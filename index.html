@@ -20046,7 +20046,16 @@ function getRCCCValForLot(lotName, code, metricName) {
   // --- FILTRO DINAMICO RC.CC.05 ---
   if (code === 'RC.CC.05' && typeof currentTrazTipo !== 'undefined' && currentTrazTipo !== 'TODOS') {
     const mkUp = String(matchedKey).toUpperCase();
-    if (mkUp === '% DANADAS' || mkUp === '% SEV. DANADAS' || mkUp === '% CHIPPED' || mkUp === '% PEDAZOS') {
+    
+    // Check if pre-calculated key exists in JSON (e.g. "% Danadas_MEDIUM")
+    const precalcKey = `${matchedKey}_${currentTrazTipo}`;
+    const allKeys = Object.keys(recordData.controles);
+    const exactPrecalc = allKeys.find(k => String(k).toUpperCase() === precalcKey.toUpperCase());
+    if (exactPrecalc && recordData.controles[exactPrecalc] && recordData.controles[exactPrecalc].valor != null) {
+      return recordData.controles[exactPrecalc].valor;
+    }
+    
+    if (mkUp === '% DANADAS' || mkUp === '% SEV. DANADAS' || mkUp === '% CHIPPED' || mkUp === '% PEDAZOS' || mkUp === '% CHIAS PT' || mkUp === '% PODRIDA PT' || mkUp === '% CASCARILLA PT') {
       const allMuestras = (recordData.controles['muestras_detalle'] && recordData.controles['muestras_detalle'].valor) ? recordData.controles['muestras_detalle'].valor : [];
       const filtered = allMuestras.filter(s => {
         const t = String(s.tipo || '').toUpperCase();
@@ -20062,6 +20071,9 @@ function getRCCCValForLot(lotName, code, metricName) {
         else if (mkUp === '% SEV. DANADAS') val = s.pct_sev;
         else if (mkUp === '% CHIPPED') val = s.pct_chipped;
         else if (mkUp === '% PEDAZOS') val = s.pct_pedazos;
+        else if (mkUp === '% CHIAS PT') val = s.pct_chias;
+        else if (mkUp === '% PODRIDA PT') val = s.pct_podrida;
+        else if (mkUp === '% CASCARILLA PT') val = s.pct_cascarilla;
         if (val !== null && val !== undefined) { sum += val; count++; }
       });
       return count > 0 ? (sum / count) : null;
