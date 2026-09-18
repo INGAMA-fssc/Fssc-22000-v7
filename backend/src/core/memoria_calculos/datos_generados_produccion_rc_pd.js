@@ -108577,10 +108577,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.440",
             "_cajas_raw": 122.0,
             "_kilos_raw": 2440.0,
-            "medium_cajas": 31.0,
-            "medium_kg": 620.0,
-            "midget_cajas": 86.0,
-            "midget_kg": 1720.0
+            "medium_cajas": 30.0,
+            "medium_kg": 600.0,
+            "midget_cajas": 84.0,
+            "midget_kg": 1680.0
           },
           {
             "fecha": "21-1",
@@ -108590,10 +108590,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.200",
             "_cajas_raw": 160.0,
             "_kilos_raw": 3200.0,
-            "medium_cajas": 18.0,
-            "medium_kg": 360.0,
-            "midget_cajas": 131.0,
-            "midget_kg": 2620.0
+            "medium_cajas": 15.0,
+            "medium_kg": 300.0,
+            "midget_cajas": 128.0,
+            "midget_kg": 2560.0
           },
           {
             "fecha": "22-1",
@@ -108603,10 +108603,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.040",
             "_cajas_raw": 102.0,
             "_kilos_raw": 2040.0,
-            "medium_cajas": 64.0,
-            "medium_kg": 1280.0,
-            "midget_cajas": 34.0,
-            "midget_kg": 680.0
+            "medium_cajas": 61.0,
+            "medium_kg": 1220.0,
+            "midget_cajas": 32.0,
+            "midget_kg": 640.0
           },
           {
             "fecha": "23-1",
@@ -108616,10 +108616,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.940",
             "_cajas_raw": 97.0,
             "_kilos_raw": 1940.0,
-            "medium_cajas": 21.0,
-            "medium_kg": 420.0,
-            "midget_cajas": 72.0,
-            "midget_kg": 1440.0
+            "medium_cajas": 20.0,
+            "medium_kg": 400.0,
+            "midget_cajas": 70.0,
+            "midget_kg": 1400.0
           },
           {
             "fecha": "26-1",
@@ -108629,10 +108629,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.660",
             "_cajas_raw": 133.0,
             "_kilos_raw": 2660.0,
-            "medium_cajas": 24.0,
-            "medium_kg": 480.0,
-            "midget_cajas": 95.0,
-            "midget_kg": 1900.0
+            "medium_cajas": 20.0,
+            "medium_kg": 400.0,
+            "midget_cajas": 92.0,
+            "midget_kg": 1840.0
           },
           {
             "fecha": "28-1",
@@ -108642,10 +108642,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.320",
             "_cajas_raw": 116.0,
             "_kilos_raw": 2320.0,
-            "medium_cajas": 52.0,
-            "medium_kg": 1040.0,
-            "midget_cajas": 49.0,
-            "midget_kg": 980.0
+            "medium_cajas": 48.0,
+            "medium_kg": 960.0,
+            "midget_cajas": 46.0,
+            "midget_kg": 920.0
           },
           {
             "fecha": "29-1",
@@ -108655,10 +108655,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.880",
             "_cajas_raw": 94.0,
             "_kilos_raw": 1880.0,
-            "medium_cajas": 7.0,
-            "medium_kg": 140.0,
-            "midget_cajas": 78.0,
-            "midget_kg": 1560.0
+            "medium_cajas": 4.0,
+            "medium_kg": 80.0,
+            "midget_cajas": 75.0,
+            "midget_kg": 1500.0
           }
         ],
         "tabla_headers": [],
@@ -108681,9 +108681,302 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total_general": "—"
       },
       "RG 02-CV": {
-        "rows": 0,
-        "metrics": {},
-        "latestDate": ""
+        "rows": 24,
+        "metrics": {
+          "Total Cajas Selladas": {
+            "valor": 9.0,
+            "hist": [
+              135.0,
+              134.0,
+              128.0,
+              134.0,
+              80.0,
+              160.0,
+              51.0,
+              14.0,
+              2.0,
+              2.0,
+              10.0,
+              22.0,
+              9.0
+            ],
+            "labels": [
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2",
+              "29-1",
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2"
+            ],
+            "min": 2.0,
+            "max": 160.0,
+            "avg": 67.77
+          },
+          "Cajas MEDIUM": {
+            "valor": 3.0,
+            "hist": [
+              43.0,
+              30.0,
+              11.0,
+              80.0,
+              40.0,
+              80.0,
+              16.0,
+              3.0,
+              4.0,
+              4.0,
+              2.0,
+              10.0,
+              3.0
+            ],
+            "labels": [
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2",
+              "29-1",
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2"
+            ],
+            "min": 2.0,
+            "max": 80.0,
+            "avg": 25.08
+          },
+          "Cajas MIDGET": {
+            "valor": 3.0,
+            "hist": [
+              88.0,
+              102.0,
+              115.0,
+              50.0,
+              30.0,
+              80.0,
+              35.0,
+              6.0,
+              2.0,
+              5.0,
+              4.0,
+              4.0,
+              3.0
+            ],
+            "labels": [
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2",
+              "29-1",
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2"
+            ],
+            "min": 2.0,
+            "max": 115.0,
+            "avg": 40.31
+          },
+          "Cajas TINY": {
+            "valor": 3.0,
+            "hist": [
+              4.0,
+              2.0,
+              2.0,
+              4.0,
+              10.0,
+              0,
+              0,
+              5.0,
+              4.0,
+              5.0,
+              4.0,
+              8.0,
+              3.0
+            ],
+            "labels": [
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2",
+              "29-1",
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2"
+            ],
+            "min": 0,
+            "max": 10.0,
+            "avg": 3.92
+          },
+          "Kg Sellados": {
+            "valor": 180.0,
+            "hist": [
+              2700.0,
+              2680.0,
+              2560.0,
+              2680.0,
+              1600.0,
+              3200.0,
+              1020.0,
+              280.0,
+              240.0,
+              320.0,
+              200.0,
+              440.0,
+              180.0
+            ],
+            "labels": [
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2",
+              "29-1",
+              "31-1",
+              "2-2",
+              "10-2",
+              "11-2",
+              "12-2",
+              "13-2"
+            ],
+            "min": 180.0,
+            "max": 3200.0,
+            "avg": 1392.31
+          }
+        },
+        "latestDate": "",
+        "runs_detail": [],
+        "tabla_rows": [
+          {
+            "fecha": "31-1",
+            "plla": "09",
+            "lote": "00203126",
+            "cajas": "149",
+            "kilos": "2.980",
+            "_cajas_raw": 149.0,
+            "_kilos_raw": 2980.0,
+            "medium_cajas": 43.0,
+            "medium_kg": 860.0,
+            "midget_cajas": 88.0,
+            "midget_kg": 1760.0
+          },
+          {
+            "fecha": "2-2",
+            "plla": "10",
+            "lote": "00203326",
+            "cajas": "146",
+            "kilos": "2.920",
+            "_cajas_raw": 146.0,
+            "_kilos_raw": 2920.0,
+            "medium_cajas": 30.0,
+            "medium_kg": 600.0,
+            "midget_cajas": 102.0,
+            "midget_kg": 2040.0
+          },
+          {
+            "fecha": "10-2",
+            "plla": "11",
+            "lote": "00204026",
+            "cajas": "144",
+            "kilos": "2.880",
+            "_cajas_raw": 144.0,
+            "_kilos_raw": 2880.0,
+            "medium_cajas": 11.0,
+            "medium_kg": 220.0,
+            "midget_cajas": 115.0,
+            "midget_kg": 2300.0
+          },
+          {
+            "fecha": "11-2",
+            "plla": "12",
+            "lote": "00204226",
+            "cajas": "144",
+            "kilos": "2.880",
+            "_cajas_raw": 144.0,
+            "_kilos_raw": 2880.0,
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
+            "midget_cajas": 50.0,
+            "midget_kg": 1000.0
+          },
+          {
+            "fecha": "12-2",
+            "plla": "13",
+            "lote": "00204326",
+            "cajas": "102",
+            "kilos": "2.040",
+            "_cajas_raw": 102.0,
+            "_kilos_raw": 2040.0,
+            "medium_cajas": 40.0,
+            "medium_kg": 800.0,
+            "midget_cajas": 30.0,
+            "midget_kg": 600.0
+          },
+          {
+            "fecha": "13-2",
+            "plla": "14",
+            "lote": "00204426",
+            "cajas": "169",
+            "kilos": "3.380",
+            "_cajas_raw": 169.0,
+            "_kilos_raw": 3380.0,
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
+            "midget_cajas": 80.0,
+            "midget_kg": 1600.0
+          },
+          {
+            "fecha": "29-1",
+            "plla": "08",
+            "lote": "",
+            "cajas": "51",
+            "kilos": "1.020",
+            "_cajas_raw": 51.0,
+            "_kilos_raw": 1020.0,
+            "medium_cajas": 16.0,
+            "medium_kg": 320.0,
+            "midget_cajas": 35.0,
+            "midget_kg": 700.0
+          }
+        ],
+        "tabla_headers": [],
+        "tabla_total": {
+          "fecha": "TOTAL",
+          "plla": "",
+          "lote": "",
+          "cajas": "905",
+          "kilos": "18.100",
+          "_cajas_raw": 905.0,
+          "_kilos_raw": 18100.0
+        },
+        "tabla_quebrado": [],
+        "tabla_quebrado_total": {},
+        "tabla_clasificada": [],
+        "tabla_clasificada_total": {},
+        "mini_tabla": [],
+        "merma_kg": "—",
+        "merma_pct": "—",
+        "tabla_total_general": "—"
       },
       "BSI 01-26": {
         "rows": 25,
@@ -108890,10 +109183,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.700",
             "_cajas_raw": 135.0,
             "_kilos_raw": 2700.0,
-            "medium_cajas": 12.0,
-            "medium_kg": 240.0,
-            "midget_cajas": 118.0,
-            "midget_kg": 2360.0
+            "medium_cajas": 9.0,
+            "medium_kg": 180.0,
+            "midget_cajas": 110.0,
+            "midget_kg": 2200.0
           },
           {
             "fecha": "20-2",
@@ -108903,10 +109196,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.300",
             "_cajas_raw": 115.0,
             "_kilos_raw": 2300.0,
-            "medium_cajas": 12.0,
-            "medium_kg": 240.0,
-            "midget_cajas": 98.0,
-            "midget_kg": 1960.0
+            "medium_cajas": 10.0,
+            "medium_kg": 200.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "21-2",
@@ -108916,10 +109209,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.160",
             "_cajas_raw": 108.0,
             "_kilos_raw": 2160.0,
-            "medium_cajas": 27.0,
-            "medium_kg": 540.0,
-            "midget_cajas": 75.0,
-            "midget_kg": 1500.0
+            "medium_cajas": 24.0,
+            "medium_kg": 480.0,
+            "midget_cajas": 65.0,
+            "midget_kg": 1300.0
           },
           {
             "fecha": "23-2",
@@ -108929,10 +109222,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.680",
             "_cajas_raw": 184.0,
             "_kilos_raw": 3680.0,
-            "medium_cajas": 83.0,
-            "medium_kg": 1660.0,
-            "midget_cajas": 99.0,
-            "midget_kg": 1980.0
+            "medium_cajas": 81.0,
+            "medium_kg": 1620.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "25-2",
@@ -108942,10 +109235,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.940",
             "_cajas_raw": 97.0,
             "_kilos_raw": 1940.0,
-            "medium_cajas": 66.0,
-            "medium_kg": 1320.0,
-            "midget_cajas": 28.0,
-            "midget_kg": 560.0
+            "medium_cajas": 64.0,
+            "medium_kg": 1280.0,
+            "midget_cajas": 20.0,
+            "midget_kg": 400.0
           },
           {
             "fecha": "26-2",
@@ -108955,10 +109248,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.480",
             "_cajas_raw": 124.0,
             "_kilos_raw": 2480.0,
-            "medium_cajas": 87.0,
-            "medium_kg": 1740.0,
-            "midget_cajas": 33.0,
-            "midget_kg": 660.0
+            "medium_cajas": 84.0,
+            "medium_kg": 1680.0,
+            "midget_cajas": 25.0,
+            "midget_kg": 500.0
           },
           {
             "fecha": "27-2",
@@ -108968,10 +109261,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.100",
             "_cajas_raw": 155.0,
             "_kilos_raw": 3100.0,
-            "medium_cajas": 34.0,
-            "medium_kg": 680.0,
-            "midget_cajas": 110.0,
-            "midget_kg": 2200.0
+            "medium_cajas": 28.0,
+            "medium_kg": 560.0,
+            "midget_cajas": 100.0,
+            "midget_kg": 2000.0
           }
         ],
         "tabla_headers": [],
@@ -109198,10 +109491,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.360",
             "_cajas_raw": 118.0,
             "_kilos_raw": 2360.0,
-            "medium_cajas": 7.0,
-            "medium_kg": 140.0,
-            "midget_cajas": 99.0,
-            "midget_kg": 1980.0
+            "medium_cajas": 0,
+            "medium_kg": 0,
+            "midget_cajas": 98.0,
+            "midget_kg": 1960.0
           },
           {
             "fecha": "4-3",
@@ -109211,10 +109504,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.080",
             "_cajas_raw": 154.0,
             "_kilos_raw": 3080.0,
-            "medium_cajas": 74.0,
-            "medium_kg": 1480.0,
-            "midget_cajas": 73.0,
-            "midget_kg": 1460.0
+            "medium_cajas": 71.0,
+            "medium_kg": 1420.0,
+            "midget_cajas": 72.0,
+            "midget_kg": 1440.0
           },
           {
             "fecha": "5-3",
@@ -109224,10 +109517,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.000",
             "_cajas_raw": 150.0,
             "_kilos_raw": 3000.0,
-            "medium_cajas": 86.0,
-            "medium_kg": 1720.0,
-            "midget_cajas": 52.0,
-            "midget_kg": 1040.0
+            "medium_cajas": 77.0,
+            "medium_kg": 1540.0,
+            "midget_cajas": 51.0,
+            "midget_kg": 1020.0
           },
           {
             "fecha": "6-3",
@@ -109237,10 +109530,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.060",
             "_cajas_raw": 153.0,
             "_kilos_raw": 3060.0,
-            "medium_cajas": 45.0,
-            "medium_kg": 900.0,
-            "midget_cajas": 106.0,
-            "midget_kg": 2120.0
+            "medium_cajas": 30.0,
+            "medium_kg": 600.0,
+            "midget_cajas": 105.0,
+            "midget_kg": 2100.0
           },
           {
             "fecha": "9-3",
@@ -109250,10 +109543,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.000",
             "_cajas_raw": 150.0,
             "_kilos_raw": 3000.0,
-            "medium_cajas": 44.0,
-            "medium_kg": 880.0,
-            "midget_cajas": 104.0,
-            "midget_kg": 2080.0
+            "medium_cajas": 34.0,
+            "medium_kg": 680.0,
+            "midget_cajas": 103.0,
+            "midget_kg": 2060.0
           },
           {
             "fecha": "11-3",
@@ -109263,10 +109556,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.880",
             "_cajas_raw": 144.0,
             "_kilos_raw": 2880.0,
-            "medium_cajas": 58.0,
-            "medium_kg": 1160.0,
-            "midget_cajas": 75.0,
-            "midget_kg": 1500.0
+            "medium_cajas": 43.0,
+            "medium_kg": 860.0,
+            "midget_cajas": 71.0,
+            "midget_kg": 1420.0
           },
           {
             "fecha": "12-3",
@@ -109276,10 +109569,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.920",
             "_cajas_raw": 146.0,
             "_kilos_raw": 2920.0,
-            "medium_cajas": 61.0,
-            "medium_kg": 1220.0,
-            "midget_cajas": 68.0,
-            "midget_kg": 1360.0
+            "medium_cajas": 45.0,
+            "medium_kg": 900.0,
+            "midget_cajas": 60.0,
+            "midget_kg": 1200.0
           }
         ],
         "tabla_headers": [],
@@ -109486,10 +109779,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.560",
             "_cajas_raw": 128.0,
             "_kilos_raw": 2560.0,
-            "medium_cajas": 47.0,
-            "medium_kg": 940.0,
-            "midget_cajas": 78.0,
-            "midget_kg": 1560.0
+            "medium_cajas": 43.0,
+            "medium_kg": 860.0,
+            "midget_cajas": 75.0,
+            "midget_kg": 1500.0
           },
           {
             "fecha": "14-3",
@@ -109499,10 +109792,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.960",
             "_cajas_raw": 148.0,
             "_kilos_raw": 2960.0,
-            "medium_cajas": 37.0,
-            "medium_kg": 740.0,
-            "midget_cajas": 103.0,
-            "midget_kg": 2060.0
+            "medium_cajas": 30.0,
+            "medium_kg": 600.0,
+            "midget_cajas": 100.0,
+            "midget_kg": 2000.0
           },
           {
             "fecha": "16-3",
@@ -109512,10 +109805,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.820",
             "_cajas_raw": 141.0,
             "_kilos_raw": 2820.0,
-            "medium_cajas": 18.0,
-            "medium_kg": 360.0,
-            "midget_cajas": 117.0,
-            "midget_kg": 2340.0
+            "medium_cajas": 11.0,
+            "medium_kg": 220.0,
+            "midget_cajas": 112.0,
+            "midget_kg": 2240.0
           },
           {
             "fecha": "17-3",
@@ -109525,10 +109818,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.600",
             "_cajas_raw": 130.0,
             "_kilos_raw": 2600.0,
-            "medium_cajas": 82.0,
-            "medium_kg": 1640.0,
-            "midget_cajas": 42.0,
-            "midget_kg": 840.0
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
+            "midget_cajas": 36.0,
+            "midget_kg": 720.0
           },
           {
             "fecha": "18-3",
@@ -109538,10 +109831,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.160",
             "_cajas_raw": 158.0,
             "_kilos_raw": 3160.0,
-            "medium_cajas": 44.0,
-            "medium_kg": 880.0,
-            "midget_cajas": 109.0,
-            "midget_kg": 2180.0
+            "medium_cajas": 40.0,
+            "medium_kg": 800.0,
+            "midget_cajas": 104.0,
+            "midget_kg": 2080.0
           },
           {
             "fecha": "19-3",
@@ -109551,10 +109844,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.480",
             "_cajas_raw": 174.0,
             "_kilos_raw": 3480.0,
-            "medium_cajas": 98.0,
-            "medium_kg": 1960.0,
-            "midget_cajas": 75.0,
-            "midget_kg": 1500.0
+            "medium_cajas": 96.0,
+            "medium_kg": 1920.0,
+            "midget_cajas": 73.0,
+            "midget_kg": 1460.0
           }
         ],
         "tabla_headers": [],
@@ -109761,10 +110054,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.980",
             "_cajas_raw": 149.0,
             "_kilos_raw": 2980.0,
-            "medium_cajas": 83.0,
-            "medium_kg": 1660.0,
-            "midget_cajas": 60.0,
-            "midget_kg": 1200.0
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
+            "midget_cajas": 53.0,
+            "midget_kg": 1060.0
           },
           {
             "fecha": "21-3",
@@ -109774,10 +110067,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.920",
             "_cajas_raw": 146.0,
             "_kilos_raw": 2920.0,
-            "medium_cajas": 64.0,
-            "medium_kg": 1280.0,
-            "midget_cajas": 78.0,
-            "midget_kg": 1560.0
+            "medium_cajas": 62.0,
+            "medium_kg": 1240.0,
+            "midget_cajas": 70.0,
+            "midget_kg": 1400.0
           },
           {
             "fecha": "25-3",
@@ -109787,10 +110080,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.840",
             "_cajas_raw": 242.0,
             "_kilos_raw": 4840.0,
-            "medium_cajas": 107.0,
-            "medium_kg": 2140.0,
-            "midget_cajas": 130.0,
-            "midget_kg": 2600.0
+            "medium_cajas": 95.0,
+            "medium_kg": 1900.0,
+            "midget_cajas": 120.0,
+            "midget_kg": 2400.0
           },
           {
             "fecha": "26-3",
@@ -109800,10 +110093,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.100",
             "_cajas_raw": 155.0,
             "_kilos_raw": 3100.0,
-            "medium_cajas": 24.0,
-            "medium_kg": 480.0,
-            "midget_cajas": 126.0,
-            "midget_kg": 2520.0
+            "medium_cajas": 16.0,
+            "medium_kg": 320.0,
+            "midget_cajas": 118.0,
+            "midget_kg": 2360.0
           },
           {
             "fecha": "27-3",
@@ -109813,10 +110106,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.900",
             "_cajas_raw": 145.0,
             "_kilos_raw": 2900.0,
-            "medium_cajas": 17.0,
-            "medium_kg": 340.0,
-            "midget_cajas": 126.0,
-            "midget_kg": 2520.0
+            "medium_cajas": 2.0,
+            "medium_kg": 40.0,
+            "midget_cajas": 120.0,
+            "midget_kg": 2400.0
           },
           {
             "fecha": "28-3",
@@ -109826,10 +110119,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.840",
             "_cajas_raw": 142.0,
             "_kilos_raw": 2840.0,
-            "medium_cajas": 55.0,
-            "medium_kg": 1100.0,
-            "midget_cajas": 30.0,
-            "midget_kg": 600.0
+            "medium_cajas": 45.0,
+            "medium_kg": 900.0,
+            "midget_cajas": 19.0,
+            "midget_kg": 380.0
           }
         ],
         "tabla_headers": [],
@@ -110024,10 +110317,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.120",
             "_cajas_raw": 106.0,
             "_kilos_raw": 2120.0,
-            "medium_cajas": 87.0,
-            "medium_kg": 1740.0,
-            "midget_cajas": 14.0,
-            "midget_kg": 280.0
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
+            "midget_cajas": 12.0,
+            "midget_kg": 240.0
           },
           {
             "fecha": "31-3",
@@ -110037,10 +110330,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.300",
             "_cajas_raw": 165.0,
             "_kilos_raw": 3300.0,
-            "medium_cajas": 97.0,
-            "medium_kg": 1940.0,
-            "midget_cajas": 65.0,
-            "midget_kg": 1300.0
+            "medium_cajas": 90.0,
+            "medium_kg": 1800.0,
+            "midget_cajas": 62.0,
+            "midget_kg": 1240.0
           },
           {
             "fecha": "1-4",
@@ -110050,10 +110343,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.280",
             "_cajas_raw": 164.0,
             "_kilos_raw": 3280.0,
-            "medium_cajas": 127.0,
-            "medium_kg": 2540.0,
-            "midget_cajas": 35.0,
-            "midget_kg": 700.0
+            "medium_cajas": 120.0,
+            "medium_kg": 2400.0,
+            "midget_cajas": 33.0,
+            "midget_kg": 660.0
           },
           {
             "fecha": "2-4",
@@ -110063,10 +110356,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.740",
             "_cajas_raw": 187.0,
             "_kilos_raw": 3740.0,
-            "medium_cajas": 63.0,
-            "medium_kg": 1260.0,
-            "midget_cajas": 120.0,
-            "midget_kg": 2400.0
+            "medium_cajas": 55.0,
+            "medium_kg": 1100.0,
+            "midget_cajas": 118.0,
+            "midget_kg": 2360.0
           },
           {
             "fecha": "4-4",
@@ -110076,10 +110369,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.060",
             "_cajas_raw": 103.0,
             "_kilos_raw": 2060.0,
-            "medium_cajas": 8.0,
-            "medium_kg": 160.0,
-            "midget_cajas": 91.0,
-            "midget_kg": 1820.0
+            "medium_cajas": 2.0,
+            "medium_kg": 40.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "6-4",
@@ -110089,10 +110382,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.980",
             "_cajas_raw": 149.0,
             "_kilos_raw": 2980.0,
-            "medium_cajas": 8.0,
-            "medium_kg": 160.0,
-            "midget_cajas": 136.0,
-            "midget_kg": 2720.0
+            "medium_cajas": 3.0,
+            "medium_kg": 60.0,
+            "midget_cajas": 135.0,
+            "midget_kg": 2700.0
           }
         ],
         "tabla_headers": [],
@@ -110269,8 +110562,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.780",
             "_cajas_raw": 189.0,
             "_kilos_raw": 3780.0,
-            "medium_cajas": 83.0,
-            "medium_kg": 1660.0,
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
             "midget_cajas": 104.0,
             "midget_kg": 2080.0
           },
@@ -110282,8 +110575,8 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "5.420",
             "_cajas_raw": 271.0,
             "_kilos_raw": 5420.0,
-            "medium_cajas": 138.0,
-            "medium_kg": 2760.0,
+            "medium_cajas": 130.0,
+            "medium_kg": 2600.0,
             "midget_cajas": 130.0,
             "midget_kg": 2600.0
           },
@@ -110295,10 +110588,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.520",
             "_cajas_raw": 126.0,
             "_kilos_raw": 2520.0,
-            "medium_cajas": 55.0,
-            "medium_kg": 1100.0,
-            "midget_cajas": 66.0,
-            "midget_kg": 1320.0
+            "medium_cajas": 51.0,
+            "medium_kg": 1020.0,
+            "midget_cajas": 65.0,
+            "midget_kg": 1300.0
           },
           {
             "fecha": "11-4",
@@ -110308,10 +110601,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.520",
             "_cajas_raw": 126.0,
             "_kilos_raw": 2520.0,
-            "medium_cajas": 31.0,
-            "medium_kg": 620.0,
-            "midget_cajas": 87.0,
-            "midget_kg": 1740.0
+            "medium_cajas": 23.0,
+            "medium_kg": 460.0,
+            "midget_cajas": 86.0,
+            "midget_kg": 1720.0
           },
           {
             "fecha": "13-4",
@@ -110321,10 +110614,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.600",
             "_cajas_raw": 180.0,
             "_kilos_raw": 3600.0,
-            "medium_cajas": 28.0,
-            "medium_kg": 560.0,
-            "midget_cajas": 117.0,
-            "midget_kg": 2340.0
+            "medium_cajas": 16.0,
+            "medium_kg": 320.0,
+            "midget_cajas": 115.0,
+            "midget_kg": 2300.0
           }
         ],
         "tabla_headers": [],
@@ -110483,10 +110776,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.080",
             "_cajas_raw": 204.0,
             "_kilos_raw": 4080.0,
-            "medium_cajas": 81.0,
-            "medium_kg": 1620.0,
-            "midget_cajas": 94.0,
-            "midget_kg": 1880.0
+            "medium_cajas": 70.0,
+            "medium_kg": 1400.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "15-4",
@@ -110496,10 +110789,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "5.160",
             "_cajas_raw": 258.0,
             "_kilos_raw": 5160.0,
-            "medium_cajas": 143.0,
-            "medium_kg": 2860.0,
-            "midget_cajas": 106.0,
-            "midget_kg": 2120.0
+            "medium_cajas": 135.0,
+            "medium_kg": 2700.0,
+            "midget_cajas": 104.0,
+            "midget_kg": 2080.0
           },
           {
             "fecha": "16-4",
@@ -110509,10 +110802,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.340",
             "_cajas_raw": 167.0,
             "_kilos_raw": 3340.0,
-            "medium_cajas": 85.0,
-            "medium_kg": 1700.0,
-            "midget_cajas": 76.0,
-            "midget_kg": 1520.0
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
+            "midget_cajas": 74.0,
+            "midget_kg": 1480.0
           },
           {
             "fecha": "17-4",
@@ -110522,10 +110815,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "5.300",
             "_cajas_raw": 265.0,
             "_kilos_raw": 5300.0,
-            "medium_cajas": 17.0,
-            "medium_kg": 340.0,
-            "midget_cajas": 234.0,
-            "midget_kg": 4680.0
+            "medium_cajas": 15.0,
+            "medium_kg": 300.0,
+            "midget_cajas": 232.0,
+            "midget_kg": 4640.0
           }
         ],
         "tabla_headers": [],
@@ -110702,10 +110995,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.120",
             "_cajas_raw": 156.0,
             "_kilos_raw": 3120.0,
-            "medium_cajas": 123.0,
-            "medium_kg": 2460.0,
-            "midget_cajas": 28.0,
-            "midget_kg": 560.0
+            "medium_cajas": 120.0,
+            "medium_kg": 2400.0,
+            "midget_cajas": 25.0,
+            "midget_kg": 500.0
           },
           {
             "fecha": "20-4",
@@ -110715,10 +111008,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "5.680",
             "_cajas_raw": 284.0,
             "_kilos_raw": 5680.0,
-            "medium_cajas": 191.0,
-            "medium_kg": 3820.0,
-            "midget_cajas": 91.0,
-            "midget_kg": 1820.0
+            "medium_cajas": 190.0,
+            "medium_kg": 3800.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "22-4",
@@ -110728,10 +111021,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.880",
             "_cajas_raw": 244.0,
             "_kilos_raw": 4880.0,
-            "medium_cajas": 32.0,
-            "medium_kg": 640.0,
-            "midget_cajas": 189.0,
-            "midget_kg": 3780.0
+            "medium_cajas": 22.0,
+            "medium_kg": 440.0,
+            "midget_cajas": 181.0,
+            "midget_kg": 3620.0
           },
           {
             "fecha": "23-4",
@@ -110741,10 +111034,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.860",
             "_cajas_raw": 143.0,
             "_kilos_raw": 2860.0,
-            "medium_cajas": 81.0,
-            "medium_kg": 1620.0,
-            "midget_cajas": 31.0,
-            "midget_kg": 620.0
+            "medium_cajas": 68.0,
+            "medium_kg": 1360.0,
+            "midget_cajas": 24.0,
+            "midget_kg": 480.0
           },
           {
             "fecha": "24-4",
@@ -110754,10 +111047,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.180",
             "_cajas_raw": 209.0,
             "_kilos_raw": 4180.0,
-            "medium_cajas": 86.0,
-            "medium_kg": 1720.0,
-            "midget_cajas": 91.0,
-            "midget_kg": 1820.0
+            "medium_cajas": 75.0,
+            "medium_kg": 1500.0,
+            "midget_cajas": 80.0,
+            "midget_kg": 1600.0
           }
         ],
         "tabla_headers": [],
@@ -110780,9 +111073,257 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total_general": "—"
       },
       "RE 01-CV": {
-        "rows": 0,
-        "metrics": {},
-        "latestDate": ""
+        "rows": 22,
+        "metrics": {
+          "Total Cajas Selladas": {
+            "valor": 24.0,
+            "hist": [
+              205.0,
+              231.0,
+              72.0,
+              156.0,
+              116.0,
+              75.0,
+              9.0,
+              5.0,
+              6.0,
+              29.0,
+              24.0
+            ],
+            "labels": [
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4",
+              "24-4",
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4"
+            ],
+            "min": 5.0,
+            "max": 231.0,
+            "avg": 84.36
+          },
+          "Cajas MEDIUM": {
+            "valor": 12.0,
+            "hist": [
+              80.0,
+              136.0,
+              0,
+              9.0,
+              0,
+              75.0,
+              4.0,
+              2.0,
+              1.0,
+              10.0,
+              12.0
+            ],
+            "labels": [
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4",
+              "24-4",
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4"
+            ],
+            "min": 0,
+            "max": 136.0,
+            "avg": 29.91
+          },
+          "Cajas MIDGET": {
+            "valor": 2.0,
+            "hist": [
+              125.0,
+              95.0,
+              72.0,
+              140.0,
+              68.0,
+              0,
+              2.0,
+              0,
+              2.0,
+              5.0,
+              2.0
+            ],
+            "labels": [
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4",
+              "24-4",
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4"
+            ],
+            "min": 0,
+            "max": 140.0,
+            "avg": 46.45
+          },
+          "Cajas TINY": {
+            "valor": 10.0,
+            "hist": [
+              0,
+              0,
+              0,
+              7.0,
+              48.0,
+              0,
+              3.0,
+              3.0,
+              3.0,
+              14.0,
+              10.0
+            ],
+            "labels": [
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4",
+              "24-4",
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4"
+            ],
+            "min": 0,
+            "max": 48.0,
+            "avg": 8.0
+          },
+          "Kg Sellados": {
+            "valor": 24.0,
+            "hist": [
+              9.0,
+              5.0,
+              6.0,
+              32.0,
+              24.0
+            ],
+            "labels": [
+              "25-4",
+              "27-4",
+              "28-4",
+              "29-4",
+              "30-4"
+            ],
+            "min": 5.0,
+            "max": 32.0,
+            "avg": 15.2
+          }
+        },
+        "latestDate": "",
+        "runs_detail": [],
+        "tabla_rows": [
+          {
+            "fecha": "25-4",
+            "plla": "61",
+            "lote": "01611526",
+            "cajas": "214",
+            "kilos": "4.280",
+            "_cajas_raw": 214.0,
+            "_kilos_raw": 4280.0,
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
+            "midget_cajas": 125.0,
+            "midget_kg": 2500.0
+          },
+          {
+            "fecha": "27-4",
+            "plla": "62",
+            "lote": "01611726",
+            "cajas": "236",
+            "kilos": "4.720",
+            "_cajas_raw": 236.0,
+            "_kilos_raw": 4720.0,
+            "medium_cajas": 136.0,
+            "medium_kg": 2720.0,
+            "midget_cajas": 95.0,
+            "midget_kg": 1900.0
+          },
+          {
+            "fecha": "28-4",
+            "plla": "63",
+            "lote": "01611826",
+            "cajas": "78",
+            "kilos": "1.560",
+            "_cajas_raw": 78.0,
+            "_kilos_raw": 1560.0,
+            "medium_cajas": 0,
+            "medium_kg": 0,
+            "midget_cajas": 72.0,
+            "midget_kg": 1440.0
+          },
+          {
+            "fecha": "29-4",
+            "plla": "64",
+            "lote": "01611926",
+            "cajas": "188",
+            "kilos": "3.760",
+            "_cajas_raw": 188.0,
+            "_kilos_raw": 3760.0,
+            "medium_cajas": 9.0,
+            "medium_kg": 180.0,
+            "midget_cajas": 140.0,
+            "midget_kg": 2800.0
+          },
+          {
+            "fecha": "30-4",
+            "plla": "65",
+            "lote": "01612026",
+            "cajas": "140",
+            "kilos": "2.800",
+            "_cajas_raw": 140.0,
+            "_kilos_raw": 2800.0,
+            "medium_cajas": 0,
+            "medium_kg": 0,
+            "midget_cajas": 68.0,
+            "midget_kg": 1360.0
+          },
+          {
+            "fecha": "24-4",
+            "plla": "60",
+            "lote": "",
+            "cajas": "75",
+            "kilos": "1.500",
+            "_cajas_raw": 75.0,
+            "_kilos_raw": 1500.0,
+            "medium_cajas": 75.0,
+            "medium_kg": 1500.0,
+            "midget_cajas": 0,
+            "midget_kg": 0
+          }
+        ],
+        "tabla_headers": [],
+        "tabla_total": {
+          "fecha": "TOTAL",
+          "plla": "",
+          "lote": "",
+          "cajas": "931",
+          "kilos": "18.620",
+          "_cajas_raw": 931.0,
+          "_kilos_raw": 18620.0
+        },
+        "tabla_quebrado": [],
+        "tabla_quebrado_total": {},
+        "tabla_clasificada": [],
+        "tabla_clasificada_total": {},
+        "mini_tabla": [],
+        "merma_kg": "—",
+        "merma_pct": "—",
+        "tabla_total_general": "—"
       },
       "BSI 02-26": {
         "rows": 20,
@@ -110879,10 +111420,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.980",
             "_cajas_raw": 249.0,
             "_kilos_raw": 4980.0,
-            "medium_cajas": 129.0,
-            "medium_kg": 2580.0,
-            "midget_cajas": 106.0,
-            "midget_kg": 2120.0
+            "medium_cajas": 125.0,
+            "medium_kg": 2500.0,
+            "midget_cajas": 96.0,
+            "midget_kg": 1920.0
           },
           {
             "fecha": "4-5",
@@ -110892,10 +111433,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.920",
             "_cajas_raw": 246.0,
             "_kilos_raw": 4920.0,
-            "medium_cajas": 141.0,
-            "medium_kg": 2820.0,
-            "midget_cajas": 91.0,
-            "midget_kg": 1820.0
+            "medium_cajas": 140.0,
+            "medium_kg": 2800.0,
+            "midget_cajas": 78.0,
+            "midget_kg": 1560.0
           },
           {
             "fecha": "5-5",
@@ -110905,10 +111446,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.780",
             "_cajas_raw": 139.0,
             "_kilos_raw": 2780.0,
-            "medium_cajas": 83.0,
-            "medium_kg": 1660.0,
-            "midget_cajas": 43.0,
-            "midget_kg": 860.0
+            "medium_cajas": 80.0,
+            "medium_kg": 1600.0,
+            "midget_cajas": 35.0,
+            "midget_kg": 700.0
           },
           {
             "fecha": "6-5",
@@ -110918,10 +111459,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.080",
             "_cajas_raw": 104.0,
             "_kilos_raw": 2080.0,
-            "medium_cajas": 22.0,
-            "medium_kg": 440.0,
-            "midget_cajas": 72.0,
-            "midget_kg": 1440.0
+            "medium_cajas": 20.0,
+            "medium_kg": 400.0,
+            "midget_cajas": 60.0,
+            "midget_kg": 1200.0
           },
           {
             "fecha": "7-5",
@@ -110931,10 +111472,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.380",
             "_cajas_raw": 219.0,
             "_kilos_raw": 4380.0,
-            "medium_cajas": 41.0,
-            "medium_kg": 820.0,
-            "midget_cajas": 142.0,
-            "midget_kg": 2840.0
+            "medium_cajas": 35.0,
+            "medium_kg": 700.0,
+            "midget_cajas": 131.0,
+            "midget_kg": 2620.0
           }
         ],
         "tabla_headers": [],
@@ -111111,10 +111652,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.520",
             "_cajas_raw": 226.0,
             "_kilos_raw": 4520.0,
-            "medium_cajas": 96.0,
-            "medium_kg": 1920.0,
-            "midget_cajas": 118.0,
-            "midget_kg": 2360.0
+            "medium_cajas": 92.0,
+            "medium_kg": 1840.0,
+            "midget_cajas": 110.0,
+            "midget_kg": 2200.0
           },
           {
             "fecha": "9-5",
@@ -111124,10 +111665,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.400",
             "_cajas_raw": 170.0,
             "_kilos_raw": 3400.0,
-            "medium_cajas": 76.0,
-            "medium_kg": 1520.0,
-            "midget_cajas": 87.0,
-            "midget_kg": 1740.0
+            "medium_cajas": 74.0,
+            "medium_kg": 1480.0,
+            "midget_cajas": 81.0,
+            "midget_kg": 1620.0
           },
           {
             "fecha": "11-5",
@@ -111137,10 +111678,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.820",
             "_cajas_raw": 141.0,
             "_kilos_raw": 2820.0,
-            "medium_cajas": 54.0,
-            "medium_kg": 1080.0,
-            "midget_cajas": 75.0,
-            "midget_kg": 1500.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 69.0,
+            "midget_kg": 1380.0
           },
           {
             "fecha": "13-5",
@@ -111150,10 +111691,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.220",
             "_cajas_raw": 161.0,
             "_kilos_raw": 3220.0,
-            "medium_cajas": 64.0,
-            "medium_kg": 1280.0,
-            "midget_cajas": 83.0,
-            "midget_kg": 1660.0
+            "medium_cajas": 62.0,
+            "medium_kg": 1240.0,
+            "midget_cajas": 73.0,
+            "midget_kg": 1460.0
           },
           {
             "fecha": "14-5",
@@ -111163,10 +111704,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.100",
             "_cajas_raw": 205.0,
             "_kilos_raw": 4100.0,
-            "medium_cajas": 23.0,
-            "medium_kg": 460.0,
-            "midget_cajas": 176.0,
-            "midget_kg": 3520.0
+            "medium_cajas": 22.0,
+            "medium_kg": 440.0,
+            "midget_cajas": 168.0,
+            "midget_kg": 3360.0
           }
         ],
         "tabla_headers": [],
@@ -111283,10 +111824,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.580",
             "_cajas_raw": 179.0,
             "_kilos_raw": 3580.0,
-            "medium_cajas": 70.0,
-            "medium_kg": 1400.0,
-            "midget_cajas": 98.0,
-            "midget_kg": 1960.0
+            "medium_cajas": 58.0,
+            "medium_kg": 1160.0,
+            "midget_cajas": 85.0,
+            "midget_kg": 1700.0
           },
           {
             "fecha": "15-5",
@@ -111296,10 +111837,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.780",
             "_cajas_raw": 239.0,
             "_kilos_raw": 4780.0,
-            "medium_cajas": 104.0,
-            "medium_kg": 2080.0,
-            "midget_cajas": 127.0,
-            "midget_kg": 2540.0
+            "medium_cajas": 90.0,
+            "medium_kg": 1800.0,
+            "midget_cajas": 117.0,
+            "midget_kg": 2340.0
           },
           {
             "fecha": "16-5",
@@ -111309,10 +111850,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "5.140",
             "_cajas_raw": 257.0,
             "_kilos_raw": 5140.0,
-            "medium_cajas": 30.0,
-            "medium_kg": 600.0,
-            "midget_cajas": 221.0,
-            "midget_kg": 4420.0
+            "medium_cajas": 19.0,
+            "medium_kg": 380.0,
+            "midget_cajas": 215.0,
+            "midget_kg": 4300.0
           },
           {
             "fecha": "18-5",
@@ -111322,10 +111863,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.240",
             "_cajas_raw": 162.0,
             "_kilos_raw": 3240.0,
-            "medium_cajas": 115.0,
-            "medium_kg": 2300.0,
-            "midget_cajas": 43.0,
-            "midget_kg": 860.0
+            "medium_cajas": 110.0,
+            "medium_kg": 2200.0,
+            "midget_cajas": 37.0,
+            "midget_kg": 740.0
           },
           {
             "fecha": "19-5",
@@ -111335,10 +111876,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.800",
             "_cajas_raw": 90.0,
             "_kilos_raw": 1800.0,
-            "medium_cajas": 27.0,
-            "medium_kg": 540.0,
-            "midget_cajas": 49.0,
-            "midget_kg": 980.0
+            "medium_cajas": 23.0,
+            "medium_kg": 460.0,
+            "midget_cajas": 46.0,
+            "midget_kg": 920.0
           }
         ],
         "tabla_headers": [],
@@ -111463,10 +112004,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.060",
             "_cajas_raw": 203.0,
             "_kilos_raw": 4060.0,
-            "medium_cajas": 53.0,
-            "medium_kg": 1060.0,
-            "midget_cajas": 137.0,
-            "midget_kg": 2740.0
+            "medium_cajas": 45.0,
+            "medium_kg": 900.0,
+            "midget_cajas": 125.0,
+            "midget_kg": 2500.0
           },
           {
             "fecha": "21-5",
@@ -111476,10 +112017,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.480",
             "_cajas_raw": 174.0,
             "_kilos_raw": 3480.0,
-            "medium_cajas": 141.0,
-            "medium_kg": 2820.0,
-            "midget_cajas": 24.0,
-            "midget_kg": 480.0
+            "medium_cajas": 125.0,
+            "medium_kg": 2500.0,
+            "midget_cajas": 14.0,
+            "midget_kg": 280.0
           },
           {
             "fecha": "22-5",
@@ -111489,10 +112030,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.180",
             "_cajas_raw": 159.0,
             "_kilos_raw": 3180.0,
-            "medium_cajas": 60.0,
-            "medium_kg": 1200.0,
-            "midget_cajas": 88.0,
-            "midget_kg": 1760.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 80.0,
+            "midget_kg": 1600.0
           },
           {
             "fecha": "23-5",
@@ -111502,10 +112043,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.140",
             "_cajas_raw": 157.0,
             "_kilos_raw": 3140.0,
-            "medium_cajas": 130.0,
-            "medium_kg": 2600.0,
-            "midget_cajas": 19.0,
-            "midget_kg": 380.0
+            "medium_cajas": 120.0,
+            "medium_kg": 2400.0,
+            "midget_cajas": 10.0,
+            "midget_kg": 200.0
           },
           {
             "fecha": "25-5",
@@ -111515,10 +112056,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.240",
             "_cajas_raw": 112.0,
             "_kilos_raw": 2240.0,
-            "medium_cajas": 14.0,
-            "medium_kg": 280.0,
-            "midget_cajas": 94.0,
-            "midget_kg": 1880.0
+            "medium_cajas": 10.0,
+            "medium_kg": 200.0,
+            "midget_cajas": 85.0,
+            "midget_kg": 1700.0
           },
           {
             "fecha": "28-5",
@@ -111528,10 +112069,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.980",
             "_cajas_raw": 149.0,
             "_kilos_raw": 2980.0,
-            "medium_cajas": 54.0,
-            "medium_kg": 1080.0,
-            "midget_cajas": 88.0,
-            "midget_kg": 1760.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 86.0,
+            "midget_kg": 1720.0
           }
         ],
         "tabla_headers": [],
@@ -111656,10 +112197,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.340",
             "_cajas_raw": 167.0,
             "_kilos_raw": 3340.0,
-            "medium_cajas": 126.0,
-            "medium_kg": 2520.0,
-            "midget_cajas": 27.0,
-            "midget_kg": 540.0
+            "medium_cajas": 116.0,
+            "medium_kg": 2320.0,
+            "midget_cajas": 24.0,
+            "midget_kg": 480.0
           },
           {
             "fecha": "30-5",
@@ -111669,10 +112210,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.220",
             "_cajas_raw": 111.0,
             "_kilos_raw": 2220.0,
-            "medium_cajas": 47.0,
-            "medium_kg": 940.0,
-            "midget_cajas": 60.0,
-            "midget_kg": 1200.0
+            "medium_cajas": 40.0,
+            "medium_kg": 800.0,
+            "midget_cajas": 58.0,
+            "midget_kg": 1160.0
           },
           {
             "fecha": "1-6",
@@ -111682,10 +112223,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.220",
             "_cajas_raw": 161.0,
             "_kilos_raw": 3220.0,
-            "medium_cajas": 68.0,
-            "medium_kg": 1360.0,
-            "midget_cajas": 88.0,
-            "midget_kg": 1760.0
+            "medium_cajas": 64.0,
+            "medium_kg": 1280.0,
+            "midget_cajas": 85.0,
+            "midget_kg": 1700.0
           },
           {
             "fecha": "2-6",
@@ -111695,10 +112236,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.180",
             "_cajas_raw": 159.0,
             "_kilos_raw": 3180.0,
-            "medium_cajas": 52.0,
-            "medium_kg": 1040.0,
-            "midget_cajas": 99.0,
-            "midget_kg": 1980.0
+            "medium_cajas": 45.0,
+            "medium_kg": 900.0,
+            "midget_cajas": 96.0,
+            "midget_kg": 1920.0
           },
           {
             "fecha": "3-6",
@@ -111708,10 +112249,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.160",
             "_cajas_raw": 158.0,
             "_kilos_raw": 3160.0,
-            "medium_cajas": 40.0,
-            "medium_kg": 800.0,
-            "midget_cajas": 109.0,
-            "midget_kg": 2180.0
+            "medium_cajas": 23.0,
+            "medium_kg": 460.0,
+            "midget_cajas": 107.0,
+            "midget_kg": 2140.0
           },
           {
             "fecha": "5-6",
@@ -111721,10 +112262,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.500",
             "_cajas_raw": 175.0,
             "_kilos_raw": 3500.0,
-            "medium_cajas": 25.0,
-            "medium_kg": 500.0,
-            "midget_cajas": 133.0,
-            "midget_kg": 2660.0
+            "medium_cajas": 12.0,
+            "medium_kg": 240.0,
+            "midget_cajas": 130.0,
+            "midget_kg": 2600.0
           }
         ],
         "tabla_headers": [],
@@ -111857,10 +112398,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.780",
             "_cajas_raw": 139.0,
             "_kilos_raw": 2780.0,
-            "medium_cajas": 29.0,
-            "medium_kg": 580.0,
-            "midget_cajas": 97.0,
-            "midget_kg": 1940.0
+            "medium_cajas": 21.0,
+            "medium_kg": 420.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "11-6",
@@ -111870,10 +112411,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.220",
             "_cajas_raw": 161.0,
             "_kilos_raw": 3220.0,
-            "medium_cajas": 133.0,
-            "medium_kg": 2660.0,
-            "midget_cajas": 19.0,
-            "midget_kg": 380.0
+            "medium_cajas": 124.0,
+            "medium_kg": 2480.0,
+            "midget_cajas": 13.0,
+            "midget_kg": 260.0
           },
           {
             "fecha": "12-6",
@@ -111883,10 +112424,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.860",
             "_cajas_raw": 143.0,
             "_kilos_raw": 2860.0,
-            "medium_cajas": 43.0,
-            "medium_kg": 860.0,
-            "midget_cajas": 89.0,
-            "midget_kg": 1780.0
+            "medium_cajas": 33.0,
+            "medium_kg": 660.0,
+            "midget_cajas": 81.0,
+            "midget_kg": 1620.0
           },
           {
             "fecha": "13-6",
@@ -111896,10 +112437,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.740",
             "_cajas_raw": 87.0,
             "_kilos_raw": 1740.0,
-            "medium_cajas": 60.0,
-            "medium_kg": 1200.0,
-            "midget_cajas": 19.0,
-            "midget_kg": 380.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 13.0,
+            "midget_kg": 260.0
           },
           {
             "fecha": "15-6",
@@ -111909,10 +112450,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.280",
             "_cajas_raw": 164.0,
             "_kilos_raw": 3280.0,
-            "medium_cajas": 11.0,
-            "medium_kg": 220.0,
-            "midget_cajas": 149.0,
-            "midget_kg": 2980.0
+            "medium_cajas": 8.0,
+            "medium_kg": 160.0,
+            "midget_cajas": 140.0,
+            "midget_kg": 2800.0
           },
           {
             "fecha": "17-6",
@@ -111922,10 +112463,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.180",
             "_cajas_raw": 209.0,
             "_kilos_raw": 4180.0,
-            "medium_cajas": 65.0,
-            "medium_kg": 1300.0,
-            "midget_cajas": 98.0,
-            "midget_kg": 1960.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 96.0,
+            "midget_kg": 1920.0
           },
           {
             "fecha": "18-6",
@@ -111935,10 +112476,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.820",
             "_cajas_raw": 91.0,
             "_kilos_raw": 1820.0,
-            "medium_cajas": 20.0,
-            "medium_kg": 400.0,
-            "midget_cajas": 69.0,
-            "midget_kg": 1380.0
+            "medium_cajas": 14.0,
+            "medium_kg": 280.0,
+            "midget_cajas": 67.0,
+            "midget_kg": 1340.0
           }
         ],
         "tabla_headers": [],
@@ -112151,10 +112692,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.620",
             "_cajas_raw": 231.0,
             "_kilos_raw": 4620.0,
-            "medium_cajas": 206.0,
-            "medium_kg": 4120.0,
-            "midget_cajas": 20.0,
-            "midget_kg": 400.0
+            "medium_cajas": 198.0,
+            "medium_kg": 3960.0,
+            "midget_cajas": 18.0,
+            "midget_kg": 360.0
           },
           {
             "fecha": "22-6",
@@ -112164,10 +112705,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.800",
             "_cajas_raw": 90.0,
             "_kilos_raw": 1800.0,
-            "medium_cajas": 82.0,
-            "medium_kg": 1640.0,
-            "midget_cajas": 5.0,
-            "midget_kg": 100.0
+            "medium_cajas": 75.0,
+            "medium_kg": 1500.0,
+            "midget_cajas": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "23-6",
@@ -112177,10 +112718,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.120",
             "_cajas_raw": 156.0,
             "_kilos_raw": 3120.0,
-            "medium_cajas": 139.0,
-            "medium_kg": 2780.0,
-            "midget_cajas": 12.0,
-            "midget_kg": 240.0
+            "medium_cajas": 129.0,
+            "medium_kg": 2580.0,
+            "midget_cajas": 10.0,
+            "midget_kg": 200.0
           },
           {
             "fecha": "24-6",
@@ -112190,10 +112731,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.960",
             "_cajas_raw": 148.0,
             "_kilos_raw": 2960.0,
-            "medium_cajas": 90.0,
-            "medium_kg": 1800.0,
-            "midget_cajas": 44.0,
-            "midget_kg": 880.0
+            "medium_cajas": 82.0,
+            "medium_kg": 1640.0,
+            "midget_cajas": 32.0,
+            "midget_kg": 640.0
           },
           {
             "fecha": "25-6",
@@ -112203,10 +112744,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.940",
             "_cajas_raw": 147.0,
             "_kilos_raw": 2940.0,
-            "medium_cajas": 78.0,
-            "medium_kg": 1560.0,
-            "midget_cajas": 62.0,
-            "midget_kg": 1240.0
+            "medium_cajas": 68.0,
+            "medium_kg": 1360.0,
+            "midget_cajas": 59.0,
+            "midget_kg": 1180.0
           },
           {
             "fecha": "26-6",
@@ -112216,10 +112757,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.580",
             "_cajas_raw": 79.0,
             "_kilos_raw": 1580.0,
-            "medium_cajas": 67.0,
-            "medium_kg": 1340.0,
-            "midget_cajas": 8.0,
-            "midget_kg": 160.0
+            "medium_cajas": 61.0,
+            "medium_kg": 1220.0,
+            "midget_cajas": 5.0,
+            "midget_kg": 100.0
           },
           {
             "fecha": "27-6",
@@ -112229,10 +112770,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.660",
             "_cajas_raw": 133.0,
             "_kilos_raw": 2660.0,
-            "medium_cajas": 37.0,
-            "medium_kg": 740.0,
-            "midget_cajas": 86.0,
-            "midget_kg": 1720.0
+            "medium_cajas": 31.0,
+            "medium_kg": 620.0,
+            "midget_cajas": 76.0,
+            "midget_kg": 1520.0
           }
         ],
         "tabla_headers": [],
@@ -112365,10 +112906,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.140",
             "_cajas_raw": 157.0,
             "_kilos_raw": 3140.0,
-            "medium_cajas": 150.0,
-            "medium_kg": 3000.0,
-            "midget_cajas": 2.0,
-            "midget_kg": 40.0
+            "medium_cajas": 138.0,
+            "medium_kg": 2760.0,
+            "midget_cajas": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "1-7",
@@ -112378,10 +112919,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "4.440",
             "_cajas_raw": 222.0,
             "_kilos_raw": 4440.0,
-            "medium_cajas": 176.0,
-            "medium_kg": 3520.0,
-            "midget_cajas": 31.0,
-            "midget_kg": 620.0
+            "medium_cajas": 162.0,
+            "medium_kg": 3240.0,
+            "midget_cajas": 25.0,
+            "midget_kg": 500.0
           },
           {
             "fecha": "2-7",
@@ -112391,10 +112932,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.600",
             "_cajas_raw": 130.0,
             "_kilos_raw": 2600.0,
-            "medium_cajas": 66.0,
-            "medium_kg": 1320.0,
-            "midget_cajas": 54.0,
-            "midget_kg": 1080.0
+            "medium_cajas": 52.0,
+            "medium_kg": 1040.0,
+            "midget_cajas": 49.0,
+            "midget_kg": 980.0
           },
           {
             "fecha": "3-7",
@@ -112404,10 +112945,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.640",
             "_cajas_raw": 132.0,
             "_kilos_raw": 2640.0,
-            "medium_cajas": 59.0,
-            "medium_kg": 1180.0,
-            "midget_cajas": 62.0,
-            "midget_kg": 1240.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 58.0,
+            "midget_kg": 1160.0
           },
           {
             "fecha": "4-7",
@@ -112417,10 +112958,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.880",
             "_cajas_raw": 144.0,
             "_kilos_raw": 2880.0,
-            "medium_cajas": 115.0,
-            "medium_kg": 2300.0,
-            "midget_cajas": 24.0,
-            "midget_kg": 480.0
+            "medium_cajas": 100.0,
+            "medium_kg": 2000.0,
+            "midget_cajas": 20.0,
+            "midget_kg": 400.0
           },
           {
             "fecha": "6-7",
@@ -112430,10 +112971,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.840",
             "_cajas_raw": 142.0,
             "_kilos_raw": 2840.0,
-            "medium_cajas": 122.0,
-            "medium_kg": 2440.0,
-            "midget_cajas": 17.0,
-            "midget_kg": 340.0
+            "medium_cajas": 115.0,
+            "medium_kg": 2300.0,
+            "midget_cajas": 11.0,
+            "midget_kg": 220.0
           },
           {
             "fecha": "8-7",
@@ -112443,10 +112984,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "300",
             "_cajas_raw": 204.0,
             "_kilos_raw": 300.0,
-            "medium_cajas": 146.0,
-            "medium_kg": 2920.0,
-            "midget_cajas": 39.0,
-            "midget_kg": 780.0
+            "medium_cajas": 142.0,
+            "medium_kg": 2840.0,
+            "midget_cajas": 37.0,
+            "midget_kg": 740.0
           }
         ],
         "tabla_headers": [],
@@ -112579,10 +113120,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.580",
             "_cajas_raw": 79.0,
             "_kilos_raw": 1580.0,
-            "medium_cajas": 62.0,
-            "medium_kg": 1240.0,
-            "midget_cajas": 4.0,
-            "midget_kg": 80.0
+            "medium_cajas": 60.0,
+            "medium_kg": 1200.0,
+            "midget_cajas": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "10-7",
@@ -112592,10 +113133,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.900",
             "_cajas_raw": 145.0,
             "_kilos_raw": 2900.0,
-            "medium_cajas": 91.0,
-            "medium_kg": 1820.0,
-            "midget_cajas": 43.0,
-            "midget_kg": 860.0
+            "medium_cajas": 88.0,
+            "medium_kg": 1760.0,
+            "midget_cajas": 35.0,
+            "midget_kg": 700.0
           },
           {
             "fecha": "11-7",
@@ -112605,10 +113146,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.240",
             "_cajas_raw": 162.0,
             "_kilos_raw": 3240.0,
-            "medium_cajas": 42.0,
-            "medium_kg": 840.0,
-            "midget_cajas": 108.0,
-            "midget_kg": 2160.0
+            "medium_cajas": 40.0,
+            "medium_kg": 800.0,
+            "midget_cajas": 97.0,
+            "midget_kg": 1940.0
           },
           {
             "fecha": "13-7",
@@ -112618,10 +113159,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.780",
             "_cajas_raw": 139.0,
             "_kilos_raw": 2780.0,
-            "medium_cajas": 19.0,
-            "medium_kg": 380.0,
-            "midget_cajas": 110.0,
-            "midget_kg": 2200.0
+            "medium_cajas": 17.0,
+            "medium_kg": 340.0,
+            "midget_cajas": 102.0,
+            "midget_kg": 2040.0
           },
           {
             "fecha": "15-7",
@@ -112631,10 +113172,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.740",
             "_cajas_raw": 137.0,
             "_kilos_raw": 2740.0,
-            "medium_cajas": 56.0,
-            "medium_kg": 1120.0,
-            "midget_cajas": 71.0,
-            "midget_kg": 1420.0
+            "medium_cajas": 55.0,
+            "medium_kg": 1100.0,
+            "midget_cajas": 62.0,
+            "midget_kg": 1240.0
           },
           {
             "fecha": "16-7",
@@ -112644,10 +113185,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.720",
             "_cajas_raw": 136.0,
             "_kilos_raw": 2720.0,
-            "medium_cajas": 101.0,
-            "medium_kg": 2020.0,
-            "midget_cajas": 24.0,
-            "midget_kg": 480.0
+            "medium_cajas": 100.0,
+            "medium_kg": 2000.0,
+            "midget_cajas": 14.0,
+            "midget_kg": 280.0
           },
           {
             "fecha": "17-7",
@@ -112657,10 +113198,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.000",
             "_cajas_raw": 150.0,
             "_kilos_raw": 3000.0,
-            "medium_cajas": 44.0,
-            "medium_kg": 880.0,
-            "midget_cajas": 98.0,
-            "midget_kg": 1960.0
+            "medium_cajas": 40.0,
+            "medium_kg": 800.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           }
         ],
         "tabla_headers": [],
@@ -112873,10 +113414,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.000",
             "_cajas_raw": 150.0,
             "_kilos_raw": 3000.0,
-            "medium_cajas": 88.0,
-            "medium_kg": 1760.0,
-            "midget_cajas": 43.0,
-            "midget_kg": 860.0
+            "medium_cajas": 78.0,
+            "medium_kg": 1560.0,
+            "midget_cajas": 40.0,
+            "midget_kg": 800.0
           },
           {
             "fecha": "20-7",
@@ -112886,10 +113427,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.980",
             "_cajas_raw": 149.0,
             "_kilos_raw": 2980.0,
-            "medium_cajas": 84.0,
-            "medium_kg": 1680.0,
-            "midget_cajas": 40.0,
-            "midget_kg": 800.0
+            "medium_cajas": 70.0,
+            "medium_kg": 1400.0,
+            "midget_cajas": 36.0,
+            "midget_kg": 720.0
           },
           {
             "fecha": "22-7",
@@ -112899,10 +113440,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.680",
             "_cajas_raw": 134.0,
             "_kilos_raw": 2680.0,
-            "medium_cajas": 61.0,
-            "medium_kg": 1220.0,
-            "midget_cajas": 46.0,
-            "midget_kg": 920.0
+            "medium_cajas": 45.0,
+            "medium_kg": 900.0,
+            "midget_cajas": 40.0,
+            "midget_kg": 800.0
           },
           {
             "fecha": "23-7",
@@ -112912,10 +113453,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.720",
             "_cajas_raw": 136.0,
             "_kilos_raw": 2720.0,
-            "medium_cajas": 38.0,
-            "medium_kg": 760.0,
-            "midget_cajas": 94.0,
-            "midget_kg": 1880.0
+            "medium_cajas": 33.0,
+            "medium_kg": 660.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "24-7",
@@ -112925,10 +113466,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.000",
             "_cajas_raw": 150.0,
             "_kilos_raw": 3000.0,
-            "medium_cajas": 113.0,
-            "medium_kg": 2260.0,
-            "midget_cajas": 35.0,
-            "midget_kg": 700.0
+            "medium_cajas": 110.0,
+            "medium_kg": 2200.0,
+            "midget_cajas": 32.0,
+            "midget_kg": 640.0
           },
           {
             "fecha": "25-7",
@@ -112938,10 +113479,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.760",
             "_cajas_raw": 138.0,
             "_kilos_raw": 2760.0,
-            "medium_cajas": 96.0,
-            "medium_kg": 1920.0,
-            "midget_cajas": 39.0,
-            "midget_kg": 780.0
+            "medium_cajas": 82.0,
+            "medium_kg": 1640.0,
+            "midget_cajas": 35.0,
+            "midget_kg": 700.0
           },
           {
             "fecha": "27-7",
@@ -112951,10 +113492,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.680",
             "_cajas_raw": 134.0,
             "_kilos_raw": 2680.0,
-            "medium_cajas": 98.0,
-            "medium_kg": 1960.0,
-            "midget_cajas": 30.0,
-            "midget_kg": 600.0
+            "medium_cajas": 82.0,
+            "medium_kg": 1640.0,
+            "midget_cajas": 27.0,
+            "midget_kg": 540.0
           }
         ],
         "tabla_headers": [],
@@ -113095,10 +113636,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.960",
             "_cajas_raw": 98.0,
             "_kilos_raw": 1960.0,
-            "medium_cajas": 44.0,
-            "medium_kg": 880.0,
-            "midget_cajas": 38.0,
-            "midget_kg": 760.0
+            "medium_cajas": 30.0,
+            "medium_kg": 600.0,
+            "midget_cajas": 36.0,
+            "midget_kg": 720.0
           },
           {
             "fecha": "30-7",
@@ -113108,10 +113649,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.120",
             "_cajas_raw": 106.0,
             "_kilos_raw": 2120.0,
-            "medium_cajas": 64.0,
-            "medium_kg": 1280.0,
-            "midget_cajas": 38.0,
-            "midget_kg": 760.0
+            "medium_cajas": 46.0,
+            "medium_kg": 920.0,
+            "midget_cajas": 36.0,
+            "midget_kg": 720.0
           },
           {
             "fecha": "31-7",
@@ -113121,10 +113662,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.420",
             "_cajas_raw": 121.0,
             "_kilos_raw": 2420.0,
-            "medium_cajas": 34.0,
-            "medium_kg": 680.0,
-            "midget_cajas": 68.0,
-            "midget_kg": 1360.0
+            "medium_cajas": 18.0,
+            "medium_kg": 360.0,
+            "midget_cajas": 65.0,
+            "midget_kg": 1300.0
           },
           {
             "fecha": "1-8",
@@ -113134,10 +113675,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.640",
             "_cajas_raw": 132.0,
             "_kilos_raw": 2640.0,
-            "medium_cajas": 44.0,
-            "medium_kg": 880.0,
-            "midget_cajas": 68.0,
-            "midget_kg": 1360.0
+            "medium_cajas": 30.0,
+            "medium_kg": 600.0,
+            "midget_cajas": 63.0,
+            "midget_kg": 1260.0
           },
           {
             "fecha": "3-8",
@@ -113147,10 +113688,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.720",
             "_cajas_raw": 186.0,
             "_kilos_raw": 3720.0,
-            "medium_cajas": 91.0,
-            "medium_kg": 1820.0,
-            "midget_cajas": 88.0,
-            "midget_kg": 1760.0
+            "medium_cajas": 76.0,
+            "medium_kg": 1520.0,
+            "midget_cajas": 85.0,
+            "midget_kg": 1700.0
           },
           {
             "fecha": "4-8",
@@ -113160,10 +113701,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.620",
             "_cajas_raw": 131.0,
             "_kilos_raw": 2620.0,
-            "medium_cajas": 71.0,
-            "medium_kg": 1420.0,
-            "midget_cajas": 52.0,
-            "midget_kg": 1040.0
+            "medium_cajas": 55.0,
+            "medium_kg": 1100.0,
+            "midget_cajas": 50.0,
+            "midget_kg": 1000.0
           },
           {
             "fecha": "5-8",
@@ -113173,10 +113714,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.840",
             "_cajas_raw": 92.0,
             "_kilos_raw": 1840.0,
-            "medium_cajas": 70.0,
-            "medium_kg": 1400.0,
-            "midget_cajas": 15.0,
-            "midget_kg": 300.0
+            "medium_cajas": 53.0,
+            "medium_kg": 1060.0,
+            "midget_cajas": 12.0,
+            "midget_kg": 240.0
           },
           {
             "fecha": "10-8",
@@ -113186,10 +113727,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.600",
             "_cajas_raw": 130.0,
             "_kilos_raw": 2600.0,
-            "medium_cajas": 18.0,
-            "medium_kg": 360.0,
-            "midget_cajas": 90.0,
-            "midget_kg": 1800.0
+            "medium_cajas": 2.0,
+            "medium_kg": 40.0,
+            "midget_cajas": 88.0,
+            "midget_kg": 1760.0
           }
         ],
         "tabla_headers": [],
@@ -113322,10 +113863,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.840",
             "_cajas_raw": 142.0,
             "_kilos_raw": 2840.0,
-            "medium_cajas": 113.0,
-            "medium_kg": 2260.0,
-            "midget_cajas": 27.0,
-            "midget_kg": 540.0
+            "medium_cajas": 100.0,
+            "medium_kg": 2000.0,
+            "midget_cajas": 25.0,
+            "midget_kg": 500.0
           },
           {
             "fecha": "12-8",
@@ -113335,10 +113876,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.360",
             "_cajas_raw": 118.0,
             "_kilos_raw": 2360.0,
-            "medium_cajas": 31.0,
-            "medium_kg": 620.0,
-            "midget_cajas": 83.0,
-            "midget_kg": 1660.0
+            "medium_cajas": 18.0,
+            "medium_kg": 360.0,
+            "midget_cajas": 80.0,
+            "midget_kg": 1600.0
           },
           {
             "fecha": "13-8",
@@ -113348,10 +113889,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.500",
             "_cajas_raw": 175.0,
             "_kilos_raw": 3500.0,
-            "medium_cajas": 58.0,
-            "medium_kg": 1160.0,
-            "midget_cajas": 115.0,
-            "midget_kg": 2300.0
+            "medium_cajas": 42.0,
+            "medium_kg": 840.0,
+            "midget_cajas": 112.0,
+            "midget_kg": 2240.0
           },
           {
             "fecha": "14-8",
@@ -113361,10 +113902,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.620",
             "_cajas_raw": 131.0,
             "_kilos_raw": 2620.0,
-            "medium_cajas": 46.0,
-            "medium_kg": 920.0,
-            "midget_cajas": 81.0,
-            "midget_kg": 1620.0
+            "medium_cajas": 30.0,
+            "medium_kg": 600.0,
+            "midget_cajas": 78.0,
+            "midget_kg": 1560.0
           },
           {
             "fecha": "15-8",
@@ -113374,10 +113915,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.380",
             "_cajas_raw": 169.0,
             "_kilos_raw": 3380.0,
-            "medium_cajas": 18.0,
-            "medium_kg": 360.0,
-            "midget_cajas": 149.0,
-            "midget_kg": 2980.0
+            "medium_cajas": 2.0,
+            "medium_kg": 40.0,
+            "midget_cajas": 147.0,
+            "midget_kg": 2940.0
           },
           {
             "fecha": "17-8",
@@ -113387,10 +113928,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.520",
             "_cajas_raw": 126.0,
             "_kilos_raw": 2520.0,
-            "medium_cajas": 19.0,
-            "medium_kg": 380.0,
-            "midget_cajas": 98.0,
-            "midget_kg": 1960.0
+            "medium_cajas": 3.0,
+            "medium_kg": 60.0,
+            "midget_cajas": 95.0,
+            "midget_kg": 1900.0
           },
           {
             "fecha": "19-8",
@@ -113400,10 +113941,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.300",
             "_cajas_raw": 165.0,
             "_kilos_raw": 3300.0,
-            "medium_cajas": 21.0,
-            "medium_kg": 420.0,
-            "midget_cajas": 123.0,
-            "midget_kg": 2460.0
+            "medium_cajas": 5.0,
+            "medium_kg": 100.0,
+            "midget_cajas": 118.0,
+            "midget_kg": 2360.0
           }
         ],
         "tabla_headers": [],
@@ -113536,10 +114077,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.740",
             "_cajas_raw": 187.0,
             "_kilos_raw": 3740.0,
-            "medium_cajas": 106.0,
-            "medium_kg": 2120.0,
-            "midget_cajas": 68.0,
-            "midget_kg": 1360.0
+            "medium_cajas": 100.0,
+            "medium_kg": 2000.0,
+            "midget_cajas": 60.0,
+            "midget_kg": 1200.0
           },
           {
             "fecha": "21-8",
@@ -113549,10 +114090,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.900",
             "_cajas_raw": 145.0,
             "_kilos_raw": 2900.0,
-            "medium_cajas": 31.0,
-            "medium_kg": 620.0,
-            "midget_cajas": 105.0,
-            "midget_kg": 2100.0
+            "medium_cajas": 26.0,
+            "medium_kg": 520.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "24-8",
@@ -113562,10 +114103,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.980",
             "_cajas_raw": 149.0,
             "_kilos_raw": 2980.0,
-            "medium_cajas": 27.0,
-            "medium_kg": 540.0,
-            "midget_cajas": 107.0,
-            "midget_kg": 2140.0
+            "medium_cajas": 24.0,
+            "medium_kg": 480.0,
+            "midget_cajas": 97.0,
+            "midget_kg": 1940.0
           },
           {
             "fecha": "25-8",
@@ -113575,10 +114116,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.800",
             "_cajas_raw": 140.0,
             "_kilos_raw": 2800.0,
-            "medium_cajas": 101.0,
-            "medium_kg": 2020.0,
-            "midget_cajas": 28.0,
-            "midget_kg": 560.0
+            "medium_cajas": 96.0,
+            "medium_kg": 1920.0,
+            "midget_cajas": 13.0,
+            "midget_kg": 260.0
           },
           {
             "fecha": "26-8",
@@ -113588,10 +114129,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.820",
             "_cajas_raw": 141.0,
             "_kilos_raw": 2820.0,
-            "medium_cajas": 54.0,
-            "medium_kg": 1080.0,
-            "midget_cajas": 77.0,
-            "midget_kg": 1540.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 70.0,
+            "midget_kg": 1400.0
           },
           {
             "fecha": "27-8",
@@ -113601,10 +114142,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.780",
             "_cajas_raw": 139.0,
             "_kilos_raw": 2780.0,
-            "medium_cajas": 55.0,
-            "medium_kg": 1100.0,
-            "midget_cajas": 77.0,
-            "midget_kg": 1540.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 72.0,
+            "midget_kg": 1440.0
           },
           {
             "fecha": "28-8",
@@ -113614,10 +114155,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.600",
             "_cajas_raw": 80.0,
             "_kilos_raw": 1600.0,
-            "medium_cajas": 7.0,
-            "medium_kg": 140.0,
-            "midget_cajas": 58.0,
-            "midget_kg": 1160.0
+            "medium_cajas": 4.0,
+            "medium_kg": 80.0,
+            "midget_cajas": 48.0,
+            "midget_kg": 960.0
           }
         ],
         "tabla_headers": [],
@@ -113750,10 +114291,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.260",
             "_cajas_raw": 163.0,
             "_kilos_raw": 3260.0,
-            "medium_cajas": 56.0,
-            "medium_kg": 1120.0,
-            "midget_cajas": 97.0,
-            "midget_kg": 1940.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 87.0,
+            "midget_kg": 1740.0
           },
           {
             "fecha": "31-8",
@@ -113763,10 +114304,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.180",
             "_cajas_raw": 159.0,
             "_kilos_raw": 3180.0,
-            "medium_cajas": 27.0,
-            "medium_kg": 540.0,
-            "midget_cajas": 122.0,
-            "midget_kg": 2440.0
+            "medium_cajas": 22.0,
+            "medium_kg": 440.0,
+            "midget_cajas": 114.0,
+            "midget_kg": 2280.0
           },
           {
             "fecha": "1-9",
@@ -113776,10 +114317,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.240",
             "_cajas_raw": 162.0,
             "_kilos_raw": 3240.0,
-            "medium_cajas": 46.0,
-            "medium_kg": 920.0,
-            "midget_cajas": 104.0,
-            "midget_kg": 2080.0
+            "medium_cajas": 40.0,
+            "medium_kg": 800.0,
+            "midget_cajas": 92.0,
+            "midget_kg": 1840.0
           },
           {
             "fecha": "2-9",
@@ -113789,10 +114330,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.380",
             "_cajas_raw": 119.0,
             "_kilos_raw": 2380.0,
-            "medium_cajas": 76.0,
-            "medium_kg": 1520.0,
-            "midget_cajas": 35.0,
-            "midget_kg": 700.0
+            "medium_cajas": 70.0,
+            "medium_kg": 1400.0,
+            "midget_cajas": 28.0,
+            "midget_kg": 560.0
           },
           {
             "fecha": "3-9",
@@ -113802,10 +114343,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.340",
             "_cajas_raw": 167.0,
             "_kilos_raw": 3340.0,
-            "medium_cajas": 120.0,
-            "medium_kg": 2400.0,
-            "midget_cajas": 41.0,
-            "midget_kg": 820.0
+            "medium_cajas": 110.0,
+            "medium_kg": 2200.0,
+            "midget_cajas": 29.0,
+            "midget_kg": 580.0
           },
           {
             "fecha": "4-9",
@@ -113815,10 +114356,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.060",
             "_cajas_raw": 153.0,
             "_kilos_raw": 3060.0,
-            "medium_cajas": 111.0,
-            "medium_kg": 2220.0,
-            "midget_cajas": 38.0,
-            "midget_kg": 760.0
+            "medium_cajas": 98.0,
+            "medium_kg": 1960.0,
+            "midget_cajas": 28.0,
+            "midget_kg": 560.0
           },
           {
             "fecha": "5-9",
@@ -113828,10 +114369,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.240",
             "_cajas_raw": 62.0,
             "_kilos_raw": 1240.0,
-            "medium_cajas": 28.0,
-            "medium_kg": 560.0,
-            "midget_cajas": 31.0,
-            "midget_kg": 620.0
+            "medium_cajas": 10.0,
+            "medium_kg": 200.0,
+            "midget_cajas": 22.0,
+            "midget_kg": 440.0
           }
         ],
         "tabla_headers": [],
@@ -113964,10 +114505,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.840",
             "_cajas_raw": 142.0,
             "_kilos_raw": 2840.0,
-            "medium_cajas": 64.0,
-            "medium_kg": 1280.0,
-            "midget_cajas": 66.0,
-            "midget_kg": 1320.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 50.0,
+            "midget_kg": 1000.0
           },
           {
             "fecha": "8-9",
@@ -113977,10 +114518,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.840",
             "_cajas_raw": 142.0,
             "_kilos_raw": 2840.0,
-            "medium_cajas": 105.0,
-            "medium_kg": 2100.0,
-            "midget_cajas": 24.0,
-            "midget_kg": 480.0
+            "medium_cajas": 91.0,
+            "medium_kg": 1820.0,
+            "midget_cajas": 16.0,
+            "midget_kg": 320.0
           },
           {
             "fecha": "9-9",
@@ -113990,10 +114531,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.200",
             "_cajas_raw": 160.0,
             "_kilos_raw": 3200.0,
-            "medium_cajas": 63.0,
-            "medium_kg": 1260.0,
-            "midget_cajas": 87.0,
-            "midget_kg": 1740.0
+            "medium_cajas": 61.0,
+            "medium_kg": 1220.0,
+            "midget_cajas": 76.0,
+            "midget_kg": 1520.0
           },
           {
             "fecha": "10-9",
@@ -114003,10 +114544,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "3.120",
             "_cajas_raw": 156.0,
             "_kilos_raw": 3120.0,
-            "medium_cajas": 54.0,
-            "medium_kg": 1080.0,
-            "midget_cajas": 96.0,
-            "midget_kg": 1920.0
+            "medium_cajas": 50.0,
+            "medium_kg": 1000.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           },
           {
             "fecha": "11-9",
@@ -114016,10 +114557,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.980",
             "_cajas_raw": 149.0,
             "_kilos_raw": 2980.0,
-            "medium_cajas": 53.0,
-            "medium_kg": 1060.0,
-            "midget_cajas": 87.0,
-            "midget_kg": 1740.0
+            "medium_cajas": 48.0,
+            "medium_kg": 960.0,
+            "midget_cajas": 82.0,
+            "midget_kg": 1640.0
           },
           {
             "fecha": "14-9",
@@ -114029,10 +114570,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "1.920",
             "_cajas_raw": 96.0,
             "_kilos_raw": 1920.0,
-            "medium_cajas": 29.0,
-            "medium_kg": 580.0,
-            "midget_cajas": 56.0,
-            "midget_kg": 1120.0
+            "medium_cajas": 20.0,
+            "medium_kg": 400.0,
+            "midget_cajas": 46.0,
+            "midget_kg": 920.0
           },
           {
             "fecha": "15-9",
@@ -114042,10 +114583,10 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "kilos": "2.660",
             "_cajas_raw": 133.0,
             "_kilos_raw": 2660.0,
-            "medium_cajas": 33.0,
-            "medium_kg": 660.0,
-            "midget_cajas": 93.0,
-            "midget_kg": 1860.0
+            "medium_cajas": 30.0,
+            "medium_kg": 600.0,
+            "midget_cajas": 90.0,
+            "midget_kg": 1800.0
           }
         ],
         "tabla_headers": [],
@@ -114073,6 +114614,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "valor": 114.29,
         "hist": [
           52.76,
+          67.77,
           65.57,
           69.71,
           73.25,
@@ -114081,6 +114623,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           88.2,
           110.62,
           95.9,
+          84.36,
           163.8,
           90.1,
           160.6,
@@ -114099,6 +114642,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "labels": [
           "RG 01-CV",
+          "RG 02-CV",
           "BSI 01-26",
           "DA 01-CV",
           "AA 01-26",
@@ -114107,6 +114651,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RG 04-CV",
           "FV 01-CV",
           "DA 02-CV",
+          "RE 01-CV",
           "BSI 02-26",
           "BSI 03-26",
           "BSI 04-26",
@@ -114125,12 +114670,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 52.76,
         "max": 163.8,
-        "avg": 102.9704
+        "avg": 100.9008
       },
       "Cajas MEDIUM": {
         "valor": 50.0,
         "hist": [
           13.82,
+          25.08,
           22.93,
           26.79,
           27.17,
@@ -114139,6 +114685,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           33.5,
           40.75,
           51.3,
+          29.91,
           80.0,
           31.3,
           60.0,
@@ -114157,6 +114704,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "labels": [
           "RG 01-CV",
+          "RG 02-CV",
           "BSI 01-26",
           "DA 01-CV",
           "AA 01-26",
@@ -114165,6 +114713,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RG 04-CV",
           "FV 01-CV",
           "DA 02-CV",
+          "RE 01-CV",
           "BSI 02-26",
           "BSI 03-26",
           "BSI 04-26",
@@ -114183,12 +114732,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 13.82,
         "max": 108.43,
-        "avg": 45.4171
+        "avg": 44.0385
       },
       "Cajas MIDGET": {
         "valor": 64.29,
         "hist": [
           38.41,
+          40.31,
           40.07,
           41.21,
           43.67,
@@ -114197,6 +114747,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           50.4,
           63.75,
           43.0,
+          46.45,
           80.0,
           53.9,
           100.0,
@@ -114215,6 +114766,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "labels": [
           "RG 01-CV",
+          "RG 02-CV",
           "BSI 01-26",
           "DA 01-CV",
           "AA 01-26",
@@ -114223,6 +114775,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RG 04-CV",
           "FV 01-CV",
           "DA 02-CV",
+          "RE 01-CV",
           "BSI 02-26",
           "BSI 03-26",
           "BSI 04-26",
@@ -114241,12 +114794,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 16.93,
         "max": 100.0,
-        "avg": 54.99
+        "avg": 54.0969
       },
       "Cajas TINY": {
         "valor": 0.0,
         "hist": [
           3.24,
+          3.92,
           2.57,
           4.36,
           2.42,
@@ -114255,6 +114809,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           4.3,
           6.12,
           8.7,
+          8.0,
           3.8,
           4.9,
           0.6,
@@ -114273,6 +114828,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "labels": [
           "RG 01-CV",
+          "RG 02-CV",
           "BSI 01-26",
           "DA 01-CV",
           "AA 01-26",
@@ -114281,6 +114837,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RG 04-CV",
           "FV 01-CV",
           "DA 02-CV",
+          "RE 01-CV",
           "BSI 02-26",
           "BSI 03-26",
           "BSI 04-26",
@@ -114299,12 +114856,13 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 0.0,
         "max": 8.7,
-        "avg": 3.3471
+        "avg": 3.5481
       },
       "Kg Sellados": {
         "valor": 21.86,
         "hist": [
           1118.82,
+          1392.31,
           1311.43,
           1450.0,
           1465.0,
@@ -114313,12 +114871,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           14.2,
           17.25,
           26.2,
+          15.2,
           19.8,
           19.0,
           21.86
         ],
         "labels": [
           "RG 01-CV",
+          "RG 02-CV",
           "BSI 01-26",
           "DA 01-CV",
           "AA 01-26",
@@ -114327,13 +114887,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "RG 04-CV",
           "FV 01-CV",
           "DA 02-CV",
+          "RE 01-CV",
           "BSI 03-26",
           "DA 04-CV",
           "DA 06-CV"
         ],
         "min": 11.5,
         "max": 1631.67,
-        "avg": 592.2275
+        "avg": 608.16
       }
     }
   },

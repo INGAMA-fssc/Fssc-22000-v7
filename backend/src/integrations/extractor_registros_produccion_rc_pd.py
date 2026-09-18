@@ -1601,8 +1601,8 @@ def parse_rc_pd_11_tabla(rows, tab_idx=0):
         kilos_bot = _pn(r_bot, kilos_bot_col) if r_bot else 0
         kilos_sum = kilos_top + kilos_bot
 
-        medium_cajas = (_pn(r_top, 6) or 0) + (_pn(r_bot, 6) if r_bot else 0)
-        midget_cajas = (_pn(r_top, 9) or 0) + (_pn(r_bot, 9) if r_bot else 0)
+        medium_cajas = _pn(r_top, 6) or 0
+        midget_cajas = _pn(r_top, 9) or 0
 
         tabla_rows.append({
             "fecha": item["fecha"],
