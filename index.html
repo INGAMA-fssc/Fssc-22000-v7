@@ -8688,7 +8688,7 @@ function renderTrazTabContent() {
       let t10 = '';
       if (pd10.tabla_rows && pd10.tabla_rows.length) {
         const filtered10 = filterPllas(pd10.tabla_rows);
-      const rows10 = filtered10.map(r => [r.fecha || '-', r.plla || '-', r.cajas || '-', getTipoKg(r, r.kg || '-', r.total_kg || r._kg_raw || 0)]);
+      const rows10 = filtered10.map(r => [r.fecha || '-', r.plla || '-', r.cajas || '-', r.kg || '-', r.total_kg || '-']);
         const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,(isMedium||isMidget) ? getFilteredTotal(filtered10, rx => (rx.total_kg || rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : pd10.tabla_total.total_kg] : null;
         
         let calcMermaKg = pd10.merma_kg;
