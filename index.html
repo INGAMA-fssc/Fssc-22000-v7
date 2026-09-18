@@ -9221,8 +9221,18 @@ ${html11}
             // Helpers to get data
             const getCcVal = (ccCode, varName, idx) => {
                 let ccData = qualityLoteData[ccCode];
-                if (!ccData || !ccData.controles || !ccData.controles[varName]) return '-';
-                let v = ccData.controles[varName];
+                if (!ccData || !ccData.controles) return '-';
+                
+                let targetVarName = varName;
+                if (ccCode === 'RC.CC.05' && currentTrazTipo !== 'TODOS') {
+                    let precalc = `${varName}_${currentTrazTipo}`;
+                    if (ccData.controles[precalc]) {
+                        targetVarName = precalc;
+                    }
+                }
+                
+                if (!ccData.controles[targetVarName]) return '-';
+                let v = ccData.controles[targetVarName];
                 let val = '-';
                 if (v.hist && idx < v.hist.length) val = v.hist[idx];
                 else if (!v.hist) val = v.valor;
@@ -9458,7 +9468,14 @@ ${html11}
                 });
 
             } else if (def.code === 'RC.CC.05') {
-                labels = filterLabelsByTipo(getCcLabels(def.code));
+                let targetVar = '% Danadas';
+                if (currentTrazTipo !== 'TODOS') {
+                    const precalc = `% Danadas_${currentTrazTipo}`;
+                    if (qualityLoteData[def.code] && qualityLoteData[def.code].controles[precalc]) {
+                        targetVar = precalc;
+                    }
+                }
+                labels = (qualityLoteData[def.code] && qualityLoteData[def.code].controles[targetVar] && qualityLoteData[def.code].controles[targetVar].labels) ? qualityLoteData[def.code].controles[targetVar].labels : filterLabelsByTipo(getCcLabels(def.code));
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#ffffff;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">%<br>DA&Ntilde;ADAS<br>< 5%</th>
