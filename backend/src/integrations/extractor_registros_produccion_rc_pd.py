@@ -1161,12 +1161,17 @@ def parse_rc_pd_07_tabla(rows):
 
         if kg is None:
             continue
+            
+        medium_kg = _pn(row, 13) or 0
+        midget_kg = _pn(row, 17) or 0
 
         tabla_rows.append({
             "fecha": fecha_i,
             "plla": plla_h,
             "kg": _fmt_num(kg),
-            "_kg_raw": kg
+            "_kg_raw": kg,
+            "medium_kg": medium_kg,
+            "midget_kg": midget_kg
         })
         kg_vals.append(kg)
 
@@ -1208,6 +1213,8 @@ def parse_rc_pd_08_tabla(rows):
     cur_plla = ""
     cur_kg_sanc = None
     cur_kg_clas = 0
+    cur_medium_clas = 0
+    cur_midget_clas = 0
 
     for row in rows:
         col1 = _cell(row, 1)  # Col B (descripción)
@@ -1225,6 +1232,8 @@ def parse_rc_pd_08_tabla(rows):
             cur_plla = col12 if col12 and col12.isdigit() else ""
             cur_kg_sanc = None
             cur_kg_clas = 0
+            cur_medium_clas = 0
+            cur_midget_clas = 0
             continue
 
         # Fila 'Fecha Quebrado' — esta es la fecha del proceso
@@ -1240,6 +1249,14 @@ def parse_rc_pd_08_tabla(rows):
         if "ALMENDRA SANCOCHADA KG" in col1_up or ("SANCOCHADA" in col1_up and "KG" in col1_up):
             cur_kg_sanc = _pn(row, 4)  # Col E
             continue
+            
+        if col1_up == "MEDIUM":
+            val = _pn(row, 10)
+            if val is not None: cur_medium_clas += val
+            
+        if col1_up == "MIDGET":
+            val = _pn(row, 10)
+            if val is not None: cur_midget_clas += val
 
         # Sumar a clasificada solo Primeras (MEDIUM, MIDGET, TINY) y PEDAZOS
         if col1_up in ("MEDIUM", "MIDGET", "TINY", "PEDAZOS"):
@@ -1257,7 +1274,9 @@ def parse_rc_pd_08_tabla(rows):
                     "fecha": cur_fecha_quebrado,
                     "plla": cur_plla or "—",
                     "kg_sancochada": _fmt_num(cur_kg_sanc),
-                    "_kg_raw": cur_kg_sanc
+                    "_kg_raw": cur_kg_sanc,
+                    "medium_kg": cur_medium_clas,
+                    "midget_kg": cur_midget_clas
                 })
                 kg_sanc_vals.append(cur_kg_sanc)
 
@@ -1267,7 +1286,9 @@ def parse_rc_pd_08_tabla(rows):
                     "fecha": cur_fecha_quebrado,
                     "plla": cur_plla or "—",
                     "kg_clasificada": _fmt_num(kg_1ra),
-                    "_kg_raw": kg_1ra
+                    "_kg_raw": kg_1ra,
+                    "medium_kg": cur_medium_clas,
+                    "midget_kg": cur_midget_clas
                 })
                 kg_clas_vals.append(kg_1ra)
 
@@ -1276,6 +1297,8 @@ def parse_rc_pd_08_tabla(rows):
             cur_plla = ""
             cur_kg_sanc = None
             cur_kg_clas = 0
+            cur_medium_clas = 0
+            cur_midget_clas = 0
 
     total_sanc = _safe_sum(kg_sanc_vals)
     total_clas = _safe_sum(kg_clas_vals)

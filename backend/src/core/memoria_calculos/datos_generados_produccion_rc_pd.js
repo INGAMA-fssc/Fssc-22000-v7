@@ -21681,467 +21681,9 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "tabla_total_general": "—"
       },
       "BSI 06-26": {
-        "rows": 17,
-        "metrics": {
-          "Columna 3": {
-            "valor": 2.0,
-            "hist": [
-              2.0,
-              2.0,
-              2.0,
-              2.0,
-              2.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9"
-            ],
-            "min": 2.0,
-            "max": 2.0,
-            "avg": 2.0
-          },
-          "Columna 4": {
-            "valor": 57.0,
-            "hist": [
-              11.0,
-              10.0,
-              12.0,
-              14.0,
-              10.0,
-              57.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 10.0,
-            "max": 57.0,
-            "avg": 19.0
-          },
-          "REGISTRO PRE - LIMPIEZA Y CLASIFICADO": {
-            "valor": 3420.0,
-            "hist": [
-              660.0,
-              600.0,
-              720.0,
-              840.0,
-              600.0,
-              3420.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 600.0,
-            "max": 3420.0,
-            "avg": 1140.0
-          },
-          "Columna 6": {
-            "valor": 250.0,
-            "hist": [
-              55.0,
-              60.0,
-              51.0,
-              45.0,
-              39.0,
-              250.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 39.0,
-            "max": 250.0,
-            "avg": 83.3333
-          },
-          "Columna 7": {
-            "valor": 15000.0,
-            "hist": [
-              3300.0,
-              3600.0,
-              3060.0,
-              2700.0,
-              2340.0,
-              15000.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 2340.0,
-            "max": 15000.0,
-            "avg": 5000.0
-          },
-          "Columna 8": {
-            "valor": 284.0,
-            "hist": [
-              62.0,
-              61.0,
-              51.0,
-              51.0,
-              59.0,
-              284.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 51.0,
-            "max": 284.0,
-            "avg": 94.6667
-          },
-          "Columna 9": {
-            "valor": 17040.0,
-            "hist": [
-              3720.0,
-              3660.0,
-              3060.0,
-              3060.0,
-              3540.0,
-              17040.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 3060.0,
-            "max": 17040.0,
-            "avg": 5680.0
-          },
-          "Columna 10": {
-            "valor": 289.0,
-            "hist": [
-              60.0,
-              47.0,
-              51.0,
-              57.0,
-              74.0,
-              289.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 47.0,
-            "max": 289.0,
-            "avg": 96.3333
-          },
-          "Columna 11": {
-            "valor": 17340.0,
-            "hist": [
-              3600.0,
-              2820.0,
-              3060.0,
-              3420.0,
-              4440.0,
-              17340.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 2820.0,
-            "max": 17340.0,
-            "avg": 5780.0
-          },
-          "Columna 12": {
-            "valor": 33.0,
-            "hist": [
-              5.0,
-              8.0,
-              7.0,
-              5.0,
-              8.0,
-              33.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 5.0,
-            "max": 33.0,
-            "avg": 11.0
-          },
-          "Columna 13": {
-            "valor": 1980.0,
-            "hist": [
-              300.0,
-              480.0,
-              420.0,
-              300.0,
-              480.0,
-              1980.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 300.0,
-            "max": 1980.0,
-            "avg": 660.0
-          },
-          "Columna 14": {
-            "valor": 706.0,
-            "hist": [
-              184.0,
-              153.0,
-              125.0,
-              124.0,
-              120.0,
-              706.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 120.0,
-            "max": 706.0,
-            "avg": 235.3333
-          },
-          "Lote Proveedor: Lote Trazabilidad:": {
-            "valor": 866.0,
-            "hist": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              866.0,
-              866.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M12"
-            ],
-            "min": 0.0,
-            "max": 866.0,
-            "avg": 247.4286
-          },
-          "RC.PD.03 No. Revisión: 01 Vigente a partir de 15-05-24": {
-            "valor": 913.0,
-            "hist": [
-              193.0,
-              186.0,
-              172.0,
-              172.0,
-              190.0,
-              913.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 172.0,
-            "max": 913.0,
-            "avg": 304.3333
-          },
-          "Columna 17": {
-            "valor": 54780.0,
-            "hist": [
-              11580.0,
-              11160.0,
-              10320.0,
-              10320.0,
-              11400.0,
-              54780.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M12"
-            ],
-            "min": 10320.0,
-            "max": 54780.0,
-            "avg": 18260.0
-          },
-          "BSI 06-26 ORG. 09": {
-            "valor": 913.0,
-            "hist": [
-              56351.8,
-              193.0,
-              379.0,
-              551.0,
-              723.0,
-              913.0,
-              913.0,
-              913.0
-            ],
-            "labels": [
-              "M1",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11"
-            ],
-            "min": 193.0,
-            "max": 56351.8,
-            "avg": 7617.1
-          },
-          "Columna 19": {
-            "valor": 54780.0,
-            "hist": [
-              11580.0,
-              22740.0,
-              33060.0,
-              43380.0,
-              54780.0,
-              54780.0,
-              54780.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11"
-            ],
-            "min": 11580.0,
-            "max": 54780.0,
-            "avg": 39300.0
-          },
-          "Columna 20": {
-            "valor": 0.0,
-            "hist": [
-              44772.0,
-              33612.0,
-              23292.0,
-              12972.0,
-              1572.0,
-              1572.0,
-              1572.0,
-              0.0
-            ],
-            "labels": [
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11",
-              "M12"
-            ],
-            "min": 0.0,
-            "max": 44772.0,
-            "avg": 14920.5
-          }
-        },
-        "latestDate": "",
-        "runs_detail": [],
-        "tabla_rows": [
-          {
-            "fecha": "5-6-26",
-            "prod_acum_kg": "11.580",
-            "_kg_raw": 11580.0,
-            "medium_kg": 3300.0,
-            "midget_kg": 3600.0
-          },
-          {
-            "fecha": "6-6-26",
-            "prod_acum_kg": "11.160",
-            "_kg_raw": 11160.0,
-            "medium_kg": 3600.0,
-            "midget_kg": 2820.0
-          },
-          {
-            "fecha": "8-6-26",
-            "prod_acum_kg": "10.320",
-            "_kg_raw": 10320.0,
-            "medium_kg": 3060.0,
-            "midget_kg": 3060.0
-          },
-          {
-            "fecha": "9-6-26",
-            "prod_acum_kg": "10.320",
-            "_kg_raw": 10320.0,
-            "medium_kg": 2700.0,
-            "midget_kg": 3420.0
-          },
-          {
-            "fecha": "10-6-26",
-            "prod_acum_kg": "11.400",
-            "_kg_raw": 11400.0,
-            "medium_kg": 2340.0,
-            "midget_kg": 4440.0
-          }
-        ],
-        "tabla_headers": [],
-        "tabla_total": {
-          "fecha": "TOTAL",
-          "prod_acum_kg": "54.780"
-        },
-        "tabla_quebrado": [],
-        "tabla_quebrado_total": {},
-        "tabla_clasificada": [],
-        "tabla_clasificada_total": {},
-        "mini_tabla": [],
-        "merma_kg": "—",
-        "merma_pct": "—",
-        "tabla_total_general": "—"
+        "rows": 0,
+        "metrics": {},
+        "latestDate": ""
       },
       "AA 08-26": {
         "rows": 17,
@@ -23102,7 +22644,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           2.0,
           2.0,
           2.0,
-          2.0,
           2.0
         ],
         "labels": [
@@ -23129,13 +22670,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 1.0,
         "max": 2.0,
-        "avg": 1.9231
+        "avg": 1.92
       },
       "Columna 4": {
         "valor": 15.3333,
@@ -23163,7 +22703,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           16.3333,
           14.3333,
           19.3333,
-          19.0,
           17.6667,
           15.3333
         ],
@@ -23191,13 +22730,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 8.8,
         "max": 55.0,
-        "avg": 22.3289
+        "avg": 22.4621
       },
       "REGISTRO PRE - LIMPIEZA Y CLASIFICADO": {
         "valor": 788.5714,
@@ -23225,7 +22763,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           840.0,
           737.1429,
           994.2857,
-          1140.0,
           1060.0,
           788.5714
         ],
@@ -23253,13 +22790,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 440.0,
         "max": 2828.5714,
-        "avg": 1126.1539
+        "avg": 1125.6
       },
       "Columna 6": {
         "valor": 96.3333,
@@ -23287,7 +22823,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           96.6667,
           100.3333,
           105.3333,
-          83.3333,
           86.6667,
           96.3333
         ],
@@ -23315,13 +22850,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 45.5,
         "max": 109.6,
-        "avg": 87.5976
+        "avg": 87.7682
       },
       "Columna 7": {
         "valor": 4954.2857,
@@ -23349,7 +22883,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           4971.4286,
           5160.0,
           5417.1429,
-          5000.0,
           5200.0,
           4954.2857
         ],
@@ -23377,13 +22910,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 2588.5714,
         "max": 5434.2857,
-        "avg": 4407.1978
+        "avg": 4383.4857
       },
       "Columna 8": {
         "valor": 93.0,
@@ -23411,7 +22943,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           100.0,
           98.3333,
           105.0,
-          94.6667,
           96.0,
           93.0
         ],
@@ -23439,13 +22970,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 81.25,
         "max": 139.2,
-        "avg": 101.4455
+        "avg": 101.7167
       },
       "Columna 9": {
         "valor": 4782.8571,
@@ -23473,7 +23003,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           5142.8571,
           5057.1429,
           5400.0,
-          5680.0,
           5760.0,
           4782.8571
         ],
@@ -23501,13 +23030,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 4422.8571,
         "max": 6180.0,
-        "avg": 5096.8407
+        "avg": 5073.5143
       },
       "Columna 10": {
         "valor": 103.3333,
@@ -23535,7 +23063,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           93.0,
           95.0,
           106.3333,
-          96.3333,
           97.0,
           103.3333
         ],
@@ -23563,13 +23090,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 80.5,
         "max": 122.8,
-        "avg": 98.9896
+        "avg": 99.0958
       },
       "Columna 11": {
         "valor": 5314.2857,
@@ -23597,7 +23123,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           4782.8571,
           4885.7143,
           5468.5714,
-          5780.0,
           5820.0,
           5314.2857
         ],
@@ -23625,13 +23150,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 4285.7143,
         "max": 6140.0,
-        "avg": 4996.8681
+        "avg": 4965.5429
       },
       "Columna 12": {
         "valor": 16.3333,
@@ -23659,7 +23183,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           19.3333,
           21.6667,
           22.3333,
-          11.0,
           12.6667,
           16.3333
         ],
@@ -23687,13 +23210,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 10.25,
         "max": 36.4,
-        "avg": 19.4755
+        "avg": 19.8146
       },
       "Columna 13": {
         "valor": 840.0,
@@ -23721,7 +23243,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           994.2857,
           1114.2857,
           1148.5714,
-          660.0,
           760.0,
           840.0
         ],
@@ -23749,13 +23270,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 615.0,
         "max": 1820.0,
-        "avg": 973.2253
+        "avg": 985.7543
       },
       "Columna 14": {
         "valor": 286.6667,
@@ -23783,7 +23303,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           342.6667,
           326.3333,
           373.3333,
-          235.3333,
           240.6667,
           286.6667
         ],
@@ -23811,13 +23330,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
-        "min": 235.3333,
+        "min": 237.3333,
         "max": 470.3333,
-        "avg": 320.0094
+        "avg": 323.3965
       },
       "Lote Proveedor: Lote Trazabilidad:": {
         "valor": 204.6667,
@@ -23845,7 +23363,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           402.0,
           227.7143,
           352.3333,
-          247.4286,
           216.3333,
           204.6667
         ],
@@ -23873,13 +23390,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 12.0,
         "max": 679.0,
-        "avg": 280.2368
+        "avg": 281.5491
       },
       "RC.PD.03 No. Revisión: 01 Vigente a partir de 15-05-24": {
         "valor": 278.0,
@@ -23907,7 +23423,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           278.8571,
           282.5714,
           307.1429,
-          304.3333,
           310.0,
           278.0
         ],
@@ -23935,13 +23450,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 239.5,
         "max": 310.0,
-        "avg": 274.9277
+        "avg": 273.7514
       },
       "Columna 17": {
         "valor": 16680.0,
@@ -23969,7 +23483,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           16731.4286,
           16954.2857,
           18428.5714,
-          18260.0,
           18600.0,
           16680.0
         ],
@@ -23997,13 +23510,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 14370.0,
         "max": 18600.0,
-        "avg": 16495.7802
+        "avg": 16425.2114
       },
       "RG 01-CV CONV. 01": {
         "valor": 8725.0,
@@ -24043,7 +23555,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           39970.0,
           40670.0,
           43260.0,
-          39300.0,
           40208.5714,
           39070.0
         ],
@@ -24071,13 +23582,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 32622.8571,
         "max": 45010.0,
-        "avg": 40392.4331
+        "avg": 40436.1305
       },
       "Columna 20": {
         "valor": 17814.8571,
@@ -24105,7 +23615,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           17849.1429,
           17525.1429,
           20071.7143,
-          14920.5,
           14842.125,
           17814.8571
         ],
@@ -24133,13 +23642,12 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           "DA 06-CV",
           "RG 06-CV",
           "MB 01-CV",
-          "BSI 06-26",
           "AA 08-26",
           "BSI 07-26"
         ],
         "min": 10837.7143,
         "max": 23241.875,
-        "avg": 16042.6401
+        "avg": 16087.5257
       },
       "RG 02-CV CONV. 02": {
         "valor": 8894.7143,
@@ -24404,18 +23912,6 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "min": 10143.2857,
         "max": 10143.2857,
         "avg": 10143.2857
-      },
-      "BSI 06-26 ORG. 09": {
-        "valor": 7617.1,
-        "hist": [
-          7617.1
-        ],
-        "labels": [
-          "BSI 06-26"
-        ],
-        "min": 7617.1,
-        "max": 7617.1,
-        "avg": 7617.1
       },
       "AA 08-26 ORG.08": {
         "valor": 7732.75,
@@ -70651,49 +70147,65 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "13-1-26",
             "plla": "1",
             "kg": "4.000",
-            "_kg_raw": 4000.0
+            "_kg_raw": 4000.0,
+            "medium_kg": 0,
+            "midget_kg": 4000.0
           },
           {
             "fecha": "14-1-26",
             "plla": "2",
             "kg": "6.200",
-            "_kg_raw": 6200.0
+            "_kg_raw": 6200.0,
+            "medium_kg": 4000.0,
+            "midget_kg": 2200.0
           },
           {
             "fecha": "17-1-26",
             "plla": "3",
             "kg": "8.300",
-            "_kg_raw": 8300.0
+            "_kg_raw": 8300.0,
+            "medium_kg": 0,
+            "midget_kg": 8000.0
           },
           {
             "fecha": "19-1-26",
             "plla": "4",
             "kg": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 6000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "20-1-26",
             "plla": "5",
             "kg": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 0,
+            "midget_kg": 4000.0
           },
           {
             "fecha": "22-1-26",
             "plla": "6",
             "kg": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 6000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "24-1-26",
             "plla": "7",
             "kg": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 0,
+            "midget_kg": 3000.0
           },
           {
             "fecha": "26-1-26",
             "plla": "8",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 4200.0,
+            "midget_kg": 1700.0
           }
         ],
         "tabla_headers": [],
@@ -71246,37 +70758,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "28-1-26",
             "plla": "9",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 6000.0
           },
           {
             "fecha": "30-1-26",
             "plla": "10",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 1000.0,
+            "midget_kg": 5000.0
           },
           {
             "fecha": "07/02/26",
             "plla": "11",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 3000.0,
+            "midget_kg": 5000.0
           },
           {
             "fecha": "9-2-26",
             "plla": "12",
             "kg": "8.100",
-            "_kg_raw": 8100.0
+            "_kg_raw": 8100.0,
+            "medium_kg": 2000.0,
+            "midget_kg": 6100.0
           },
           {
             "fecha": "10-2-26",
             "plla": "13",
             "kg": "6.650",
-            "_kg_raw": 6650.0
+            "_kg_raw": 6650.0,
+            "medium_kg": 4400.0,
+            "midget_kg": 400.0
           },
           {
             "fecha": "11-2-26",
             "plla": "14",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 0,
+            "midget_kg": 8000.0
           }
         ],
         "tabla_headers": [],
@@ -71889,43 +71413,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "12-2-26",
             "plla": "15",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 6000.0
           },
           {
             "fecha": "16-2-26",
             "plla": "16",
             "kg": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 1000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "18/02/26",
             "plla": "17",
             "kg": "7.500",
-            "_kg_raw": 7500.0
+            "_kg_raw": 7500.0,
+            "medium_kg": 0,
+            "midget_kg": 6000.0
           },
           {
             "fecha": "19-2-26",
             "plla": "18",
             "kg": "9.050",
-            "_kg_raw": 9050.0
+            "_kg_raw": 9050.0,
+            "medium_kg": 1950.0,
+            "midget_kg": 1700.0
           },
           {
             "fecha": "21-2-26",
             "plla": "19",
             "kg": "5.000",
-            "_kg_raw": 5000.0
+            "_kg_raw": 5000.0,
+            "medium_kg": 0,
+            "midget_kg": 950.0
           },
           {
             "fecha": "23-2-26",
             "plla": "20",
             "kg": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 6000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "24-2-26",
             "plla": "21",
             "kg": "7.500",
-            "_kg_raw": 7500.0
+            "_kg_raw": 7500.0,
+            "medium_kg": 3500.0,
+            "midget_kg": 0
           }
         ],
         "tabla_headers": [],
@@ -72466,43 +72004,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "26-2-26",
             "plla": "22",
             "kg": "7.050",
-            "_kg_raw": 7050.0
+            "_kg_raw": 7050.0,
+            "medium_kg": 0,
+            "midget_kg": 7050.0
           },
           {
             "fecha": "28-2-26",
             "plla": "23",
             "kg": "7.100",
-            "_kg_raw": 7100.0
+            "_kg_raw": 7100.0,
+            "medium_kg": 0,
+            "midget_kg": 6150.0
           },
           {
             "fecha": "02/03/26",
             "plla": "24",
             "kg": "7.300",
-            "_kg_raw": 7300.0
+            "_kg_raw": 7300.0,
+            "medium_kg": 3300.0,
+            "midget_kg": 2650.0
           },
           {
             "fecha": "3-3-26",
             "plla": "25",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 6000.0
           },
           {
             "fecha": "5-3-26",
             "plla": "26",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 5250.0
           },
           {
             "fecha": "7-3-26",
             "plla": "27",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 7000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "9-3-26",
             "plla": "28",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 7000.0,
+            "midget_kg": 0
           }
         ],
         "tabla_headers": [],
@@ -73043,37 +72595,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "10-3-26",
             "plla": "29",
             "kg": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 0,
+            "midget_kg": 3550.0
           },
           {
             "fecha": "11-3-26",
             "plla": "30",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 5000.0
           },
           {
             "fecha": "12/03/26",
             "plla": "31",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 6000.0
           },
           {
             "fecha": "13-3-26",
             "plla": "32",
             "kg": "6.500",
-            "_kg_raw": 6500.0
+            "_kg_raw": 6500.0,
+            "medium_kg": 0,
+            "midget_kg": 5000.0
           },
           {
             "fecha": "14-3-26",
             "plla": "33",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 0,
+            "midget_kg": 7000.0
           },
           {
             "fecha": "16-3-26",
             "plla": "34",
             "kg": "8.090",
-            "_kg_raw": 8090.0
+            "_kg_raw": 8090.0,
+            "medium_kg": 7400.0,
+            "midget_kg": 0
           }
         ],
         "tabla_headers": [],
@@ -73634,37 +73198,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "17-3-26",
             "plla": "35",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 6000.0
           },
           {
             "fecha": "18-3-26",
             "plla": "36",
             "kg": "7.300",
-            "_kg_raw": 7300.0
+            "_kg_raw": 7300.0,
+            "medium_kg": 0,
+            "midget_kg": 3400.0
           },
           {
             "fecha": "21/03/26",
             "plla": "37",
             "kg": "12.000",
-            "_kg_raw": 12000.0
+            "_kg_raw": 12000.0,
+            "medium_kg": 3700.0,
+            "midget_kg": 8300.0
           },
           {
             "fecha": "23-3-26",
             "plla": "38",
             "kg": "7.300",
-            "_kg_raw": 7300.0
+            "_kg_raw": 7300.0,
+            "medium_kg": 0,
+            "midget_kg": 7000.0
           },
           {
             "fecha": "24-3-26",
             "plla": "39",
             "kg": "7.050",
-            "_kg_raw": 7050.0
+            "_kg_raw": 7050.0,
+            "medium_kg": 3150.0,
+            "midget_kg": 3900.0
           },
           {
             "fecha": "25-3-26",
             "plla": "40",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 4050.0,
+            "midget_kg": 0
           }
         ],
         "tabla_headers": [],
@@ -74221,37 +73797,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "26-3-26",
             "plla": "41",
             "kg": "5.800",
-            "_kg_raw": 5800.0
+            "_kg_raw": 5800.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "27-3-26",
             "plla": "42",
             "kg": "7.500",
-            "_kg_raw": 7500.0
+            "_kg_raw": 7500.0,
+            "medium_kg": 0,
+            "midget_kg": 7500.0
           },
           {
             "fecha": "28/03/26",
             "plla": "43",
             "kg": "7.850",
-            "_kg_raw": 7850.0
+            "_kg_raw": 7850.0,
+            "medium_kg": 7550.0,
+            "midget_kg": 0
           },
           {
             "fecha": "30-3-26",
             "plla": "44",
             "kg": "9.000",
-            "_kg_raw": 9000.0
+            "_kg_raw": 9000.0,
+            "medium_kg": 7000.0,
+            "midget_kg": 1700.0
           },
           {
             "fecha": "31-3-26",
             "plla": "45",
             "kg": "5.300",
-            "_kg_raw": 5300.0
+            "_kg_raw": 5300.0,
+            "medium_kg": 0,
+            "midget_kg": 5300.0
           },
           {
             "fecha": "1-4-26",
             "plla": "46",
             "kg": "8.150",
-            "_kg_raw": 8150.0
+            "_kg_raw": 8150.0,
+            "medium_kg": 0,
+            "midget_kg": 5750.0
           }
         ],
         "tabla_headers": [],
@@ -74754,31 +74342,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "4-4-26",
             "plla": "47",
             "kg": "9.600",
-            "_kg_raw": 9600.0
+            "_kg_raw": 9600.0,
+            "medium_kg": 0,
+            "midget_kg": 5600.0
           },
           {
             "fecha": "6-4-26",
             "plla": "48",
             "kg": "14.000",
-            "_kg_raw": 14000.0
+            "_kg_raw": 14000.0,
+            "medium_kg": 11500.0,
+            "midget_kg": 2500.0
           },
           {
             "fecha": "07/04/26",
             "plla": "49",
             "kg": "6.500",
-            "_kg_raw": 6500.0
+            "_kg_raw": 6500.0,
+            "medium_kg": 0,
+            "midget_kg": 6100.0
           },
           {
             "fecha": "8-4-26",
             "plla": "50",
             "kg": "6.800",
-            "_kg_raw": 6800.0
+            "_kg_raw": 6800.0,
+            "medium_kg": 6000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "9-4-26",
             "plla": "51",
             "kg": "10.500",
-            "_kg_raw": 10500.0
+            "_kg_raw": 10500.0,
+            "medium_kg": 0,
+            "midget_kg": 6500.0
           }
         ],
         "tabla_headers": [],
@@ -75365,25 +74963,33 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "10-4-26",
             "plla": "52",
             "kg": "9.800",
-            "_kg_raw": 9800.0
+            "_kg_raw": 9800.0,
+            "medium_kg": 0,
+            "midget_kg": 7000.0
           },
           {
             "fecha": "11-4-26",
             "plla": "53",
             "kg": "12.400",
-            "_kg_raw": 12400.0
+            "_kg_raw": 12400.0,
+            "medium_kg": 5000.0,
+            "midget_kg": 7000.0
           },
           {
             "fecha": "13-4-26",
             "plla": "54",
             "kg": "8.900",
-            "_kg_raw": 8900.0
+            "_kg_raw": 8900.0,
+            "medium_kg": 6500.0,
+            "midget_kg": 900.0
           },
           {
             "fecha": "14-4-26",
             "plla": "55",
             "kg": "14.400",
-            "_kg_raw": 14400.0
+            "_kg_raw": 14400.0,
+            "medium_kg": 4200.0,
+            "midget_kg": 9800.0
           }
         ],
         "tabla_headers": [],
@@ -75980,31 +75586,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "15-4-26",
             "plla": "56",
             "kg": "7.500",
-            "_kg_raw": 7500.0
+            "_kg_raw": 7500.0,
+            "medium_kg": 0,
+            "midget_kg": 5000.0
           },
           {
             "fecha": "16-4-26",
             "plla": "57",
             "kg": "14.000",
-            "_kg_raw": 14000.0
+            "_kg_raw": 14000.0,
+            "medium_kg": 4000.0,
+            "midget_kg": 8500.0
           },
           {
             "fecha": "18/04/26",
             "plla": "58",
             "kg": "12.500",
-            "_kg_raw": 12500.0
+            "_kg_raw": 12500.0,
+            "medium_kg": 12000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "20-4-26",
             "plla": "59",
             "kg": "7.600",
-            "_kg_raw": 7600.0
+            "_kg_raw": 7600.0,
+            "medium_kg": 0,
+            "midget_kg": 5000.0
           },
           {
             "fecha": "21/04",
             "plla": "60",
             "kg": "10.500",
-            "_kg_raw": 10500.0
+            "_kg_raw": 10500.0,
+            "medium_kg": 0,
+            "midget_kg": 7500.0
           }
         ],
         "tabla_headers": [],
@@ -76467,31 +76083,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "22-4-26",
             "plla": "61",
             "kg": "11.000",
-            "_kg_raw": 11000.0
+            "_kg_raw": 11000.0,
+            "medium_kg": 0,
+            "midget_kg": 7500.0
           },
           {
             "fecha": "23-4-26",
             "plla": "62",
             "kg": "13.000",
-            "_kg_raw": 13000.0
+            "_kg_raw": 13000.0,
+            "medium_kg": 0,
+            "midget_kg": 13000.0
           },
           {
             "fecha": "24/04/26",
             "plla": "63",
             "kg": "4.000",
-            "_kg_raw": 4000.0
+            "_kg_raw": 4000.0,
+            "medium_kg": 0,
+            "midget_kg": 4000.0
           },
           {
             "fecha": "25-4-26",
             "plla": "64",
             "kg": "11.000",
-            "_kg_raw": 11000.0
+            "_kg_raw": 11000.0,
+            "medium_kg": 0,
+            "midget_kg": 7500.0
           },
           {
             "fecha": "27-4-26",
             "plla": "65",
             "kg": "7.456",
-            "_kg_raw": 7456.0
+            "_kg_raw": 7456.0,
+            "medium_kg": 7000.0,
+            "midget_kg": 0
           }
         ],
         "tabla_headers": [],
@@ -77016,31 +76642,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "28-4-26",
             "plla": "66",
             "kg": "14.000",
-            "_kg_raw": 14000.0
+            "_kg_raw": 14000.0,
+            "medium_kg": 7000.0,
+            "midget_kg": 7000.0
           },
           {
             "fecha": "29-4-26",
             "plla": "67",
             "kg": "13.400",
-            "_kg_raw": 13400.0
+            "_kg_raw": 13400.0,
+            "medium_kg": 7000.0,
+            "midget_kg": 6000.0
           },
           {
             "fecha": "30-4-26",
             "plla": "68",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 7000.0
           },
           {
             "fecha": "2-5-26",
             "plla": "69",
             "kg": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 0,
+            "midget_kg": 3000.0
           },
           {
             "fecha": "4-5-26",
             "plla": "70",
             "kg": "11.000",
-            "_kg_raw": 11000.0
+            "_kg_raw": 11000.0,
+            "medium_kg": 7000.0,
+            "midget_kg": 4000.0
           }
         ],
         "tabla_headers": [],
@@ -77595,31 +77231,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "5-5-26",
             "plla": "71",
             "kg": "11.000",
-            "_kg_raw": 11000.0
+            "_kg_raw": 11000.0,
+            "medium_kg": 7000.0,
+            "midget_kg": 4000.0
           },
           {
             "fecha": "6-5-26",
             "plla": "72",
             "kg": "8.600",
-            "_kg_raw": 8600.0
+            "_kg_raw": 8600.0,
+            "medium_kg": 0,
+            "midget_kg": 3000.0
           },
           {
             "fecha": "7-5-26",
             "plla": "73",
             "kg": "7.090",
-            "_kg_raw": 7090.0
+            "_kg_raw": 7090.0,
+            "medium_kg": 0,
+            "midget_kg": 2550.0
           },
           {
             "fecha": "8-5-26",
             "plla": "74",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 0,
+            "midget_kg": 7000.0
           },
           {
             "fecha": "10-5-26",
             "plla": "75",
             "kg": "10.130",
-            "_kg_raw": 10130.0
+            "_kg_raw": 10130.0,
+            "medium_kg": 530.0,
+            "midget_kg": 8600.0
           }
         ],
         "tabla_headers": [],
@@ -78234,31 +77880,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "11-5-26",
             "plla": "76",
             "kg": "23",
-            "_kg_raw": 23.0
+            "_kg_raw": 23.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "12-5-26",
             "plla": "77",
             "kg": "11.000",
-            "_kg_raw": 11000.0
+            "_kg_raw": 11000.0,
+            "medium_kg": 0,
+            "midget_kg": 23.0
           },
           {
             "fecha": "13-5-26",
             "plla": "78",
             "kg": "23",
-            "_kg_raw": 23.0
+            "_kg_raw": 23.0,
+            "medium_kg": 0,
+            "midget_kg": 23.0
           },
           {
             "fecha": "14-5-26",
             "plla": "79",
             "kg": "8.700",
-            "_kg_raw": 8700.0
+            "_kg_raw": 8700.0,
+            "medium_kg": 23.0,
+            "midget_kg": 23.0
           },
           {
             "fecha": "15-5-26",
             "plla": "80",
             "kg": "23",
-            "_kg_raw": 23.0
+            "_kg_raw": 23.0,
+            "medium_kg": 23.0,
+            "midget_kg": 0
           }
         ],
         "tabla_headers": [],
@@ -78785,37 +78441,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "16-5-26",
             "plla": "81",
             "kg": "23",
-            "_kg_raw": 23.0
+            "_kg_raw": 23.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "18-5-26",
             "plla": "82",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 0,
+            "midget_kg": 23.0
           },
           {
             "fecha": "19/05/26",
             "plla": "83",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "20-5-26",
             "plla": "84",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "21-5-26",
             "plla": "85",
             "kg": "23",
-            "_kg_raw": 23.0
+            "_kg_raw": 23.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "22-5-26",
             "plla": "86",
             "kg": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 23.0,
+            "midget_kg": 0
           }
         ],
         "tabla_headers": [],
@@ -79342,37 +79010,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "23-5-26",
             "plla": "87",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 8000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "26/05/26",
             "plla": "88",
             "kg": "5.600",
-            "_kg_raw": 5600.0
+            "_kg_raw": 5600.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "28-5-26",
             "plla": "89",
             "kg": "8.250",
-            "_kg_raw": 8250.0
+            "_kg_raw": 8250.0,
+            "medium_kg": 8000.0,
+            "midget_kg": 0
           },
           {
             "fecha": "29-5-26",
             "plla": "90",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 7000.0
           },
           {
             "fecha": "30-5-26",
             "plla": "91",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 0,
+            "midget_kg": 8000.0
           },
           {
             "fecha": "1-6-26",
             "plla": "92",
             "kg": "8.200",
-            "_kg_raw": 8200.0
+            "_kg_raw": 8200.0,
+            "medium_kg": 0,
+            "midget_kg": 8000.0
           }
         ],
         "tabla_headers": [],
@@ -79957,43 +79637,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "6-6-26",
             "plla": "93",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "8-6-26",
             "plla": "94",
             "kg": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           },
           {
             "fecha": "09/06/26",
             "plla": "95",
             "kg": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 0,
+            "midget_kg": 22.0
           },
           {
             "fecha": "10-6-26",
             "plla": "96",
             "kg": "23",
-            "_kg_raw": 23.0
+            "_kg_raw": 23.0,
+            "medium_kg": 23.0,
+            "midget_kg": 0
           },
           {
             "fecha": "11/06",
             "plla": "97",
             "kg": "8.250",
-            "_kg_raw": 8250.0
+            "_kg_raw": 8250.0,
+            "medium_kg": 23.0,
+            "midget_kg": 0
           },
           {
             "fecha": "13-6-26",
             "plla": "98",
             "kg": "10.300",
-            "_kg_raw": 10300.0
+            "_kg_raw": 10300.0,
+            "medium_kg": 23.0,
+            "midget_kg": 23.0
           },
           {
             "fecha": "15-5-26",
             "plla": "99",
             "kg": "4.000",
-            "_kg_raw": 4000.0
+            "_kg_raw": 4000.0,
+            "medium_kg": 0,
+            "midget_kg": 0
           }
         ],
         "tabla_headers": [],
@@ -87158,49 +86852,65 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "14/1/2026",
             "plla": "1",
             "kg_sancochada": "4.000",
-            "_kg_raw": 4000.0
+            "_kg_raw": 4000.0,
+            "medium_kg": 1721.2,
+            "midget_kg": 0
           },
           {
             "fecha": "15/1/2026",
             "plla": "2",
             "kg_sancochada": "6.200",
-            "_kg_raw": 6200.0
+            "_kg_raw": 6200.0,
+            "medium_kg": 2722.1,
+            "midget_kg": 0
           },
           {
             "fecha": "19/1/2026",
             "plla": "3",
             "kg_sancochada": "8.300",
-            "_kg_raw": 8300.0
+            "_kg_raw": 8300.0,
+            "medium_kg": 3469.1,
+            "midget_kg": 0
           },
           {
             "fecha": "20/1/2026",
             "plla": "4",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2218.8,
+            "midget_kg": 0
           },
           {
             "fecha": "21/1/2026",
             "plla": "5",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2061.3,
+            "midget_kg": 0
           },
           {
             "fecha": "23/1/2026",
             "plla": "6",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2818.6,
+            "midget_kg": 0
           },
           {
             "fecha": "26/1/2026",
             "plla": "7",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2490.8,
+            "midget_kg": 0
           },
           {
             "fecha": "27/1/2026",
             "plla": "8",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 3090.1,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -87213,49 +86923,65 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "14/1/2026",
             "plla": "1",
             "kg_clasificada": "1.787,30",
-            "_kg_raw": 1787.3
+            "_kg_raw": 1787.3,
+            "medium_kg": 1721.2,
+            "midget_kg": 0
           },
           {
             "fecha": "15/1/2026",
             "plla": "2",
             "kg_clasificada": "2.842,10",
-            "_kg_raw": 2842.1
+            "_kg_raw": 2842.1,
+            "medium_kg": 2722.1,
+            "midget_kg": 0
           },
           {
             "fecha": "19/1/2026",
             "plla": "3",
             "kg_clasificada": "3.644,90",
-            "_kg_raw": 3644.9
+            "_kg_raw": 3644.9,
+            "medium_kg": 3469.1,
+            "midget_kg": 0
           },
           {
             "fecha": "20/1/2026",
             "plla": "4",
             "kg_clasificada": "2.355,40",
-            "_kg_raw": 2355.4
+            "_kg_raw": 2355.4,
+            "medium_kg": 2218.8,
+            "midget_kg": 0
           },
           {
             "fecha": "21/1/2026",
             "plla": "5",
             "kg_clasificada": "2.256",
-            "_kg_raw": 2256.0
+            "_kg_raw": 2256.0,
+            "medium_kg": 2061.3,
+            "midget_kg": 0
           },
           {
             "fecha": "23/1/2026",
             "plla": "6",
             "kg_clasificada": "3.048,20",
-            "_kg_raw": 3048.2
+            "_kg_raw": 3048.2,
+            "medium_kg": 2818.6,
+            "midget_kg": 0
           },
           {
             "fecha": "26/1/2026",
             "plla": "7",
             "kg_clasificada": "2.673",
-            "_kg_raw": 2673.0
+            "_kg_raw": 2673.0,
+            "medium_kg": 2490.8,
+            "midget_kg": 0
           },
           {
             "fecha": "27/1/2026",
             "plla": "8",
             "kg_clasificada": "3.316,50",
-            "_kg_raw": 3316.5
+            "_kg_raw": 3316.5,
+            "medium_kg": 3090.1,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -87295,37 +87021,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "29/1/2026",
             "plla": "9",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 3064.7,
+            "midget_kg": 0
           },
           {
             "fecha": "31/1/2026",
             "plla": "10",
             "kg_sancochada": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 3137.6,
+            "midget_kg": 0
           },
           {
             "fecha": "9/2/2026",
             "plla": "11",
             "kg_sancochada": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 3070.5,
+            "midget_kg": 0
           },
           {
             "fecha": "10/2/2026",
             "plla": "12",
             "kg_sancochada": "8.100",
-            "_kg_raw": 8100.0
+            "_kg_raw": 8100.0,
+            "medium_kg": 3123.1,
+            "midget_kg": 0
           },
           {
             "fecha": "11/2/2026",
             "plla": "13",
             "kg_sancochada": "6.650",
-            "_kg_raw": 6650.0
+            "_kg_raw": 6650.0,
+            "medium_kg": 2190.4,
+            "midget_kg": 0
           },
           {
             "fecha": "12/2/2026",
             "plla": "14",
             "kg_sancochada": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 3653.8,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -87338,37 +87076,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "29/1/2026",
             "plla": "9",
             "kg_clasificada": "3.325,90",
-            "_kg_raw": 3325.8999999999996
+            "_kg_raw": 3325.8999999999996,
+            "medium_kg": 3064.7,
+            "midget_kg": 0
           },
           {
             "fecha": "31/1/2026",
             "plla": "10",
             "kg_clasificada": "3.333,80",
-            "_kg_raw": 3333.7999999999997
+            "_kg_raw": 3333.7999999999997,
+            "medium_kg": 3137.6,
+            "midget_kg": 0
           },
           {
             "fecha": "9/2/2026",
             "plla": "11",
             "kg_clasificada": "3.287,40",
-            "_kg_raw": 3287.4
+            "_kg_raw": 3287.4,
+            "medium_kg": 3070.5,
+            "midget_kg": 0
           },
           {
             "fecha": "10/2/2026",
             "plla": "12",
             "kg_clasificada": "3.378",
-            "_kg_raw": 3378.0
+            "_kg_raw": 3378.0,
+            "medium_kg": 3123.1,
+            "midget_kg": 0
           },
           {
             "fecha": "11/2/2026",
             "plla": "13",
             "kg_clasificada": "2.336,10",
-            "_kg_raw": 2336.1
+            "_kg_raw": 2336.1,
+            "medium_kg": 2190.4,
+            "midget_kg": 0
           },
           {
             "fecha": "12/2/2026",
             "plla": "14",
             "kg_clasificada": "3.860",
-            "_kg_raw": 3860.0
+            "_kg_raw": 3860.0,
+            "medium_kg": 3653.8,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -87408,43 +87158,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "13/2/2026",
             "plla": "15",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 2759.2,
+            "midget_kg": 0
           },
           {
             "fecha": "18/2/2026",
             "plla": "16",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2457.5,
+            "midget_kg": 0
           },
           {
             "fecha": "19/2/2026",
             "plla": "17",
             "kg_sancochada": "7.500",
-            "_kg_raw": 7500.0
+            "_kg_raw": 7500.0,
+            "medium_kg": 2205.5,
+            "midget_kg": 0
           },
           {
             "fecha": "20/2/2026",
             "plla": "18",
             "kg_sancochada": "9.050",
-            "_kg_raw": 9050.0
+            "_kg_raw": 9050.0,
+            "medium_kg": 3846.7,
+            "midget_kg": 0
           },
           {
             "fecha": "23/2/2026",
             "plla": "19",
             "kg_sancochada": "5.000",
-            "_kg_raw": 5000.0
+            "_kg_raw": 5000.0,
+            "medium_kg": 2166.9,
+            "midget_kg": 0
           },
           {
             "fecha": "24/2/2026",
             "plla": "20",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2670.0,
+            "midget_kg": 0
           },
           {
             "fecha": "25/2/2026",
             "plla": "21",
             "kg_sancochada": "7.500",
-            "_kg_raw": 7500.0
+            "_kg_raw": 7500.0,
+            "medium_kg": 3360.0,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -87457,43 +87221,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "13/2/2026",
             "plla": "15",
             "kg_clasificada": "2.983,70",
-            "_kg_raw": 2983.7
+            "_kg_raw": 2983.7,
+            "medium_kg": 2759.2,
+            "midget_kg": 0
           },
           {
             "fecha": "18/2/2026",
             "plla": "16",
             "kg_clasificada": "2.628,50",
-            "_kg_raw": 2628.5
+            "_kg_raw": 2628.5,
+            "medium_kg": 2457.5,
+            "midget_kg": 0
           },
           {
             "fecha": "19/2/2026",
             "plla": "17",
             "kg_clasificada": "2.422,40",
-            "_kg_raw": 2422.4
+            "_kg_raw": 2422.4,
+            "medium_kg": 2205.5,
+            "midget_kg": 0
           },
           {
             "fecha": "20/2/2026",
             "plla": "18",
             "kg_clasificada": "4.086,10",
-            "_kg_raw": 4086.1
+            "_kg_raw": 4086.1,
+            "medium_kg": 3846.7,
+            "midget_kg": 0
           },
           {
             "fecha": "23/2/2026",
             "plla": "19",
             "kg_clasificada": "2.173,10",
-            "_kg_raw": 2173.1
+            "_kg_raw": 2173.1,
+            "medium_kg": 2166.9,
+            "midget_kg": 0
           },
           {
             "fecha": "24/2/2026",
             "plla": "20",
             "kg_clasificada": "2.814,20",
-            "_kg_raw": 2814.2
+            "_kg_raw": 2814.2,
+            "medium_kg": 2670.0,
+            "midget_kg": 0
           },
           {
             "fecha": "25/2/2026",
             "plla": "21",
             "kg_clasificada": "3.503,40",
-            "_kg_raw": 3503.4
+            "_kg_raw": 3503.4,
+            "medium_kg": 3360.0,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -87533,43 +87311,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "27/2/2026",
             "plla": "22",
             "kg_sancochada": "7.050",
-            "_kg_raw": 7050.0
+            "_kg_raw": 7050.0,
+            "medium_kg": 2506.9,
+            "midget_kg": 0
           },
           {
             "fecha": "2/3/2026",
             "plla": "23",
             "kg_sancochada": "7.100",
-            "_kg_raw": 7100.0
+            "_kg_raw": 7100.0,
+            "medium_kg": 3243.9,
+            "midget_kg": 0
           },
           {
             "fecha": "3/3/2026",
             "plla": "24",
             "kg_sancochada": "7.300",
-            "_kg_raw": 7300.0
+            "_kg_raw": 7300.0,
+            "medium_kg": 3256.6,
+            "midget_kg": 0
           },
           {
             "fecha": "4/3/2026",
             "plla": "25",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 3439.1,
+            "midget_kg": 0
           },
           {
             "fecha": "6/3/2026",
             "plla": "26",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 3154.3,
+            "midget_kg": 0
           },
           {
             "fecha": "9/3/2026",
             "plla": "27",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 3179.2,
+            "midget_kg": 0
           },
           {
             "fecha": "10/3/2026",
             "plla": "28",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 3267.4,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -87582,43 +87374,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "27/2/2026",
             "plla": "22",
             "kg_clasificada": "2.650,20",
-            "_kg_raw": 2650.2000000000003
+            "_kg_raw": 2650.2000000000003,
+            "medium_kg": 2506.9,
+            "midget_kg": 0
           },
           {
             "fecha": "2/3/2026",
             "plla": "23",
             "kg_clasificada": "3.480,20",
-            "_kg_raw": 3480.2000000000003
+            "_kg_raw": 3480.2000000000003,
+            "medium_kg": 3243.9,
+            "midget_kg": 0
           },
           {
             "fecha": "3/3/2026",
             "plla": "24",
             "kg_clasificada": "3.493,50",
-            "_kg_raw": 3493.5
+            "_kg_raw": 3493.5,
+            "medium_kg": 3256.6,
+            "midget_kg": 0
           },
           {
             "fecha": "4/3/2026",
             "plla": "25",
             "kg_clasificada": "3.664,90",
-            "_kg_raw": 3664.9
+            "_kg_raw": 3664.9,
+            "medium_kg": 3439.1,
+            "midget_kg": 0
           },
           {
             "fecha": "6/3/2026",
             "plla": "26",
             "kg_clasificada": "3.396,30",
-            "_kg_raw": 3396.3
+            "_kg_raw": 3396.3,
+            "medium_kg": 3154.3,
+            "midget_kg": 0
           },
           {
             "fecha": "9/3/2026",
             "plla": "27",
             "kg_clasificada": "3.344,40",
-            "_kg_raw": 3344.3999999999996
+            "_kg_raw": 3344.3999999999996,
+            "medium_kg": 3179.2,
+            "midget_kg": 0
           },
           {
             "fecha": "10/3/2026",
             "plla": "28",
             "kg_clasificada": "3.426,70",
-            "_kg_raw": 3426.7000000000003
+            "_kg_raw": 3426.7000000000003,
+            "medium_kg": 3267.4,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -87658,37 +87464,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "11/3/2026",
             "plla": "29",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2624.5,
+            "midget_kg": 0
           },
           {
             "fecha": "12/3/2026",
             "plla": "30",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 3085.8,
+            "midget_kg": 0
           },
           {
             "fecha": "13/3/2026",
             "plla": "31",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 2941.2,
+            "midget_kg": 0
           },
           {
             "fecha": "14/3/2026",
             "plla": "32",
             "kg_sancochada": "6.500",
-            "_kg_raw": 6500.0
+            "_kg_raw": 6500.0,
+            "medium_kg": 2684.2,
+            "midget_kg": 0
           },
           {
             "fecha": "16/3/2026",
             "plla": "33",
             "kg_sancochada": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 3404.5,
+            "midget_kg": 0
           },
           {
             "fecha": "17/3/2026",
             "plla": "34",
             "kg_sancochada": "8.090",
-            "_kg_raw": 8090.0
+            "_kg_raw": 8090.0,
+            "medium_kg": 3483.0,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -87701,37 +87519,49 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "11/3/2026",
             "plla": "29",
             "kg_clasificada": "2.789,90",
-            "_kg_raw": 2789.9
+            "_kg_raw": 2789.9,
+            "medium_kg": 2624.5,
+            "midget_kg": 0
           },
           {
             "fecha": "12/3/2026",
             "plla": "30",
             "kg_clasificada": "3.282",
-            "_kg_raw": 3282.0
+            "_kg_raw": 3282.0,
+            "medium_kg": 3085.8,
+            "midget_kg": 0
           },
           {
             "fecha": "13/3/2026",
             "plla": "31",
             "kg_clasificada": "3.127,30",
-            "_kg_raw": 3127.2999999999997
+            "_kg_raw": 3127.2999999999997,
+            "medium_kg": 2941.2,
+            "midget_kg": 0
           },
           {
             "fecha": "14/3/2026",
             "plla": "32",
             "kg_clasificada": "2.942",
-            "_kg_raw": 2942.0
+            "_kg_raw": 2942.0,
+            "medium_kg": 2684.2,
+            "midget_kg": 0
           },
           {
             "fecha": "16/3/2026",
             "plla": "33",
             "kg_clasificada": "3.619,50",
-            "_kg_raw": 3619.5
+            "_kg_raw": 3619.5,
+            "medium_kg": 3404.5,
+            "midget_kg": 0
           },
           {
             "fecha": "17/3/2026",
             "plla": "34",
             "kg_clasificada": "3.636,50",
-            "_kg_raw": 3636.5
+            "_kg_raw": 3636.5,
+            "medium_kg": 3483.0,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -87846,25 +87676,33 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "11/4/2026",
             "plla": "52",
             "kg_sancochada": "9.800",
-            "_kg_raw": 9800.0
+            "_kg_raw": 9800.0,
+            "medium_kg": 4242.7,
+            "midget_kg": 0
           },
           {
             "fecha": "13/4/2026",
             "plla": "53",
             "kg_sancochada": "12.400",
-            "_kg_raw": 12400.0
+            "_kg_raw": 12400.0,
+            "medium_kg": 5552.2,
+            "midget_kg": 0
           },
           {
             "fecha": "14/4/2026",
             "plla": "54",
             "kg_sancochada": "8.900",
-            "_kg_raw": 8900.0
+            "_kg_raw": 8900.0,
+            "medium_kg": 3573.2,
+            "midget_kg": 0
           },
           {
             "fecha": "15/4/2026",
             "plla": "55",
             "kg_sancochada": "14.400",
-            "_kg_raw": 14400.0
+            "_kg_raw": 14400.0,
+            "medium_kg": 5804.1,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -87877,25 +87715,33 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "11/4/2026",
             "plla": "52",
             "kg_clasificada": "4.481,80",
-            "_kg_raw": 4481.8
+            "_kg_raw": 4481.8,
+            "medium_kg": 4242.7,
+            "midget_kg": 0
           },
           {
             "fecha": "13/4/2026",
             "plla": "53",
             "kg_clasificada": "5.764,90",
-            "_kg_raw": 5764.9
+            "_kg_raw": 5764.9,
+            "medium_kg": 5552.2,
+            "midget_kg": 0
           },
           {
             "fecha": "14/4/2026",
             "plla": "54",
             "kg_clasificada": "3.771,60",
-            "_kg_raw": 3771.6
+            "_kg_raw": 3771.6,
+            "medium_kg": 3573.2,
+            "midget_kg": 0
           },
           {
             "fecha": "15/4/2026",
             "plla": "55",
             "kg_clasificada": "5.952",
-            "_kg_raw": 5952.0
+            "_kg_raw": 5952.0,
+            "medium_kg": 5804.1,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -87985,31 +87831,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "29/4/2026",
             "plla": "66",
             "kg_sancochada": "14.000",
-            "_kg_raw": 14000.0
+            "_kg_raw": 14000.0,
+            "medium_kg": 5458.5,
+            "midget_kg": 0
           },
           {
             "fecha": "30/4/2026",
             "plla": "67",
             "kg_sancochada": "13.400",
-            "_kg_raw": 13400.0
+            "_kg_raw": 13400.0,
+            "medium_kg": 5259.6,
+            "midget_kg": 0
           },
           {
             "fecha": "2/5/2026",
             "plla": "68",
             "kg_sancochada": "7.000",
-            "_kg_raw": 7000.0
+            "_kg_raw": 7000.0,
+            "medium_kg": 3005.5,
+            "midget_kg": 0
           },
           {
             "fecha": "4/5/2026",
             "plla": "69",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2382.3,
+            "midget_kg": 0
           },
           {
             "fecha": "5/5/2026",
             "plla": "70",
             "kg_sancochada": "11.000",
-            "_kg_raw": 11000.0
+            "_kg_raw": 11000.0,
+            "medium_kg": 4774.7,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -88022,31 +87878,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "29/4/2026",
             "plla": "66",
             "kg_clasificada": "5.671,10",
-            "_kg_raw": 5671.1
+            "_kg_raw": 5671.1,
+            "medium_kg": 5458.5,
+            "midget_kg": 0
           },
           {
             "fecha": "30/4/2026",
             "plla": "67",
             "kg_clasificada": "5.484,60",
-            "_kg_raw": 5484.6
+            "_kg_raw": 5484.6,
+            "medium_kg": 5259.6,
+            "midget_kg": 0
           },
           {
             "fecha": "2/5/2026",
             "plla": "68",
             "kg_clasificada": "3.107,40",
-            "_kg_raw": 3107.4
+            "_kg_raw": 3107.4,
+            "medium_kg": 3005.5,
+            "midget_kg": 0
           },
           {
             "fecha": "4/5/2026",
             "plla": "69",
             "kg_clasificada": "2.525,10",
-            "_kg_raw": 2525.1000000000004
+            "_kg_raw": 2525.1000000000004,
+            "medium_kg": 2382.3,
+            "midget_kg": 0
           },
           {
             "fecha": "5/5/2026",
             "plla": "70",
             "kg_clasificada": "5.065,60",
-            "_kg_raw": 5065.599999999999
+            "_kg_raw": 5065.599999999999,
+            "medium_kg": 4774.7,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -88111,31 +87977,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "12/5/2026",
             "plla": "76",
             "kg_sancochada": "8.000",
-            "_kg_raw": 8000.0
+            "_kg_raw": 8000.0,
+            "medium_kg": 3580.3,
+            "midget_kg": 0
           },
           {
             "fecha": "13/5/2026",
             "plla": "77",
             "kg_sancochada": "11.000",
-            "_kg_raw": 11000.0
+            "_kg_raw": 11000.0,
+            "medium_kg": 4580.4,
+            "midget_kg": 0
           },
           {
             "fecha": "14/5/2026",
             "plla": "78",
             "kg_sancochada": "13.000",
-            "_kg_raw": 13000.0
+            "_kg_raw": 13000.0,
+            "medium_kg": 5087.8,
+            "midget_kg": 0
           },
           {
             "fecha": "15/5/2026",
             "plla": "79",
             "kg_sancochada": "8.700",
-            "_kg_raw": 8700.0
+            "_kg_raw": 8700.0,
+            "medium_kg": 3397.0,
+            "midget_kg": 0
           },
           {
             "fecha": "16/5/2026",
             "plla": "80",
             "kg_sancochada": "4.300",
-            "_kg_raw": 4300.0
+            "_kg_raw": 4300.0,
+            "medium_kg": 1832.3,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -88148,31 +88024,41 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "12/5/2026",
             "plla": "76",
             "kg_clasificada": "3.816,10",
-            "_kg_raw": 3816.1000000000004
+            "_kg_raw": 3816.1000000000004,
+            "medium_kg": 3580.3,
+            "midget_kg": 0
           },
           {
             "fecha": "13/5/2026",
             "plla": "77",
             "kg_clasificada": "4.915,80",
-            "_kg_raw": 4915.799999999999
+            "_kg_raw": 4915.799999999999,
+            "medium_kg": 4580.4,
+            "midget_kg": 0
           },
           {
             "fecha": "14/5/2026",
             "plla": "78",
             "kg_clasificada": "5.432,10",
-            "_kg_raw": 5432.1
+            "_kg_raw": 5432.1,
+            "medium_kg": 5087.8,
+            "midget_kg": 0
           },
           {
             "fecha": "15/5/2026",
             "plla": "79",
             "kg_clasificada": "3.575,80",
-            "_kg_raw": 3575.8
+            "_kg_raw": 3575.8,
+            "medium_kg": 3397.0,
+            "midget_kg": 0
           },
           {
             "fecha": "16/5/2026",
             "plla": "80",
             "kg_clasificada": "1.953,90",
-            "_kg_raw": 1953.8999999999999
+            "_kg_raw": 1953.8999999999999,
+            "medium_kg": 1832.3,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -88287,43 +88173,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "17/6/2026",
             "plla": "100",
             "kg_sancochada": "11.200",
-            "_kg_raw": 11200.0
+            "_kg_raw": 11200.0,
+            "medium_kg": 4408.8,
+            "midget_kg": 0
           },
           {
             "fecha": "18/6/2026",
             "plla": "101",
             "kg_sancochada": "4.200",
-            "_kg_raw": 4200.0
+            "_kg_raw": 4200.0,
+            "medium_kg": 1696.3,
+            "midget_kg": 0
           },
           {
             "fecha": "19/6/2026",
             "plla": "102",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2918.1,
+            "midget_kg": 0
           },
           {
             "fecha": "22/6/2026",
             "plla": "103",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2845.2,
+            "midget_kg": 0
           },
           {
             "fecha": "23/6/2026",
             "plla": "104",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2788.5,
+            "midget_kg": 0
           },
           {
             "fecha": "24/6/2026",
             "plla": "105",
             "kg_sancochada": "4.200",
-            "_kg_raw": 4200.0
+            "_kg_raw": 4200.0,
+            "medium_kg": 1619.1,
+            "midget_kg": 0
           },
           {
             "fecha": "25/6/2026",
             "plla": "106",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2703.3,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -88336,43 +88236,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "17/6/2026",
             "plla": "100",
             "kg_clasificada": "4.741,50",
-            "_kg_raw": 4741.5
+            "_kg_raw": 4741.5,
+            "medium_kg": 4408.8,
+            "midget_kg": 0
           },
           {
             "fecha": "18/6/2026",
             "plla": "101",
             "kg_clasificada": "1.819,40",
-            "_kg_raw": 1819.3999999999999
+            "_kg_raw": 1819.3999999999999,
+            "medium_kg": 1696.3,
+            "midget_kg": 0
           },
           {
             "fecha": "19/6/2026",
             "plla": "102",
             "kg_clasificada": "3.206,20",
-            "_kg_raw": 3206.2
+            "_kg_raw": 3206.2,
+            "medium_kg": 2918.1,
+            "midget_kg": 0
           },
           {
             "fecha": "22/6/2026",
             "plla": "103",
             "kg_clasificada": "3.014,90",
-            "_kg_raw": 3014.8999999999996
+            "_kg_raw": 3014.8999999999996,
+            "medium_kg": 2845.2,
+            "midget_kg": 0
           },
           {
             "fecha": "23/6/2026",
             "plla": "104",
             "kg_clasificada": "2.966",
-            "_kg_raw": 2966.0
+            "_kg_raw": 2966.0,
+            "medium_kg": 2788.5,
+            "midget_kg": 0
           },
           {
             "fecha": "24/6/2026",
             "plla": "105",
             "kg_clasificada": "1.759,80",
-            "_kg_raw": 1759.8
+            "_kg_raw": 1759.8,
+            "medium_kg": 1619.1,
+            "midget_kg": 0
           },
           {
             "fecha": "25/6/2026",
             "plla": "106",
             "kg_clasificada": "2.944,80",
-            "_kg_raw": 2944.8
+            "_kg_raw": 2944.8,
+            "medium_kg": 2703.3,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -88462,43 +88376,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "16/7/2026",
             "plla": "121",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2765.0,
+            "midget_kg": 0
           },
           {
             "fecha": "17/7/2026",
             "plla": "122",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2833.9,
+            "midget_kg": 0
           },
           {
             "fecha": "20/7/2026",
             "plla": "123",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2624.3,
+            "midget_kg": 0
           },
           {
             "fecha": "21/7/2026",
             "plla": "124",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2447.1,
+            "midget_kg": 0
           },
           {
             "fecha": "22/7/2026",
             "plla": "125",
             "kg_sancochada": "7.700",
-            "_kg_raw": 7700.0
+            "_kg_raw": 7700.0,
+            "medium_kg": 2822.4,
+            "midget_kg": 0
           },
           {
             "fecha": "23/7/2026",
             "plla": "126",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2766.9,
+            "midget_kg": 0
           },
           {
             "fecha": "24/7/2026",
             "plla": "127",
             "kg_sancochada": "6.700",
-            "_kg_raw": 6700.0
+            "_kg_raw": 6700.0,
+            "medium_kg": 2503.8,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -88511,43 +88439,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "16/7/2026",
             "plla": "121",
             "kg_clasificada": "2.990,70",
-            "_kg_raw": 2990.7
+            "_kg_raw": 2990.7,
+            "medium_kg": 2765.0,
+            "midget_kg": 0
           },
           {
             "fecha": "17/7/2026",
             "plla": "122",
             "kg_clasificada": "3.016",
-            "_kg_raw": 3016.0
+            "_kg_raw": 3016.0,
+            "medium_kg": 2833.9,
+            "midget_kg": 0
           },
           {
             "fecha": "20/7/2026",
             "plla": "123",
             "kg_clasificada": "2.838,70",
-            "_kg_raw": 2838.7000000000003
+            "_kg_raw": 2838.7000000000003,
+            "medium_kg": 2624.3,
+            "midget_kg": 0
           },
           {
             "fecha": "21/7/2026",
             "plla": "124",
             "kg_clasificada": "2.719,60",
-            "_kg_raw": 2719.6
+            "_kg_raw": 2719.6,
+            "medium_kg": 2447.1,
+            "midget_kg": 0
           },
           {
             "fecha": "22/7/2026",
             "plla": "125",
             "kg_clasificada": "3.041,30",
-            "_kg_raw": 3041.3
+            "_kg_raw": 3041.3,
+            "medium_kg": 2822.4,
+            "midget_kg": 0
           },
           {
             "fecha": "23/7/2026",
             "plla": "126",
             "kg_clasificada": "2.992,50",
-            "_kg_raw": 2992.5
+            "_kg_raw": 2992.5,
+            "medium_kg": 2766.9,
+            "midget_kg": 0
           },
           {
             "fecha": "24/7/2026",
             "plla": "127",
             "kg_clasificada": "2.703,80",
-            "_kg_raw": 2703.8
+            "_kg_raw": 2703.8,
+            "medium_kg": 2503.8,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -88612,43 +88554,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "5/8/2026",
             "plla": "136",
             "kg_sancochada": "7.100",
-            "_kg_raw": 7100.0
+            "_kg_raw": 7100.0,
+            "medium_kg": 2751.2,
+            "midget_kg": 0
           },
           {
             "fecha": "8/8/2026",
             "plla": "137",
             "kg_sancochada": "6.250",
-            "_kg_raw": 6250.0
+            "_kg_raw": 6250.0,
+            "medium_kg": 2452.0,
+            "midget_kg": 0
           },
           {
             "fecha": "10/8/2026",
             "plla": "138",
             "kg_sancochada": "9.200",
-            "_kg_raw": 9200.0
+            "_kg_raw": 9200.0,
+            "medium_kg": 3319.7,
+            "midget_kg": 0
           },
           {
             "fecha": "11/8/2026",
             "plla": "139",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2540.3,
+            "midget_kg": 0
           },
           {
             "fecha": "12/8/2026",
             "plla": "140",
             "kg_sancochada": "8.200",
-            "_kg_raw": 8200.0
+            "_kg_raw": 8200.0,
+            "medium_kg": 3237.5,
+            "midget_kg": 0
           },
           {
             "fecha": "14/8/2026",
             "plla": "141",
             "kg_sancochada": "6.300",
-            "_kg_raw": 6300.0
+            "_kg_raw": 6300.0,
+            "medium_kg": 2509.1,
+            "midget_kg": 0
           },
           {
             "fecha": "17/8/2026",
             "plla": "142",
             "kg_sancochada": "8.200",
-            "_kg_raw": 8200.0
+            "_kg_raw": 8200.0,
+            "medium_kg": 3383.1,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -88661,43 +88617,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "5/8/2026",
             "plla": "136",
             "kg_clasificada": "2.916,30",
-            "_kg_raw": 2916.2999999999997
+            "_kg_raw": 2916.2999999999997,
+            "medium_kg": 2751.2,
+            "midget_kg": 0
           },
           {
             "fecha": "8/8/2026",
             "plla": "137",
             "kg_clasificada": "2.590",
-            "_kg_raw": 2590.0
+            "_kg_raw": 2590.0,
+            "medium_kg": 2452.0,
+            "midget_kg": 0
           },
           {
             "fecha": "10/8/2026",
             "plla": "138",
             "kg_clasificada": "3.570,70",
-            "_kg_raw": 3570.7
+            "_kg_raw": 3570.7,
+            "medium_kg": 3319.7,
+            "midget_kg": 0
           },
           {
             "fecha": "11/8/2026",
             "plla": "139",
             "kg_clasificada": "2.713,10",
-            "_kg_raw": 2713.1000000000004
+            "_kg_raw": 2713.1000000000004,
+            "medium_kg": 2540.3,
+            "midget_kg": 0
           },
           {
             "fecha": "12/8/2026",
             "plla": "140",
             "kg_clasificada": "3.475,10",
-            "_kg_raw": 3475.1
+            "_kg_raw": 3475.1,
+            "medium_kg": 3237.5,
+            "midget_kg": 0
           },
           {
             "fecha": "14/8/2026",
             "plla": "141",
             "kg_clasificada": "2.626,10",
-            "_kg_raw": 2626.1
+            "_kg_raw": 2626.1,
+            "medium_kg": 2509.1,
+            "midget_kg": 0
           },
           {
             "fecha": "17/8/2026",
             "plla": "142",
             "kg_clasificada": "3.395,20",
-            "_kg_raw": 3395.2
+            "_kg_raw": 3395.2,
+            "medium_kg": 3383.1,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {
@@ -88787,43 +88757,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "3/9/2026",
             "plla": "157",
             "kg_sancochada": "7.700",
-            "_kg_raw": 7700.0
+            "_kg_raw": 7700.0,
+            "medium_kg": 3061.2,
+            "midget_kg": 0
           },
           {
             "fecha": "4/9/2026",
             "plla": "158",
             "kg_sancochada": "7.200",
-            "_kg_raw": 7200.0
+            "_kg_raw": 7200.0,
+            "medium_kg": 2837.4,
+            "midget_kg": 0
           },
           {
             "fecha": "5/9/2026",
             "plla": "159",
             "kg_sancochada": "7.500",
-            "_kg_raw": 7500.0
+            "_kg_raw": 7500.0,
+            "medium_kg": 2956.4,
+            "midget_kg": 0
           },
           {
             "fecha": "7/9/2026",
             "plla": "160",
             "kg_sancochada": "7.850",
-            "_kg_raw": 7850.0
+            "_kg_raw": 7850.0,
+            "medium_kg": 3072.5,
+            "midget_kg": 0
           },
           {
             "fecha": "8/9/2026",
             "plla": "161",
             "kg_sancochada": "7.250",
-            "_kg_raw": 7250.0
+            "_kg_raw": 7250.0,
+            "medium_kg": 3017.7,
+            "midget_kg": 0
           },
           {
             "fecha": "9/9/2026",
             "plla": "162",
             "kg_sancochada": "4.820",
-            "_kg_raw": 4820.0
+            "_kg_raw": 4820.0,
+            "medium_kg": 1929.3,
+            "midget_kg": 0
           },
           {
             "fecha": "10/9/2026",
             "plla": "163",
             "kg_sancochada": "6.000",
-            "_kg_raw": 6000.0
+            "_kg_raw": 6000.0,
+            "medium_kg": 2532.9,
+            "midget_kg": 0
           }
         ],
         "tabla_quebrado_total": {
@@ -88836,43 +88820,57 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "fecha": "3/9/2026",
             "plla": "157",
             "kg_clasificada": "3.220",
-            "_kg_raw": 3220.0
+            "_kg_raw": 3220.0,
+            "medium_kg": 3061.2,
+            "midget_kg": 0
           },
           {
             "fecha": "4/9/2026",
             "plla": "158",
             "kg_clasificada": "3.012",
-            "_kg_raw": 3012.0
+            "_kg_raw": 3012.0,
+            "medium_kg": 2837.4,
+            "midget_kg": 0
           },
           {
             "fecha": "5/9/2026",
             "plla": "159",
             "kg_clasificada": "3.176,50",
-            "_kg_raw": 3176.5
+            "_kg_raw": 3176.5,
+            "medium_kg": 2956.4,
+            "midget_kg": 0
           },
           {
             "fecha": "7/9/2026",
             "plla": "160",
             "kg_clasificada": "3.290,50",
-            "_kg_raw": 3290.5
+            "_kg_raw": 3290.5,
+            "medium_kg": 3072.5,
+            "midget_kg": 0
           },
           {
             "fecha": "8/9/2026",
             "plla": "161",
             "kg_clasificada": "3.293,70",
-            "_kg_raw": 3293.7
+            "_kg_raw": 3293.7,
+            "medium_kg": 3017.7,
+            "midget_kg": 0
           },
           {
             "fecha": "9/9/2026",
             "plla": "162",
             "kg_clasificada": "2.069,20",
-            "_kg_raw": 2069.2
+            "_kg_raw": 2069.2,
+            "medium_kg": 1929.3,
+            "midget_kg": 0
           },
           {
             "fecha": "10/9/2026",
             "plla": "163",
             "kg_clasificada": "2.687,70",
-            "_kg_raw": 2687.7000000000003
+            "_kg_raw": 2687.7000000000003,
+            "medium_kg": 2532.9,
+            "midget_kg": 0
           }
         ],
         "tabla_clasificada_total": {

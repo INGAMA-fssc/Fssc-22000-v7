@@ -75,17 +75,17 @@ window.onunhandledrejection = function(event) {
 <!-- Local Data Files (Offline Fallback & Real Production Data) -->
 
 <!-- Nuevas rutas en español de la Memoria de Cálculos del Backend -->
-<script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc.js?v=8"></script>
-<script src="backend/src/core/memoria_calculos/configuracion_rangos_registros.js?v=7"></script>
-<script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js?v=7"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=10"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js?v=8"></script>
-<script src="backend/src/core/memoria_calculos/metadatos_lotes_produccion.js?v=10"></script>
-<script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js?v=7"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=8"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js?v=8"></script>
-<script src="backend/src/core/memoria_calculos/metadatos_planta_calidad.js?v=7"></script>
-<script src="backend/src/core/memoria_calculos/datos_balance_flujo_zafra.js?v=11"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc.js?v=9"></script>
+<script src="backend/src/core/memoria_calculos/configuracion_rangos_registros.js?v=8"></script>
+<script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js?v=8"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=11"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js?v=9"></script>
+<script src="backend/src/core/memoria_calculos/metadatos_lotes_produccion.js?v=11"></script>
+<script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js?v=8"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=9"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js?v=9"></script>
+<script src="backend/src/core/memoria_calculos/metadatos_planta_calidad.js?v=8"></script>
+<script src="backend/src/core/memoria_calculos/datos_balance_flujo_zafra.js?v=12"></script>
 
 <style>
 
@@ -8065,6 +8065,49 @@ function setTrazTab(num) {
 }
 
 function renderTrazTabContent() {
+
+  // -- Lógica de Filtrado por Tipo (MEDIUM/MIDGET) --
+  const currentTipo = (typeof currentTrazTipo !== 'undefined') ? currentTrazTipo.toUpperCase() : 'TODOS';
+  const isMedium = currentTipo === 'MEDIUM';
+  const isMidget = currentTipo === 'MIDGET';
+  
+  // Buscar qué PLLAs tienen el tipo seleccionado en RC.PD.07
+  let validPllas = null; // null = sin filtro
+  if (isMedium || isMidget) {
+    validPllas = new Set();
+    const pd07Data = getTabData('RC.PD.07', currentTrazLote);
+    if (pd07Data && pd07Data.tabla_rows) {
+      pd07Data.tabla_rows.forEach(r => {
+        if (isMedium && r.medium_kg && r.medium_kg > 0) validPllas.add(r.plla.toString());
+        if (isMidget && r.midget_kg && r.midget_kg > 0) validPllas.add(r.plla.toString());
+      });
+    }
+  }
+
+  function filterPllas(rowsArr) {
+    if (!validPllas) return rowsArr;
+    return rowsArr.filter(r => r.plla && validPllas.has(r.plla.toString()));
+  }
+
+  function getFilteredTotal(filteredRows, defaultTotalStr) {
+    if (isMedium) {
+      const sum = filteredRows.reduce((acc, r) => acc + (r.medium_kg || 0), 0);
+      return sum > 0 ? sum.toLocaleString('en-US') : defaultTotalStr;
+    }
+    if (isMidget) {
+      const sum = filteredRows.reduce((acc, r) => acc + (r.midget_kg || 0), 0);
+      return sum > 0 ? sum.toLocaleString('en-US') : defaultTotalStr;
+    }
+    return defaultTotalStr;
+  }
+
+  
+  function getTipoKg(r, defaultKg) {
+    if (isMedium && r.medium_kg !== undefined) return r.medium_kg.toLocaleString('en-US');
+    if (isMidget && r.midget_kg !== undefined) return r.midget_kg.toLocaleString('en-US');
+    return defaultKg;
+  }
+
   const panel = document.getElementById('trazContentPanel');
   if (!panel) return;
 
@@ -8542,8 +8585,9 @@ function renderTrazTabContent() {
     const pd07 = getTabData('RC.PD.07', currentTrazLote);
     let html07 = sectionHdr('RC.PD.07','Ingreso y Salida de MPSC a Sancochado','sec-green');
     if (pd07 && pd07.tabla_rows && pd07.tabla_rows.length) {
-      const rows07 = pd07.tabla_rows.map(r => [r.fecha, r.plla, r.kg]);
-      const tot07 = pd07.tabla_total ? [pd07.tabla_total.fecha, pd07.tabla_total.plla, pd07.tabla_total.kg] : null;
+      const filtered07 = filterPllas(pd07.tabla_rows);
+      const rows07 = filtered07.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg)]);
+      const tot07 = pd07.tabla_total ? [pd07.tabla_total.fecha, pd07.tabla_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered07, pd07.tabla_total.kg) : pd07.tabla_total.kg] : null;
       
       let merma07Row = null;
       const vB07 = safeNum(pd06from07?.tabla_total?.total_kg_despacho);
@@ -8563,16 +8607,18 @@ function renderTrazTabContent() {
     let html08b = sectionHdr('RC.PD.08','Rendimiento Almendra Pelada — Clasificada (Tipo y Calidad) — Recortada','sec-yellow');
     if (pd08) {
       if (pd08.tabla_quebrado && pd08.tabla_quebrado.length) {
-        const rA = pd08.tabla_quebrado.map(r => [r.fecha, r.plla, r.kg_sancochada]);
-        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, pd08.tabla_quebrado_total.kg_sancochada] : null;
+        const filtered08a = filterPllas(pd08.tabla_quebrado);
+        const rA = filtered08a.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_sancochada)]);
+        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08a, pd08.tabla_quebrado_total.kg_sancochada) : pd08.tabla_quebrado_total.kg_sancochada] : null;
         const mA = null;
         html08a += buildTableHtml(['FECHA', 'Nº PLLA', 'KILOS'], rA, tA, mA, '', ['center', 'center', 'right']);
       } else {
         html08a += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
       }
       if (pd08.tabla_clasificada && pd08.tabla_clasificada.length) {
-        const rB = pd08.tabla_clasificada.map(r => [r.fecha, r.plla, r.kg_clasificada]);
-        const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, pd08.tabla_clasificada_total.kg_clasificada] : null;
+        const filtered08b = filterPllas(pd08.tabla_clasificada);
+        const rB = filtered08b.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_clasificada)]);
+        const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08b, pd08.tabla_clasificada_total.kg_clasificada) : pd08.tabla_clasificada_total.kg_clasificada] : null;
         
         let mB = null;
         if (pd08.tabla_quebrado_total && pd08.tabla_quebrado_total.kg_sancochada && tB) {
@@ -8610,7 +8656,8 @@ function renderTrazTabContent() {
     const pd09 = getTabData('RC.PD.09', currentTrazLote);
     let html09 = sectionHdr('RC.PD.09','Control de Almendra Pelada Deshidratada (Ingreso esta cantidad de Kilos por que no ingresa las podridas, y chia)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
-      const rows09 = pd09.tabla_rows.map(r => [r.fecha || '—', r.plla || '—', r.kg_salida || r.kilos || '—']);
+      const filtered09 = filterPllas(pd09.tabla_rows);
+      const rows09 = filtered09.map(r => [r.fecha || '-', r.plla || '-', r.kg_salida || r.kilos || '-']);
       const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—'] : null;
       const hdrs09 = ['FECHA', 'N° PLLA', 'KG SALIDA'];
       
@@ -8640,7 +8687,8 @@ function renderTrazTabContent() {
     if (pd10) {
       let t10 = '';
       if (pd10.tabla_rows && pd10.tabla_rows.length) {
-        const rows10 = pd10.tabla_rows.map(r => [r.fecha, r.plla, r.cajas, r.kilos, r.total_kg]);
+        const filtered10 = filterPllas(pd10.tabla_rows);
+      const rows10 = filtered10.map(r => [r.fecha || '-', r.plla || '-', r.cajas || '-', r.kg || '-']);
         const tot10 = pd10.tabla_total ? [pd10.tabla_total.fecha,'',pd10.tabla_total.cajas,pd10.tabla_total.kilos,pd10.tabla_total.total_kg] : null;
         
         let calcMermaKg = pd10.merma_kg;
@@ -8731,8 +8779,8 @@ function renderTrazTabContent() {
     let html11 = sectionHdr('RC.PD.11','Control de Sellado','sec-green');
     if (pd11 && pd11.tabla_rows && pd11.tabla_rows.length) {
       // Renderizar filas individualmente 1 a 1 tal como vienen del extractor
-      const rows11 = pd11.tabla_rows.map(r => {
-        const cajasStr = (r._cajas_raw !== undefined && r._cajas_raw !== null && r._cajas_raw !== 0) ? Math.round(r._cajas_raw).toString() : '—';
+      const filtered11 = filterPllas(pd11.tabla_rows);
+      const rows11 = filtered11.map(r => [r.fecha || '-', r.plla || '-', r.cajas || '-', r.kg || '-']);
         const kilosStr = (r._kilos_raw !== undefined && r._kilos_raw !== null && r._kilos_raw !== 0) ? Number(r._kilos_raw).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' kg' : '—';
         const fechaFmt = formatTrazFecha(r.fecha);
         return [fechaFmt, r.plla || '—', (r.lote && r.lote !== '—') ? r.lote : '—', cajasStr, kilosStr];
@@ -8783,8 +8831,8 @@ function renderTrazTabContent() {
     const pd12 = getTabData('RC.PD.12', currentTrazLote);
     let html12 = sectionHdr('RC.PD.12', 'Almacen de Producto Terminado', 'sec-blue');
     if (pd12 && pd12.tabla_rows && pd12.tabla_rows.length) {
-      const rows12 = pd12.tabla_rows.map(r => {
-        const cajasIng = r.caja_ing ? Math.round(r.caja_ing).toString() : '0';
+      const filtered12 = filterPllas(pd12.tabla_rows);
+      const rows12 = filtered12.map(r => [r.fecha || '-', r.plla || '-', r.cajas || '-', r.kg || '-']);
         const cajasSal = r.caja_sal ? Math.round(r.caja_sal).toString() : '0';
         const saldo = r.saldo ? Math.round(r.saldo).toString() : '0';
         return [r.fecha || '—', r.plla || '—', cajasIng, cajasSal, saldo, r.lotes || ''];
@@ -10491,6 +10539,7 @@ function renderTopProductionSummary() {
   const el = document.getElementById('topProductionSummarySection');
 
   if (!el) return;
+
 
 
 
@@ -18975,7 +19024,7 @@ function renderModulos(){
 
     var v=m.id;if(v==='kpis')v='sgia';else if(v==='documentos')v='clausulas';else if(v==='cultura2')v='cultura';else if(v==='trazabilidad')v='calidad';
 
-    h+='<div class="card elev" style="cursor:pointer" onclick="setView(\''+v+'\')"><div style="display:flex;gap:12px"><div style="width:36px;height:36px;border-radius:8px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;font-size:16px">'+m.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:14px">'+m.l+'</div><span class="tag">'+m.c+'</span></div><div class="muted" style="font-size:12px;margin-top:4px">'+m.d+'</div></div></div></div>';
+    h+='<div class="card elev" style="cursor:pointer" onclick="setView(''+v+'')"><div style="display:flex;gap:12px"><div style="width:36px;height:36px;border-radius:8px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;font-size:16px">'+m.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:14px">'+m.l+'</div><span class="tag">'+m.c+'</span></div><div class="muted" style="font-size:12px;margin-top:4px">'+m.d+'</div></div></div></div>';
 
   });
 
@@ -24908,7 +24957,7 @@ if (document.readyState === 'loading') {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="backend/src/core/memoria_calculos/export_word.js?v=24"></script>
+<script src="backend/src/core/memoria_calculos/export_word.js?v=25"></script>
 
 <script>
 function exportTrazabilidadToWord() {
