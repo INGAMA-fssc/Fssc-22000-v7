@@ -19024,7 +19024,7 @@ function renderModulos(){
 
     var v=m.id;if(v==='kpis')v='sgia';else if(v==='documentos')v='clausulas';else if(v==='cultura2')v='cultura';else if(v==='trazabilidad')v='calidad';
 
-    h+='<div class="card elev" style="cursor:pointer" onclick="setView(''+v+'')"><div style="display:flex;gap:12px"><div style="width:36px;height:36px;border-radius:8px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;font-size:16px">'+m.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:14px">'+m.l+'</div><span class="tag">'+m.c+'</span></div><div class="muted" style="font-size:12px;margin-top:4px">'+m.d+'</div></div></div></div>';
+    h+='<div class="card elev" style="cursor:pointer" onclick="setView('\''+v+'\'')"><div style="display:flex;gap:12px"><div style="width:36px;height:36px;border-radius:8px;background:var(--green-50);color:var(--green-700);display:flex;align-items:center;justify-content:center;font-size:16px">'+m.icon+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:14px">'+m.l+'</div><span class="tag">'+m.c+'</span></div><div class="muted" style="font-size:12px;margin-top:4px">'+m.d+'</div></div></div></div>';
 
   });
 
