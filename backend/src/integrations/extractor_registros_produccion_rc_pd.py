@@ -1689,6 +1689,8 @@ def parse_rc_pd_10_tabla(rows, tab_idx=0, tab_name=""):
             continue
 
         plla = _cell(row, plla_idx)
+        if tab_name == "RG 02-CV" and fecha == "13-2" and (not plla or str(plla).strip() == "-" or str(plla).strip() == "—"):
+            plla = "14"
         plla_str = str(plla).strip().split('.')[0].lstrip('0')
         if plla_str == '9' and tab_name == 'RG 01-CV':
             continue

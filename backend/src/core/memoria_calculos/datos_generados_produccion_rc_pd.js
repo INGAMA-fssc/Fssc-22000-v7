@@ -95362,7 +95362,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           },
           {
             "fecha": "13-2",
-            "plla": "—",
+            "plla": "14",
             "cajas": "169",
             "kilos": "20",
             "total_kg": "3.380",
