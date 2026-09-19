@@ -8046,7 +8046,7 @@ function onTrazTipoChange(tipo) {
   const selCal = document.getElementById('calidadTipoSelect');
   if (selCal) selCal.value = tipo;
   if (typeof renderTrazTabContent === 'function') renderTrazTabContent();
-  if (typeof renderCalidadTabContent === 'function') renderCalidadTabContent();
+  if (typeof renderCalidad === 'function') renderCalidad();
 }
 
 function setTrazViewMode(mode) {
