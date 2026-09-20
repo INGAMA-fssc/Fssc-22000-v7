@@ -1867,7 +1867,7 @@ def summarize_code(code):
                     merged[key] = {
                         'valor': round_half_up(sum(numeric_payloads) / len(numeric_payloads), 2),
                         'hist': [round_half_up(value, 2) for value in numeric_payloads],
-                        'labels': [(item.get('__fecha__') or item.get('__tab_name__', f'Planilla {i+1}')) for i, item in enumerate(values) if isinstance(item.get(key, {}), dict) and isinstance(item.get(key).get('valor'), (int, float))]
+                        'labels': [(item.get('__fecha__') or item.get('__tab_name__', f'Planilla {i+1}')) for i, item in enumerate(values) if isinstance(item.get(key), dict) and isinstance(item.get(key).get('valor'), (int, float))]
                     }
                     continue
             list_items = [item[key] for item in values if isinstance(item.get(key), list)]
