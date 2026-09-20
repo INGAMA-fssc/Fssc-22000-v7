@@ -8599,9 +8599,8 @@ function renderTrazTabContent() {
     const pd07 = getTabData('RC.PD.07', currentTrazLote);
     let html07 = sectionHdr('RC.PD.07','Ingreso y Salida de MPSC a Sancochado','sec-green');
     if (pd07 && pd07.tabla_rows && pd07.tabla_rows.length) {
-      const filtered07 = filterPllas(pd07.tabla_rows);
-      const rows07 = filtered07.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg, r._kg_raw)]);
-      const tot07 = pd07.tabla_total ? [pd07.tabla_total.fecha, pd07.tabla_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered07, rx => isMedium ? rx.medium_kg : rx.midget_kg) : pd07.tabla_total.kg] : null;
+      const rows07 = pd07.tabla_rows.map(r => [r.fecha, r.plla, r.kg || '-']);
+      const tot07 = pd07.tabla_total ? [pd07.tabla_total.fecha, pd07.tabla_total.plla, pd07.tabla_total.kg || '-'] : null;
       
       let merma07Row = null;
       const vB07 = safeNum(pd06from07?.tabla_total?.total_kg_despacho);
@@ -8621,18 +8620,16 @@ function renderTrazTabContent() {
     let html08b = sectionHdr('RC.PD.08','Rendimiento Almendra Pelada — Clasificada (Tipo y Calidad) — Recortada','sec-yellow');
     if (pd08) {
       if (pd08.tabla_quebrado && pd08.tabla_quebrado.length) {
-        const filtered08a = filterPllas(pd08.tabla_quebrado);
-        const rA = filtered08a.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_sancochada, r._kg_raw)]);
-        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08a, rx => (rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : pd08.tabla_quebrado_total.kg_sancochada] : null;
+        const rA = pd08.tabla_quebrado.map(r => [r.fecha, r.plla, r.kg_sancochada || '-']);
+        const tA = pd08.tabla_quebrado_total ? [pd08.tabla_quebrado_total.fecha, pd08.tabla_quebrado_total.plla, pd08.tabla_quebrado_total.kg_sancochada || '-'] : null;
         const mA = null;
         html08a += buildTableHtml(['FECHA', 'Nº PLLA', 'KILOS'], rA, tA, mA, '', ['center', 'center', 'right']);
       } else {
         html08a += `<p style="color:var(--ink-400);font-size:12px;padding:8px;">Sin datos para este lote.</p>`;
       }
       if (pd08.tabla_clasificada && pd08.tabla_clasificada.length) {
-        const filtered08b = filterPllas(pd08.tabla_clasificada);
-        const rB = filtered08b.map(r => [r.fecha, r.plla, getTipoKg(r, r.kg_clasificada, r._kg_raw)]);
-        const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, (isMedium||isMidget) ? getFilteredTotal(filtered08b, rx => isMedium ? rx.medium_kg : rx.midget_kg) : pd08.tabla_clasificada_total.kg_clasificada] : null;
+        const rB = pd08.tabla_clasificada.map(r => [r.fecha, r.plla, r.kg_clasificada || '-']);
+        const tB = pd08.tabla_clasificada_total ? [pd08.tabla_clasificada_total.fecha, pd08.tabla_clasificada_total.plla, pd08.tabla_clasificada_total.kg_clasificada || '-'] : null;
         
         let mB = null;
         if (pd08.tabla_quebrado_total && pd08.tabla_quebrado_total.kg_sancochada && tB) {
@@ -8670,9 +8667,8 @@ function renderTrazTabContent() {
     const pd09 = getTabData('RC.PD.09', currentTrazLote);
     let html09 = sectionHdr('RC.PD.09','Control de Almendra Pelada Deshidratada (Ingreso esta cantidad de Kilos por que no ingresa las podridas, y chia)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
-      const filtered09 = filterPllas(pd09.tabla_rows);
-      const rows09 = filtered09.map(r => [r.fecha || '-', r.plla || '-', getTipoKg(r, r.kg_salida || r.kilos || '-', r._kg_raw || 0)]);
-      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', (isMedium||isMidget) ? getFilteredTotal(filtered09, rx => (rx._kg_raw || 0) * (isMedium ? (pllaRatios[rx.plla]?.medium||0) : (pllaRatios[rx.plla]?.midget||0))) : (pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—')] : null;
+      const rows09 = pd09.tabla_rows.map(r => [r.fecha || '-', r.plla || '-', r.kg_salida || r.kilos || '-']);
+      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—'] : null;
       const hdrs09 = ['FECHA', 'N° PLLA', 'KG SALIDA'];
       
       let merma09 = null;
