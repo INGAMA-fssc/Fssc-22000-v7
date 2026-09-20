@@ -992,13 +992,23 @@ def parse_rc_cc_06(rows):
     reembazadas = []
     labels = []
     
-    # Para Trazabilidad 360
+    # Para Trazabilidad 360 y Tipos
     from collections import defaultdict
     trazabilidad_por_fecha = defaultdict(lambda: 0.0)
+    
+    by_tipo = defaultdict(lambda: {
+        'reembazadas': [],
+        'labels': [],
+        'trazabilidad_por_fecha': defaultdict(lambda: 0.0)
+    })
 
     for row in rows[1:]:
         if len(row) < 13:
             continue
+            
+        tipo_str = str(row[5] or "").strip().upper()
+        if not tipo_str:
+            tipo_str = "UNKNOWN"
             
         # Lógica original (Tendencias)
         value = to_float(row[11])
@@ -1006,6 +1016,9 @@ def parse_rc_cc_06(rows):
             reembazadas.append(value)
             label = ' '.join(part for part in [str(row[2] or '').strip(), str(row[4] or '').strip()] if part)
             labels.append(label or f'M{len(reembazadas)}')
+            
+            by_tipo[tipo_str]['reembazadas'].append(value)
+            by_tipo[tipo_str]['labels'].append(label or f'M{len(by_tipo[tipo_str]["reembazadas"])}')
             
         # Lógica Trazabilidad 360 (Verificadas + Reembazadas) agrupadas por fecha
         raw_fecha = str(row[2]).strip()
@@ -1018,7 +1031,10 @@ def parse_rc_cc_06(rows):
             
             reemb = to_float(row[11]) or 0.0
             verif = to_float(row[12]) or 0.0
-            trazabilidad_por_fecha[fecha_norm] += (reemb + verif)
+            total_val = reemb + verif
+            
+            trazabilidad_por_fecha[fecha_norm] += total_val
+            by_tipo[tipo_str]['trazabilidad_por_fecha'][fecha_norm] += total_val
 
     promedio = mean(reembazadas)
     if promedio is None:
@@ -1035,11 +1051,27 @@ def parse_rc_cc_06(rows):
             'total_cajas': total
         })
 
-    return {
+    res = {
         'Cajas Reembazadas (Promedio)': make_series_payload(reembazadas, labels, 'mean'),
         'Estado Reemplazo': status,
         'trazabilidad_360': trazabilidad_360
     }
+    
+    # Pre-calculated data per type
+    for t_key, metrics in by_tipo.items():
+        if not t_key or t_key == "UNKNOWN":
+            continue
+        res[f'Cajas Reembazadas (Promedio)_{t_key}'] = make_series_payload(metrics['reembazadas'], metrics['labels'], 'mean')
+        
+        traz_tipo = []
+        for fecha_norm, total in metrics['trazabilidad_por_fecha'].items():
+            traz_tipo.append({
+                'fecha': fecha_norm,
+                'total_cajas': total
+            })
+        res[f'trazabilidad_360_{t_key}'] = traz_tipo
+        
+    return res
 
 
 def _is_fail_cell(raw):

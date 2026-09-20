@@ -79,7 +79,7 @@ window.onunhandledrejection = function(event) {
 <!-- Local Data Files (Offline Fallback & Real Production Data) -->
 
 <!-- Nuevas rutas en español de la Memoria de Cálculos del Backend -->
-<script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc_v11.js"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc_v12.js"></script>
 <script src="backend/src/core/memoria_calculos/configuracion_rangos_registros.js?v=9"></script>
 <script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js?v=9"></script>
 <script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=12"></script>
@@ -9528,7 +9528,13 @@ ${html11}
 
             } else if (def.code === 'RC.CC.06') {
                 let cc06Data = qualityLoteData['RC.CC.06'] || {};
-                let traz360 = (cc06Data.controles && cc06Data.controles.trazabilidad_360 && cc06Data.controles.trazabilidad_360.valor) ? cc06Data.controles.trazabilidad_360.valor : [];
+                
+                let targetTraz = 'trazabilidad_360';
+                if (currentTrazTipo !== 'TODOS' && cc06Data.controles && cc06Data.controles[`trazabilidad_360_${currentTrazTipo}`]) {
+                    targetTraz = `trazabilidad_360_${currentTrazTipo}`;
+                }
+                
+                let traz360 = (cc06Data.controles && cc06Data.controles[targetTraz] && cc06Data.controles[targetTraz].valor) ? cc06Data.controles[targetTraz].valor : [];
                 theadHtml = `<tr>
                     <th style="width:100px; text-align:center; border:1px solid #000; padding:4px; background:#f4cccc;">FECHA</th>
                     <th style="text-align:center; border:1px solid #000; padding:4px; background:#d9d9d9;">CANTIDAD DE<br>BOLSAS</th>
@@ -9865,8 +9871,12 @@ ${html11}
                     }
                     if (window.AGGREGATES_BY_TAB_GENERATED && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey] && window.AGGREGATES_BY_TAB_GENERATED[qTargetKey]['RC.CC.06']) {
                         const rc06 = window.AGGREGATES_BY_TAB_GENERATED[qTargetKey]['RC.CC.06'].controles;
-                        if (rc06 && rc06['Cajas Reembazadas (Promedio)'] && rc06['Cajas Reembazadas (Promedio)'].hist) {
-                            totalReembazadas = rc06['Cajas Reembazadas (Promedio)'].hist.reduce((a,b)=>a+b, 0);
+                        let targetPromedio = 'Cajas Reembazadas (Promedio)';
+                        if (currentTrazTipo !== 'TODOS' && rc06 && rc06[`Cajas Reembazadas (Promedio)_${currentTrazTipo}`]) {
+                            targetPromedio = `Cajas Reembazadas (Promedio)_${currentTrazTipo}`;
+                        }
+                        if (rc06 && rc06[targetPromedio] && rc06[targetPromedio].hist) {
+                            totalReembazadas = rc06[targetPromedio].hist.reduce((a,b)=>a+b, 0);
                         }
                     }
                     
