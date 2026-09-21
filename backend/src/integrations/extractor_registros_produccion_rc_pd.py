@@ -1171,7 +1171,10 @@ def parse_rc_pd_07_tabla(rows):
 
         kg_z  = _pn(row, 25)  # Col Z
         kg_aa = _pn(row, 26)  # Col AA
-        kg = kg_z if (kg_z and 0 < kg_z < 500000) else (kg_aa if (kg_aa and 0 < kg_aa < 500000) else None)
+        if kg_z and 0 < kg_z < 100 and kg_aa and kg_aa > 100:
+            kg = kg_aa
+        else:
+            kg = kg_z if (kg_z and 0 < kg_z < 500000) else (kg_aa if (kg_aa and 0 < kg_aa < 500000) else None)
 
         if kg is None:
             continue
