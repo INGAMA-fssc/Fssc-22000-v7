@@ -1711,7 +1711,14 @@ def parse_rc_pd_10_tabla(rows, tab_idx=0, tab_name=""):
             continue
 
         kilos_fijo = 20
-        total_kg = round(cajas * kilos_fijo, 4) if cajas else None
+        total_kg_sheet = _pn(row, 5)
+        if total_kg_sheet is None:
+            total_kg_sheet = _pn(row, 31)
+        
+        if total_kg_sheet is not None:
+            total_kg = total_kg_sheet
+        else:
+            total_kg = round(cajas * kilos_fijo, 4) if cajas else None
 
         medium_cajas = _pn(row, 7) or 0
         midget_cajas = _pn(row, 10) or 0
