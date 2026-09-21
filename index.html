@@ -22524,7 +22524,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
                 ctx.textBaseline = 'bottom';
 
-                const labelText = `${dataset.limitType}: ${dataset.limitVal}${typeof meta !== 'undefined' && meta.unidad ? meta.unidad : '%'}`;
+                const labelText = `${dataset.limitType}: ${dataset.limitVal}%`;
 
                 ctx.fillText(labelText, right - 5, y - 4);
 
@@ -22548,7 +22548,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
               if (val !== null && val !== undefined) {
 
-                const text = val.toFixed(2) + (typeof meta !== 'undefined' && meta.unidad ? meta.unidad : '%');
+                const text = val.toFixed(2) + '%';
 
                 const textWidth = ctx.measureText(text).width;
 
