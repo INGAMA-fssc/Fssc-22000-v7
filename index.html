@@ -21752,6 +21752,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
       afterDatasetsDraw(chart) {
         const { ctx, chartArea: { right } } = chart;
         ctx.save();
+        const drawnRects = [];
         chart.data.datasets.forEach((dataset, datasetIndex) => {
           const metaDataset = chart.getDatasetMeta(datasetIndex);
           if (dataset.isLimitLine) {
@@ -21773,7 +21774,22 @@ function drawGeneralRCCCChart(code, retries = 0) {
           metaDataset.data.forEach((element, index) => {
             const val = dataset.data[index];
             if (val !== null && val !== undefined) {
-              ctx.fillText(val.toFixed(2) + '%', element.x, element.y - 5);
+              const text = val.toFixed(2) + '%';
+              const textWidth = ctx.measureText(text).width;
+              let bestY = element.y - 5;
+              let attempt = 0, direction = 1, step = 11, overlap = true;
+              while (overlap && attempt < 12) {
+                overlap = drawnRects.some(r => !(element.x + textWidth/2 < r.x - r.w/2 || element.x - textWidth/2 > r.x + r.w/2 || bestY + 2 < r.y - r.h || bestY - 10 > r.y));
+                if (overlap) {
+                  bestY = (element.y - 5) + (Math.floor(attempt/2) + 1) * step * direction;
+                  direction *= -1;
+                  attempt++;
+                }
+              }
+              if (attempt < 12) {
+                ctx.fillText(text, element.x, bestY);
+                drawnRects.push({x: element.x, y: bestY, w: textWidth + 4, h: 10});
+              }
             }
           });
         });
@@ -22474,7 +22490,107 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
         }
 
-      }
+      },
+
+      plugins: [{
+
+        id: 'datalabels_plugin',
+
+        afterDatasetsDraw(chart) {
+
+          const { ctx, chartArea: { right } } = chart;
+
+          ctx.save();
+
+          const drawnRects = [];
+
+          chart.data.datasets.forEach((dataset, datasetIndex) => {
+
+            const metaDataset = chart.getDatasetMeta(datasetIndex);
+
+            if (dataset.isLimitLine) {
+
+              const lastEl = metaDataset.data[metaDataset.data.length - 1];
+
+              if (lastEl) {
+
+                const { y } = lastEl.tooltipPosition();
+
+                ctx.fillStyle = dataset.borderColor;
+
+                ctx.font = 'bold 9px var(--sans)';
+
+                ctx.textAlign = 'right';
+
+                ctx.textBaseline = 'bottom';
+
+                const labelText = `${dataset.limitType}: ${dataset.limitVal}${typeof meta !== 'undefined' && meta.unidad ? meta.unidad : '%'}`;
+
+                ctx.fillText(labelText, right - 5, y - 4);
+
+              }
+
+              return;
+
+            }
+
+            ctx.fillStyle = dataset.borderColor || '#374151';
+
+            ctx.font = 'bold 9.5px var(--mono)';
+
+            ctx.textAlign = 'center';
+
+            ctx.textBaseline = 'bottom';
+
+            metaDataset.data.forEach((element, index) => {
+
+              const val = dataset.data[index];
+
+              if (val !== null && val !== undefined) {
+
+                const text = val.toFixed(2) + (typeof meta !== 'undefined' && meta.unidad ? meta.unidad : '%');
+
+                const textWidth = ctx.measureText(text).width;
+
+                let bestY = element.y - 5;
+
+                let attempt = 0, direction = 1, step = 11, overlap = true;
+
+                while (overlap && attempt < 12) {
+
+                  overlap = drawnRects.some(r => !(element.x + textWidth/2 < r.x - r.w/2 || element.x - textWidth/2 > r.x + r.w/2 || bestY + 2 < r.y - r.h || bestY - 10 > r.y));
+
+                  if (overlap) {
+
+                    bestY = (element.y - 5) + (Math.floor(attempt/2) + 1) * step * direction;
+
+                    direction *= -1;
+
+                    attempt++;
+
+                  }
+
+                }
+
+                if (attempt < 12) {
+
+                  ctx.fillText(text, element.x, bestY);
+
+                  drawnRects.push({x: element.x, y: bestY, w: textWidth + 4, h: 10});
+
+                }
+
+              }
+
+            });
+
+          });
+
+          ctx.restore();
+
+        }
+
+      }]
 
     });
 
@@ -24655,14 +24771,11 @@ function drawGeneralRCCCChart(code, retries = 0) {
         const { ctx, chartArea: { right } } = chart;
 
         ctx.save();
-
-        
+        const drawnRects = [];
 
         chart.data.datasets.forEach((dataset, datasetIndex) => {
 
           const metaDataset = chart.getDatasetMeta(datasetIndex);
-
-          
 
           if (dataset.isLimitLine) {
 
@@ -24682,7 +24795,7 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
               ctx.textBaseline = 'bottom';
 
-              const labelText = `${dataset.limitType}: ${dataset.limitVal}${meta.unidad || ''}`;
+              const labelText = `${dataset.limitType}: ${dataset.limitVal}${typeof meta !== 'undefined' && meta.unidad ? meta.unidad : ''}`;
 
               ctx.fillText(labelText, right - 5, y - 4);
 
@@ -24691,8 +24804,6 @@ function drawGeneralRCCCChart(code, retries = 0) {
             return;
 
           }
-
-          
 
           // Draw data values above each point
 
@@ -24704,27 +24815,37 @@ function drawGeneralRCCCChart(code, retries = 0) {
 
           ctx.textBaseline = 'bottom';
 
-          
-
           metaDataset.data.forEach((element, index) => {
 
             const val = dataset.data[index];
 
             if (val !== null && val !== undefined) {
 
-              const formattedVal = val.toFixed(2) + (meta.unidad || '');
+              const text = val.toFixed(2) + (typeof meta !== 'undefined' && meta.unidad ? meta.unidad : '');
 
               const { x, y } = element.tooltipPosition();
 
-              ctx.fillText(formattedVal, x, y - 5);
+              const textWidth = ctx.measureText(text).width;
+              let bestY = y - 5;
+              let attempt = 0, direction = 1, step = 11, overlap = true;
+              while (overlap && attempt < 12) {
+                overlap = drawnRects.some(r => !(x + textWidth/2 < r.x - r.w/2 || x - textWidth/2 > r.x + r.w/2 || bestY + 2 < r.y - r.h || bestY - 10 > r.y));
+                if (overlap) {
+                  bestY = (y - 5) + (Math.floor(attempt/2) + 1) * step * direction;
+                  direction *= -1;
+                  attempt++;
+                }
+              }
+              if (attempt < 12) {
+                ctx.fillText(text, x, bestY);
+                drawnRects.push({x: x, y: bestY, w: textWidth + 4, h: 10});
+              }
 
             }
 
           });
 
         });
-
-        
 
         ctx.restore();
 
