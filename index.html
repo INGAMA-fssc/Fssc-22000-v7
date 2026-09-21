@@ -8672,7 +8672,7 @@ function renderTrazTabContent() {
     let html09 = sectionHdr('RC.PD.09','Control de Almendra Pelada Deshidratada (Ingreso esta cantidad de Kilos por que no ingresa las podridas, y chia)','sec-yellow');
     if (pd09 && pd09.tabla_rows && pd09.tabla_rows.length) {
       const rows09 = pd09.tabla_rows.map(r => [r.fecha || '-', r.plla || '-', r.kg_salida || r.kilos || '-']);
-      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', pd09.tabla_total.plla || '', pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—'] : null;
+      const tot09 = pd09.tabla_total ? [pd09.tabla_total.fecha || 'TOTAL', '', pd09.tabla_total.kg_salida || pd09.tabla_total.kilos || '—'] : null;
       const hdrs09 = ['FECHA', 'N° PLLA', 'KG SALIDA'];
       
       let merma09 = null;
@@ -8742,7 +8742,7 @@ function renderTrazTabContent() {
         }
 
         const merma10 = calcMermaKg && calcMermaKg !== '—' ? ['MERMA', '', '', calcMermaPct, calcMermaKg] : null;
-        t10 = buildTableHtml(['Fecha (B)','N°PLLA (C)','Cajas (AE)','Kg/Caja','Total Kg'], rows10, tot10, merma10, '', ['center', 'center', 'right', 'right', 'right']);
+        t10 = buildTableHtml(['FECHA','N° PLLA','CAJAS','KG/CAJA','TOTAL KG'], rows10, tot10, merma10, '', ['center', 'center', 'right', 'right', 'right']);
       }
 
       let mini10 = '';
