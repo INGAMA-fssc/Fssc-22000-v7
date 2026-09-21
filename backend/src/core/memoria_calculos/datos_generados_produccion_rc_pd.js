@@ -93817,30 +93817,30 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         "rows": 210,
         "metrics": {
           "Temp Deshidratacion C": {
-            "valor": 68.7405,
+            "valor": 68.4966,
             "hist": [
-              68.7405
+              68.4966
             ],
             "labels": [
               "Proceso"
             ],
-            "min": 68.7405,
-            "max": 68.7405,
-            "avg": 68.7405,
-            "sum": 68.7405
+            "min": 68.4966,
+            "max": 68.4966,
+            "avg": 68.4966,
+            "sum": 68.4966
           },
           "% Humedad Final": {
-            "valor": 3.1143,
+            "valor": 3.1375,
             "hist": [
-              3.1143
+              3.1375
             ],
             "labels": [
               "Proceso"
             ],
-            "min": 3.1143,
-            "max": 3.1143,
-            "avg": 3.1143,
-            "sum": 3.1143
+            "min": 3.1375,
+            "max": 3.1375,
+            "avg": 3.1375,
+            "sum": 3.1375
           },
           "% Cumplimiento PCC-01": {
             "valor": 100.0,
@@ -93905,7 +93905,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "10.1%",
               "11.6%",
               "18.6%",
-              "—",
+              "12.0%",
               "12.0%"
             ],
             "labels": [
@@ -93926,7 +93926,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
               "3.0%",
               "3.1%",
               "3.1%",
-              "—",
+              "3.3%",
               "3.1%"
             ],
             "labels": [
@@ -93980,6 +93980,14 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
             "temp_avg": 70.19,
             "hum_final": 3.1,
             "consec_75c": 3,
+            "cumple_2h_75c": true
+          },
+          {
+            "nombre": "Planilla 3 - PLLA 2 (Noche)",
+            "temp_max": 79.0,
+            "temp_avg": 66.5,
+            "hum_final": 3.3,
+            "consec_75c": 7,
             "cumple_2h_75c": true
           },
           {
@@ -96071,7 +96079,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           66.8043,
           68.9035,
           67.264,
-          68.7405,
+          68.4966,
           68.4917,
           68.7105,
           67.0,
@@ -96111,7 +96119,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 64.1579,
         "max": 69.5781,
-        "avg": 66.6969
+        "avg": 66.6875
       },
       "% Humedad Final": {
         "valor": 3.2714,
@@ -96133,7 +96141,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
           3.34,
           3.15,
           3.2333,
-          3.1143,
+          3.1375,
           3.1429,
           3.1833,
           3.2571,
@@ -96173,7 +96181,7 @@ window.PRODUCCION_AGGREGATES_GENERATED = {
         ],
         "min": 2.8186,
         "max": 3.4,
-        "avg": 3.1947
+        "avg": 3.1956
       },
       "% Cumplimiento PCC-01": {
         "valor": 100.0,

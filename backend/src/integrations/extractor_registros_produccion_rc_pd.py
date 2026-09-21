@@ -1391,6 +1391,9 @@ def parse_rc_pd_09_tabla(rows):
         n13_num = None
         if n13 and re.match(r'^\d+$', n13.strip()):
             n13_num = int(n13.strip())
+        elif g6_num is not None and n13 and "Plla" in n13:
+            n13_num = g6_num + 1
+
 
         if g6_num is not None or n13_num is not None:
             fecha_impar = c2 if (c2 and re.search(r'\d{1,2}[/-]\d{1,2}', c2)) else ""
