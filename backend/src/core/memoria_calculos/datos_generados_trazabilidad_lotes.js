@@ -1107,13 +1107,13 @@ window.TRAZABILIDAD_DATA = {
       "evaluacion_inocuidad": "Se encuentra dentro de los límites y parámetros establecidos por la norma FSSC 22000."
     },
     "rc_tr_04": {
-      "custodia_cliente_cajas": 851,
+      "custodia_cliente_cajas": 871,
       "almacen_riberalta_cajas": 0,
       "almacen_lapaz_cajas": 0,
       "en_transito_cajas": 0,
       "desglose_calidades": {
-        "medium": 415.0,
-        "midget": 365.0,
+        "medium": 350.0,
+        "midget": 450.0,
         "tinny": 7.0,
         "chipped": 39.0,
         "broken_ab": 11.0,
@@ -1121,8 +1121,8 @@ window.TRAZABILIDAD_DATA = {
         "broken_e": 2.0
       },
       "materiales_embalaje": {
-        "bolsas_usadas": 851,
-        "cartones_usados": 851,
+        "bolsas_usadas": 871,
+        "cartones_usados": 871,
         "cinta_engomada": "OK (Controlado RC.IS.02)"
       }
     },

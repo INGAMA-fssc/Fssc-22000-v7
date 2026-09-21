@@ -8091,9 +8091,9 @@ function renderTrazTabContent() {
   // Buscar qué PLLAs tienen el tipo seleccionado usando RC.PD.10
   let validPllas = null; // null = sin filtro
   if (isMedium || isMidget) {
-    validPllas = new Set();
     const pd10Data = getTabData('RC.PD.10', currentTrazLote);
-    if (pd10Data && pd10Data.tabla_rows) {
+    if (pd10Data && pd10Data.tabla_rows && pd10Data.tabla_rows.length > 0) {
+      validPllas = new Set();
       pd10Data.tabla_rows.forEach(r => {
         if (r.plla) {
           if (isMedium && r.medium_kg && r.medium_kg > 0) validPllas.add(r.plla.toString());

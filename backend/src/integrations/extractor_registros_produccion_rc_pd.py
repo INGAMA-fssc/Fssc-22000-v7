@@ -1163,7 +1163,7 @@ def parse_rc_pd_07_tabla(rows):
         plla_h  = _cell(row, 7)   # Col H = N° PLLA
 
         # Filtrar filas sin PLLA número (col H debe ser dígito 1-20)
-        if not plla_h or not re.match(r'^\d{1,2}$', plla_h.strip()):
+        if not plla_h or not re.match(r'^\d+$', plla_h.strip()):
             continue
         # Fecha en col I debe tener patrón de fecha
         if not fecha_i or not re.search(r'\d{1,2}[/-]\d{1,2}', fecha_i):
@@ -1385,11 +1385,11 @@ def parse_rc_pd_09_tabla(rows):
             continue
 
         g6_num = None
-        if g6 and re.match(r'^\d{1,2}$', g6.strip()):
+        if g6 and re.match(r'^\d+$', g6.strip()):
             g6_num = int(g6.strip())
 
         n13_num = None
-        if n13 and re.match(r'^\d{1,2}$', n13.strip()):
+        if n13 and re.match(r'^\d+$', n13.strip()):
             n13_num = int(n13.strip())
 
         if g6_num is not None or n13_num is not None:
