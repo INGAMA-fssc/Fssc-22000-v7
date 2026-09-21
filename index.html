@@ -9774,21 +9774,37 @@ ${html11}
       if (!has13 && !has10) labelTarget = "En almacenes Riberalta =";
       else if (has13 && !has10) labelTarget = "En almacenes La Paz =";
 
-      let row1 = `<tr><td style="border:1px solid #000; padding:4px; text-align:right;">${labelTarget}</td><td style="border:1px solid #000; padding:4px; text-align:left;">
+      let rowsHtml = '';
+      if (currentTrazTipo === 'TODOS') {
+          rowsHtml = `<tr><td style="border:1px solid #000; padding:4px; text-align:right;">${labelTarget}</td><td style="border:1px solid #000; padding:4px; text-align:left;">
               ${med + mid} cajas : &nbsp;&nbsp;&nbsp;&nbsp; ${med} <strong>MEDIUM</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${mid} <strong>MIDGET</strong>
-          </td></tr>`;
-      let row2 = `<tr><td style="border:1px solid #000; padding:4px; text-align:right;">${labelTarget}</td><td style="border:1px solid #000; padding:4px; text-align:left;">
+          </td></tr>
+          <tr><td style="border:1px solid #000; padding:4px; text-align:right;">${labelTarget}</td><td style="border:1px solid #000; padding:4px; text-align:left;">
                 ${tinny + bab + bn + be + chipped} cajas : &nbsp;&nbsp;&nbsp;&nbsp; ${tinny} <strong>TINNY</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${chipped} <strong>CHIPPED</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${bab} <strong>BROKEN A &amp; B</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${bn} <strong>BROKEN N</strong> &nbsp;&nbsp;&nbsp;&nbsp; ${be} <strong>BROKEN E</strong>
             </td></tr>`;
+      } else {
+          let typeVal = 0;
+          if (currentTrazTipo === 'MEDIUM') typeVal = med;
+          else if (currentTrazTipo === 'MIDGET') typeVal = mid;
+          else if (currentTrazTipo === 'TINNY') typeVal = tinny;
+          else if (currentTrazTipo === 'BROKEN A') typeVal = bab;
+          else if (currentTrazTipo === 'BROKEN N') typeVal = bn;
+          else if (currentTrazTipo === 'BROKEN E') typeVal = be;
+          else if (currentTrazTipo === 'CHIPPED') typeVal = chipped;
+          
+          rowsHtml = `<tr><td style="border:1px solid #000; padding:4px; text-align:right;">${labelTarget}</td><td style="border:1px solid #000; padding:4px; text-align:left;">
+              ${typeVal} cajas : &nbsp;&nbsp;&nbsp;&nbsp; ${typeVal} <strong>${currentTrazTipo}</strong>
+          </td></tr>`;
+      }
 
       let ribHtml = `<tr><td style="border:1px solid #000; padding:4px; text-align:right; width:30%;">En almacenes Riberalta =</td><td style="border:1px solid #000; padding:4px; text-align:left;">0 Cajas</td></tr>`;
       let pazHtml = `<tr><td style="border:1px solid #000; padding:4px; text-align:right; width:30%;">En almacenes La Paz =</td><td style="border:1px solid #000; padding:4px; text-align:left;">0 Cajas</td></tr>`;
       let transitoHtml = `<tr><td style="border:1px solid #000; padding:4px; text-align:right; width:30%;">En tránsito =</td><td style="border:1px solid #000; padding:4px; text-align:left;">0 Cajas</td></tr>`;
       let cusHtml = `<tr><td style="border:1px solid #000; padding:4px; text-align:right; width:30%;">En custodia del cliente =</td><td style="border:1px solid #000; padding:4px; text-align:left;">0 Cajas</td></tr>`;
 
-      if (!has13 && !has10) ribHtml = row1 + row2;
-      else if (has13 && !has10) pazHtml = row1 + row2;
-      else cusHtml = row1 + row2;
+      if (!has13 && !has10) ribHtml = rowsHtml;
+      else if (has13 && !has10) pazHtml = rowsHtml;
+      else cusHtml = rowsHtml;
     // 📦 RC.TR.04 ALMACENES
     panel.innerHTML = kpiBar + `
       <div class="official-report-sheet" style="font-family:'Times New Roman', Times, serif; font-size:12px; color:#000;">
@@ -9862,7 +9878,17 @@ ${html11}
               <tr><td colspan="2" style="border:1px solid #000; padding:4px; font-weight:bold; font-size:11px; text-align:center;">FECHAS Y RESULTADOS DE CONTROL DE CANTIDADES DE LOS MATERIALES DE EMBALAJE UTILIZADOS EN EL LOTE EN CUESTIÓN</td></tr>
             <tr><td colspan="2" style="border:1px solid #000; padding:4px; text-align:center;">
                 ${(function(){
-                    const base = (t4 && t4.materiales_embalaje && t4.materiales_embalaje.bolsas_usadas) ? t4.materiales_embalaje.bolsas_usadas : ((lotData && lotData.pt && lotData.pt.cajasProducidas) ? lotData.pt.cajasProducidas : 0);
+                    let base = (t4 && t4.materiales_embalaje && t4.materiales_embalaje.bolsas_usadas) ? t4.materiales_embalaje.bolsas_usadas : ((lotData && lotData.pt && lotData.pt.cajasProducidas) ? lotData.pt.cajasProducidas : 0);
+                    
+                    if (currentTrazTipo !== 'TODOS') {
+                        if (currentTrazTipo === 'MEDIUM') base = med;
+                        else if (currentTrazTipo === 'MIDGET') base = mid;
+                        else if (currentTrazTipo === 'TINNY') base = tinny;
+                        else if (currentTrazTipo === 'BROKEN A') base = bab;
+                        else if (currentTrazTipo === 'BROKEN N') base = bn;
+                        else if (currentTrazTipo === 'BROKEN E') base = be;
+                        else if (currentTrazTipo === 'CHIPPED') base = chipped;
+                    }
                     
                     let totalReembazadas = 0;
                     let qTargetKey = String(currentTrazLote || '').trim();
