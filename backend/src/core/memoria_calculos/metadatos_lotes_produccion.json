@@ -533,5 +533,24 @@
     "IA-032Conv.": 800.0,
     "IA-033Conv": 800.0,
     "IA-034 Org": 0.0
+  },
+  "BSI 08-26": {
+    "lote_proveedor": "BSI 08-26",
+    "lote_trazabilidad": "ORG. 12",
+    "proveedor": "Barraca San Ignacio",
+    "recepcion_mp": 0,
+    "recepciones_count": 0,
+    "cajas_recepcion": 0,
+    "cp_min": "",
+    "cp_max": "",
+    "exportado": null,
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "",
+      "cliente": "",
+      "contrato": "",
+      "contrato_mp": ""
+    }
   }
 }
