@@ -3837,7 +3837,7 @@
       "_tab": "000211"
     },
     {
-      "numero": "000213",
+      "numero": "000212",
       "fecha_recepcion": "18/07/2026",
       "proveedor": "Barraca San Ignacio",
       "lote_proveedor": "BSI 08-26",
@@ -3931,52 +3931,6 @@
       "_tipo": "TOTALES"
     },
     {
-      "numero": "000217",
-      "fecha_recepcion": "17/09/2026",
-      "proveedor": "Barraca San Ignacio",
-      "lote_proveedor": "BSI 09-26",
-      "lote_trazabilidad": "ORG.13",
-      "procedencia": "IXIAMAS",
-      "no_guia": "",
-      "cfo": "RIB-C",
-      "n_sacos": "120.0",
-      "peso_neto_kg": "8,102.00",
-      "precio_caja": "23",
-      "cajas": "352.26",
-      "_tipo": "dato",
-      "_tab": "000217"
-    },
-    {
-      "numero": "000218",
-      "fecha_recepcion": "17/09/2026",
-      "proveedor": "Barraca San Ignacio",
-      "lote_proveedor": "BSI 09-26",
-      "lote_trazabilidad": "ORG.13",
-      "procedencia": "IXIAMAS",
-      "no_guia": "",
-      "cfo": "RIB-C",
-      "n_sacos": "47.0",
-      "peso_neto_kg": "3,158.90",
-      "precio_caja": "23",
-      "cajas": "137.34",
-      "_tipo": "dato",
-      "_tab": "000218"
-    },
-    {
-      "numero": "TOTALES",
-      "fecha_recepcion": "",
-      "proveedor": "",
-      "lote_proveedor": "BSI 09-26",
-      "lote_trazabilidad": "",
-      "procedencia": "",
-      "cfo": "",
-      "n_sacos": 167.0,
-      "peso_neto_kg": 11260.9,
-      "precio_caja": "",
-      "cajas": 489.6,
-      "_tipo": "TOTALES"
-    },
-    {
       "numero": "TOTAL GENERAL",
       "fecha_recepcion": "",
       "proveedor": "",
@@ -3984,10 +3938,10 @@
       "lote_trazabilidad": "",
       "procedencia": "",
       "cfo": "",
-      "n_sacos": 24721.0,
-      "peso_neto_kg": 1713566.3,
-      "precio_caja": 4975.1,
-      "cajas": 75129.98,
+      "n_sacos": 24554.0,
+      "peso_neto_kg": 1702305.4,
+      "precio_caja": 4929.1,
+      "cajas": 74640.38,
       "_tipo": "TOTAL_GENERAL"
     }
   ]

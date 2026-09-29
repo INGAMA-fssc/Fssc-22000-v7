@@ -625,21 +625,21 @@ window.DASHBOARD_META_GENERATED = {
       "tab": "MB 01-CV",
       "present": [
         "RC.CC.1.1",
+        "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.08",
         "RC.CC.09",
         "RC.CC.11",
+        "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
         "RC.CC.01",
-        "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05",
         "RC.CC.07",
         "RC.CC.10",
-        "RC.CC.13",
         "Datos_Consolidados_PPRo"
       ],
       "isComplete": false
