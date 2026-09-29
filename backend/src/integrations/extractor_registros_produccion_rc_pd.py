@@ -792,17 +792,9 @@ def parse_rc_pd_12(rows, tab_idx=0):
             tot_ing += caja_ing
             tot_sal += caja_sal
 
-    saldo_final = 0
-    for r in rows[-15:]:
-        if "TOTAL SALDO" in _cell(r, 0).upper() or "TOTAL SALDO" in _cell(r, 1).upper():
-            for val in r:
-                num = parse_number(val)
-                if num is not None and num > 0:
-                    saldo_final = num
-                    break
-    
-    if saldo_final == 0 and tabla_rows:
-        saldo_final = tabla_rows[-1]["saldo"]
+    tot_ing = sum(r["caja_ing"] for r in tabla_rows)
+    tot_sal = sum(r["caja_sal"] for r in tabla_rows)
+    tot_saldo = tot_ing - tot_sal
         
     base["tabla_rows"] = tabla_rows
     base["tabla_total"] = {
@@ -810,7 +802,7 @@ def parse_rc_pd_12(rows, tab_idx=0):
         "plla": "",
         "caja_ing": tot_ing,
         "caja_sal": tot_sal,
-        "saldo": saldo_final,
+        "saldo": tot_saldo,
         "lotes": ""
     }
     return base
@@ -1179,8 +1171,12 @@ def parse_rc_pd_07_tabla(rows):
         if kg is None:
             continue
             
-        medium_kg = _pn(row, 13) or 0
-        midget_kg = _pn(row, 17) or 0
+        if tab_name == "DA 04-CV":
+            medium_kg = 0
+            midget_kg = 0
+        else:
+            medium_kg = _pn(row, 13) or 0
+            midget_kg = _pn(row, 17) or 0
 
         tabla_rows.append({
             "fecha": fecha_i,
@@ -1711,14 +1707,7 @@ def parse_rc_pd_10_tabla(rows, tab_idx=0, tab_name=""):
             continue
 
         kilos_fijo = 20
-        total_kg_sheet = _pn(row, 5)
-        if total_kg_sheet is None:
-            total_kg_sheet = _pn(row, 31)
-        
-        if total_kg_sheet is not None:
-            total_kg = total_kg_sheet
-        else:
-            total_kg = round(cajas * kilos_fijo, 4) if cajas else None
+        total_kg = round(cajas * kilos_fijo, 4) if cajas else None
 
         medium_cajas = _pn(row, 7) or 0
         midget_cajas = _pn(row, 10) or 0
