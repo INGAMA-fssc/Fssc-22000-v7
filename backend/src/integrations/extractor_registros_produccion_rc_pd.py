@@ -1135,7 +1135,7 @@ def parse_rc_pd_06_from_07_tabla(rows):
 
 
 # ── RC.PD.07: 2 secciones — Salida Cilindros (col B/G) + PLLA (col H/I/Z) ───
-def parse_rc_pd_07_tabla(rows):
+def parse_rc_pd_07_tabla(rows, **kwargs):
     """
     RC.PD.07 tiene DOS secciones:
     Sección 1 — Salida de Cilindros a MPS (filas con fecha en col B idx=1):
@@ -1171,7 +1171,7 @@ def parse_rc_pd_07_tabla(rows):
         if kg is None:
             continue
             
-        if tab_name == "DA 04-CV":
+        if kwargs.get("tab_name") == "DA 04-CV":
             medium_kg = 0
             midget_kg = 0
         else:
@@ -1230,6 +1230,9 @@ def parse_rc_pd_08_tabla(rows):
     cur_midget_clas = 0
 
     for row in rows:
+        if row and isinstance(row, list) and len(row) > 0 and isinstance(row[0], str):
+            if any(x in row[0].upper() for x in ("FECHA SANCOCHADO", "FECHA QUEBRADO", "ALMENDRA SANCOCHADA", "MEDIUM", "TOTAL")):
+                row = [""] + row
         col1 = _cell(row, 1)  # Col B (descripción)
         col2 = _cell(row, 2)  # Col C (fecha)
         col4 = _cell(row, 4)  # Col E (kg sancochada)
