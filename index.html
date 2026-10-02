@@ -8094,15 +8094,15 @@ function renderTrazTabContent() {
   // -- Lógica de Filtrado por Tipo (MEDIUM/MIDGET) --
   const currentTipo = (typeof currentTrazTipo !== 'undefined') ? currentTrazTipo.toUpperCase() : 'TODOS';
   
-  const loteMetaGlobal = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
-  const loteTipoRawGlobal = loteMetaGlobal && loteMetaGlobal.exportado ? loteMetaGlobal.exportado.toUpperCase() : 'MEDIUM MIDGET';
+  const loteMetaFiltro = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
+  const loteTipoRawFiltro = loteMetaFiltro && loteMetaFiltro.exportado ? loteMetaFiltro.exportado.toUpperCase() : 'MEDIUM MIDGET';
   
   let isMedium = currentTipo === 'MEDIUM';
   let isMidget = currentTipo === 'MIDGET';
   
   if (currentTipo === 'TODOS') {
-      isMedium = loteTipoRawGlobal.includes('MEDIUM') || loteTipoRawGlobal.includes('MED');
-      isMidget = loteTipoRawGlobal.includes('MIDGET') || loteTipoRawGlobal.includes('MID');
+      isMedium = loteTipoRawFiltro.includes('MEDIUM') || loteTipoRawFiltro.includes('MED');
+      isMidget = loteTipoRawFiltro.includes('MIDGET') || loteTipoRawFiltro.includes('MID');
   }
 
   // Buscar qué PLLAs tienen el tipo seleccionado usando RC.PD.10
