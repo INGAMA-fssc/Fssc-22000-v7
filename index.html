@@ -8093,8 +8093,17 @@ function renderTrazTabContent() {
 
   // -- Lógica de Filtrado por Tipo (MEDIUM/MIDGET) --
   const currentTipo = (typeof currentTrazTipo !== 'undefined') ? currentTrazTipo.toUpperCase() : 'TODOS';
-  const isMedium = currentTipo === 'MEDIUM';
-  const isMidget = currentTipo === 'MIDGET';
+  
+  const loteMetaGlobal = window.METADATOS_LOTES_PRODUCCION ? window.METADATOS_LOTES_PRODUCCION[currentTrazLote] : null;
+  const loteTipoRawGlobal = loteMetaGlobal && loteMetaGlobal.exportado ? loteMetaGlobal.exportado.toUpperCase() : 'MEDIUM MIDGET';
+  
+  let isMedium = currentTipo === 'MEDIUM';
+  let isMidget = currentTipo === 'MIDGET';
+  
+  if (currentTipo === 'TODOS') {
+      isMedium = loteTipoRawGlobal.includes('MEDIUM') || loteTipoRawGlobal.includes('MED');
+      isMidget = loteTipoRawGlobal.includes('MIDGET') || loteTipoRawGlobal.includes('MID');
+  }
 
   // Buscar qué PLLAs tienen el tipo seleccionado usando RC.PD.10
   let validPllas = null; // null = sin filtro
