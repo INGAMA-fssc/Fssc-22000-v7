@@ -781,7 +781,7 @@ def parse_rc_pd_12(rows, tab_idx=0):
                 "caja_ing": caja_ing,
                 "caja_sal": caja_sal,
                 "saldo": saldo,
-                "lotes": "",
+                "lotes": _cell(r, 25),
                 "medium_caja_ing": medium_caja_ing,
                 "medium_caja_sal": medium_caja_sal,
                 "medium_saldo": medium_saldo,
@@ -1231,7 +1231,7 @@ def parse_rc_pd_08_tabla(rows):
 
     for row in rows:
         if row and isinstance(row, list) and len(row) > 0 and isinstance(row[0], str):
-            if any(x in row[0].upper() for x in ("FECHA SANCOCHADO", "FECHA QUEBRADO", "ALMENDRA SANCOCHADA", "MEDIUM", "MIDGET", "TINY", "PEDAZOS", "TOTAL")):
+            if any(x in row[0].upper() for x in ("FECHA SANCOCHADO", "FECHA QUEBRADO", "ALMENDRA SANCOCHADA", "MEDIUM", "MIDGET", "TINY", "PEDAZOS", "CHÍA", "CHIA", "TOTAL")):
                 row = [""] + row
         col1 = _cell(row, 1)  # Col B (descripción)
         col2 = _cell(row, 2)  # Col C (fecha)
@@ -1274,8 +1274,8 @@ def parse_rc_pd_08_tabla(rows):
             val = _pn(row, 10)
             if val is not None: cur_midget_clas += val
 
-        # Sumar a clasificada solo Primeras (MEDIUM, MIDGET, TINY) y PEDAZOS
-        if col1_up in ("MEDIUM", "MIDGET", "TINY", "PEDAZOS"):
+        # Sumar a clasificada solo Primeras (MEDIUM, MIDGET, TINY), PEDAZOS y CHIA
+        if col1_up in ("MEDIUM", "MIDGET", "TINY", "PEDAZOS", "CHÍA", "CHIA"):
             val = _pn(row, 10)  # col K = kg clasificada
             if val is not None:
                 cur_kg_clas += val
