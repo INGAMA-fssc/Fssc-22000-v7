@@ -1361,8 +1361,10 @@ def parse_rc_pd_09_tabla(rows):
 
         if kg_row_state > 0:
             if kg_row_state == 1:
-                ingreso_impar = _pn(row, 2)
-                ingreso_par = _pn(row, 8)
+                val_impar = _pn(row, 6)
+                val_par = _pn(row, 12)
+                ingreso_impar = val_impar if val_impar is not None and val_impar > 0 else _pn(row, 2)
+                ingreso_par = val_par if val_par is not None and val_par > 0 else _pn(row, 8)
                 if cur_block is not None:
                     cur_block["ingreso_impar"] = ingreso_impar
                     cur_block["ingreso_par"] = ingreso_par
@@ -1370,8 +1372,10 @@ def parse_rc_pd_09_tabla(rows):
                 i += 1
                 continue
             elif kg_row_state == 2:
-                kg_impar = _pn(row, 2)
-                kg_par   = _pn(row, 8)
+                val_impar = _pn(row, 6)
+                val_par = _pn(row, 12)
+                kg_impar = val_impar if val_impar is not None and val_impar > 0 else _pn(row, 2)
+                kg_par = val_par if val_par is not None and val_par > 0 else _pn(row, 8)
                 if cur_block is not None:
                     cur_block["kg_impar"] = kg_impar
                     cur_block["kg_par"]   = kg_par
