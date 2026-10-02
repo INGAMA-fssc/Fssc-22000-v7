@@ -1231,7 +1231,7 @@ def parse_rc_pd_08_tabla(rows):
 
     for row in rows:
         if row and isinstance(row, list) and len(row) > 0 and isinstance(row[0], str):
-            if any(x in row[0].upper() for x in ("FECHA SANCOCHADO", "FECHA QUEBRADO", "ALMENDRA SANCOCHADA", "MEDIUM", "TOTAL")):
+            if any(x in row[0].upper() for x in ("FECHA SANCOCHADO", "FECHA QUEBRADO", "ALMENDRA SANCOCHADA", "MEDIUM", "MIDGET", "TINY", "PEDAZOS", "TOTAL")):
                 row = [""] + row
         col1 = _cell(row, 1)  # Col B (descripción)
         col2 = _cell(row, 2)  # Col C (fecha)
