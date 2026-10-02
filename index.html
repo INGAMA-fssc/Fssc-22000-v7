@@ -8713,14 +8713,22 @@ function renderTrazTabContent() {
       const rows10 = filtered10.map(r => {
         let cVal = r._cajas_raw || r.cajas || 0;
         let kVal = r._totalkg_raw || r._total_kg_raw || 0;
-        if (isMedium) { cVal = r.medium_cajas || 0; kVal = r.medium_kg || 0; }
+        if (isMedium && isMidget) {
+          cVal = (r.medium_cajas || 0) + (r.midget_cajas || 0);
+          kVal = (r.medium_kg || 0) + (r.midget_kg || 0);
+        } else if (isMedium) { cVal = r.medium_cajas || 0; kVal = r.medium_kg || 0; }
         else if (isMidget) { cVal = r.midget_cajas || 0; kVal = r.midget_kg || 0; }
         return [r.fecha || '-', r.plla || '-', cVal || '-', r.kg || '-', kVal || '-'];
       });
         const tot10 = pd10.tabla_total ? (() => {
           let tCajas = pd10.tabla_total.cajas;
           let tKilos = pd10.tabla_total.total_kg;
-          if (isMedium) {
+          if (isMedium && isMidget) {
+            const sumC = filtered10.reduce((acc, r) => acc + (r.medium_cajas || 0) + (r.midget_cajas || 0), 0);
+            const sumK = filtered10.reduce((acc, r) => acc + (r.medium_kg || 0) + (r.midget_kg || 0), 0);
+            if (sumC > 0) tCajas = sumC.toString();
+            if (sumK > 0) tKilos = sumK.toLocaleString('en-US');
+          } else if (isMedium) {
             const sumC = filtered10.reduce((acc, r) => acc + (r.medium_cajas || 0), 0);
             const sumK = filtered10.reduce((acc, r) => acc + (r.medium_kg || 0), 0);
             if (sumC > 0) tCajas = sumC.toString();
@@ -8826,7 +8834,10 @@ function renderTrazTabContent() {
       const rows11 = filtered11.map(r => {
         let cajasVal = r._cajas_raw || 0;
         let kilosVal = r._kilos_raw || 0;
-        if (isMedium) {
+        if (isMedium && isMidget) {
+          cajasVal = (r.medium_cajas || 0) + (r.midget_cajas || 0);
+          kilosVal = (r.medium_kg || 0) + (r.midget_kg || 0);
+        } else if (isMedium) {
           cajasVal = r.medium_cajas || 0;
           kilosVal = r.medium_kg || 0;
         } else if (isMidget) {
@@ -8842,7 +8853,10 @@ function renderTrazTabContent() {
       // Fila total: suma simple
       let totalCajas = 0, totalKilos = 0;
       pd11.tabla_rows.forEach(r => { 
-        if (isMedium) {
+        if (isMedium && isMidget) {
+          totalCajas += (r.medium_cajas || 0) + (r.midget_cajas || 0); 
+          totalKilos += (r.medium_kg || 0) + (r.midget_kg || 0); 
+        } else if (isMedium) {
           totalCajas += (r.medium_cajas || 0); 
           totalKilos += (r.medium_kg || 0); 
         } else if (isMidget) {
@@ -8897,7 +8911,11 @@ function renderTrazTabContent() {
         let cajasIng = r.caja_ing || 0;
         let cajasSal = r.caja_sal || 0;
         let saldo = r.saldo || 0;
-        if (isMedium) {
+        if (isMedium && isMidget) {
+          cajasIng = (r.medium_caja_ing || 0) + (r.midget_caja_ing || 0);
+          cajasSal = (r.medium_caja_sal || 0) + (r.midget_caja_sal || 0);
+          saldo = (r.medium_saldo || 0) + (r.midget_saldo || 0);
+        } else if (isMedium) {
           cajasIng = r.medium_caja_ing || 0;
           cajasSal = r.medium_caja_sal || 0;
           saldo = r.medium_saldo || 0;
@@ -8916,7 +8934,8 @@ function renderTrazTabContent() {
       let totalSaldo12 = 0;
       if (pd12.tabla_rows && pd12.tabla_rows.length > 0) {
         const lastRow = pd12.tabla_rows[pd12.tabla_rows.length - 1];
-        if (isMedium) totalSaldo12 = lastRow.medium_saldo || 0;
+        if (isMedium && isMidget) totalSaldo12 = (lastRow.medium_saldo || 0) + (lastRow.midget_saldo || 0);
+        else if (isMedium) totalSaldo12 = lastRow.medium_saldo || 0;
         else if (isMidget) totalSaldo12 = lastRow.midget_saldo || 0;
         else totalSaldo12 = lastRow.saldo || 0;
       }
@@ -8941,6 +8960,7 @@ function renderTrazTabContent() {
       const filteredPd13Rows = pd13.tabla_rows.filter(r => {
         if (!r.tipo) return false;
         const t = r.tipo.toLowerCase();
+        if (isMedium && isMidget) return t.includes('medium') || t.includes('midget');
         if (isMedium) return t.includes('medium');
         if (isMidget) return t.includes('midget');
         return t.includes('medium') || t.includes('midget');
