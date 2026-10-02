@@ -199,6 +199,10 @@ def round_half_up(val, decimals=2):
     return math.floor(val * factor + 0.5 + 1e-9) / factor
 
 
+def safe_sum(values):
+    import builtins
+    return builtins.sum(v for v in values if isinstance(v, (int, float)))
+
 def mean(values):
     valid = [value for value in values if isinstance(value, (int, float))]
     if not valid:
@@ -216,9 +220,29 @@ def extract_numeric_cells(cells):
 
 
 def make_series_payload(values, labels, mode='last'):
-    cleaned = [(label, value) for label, value in zip(labels, values) if isinstance(value, (int, float))]
+    cleaned = [(label, value) for label, value in zip(labels, values)]
     if not cleaned:
-        return {'valor': None}
+        return {'valor': None, 'hist': [], 'labels': []}
+    
+    clean_labels = [label for label, _ in cleaned]
+    clean_values = [round_half_up(value, 2) if isinstance(value, (int, float)) else None for _, value in cleaned]
+    
+    valid_values = [v for v in clean_values if v is not None]
+    
+    if mode == 'mean' and valid_values:
+        valor = round_half_up(sum(valid_values) / len(valid_values), 2)
+    elif mode == 'sum' and valid_values:
+        valor = round_half_up(sum(valid_values), 2)
+    elif valid_values:
+        valor = valid_values[-1]
+    else:
+        valor = None
+        
+    return {
+        'valor': valor,
+        'hist': clean_values,
+        'labels': clean_labels,
+    }
     clean_labels = [label for label, _ in cleaned]
     clean_values = [round_half_up(value, 2) for _, value in cleaned]
     if mode == 'mean':
@@ -412,7 +436,7 @@ def parse_rc_cc_02(rows):
                 
     def calc_mean(pct_list):
         if not pct_list: return 0.0
-        return round(sum(pct_list) / len(pct_list), 2)
+        return round(safe_sum(pct_list) / len(pct_list), 2)
         
     res = {
         '% Primera Lona 1 Caida': calc_mean(l1_caida_pct['PRIMERA']),
@@ -483,12 +507,10 @@ def parse_rc_cc_01(rows):
             continue
         v_ombligo = to_float(row[30])
         v_podrida = to_float(row[31])
-        if v_ombligo is not None:
-            ombligo.append(v_ombligo)
-            ombligo_labels.append(date_str)
-        if v_podrida is not None:
-            podrida.append(v_podrida)
-            podrida_labels.append(date_str)
+        ombligo.append(v_ombligo)
+        ombligo_labels.append(date_str)
+        podrida.append(v_podrida)
+        podrida_labels.append(date_str)
     return {
         '% Ombligo (Lona)': make_series_payload(ombligo, ombligo_labels, 'mean'),
         '% Podrida (Lona)': make_series_payload(podrida, podrida_labels, 'mean'),
@@ -582,9 +604,9 @@ def parse_rc_cc_04(rows):
     fecha_str = fecha_pll if fecha_pll else (latest['display'] if latest else None)
     return {
         '__fecha__': fecha_str,
-        '% Dannadas': round_half_up(sum(danadas)/len(danadas), 2) if danadas else None,
-        '% Severamente Dannadas': round_half_up(sum(severas)/len(severas), 2) if severas else None,
-        '% Chias': round_half_up(sum(chias)/len(chias), 2) if chias else None,
+        '% Dannadas': round_half_up(safe_sum(danadas)/len(danadas), 2) if danadas else None,
+        '% Severamente Dannadas': round_half_up(safe_sum(severas)/len(severas), 2) if severas else None,
+        '% Chias': round_half_up(safe_sum(chias)/len(chias), 2) if chias else None,
         'Calibre Medium (110-129)': cal_m,
         'Calibre Midget (140-160)': cal_mi1,
         'Calibre Midget (160-180)': cal_mi2,
@@ -666,24 +688,15 @@ def parse_rc_cc_05(rows):
         pct_podrida = to_float(c[18])
         pct_cascarilla = to_float(c[19])
         
-        if pct_dan is not None:
-            danadas.append(pct_dan)
-        if pct_sev is not None:
-            severas.append(pct_sev)
-        if pct_chipped is not None:
-            chipped.append(pct_chipped)
-        if pct_pedazos is not None:
-            pedazos.append(pct_pedazos)
-        if pct_chias is not None:
-            chias.append(pct_chias)
-        if pct_podrida is not None:
-            podrida.append(pct_podrida)
-        if pct_cascarilla is not None:
-            cascarilla.append(pct_cascarilla)
-        if cajas_prod is not None:
-            c_prod.append(cajas_prod)
-        if cajas_muest is not None:
-            c_muest.append(cajas_muest)
+        danadas.append(pct_dan)
+        severas.append(pct_sev)
+        chipped.append(pct_chipped)
+        pedazos.append(pct_pedazos)
+        chias.append(pct_chias)
+        podrida.append(pct_podrida)
+        cascarilla.append(pct_cascarilla)
+        c_prod.append(cajas_prod)
+        c_muest.append(cajas_muest)
             
         mat_ext = c[20].strip().upper()
         if mat_ext != 'AUSENTE':
@@ -738,8 +751,8 @@ def parse_rc_cc_05(rows):
         '% Chias PT': make_series_payload(chias, labels[:len(chias)], 'mean'),
         '% Podrida PT': make_series_payload(podrida, labels[:len(podrida)], 'mean'),
         '% Cascarilla PT': make_series_payload(cascarilla, labels[:len(cascarilla)], 'mean'),
-        'Cajas Producidas': sum(c_prod) if c_prod else 0,
-        'Cajas Muestreadas': sum(c_muest) if c_muest else 0,
+        'Cajas Producidas': safe_sum(c_prod) if c_prod else 0,
+        'Cajas Muestreadas': safe_sum(c_muest) if c_muest else 0,
         'Mat. Extranos': 'AUSENTE' if ausente else 'OBSERVAR',
         'muestras_detalle': muestras_detalle
     }
@@ -875,13 +888,13 @@ def parse_rc_cc_11(rows):
         results = []
         for f_val, grp in by_date.items():
             results.append({
-                '% Podrida Broken N': round_half_up(sum(grp['podrida']) / len(grp['podrida']), 2) if grp['podrida'] else 0.0,
-                'Chias Broken': round_half_up(sum(grp['chias']) / len(grp['chias']), 2) if grp['chias'] else 0.0,
-                'Punto Cafe': round_half_up(sum(grp['punto_cafe']) / len(grp['punto_cafe']), 2) if grp['punto_cafe'] else 0.0,
+                '% Podrida Broken N': round_half_up(safe_sum(grp['podrida']) / len(grp['podrida']), 2) if grp['podrida'] else 0.0,
+                'Chias Broken': round_half_up(safe_sum(grp['chias']) / len(grp['chias']), 2) if grp['chias'] else 0.0,
+                'Punto Cafe': round_half_up(safe_sum(grp['punto_cafe']) / len(grp['punto_cafe']), 2) if grp['punto_cafe'] else 0.0,
                 'Mat. Extranos': 'AUSENTE',
-                '% Broken A': round_half_up(sum(grp['broken_a']) / len(grp['broken_a']), 2) if grp['broken_a'] else 0.0,
-                '% Broken N': round_half_up(sum(grp['broken_n']) / len(grp['broken_n']), 2) if grp['broken_n'] else 0.0,
-                '% Sev. Danadas': round_half_up(sum(grp['sev_danadas']) / len(grp['sev_danadas']), 2) if grp['sev_danadas'] else 0.0,
+                '% Broken A': round_half_up(safe_sum(grp['broken_a']) / len(grp['broken_a']), 2) if grp['broken_a'] else 0.0,
+                '% Broken N': round_half_up(safe_sum(grp['broken_n']) / len(grp['broken_n']), 2) if grp['broken_n'] else 0.0,
+                '% Sev. Danadas': round_half_up(safe_sum(grp['sev_danadas']) / len(grp['sev_danadas']), 2) if grp['sev_danadas'] else 0.0,
                 '__samples_detail__': grp['samples_detail'],
                 '__fecha__': f_val
             })
@@ -976,13 +989,13 @@ def parse_rc_cc_11(rows):
             })
             
     return {
-        '% Podrida Broken N': round_half_up(sum(podrida) / len(podrida), 2) if podrida else 0.0,
-        'Chias Broken': round_half_up(sum(chias) / len(chias), 2) if chias else 0.0,
-        'Punto Cafe': round_half_up(sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else 0.0,
+        '% Podrida Broken N': round_half_up(safe_sum(podrida) / len(podrida), 2) if podrida else 0.0,
+        'Chias Broken': round_half_up(safe_sum(chias) / len(chias), 2) if chias else 0.0,
+        'Punto Cafe': round_half_up(safe_sum(punto_cafe) / len(punto_cafe), 2) if punto_cafe else 0.0,
         'Mat. Extranos': 'AUSENTE',
-        '% Broken A': round_half_up(sum(broken_a) / len(broken_a), 2) if broken_a else 0.0,
-        '% Broken N': round_half_up(sum(broken_n) / len(broken_n), 2) if broken_n else 0.0,
-        '% Sev. Danadas': round_half_up(sum(sev_danadas) / len(sev_danadas), 2) if sev_danadas else 0.0,
+        '% Broken A': round_half_up(safe_sum(broken_a) / len(broken_a), 2) if broken_a else 0.0,
+        '% Broken N': round_half_up(safe_sum(broken_n) / len(broken_n), 2) if broken_n else 0.0,
+        '% Sev. Danadas': round_half_up(safe_sum(sev_danadas) / len(sev_danadas), 2) if sev_danadas else 0.0,
         '__samples_detail__': samples_detail,
         '__fecha__': fecha_val if not is_format_b else ''
     }
@@ -1012,13 +1025,12 @@ def parse_rc_cc_06(rows):
             
         # Lógica original (Tendencias)
         value = to_float(row[11])
-        if value is not None:
-            reembazadas.append(value)
-            label = ' '.join(part for part in [str(row[2] or '').strip(), str(row[4] or '').strip()] if part)
-            labels.append(label or f'M{len(reembazadas)}')
-            
-            by_tipo[tipo_str]['reembazadas'].append(value)
-            by_tipo[tipo_str]['labels'].append(label or f'M{len(by_tipo[tipo_str]["reembazadas"])}')
+        reembazadas.append(value)
+        label = ' '.join(part for part in [str(row[2] or '').strip(), str(row[4] or '').strip()] if part)
+        labels.append(label or f'M{len(reembazadas)}')
+        
+        by_tipo[tipo_str]['reembazadas'].append(value)
+        by_tipo[tipo_str]['labels'].append(label or f'M{len(by_tipo[tipo_str]["reembazadas"])}')
             
         # Lógica Trazabilidad 360 (Verificadas + Reembazadas) agrupadas por fecha
         raw_fecha = str(row[2]).strip()
@@ -1462,17 +1474,15 @@ def parse_rc_cc_14(rows):
         if len(row) < 11:
             continue
         entrada = to_float(row[2])
-        if entrada is not None:
-            humedad_entrada.append(entrada)
-            labels_entrada.append(str(row[0] or row[8] or f'M{len(humedad_entrada)}').strip())
+        humedad_entrada.append(entrada)
+        labels_entrada.append(str(row[0] or row[8] or f'M{len(humedad_entrada)}').strip())
 
         fecha_salida = str(row[9] or '').strip()
         salida = to_float(row[10])
-        if salida is not None:
-            humedad_salida.append(salida)
-            labels_salida.append(fecha_salida or str(row[8] or f'S{len(humedad_salida)}').strip())
-            if fecha_salida:
-                ultima_fecha_salida = fecha_salida
+        humedad_salida.append(salida)
+        labels_salida.append(fecha_salida or str(row[8] or f'S{len(humedad_salida)}').strip())
+        if fecha_salida:
+            ultima_fecha_salida = fecha_salida
 
     return {
         '% Humedad Recepcion': make_series_payload(humedad_entrada, labels_entrada, 'mean'),
@@ -1533,13 +1543,10 @@ def parse_rc_cc_17(rows):
             corte_grp[fecha].append(cor)
 
     for f in fechas_orden:
-        if man_dist_grp[f]:
-            man_dist.append(mean(man_dist_grp[f]))
-            labels.append(f)
-        if man_auto_grp[f]:
-            man_auto.append(mean(man_auto_grp[f]))
-        if corte_grp[f]:
-            corte.append(mean(corte_grp[f]))
+        man_dist.append(mean(man_dist_grp[f]))
+        labels.append(f)
+        man_auto.append(mean(man_auto_grp[f]))
+        corte.append(mean(corte_grp[f]))
             
     return {
         'Manometro Distribuidor': make_series_payload(man_dist, labels[:len(man_dist)], 'mean'),
@@ -1597,7 +1604,7 @@ def populate_lot_mapping():
                             if m:
                                 traz_code = f"{m.group(1)} {int(m.group(2)):02d}"
                                 norm_traz = re.sub(r'[^A-Z0-9]', '', traz_code.upper())
-                                if norm_traz:
+                                if norm_traz and norm_traz not in LOT_MAPPING:
                                     LOT_MAPPING[norm_traz] = direct
         except Exception as e:
             print(f"[WARN] Error in pre-pass for {code}: {e}")
