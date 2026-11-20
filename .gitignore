@@ -42,4 +42,7 @@ PPRo/err.txt
 
 # Temp scratch scripts
 scratch/
+temp/*
+!temp/.gitkeep
+!temp/README.md
 

@@ -419,7 +419,7 @@ window.METADATOS_LOTES_PRODUCCION = {
   },
   "BSI 06-26": {
     "lote_proveedor": "BSI 06-26",
-    "lote_trazabilidad": "ORG. 09",
+    "lote_trazabilidad": "ORG. 10",
     "proveedor": "Barraca San Ignacio",
     "recepcion_mp": 56351.8,
     "recepciones_count": 7,
@@ -470,7 +470,7 @@ window.METADATOS_LOTES_PRODUCCION = {
   },
   "AA 08-26": {
     "lote_proveedor": "AA 08-26",
-    "lote_trazabilidad": "ORG.08",
+    "lote_trazabilidad": "ORG.09",
     "proveedor": "AARENARMAPA",
     "recepcion_mp": 57170.9,
     "recepciones_count": 7,
@@ -522,7 +522,7 @@ window.METADATOS_LOTES_PRODUCCION = {
       "factura": "",
       "cliente": "LIBRE",
       "contrato": "",
-      "contrato_mp": ""
+      "contrato_mp": "25"
     }
   },
   "_almacen_pt_el_alto": {
