@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.1.1",
+    "modulo": "RECEPCION_Y_CORTE",
+    "clasificacion_fssc": "PPRO-1",
+    "titulo": "Control % Corte (Chías) - Recepción Almendra",
+    "norma": "FSSC 22000 v6 / Plan HACCP (PPRO-1)",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por bache de corte / recepción",
+    "responsable": "Inspector de Recepción y Corte"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Recepción / Corte", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Medición de % Corte y Chías en Recepción (PPRO-1)",
+        "descripcion": "Límite operacional FSSC: Chías de corte < 20 unidades / % Corte chías.",
+        "campos": [
+          {
+            "id": "corte_chias_pct",
+            "label": "% Corte Chías",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "max_critico": 3.0 },
+            "alerta_fuera_rango": "¡ALERTA PPRO-1! % Corte Chías fuera de estándar de recepción."
+          },
+          {
+            "id": "conteo_chias",
+            "label": "Conteo de Chías en Muestra",
+            "type": "number",
+            "required": true,
+            "limites_control": { "max_critico": 20 }
+          }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "firma_inspector", "label": "Firma del Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1YhGfSrQ3YtOL535wnerlmCYNxPni8ThzX41WDfy-Fs4",
+    "sheet_name": "Registro_Corte_Chias_PPRO1",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "corte_chias_pct",
+      "conteo_chias",
+      "firma_url"
+    ]
+  }
+}

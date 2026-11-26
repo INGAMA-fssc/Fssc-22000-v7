@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.01",
+    "modulo": "CALIDAD",
+    "clasificacion_fssc": "PPRO-04",
+    "titulo": "Control de Calidad en Seleccionado MPS (Lona de Recepción)",
+    "norma": "FSSC 22000 v6 / Selección Inicial de Materia Prima",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por bache / volteo de materia prima",
+    "responsable": "Inspector de Calidad Lonas"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Inspección", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true },
+    { "id": "lona_numero", "label": "Lona / Mesa de Inspección", "type": "select", "options": ["Lona Principal", "Lona 1", "Lona 2"], "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Defectos Críticos de Entrada (PPRO-04)",
+        "descripcion": "Límite preventivo de Castaña Podrida: < 3.0%.",
+        "campos": [
+          {
+            "id": "podrida_pct",
+            "label": "% Castaña Podrida (Lona)",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "max_critico": 3.0 },
+            "alerta_fuera_rango": "¡ALERTA PPRO-04! Porcentaje de podrida supera el 3.0%. Incrementar velocidad de segregación manual."
+          },
+          {
+            "id": "ombligo_pct",
+            "label": "% Ombligo / Defectos Estructurales",
+            "type": "number",
+            "step": 0.01,
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "observaciones", "label": "Observaciones de Lona", "type": "textarea" },
+    { "id": "firma_inspector", "label": "Firma del Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1d0prT3LWszhEhg4zvmgBxQf4bxrLz_e7kF8AAhNijcE",
+    "sheet_name": "Registro_Seleccion_MPS",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "lona_numero",
+      "ombligo_pct",
+      "podrida_pct",
+      "observaciones",
+      "firma_url"
+    ]
+  }
+}

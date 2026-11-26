@@ -1,0 +1,87 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.05",
+    "modulo": "CALIDAD",
+    "clasificacion_fssc": "PPRO-06",
+    "titulo": "Control Calidad Producto Terminado",
+    "norma": "FSSC 22000 v6 / Plan HACCP (PPRO-06)",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Muestreo cada 2 horas en línea de envasado",
+    "responsable": "Inspector de Calidad de Empaque"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Selección Final", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true },
+    { "id": "hora", "label": "Hora de Muestreo", "type": "time", "default": "now", "required": true },
+    { "id": "tipo_almendra", "label": "Tipo / Calibre", "type": "select", "options": ["MEDIUM", "MIDGET", "TINY", "CHIPPE", "BROKEN"], "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Defectos de Calidad y Criterios PPRO-06",
+        "descripcion": "Límites máximos tolerables FSSC: Dañadas < 5.0%, Severamente Dañadas < 4.0%, Materia Extraña = AUSENTE.",
+        "campos": [
+          {
+            "id": "danadas_pct",
+            "label": "% Almendras Dañadas",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "max_critico": 5.0, "alerta_amarilla": 4.5 },
+            "alerta_fuera_rango": "¡DESVÍO PPRO-06! % Dañadas supera el 5.0%. Reprocesar en mesa de selección."
+          },
+          {
+            "id": "severas_pct",
+            "label": "% Severamente Dañadas",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "max_critico": 4.0, "alerta_amarilla": 3.5 },
+            "alerta_fuera_rango": "¡DESVÍO PPRO-06! % Severamente Dañadas supera el 4.0%."
+          },
+          { "id": "chipped_pct", "label": "% Chipped", "type": "number", "step": 0.01, "default": 0 },
+          { "id": "pedazos_pct", "label": "% Pedazos", "type": "number", "step": 0.01, "default": 0 },
+          { "id": "chias_pct", "label": "% Chías", "type": "number", "step": 0.01, "default": 0 },
+          { "id": "podrida_pct", "label": "% Podrida", "type": "number", "step": 0.01, "default": 0 },
+          { "id": "cascarilla_pct", "label": "% Cascarilla", "type": "number", "step": 0.01, "default": 0 },
+          {
+            "id": "materia_extrana",
+            "label": "Materia Extraña",
+            "type": "select",
+            "options": ["AUSENTE", "PRESENTE"],
+            "default": "AUSENTE",
+            "required": true,
+            "alerta_si_falla": "¡DETENCIÓN INMEDIATA! Materia extraña detectada en producto final."
+          }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "estado_muestra", "label": "Resultado de Muestra", "type": "select", "options": ["APROB", "RECH"], "required": true },
+    { "id": "observaciones", "label": "Observaciones", "type": "textarea" },
+    { "id": "firma_inspector", "label": "Firma del Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "19tAPT8hR8gUziLQNxVL5V0eo866C4IUr9ljzXWI5mnA",
+    "sheet_name": "Registro_Calidad_Línea_PPRO06",
+    "columnas_orden": [
+      "fecha",
+      "hora",
+      "lote_codigo",
+      "tipo_almendra",
+      "danadas_pct",
+      "severas_pct",
+      "chipped_pct",
+      "pedazos_pct",
+      "chias_pct",
+      "podrida_pct",
+      "cascarilla_pct",
+      "materia_extrana",
+      "estado_muestra",
+      "firma_url"
+    ]
+  }
+}

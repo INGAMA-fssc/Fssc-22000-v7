@@ -1,0 +1,66 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.08",
+    "modulo": "CALIDAD",
+    "clasificacion_fssc": "CALIDAD",
+    "titulo": "Control de Trampas Magnéticas e Inspección de Mallas",
+    "norma": "FSSC 22000 v6 / Control de Cuerpos Extraños Metálicos",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Pre-operacional (inicio de turno) y Post-operacional (cierre de lote)",
+    "responsable": "Inspector de Calidad / Operario de Línea"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Proceso", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true },
+    { "id": "tipo_almendra", "label": "Tipo de Almendra", "type": "select", "options": ["PRIMERA", "SEGUNDA", "CHIPPE", "DESCARTE"], "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Verificación Pre-Operacional (Pase de Patrones)",
+        "descripcion": "Verificación de atracción magnética de patrones de prueba antes del encendido.",
+        "campos": [
+          { "id": "alambre_patron_pre", "label": "Patrón Alambre (Pre-operacional)", "type": "select", "options": ["ATRAPADO", "NO ATRAPADO"], "required": true },
+          { "id": "perno_patron_pre", "label": "Patrón Perno (Pre-operacional)", "type": "select", "options": ["ATRAPADO", "NO ATRAPADO"], "required": true },
+          { "id": "clavo_patron_pre", "label": "Patrón Clavo/Clip (Pre-operacional)", "type": "select", "options": ["ATRAPADO", "NO ATRAPADO"], "required": true }
+        ]
+      },
+      {
+        "titulo": "2. Verificación Post-Proceso o En Línea (Hallazgos Físicos Reales)",
+        "campos": [
+          { "id": "alambre_detectado", "label": "¿Alambre 1.5 cm Hallado?", "type": "select", "options": ["AUSENTE", "DETECTADO"], "default": "AUSENTE" },
+          { "id": "pernos_detectado", "label": "¿Pernos 2 cm Hallados?", "type": "select", "options": ["AUSENTE", "DETECTADO"], "default": "AUSENTE" },
+          { "id": "clavos_detectado", "label": "¿Clavos o Clips Hallados?", "type": "select", "options": ["AUSENTE", "DETECTADO"], "default": "AUSENTE" },
+          { "id": "cantidad_piezas", "label": "Cantidad Total de Fragmentos Hallados", "type": "number", "default": 0 }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    {
+      "id": "foto_contaminante",
+      "label": "Foto del Fragmento Metálico Retenido",
+      "type": "camera",
+      "visible_condicional": "alambre_detectado == 'DETECTADO' || pernos_detectado == 'DETECTADO' || clavos_detectado == 'DETECTADO'"
+    },
+    { "id": "firma_inspector", "label": "Firma del Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1QEiNvG3e4qz9REdlro3O5_7oI26uwy92VwpHFabgCPM",
+    "sheet_name": "Registro_Trampas_Magneticas",
+    "columnas_orden": [
+      "fecha",
+      "tipo_almendra",
+      "alambre_patron_pre",
+      "perno_patron_pre",
+      "clavo_patron_pre",
+      "alambre_detectado",
+      "pernos_detectado",
+      "clavos_detectado",
+      "cantidad_piezas",
+      "firma_url"
+    ]
+  }
+}

@@ -8,8 +8,8 @@ Este documento establece las políticas obligatorias de trabajo, configuración 
 
 > [!IMPORTANT]
 > **QUEDA TERMINANTEMENTE PROHIBIDO CREAR ARCHIVOS TEMPORALES, LOGS O SCRIPTS SUELTOS EN LA RAÍZ DEL PROYECTO.**
-> La raíz del proyecto (`c:\ANTIGRAVITY\INGAMA\`) debe contener **únicamente los 7 archivos del sistema**:
-> `index.html`, `package.json`, `vercel.json`, `render.yaml`, `requirements.txt`, `.gitignore` y `.vercelignore`.
+> La raíz del proyecto (`c:\ANTIGRAVITY\INGAMA\`) debe contener **únicamente los archivos esenciales del sistema**:
+> `index.html`, `render.yaml`, `requirements.txt` y `.gitignore`.
 
 ### ¿Dónde va todo lo temporal, de prueba o borrador?
 Todo archivo transitorio o de soporte **DEBE crearse obligatoriamente dentro de la carpeta [temp/](file:///c:/ANTIGRAVITY/INGAMA/temp/)**:
@@ -55,16 +55,12 @@ Cualquier asistente de IA (Antigravity, Gemini, Claude, Cursor, Copilot) debe se
 
 Para garantizar la seguridad del proyecto, **ninguna clave privada o token secreto se guarda en los archivos del código fuente**. Se configuran en la nube:
 
-### 1. Vercel (Frontend & Serverless API)
-* **Función**: Despliega `index.html` y ejecuta la función serverless [api/sync.js](file:///c:/ANTIGRAVITY/INGAMA/api/sync.js).
-* **Variable de Entorno Obligatoria**:
-  * `GITHUB_PAT`: Token de acceso personal de GitHub con permisos de escritura en el repositorio para disparar el flujo de sincronización automática.
-* **Archivo de Configuración**: [vercel.json](file:///c:/ANTIGRAVITY/INGAMA/vercel.json) redirige las llamadas `/api/*` hacia el servidor backend en Render.
-
-### 2. Render.com (Backend API)
-* **Función**: Ejecuta el servidor FastAPI con Uvicorn en Python 3.12.
-* **Variable de Entorno**:
+### 1. Render.com (Servidor Unificado Frontend + Backend API)
+* **Función**: Despliega y sirve el panel completo (`index.html`), ejecuta la API REST de FastAPI con Uvicorn en Python 3.12, maneja la ingesta de registros de planta y sirve los archivos de memoria de cálculo.
+* **Variables de Entorno**:
   * `SYNC_TOKEN`: Clave de seguridad para autorizar sincronizaciones manuales desde endpoints POST.
+  * `DATABASE_URL`: Cadena de conexión a PostgreSQL (Supabase o Render Postgres). Si no se define, el backend usa SQLite local en `temp/ingama_local.db`.
+  * `GOOGLE_APPLICATION_CREDENTIALS`: Ruta o contenido JSON de la Service Account para escritura automática hacia Google Sheets y Google Drive.
 * **Comandos de Inicio ([render.yaml](file:///c:/ANTIGRAVITY/INGAMA/render.yaml))**:
   * `buildCommand: pip install -r backend/reqs.txt`
   * `startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT`

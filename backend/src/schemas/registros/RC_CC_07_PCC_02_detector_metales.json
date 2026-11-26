@@ -1,0 +1,133 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.07",
+    "modulo": "CALIDAD",
+    "clasificacion_fssc": "PCC-02",
+    "titulo": "Control del Detector de Metales en Envasado",
+    "norma": "FSSC 22000 v6 / Plan HACCP (DT.HC.02)",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Inicio de turno y cada 2 horas de envasado",
+    "responsable": "Inspector de Calidad / Operario de Envasado"
+  },
+  "encabezado": [
+    {
+      "id": "lote_codigo",
+      "label": "Lote de Producción / Trazabilidad",
+      "type": "dynamic_catalog",
+      "source": "/api/v1/lotes/activos",
+      "required": true
+    },
+    {
+      "id": "fecha",
+      "label": "Fecha de Control",
+      "type": "date",
+      "default": "today",
+      "required": true
+    },
+    {
+      "id": "hora",
+      "label": "Hora de Verificación",
+      "type": "time",
+      "default": "now",
+      "required": true
+    },
+    {
+      "id": "linea_envasado",
+      "label": "Línea / Envasadora",
+      "type": "select",
+      "options": ["Línea 1 - Automática", "Línea 2 - Semiautomática"],
+      "required": true
+    }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Verificación de Patrones Críticos de Detección (PCC-02)",
+        "descripcion": "El detector debe rechazar el 100% de los patrones de prueba. Si alguno falla, DETENER LA LÍNEA inmediatamente.",
+        "campos": [
+          {
+            "id": "patron_ferroso_fe",
+            "label": "Patrón Ferroso Fe (3.0 mm)",
+            "type": "select",
+            "options": ["ATRAPA ok", "FALLA"],
+            "required": true,
+            "valor_critico": "ATRAPA ok",
+            "alerta_si_falla": "¡DESVÍO CRÍTICO PCC-02! Detener línea de envasado y segregar cajas producidas desde la última verificación."
+          },
+          {
+            "id": "patron_no_ferroso_nofe",
+            "label": "Patrón No Ferroso (3.5 mm)",
+            "type": "select",
+            "options": ["ATRAPA ok", "FALLA"],
+            "required": true,
+            "valor_critico": "ATRAPA ok",
+            "alerta_si_falla": "¡DESVÍO CRÍTICO PCC-02! Detener línea de envasado."
+          },
+          {
+            "id": "patron_acero_inox",
+            "label": "Patrón Acero Inox (4.0 mm)",
+            "type": "select",
+            "options": ["ATRAPA ok", "FALLA"],
+            "required": true,
+            "valor_critico": "ATRAPA ok",
+            "alerta_si_falla": "¡DESVÍO CRÍTICO PCC-02! Detener línea de envasado."
+          }
+        ]
+      },
+      {
+        "titulo": "2. Cajas Pasadas por Detector de Metales en el Período",
+        "descripcion": "Registro del volumen de cajas inspeccionadas y aprobadas por categoría.",
+        "campos": [
+          { "id": "cajas_medium", "label": "Cajas Almendra Primera (MEDIUM)", "type": "number", "default": 0 },
+          { "id": "cajas_midget", "label": "Cajas Almendra Primera (MIDGET)", "type": "number", "default": 0 },
+          { "id": "cajas_tiny", "label": "Cajas Almendra Primera (TINY)", "type": "number", "default": 0 },
+          { "id": "cajas_chippe", "label": "Cajas Almendra Segunda (CHIPPE)", "type": "number", "default": 0 },
+          { "id": "cajas_broke_a", "label": "Cajas Almendra Segunda (BROKE A)", "type": "number", "default": 0 },
+          { "id": "cajas_broke_n", "label": "Cajas Almendra Segunda (BROKE N)", "type": "number", "default": 0 }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    {
+      "id": "accion_correctiva_pcc",
+      "label": "Acción Correctiva Inmediata (Solo si hubo falla en algún patrón)",
+      "type": "textarea",
+      "visible_condicional": "patron_ferroso_fe == 'FALLA' || patron_no_ferroso_nofe == 'FALLA' || patron_acero_inox == 'FALLA'"
+    },
+    {
+      "id": "foto_desvio",
+      "label": "Foto del Re-calibrado o Incidencia",
+      "type": "camera",
+      "visible_condicional": "patron_ferroso_fe == 'FALLA' || patron_no_ferroso_nofe == 'FALLA' || patron_acero_inox == 'FALLA'"
+    },
+    {
+      "id": "firma_inspector",
+      "label": "Firma del Inspector de Calidad",
+      "type": "signature",
+      "required": true
+    }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1o9WflLxWc2CzcMb_kbXVAq7aGCvfWDx-aVqKAkDsRR0",
+    "sheet_name": "Registro_Detector_Metales",
+    "columnas_orden": [
+      "correlativo",
+      "fecha",
+      "hora",
+      "patron_ferroso_fe",
+      "patron_no_ferroso_nofe",
+      "patron_acero_inox",
+      "cajas_medium",
+      "cajas_midget",
+      "cajas_tiny",
+      "cajas_chippe",
+      "cajas_broke_a",
+      "cajas_broke_n",
+      "firma_url",
+      "accion_correctiva_pcc"
+    ]
+  }
+}

@@ -8,10 +8,21 @@ import json
 import threading
 import sys
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends, BackgroundTasks, Body
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
+from sqlalchemy.orm import Session
+
+# Importaciones del motor de registros y persistencia
+from .src.core.database import init_db, get_db, RegistroPlanta
+from .src.core.registro_service import (
+    obtener_catalogo_maestro,
+    obtener_esquema_por_codigo,
+    guardar_registro_transaccional,
+    obtener_trazabilidad_lote_completa
+)
+from .src.integrations.drive_sync_worker import sincronizar_registro_con_google_sheets
 
 # ── Rutas base ────────────────────────────────────────────────
 ROOT = Path(__file__).parent
@@ -76,9 +87,13 @@ def _auto_sync():
 @app.on_event("startup")
 def on_startup():
     print("=" * 55)
-    print("  INGAMA API v3.0 — Iniciando sincronización (retrasada)...")
+    print("  INGAMA API v3.0 — Inicializando Base de Datos...")
     print("=" * 55)
-    
+    try:
+        init_db()
+    except Exception as e:
+        print(f"[WARN] Error inicializando DB: {e}")
+
     def delayed_sync():
         import time
         time.sleep(15)  # Dar tiempo a Uvicorn para abrir el puerto en Render
@@ -184,6 +199,70 @@ def sync_all():
     t = threading.Thread(target=_auto_sync, daemon=True)
     t.start()
     return {"message": "Sincronización completa iniciada en segundo plano."}
+
+
+# ═══════════════════════════════════════════════════════════════════
+# ── MÓDULO DATA-DRIVEN: ENDPOINTS PARA APP MÓVIL Y REGISTROS ────────
+# ═══════════════════════════════════════════════════════════════════
+
+@app.get("/api/v1/schemas")
+def get_schemas_catalogo():
+    """Entrega el catálogo maestro de registros (PPRO, PCC, Calidad)."""
+    return JSONResponse(content=obtener_catalogo_maestro())
+
+
+@app.get("/api/v1/schemas/{codigo}")
+def get_schema_detalle(codigo: str):
+    """Entrega la especificación JSON de un registro específico (ej. RC.CC.07)."""
+    schema = obtener_esquema_por_codigo(codigo)
+    if not schema:
+        raise HTTPException(status_code=404, detail=f"Esquema para {codigo} no encontrado.")
+    return JSONResponse(content=schema)
+
+
+@app.post("/api/v1/registros/ingesta")
+def registrar_formulario_planta(
+    background_tasks: BackgroundTasks,
+    payload: dict = Body(...),
+    db: Session = Depends(get_db)
+):
+    """
+    Recibe los datos del formulario desde el celular o tablet,
+    valida límites normativos FSSC 22000, guarda en PostgreSQL en 5ms,
+    y encola el volcado hacia Google Sheets y Google Drive en segundo plano.
+    """
+    codigo = payload.get("codigo_registro")
+    lote = payload.get("lote_codigo")
+    if not codigo or not lote:
+        raise HTTPException(status_code=400, detail="Los campos 'codigo_registro' y 'lote_codigo' son obligatorios.")
+
+    try:
+        nuevo_registro = guardar_registro_transaccional(db, payload)
+        
+        # Encolar volcado asíncrono hacia Google Sheets / Drive
+        background_tasks.add_task(sincronizar_registro_con_google_sheets, nuevo_registro.id)
+
+        return {
+            "status": "success",
+            "message": f"Registro {codigo} almacenado exitosamente.",
+            "registro_id": nuevo_registro.id,
+            "cumple_fssc": nuevo_registro.cumple_norma,
+            "alertas": nuevo_registro.alertas_desvios or [],
+            "estado_drive": nuevo_registro.estado_drive
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error al guardar registro: {str(e)}")
+
+
+@app.get("/api/v1/registros/trazabilidad/{lote_codigo}")
+def get_trazabilidad_lote(lote_codigo: str, db: Session = Depends(get_db)):
+    """Trazabilidad 360° en segundos: todos los registros de planta de un lote."""
+    historial = obtener_trazabilidad_lote_completa(db, lote_codigo)
+    return {
+        "lote_codigo": lote_codigo,
+        "total_registros": len(historial),
+        "registros": historial
+    }
 
 
 # ── Servir Dashboard HTML ─────────────────────────────────────

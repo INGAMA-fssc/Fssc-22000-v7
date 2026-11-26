@@ -1,8 +1,0 @@
-{
-  "name": "ingama-frontend",
-  "version": "1.0.0",
-  "description": "Vercel Static Site with Serverless API",
-  "scripts": {
-    "build": "echo \"Building static site...\""
-  }
-}

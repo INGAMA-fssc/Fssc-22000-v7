@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.13",
+    "modulo": "CALIDAD_Y_DESPACHO",
+    "clasificacion_fssc": "CALIDAD",
+    "titulo": "Control Gravimétrico y Balanza de Peso PT (AE-11)",
+    "norma": "FSSC 22000 v6 / Metrología y Pesos de Producto Terminado",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por caja / palet de producto terminado",
+    "responsable": "Inspector de Calidad / Operario de Balanza"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Despacho/Embalado", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true },
+    { "id": "balanza_id", "label": "Código de Balanza", "type": "text", "default": "AE-11", "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Control de Pesada (Balanza AE-11)",
+        "descripcion": "Estándar: Tara 0.68 kg, Peso Neto Promedio ≥ 19.80 kg.",
+        "campos": [
+          { "id": "peso_tara_kg", "label": "Peso Tara (kg)", "type": "number", "step": 0.01, "default": 0.68, "required": true },
+          {
+            "id": "peso_neto_kg",
+            "label": "Peso Neto (kg)",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "min_critico": 19.80 },
+            "alerta_fuera_rango": "¡ALERTA DE PESO! Peso neto inferior al mínimo de 19.80 kg."
+          },
+          { "id": "diferencia_balanza_kg", "label": "Diferencia de Balanza (kg)", "type": "number", "step": 0.01, "default": 0.0 }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "cumplimiento_peso", "label": "Estado de Pesada", "type": "select", "options": ["CUMPLE", "OBSERVADO"], "required": true },
+    { "id": "firma_operador", "label": "Firma del Operador / Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1xCVOvIesYySTqYB9qbroVoJtCHhfgPd6Wo0xg5ceZq0",
+    "sheet_name": "Registro_Control_Peso_PT",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "balanza_id",
+      "peso_tara_kg",
+      "peso_neto_kg",
+      "diferencia_balanza_kg",
+      "cumplimiento_peso",
+      "firma_url"
+    ]
+  }
+}

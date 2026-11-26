@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.06",
+    "modulo": "CALIDAD_Y_ENVASADO",
+    "clasificacion_fssc": "CALIDAD_ENVASADO",
+    "titulo": "Control de Integridad de Vacío y Cajas Pinchadas en PT",
+    "norma": "FSSC 22000 v6 / Control de Hermeticidad y Empaque",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por palet / lote envasado",
+    "responsable": "Inspector de Envasado al Vacío"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Envasado", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Verificación de Hermeticidad al Vacío",
+        "campos": [
+          { "id": "cajas_verificadas", "label": "Total Cajas Verificadas", "type": "number", "required": true },
+          { "id": "cajas_pinchadas_fuga", "label": "Cajas con Fuga de Vacío (Pinchadas)", "type": "number", "default": 0, "required": true },
+          { "id": "cajas_reenvasadas", "label": "Cajas Re-envasadas Inmediatamente", "type": "number", "default": 0 }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "firma_inspector", "label": "Firma del Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1Azuyxj2TNKLmNzqx6QvYCLHTlF9v7xr3CJkK0_mt0uI",
+    "sheet_name": "Registro_Cajas_Pinchadas",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "cajas_verificadas",
+      "cajas_pinchadas_fuga",
+      "cajas_reenvasadas",
+      "firma_url"
+    ]
+  }
+}

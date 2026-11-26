@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.04",
+    "modulo": "CALIDAD",
+    "clasificacion_fssc": "CALIDAD_PROCESO",
+    "titulo": "Control de Calidad de Almendra Deshidratada por Zaranda",
+    "norma": "FSSC 22000 v6 / Clasificación y Muestreo de Defectos",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por bache de deshidratado / zaranda",
+    "responsable": "Inspector de Calidad"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Evaluación", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true },
+    { "id": "zaranda", "label": "Zaranda N°", "type": "select", "options": ["Zaranda 1", "Zaranda 2", "Zaranda 3"], "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Evaluación de Defectos por Zaranda",
+        "campos": [
+          { "id": "danadas_pct", "label": "% Dañadas", "type": "number", "step": 0.01, "required": true },
+          { "id": "severas_pct", "label": "% Severas", "type": "number", "step": 0.01, "required": true },
+          { "id": "chias_pct", "label": "% Chías", "type": "number", "step": 0.01, "required": true }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "firma_inspector", "label": "Firma del Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1HHW21Eql5j_AlgWrEg92hquBqkEo6t7wCiqpZ2fO_8g",
+    "sheet_name": "Registro_Calidad_Deshidratada",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "zaranda",
+      "danadas_pct",
+      "severas_pct",
+      "chias_pct",
+      "firma_url"
+    ]
+  }
+}

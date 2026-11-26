@@ -1,0 +1,57 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.PD.05",
+    "modulo": "PRODUCCION",
+    "clasificacion_fssc": "PPRO-03",
+    "titulo": "Control de Ingreso de Almendra a Cilindros",
+    "norma": "FSSC 22000 v6 / Plan HACCP (PPRO-03)",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por bache / corrida de secado",
+    "responsable": "Operador de Cilindros / Supervisor de Producción"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Secado", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true },
+    { "id": "cilindro_numero", "label": "Cilindro N°", "type": "select", "options": ["Cilindro 1", "Cilindro 2", "Cilindro 3", "Cilindro 4"], "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Control de Humedad al Ingreso y Salida de Cilindros (PPRO-03)",
+        "descripcion": "Rango regulado normativo FSSC: 12.0% a 18.0%.",
+        "campos": [
+          {
+            "id": "humedad_salida_secado_pct",
+            "label": "% Humedad Salida Cilindro",
+            "type": "number",
+            "step": 0.1,
+            "required": true,
+            "limites_control": { "min_critico": 12.0, "max_critico": 18.0, "alerta_amarilla_max": 16.0 },
+            "alerta_fuera_rango": "¡DESVÍO PPRO-03! Humedad fuera del rango operacional (12.0% - 18.0%). Ajustar quemadores."
+          },
+          { "id": "tiempo_secado_min", "label": "Tiempo de Secado (minutos)", "type": "number", "required": true },
+          { "id": "temperatura_cilindro_c", "label": "Temperatura Promedio Cilindro (°C)", "type": "number", "step": 1.0, "required": true }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "accion_ajuste", "label": "Ajuste Operacional Aplicado", "type": "textarea", "visible_condicional": "humedad_salida_secado_pct < 12.0 || humedad_salida_secado_pct > 18.0" },
+    { "id": "firma_operador", "label": "Firma del Operador", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1l_WaU1PekIp_Cyk79jGhEGhtZkWJ0X6pOnupCnAhSQQ",
+    "sheet_name": "Registro_Cilindros_Secado_PPRO03",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "cilindro_numero",
+      "temperatura_cilindro_c",
+      "tiempo_secado_min",
+      "humedad_salida_secado_pct",
+      "firma_url"
+    ]
+  }
+}

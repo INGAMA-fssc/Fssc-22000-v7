@@ -1,0 +1,75 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.PD.09",
+    "codigo_calidad": "RC.CC.13",
+    "modulo": "PRODUCCION_Y_CALIDAD",
+    "clasificacion_fssc": "PCC-01",
+    "titulo": "Monitoreo de Almendra Pelada Deshidratada en Hornos",
+    "norma": "FSSC 22000 v6 / Plan HACCP Inocuidad Térmica (DT.HC.01)",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por bache de secador / horneado",
+    "responsable": "Operador de Hornos / Inspector de Calidad"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Horno", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true },
+    { "id": "horno_id", "label": "Horno / Batería N°", "type": "select", "options": ["Horno 1", "Horno 2", "Horno 3", "Horno 4"], "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Parámetros Críticos de Letalidad Térmica PCC-01",
+        "descripcion": "Límites estrictos: T° = 75 - 80 ºC, Tiempo = 8 a 24 horas, Humedad final = 2.5% a 4.0% (Límite máximo FSSC: ≤ 4.5%).",
+        "campos": [
+          {
+            "id": "temperatura_c",
+            "label": "Temperatura del Horno (°C)",
+            "type": "number",
+            "step": 0.5,
+            "required": true,
+            "limites_control": { "min_critico": 75.0, "max_critico": 80.0 },
+            "alerta_fuera_rango": "¡DESVÍO CRÍTICO PCC-01! Temperatura fuera del rango (75 - 80 ºC). Riesgo de no alcanzar muerte microbiana."
+          },
+          {
+            "id": "tiempo_deshidratacion_hrs",
+            "label": "Tiempo de Deshidratación (horas)",
+            "type": "number",
+            "step": 0.5,
+            "required": true,
+            "limites_control": { "min_critico": 8.0, "max_critico": 24.0 }
+          },
+          {
+            "id": "humedad_final_pct",
+            "label": "% Humedad Final Producto Deshidratado",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "min_critico": 2.5, "max_critico": 4.5, "optimo_max": 4.0, "alerta_amarilla_max": 4.2 },
+            "alerta_fuera_rango": "¡DESVÍO CRÍTICO PCC-01! Humedad final > 4.5%. Rechazar embalaje y retornar a secado."
+          }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "cumplimiento_pcc1", "label": "Dictamen PCC-01", "type": "select", "options": ["CUMPLE", "DESVIACIÓN / RETENER LOTE"], "required": true },
+    { "id": "accion_correctiva", "label": "Acción Correctiva Inmediata", "type": "textarea", "visible_condicional": "cumplimiento_pcc1 == 'DESVIACIÓN / RETENER LOTE'" },
+    { "id": "firma_operador", "label": "Firma del Operador de Horno", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1Ruel5WGlQtLjHIdXsX3LhV6bI3VaxiI4rk_C5qCNvlU",
+    "sheet_name": "Registro_Almendra_Deshidratada_PCC1",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "horno_id",
+      "temperatura_c",
+      "tiempo_deshidratacion_hrs",
+      "humedad_final_pct",
+      "cumplimiento_pcc1",
+      "firma_url"
+    ]
+  }
+}

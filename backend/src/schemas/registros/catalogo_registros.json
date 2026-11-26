@@ -1,0 +1,138 @@
+{
+  "version": "2.0",
+  "descripcion": "Catálogo Maestro Oficial de Registros INGAMA FSSC 22000: 7 PPRO, 2 PCC y Controles de Calidad",
+  "totales": {
+    "total_ppro": 7,
+    "total_pcc": 2,
+    "total_calidad_registrados": 5,
+    "total_suite_base": 14
+  },
+  "grupos": {
+    "PPRO": {
+      "titulo": "Prerrequisitos Operativos (PPRO)",
+      "descripcion": "Controles operacionales críticos para prevenir peligros de inocuidad según Plan HACCP",
+      "registros": [
+        {
+          "codigo": "RC.CC.1.1",
+          "clasificacion": "PPRO-1",
+          "titulo": "Control % Corte (Chías) - Recepción Almendra",
+          "frecuencia": "Por bache de corte / recepción",
+          "sheet_id": "1YhGfSrQ3YtOL535wnerlmCYNxPni8ThzX41WDfy-Fs4",
+          "archivo_schema": "RC_CC_01_1_PPRO_01_corte_chias.json"
+        },
+        {
+          "codigo": "RC.CC.14",
+          "clasificacion": "PPRO-02",
+          "titulo": "Control % Humedad MPH Almacenada",
+          "frecuencia": "Por ingreso / lote en almacén",
+          "sheet_id": "16mBCHcPztf_YGDI_zqmU5idmzllhw40-rIpyleZgLI0",
+          "archivo_schema": "RC_CC_14_PPRO_02_humedad_almacenada.json"
+        },
+        {
+          "codigo": "RC.PD.05",
+          "clasificacion": "PPRO-03",
+          "titulo": "Control de Ingreso de Almendra a Cilindros",
+          "frecuencia": "Por bache / corrida de secado",
+          "sheet_id": "1l_WaU1PekIp_Cyk79jGhEGhtZkWJ0X6pOnupCnAhSQQ",
+          "archivo_schema": "RC_PD_05_PPRO_03_ingreso_cilindros.json"
+        },
+        {
+          "codigo": "RC.CC.01",
+          "clasificacion": "PPRO-04",
+          "titulo": "Control % Podrida / Ombligo - Seleccionado MPS",
+          "frecuencia": "Por bache en lona",
+          "sheet_id": "1d0prT3LWszhEhg4zvmgBxQf4bxrLz_e7kF8AAhNijcE",
+          "archivo_schema": "RC_CC_01_PPRO_04_seleccion_mps_lona.json"
+        },
+        {
+          "codigo": "RC.CC.02",
+          "clasificacion": "PPRO-05",
+          "titulo": "Control % Chías - Seleccionado Almendra Pelada Cruda",
+          "frecuencia": "Horario / Por turno de mesa",
+          "sheet_id": "180CSHCjVKgng9xKAYFTthUfNr_qhNKeGuEXjIPF7tLU",
+          "archivo_schema": "RC_CC_02_PPRO_05_chias_pelada_cruda.json"
+        },
+        {
+          "codigo": "RC.CC.05",
+          "clasificacion": "PPRO-06",
+          "titulo": "Control Calidad Producto Terminado",
+          "frecuencia": "Cada 2 horas en línea de envasado",
+          "sheet_id": "19tAPT8hR8gUziLQNxVL5V0eo866C4IUr9ljzXWI5mnA",
+          "archivo_schema": "RC_CC_05_PPRO_06_calidad_producto_terminado.json"
+        },
+        {
+          "codigo": "RC.CC.11",
+          "clasificacion": "PPRO-07",
+          "titulo": "Control Embalado de Broken",
+          "frecuencia": "Por bache de broken embalado",
+          "sheet_id": "1apbRKPoVq8OXEYfGviZXBRkMvGc-W9Rdy--9RwDXVwI",
+          "archivo_schema": "RC_CC_11_PPRO_07_embalado_broken.json"
+        }
+      ]
+    },
+    "PCC": {
+      "titulo": "Puntos Críticos de Control (PCC)",
+      "descripcion": "Etapas del proceso donde se aplica control para eliminar o reducir un peligro a niveles aceptables",
+      "registros": [
+        {
+          "codigo": "RC.PD.09",
+          "codigo_complementario": "RC.CC.13",
+          "clasificacion": "PCC-01",
+          "titulo": "Control de Almendra Pelada Deshidratada (Letalidad Térmica)",
+          "frecuencia": "Por bache / corrida de hornos",
+          "sheet_id": "1Ruel5WGlQtLjHIdXsX3LhV6bI3VaxiI4rk_C5qCNvlU",
+          "archivo_schema": "RC_PD_09_PCC_01_almendra_deshidratada.json"
+        },
+        {
+          "codigo": "RC.CC.07",
+          "clasificacion": "PCC-02",
+          "titulo": "Control Detector de Metales (Patrones Fe, No-Fe, Inox)",
+          "frecuencia": "Inicio de turno y cada 2 horas",
+          "sheet_id": "1o9WflLxWc2CzcMb_kbXVAq7aGCvfWDx-aVqKAkDsRR0",
+          "archivo_schema": "RC_CC_07_PCC_02_detector_metales.json"
+        }
+      ]
+    },
+    "CALIDAD": {
+      "titulo": "Registros de Control de Calidad Operacional",
+      "descripcion": "Monitoreo de parámetros comerciales, rendimientos, mallas e integridad de empaques",
+      "registros": [
+        {
+          "codigo": "RC.CC.04",
+          "clasificacion": "CALIDAD",
+          "titulo": "Control de Calidad Almendra Deshidratada por Zarandas",
+          "sheet_id": "1HHW21Eql5j_AlgWrEg92hquBqkEo6t7wCiqpZ2fO_8g",
+          "archivo_schema": "RC_CC_04_calidad_almendra_deshidratada.json"
+        },
+        {
+          "codigo": "RC.CC.06",
+          "clasificacion": "CALIDAD",
+          "titulo": "Control de Integridad de Vacío y Cajas Pinchadas en PT",
+          "sheet_id": "1Azuyxj2TNKLmNzqx6QvYCLHTlF9v7xr3CJkK0_mt0uI",
+          "archivo_schema": "RC_CC_06_control_cajas_pinchadas_pt.json"
+        },
+        {
+          "codigo": "RC.CC.08",
+          "clasificacion": "CALIDAD",
+          "titulo": "Control de Trampas Magnéticas e Inspección de Mallas",
+          "sheet_id": "1QEiNvG3e4qz9REdlro3O5_7oI26uwy92VwpHFabgCPM",
+          "archivo_schema": "RC_CC_08_calidad_trampas_magneticas.json"
+        },
+        {
+          "codigo": "RC.CC.09",
+          "clasificacion": "CALIDAD",
+          "titulo": "Certificado de Análisis Microbiológico e Inocuidad (Aflatoxinas)",
+          "sheet_id": "15Xog5Ovgq_HBYinukfdFfj4oZzdFsn5Q",
+          "archivo_schema": "RC_CC_09_calidad_aflatoxinas_microbiologia.json"
+        },
+        {
+          "codigo": "RC.CC.13",
+          "clasificacion": "CALIDAD",
+          "titulo": "Control Gravimétrico y Balanza de Peso PT (AE-11)",
+          "sheet_id": "1xCVOvIesYySTqYB9qbroVoJtCHhfgPd6Wo0xg5ceZq0",
+          "archivo_schema": "RC_CC_13_calidad_peso_balanza_pt.json"
+        }
+      ]
+    }
+  }
+}

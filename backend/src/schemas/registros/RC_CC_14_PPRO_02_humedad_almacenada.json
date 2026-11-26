@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.14",
+    "modulo": "RECEPCION_Y_ALMACEN",
+    "clasificacion_fssc": "PPRO-02",
+    "titulo": "Control % Humedad MPH Almacenada",
+    "norma": "FSSC 22000 v6 / Plan HACCP (PPRO-02)",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por ingreso / lote en almacén",
+    "responsable": "Inspector de Recepción y Calidad"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote de Materia Prima", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha de Muestreo", "type": "date", "default": "today", "required": true },
+    { "id": "almacen_galpon", "label": "Galpón / Silo de Almacenamiento", "type": "select", "options": ["Silo 1", "Silo 2", "Galpón A", "Galpón B"], "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Medición de Humedad en Materia Prima (PPRO-02)",
+        "descripcion": "Límite crítico preventivo FSSC: Humedad ≤ 25.0%. Previene desarrollo de hongos y micotoxinas.",
+        "campos": [
+          {
+            "id": "humedad_entrada_pct",
+            "label": "% Humedad de Ingreso",
+            "type": "number",
+            "step": 0.1,
+            "required": true
+          },
+          {
+            "id": "humedad_salida_proceso_pct",
+            "label": "% Humedad Salida a Proceso",
+            "type": "number",
+            "step": 0.1,
+            "required": true,
+            "limites_control": { "max_critico": 25.0, "alerta_amarilla": 23.0 },
+            "alerta_fuera_rango": "¡DESVÍO PPRO-02! Humedad de castaña supera el 25.0%. Priorizar secado urgente."
+          }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "estado_aprobacion", "label": "Estado Operacional", "type": "select", "options": ["APROBADO PARA PROCESO", "DERIVAR A SECADO INMEDIATO"], "required": true },
+    { "id": "firma_inspector", "label": "Firma del Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "16mBCHcPztf_YGDI_zqmU5idmzllhw40-rIpyleZgLI0",
+    "sheet_name": "Registro_Humedad_MPH_PPRO02",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "almacen_galpon",
+      "humedad_entrada_pct",
+      "humedad_salida_proceso_pct",
+      "estado_aprobacion",
+      "firma_url"
+    ]
+  }
+}

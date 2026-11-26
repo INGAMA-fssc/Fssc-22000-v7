@@ -1,0 +1,83 @@
+"""
+backend/src/core/database.py
+Capa de Persistencia Transaccional para Registros de Planta (INGAMA FSSC 22000).
+Soporta PostgreSQL (Supabase / Render Postgres) con fallback automático a SQLite local.
+"""
+import os
+import uuid
+from datetime import datetime, date
+from pathlib import Path
+from sqlalchemy import (
+    create_engine, Column, String, Date, DateTime, Boolean, Text, JSON
+)
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+# ── Configuración de Conexión ──────────────────────────────────────────
+# En Supabase o Render se configura la variable de entorno: DATABASE_URL
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+if DATABASE_URL:
+    # Compatibilidad SQLAlchemy: reemplazar prefijo legado 'postgres://' por 'postgresql://'
+    if DATABASE_URL.startswith("postgres://"):
+        DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+    engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+else:
+    # Fallback para desarrollo local sin conexión externa: SQLite en temp/
+    TEMP_DIR = Path(__file__).resolve().parent.parent.parent.parent / "temp"
+    TEMP_DIR.mkdir(parents=True, exist_ok=True)
+    sqlite_path = TEMP_DIR / "ingama_local.db"
+    engine = create_engine(f"sqlite:///{sqlite_path}", connect_args={"check_same_thread": False})
+    print(f"[DATABASE] Usando almacenamiento local temporal: {sqlite_path}")
+
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+Base = declarative_base()
+
+
+# ── Tabla Maestra Única para todos los ~200 Registros ───────────────────
+class RegistroPlanta(Base):
+    """
+    Tabla maestra que almacena cualquier formato de planta (PCC, PPRO, Calidad, etc.)
+    utilizando una columna JSON indexable para flexibilidad 100% data-driven.
+    """
+    __tablename__ = "registros_planta"
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    codigo_registro = Column(String(30), nullable=False, index=True)   # ej. 'RC.CC.07', 'RC.PD.09'
+    clasificacion = Column(String(20), nullable=False, index=True)     # 'PCC', 'PPRO', 'CALIDAD'
+    lote_codigo = Column(String(50), nullable=False, index=True)       # ej. 'LOTE-2026-045'
+    fecha_registro = Column(Date, nullable=False, default=date.today, index=True)
+    hora_registro = Column(String(20), nullable=True)
+    turno = Column(String(30), nullable=True)                          # 'Mañana', 'Tarde', 'Noche'
+    inspector = Column(String(100), nullable=True)
+
+    # 🌟 Payload dinámico: contiene todos los datos específicos del formulario según su JSON Schema
+    datos_payload = Column(JSON, nullable=False)
+    firmas_y_fotos = Column(JSON, nullable=True)
+
+    # Evaluación de Inocuidad FSSC 22000
+    cumple_norma = Column(Boolean, default=True)
+    alertas_desvios = Column(JSON, nullable=True)                      # Lista de desvíos detectados automáticamente
+
+    # Control de Sincronización con Google Drive
+    estado_drive = Column(String(20), default="PENDIENTE", index=True) # 'PENDIENTE', 'SINCRONIZADO', 'ERROR'
+    drive_spreadsheet_id = Column(String(100), nullable=True)
+    drive_fila_insertada = Column(String(50), nullable=True)
+    error_sync = Column(Text, nullable=True)
+    sync_timestamp = Column(DateTime, nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+def init_db():
+    """Crea la tabla en la base de datos si no existe."""
+    Base.metadata.create_all(bind=engine)
+    print("[DATABASE] Tablas inicializadas correctamente en base de datos.")
+
+
+def get_db():
+    """Generador de sesión para inyección de dependencias en FastAPI."""
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

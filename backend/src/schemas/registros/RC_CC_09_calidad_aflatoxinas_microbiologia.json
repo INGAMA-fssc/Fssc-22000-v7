@@ -1,0 +1,96 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.09",
+    "modulo": "CALIDAD",
+    "clasificacion_fssc": "CALIDAD",
+    "titulo": "Certificado de Análisis Microbiológico e Inocuidad (Aflatoxinas)",
+    "norma": "FSSC 22000 v6 / Límites Microbiológicos y Micotoxinas",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por lote despachado / Reporte de Laboratorio Acreditado",
+    "responsable": "Jefatura de Calidad / Laboratorio Certificado"
+  },
+  "encabezado": [
+    { "id": "report_numero", "label": "N° Reporte / Certificado de Laboratorio", "type": "text", "required": true },
+    { "id": "laboratorio_emisor", "label": "Laboratorio de Ensayo", "type": "text", "default": "LABCAR / Laboratorio Acreditado", "required": true },
+    { "id": "lote_codigo", "label": "Lote Analizado", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha_emision", "label": "Fecha de Emisión del Certificado", "type": "date", "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Parámetros Químicos (Micotoxinas FSSC 22000)",
+        "campos": [
+          {
+            "id": "aflatoxina_b1_ppb",
+            "label": "Aflatoxina B1 (ppb o µg/kg)",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "max_critico": 2.0 },
+            "alerta_fuera_rango": "¡DESVÍO! Aflatoxina B1 excede el límite de 2 ppb. Lote bloqueado."
+          },
+          {
+            "id": "total_aflatoxinas_ppb",
+            "label": "Total Aflatoxinas (B1 + B2 + G1 + G2) (ppb)",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "max_critico": 4.0 },
+            "alerta_fuera_rango": "¡DESVÍO! Total Aflatoxinas excede el límite de 4 ppb."
+          },
+          {
+            "id": "humedad_pct",
+            "label": "Porcentaje de Humedad (%)",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "max_critico": 5.0, "optimo_max": 4.5 }
+          }
+        ]
+      },
+      {
+        "titulo": "2. Parámetros Microbiológicos",
+        "campos": [
+          {
+            "id": "salmonella",
+            "label": "Salmonella spp. en 25g",
+            "type": "select",
+            "options": ["AUSENTE", "PRESENTE"],
+            "default": "AUSENTE",
+            "required": true
+          },
+          {
+            "id": "escherichia_coli",
+            "label": "Escherichia coli (UFC/g)",
+            "type": "select",
+            "options": ["AUSENTE (< 10 UFC/g)", "PRESENTE"],
+            "default": "AUSENTE (< 10 UFC/g)",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "dictamen_liberacion", "label": "Dictamen de Inocuidad del Lote", "type": "select", "options": ["LOTE CONFORME - LIBERADO", "LOTE NO CONFORME - BLOQUEADO"], "required": true },
+    { "id": "firma_jefe_calidad", "label": "Firma Jefatura de Calidad", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "15Xog5Ovgq_HBYinukfdFfj4oZzdFsn5Q",
+    "sheet_name": "Reportes_Laboratorio_Calidad",
+    "columnas_orden": [
+      "report_numero",
+      "fecha_emision",
+      "lote_codigo",
+      "aflatoxina_b1_ppb",
+      "total_aflatoxinas_ppb",
+      "humedad_pct",
+      "salmonella",
+      "escherichia_coli",
+      "dictamen_liberacion",
+      "firma_url"
+    ]
+  }
+}

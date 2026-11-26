@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ingama.pe/schemas/v1/registro.json",
+  "metadata": {
+    "codigo": "RC.CC.11",
+    "modulo": "CALIDAD_Y_EMBALADO",
+    "clasificacion_fssc": "PPRO-07",
+    "titulo": "Control Embalado de Broken",
+    "norma": "FSSC 22000 v6 / Plan HACCP (PPRO-07)",
+    "version": "Rev. 04 / 2026",
+    "frecuencia": "Por bache / caja de broken embalado",
+    "responsable": "Inspector de Embalado"
+  },
+  "encabezado": [
+    { "id": "lote_codigo", "label": "Lote en Embalado", "type": "dynamic_catalog", "source": "/api/v1/lotes/activos", "required": true },
+    { "id": "fecha", "label": "Fecha", "type": "date", "default": "today", "required": true },
+    { "id": "tipo_broken", "label": "Tipo de Broken", "type": "select", "options": ["BROKE A", "BROKE N", "CHIPPE"], "required": true }
+  ],
+  "cuerpo": {
+    "tipo": "formulario_lineal",
+    "secciones": [
+      {
+        "titulo": "1. Parámetros de Calidad de Broken (PPRO-07)",
+        "descripcion": "Límite normativo FSSC: Chías Broken < 2.0%.",
+        "campos": [
+          {
+            "id": "chias_broken_pct",
+            "label": "% Chías en Broken",
+            "type": "number",
+            "step": 0.01,
+            "required": true,
+            "limites_control": { "max_critico": 2.0 },
+            "alerta_fuera_rango": "¡DESVÍO PPRO-07! % Chías en Broken supera el 2.0%."
+          },
+          { "id": "polvillo_pct", "label": "% Polvillo / Impurezas", "type": "number", "step": 0.01, "default": 0 },
+          { "id": "peso_caja_kg", "label": "Peso de Caja Embalada (kg)", "type": "number", "step": 0.01, "required": true }
+        ]
+      }
+    ]
+  },
+  "cierre_auditoria": [
+    { "id": "firma_inspector", "label": "Firma del Inspector", "type": "signature", "required": true }
+  ],
+  "destino_google_drive": {
+    "spreadsheet_id": "1apbRKPoVq8OXEYfGviZXBRkMvGc-W9Rdy--9RwDXVwI",
+    "sheet_name": "Registro_Embalado_Broken_PPRO07",
+    "columnas_orden": [
+      "fecha",
+      "lote_codigo",
+      "tipo_broken",
+      "chias_broken_pct",
+      "polvillo_pct",
+      "peso_caja_kg",
+      "firma_url"
+    ]
+  }
+}
