@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>INGAMA Planta — Captura Móvil FSSC 22000</title>
+  <meta name="theme-color" content="#002B49">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/INGAMA-fssc/Fssc-22000-v7/main/backend/src/static/favicon.ico">
+  
+  <style>
+    :root {
+      --primary: #002B49;
+      --primary-light: #0A436D;
+      --accent: #10B981;
+      --accent-hover: #059669;
+      --danger: #EF4444;
+      --danger-bg: #FEE2E2;
+      --warning: #F59E0B;
+      --warning-bg: #FEF3C7;
+      --bg: #F3F4F6;
+      --card-bg: #FFFFFF;
+      --text: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+      min-height: 100vh;
+    }
+
+    /* ── Header Móvil Fijo ── */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      background: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .status-badge.offline {
+      background: rgba(245, 158, 11, 0.2);
+      color: #FBBF24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+
+    .status-badge.offline .status-dot {
+      background: #F59E0B;
+    }
+
+    /* ── Contenedor Principal ── */
+    main {
+      padding: 14px 14px 20px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Cabecera de Turno y Lote ── */
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+      background: #FAFAFA;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 2px rgba(0, 43, 73, 0.15);
+    }
+
+    /* ── Selector de Formulario FSSC 22000 ── */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #E5E7EB;
+      color: var(--text-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .form-cards-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .form-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .form-card.selected {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .form-card-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-pcc {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-ppro {
+      background: var(--warning-bg);
+      color: #B45309;
+    }
+
+    .badge-calidad {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+
+    .form-card-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .form-card-info p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ── Sección de Muestras / Turno Horario ── */
+    .samples-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-add-sample {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+    }
+
+    .sample-item {
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sample-item.desvio {
+      border-left: 4px solid var(--danger);
+      background: #FFF5F5;
+    }
+
+    .sample-hora {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--primary);
+    }
+
+    .sample-detalles {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sample-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .sample-status.ok {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .sample-status.fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* ── Formulario Dinámico / Campos ── */
+    .form-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-light);
+      margin: 14px 0 8px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .input-group {
+      margin-bottom: 10px;
+    }
+
+    .input-addon {
+      display: flex;
+      align-items: center;
+    }
+
+    .input-addon input {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .input-addon span {
+      background: #E5E7EB;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-left: none;
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+
+    /* ── Alerta FSSC 22000 en Vivo ── */
+    .fssc-alert {
+      background: var(--danger-bg);
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .fssc-alert.show {
+      display: block;
+    }
+
+    .fssc-alert h5 {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fssc-alert p {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* ── Lienzo de Firma Digital Táctil ── */
+    .signature-pad-container {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      background: white;
+      position: relative;
+      margin-top: 8px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 140px;
+      display: block;
+      touch-action: none;
+    }
+
+    .sig-clear-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ── Barra de Acción Inferior Fija ── */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 12px 16px;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
+      display: flex;
+      gap: 10px;
+      z-index: 99;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .btn-submit {
+      flex: 1;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 43, 73, 0.25);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    .btn-reset {
+      background: #F3F4F6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* ── Modal Flotante de Muestra Horaria ── */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(2px);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 20px 16px 28px;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* ── Toast de Notificación ── */
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10B981;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header Móvil ── -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">G</div>
+      <div>
+        <div class="brand-title">INGAMA Planta</div>
+        <div class="brand-sub">FSSC 22000 — Captura en Vivo</div>
+      </div>
+    </div>
+    <div id="connectionStatus" class="status-badge">
+      <span class="status-dot"></span>
+      <span id="statusText">Supabase Conectado</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── 1. Cabecera de Turno y Lote Fijo ── -->
+    <div class="card">
+      <div class="card-title">
+        <span>🏭</span> Cabecera de Turno y Trazabilidad
+      </div>
+      <div class="header-grid">
+        <div>
+          <label>Lote Proveedor</label>
+          <input type="text" id="loteProveedor" placeholder="ej. RG 01-CV" value="RG 01-CV">
+        </div>
+        <div>
+          <label>Lote Trazabilidad</label>
+          <input type="text" id="loteCodigo" placeholder="ej. CONV. 01" value="CONV. 01" required>
+        </div>
+        <div>
+          <label>Tipo de Almendra</label>
+          <select id="tipoAlmendra">
+            <option value="MIDGET" selected>MIDGET</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="TINY">TINY</option>
+            <option value="CHIPPED">CHIPPED</option>
+            <option value="BROKEN A">BROKEN A</option>
+            <option value="BROKEN N">BROKEN N</option>
+            <option value="BROKEN E">BROKEN E</option>
+          </select>
+        </div>
+        <div>
+          <label>Característica</label>
+          <select id="caracteristica">
+            <option value="CONV" selected>CONVENCIONAL (CONV)</option>
+            <option value="ORG">ORGÁNICO (ORG)</option>
+            <option value="FT">FAIR TRADE (FT)</option>
+          </select>
+        </div>
+        <div class="full-width">
+          <label>Responsable de Control / Monitor</label>
+          <input type="text" id="inspectorNombre" placeholder="Nombre completo del monitor" value="Elmo Felipe Espinoza">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 2. Selector de Registro FSSC 22000 ── -->
+    <div class="card">
+      <div class="card-title">
+        <span>📋</span> Seleccionar Registro de Planta
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterCatalog('TODOS', this)">Todos</button>
+        <button class="pill" onclick="filterCatalog('PCC', this)">PCC (Críticos)</button>
+        <button class="pill" onclick="filterCatalog('PPRO', this)">PPRO</button>
+        <button class="pill" onclick="filterCatalog('CALIDAD', this)">Calidad</button>
+      </div>
+      
+      <div class="form-cards-grid" id="catalogContainer">
+        <!-- Renderizado dinámico desde catálogo -->
+      </div>
+    </div>
+
+    <!-- ── 3. Panel de Muestras / Registro de Turno Horario ── -->
+    <div class="card" id="samplesSection">
+      <div class="samples-header">
+        <div class="card-title" style="margin-bottom: 0;">
+          <span>⏱️</span> Muestras del Turno (<span id="sampleCount">0</span>)
+        </div>
+        <button type="button" class="btn-add-sample" onclick="openNewSampleModal()">
+          <span>➕</span> Nueva Muestra
+        </button>
+      </div>
+      
+      <div id="samplesListContainer" style="margin-top: 12px;">
+        <p style="font-size: 12px; color: var(--text-muted); text-align: center; padding: 16px 0;">
+          No hay muestras cargadas en esta sesión.<br>Presiona <b>+ Nueva Muestra</b> para ingresar la primera hora.
+        </p>
+      </div>
+
+      <!-- Alerta FSSC 22000 si hay desvíos -->
+      <div class="fssc-alert" id="activeDeviationAlert">
+        <h5>⚠️ ¡ALERTA DE DESVÍO FSSC 22000!</h5>
+        <p id="alertDetailsText">Se detectaron muestras fuera del límite de inocuidad. Debe registrarse la Acción Correctiva correspondiente.</p>
+      </div>
+    </div>
+
+    <!-- ── 4. Verificación y Firma Digital Táctil ── -->
+    <div class="card">
+      <div class="card-title">
+        <span>✍️</span> Firma Digital del Responsable
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">
+        Firme con el dedo en el recuadro para validar la conformidad del registro:
+      </p>
+      <div class="signature-pad-container">
+        <canvas id="signaturePad"></canvas>
+        <button type="button" class="sig-clear-btn" onclick="clearSignature()">Limpiar Firma</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Barra de Acción Fija Inferior ── -->
+  <div class="bottom-bar">
+    <button type="button" class="btn-reset" onclick="resetFormSession()">Limpiar</button>
+    <button type="button" class="btn-submit" onclick="submitRegistro()">
+      <span>💾</span> Guardar en Supabase
+    </button>
+  </div>
+
+  <!-- ── Modal Flotante: Ingreso Rápido de Muestra Horaria ── -->
+  <div class="modal-overlay" id="sampleModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--primary);" id="modalFormTitle">
+          Nueva Muestra
+        </h3>
+        <button type="button" class="modal-close" onclick="closeSampleModal()">&times;</button>
+      </div>
+
+      <div id="dynamicFieldsContainer">
+        <!-- Generación dinámica de inputs según el formulario seleccionado -->
+      </div>
+
+      <div style="margin-top: 18px; display: flex; gap: 10px;">
+        <button type="button" class="btn-reset" style="flex: 1;" onclick="closeSampleModal()">Cancelar</button>
+        <button type="button" class="btn-submit" style="flex: 2;" onclick="saveSample()">
+          <span>✅</span> Agregar al Turno
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast de Mensajes ── -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ── ESTADO GLOBAL DE LA APLICACIÓN ──
+    const STATE = {
+      catalogo: [],
+      selectedCodigo: 'RC.CC.07', // Por defecto Detector de Metales PCC-02
+      selectedSchema: null,
+      muestras: [],
+      hasSignature: false
+    };
+
+    // ── INICIALIZACIÓN ──
+    window.addEventListener('DOMContentLoaded', async () => {
+      initSignatureCanvas();
+      await loadCatalogo();
+      selectRegistro('RC.CC.07');
+    });
+
+    // ── CARGA DEL CATÁLOGO DESDE LA API ──
+    async function loadCatalogo() {
+      try {
+        const res = await fetch('/api/v1/schemas');
+        if (!res.ok) throw new Error('Error al conectar con la API');
+        const data = await res.json();
+        
+        STATE.catalogo = [];
+        if (data.grupos) {
+          Object.values(data.grupos).forEach(grp => {
+            if (grp.registros) STATE.catalogo.push(...grp.registros);
+          });
+        }
+        renderCatalogoCards('TODOS');
+      } catch (err) {
+        console.warn('Cargando catálogo local de emergencia:', err);
+        // Fallback local con los registros clave de las fotos
+        STATE.catalogo = [
+          { codigo: 'RC.CC.07', clasificacion: 'PCC-02', titulo: 'Control Calidad Detector de Metales' },
+          { codigo: 'RC.CC.1.1', clasificacion: 'PPRO-1', titulo: 'Control % Corte (Chías) Recepción' },
+          { codigo: 'RC.CC.14', clasificacion: 'PPRO-02', titulo: 'Control % Humedad MPH Almacenada' },
+          { codigo: 'RC.CC.01', clasificacion: 'PPRO-04', titulo: 'Control % Podrida / Ombligos Seleccionado' },
+          { codigo: 'RC.CC.02', clasificacion: 'PPRO-05', titulo: 'Control % Chías Seleccionado Almendra' },
+          { codigo: 'RC.CC.05', clasificacion: 'PPRO-06', titulo: 'Control Calidad Producto Terminado' },
+          { codigo: 'RC.CC.08', clasificacion: 'CALIDAD', titulo: 'Control de Metales Mediante Imanes' },
+          { codigo: 'RC.CC.06', clasificacion: 'CALIDAD', titulo: 'Control Calidad de Cajas Pinchadas' }
+        ];
+        renderCatalogoCards('TODOS');
+      }
+    }
+
+    // ── RENDERIZAR TARJETAS DE REGISTROS ──
+    function renderCatalogoCards(filtro) {
+      const container = document.getElementById('catalogContainer');
+      container.innerHTML = '';
+
+      const filtrados = STATE.catalogo.filter(reg => {
+        if (filtro === 'TODOS') return true;
+        if (filtro === 'PCC') return reg.clasificacion.includes('PCC');
+        if (filtro === 'PPRO') return reg.clasificacion.includes('PPRO');
+        return !reg.clasificacion.includes('PCC') && !reg.clasificacion.includes('PPRO');
+      });
+
+      filtrados.forEach(reg => {
+        const isSelected = reg.codigo === STATE.selectedCodigo;
+        const badgeClass = reg.clasificacion.includes('PCC') ? 'badge-pcc' :
+                           reg.clasificacion.includes('PPRO') ? 'badge-ppro' : 'badge-calidad';
+
+        const card = document.createElement('div');
+        card.className = `form-card ${isSelected ? 'selected' : ''}`;
+        card.onclick = () => selectRegistro(reg.codigo);
+        card.innerHTML = `
+          <div class="form-card-info">
+            <h4>${reg.codigo} — ${reg.titulo}</h4>
+            <p>${reg.clasificacion}</p>
+          </div>
+          <span class="form-card-badge ${badgeClass}">${reg.clasificacion}</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterCatalog(filtro, btn) {
+      document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatalogoCards(filtro);
+    }
+
+    // ── SELECCIONAR FORMULARIO ACTIVO ──
+    async function selectRegistro(codigo) {
+      STATE.selectedCodigo = codigo;
+      renderCatalogoCards(document.querySelector('.filter-pills .pill.active')?.textContent.toUpperCase() || 'TODOS');
+      STATE.muestras = [];
+      renderSamplesList();
+
+      try {
+        const res = await fetch(`/api/v1/schemas/${codigo}`);
+        if (res.ok) {
+          STATE.selectedSchema = await res.json();
+        }
+      } catch (e) {
+        console.warn('Esquema dinámico no disponible, usando plantilla predefinida.');
+      }
+    }
+
+    // ── MODAL DE NUEVA MUESTRA HORARIA ──
+    function openNewSampleModal() {
+      const modal = document.getElementById('sampleModal');
+      const container = document.getElementById('dynamicFieldsContainer');
+      document.getElementById('modalFormTitle').textContent = `Muestra — ${STATE.selectedCodigo}`;
+
+      const now = new Date();
+      const currentHora = now.toTimeString().substring(0, 5);
+
+      // Renderizar campos según el tipo de formulario
+      if (STATE.selectedCodigo === 'RC.CC.07') {
+        // PCC-02: Detector de Metales
+        container.innerHTML = `
+          <div class="input-group">
+            <label>Hora de Control</label>
+            <input type="time" id="m_hora" value="${currentHora}">
+          </div>
+          <div class="form-section-title">Pasaje de Patrones Obligatorio</div>
+          <div class="input-group">
+            <label>Ferroso FE-3 mm</label>
+            <select id="m_patron_fe">
+              <option value="DETECTA" selected>✔ SI DETECTA (Conforme)</option>
+              <option value="NO_DETECTA">✖ NO DETECTA (Desvío Crítico)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>No Ferroso NO FE-3.5 mm</label>
+            <select id="m_patron_nofe">
+              <option value="DETECTA" selected>✔ SI DETECTA (Conforme)</option>
+              <option value="NO_DETECTA">✖ NO DETECTA (Desvío Crítico)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Acero Inoxidable FE-4 mm</label>
+            <select id="m_patron_inox">
+              <option value="DETECTA" selected>✔ SI DETECTA (Conforme)</option>
+              <option value="NO_DETECTA">✖ NO DETECTA (Desvío Crítico)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Total Cajas Producidas</label>
+            <input type="number" id="m_cajas" placeholder="ej. 100" value="100">
+          </div>
+          <div class="input-group">
+            <label>Cajas Retenidas</label>
+            <input type="number" id="m_retenidas" placeholder="0" value="0">
+          </div>
+        `;
+      } else if (STATE.selectedCodigo === 'RC.CC.05') {
+        // PPRO-06: Producto Terminado
+        container.innerHTML = `
+          <div class="input-group">
+            <label>Hora de Control</label>
+            <input type="time" id="m_hora" value="${currentHora}">
+          </div>
+          <div class="input-group">
+            <label>Gramos Chipped (Pesaje)</label>
+            <div class="input-addon">
+              <input type="number" step="0.1" id="m_chipped" placeholder="ej. 93" oninput="calcularPPRO06()">
+              <span>g</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Gramos Pedazos</label>
+            <div class="input-addon">
+              <input type="number" step="0.1" id="m_pedazos" placeholder="ej. 45" oninput="calcularPPRO06()">
+              <span>g</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Gramos Chías</label>
+            <div class="input-addon">
+              <input type="number" step="0.1" id="m_chias" placeholder="ej. 12" oninput="calcularPPRO06()">
+              <span>g</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Materias Extrañas (Vidrio/Piedra/Metal)</label>
+            <select id="m_extranos">
+              <option value="AUSENTE" selected>✔ Ausente (Conforme)</option>
+              <option value="PRESENTE">✖ Presente (Desvío Crítico)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Observaciones / Corrección</label>
+            <input type="text" id="m_obs" placeholder="Opcional">
+          </div>
+        `;
+      } else if (STATE.selectedCodigo === 'RC.CC.1.1') {
+        // PPRO-01: Control % Corte
+        container.innerHTML = `
+          <div class="input-group">
+            <label>Hora / Bache</label>
+            <input type="time" id="m_hora" value="${currentHora}">
+          </div>
+          <div class="input-group">
+            <label>N° CP (Bache)</label>
+            <input type="text" id="m_cp" placeholder="ej. 000001">
+          </div>
+          <div class="input-group">
+            <label>N° de Bolsas Recibidas</label>
+            <input type="number" id="m_bolsas" placeholder="ej. 120" oninput="calcularCorte()">
+          </div>
+          <div class="input-group">
+            <label>Muestras de Corte (1 a 4)</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px;">
+              <input type="number" id="m_corte_1" placeholder="M1" value="2" oninput="calcularCorte()">
+              <input type="number" id="m_corte_2" placeholder="M2" value="1" oninput="calcularCorte()">
+              <input type="number" id="m_corte_3" placeholder="M3" value="3" oninput="calcularCorte()">
+              <input type="number" id="m_corte_4" placeholder="M4" value="0" oninput="calcularCorte()">
+            </div>
+          </div>
+          <div class="input-group">
+            <label>Total % Corte Calculado</label>
+            <input type="text" id="m_total_corte" readonly style="font-weight: bold; background: #E5E7EB;">
+          </div>
+        `;
+      } else {
+        // Formulario estándar genérico
+        container.innerHTML = `
+          <div class="input-group">
+            <label>Hora</label>
+            <input type="time" id="m_hora" value="${currentHora}">
+          </div>
+          <div class="input-group">
+            <label>Valor Medido / Gramos</label>
+            <input type="number" step="0.01" id="m_valor" placeholder="0.00">
+          </div>
+          <div class="input-group">
+            <label>Resultado de Control</label>
+            <select id="m_conforme">
+              <option value="CONFORME" selected>✔ Conforme (Dentro de Límite)</option>
+              <option value="NO_CONFORME">✖ No Conforme (Desvío)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Observaciones / Corrección</label>
+            <input type="text" id="m_obs" placeholder="Detalle de la medición">
+          </div>
+        `;
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeSampleModal() {
+      document.getElementById('sampleModal').classList.remove('active');
+    }
+
+    // ── GUARDAR MUESTRA EN LA SESIÓN DE TURNO ──
+    function saveSample() {
+      const hora = document.getElementById('m_hora')?.value || new Date().toTimeString().substring(0, 5);
+      let sampleData = { hora };
+      let conforms = true;
+      let summary = '';
+
+      if (STATE.selectedCodigo === 'RC.CC.07') {
+        const fe = document.getElementById('m_patron_fe').value;
+        const nofe = document.getElementById('m_patron_nofe').value;
+        const inox = document.getElementById('m_patron_inox').value;
+        const cajas = document.getElementById('m_cajas').value;
+        const retenidas = document.getElementById('m_retenidas').value;
+
+        if (fe === 'NO_DETECTA' || nofe === 'NO_DETECTA' || inox === 'NO_DETECTA') {
+          conforms = false;
+        }
+
+        sampleData = { hora, fe, nofe, inox, cajas, retenidas };
+        summary = `Patrones: Fe(${fe==='DETECTA'?'✔':'✖'}) Inox(${inox==='DETECTA'?'✔':'✖'}) | Cajas: ${cajas}`;
+      } else if (STATE.selectedCodigo === 'RC.CC.05') {
+        const chipped = document.getElementById('m_chipped').value || 0;
+        const chias = document.getElementById('m_chias').value || 0;
+        const extranos = document.getElementById('m_extranos').value;
+
+        if (extranos === 'PRESENTE') conforms = false;
+
+        sampleData = { hora, chipped, chias, extranos };
+        summary = `Chipped: ${chipped}g | Chías: ${chias}g | Extraños: ${extranos}`;
+      } else {
+        const valor = document.getElementById('m_valor')?.value || 0;
+        const conforme = document.getElementById('m_conforme')?.value || 'CONFORME';
+        conforms = (conforme === 'CONFORME');
+        sampleData = { hora, valor, conforme };
+        summary = `Medición: ${valor} | Estado: ${conforme}`;
+      }
+
+      STATE.muestras.push({
+        id: Date.now(),
+        data: sampleData,
+        conforms,
+        summary
+      });
+
+      closeSampleModal();
+      renderSamplesList();
+      showToast('Muestra agregada al turno.', 'success');
+    }
+
+    // ── RENDERIZAR LISTA DE MUESTRAS ──
+    function renderSamplesList() {
+      const container = document.getElementById('samplesListContainer');
+      const countLabel = document.getElementById('sampleCount');
+      countLabel.textContent = STATE.muestras.length;
+
+      if (STATE.muestras.length === 0) {
+        container.innerHTML = `
+          <p style="font-size: 12px; color: var(--text-muted); text-align: center; padding: 16px 0;">
+            No hay muestras cargadas en esta sesión.<br>Presiona <b>+ Nueva Muestra</b> para ingresar la primera hora.
+          </p>
+        `;
+        document.getElementById('activeDeviationAlert').classList.remove('show');
+        return;
+      }
+
+      let hasDeviation = false;
+      container.innerHTML = '';
+
+      STATE.muestras.forEach((m, idx) => {
+        if (!m.conforms) hasDeviation = true;
+        const item = document.createElement('div');
+        item.className = `sample-item ${!m.conforms ? 'desvio' : ''}`;
+        item.innerHTML = `
+          <div>
+            <div class="sample-hora">Muestra #${idx + 1} — ${m.data.hora}</div>
+            <div class="sample-detalles">${m.summary}</div>
+          </div>
+          <span class="sample-status ${m.conforms ? 'ok' : 'fail'}">
+            ${m.conforms ? '✔ Conforme' : '✖ Desvío'}
+          </span>
+        `;
+        container.appendChild(item);
+      });
+
+      const alertBox = document.getElementById('activeDeviationAlert');
+      if (hasDeviation) {
+        alertBox.classList.add('show');
+      } else {
+        alertBox.classList.remove('show');
+      }
+    }
+
+    // ── CÁLCULOS AUTOMÁTICOS EN VIVO ──
+    function calcularCorte() {
+      const m1 = parseFloat(document.getElementById('m_corte_1')?.value) || 0;
+      const m2 = parseFloat(document.getElementById('m_corte_2')?.value) || 0;
+      const m3 = parseFloat(document.getElementById('m_corte_3')?.value) || 0;
+      const m4 = parseFloat(document.getElementById('m_corte_4')?.value) || 0;
+      const total = m1 + m2 + m3 + m4;
+      const totalField = document.getElementById('m_total_corte');
+      if (totalField) {
+        totalField.value = `${total}% (Tolerancia: ${total - 10}%)`;
+      }
+    }
+
+    function calcularPPRO06() {
+      // Cálculo en tiempo real de porcentajes de producto terminado
+    }
+
+    // ── CANVAS DE FIRMA DIGITAL ──
+    let isDrawing = false;
+    let canvas, ctx;
+
+    function initSignatureCanvas() {
+      canvas = document.getElementById('signaturePad');
+      ctx = canvas.getContext('2d');
+
+      // Escalar canvas para nitidez en pantallas Retina/AMOLED
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * 2;
+      canvas.height = rect.height * 2;
+      ctx.scale(2, 2);
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#002B49';
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      }
+
+      function startDraw(e) {
+        isDrawing = true;
+        STATE.hasSignature = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        e.preventDefault();
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        e.preventDefault();
+      }
+
+      function stopDraw() {
+        isDrawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      window.addEventListener('mouseup', stopDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', draw, { passive: false });
+      window.addEventListener('touchend', stopDraw);
+    }
+
+    function clearSignature() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      STATE.hasSignature = false;
+    }
+
+    // ── ENVÍO DIRECTO A SUPABASE VIA API ──
+    async function submitRegistro() {
+      if (STATE.muestras.length === 0) {
+        showToast('Debe ingresar al menos una muestra horaria.', 'error');
+        return;
+      }
+
+      const loteCodigo = document.getElementById('loteCodigo').value.trim();
+      const inspector = document.getElementById('inspectorNombre').value.trim();
+
+      if (!loteCodigo) {
+        showToast('Ingrese el Lote de Trazabilidad.', 'error');
+        return;
+      }
+
+      const payload = {
+        codigo_registro: STATE.selectedCodigo,
+        clasificacion: STATE.selectedCodigo.includes('07') ? 'PCC' : 'PPRO',
+        lote_codigo: loteCodigo,
+        turno: 'Mañana',
+        inspector: inspector,
+        datos_payload: {
+          lote_proveedor: document.getElementById('loteProveedor').value,
+          tipo_almendra: document.getElementById('tipoAlmendra').value,
+          caracteristica: document.getElementById('caracteristica').value,
+          total_muestras_turno: STATE.muestras.length,
+          muestras: STATE.muestras.map(m => m.data)
+        },
+        firmas_y_fotos: {
+          firma_responsable: STATE.hasSignature ? canvas.toDataURL('image/png') : null,
+          fecha_hora: new Date().toISOString()
+        }
+      };
+
+      showToast('Guardando en Supabase...', 'success');
+
+      try {
+        const res = await fetch('/api/v1/registros/ingesta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok && data.status === 'success') {
+          showToast(`✔ Guardado con éxito. ID: ${data.registro_id.substring(0, 8)}...`, 'success');
+          // Resetear muestras luego de guardar
+          setTimeout(() => {
+            STATE.muestras = [];
+            clearSignature();
+            renderSamplesList();
+          }, 1500);
+        } else {
+          throw new Error(data.detail || 'Error en el servidor');
+        }
+      } catch (err) {
+        console.error('Error guardando registro:', err);
+        showToast(`Error al guardar: ${err.message}`, 'error');
+      }
+    }
+
+    function resetFormSession() {
+      if (confirm('¿Desea reiniciar la sesión y limpiar las muestras actuales?')) {
+        STATE.muestras = [];
+        clearSignature();
+        renderSamplesList();
+        showToast('Sesión reiniciada.');
+      }
+    }
+
+    // ── TOAST NOTIFIER ──
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = `toast ${type === 'error' ? 'error' : ''}`;
+      toast.style.display = 'flex';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

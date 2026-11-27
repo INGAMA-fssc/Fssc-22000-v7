@@ -28,6 +28,7 @@ from .src.integrations.drive_sync_worker import sincronizar_registro_con_google_
 ROOT = Path(__file__).parent
 MEMORIA = ROOT / "src" / "core" / "memoria_calculos"
 DASHBOARD_HTML = ROOT.parent / "index.html"
+MOBILE_APP_HTML = ROOT.parent / "app.html"
 
 app = FastAPI(
     title="INGAMA FSSC 22000 — API Backend",
@@ -278,6 +279,22 @@ def serve_dashboard():
             }
         )
     raise HTTPException(status_code=404, detail="Dashboard HTML no encontrado.")
+
+
+# ── Servir App Web Móvil para Celulares (PWA) ────────────────
+@app.get("/app")
+@app.get("/celular")
+def serve_mobile_app():
+    if MOBILE_APP_HTML.exists():
+        return FileResponse(
+            str(MOBILE_APP_HTML),
+            headers={
+                "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                "Pragma": "no-cache",
+                "Expires": "0",
+            }
+        )
+    raise HTTPException(status_code=404, detail="App Web Móvil no encontrada.")
 
 
 # Servir archivos estáticos (JS, JSON generados)
