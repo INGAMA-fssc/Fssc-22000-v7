@@ -14,7 +14,11 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 # ── Configuración de Conexión ──────────────────────────────────────────
 # En Supabase o Render se configura la variable de entorno: DATABASE_URL
-DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+import re
+
+raw_db_url = os.getenv("DATABASE_URL", "")
+# Eliminar cualquier salto de línea, retorno de carro o espacio accidental
+DATABASE_URL = re.sub(r'[\r\n\t\s]+', '', raw_db_url)
 
 engine = None
 
