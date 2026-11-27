@@ -25,9 +25,11 @@ engine = None
 if DATABASE_URL:
     try:
         import re
-        # Compatibilidad SQLAlchemy: reemplazar prefijo legado 'postgres://' por 'postgresql://'
+        # Compatibilidad SQLAlchemy: asegurar driver explícito psycopg2 o psycopg
         if DATABASE_URL.startswith("postgres://"):
-            DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+            DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
+        elif DATABASE_URL.startswith("postgresql://") and not DATABASE_URL.startswith("postgresql+"):
+            DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
 
         # Si el usuario dejó corchetes literales [ ] en la contraseña, los limpiamos automáticamente
         DATABASE_URL = re.sub(r':\[(.*?)\]@', r':\1@', DATABASE_URL)
