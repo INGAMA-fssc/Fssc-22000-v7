@@ -16,18 +16,42 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 # En Supabase o Render se configura la variable de entorno: DATABASE_URL
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 
+engine = None
+
 if DATABASE_URL:
-    # Compatibilidad SQLAlchemy: reemplazar prefijo legado 'postgres://' por 'postgresql://'
-    if DATABASE_URL.startswith("postgres://"):
-        DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
-    engine = create_engine(DATABASE_URL, pool_pre_ping=True)
-else:
-    # Fallback para desarrollo local sin conexión externa: SQLite en temp/
+    try:
+        import re
+        # Compatibilidad SQLAlchemy: reemplazar prefijo legado 'postgres://' por 'postgresql://'
+        if DATABASE_URL.startswith("postgres://"):
+            DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
+        # Si el usuario dejó corchetes literales [ ] en la contraseña, los limpiamos automáticamente
+        DATABASE_URL = re.sub(r':\[(.*?)\]@', r':\1@', DATABASE_URL)
+
+        # Asegurar sslmode=require para conexiones seguras a Supabase
+        if "supabase.co" in DATABASE_URL or "pooler.supabase.com" in DATABASE_URL:
+            if "sslmode=" not in DATABASE_URL:
+                sep = "&" if "?" in DATABASE_URL else "?"
+                DATABASE_URL = f"{DATABASE_URL}{sep}sslmode=require"
+
+        engine = create_engine(
+            DATABASE_URL,
+            pool_pre_ping=True,
+            pool_recycle=300,
+            connect_args={"connect_timeout": 10} if "sqlite" not in DATABASE_URL else {}
+        )
+        print("[DATABASE] Motor PostgreSQL configurado correctamente.")
+    except Exception as e:
+        print(f"[DATABASE] ADVERTENCIA: Error al configurar DATABASE_URL ({e}). Usando SQLite local de respaldo.")
+        engine = None
+
+if engine is None:
+    # Fallback para desarrollo local o si DATABASE_URL no es válida: SQLite en temp/
     TEMP_DIR = Path(__file__).resolve().parent.parent.parent.parent / "temp"
     TEMP_DIR.mkdir(parents=True, exist_ok=True)
     sqlite_path = TEMP_DIR / "ingama_local.db"
     engine = create_engine(f"sqlite:///{sqlite_path}", connect_args={"check_same_thread": False})
-    print(f"[DATABASE] Usando almacenamiento local temporal: {sqlite_path}")
+    print(f"[DATABASE] Usando almacenamiento local de respaldo: {sqlite_path}")
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
@@ -70,8 +94,19 @@ class RegistroPlanta(Base):
 
 def init_db():
     """Crea la tabla en la base de datos si no existe."""
-    Base.metadata.create_all(bind=engine)
-    print("[DATABASE] Tablas inicializadas correctamente en base de datos.")
+    global engine, SessionLocal
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("[DATABASE] Tablas inicializadas correctamente en base de datos.")
+    except Exception as e:
+        print(f"[DATABASE] ADVERTENCIA: Falló conexión inicial ({e}). Conmutando a almacenamiento local...")
+        TEMP_DIR = Path(__file__).resolve().parent.parent.parent.parent / "temp"
+        TEMP_DIR.mkdir(parents=True, exist_ok=True)
+        sqlite_path = TEMP_DIR / "ingama_local.db"
+        engine = create_engine(f"sqlite:///{sqlite_path}", connect_args={"check_same_thread": False})
+        SessionLocal.configure(bind=engine)
+        Base.metadata.create_all(bind=engine)
+        print("[DATABASE] Respaldo local inicializado exitosamente.")
 
 
 def get_db():
