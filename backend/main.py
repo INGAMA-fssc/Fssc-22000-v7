@@ -29,6 +29,53 @@ ROOT = Path(__file__).parent
 MEMORIA = ROOT / "src" / "core" / "memoria_calculos"
 DASHBOARD_HTML = ROOT.parent / "index.html"
 MOBILE_APP_HTML = ROOT.parent / "app.html"
+PRODUCCION_APP_HTML = ROOT.parent / "produccion.html"
+
+# ── Cliente ligero Supabase REST (para Producción / Catálogo / Lotes) ──
+SUPABASE_URL = os.getenv("SUPABASE_URL", "https://wqyxlhiqicsfvbhecgwe.supabase.co").rstrip("/")
+SUPABASE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY") or os.getenv("SUPABASE_ANON_KEY") or ""
+
+
+def _supabase_headers(prefer: str | None = None) -> dict:
+    if not SUPABASE_KEY:
+        raise HTTPException(status_code=503, detail="SUPABASE_PUBLISHABLE_KEY no configurada en el servidor.")
+    h = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": f"Bearer {SUPABASE_KEY}",
+        "Content-Type": "application/json",
+    }
+    if prefer:
+        h["Prefer"] = prefer
+    return h
+
+
+def _sb_get(table: str, params: dict | None = None):
+    import requests as _req
+    r = _req.get(f"{SUPABASE_URL}/rest/v1/{table}", headers=_supabase_headers(), params=params or {}, timeout=15)
+    if r.status_code >= 400:
+        raise HTTPException(status_code=r.status_code, detail=f"Supabase error ({table}): {r.text}")
+    return r.json()
+
+
+def _sb_post(table: str, payload: dict):
+    import requests as _req
+    r = _req.post(
+        f"{SUPABASE_URL}/rest/v1/{table}",
+        headers=_supabase_headers(prefer="return=representation"),
+        json=payload,
+        timeout=15,
+    )
+    if r.status_code >= 400:
+        raise HTTPException(status_code=r.status_code, detail=f"Supabase insert error ({table}): {r.text}")
+    return r.json()
+
+
+def _sb_delete(table: str, params: dict):
+    import requests as _req
+    r = _req.delete(f"{SUPABASE_URL}/rest/v1/{table}", headers=_supabase_headers(), params=params, timeout=15)
+    if r.status_code >= 400:
+        raise HTTPException(status_code=r.status_code, detail=f"Supabase delete error ({table}): {r.text}")
+    return {"deleted": True}
 
 app = FastAPI(
     title="INGAMA FSSC 22000 — API Backend",
@@ -279,6 +326,158 @@ def serve_dashboard():
             }
         )
     raise HTTPException(status_code=404, detail="Dashboard HTML no encontrado.")
+
+
+# ═══════════════════════════════════════════════════════════════════
+# ── MÓDULO PRODUCCIÓN (RC.PD) CONECTADO DIRECTO A SUPABASE ──────────
+# ═══════════════════════════════════════════════════════════════════
+
+@app.get("/api/v1/produccion/catalogo")
+def api_prod_catalogo():
+    """Devuelve todos los registros RC.PD del catálogo maestro en Supabase."""
+    rows = _sb_get("catalogo_registros", {
+        "modulo": "eq.PRODUCCION",
+        "activo": "eq.true",
+        "order": "orden_flujo.asc",
+    })
+    return {"total": len(rows), "registros": rows}
+
+
+@app.get("/api/v1/produccion/lotes")
+def api_prod_lotes():
+    """Devuelve los lotes de producción activos desde Supabase."""
+    rows = _sb_get("lotes_produccion", {"order": "lote_proveedor.asc"})
+    return {"total": len(rows), "lotes": rows}
+
+
+@app.post("/api/v1/produccion/lotes")
+def api_prod_crear_lote(payload: dict = Body(...)):
+    """Crea un nuevo lote de producción en Supabase."""
+    lote_prov = (payload.get("lote_proveedor") or "").strip()
+    if not lote_prov:
+        raise HTTPException(status_code=400, detail="El campo 'lote_proveedor' es obligatorio.")
+    row = {
+        "lote_proveedor": lote_prov,
+        "lote_trazabilidad": (payload.get("lote_trazabilidad") or "").strip() or None,
+        "tipo_producto": payload.get("tipo_producto") or "CONVENCIONAL",
+        "recepcion_mp_kg": payload.get("recepcion_mp_kg"),
+    }
+    created = _sb_post("lotes_produccion", row)
+    return {"status": "success", "lote": created[0] if isinstance(created, list) and created else created}
+
+
+@app.get("/api/v1/produccion/registros")
+def api_prod_listar_registros(lote_id: str | None = None, codigo_registro: str | None = None):
+    """Lista filas diarias de registros_produccion y calcula totales en vivo tipo Excel."""
+    params = {"order": "fecha_registro.asc,created_at.asc", "limit": "500"}
+    if lote_id:
+        params["lote_id"] = f"eq.{lote_id}"
+    if codigo_registro:
+        params["codigo_registro"] = f"eq.{codigo_registro}"
+
+    rows = _sb_get("registros_produccion", params)
+
+    tot_in = 0.0
+    tot_out = 0.0
+    tot_merma = 0.0
+    tot_cajas = 0
+    payload_sums: dict[str, float] = {}
+
+    for r in rows:
+        if r.get("kilos_entrada") is not None:
+            tot_in += float(r["kilos_entrada"])
+        if r.get("kilos_salida") is not None:
+            tot_out += float(r["kilos_salida"])
+        if r.get("merma_kg") is not None:
+            tot_merma += float(r["merma_kg"])
+        if r.get("total_cajas") is not None:
+            tot_cajas += int(r["total_cajas"])
+        dp = r.get("datos_payload") or {}
+        if isinstance(dp, dict):
+            for k, v in dp.items():
+                if isinstance(v, (int, float)) and not isinstance(v, bool):
+                    payload_sums[k] = round(payload_sums.get(k, 0.0) + float(v), 2)
+
+    merma_pct_total = round((tot_merma / tot_in) * 100, 2) if tot_in > 0 else 0.0
+    return {
+        "total_filas": len(rows),
+        "registros": rows,
+        "totales": {
+            "kilos_entrada": round(tot_in, 2),
+            "kilos_salida": round(tot_out, 2),
+            "merma_kg": round(tot_merma, 2),
+            "merma_pct": merma_pct_total,
+            "total_cajas": tot_cajas,
+            "payload_sums": payload_sums,
+        },
+    }
+
+
+@app.post("/api/v1/produccion/registros")
+def api_prod_guardar_registro(payload: dict = Body(...)):
+    """Inserta un nuevo registro diario de Producción en Supabase."""
+    lote_id = payload.get("lote_id")
+    codigo = payload.get("codigo_registro")
+    if not lote_id or not codigo:
+        raise HTTPException(status_code=400, detail="'lote_id' y 'codigo_registro' son obligatorios.")
+
+    k_in = payload.get("kilos_entrada")
+    k_out = payload.get("kilos_salida")
+    merma_kg = payload.get("merma_kg")
+    merma_pct = payload.get("merma_pct")
+
+    if k_in is not None and k_out is not None and merma_kg is None:
+        merma_kg = round(float(k_in) - float(k_out), 3)
+    if k_in and float(k_in) > 0 and merma_kg is not None and merma_pct is None:
+        merma_pct = round((float(merma_kg) / float(k_in)) * 100, 2)
+
+    row = {
+        "lote_id": lote_id,
+        "codigo_registro": codigo,
+        "fecha_registro": payload.get("fecha_registro") or None,
+        "turno": payload.get("turno") or "Mañana",
+        "planilla": (payload.get("planilla") or "").strip() or None,
+        "responsable_control": (payload.get("responsable_control") or "").strip() or None,
+        "responsable_seguimiento": (payload.get("responsable_seguimiento") or "").strip() or None,
+        "kilos_entrada": k_in,
+        "kilos_salida": k_out,
+        "merma_kg": merma_kg,
+        "merma_pct": merma_pct,
+        "total_cajas": payload.get("total_cajas"),
+        "datos_payload": payload.get("datos_payload") or {},
+        "cumple_norma": payload.get("cumple_norma", True),
+        "estado_drive": "PENDIENTE",
+        "origen": "APP_WEB",
+    }
+    if not row["fecha_registro"]:
+        del row["fecha_registro"]
+
+    created = _sb_post("registros_produccion", row)
+    return {
+        "status": "success",
+        "registro": created[0] if isinstance(created, list) and created else created,
+    }
+
+
+@app.delete("/api/v1/produccion/registros/{registro_id}")
+def api_prod_eliminar_registro(registro_id: str):
+    """Elimina una fila de registros_produccion por ID."""
+    return _sb_delete("registros_produccion", {"id": f"eq.{registro_id}"})
+
+
+# ── Servir App Web de Producción (Celular / Tablet / PC + Vista Excel) ──
+@app.get("/produccion")
+def serve_produccion_app():
+    if PRODUCCION_APP_HTML.exists():
+        return FileResponse(
+            str(PRODUCCION_APP_HTML),
+            headers={
+                "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                "Pragma": "no-cache",
+                "Expires": "0",
+            }
+        )
+    raise HTTPException(status_code=404, detail="App de Producción no encontrada.")
 
 
 # ── Servir App Web Móvil para Celulares (PWA) ────────────────
