@@ -1567,18 +1567,30 @@ def pll_number(tab_name):
 
 
 LOT_MAPPING = {}
+OFFICIAL_LOT_PREFIX_MAP = {}
 
 def populate_lot_mapping():
-    global LOT_MAPPING
-    # 1. Cargar desde metadatos_lotes_produccion.json si existe en la raíz
+    global LOT_MAPPING, OFFICIAL_LOT_PREFIX_MAP
+    # 1. Cargar desde metadatos_lotes_produccion.json (ruta oficial en core/memoria_calculos)
     try:
         root_dir = Path(__file__).parent.parent
-        lote_json_path = (root_dir / 'Produccion' / 'metadatos_lotes_produccion.json' if (root_dir / 'Produccion' / 'metadatos_lotes_produccion.json').exists() else root_dir / 'metadatos_lotes_produccion.json')
+        candidates = [
+            root_dir / 'core' / 'memoria_calculos' / 'metadatos_lotes_produccion.json',
+            root_dir / 'Produccion' / 'metadatos_lotes_produccion.json',
+            root_dir / 'metadatos_lotes_produccion.json',
+        ]
+        lote_json_path = next((p for p in candidates if p.exists()), candidates[0])
         if lote_json_path.exists():
             data = json.loads(lote_json_path.read_text(encoding='utf-8'))
             for k, v in data.items():
+                if not isinstance(v, dict):
+                    continue
                 prov = v.get('lote_proveedor')
                 traz = v.get('lote_trazabilidad')
+                if prov:
+                    m_prov = re.search(r'\b(RG|BSI|DA|AA|FV|RE|MB)\s*0*(\d+)\s*(?:-| )?\s*(CV|26)\b', str(prov).upper())
+                    if m_prov:
+                        OFFICIAL_LOT_PREFIX_MAP[(m_prov.group(1), int(m_prov.group(2)))] = prov
                 if prov and traz:
                     norm_traz = re.sub(r'[^A-Z0-9]', '', str(traz).upper())
                     if norm_traz:
@@ -1625,6 +1637,11 @@ def _lot_from_rows(rows):
                 norm_traz = re.sub(r'[^A-Z0-9]', '', traz_code.upper())
                 if norm_traz in LOT_MAPPING:
                     return LOT_MAPPING[norm_traz]
+
+            # A2. Intento directo por código de lote proveedor (incluye MB y unifica -26/-CV)
+            direct_cell = canonical_tab_name(s)
+            if direct_cell:
+                return direct_cell
             
             # B. Mapeos fijos (compatibilidad hacia atrás y fallbacks de seguridad)
             if 'ORG. 01' in s or 'ORG.01' in s: return 'AA 01-26'
@@ -1660,12 +1677,14 @@ def canonical_tab_name(tab_name):
     name = normalize_text(tab_name)
     compact = re.sub(r'[^A-Z0-9]', '', str(tab_name or '').upper())
     
-    # A. Expresión regular dinámica para cualquier lote estándar (RG, BSI, DA, AA, FV, RE) + número + (CV o 26)
-    match = re.search(r'\b(RG|BSI|DA|AA|FV|RE)\s*0*(\d+)\s*(?:-| )?\s*(CV|26)\b', name)
+    # A. Expresión regular dinámica para cualquier lote estándar (RG, BSI, DA, AA, FV, RE, MB) + número + (CV o 26)
+    match = re.search(r'\b(RG|BSI|DA|AA|FV|RE|MB)\s*0*(\d+)\s*(?:-| )?\s*(CV|26)\b', name)
     if match:
         prov = match.group(1)
         num = int(match.group(2))
         suffix = match.group(3)
+        if (prov, num) in OFFICIAL_LOT_PREFIX_MAP:
+            return OFFICIAL_LOT_PREFIX_MAP[(prov, num)]
         if suffix == '26':
             return f"{prov} {num:02d}-26"
         else:
@@ -1773,6 +1792,11 @@ RANGOS_PLANILLAS_LOTES = {
     'MB 01-CV': (161, 161),
     'AA 08-26': (161, 161),
     'Copia de AA 08-26': (161, 161),
+    'BSI 08-26': (164, 170),
+    'FV 02-CV': (171, 177),
+    'MB 02-26': (178, 184),
+    'FV 03-CV': (185, 191),
+    'BSI 09-26': (192, 197),
 }
 
 

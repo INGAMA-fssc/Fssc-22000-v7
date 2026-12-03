@@ -267,6 +267,9 @@ window.DASHBOARD_META_GENERATED = {
       "present": [
         "RC.CC.01",
         "RC.CC.1.1",
+        "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
@@ -277,12 +280,8 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.14",
         "RC.CC.17"
       ],
-      "missing": [
-        "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05"
-      ],
-      "isComplete": false
+      "missing": [],
+      "isComplete": true
     },
     {
       "tab": "BSI 06-26",
@@ -290,6 +289,7 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.01",
         "RC.CC.1.1",
         "RC.CC.02",
+        "RC.CC.04",
         "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
@@ -301,7 +301,6 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.04",
         "RC.CC.10"
       ],
       "isComplete": false
@@ -354,6 +353,9 @@ window.DASHBOARD_META_GENERATED = {
       "tab": "BSI 09-26",
       "present": [
         "RC.CC.1.1",
+        "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.08",
         "RC.CC.11",
         "RC.CC.14",
@@ -361,9 +363,6 @@ window.DASHBOARD_META_GENERATED = {
       ],
       "missing": [
         "RC.CC.01",
-        "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.09",
@@ -376,15 +375,15 @@ window.DASHBOARD_META_GENERATED = {
       "tab": "BSI 10-26",
       "present": [
         "RC.CC.1.1",
+        "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
         "RC.CC.08",
         "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
         "RC.CC.01",
-        "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.09",
@@ -545,32 +544,14 @@ window.DASHBOARD_META_GENERATED = {
       "isComplete": true
     },
     {
-      "tab": "FV 02-26",
-      "present": [
-        "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05",
-        "RC.CC.06"
-      ],
-      "missing": [
-        "RC.CC.01",
-        "RC.CC.1.1",
-        "RC.CC.07",
-        "RC.CC.08",
-        "RC.CC.09",
-        "RC.CC.10",
-        "RC.CC.11",
-        "RC.CC.13",
-        "RC.CC.14",
-        "RC.CC.17"
-      ],
-      "isComplete": false
-    },
-    {
       "tab": "FV 02-CV",
       "present": [
         "RC.CC.01",
         "RC.CC.1.1",
+        "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
         "RC.CC.07",
         "RC.CC.09",
         "RC.CC.11",
@@ -579,34 +560,8 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.17"
       ],
       "missing": [
-        "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05",
-        "RC.CC.06",
         "RC.CC.08",
         "RC.CC.10"
-      ],
-      "isComplete": false
-    },
-    {
-      "tab": "FV 03-26",
-      "present": [
-        "RC.CC.08"
-      ],
-      "missing": [
-        "RC.CC.01",
-        "RC.CC.1.1",
-        "RC.CC.02",
-        "RC.CC.04",
-        "RC.CC.05",
-        "RC.CC.06",
-        "RC.CC.07",
-        "RC.CC.09",
-        "RC.CC.10",
-        "RC.CC.11",
-        "RC.CC.13",
-        "RC.CC.14",
-        "RC.CC.17"
       ],
       "isComplete": false
     },
@@ -619,13 +574,13 @@ window.DASHBOARD_META_GENERATED = {
         "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
+        "RC.CC.08",
         "RC.CC.11",
         "RC.CC.14",
         "RC.CC.17"
       ],
       "missing": [
         "RC.CC.01",
-        "RC.CC.08",
         "RC.CC.09",
         "RC.CC.10",
         "RC.CC.13"
@@ -636,6 +591,7 @@ window.DASHBOARD_META_GENERATED = {
       "tab": "FV 04-CV",
       "present": [
         "RC.CC.1.1",
+        "RC.CC.04",
         "RC.CC.08",
         "RC.CC.14",
         "RC.CC.17"
@@ -643,7 +599,6 @@ window.DASHBOARD_META_GENERATED = {
       "missing": [
         "RC.CC.01",
         "RC.CC.02",
-        "RC.CC.04",
         "RC.CC.05",
         "RC.CC.06",
         "RC.CC.07",
@@ -657,22 +612,44 @@ window.DASHBOARD_META_GENERATED = {
     {
       "tab": "MB 01-CV",
       "present": [
+        "RC.CC.01",
+        "RC.CC.1.1",
         "RC.CC.02",
         "RC.CC.04",
         "RC.CC.05",
-        "RC.CC.13"
-      ],
-      "missing": [
-        "RC.CC.01",
-        "RC.CC.1.1",
         "RC.CC.06",
         "RC.CC.07",
         "RC.CC.08",
         "RC.CC.09",
-        "RC.CC.10",
         "RC.CC.11",
+        "RC.CC.13",
         "RC.CC.14",
         "RC.CC.17"
+      ],
+      "missing": [
+        "RC.CC.10"
+      ],
+      "isComplete": false
+    },
+    {
+      "tab": "MB 02-26",
+      "present": [
+        "RC.CC.01",
+        "RC.CC.1.1",
+        "RC.CC.02",
+        "RC.CC.04",
+        "RC.CC.05",
+        "RC.CC.06",
+        "RC.CC.07",
+        "RC.CC.08",
+        "RC.CC.11",
+        "RC.CC.13",
+        "RC.CC.14",
+        "RC.CC.17"
+      ],
+      "missing": [
+        "RC.CC.09",
+        "RC.CC.10"
       ],
       "isComplete": false
     },
