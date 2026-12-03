@@ -1,2 +1,19 @@
+[project]
+name = "ingama-sistema"
+version = "3.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "psycopg[binary]",
+    "gspread",
+    "google-auth",
+    "google-auth-oauthlib",
+    "openpyxl",
+    "requests",
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"

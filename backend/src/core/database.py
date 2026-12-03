@@ -51,11 +51,19 @@ if DATABASE_URL:
         print(f"[DATABASE] ADVERTENCIA: Error al configurar DATABASE_URL ({e}). Usando SQLite local de respaldo.")
         engine = None
 
+def _get_sqlite_path() -> Path:
+    """Devuelve una ruta escribible para SQLite (usa /tmp en Vercel)."""
+    if os.getenv("VERCEL"):
+        temp_dir = Path("/tmp") / "ingama_temp"
+    else:
+        temp_dir = Path(__file__).resolve().parent.parent.parent.parent / "temp"
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    return temp_dir / "ingama_local.db"
+
+
 if engine is None:
     # Fallback para desarrollo local o si DATABASE_URL no es válida: SQLite en temp/
-    TEMP_DIR = Path(__file__).resolve().parent.parent.parent.parent / "temp"
-    TEMP_DIR.mkdir(parents=True, exist_ok=True)
-    sqlite_path = TEMP_DIR / "ingama_local.db"
+    sqlite_path = _get_sqlite_path()
     engine = create_engine(f"sqlite:///{sqlite_path}", connect_args={"check_same_thread": False})
     print(f"[DATABASE] Usando almacenamiento local de respaldo: {sqlite_path}")
 
@@ -106,9 +114,7 @@ def init_db():
         print("[DATABASE] Tablas inicializadas correctamente en base de datos.")
     except Exception as e:
         print(f"[DATABASE] ADVERTENCIA: Falló conexión inicial ({e}). Conmutando a almacenamiento local...")
-        TEMP_DIR = Path(__file__).resolve().parent.parent.parent.parent / "temp"
-        TEMP_DIR.mkdir(parents=True, exist_ok=True)
-        sqlite_path = TEMP_DIR / "ingama_local.db"
+        sqlite_path = _get_sqlite_path()
         engine = create_engine(f"sqlite:///{sqlite_path}", connect_args={"check_same_thread": False})
         SessionLocal.configure(bind=engine)
         Base.metadata.create_all(bind=engine)
