@@ -417,38 +417,6 @@
       "contrato_mp": "23"
     }
   },
-  "BSI 06-26": {
-    "lote_proveedor": "BSI 06-26",
-    "lote_trazabilidad": "ORG. 10",
-    "proveedor": "Barraca San Ignacio",
-    "recepcion_mp": 56351.8,
-    "recepciones_count": 7,
-    "cajas_recepcion": 2450,
-    "cp_min": "144",
-    "cp_max": "150",
-    "exportado": "400 MED -  MID 400",
-    "conocimiento_carga": "",
-    "inspeccion_num": "",
-    "comercializacion": {
-      "factura": "114",
-      "cliente": "Atlantic Conmodities",
-      "contrato": "260708594",
-      "contrato_mp": "28"
-    }
-  },
-  "RG 06-CV 2026": {
-    "lote_proveedor": "RG 06-CV",
-    "lote_trazabilidad": "CONV.14",
-    "proveedor": "Ricardo Gamarra T.",
-    "recepcion_mp": 61116.2,
-    "recepciones_count": 8,
-    "cajas_recepcion": 2842,
-    "cp_min": "000169",
-    "cp_max": "000176",
-    "exportado": null,
-    "conocimiento_carga": "",
-    "inspeccion_num": ""
-  },
   "MB 01-CV": {
     "lote_proveedor": "MB 01-CV",
     "lote_trazabilidad": "CONV.15",
@@ -468,6 +436,25 @@
       "contrato_mp": "24"
     }
   },
+  "BSI 06-26": {
+    "lote_proveedor": "BSI 06-26",
+    "lote_trazabilidad": "ORG. 10",
+    "proveedor": "Barraca San Ignacio",
+    "recepcion_mp": 56351.8,
+    "recepciones_count": 7,
+    "cajas_recepcion": 2450,
+    "cp_min": "144",
+    "cp_max": "150",
+    "exportado": "400 MED -  MID 400",
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "114",
+      "cliente": "Atlantic Conmodities",
+      "contrato": "260708594",
+      "contrato_mp": "25"
+    }
+  },
   "AA 08-26": {
     "lote_proveedor": "AA 08-26",
     "lote_trazabilidad": "ORG.09",
@@ -484,7 +471,7 @@
       "factura": "115",
       "cliente": "NATURAL ANDES",
       "contrato": "PO-IGG0021-1026FLO",
-      "contrato_mp": "27"
+      "contrato_mp": "26"
     }
   },
   "BSI 07-26": {
@@ -500,10 +487,10 @@
     "conocimiento_carga": "",
     "inspeccion_num": "",
     "comercializacion": {
-      "factura": "",
+      "factura": "116",
       "cliente": "FREEWORLD",
       "contrato": "PO63559",
-      "contrato_mp": "25"
+      "contrato_mp": "27"
     }
   },
   "BSI 08-26": {
@@ -519,10 +506,105 @@
     "conocimiento_carga": "",
     "inspeccion_num": "",
     "comercializacion": {
+      "factura": "122",
+      "cliente": "LIBRE",
+      "contrato": "",
+      "contrato_mp": "28"
+    }
+  },
+  "FV 02-CV": {
+    "lote_proveedor": "FV 02-CV",
+    "lote_trazabilidad": "CONV.16",
+    "proveedor": "Franklin Valdivia",
+    "recepcion_mp": 57834.0,
+    "recepciones_count": 7,
+    "cajas_recepcion": 2754,
+    "cp_min": "194",
+    "cp_max": "200",
+    "exportado": "400 MED -  MID 400",
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "117",
+      "cliente": "FREEWORLD",
+      "contrato": "PO63560",
+      "contrato_mp": "29"
+    }
+  },
+  "MB 02-26": {
+    "lote_proveedor": "MB 02-26",
+    "lote_trazabilidad": "CONV.17",
+    "proveedor": "Mario Becerra",
+    "recepcion_mp": 58633.1,
+    "recepciones_count": 8,
+    "cajas_recepcion": 2665,
+    "cp_min": "201",
+    "cp_max": "208",
+    "exportado": "400 MEDIUM--400 MIDGET",
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "120",
+      "cliente": "Chelmer Foods",
+      "contrato": "260708592",
+      "contrato_mp": "30"
+    }
+  },
+  "FV 03-CV": {
+    "lote_proveedor": "FV 03-CV",
+    "lote_trazabilidad": "CONV. 18",
+    "proveedor": "Franklin Valdivia",
+    "recepcion_mp": 59542.0,
+    "recepciones_count": 8,
+    "cajas_recepcion": 2835,
+    "cp_min": "000224",
+    "cp_max": "231",
+    "exportado": "400 MED -  MID 400",
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
       "factura": "",
       "cliente": "LIBRE",
       "contrato": "",
-      "contrato_mp": "25"
+      "contrato_mp": "34"
+    }
+  },
+  "BSI 09-26": {
+    "lote_proveedor": "BSI 09-26",
+    "lote_trazabilidad": "ORG.13",
+    "proveedor": "Barraca San Ignacio",
+    "recepcion_mp": 56695.0,
+    "recepciones_count": 7,
+    "cajas_recepcion": 2465,
+    "cp_min": "217",
+    "cp_max": "223",
+    "exportado": "400 MEDIUM--400 MIDGET",
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "123",
+      "cliente": "LIBRE",
+      "contrato": "",
+      "contrato_mp": "32"
+    }
+  },
+  "BSI 10-26": {
+    "lote_proveedor": "BSI 10-26",
+    "lote_trazabilidad": "ORG.14",
+    "proveedor": "Barraca San Ignacio",
+    "recepcion_mp": 56350.1,
+    "recepciones_count": 7,
+    "cajas_recepcion": 2450,
+    "cp_min": "232",
+    "cp_max": "238",
+    "exportado": null,
+    "conocimiento_carga": "",
+    "inspeccion_num": "",
+    "comercializacion": {
+      "factura": "124",
+      "cliente": "LIBRE",
+      "contrato": "",
+      "contrato_mp": "33"
     }
   },
   "_almacen_pt_el_alto": {
@@ -551,6 +633,10 @@
     "IA-029 Org": 800.0,
     "IA-032Conv.": 800.0,
     "IA-033Conv": 800.0,
-    "IA-034 Org": 0.0
+    "IA-034 Org": 800.0,
+    "IA-035": 800.0,
+    "IA-037": 800.0,
+    "IA-038": 800.0,
+    "IA-039": 800.0
   }
 }

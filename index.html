@@ -79,17 +79,17 @@ window.onunhandledrejection = function(event) {
 <!-- Local Data Files (Offline Fallback & Real Production Data) -->
 
 <!-- Nuevas rutas en español de la Memoria de Cálculos del Backend -->
-<script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc_v12.js"></script>
-<script src="backend/src/core/memoria_calculos/configuracion_rangos_registros.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/metadatos_lotes_produccion.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/metadatos_planta_calidad.js?v=639255807673507118"></script>
-<script src="backend/src/core/memoria_calculos/datos_balance_flujo_zafra.js?v=639255807673507118"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_calidad_rc_cc_v12.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/configuracion_rangos_registros.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/mapeo_trazabilidad_lotes.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_produccion_rc_pd.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_trazabilidad_lotes.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/metadatos_lotes_produccion.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/resumen_kpis_produccion.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_prerrequisitos_ppro.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/datos_generados_residuos_planta.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/metadatos_planta_calidad.js?v=20261202"></script>
+<script src="backend/src/core/memoria_calculos/datos_balance_flujo_zafra.js?v=20261202"></script>
 
 <style>
 
@@ -8511,6 +8511,16 @@ function renderTrazTabContent() {
   "ORG. 07": "BSI 04-26", "ORG.07": "BSI 04-26", "ORG. 7": "BSI 04-26",
   "ORG. 08": "BSI 05-26", "ORG.08": "BSI 05-26", "ORG. 8": "BSI 05-26"
 };
+    if (window.METADATOS_LOTES_PRODUCCION) {
+      Object.entries(window.METADATOS_LOTES_PRODUCCION).forEach(([loteKey, meta]) => {
+        if (!meta || !meta.lote_trazabilidad) return;
+        const traz = String(meta.lote_trazabilidad).trim().toUpperCase();
+        if (!traz) return;
+        window.LOT_MAP[traz] = loteKey;
+        window.LOT_MAP[traz.replace(/\.\s+/, '.')] = loteKey;
+        window.LOT_MAP[traz.replace(/\.(?!\s)/, '. ')] = loteKey;
+      });
+    }
 
     function sectionHdr(code, label, colorClass) {
       const cls = colorClass || 'sec-blue';
