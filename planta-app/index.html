@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>INGAMA Planta — Acceso de Registros</title>
+  <title>INGAMA Planta — Registros de Producción</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -39,210 +39,126 @@
       min-height: 100vh;
     }
 
-    /* ── Pantalla de Login Exclusivo ── */
+    /* ── Login Screen ── */
     .login-screen {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
       background: radial-gradient(circle at top, #064E3B 0%, #091911 75%);
     }
     .login-card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 28px 24px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      background: #fff; border-radius: 18px; padding: 28px 24px;
+      width: 100%; max-width: 400px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
     }
     .login-logo {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: var(--primary); color: #fff;
+      width: 52px; height: 52px; border-radius: 14px; background: var(--primary); color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; font-weight: 800; margin: 0 auto 12px;
     }
-    .login-title { text-align: center; font-size: 20px; font-weight: 800; color: var(--ink); }
+    .login-title { text-align: center; font-size: 20px; font-weight: 800; }
     .login-sub { text-align: center; font-size: 12.5px; color: var(--ink-muted); margin: 4px 0 22px; }
     .login-err {
-      background: var(--danger-soft); color: var(--danger);
-      border: 1px solid #FCA5A5; border-radius: 9px;
-      padding: 10px 12px; font-size: 12.5px; font-weight: 600;
+      background: var(--danger-soft); color: var(--danger); border: 1px solid #FCA5A5;
+      border-radius: 9px; padding: 10px 12px; font-size: 12.5px; font-weight: 600;
       margin-bottom: 14px; display: none;
     }
 
-    /* ── App Principal (Oculta hasta Login) ── */
-    .app-shell { display: none; padding-bottom: 48px; }
+    /* ── App Shell ── */
+    .app-shell { display: none; padding-bottom: 64px; }
     .app-shell.visible { display: block; }
 
     header {
-      background: var(--primary);
-      color: #fff;
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--primary); color: #fff; padding: 12px 16px;
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: rgba(255,255,255,0.16);
+      width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.16);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 15px; flex-shrink: 0;
+      font-weight: 800; font-size: 14px; flex-shrink: 0;
     }
-    .brand-title { font-size: 14.5px; font-weight: 800; line-height: 1.15; }
-    .brand-sub { font-size: 11px; opacity: 0.88; }
-    .header-right { display: flex; align-items: center; gap: 8px; }
-    .btn-logout {
+    .brand-title { font-size: 14.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Botón Hamburguesa a la derecha (3 líneas horizontales) */
+    .menu-btn {
       background: rgba(255,255,255,0.16);
-      color: #fff; border: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 10px; border-radius: 8px;
-      font-size: 11.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      cursor: pointer; flex-shrink: 0;
     }
-    .btn-logout:hover { background: rgba(255,255,255,0.28); }
+    .menu-btn:hover { background: rgba(255,255,255,0.28); }
+    .menu-btn span { display: block; width: 20px; height: 2.2px; background: #fff; border-radius: 2px; }
 
-    .container { max-width: 1460px; margin: 0 auto; padding: 14px; }
+    /* ── Drawer Lateral Derecho (Solo RC del responsable) ── */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 290px; max-width: 85vw;
+      background: #fff; z-index: 210; box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+      transform: translateX(100%); transition: transform 0.22s ease;
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      background: var(--primary); color: #fff; padding: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-body { padding: 14px; overflow-y: auto; flex: 1; }
+    .drawer-lbl {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 10px;
+    }
+    .drawer-item {
+      width: 100%; text-align: left; background: var(--surface-alt);
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 12px; margin-bottom: 8px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .drawer-item:hover { border-color: #6EE7B7; }
+    .drawer-item.active {
+      background: var(--primary-soft); border-color: var(--primary);
+    }
+    .drawer-item-top { display: flex; justify-content: space-between; align-items: center; }
+    .drawer-code { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: var(--primary); }
+    .drawer-name { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
+    .drawer-foot { padding: 14px; border-top: 1px solid var(--border); }
 
-    /* ── Tarjetas de Registros Asignados al Encargado ── */
-    .reg-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 720px) {
-      .reg-cards { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-    }
-    .reg-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s;
-      box-shadow: var(--shadow);
-    }
-    .reg-card:hover { border-color: #6EE7B7; }
-    .reg-card.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      box-shadow: 0 3px 10px rgba(6, 95, 70, 0.14);
-    }
-    .reg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
-    .reg-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px; font-weight: 800; color: var(--primary);
-    }
-    .reg-tag {
-      font-size: 9.5px; font-weight: 800; padding: 2px 6px;
-      border-radius: 999px; background: #E2E8F0; color: var(--ink-soft);
-      text-transform: uppercase;
-    }
-    .reg-tag.PPRO { background: var(--warn-soft); color: var(--warn); }
-    .reg-tag.PCC { background: var(--danger-soft); color: var(--danger); }
-    .reg-name { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.3; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 14px; }
 
-    /* ── Barra de Lote ── */
-    .lote-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 720px) {
-      .lote-bar { grid-template-columns: 1.2fr auto; align-items: center; }
-    }
-    .field label {
-      display: block; font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--ink-muted); margin-bottom: 5px;
-    }
-    .field select, .field input, .field textarea {
-      width: 100%; padding: 10px 12px;
-      border: 1.5px solid var(--border-strong); border-radius: 9px;
-      font-size: 14px; font-family: inherit; background: #fff; color: var(--ink);
-    }
-    .field select:focus, .field input:focus, .field textarea:focus {
-      outline: none; border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.12);
-    }
-    .lote-row { display: flex; gap: 8px; align-items: center; }
-    .lote-meta { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      background: var(--surface-alt); border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 999px; font-weight: 600;
-      color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; font-size: 11px;
-    }
-    .chip.green { background: var(--primary-soft); color: var(--primary); border-color: #A7F3D0; }
-    .chip.danger { background: var(--danger-soft); color: var(--danger); border-color: #FCA5A5; }
-
-    /* ── Switcher Celular / Tablet ── */
-    .mode-switcher {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--surface); padding: 6px; border-radius: 12px;
-      border: 1px solid var(--border); margin-bottom: 14px; box-shadow: var(--shadow);
-    }
-    .mode-btn {
-      border: none; background: transparent; padding: 12px 10px; border-radius: 9px;
-      font-size: 13px; font-weight: 700; color: var(--ink-soft); cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .mode-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(6, 95, 70, 0.28); }
-    .count-badge {
-      background: rgba(255,255,255,0.22); padding: 2px 7px; border-radius: 999px;
-      font-size: 11px; font-family: 'JetBrains Mono', monospace;
-    }
-    .mode-btn:not(.active) .count-badge { background: var(--primary-soft); color: var(--primary); }
-
-    /* ── Workspace Responsive ── */
-    .workspace { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-    @media (min-width: 1024px) {
-      .mode-switcher { display: none; }
-      .workspace { grid-template-columns: 430px 1fr; }
-      .workspace.excel-full { grid-template-columns: 1fr; }
-      .workspace.excel-full .panel-form { display: none; }
-    }
-    @media (max-width: 1023px) {
-      .panel-form.hidden-mobile, .panel-excel.hidden-mobile { display: none; }
-    }
-
+    /* ── Common UI ── */
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
     .card-header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px; padding-bottom: 10px;
+      gap: 10px; margin-bottom: 12px; padding-bottom: 10px;
       border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
-    .card-title { font-size: 15px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
-
+    .card-title { font-size: 14.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .field label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 4px;
+    }
+    .field select, .field input, .field textarea {
+      width: 100%; padding: 10px 11px; border: 1.5px solid var(--border-strong);
+      border-radius: 9px; font-size: 14px; font-family: inherit; background: #fff; color: var(--ink);
+    }
+    .field select:focus, .field input:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.12);
+    }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (min-width: 720px) { .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
     .full { grid-column: 1 / -1; }
-    .auto-calc-bar {
-      background: var(--primary-soft); border: 1px solid #A7F3D0;
-      border-radius: 9px; padding: 10px 12px; margin-top: 12px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      font-size: 12px; font-weight: 700; color: var(--primary);
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .ppro-alert {
-      background: var(--danger-soft); border: 1.5px solid #F87171; color: #991B1B;
-      border-radius: 10px; padding: 11px 12px; margin-top: 12px;
-      font-size: 12px; font-weight: 600; display: none;
-    }
-    .ppro-alert.show { display: block; }
 
     .btn {
       border: none; border-radius: 10px; padding: 12px 16px;
@@ -250,83 +166,158 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; margin-top: 14px; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 8px; white-space: nowrap; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; white-space: nowrap; }
     .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--border-strong); }
     .btn-outline:hover { background: var(--surface-alt); }
     .btn-excel { background: #166534; color: #fff; }
-    .btn-excel:hover { background: #14532D; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border: 1.5px solid #FCA5A5; width: 100%; }
 
-    /* ── KPI Strip ── */
-    .kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    @media (min-width: 640px) { .kpi-strip { grid-template-columns: repeat(4, 1fr); } }
-    .kpi-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-    .kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
-    .kpi-val { font-size: 17px; font-weight: 800; color: var(--ink); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
-    .kpi-val.green { color: var(--primary); }
+    .chip {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 4px 9px; border-radius: 999px; font-weight: 700;
+      color: var(--ink-soft); font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .chip.green { background: var(--primary-soft); color: var(--primary); border-color: #A7F3D0; }
+    .chip.warn { background: var(--warn-soft); color: var(--warn); border-color: #FDE68A; }
 
-    /* ── Planilla Excel Real ── */
-    .excel-header-box {
-      background: var(--excel-head); color: #fff; padding: 12px 14px;
-      border-radius: 8px 8px 0 0; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 8px;
+    /* ── RC.PD.01: Encabezado Inteligente Plegable ── */
+    .header-summary {
+      background: var(--primary-soft); border: 1.5px solid #A7F3D0;
+      border-radius: 10px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .excel-header-box .doc-title { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
-    .excel-header-box .doc-sub { font-size: 11px; opacity: 0.88; margin-top: 3px; }
-    .excel-wrap {
-      overflow-x: auto; -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--excel-grid); border-top: none;
-      border-radius: 0 0 8px 8px; background: #fff;
+    .header-summary-info { font-size: 12.5px; line-height: 1.45; color: #064E3B; }
+    .header-summary-info strong { font-size: 14px; font-family: 'JetBrains Mono', monospace; }
+    .cp-quick-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
     }
-    table.excel-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
-    table.excel-table th, table.excel-table td {
-      border: 1px solid var(--excel-grid); padding: 8px 10px; white-space: nowrap; text-align: left;
+    .tipo-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tipo-pill {
+      padding: 9px 6px; border: 1.5px solid var(--border-strong); border-radius: 9px;
+      background: #fff; font-size: 11.5px; font-weight: 700; color: var(--ink-soft);
+      cursor: pointer; text-align: center;
     }
-    table.excel-table thead th {
-      background: #E8F0EC; color: #0F291E; font-weight: 800; font-size: 11px;
-      text-transform: uppercase; letter-spacing: 0.03em; position: sticky; top: 0; z-index: 2;
-    }
-    table.excel-table tbody tr:nth-child(even) { background: #F8FAFC; }
-    table.excel-table tbody tr:hover { background: #ECFDF5; }
-    table.excel-table td.num, table.excel-table th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
-    table.excel-table td.sticky-col, table.excel-table th.sticky-col {
-      position: sticky; left: 0; z-index: 3; background: inherit;
-      box-shadow: 2px 0 4px rgba(0,0,0,0.06);
-    }
-    table.excel-table thead th.sticky-col { background: #DCE8E2; z-index: 4; }
-    table.excel-table tfoot td {
-      background: var(--excel-total) !important; color: #064E3B; font-weight: 800;
-      border-top: 2px solid #059669; font-family: 'JetBrains Mono', monospace;
-    }
-    .badge-ok { background: #D1FAE5; color: #065F46; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
-    .badge-fail { background: #FEE2E2; color: #B91C1C; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
-    .btn-del { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 4px; }
-    .btn-del:hover { background: var(--danger-soft); }
-    .empty-state { text-align: center; padding: 36px 16px; color: var(--ink-muted); font-size: 13px; line-height: 1.6; }
+    .tipo-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Modal Nuevo Lote */
+    /* ── Checklist Transporte (4 checks Sí/No) ── */
+    .check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .check-grid { grid-template-columns: 1fr 1fr; } }
+    .check-row {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .check-text { font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .check-sub { font-size: 10.5px; color: var(--ink-muted); font-weight: 400; display: block; margin-top: 2px; }
+    .yn-group { display: flex; gap: 4px; flex-shrink: 0; }
+    .yn-btn {
+      padding: 6px 11px; border-radius: 7px; border: 1.5px solid var(--border-strong);
+      background: #fff; font-size: 12px; font-weight: 800; cursor: pointer; color: var(--ink-soft);
+    }
+    .yn-btn.yes.active { background: #059669; color: #fff; border-color: #059669; }
+    .yn-btn.no.active { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    /* ── Punto 3: Pesador Ágil (Orden 1..4) ── */
+    .weigh-input-bar {
+      display: grid; grid-template-columns: 88px 1fr auto; gap: 8px; align-items: end;
+      background: var(--primary-soft); border: 1.5px solid #A7F3D0;
+      padding: 12px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .orders-grid {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px;
+    }
+    @media (min-width: 640px) { .orders-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .orders-grid { grid-template-columns: repeat(4, 1fr); } }
+    .order-box {
+      border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: #fff;
+    }
+    .order-head {
+      background: #E8F0EC; color: #0F291E; padding: 7px 10px;
+      font-size: 11.5px; font-weight: 800; display: flex; justify-content: space-between;
+    }
+    .order-list { padding: 6px 8px; min-height: 44px; max-height: 220px; overflow-y: auto; }
+    .weigh-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 6px; border-bottom: 1px dashed var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+    .weigh-row:last-child { border-bottom: none; }
+    .weigh-del {
+      background: none; border: none; color: var(--danger); font-weight: 800;
+      cursor: pointer; padding: 2px 6px; border-radius: 4px; font-size: 13px;
+    }
+    .weigh-del:hover { background: var(--danger-soft); }
+    .order-foot {
+      background: #F1F5F9; padding: 6px 10px; border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 800;
+      display: flex; justify-content: space-between; color: var(--primary);
+    }
+
+    /* ── Resumen & Descuentos (Fórmulas Exactas RC.PD.01) ── */
+    .resumen-box {
+      background: var(--surface-alt); border: 1.5px solid var(--border-strong);
+      border-radius: 12px; padding: 14px;
+    }
+    .res-line {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .res-line:last-child { border-bottom: none; }
+    .res-line .val { font-family: 'JetBrains Mono', monospace; font-weight: 800; }
+    .res-line.highlight {
+      background: var(--excel-total); margin: 6px -14px; padding: 10px 14px;
+      color: #064E3B; font-weight: 800; font-size: 15px; border-top: 2px solid #059669; border-bottom: 2px solid #059669;
+    }
+
+    /* ── Modal Hoja Excel Oficial CP ── */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      display: none; align-items: center; justify-content: center; padding: 12px; z-index: 300;
     }
     .modal-bg.open { display: flex; }
-    .modal-card { background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 420px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .modal-excel {
+      background: #fff; border-radius: 14px; width: 100%; max-width: 980px;
+      max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.3);
+    }
+    .modal-excel-head {
+      background: var(--excel-head); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .modal-excel-body { padding: 14px; overflow: auto; }
+    table.cp-sheet {
+      width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 720px;
+    }
+    table.cp-sheet th, table.cp-sheet td {
+      border: 1px solid #94A3B8; padding: 5px 7px; text-align: left;
+    }
+    table.cp-sheet th { background: #E2E8F0; font-weight: 800; }
+    table.cp-sheet td.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+    table.cp-sheet tr.tot td { background: var(--excel-total); font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+
+    /* ── Otros RC (03, 05, 07...) ── */
+    .simple-table-wrap { overflow-x: auto; border: 1px solid var(--excel-grid); border-radius: 8px; }
+    table.excel-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 600px; }
+    table.excel-table th, table.excel-table td { border: 1px solid var(--excel-grid); padding: 8px 10px; white-space: nowrap; }
+    table.excel-table thead th { background: #E8F0EC; color: #0F291E; font-size: 11px; text-transform: uppercase; }
+    table.excel-table td.num, table.excel-table th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+    table.excel-table tfoot td { background: var(--excel-total); font-weight: 800; font-family: 'JetBrains Mono', monospace; border-top: 2px solid #059669; }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #065F46; color: #fff; padding: 12px 18px; border-radius: 999px;
       font-size: 13px; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
-      z-index: 999; display: none;
+      z-index: 999; display: none; max-width: 92vw; text-align: center;
     }
     .toast.error { background: var(--danger); }
-    .desktop-only { display: none; }
-    @media (min-width: 1024px) { .desktop-only { display: inline-flex; } }
   </style>
 </head>
 <body>
 
-  <!-- ══ PANTALLA DE ACCESO CON CORREO + CÓDIGO ══ -->
+  <!-- ══ LOGIN EXCLUSIVO CON CORREO + CÓDIGO ══ -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-logo">IN</div>
@@ -339,149 +330,276 @@
           <label>Correo Electrónico</label>
           <input type="email" id="loginEmail" required placeholder="ej. ingamaproduccion@gmail.com" autocomplete="email">
         </div>
-        <div class="field" style="margin-bottom:8px;">
+        <div class="field" style="margin-bottom:16px;">
           <label>Código de Acceso</label>
           <input type="password" id="loginCodigo" required placeholder="Ingresa tu código asignado" autocomplete="current-password">
         </div>
-        <button type="submit" class="btn btn-primary" id="btnLogin">🔐 Ingresar a mis Registros</button>
+        <button type="submit" class="btn btn-primary" id="btnLogin">🔐 Ingresar</button>
       </form>
     </div>
   </div>
 
-  <!-- ══ APP DE PLANTA (SOLO REGISTROS ASIGNADOS AL USUARIO) ══ -->
+  <!-- ══ APP PRINCIPAL ══ -->
   <div class="app-shell" id="appShell">
     <header>
       <div class="brand">
-        <div class="brand-logo">IN</div>
-        <div>
-          <div class="brand-title" id="hdrUserName">INGAMA Planta</div>
-          <div class="brand-sub" id="hdrUserSub">Área Producción</div>
+        <div class="brand-logo" id="hdrCodeBadge">01</div>
+        <div style="min-width:0;">
+          <div class="brand-title" id="hdrRegTitle">RC.PD.01 — Recepción MP</div>
+          <div class="brand-sub" id="hdrUserSub">Elmo F. Espinoza Trujillo</div>
         </div>
       </div>
-      <div class="header-right">
-        <button type="button" class="btn-logout" onclick="doLogout()">Salir</button>
-      </div>
+      <!-- Botón de 3 líneas horizontales a la derecha -->
+      <button type="button" class="menu-btn" onclick="openDrawer()" aria-label="Mis Registros">
+        <span></span><span></span><span></span>
+      </button>
     </header>
 
-    <div class="container">
-      <!-- 1. Tarjetas de los registros asignados a este usuario -->
-      <div class="reg-cards" id="regCardsContainer"></div>
+    <!-- Drawer Lateral Derecho (Solo RC del encargado) -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+    <aside class="drawer" id="drawer">
+      <div class="drawer-head">
+        <div>
+          <div style="font-weight:800; font-size:14px;" id="drawerUserName">Encargado</div>
+          <div style="font-size:11px; opacity:0.85;" id="drawerUserEmail">correo</div>
+        </div>
+        <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeDrawer()">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-lbl">Mis Registros Asignados (RC)</div>
+        <div id="drawerRegList"></div>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-danger-outline" onclick="doLogout()">Cerrar Sesión</button>
+      </div>
+    </aside>
 
-      <!-- 2. Selector de Lote -->
-      <div class="lote-bar">
-        <div class="field">
-          <label>Lote de Producción Activo</label>
-          <div class="lote-row">
-            <select id="selectLote" onchange="onLoteChange()"></select>
-            <button type="button" class="btn btn-sm btn-outline" onclick="openNuevoLote()">+ Lote</button>
+    <div class="container">
+
+      <!-- ═══════════════════════════════════════════════════════════
+           VISTA ESPECIALIZADA: RC.PD.01 (RECEPCIÓN DE MATERIA PRIMA / CP)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewRcPd01" style="display:none;">
+
+        <!-- Barra rápida siempre visible: Nº CP + Fecha -->
+        <div class="card">
+          <div class="cp-quick-bar">
+            <div class="field">
+              <label>Nº CP (Correlativo)</label>
+              <input type="text" id="cpNumero" value="000001" style="font-family:'JetBrains Mono',monospace; font-weight:800; font-size:16px; color:var(--primary);">
+            </div>
+            <div class="field">
+              <label>Fecha de Recepción</label>
+              <input type="date" id="cpFecha">
+            </div>
+          </div>
+
+          <!-- Resumen compacto cuando el encabezado ya fue llenado (para CP 2, 3, 4...) -->
+          <div class="header-summary" id="cpHeaderSummary" style="display:none;">
+            <div class="header-summary-info" id="cpHeaderSummaryText"></div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="toggleCpHeaderEdit(true)">✏️ Editar Encabezado</button>
+          </div>
+
+          <!-- Punto 1 + Punto 2 (Encabezado completo + Condiciones de Transporte) -->
+          <div id="cpHeaderFull">
+            <div class="card-header" style="margin-top:4px;">
+              <div class="card-title">1. Encabezado del CP y Transporte</div>
+              <button type="button" class="btn btn-sm btn-outline" id="btnHideHeader" style="display:none;" onclick="toggleCpHeaderEdit(false)">Listo ✓</button>
+            </div>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label>Tipo de Materia Prima</label>
+              <div class="tipo-pills">
+                <button type="button" class="tipo-pill active" data-tipo="CONVENCIONAL" onclick="setTipoMp('CONVENCIONAL')">CONVENCIONAL</button>
+                <button type="button" class="tipo-pill" data-tipo="ORGANICO" onclick="setTipoMp('ORGANICO')">ORGÁNICO</button>
+                <button type="button" class="tipo-pill" data-tipo="FAIR TRADE" onclick="setTipoMp('FAIR TRADE')">FAIR TRADE</button>
+              </div>
+            </div>
+
+            <div class="form-grid cols-3">
+              <div class="field"><label>Proveedor</label><input type="text" id="cpProveedor" placeholder="ej. Ricardo Gamarra"></div>
+              <div class="field"><label>Nº Lote Proveedor</label><input type="text" id="cpLoteProv" placeholder="ej. RG 01-CV"></div>
+              <div class="field"><label>Nº Lote Trazabilidad</label><input type="text" id="cpLoteTraz" placeholder="ej. CONV. 01"></div>
+
+              <div class="field"><label>Lugar Recepción</label><input type="text" id="cpLugar" value="Riberalta"></div>
+              <div class="field"><label>Nº Depósito</label><input type="text" id="cpDeposito" placeholder="ej. 2"></div>
+              <div class="field"><label>Resp. de Control</label><input type="text" id="cpRespControl" placeholder="Nombre"></div>
+
+              <div class="field"><label>Departamento</label><input type="text" id="cpDepto" value="PANDO"></div>
+              <div class="field"><label>Provincia</label><input type="text" id="cpProv" placeholder="ej. Madre de Dios"></div>
+              <div class="field"><label>Municipio</label><input type="text" id="cpMuni" placeholder="ej. El Sena"></div>
+
+              <div class="field"><label>Guía Transporte</label><input type="text" id="cpGuia" placeholder="ej. 01"></div>
+              <div class="field"><label>Nota de Venta</label><input type="text" id="cpNotaVenta" placeholder="ej. 01"></div>
+              <div class="field"><label>CFO</label><input type="text" id="cpCfo" placeholder="ej. RIB-C2503627"></div>
+
+              <div class="field"><label>Cód. Certificadora</label><input type="text" id="cpCert" placeholder="ej. BO-BIO-140"></div>
+              <div class="field"><label>Conductor</label><input type="text" id="cpConductor" placeholder="Nombre conductor"></div>
+              <div class="field"><label>C.I. Conductor</label><input type="text" id="cpCi" placeholder="C.I."></div>
+
+              <div class="field"><label>Placa</label><input type="text" id="cpPlaca" placeholder="ej. 1193-NFY"></div>
+              <div class="field"><label>Marca</label><input type="text" id="cpMarca" placeholder="ej. Volvo"></div>
+              <div class="field"><label>Color</label><input type="text" id="cpColor" placeholder="ej. Blanco"></div>
+            </div>
+
+            <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-strong);">
+              <div class="card-title" style="margin-bottom:10px; font-size:13.5px;">2. Condiciones de Transporte y Documentos</div>
+              <div class="check-grid">
+                <div class="check-row">
+                  <div class="check-text">Libre de Peligros Físicos<span class="check-sub">Astillas, piedras, clavos, alambres</span></div>
+                  <div class="yn-group" data-chk="fisicos">
+                    <button type="button" class="yn-btn yes active" onclick="setChk('fisicos', true)">Sí</button>
+                    <button type="button" class="yn-btn no" onclick="setChk('fisicos', false)">No</button>
+                  </div>
+                </div>
+                <div class="check-row">
+                  <div class="check-text">Libre de Peligros Químicos<span class="check-sub">Combustible, lubricantes, pesticidas</span></div>
+                  <div class="yn-group" data-chk="quimicos">
+                    <button type="button" class="yn-btn yes active" onclick="setChk('quimicos', true)">Sí</button>
+                    <button type="button" class="yn-btn no" onclick="setChk('quimicos', false)">No</button>
+                  </div>
+                </div>
+                <div class="check-row">
+                  <div class="check-text">Libre de Peligros Biológicos<span class="check-sub">Mohos, heces de roedores</span></div>
+                  <div class="yn-group" data-chk="biologicos">
+                    <button type="button" class="yn-btn yes active" onclick="setChk('biologicos', true)">Sí</button>
+                    <button type="button" class="yn-btn no" onclick="setChk('biologicos', false)">No</button>
+                  </div>
+                </div>
+                <div class="check-row">
+                  <div class="check-text">Estado de Transporte Conforme<span class="check-sub">Carpa, pisos, paredes, limpieza</span></div>
+                  <div class="yn-group" data-chk="estado_transporte">
+                    <button type="button" class="yn-btn yes active" onclick="setChk('estado_transporte', true)">Sí</button>
+                    <button type="button" class="yn-btn no" onclick="setChk('estado_transporte', false)">No</button>
+                  </div>
+                </div>
+                <div class="check-row">
+                  <div class="check-text">Etiqueta en Bolsas / Documentos</div>
+                  <div class="yn-group" data-chk="etiqueta_docs">
+                    <button type="button" class="yn-btn yes active" onclick="setChk('etiqueta_docs', true)">Sí</button>
+                    <button type="button" class="yn-btn no" onclick="setChk('etiqueta_docs', false)">No</button>
+                  </div>
+                </div>
+                <div class="check-row">
+                  <div class="check-text">¿MP Cumple Requisitos Empresa?</div>
+                  <div class="yn-group" data-chk="cumple_mp">
+                    <button type="button" class="yn-btn yes active" onclick="setChk('cumple_mp', true)">Sí</button>
+                    <button type="button" class="yn-btn no" onclick="setChk('cumple_mp', false)">No</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="lote-meta" id="loteMetaChips"></div>
-      </div>
 
-      <!-- 3. Switcher Celular / Tablet -->
-      <div class="mode-switcher">
-        <button type="button" class="mode-btn active" id="tabBtnForm" onclick="setMobileView('form')">
-          📝 Ingresar Datos
-        </button>
-        <button type="button" class="mode-btn" id="tabBtnExcel" onclick="setMobileView('excel')">
-          📊 Cómo Estamos (Excel) <span class="count-badge" id="badgeDias">0</span>
-        </button>
-      </div>
-
-      <!-- 4. Espacio de Trabajo Adaptado al Registro Seleccionado -->
-      <div class="workspace" id="workspace">
-        <!-- FORMULARIO DINÁMICO ADAPTADO AL REGISTRO -->
-        <section class="card panel-form" id="panelForm">
+        <!-- Punto 3: Control de Peso (4 Órdenes × 10 pesadas) -->
+        <div class="card">
           <div class="card-header">
-            <div class="card-title" id="formTitle">📝 Nuevo Registro</div>
-            <span class="chip green" id="formCodigoChip">RC.PD</span>
+            <div class="card-title">3. Control de Peso (Orden 1 a 4)</div>
+            <span class="chip green" id="pesadasCounter">0 / 40 pesadas</span>
           </div>
 
-          <form id="prodForm" onsubmit="guardarDia(event)">
-            <div class="form-grid" id="adaptedFormFields"></div>
-
-            <div class="auto-calc-bar" id="autoCalcBar">
-              <span id="calcLeft">Total calculado: 0.00 kg</span>
-              <span id="calcRight"></span>
+          <form class="weigh-input-bar" onsubmit="agregarPesada(event)">
+            <div class="field">
+              <label># Sacos</label>
+              <input type="number" id="inSacos" value="3" min="1" step="1" required>
             </div>
-
-            <div class="ppro-alert" id="pproAlertBox">
-              ⚠️ <strong>DESVÍO PPRO-03:</strong> La humedad de salida está fuera del rango normativo (12.0% – 18.0%). Registra el ajuste operacional abajo.
+            <div class="field">
+              <label>Peso (Kg)</label>
+              <input type="number" id="inKg" step="0.1" placeholder="ej. 219" required inputmode="decimal">
             </div>
-
-            <button type="submit" class="btn btn-primary" id="btnGuardar">
-              💾 Guardar en Supabase
-            </button>
+            <button type="submit" class="btn btn-primary" style="width:auto; padding:11px 16px;">+ Pesada</button>
           </form>
-        </section>
 
-        <!-- PLANILLA REAL TIPO EXCEL -->
-        <section class="card panel-excel hidden-mobile" id="panelExcel">
+          <!-- 4 Órdenes -->
+          <div class="orders-grid" id="ordersGrid"></div>
+
+          <!-- Resumen y Descuentos (Fórmulas exactas RC.PD.01) -->
+          <div class="resumen-box">
+            <div class="res-line"><span>Total Sacos</span><span class="val" id="resTotalSacos">0</span></div>
+            <div class="res-line"><span>Peso Bruto Total</span><span class="val" id="resBruto">0.00 kg</span></div>
+            <div class="res-line"><span>Descuento Sacos (× 0.3 kg)</span><span class="val" id="resDescSacos">0.00 kg</span></div>
+
+            <div class="form-grid cols-3" style="margin:10px 0;">
+              <div class="field">
+                <label>Impurezas (Kg)</label>
+                <input type="number" id="cpImpurezas" value="0" step="0.1" oninput="recalcCpTotals()">
+              </div>
+              <div class="field">
+                <label>Corte (Kg)</label>
+                <input type="number" id="cpCorte" value="0" step="0.1" oninput="recalcCpTotals()">
+              </div>
+              <div class="field">
+                <label>Peso Compra Caja (Kg)</label>
+                <input type="number" id="cpPesoCaja" value="22.6" step="0.1" oninput="recalcCpTotals()">
+              </div>
+            </div>
+
+            <div class="res-line"><span>Total Descuentos</span><span class="val" id="resTotalDesc">0.00 kg</span></div>
+            <div class="res-line highlight"><span>PESO NETO (Kg)</span><span class="val" id="resPesoNeto">0.00 kg</span></div>
+            <div class="res-line" style="padding-top:10px;"><span><strong>TOTAL CAJAS</strong> (Peso Neto ÷ Peso Caja)</span><span class="val" style="font-size:17px; color:var(--primary);" id="resTotalCajas">0.00</span></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="openCpExcelModal()">📊 Ver Hoja CP (Excel)</button>
+            <button type="button" class="btn btn-primary" id="btnGuardarCp" onclick="guardarCpSupabase()">💾 Guardar CP y Siguiente</button>
+          </div>
+        </div>
+
+        <!-- CPs Guardados en esta sesión / Supabase (para consultar o bajar Excel) -->
+        <div class="card">
           <div class="card-header">
-            <div class="card-title">📊 Planilla Real (Vista Excel)</div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-outline desktop-only" id="btnExpandExcel" onclick="toggleExcelFull()">
-                ⛶ Ampliar Excel
-              </button>
-              <button type="button" class="btn btn-sm btn-outline" onclick="loadRegistros()">🔄 Actualizar</button>
-              <button type="button" class="btn btn-sm btn-excel" onclick="exportarCSV()">⬇️ Excel (CSV)</button>
-            </div>
+            <div class="card-title">📁 CPs Guardados Recientes</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadRecentCps()">🔄 Actualizar</button>
           </div>
+          <div id="recentCpsList" style="font-size:13px; color:var(--ink-muted);">Sin CPs guardados aún.</div>
+        </div>
+      </div>
 
-          <div class="kpi-strip" id="kpiStrip"></div>
-
-          <div class="excel-header-box">
-            <div>
-              <div class="doc-title" id="excelSheetTitle">BENEFICIADORA INGAMA — REGISTRO</div>
-              <div class="doc-sub" id="excelSheetSubtitle">Lote Proveedor: — | Lote Trazabilidad: —</div>
-            </div>
-            <span class="chip" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.3);" id="excelClasifChip">OPERATIVO</span>
+      <!-- ═══════════════════════════════════════════════════════════
+           VISTA PARA OTROS REGISTROS ASIGNADOS (RC.PD.03, 05, 07...)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewOtherRc" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title" id="otherFormTitle">📝 Registro</div>
+            <span class="chip green" id="otherCodeChip">RC.PD</span>
           </div>
+          <form onsubmit="guardarOtherRegistro(event)">
+            <div class="form-grid" id="otherFormFields"></div>
+            <button type="submit" class="btn btn-primary" style="margin-top:14px;" id="btnSaveOther">💾 Guardar en Supabase</button>
+          </form>
+        </div>
 
-          <div class="excel-wrap">
-            <table class="excel-table" id="excelTable">
-              <thead id="excelThead"></thead>
-              <tbody id="excelTbody"></tbody>
-              <tfoot id="excelTfoot"></tfoot>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 Registros Guardados</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadOtherRegistros()">🔄 Actualizar</button>
+          </div>
+          <div class="simple-table-wrap">
+            <table class="excel-table" id="otherTable">
+              <thead id="otherThead"></thead>
+              <tbody id="otherTbody"></tbody>
+              <tfoot id="otherTfoot"></tfoot>
             </table>
           </div>
-        </section>
+        </div>
       </div>
+
     </div>
   </div>
 
-  <!-- Modal Nuevo Lote -->
-  <div class="modal-bg" id="modalLote">
-    <div class="modal-card">
-      <div class="card-header">
-        <div class="card-title">➕ Crear Nuevo Lote</div>
-        <button type="button" class="btn btn-sm btn-outline" onclick="closeNuevoLote()">✕</button>
-      </div>
-      <form onsubmit="crearLote(event)">
-        <div class="form-grid">
-          <div class="field full">
-            <label>Lote Proveedor (ej. RG 07-CV)</label>
-            <input type="text" id="newLoteProv" required placeholder="RG 07-CV">
-          </div>
-          <div class="field">
-            <label>Lote Trazabilidad</label>
-            <input type="text" id="newLoteTraz" placeholder="CONV. 15">
-          </div>
-          <div class="field">
-            <label>Tipo</label>
-            <select id="newLoteTipo">
-              <option value="CONVENCIONAL">CONVENCIONAL</option>
-              <option value="ORGANICO">ORGÁNICO</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label>Recepción MP (kg)</label>
-            <input type="number" step="0.01" id="newLoteKg" placeholder="58000">
-          </div>
+  <!-- ══ MODAL HOJA EXCEL OFICIAL RC.PD.01 ══ -->
+  <div class="modal-bg" id="cpExcelModal">
+    <div class="modal-excel">
+      <div class="modal-excel-head">
+        <strong id="modalCpTitle">RC.PD.01 — Hoja CP 000001</strong>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm btn-excel" onclick="downloadCpExcel()">⬇️ Descargar Excel (.xls)</button>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeCpExcelModal()">✕</button>
         </div>
-        <button type="submit" class="btn btn-primary">Guardar Lote</button>
-      </form>
+      </div>
+      <div class="modal-excel-body" id="modalCpBody"></div>
     </div>
   </div>
 
@@ -505,134 +623,19 @@
       return res.json();
     }
 
-    // ── DEFINICIÓN ADAPTADA POR REGISTRO (Formulario + Columnas Excel) ──
-    const REGISTRO_TEMPLATES = {
-      'RC.PD.01': {
-        subtitle: 'Recepción y Consolidado de Materia Prima',
-        fields: [
-          { key: 'fecha', label: 'Fecha Recepción', type: 'date', required: true },
-          { key: 'n_guia', label: 'Nº Guía', type: 'text', placeholder: 'ej. G-014' },
-          { key: 'proveedor', label: 'Proveedor', type: 'text', placeholder: 'Nombre proveedor' },
-          { key: 'procedencia', label: 'Procedencia', type: 'text', placeholder: 'ej. Riberalta / Pando' },
-          { key: 'n_sacos', label: 'Nº Sacos', type: 'number', step: '1' },
-          { key: 'kilos_recibidos', label: 'Kilos Recibidos (kg)', type: 'number', step: '0.01', required: true },
-          { key: 'peso_caja', label: 'Peso Caja (kg)', type: 'number', step: '0.1', default: '23' },
-          { key: 'total_cajas', label: 'Total Cajas', type: 'number', step: '1' },
-          { key: 'observaciones', label: 'Observaciones', type: 'text', full: true, placeholder: 'Estado de carga, humedad visual...' },
-        ],
-        columns: [
-          { key: 'n_guia', label: 'Nº Guía' },
-          { key: 'proveedor', label: 'Proveedor' },
-          { key: 'procedencia', label: 'Procedencia' },
-          { key: 'n_sacos', label: 'Nº Sacos', num: true, sum: true, dec: 0 },
-          { key: 'kilos_recibidos', label: 'Kilos Recibidos', num: true, sum: true, dec: 2, fromCol: 'kilos_entrada' },
-          { key: 'peso_caja', label: 'Peso Caja', num: true, dec: 1 },
-          { key: 'total_cajas', label: 'Total Cajas', num: true, sum: true, dec: 0, fromCol: 'total_cajas' },
-          { key: 'observaciones', label: 'Observaciones' },
-        ],
-      },
-      'RC.PD.03': {
-        subtitle: 'Pre-Limpieza y Clasificado por Calibres',
-        fields: [
-          { key: 'fecha', label: 'Fecha', type: 'date', required: true },
-          { key: 'turno', label: 'Turno', type: 'select', options: ['Mañana', 'Tarde', 'Noche'] },
-          { key: 'large_kg', label: 'Large (kg)', type: 'number', step: '0.1' },
-          { key: 'medium_kg', label: 'Medium (kg)', type: 'number', step: '0.1' },
-          { key: 'mezclada_kg', label: 'Mezclada (kg)', type: 'number', step: '0.1' },
-          { key: 'midget_kg', label: 'Midget (kg)', type: 'number', step: '0.1' },
-          { key: 'tiny_kg', label: 'Tiny (kg)', type: 'number', step: '0.1' },
-          { key: 'impurezas_kg', label: 'Impurezas / Merma (kg)', type: 'number', step: '0.1' },
-          { key: 'observaciones', label: 'Observaciones', type: 'text', full: true, placeholder: 'Mallas usadas, notas...' },
-        ],
-        columns: [
-          { key: 'turno', label: 'Turno', fromCol: 'turno' },
-          { key: 'large_kg', label: 'Large (kg)', num: true, sum: true, dec: 1 },
-          { key: 'medium_kg', label: 'Medium (kg)', num: true, sum: true, dec: 1 },
-          { key: 'mezclada_kg', label: 'Mezclada (kg)', num: true, sum: true, dec: 1 },
-          { key: 'midget_kg', label: 'Midget (kg)', num: true, sum: true, dec: 1 },
-          { key: 'tiny_kg', label: 'Tiny (kg)', num: true, sum: true, dec: 1 },
-          { key: 'impurezas_kg', label: 'Impurezas (kg)', num: true, sum: true, dec: 1, fromCol: 'merma_kg' },
-          { key: 'total_clasificado', label: 'Total Clasif. (kg)', num: true, sum: true, dec: 1, fromCol: 'kilos_salida' },
-        ],
-      },
-      'RC.PD.05': {
-        subtitle: 'Control de Ingreso a Cilindros / Secado (PPRO-03: 12% – 18%)',
-        fields: [
-          { key: 'fecha', label: 'Fecha', type: 'date', required: true },
-          { key: 'cilindro_numero', label: 'Cilindro Nº', type: 'select', options: ['Cilindro 1', 'Cilindro 2', 'Cilindro 3', 'Cilindro 4'] },
-          { key: 'calibre', label: 'Calibre', type: 'select', options: ['Midget', 'Medium', 'Large', 'Mezclada', 'Tiny'] },
-          { key: 'kilos_secado', label: 'Kilos Secado (kg)', type: 'number', step: '0.1', required: true },
-          { key: 'humedad_entrada_pct', label: '% Humedad Entrada', type: 'number', step: '0.1' },
-          { key: 'humedad_salida_pct', label: '% Humedad Salida (12-18%)', type: 'number', step: '0.1', required: true },
-          { key: 'temperatura_c', label: 'Temp. Cilindro (°C)', type: 'number', step: '0.5' },
-          { key: 'tiempo_min', label: 'Tiempo Secado (min)', type: 'number', step: '1' },
-          { key: 'accion_ajuste', label: 'Ajuste Operacional (si hay desvío)', type: 'text', full: true, placeholder: 'Solo si % Humedad Salida < 12% o > 18%' },
-        ],
-        columns: [
-          { key: 'cilindro_numero', label: 'Cilindro' },
-          { key: 'calibre', label: 'Calibre' },
-          { key: 'kilos_secado', label: 'Kilos Secado', num: true, sum: true, dec: 1, fromCol: 'kilos_salida' },
-          { key: 'humedad_entrada_pct', label: '%H Entrada', num: true, avg: true, dec: 1 },
-          { key: 'humedad_salida_pct', label: '%H Salida', num: true, avg: true, dec: 1 },
-          { key: 'temperatura_c', label: 'Temp °C', num: true, avg: true, dec: 1 },
-          { key: 'tiempo_min', label: 'Tiempo (min)', num: true, avg: true, dec: 0 },
-          { key: 'cumple_norma', label: 'PPRO-03', badge: true, fromCol: 'cumple_norma' },
-        ],
-      },
-      'RC.PD.07': {
-        subtitle: 'Ingreso y Salida de MPSC a Sancochado',
-        fields: [
-          { key: 'fecha', label: 'Fecha', type: 'date', required: true },
-          { key: 'planilla', label: 'Nº Planilla', type: 'text', placeholder: 'ej. PLLA 1' },
-          { key: 'calibre', label: 'Característica / Calibre', type: 'select', options: ['Midget', 'Medium', 'Large', 'Mezclada', 'Tiny'] },
-          { key: 'medium_kg', label: 'Medium (kg)', type: 'number', step: '0.1' },
-          { key: 'midget_kg', label: 'Midget (kg)', type: 'number', step: '0.1' },
-          { key: 'tiny_kg', label: 'Tiny (kg)', type: 'number', step: '0.1' },
-          { key: 'kilos_ingreso', label: 'Kilos Ingreso (kg)', type: 'number', step: '0.1' },
-          { key: 'kilos_salida', label: 'Kilos Salida (kg)', type: 'number', step: '0.1' },
-          { key: 'observaciones', label: 'Observaciones', type: 'text', full: true, placeholder: 'Presión, tiempo o notas de sancochado...' },
-        ],
-        columns: [
-          { key: 'planilla', label: 'Nº Planilla', fromCol: 'planilla' },
-          { key: 'calibre', label: 'Calibre' },
-          { key: 'medium_kg', label: 'Medium (kg)', num: true, sum: true, dec: 1 },
-          { key: 'midget_kg', label: 'Midget (kg)', num: true, sum: true, dec: 1 },
-          { key: 'tiny_kg', label: 'Tiny (kg)', num: true, sum: true, dec: 1 },
-          { key: 'kilos_ingreso', label: 'Kg Ingreso', num: true, sum: true, dec: 1, fromCol: 'kilos_entrada' },
-          { key: 'kilos_salida', label: 'Kg Salida', num: true, sum: true, dec: 1, fromCol: 'kilos_salida' },
-          { key: 'merma_kg', label: 'Merma Kg', num: true, sum: true, dec: 1, fromCol: 'merma_kg' },
-        ],
-      },
-      DEFAULT: {
-        subtitle: 'Registro Diario de Producción',
-        fields: [
-          { key: 'fecha', label: 'Fecha', type: 'date', required: true },
-          { key: 'turno', label: 'Turno', type: 'select', options: ['Mañana', 'Tarde', 'Noche'] },
-          { key: 'planilla', label: 'Nº Planilla / Ref', type: 'text', placeholder: 'ej. PLLA 1' },
-          { key: 'kilos_entrada', label: 'Kilos Entrada (kg)', type: 'number', step: '0.1' },
-          { key: 'kilos_salida', label: 'Kilos Salida (kg)', type: 'number', step: '0.1' },
-          { key: 'total_cajas', label: 'Total Cajas', type: 'number', step: '1' },
-          { key: 'observaciones', label: 'Observaciones', type: 'text', full: true },
-        ],
-        columns: [
-          { key: 'turno', label: 'Turno', fromCol: 'turno' },
-          { key: 'planilla', label: 'Planilla', fromCol: 'planilla' },
-          { key: 'kilos_entrada', label: 'Kg Entrada', num: true, sum: true, dec: 1, fromCol: 'kilos_entrada' },
-          { key: 'kilos_salida', label: 'Kg Salida', num: true, sum: true, dec: 1, fromCol: 'kilos_salida' },
-          { key: 'merma_kg', label: 'Merma Kg', num: true, sum: true, dec: 1, fromCol: 'merma_kg' },
-          { key: 'total_cajas', label: 'Cajas', num: true, sum: true, dec: 0, fromCol: 'total_cajas' },
-          { key: 'observaciones', label: 'Observaciones' },
-        ],
-      },
-    };
-
     const STATE = {
       user: null,
-      lotes: [],
       catalogo: [],
-      registros: [],
-      selectedLote: null,
       selectedReg: null,
+      // Estado RC.PD.01
+      cpTipo: 'CONVENCIONAL',
+      cpChecks: {
+        fisicos: true, quimicos: true, biologicos: true,
+        estado_transporte: true, etiqueta_docs: true, cumple_mp: true,
+      },
+      pesadas: [], // [{ sacos: 3, kg: 219 }, ...] hasta 40
+      recentCps: [],
+      previewCpData: null,
     };
 
     function showToast(msg, isError = false) {
@@ -650,6 +653,21 @@
       return n.toLocaleString('es-BO', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
 
+    function nextCpNumber(curr) {
+      const num = parseInt(String(curr || '0').replace(/\D/g, ''), 10) || 0;
+      return String(num + 1).padStart(6, '0');
+    }
+
+    // ── DRAWER DERECHO ──
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+    }
+
     // ── LOGIN / LOGOUT ──
     async function doLogin(e) {
       e.preventDefault();
@@ -659,7 +677,7 @@
       const btn = document.getElementById('btnLogin');
       errBox.style.display = 'none';
       btn.disabled = true;
-      btn.textContent = '⏳ Verificando acceso...';
+      btn.textContent = '⏳ Verificando...';
 
       try {
         const res = await sbFetch('rpc/login_planta', {
@@ -667,7 +685,7 @@
           body: JSON.stringify({ p_email: email, p_codigo: codigo }),
         });
         if (!res || !res.ok) {
-          errBox.textContent = (res && res.error) || 'Acceso denegado.';
+          errBox.textContent = (res && res.error) || 'Correo o código incorrecto.';
           errBox.style.display = 'block';
           return;
         }
@@ -679,11 +697,12 @@
         errBox.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔐 Ingresar a mis Registros';
+        btn.textContent = '🔐 Ingresar';
       }
     }
 
     function doLogout() {
+      closeDrawer();
       localStorage.removeItem(SESSION_KEY);
       STATE.user = null;
       document.getElementById('appShell').classList.remove('visible');
@@ -694,454 +713,518 @@
     async function enterApp() {
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('appShell').classList.add('visible');
-      document.getElementById('hdrUserName').textContent = STATE.user.nombre;
-      document.getElementById('hdrUserSub').textContent =
-        `${STATE.user.area} • ${STATE.user.email}`;
+      document.getElementById('hdrUserSub').textContent = `${STATE.user.nombre} • ${STATE.user.area}`;
+      document.getElementById('drawerUserName').textContent = STATE.user.nombre;
+      document.getElementById('drawerUserEmail').textContent = STATE.user.email;
+      document.getElementById('cpFecha').value = new Date().toISOString().slice(0, 10);
 
       try {
-        const [lotes, allCat] = await Promise.all([
-          sbFetch('lotes_produccion?select=*&order=lote_proveedor.asc'),
-          sbFetch('catalogo_registros?select=*&modulo=eq.PRODUCCION&activo=eq.true&order=orden_flujo.asc'),
-        ]);
-
-        STATE.lotes = lotes || [];
+        const allCat = await sbFetch('catalogo_registros?select=*&modulo=eq.PRODUCCION&activo=eq.true&order=orden_flujo.asc');
         const allowed = STATE.user.registros_permitidos || [];
         const isAll = allowed.includes('*');
         STATE.catalogo = (allCat || []).filter(c => isAll || allowed.includes(c.codigo_registro));
-
-        renderRegCards();
-
-        const selLote = document.getElementById('selectLote');
-        selLote.innerHTML = STATE.lotes.map(l =>
-          `<option value="${l.id}">${l.lote_proveedor} — ${l.lote_trazabilidad || 'S/N'} (${l.tipo_producto})</option>`
-        ).join('');
-        const rg01 = STATE.lotes.find(l => l.lote_proveedor === 'RG 01-CV');
-        if (rg01) selLote.value = rg01.id;
-        STATE.selectedLote = STATE.lotes.find(l => l.id === selLote.value) || STATE.lotes[0] || null;
-        renderLoteChips();
-
+        renderDrawerList();
         if (STATE.catalogo.length) {
           selectRegistro(STATE.catalogo[0].codigo_registro);
         }
       } catch (err) {
-        showToast('Error cargando datos: ' + err.message, true);
+        showToast('Error cargando catálogo: ' + err.message, true);
       }
     }
 
-    function renderRegCards() {
-      const container = document.getElementById('regCardsContainer');
-      container.innerHTML = STATE.catalogo.map(c => `
-        <button type="button" class="reg-card ${STATE.selectedReg && STATE.selectedReg.codigo_registro === c.codigo_registro ? 'active' : ''}"
-                onclick="selectRegistro('${c.codigo_registro}')">
-          <div class="reg-card-top">
-            <span class="reg-code">${c.codigo_registro}</span>
-            <span class="reg-tag ${c.clasificacion}">${c.clasificacion}</span>
+    function renderDrawerList() {
+      document.getElementById('drawerRegList').innerHTML = STATE.catalogo.map(c => `
+        <button type="button" class="drawer-item ${STATE.selectedReg && STATE.selectedReg.codigo_registro === c.codigo_registro ? 'active' : ''}"
+                onclick="selectRegistro('${c.codigo_registro}'); closeDrawer();">
+          <div class="drawer-item-top">
+            <span class="drawer-code">${c.codigo_registro}</span>
+            <span class="chip ${c.clasificacion === 'PPRO' ? 'warn' : 'green'}">${c.clasificacion}</span>
           </div>
-          <div class="reg-name">${c.nombre}</div>
+          <div class="drawer-name">${c.nombre}</div>
         </button>
       `).join('');
     }
 
-    function renderLoteChips() {
-      if (!STATE.selectedLote) return;
-      document.getElementById('loteMetaChips').innerHTML = `
-        <span class="chip green">Trazabilidad: ${STATE.selectedLote.lote_trazabilidad || '—'}</span>
-        <span class="chip">MP: ${fmtNum(STATE.selectedLote.recepcion_mp_kg, 1)} kg</span>
-        <span class="chip">${STATE.selectedLote.tipo_producto}</span>
-      `;
-    }
-
-    function onLoteChange() {
-      const id = document.getElementById('selectLote').value;
-      STATE.selectedLote = STATE.lotes.find(l => l.id === id) || null;
-      renderLoteChips();
-      updateExcelHeader();
-      loadRegistros();
-    }
-
     function selectRegistro(codigo) {
       STATE.selectedReg = STATE.catalogo.find(c => c.codigo_registro === codigo) || null;
-      renderRegCards();
-      renderAdaptedForm();
-      updateExcelHeader();
-      loadRegistros();
-    }
-
-    function getTemplate(codigo) {
-      return REGISTRO_TEMPLATES[codigo] || REGISTRO_TEMPLATES.DEFAULT;
-    }
-
-    function updateExcelHeader() {
-      if (!STATE.selectedReg || !STATE.selectedLote) return;
-      document.getElementById('formCodigoChip').textContent = STATE.selectedReg.codigo_registro;
-      document.getElementById('formTitle').textContent = `📝 ${STATE.selectedReg.codigo_registro} — Nuevo Día`;
-      document.getElementById('excelSheetTitle').textContent =
-        `BENEFICIADORA INGAMA — ${STATE.selectedReg.codigo_registro}: ${STATE.selectedReg.nombre.toUpperCase()}`;
-      document.getElementById('excelSheetSubtitle').textContent =
-        `Lote: ${STATE.selectedLote.lote_proveedor} (${STATE.selectedLote.lote_trazabilidad || '—'}) • Encargado: ${STATE.user.nombre}`;
-      document.getElementById('excelClasifChip').textContent = STATE.selectedReg.clasificacion;
-    }
-
-    function renderAdaptedForm() {
       if (!STATE.selectedReg) return;
-      const tpl = getTemplate(STATE.selectedReg.codigo_registro);
-      const today = new Date().toISOString().slice(0, 10);
-      const box = document.getElementById('adaptedFormFields');
+      renderDrawerList();
+      const shortNum = codigo.replace('RC.PD.', '');
+      document.getElementById('hdrCodeBadge').textContent = shortNum;
+      document.getElementById('hdrRegTitle').textContent = `${codigo} — ${STATE.selectedReg.nombre}`;
 
-      box.innerHTML = tpl.fields.map(f => {
-        const cls = f.full ? 'field full' : 'field';
-        if (f.type === 'select') {
-          return `
-            <div class="${cls}">
-              <label>${f.label}</label>
-              <select id="fld_${f.key}" data-fkey="${f.key}" data-ftype="text" onchange="recalcLive()">
-                ${f.options.map(o => `<option value="${o}">${o}</option>`).join('')}
-              </select>
+      if (codigo === 'RC.PD.01') {
+        document.getElementById('viewRcPd01').style.display = 'block';
+        document.getElementById('viewOtherRc').style.display = 'none';
+        renderOrdersGrid();
+        recalcCpTotals();
+        loadRecentCps();
+      } else {
+        document.getElementById('viewRcPd01').style.display = 'none';
+        document.getElementById('viewOtherRc').style.display = 'block';
+        renderOtherForm(codigo);
+        loadOtherRegistros();
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // LÓGICA EXACTA RC.PD.01 (CP + ENCABEZADO INTELIGENTE + PESADAS)
+    // ═══════════════════════════════════════════════════════════
+    function setTipoMp(tipo) {
+      STATE.cpTipo = tipo;
+      document.querySelectorAll('.tipo-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.tipo === tipo);
+      });
+    }
+
+    function setChk(key, val) {
+      STATE.cpChecks[key] = val;
+      const grp = document.querySelector(`.yn-group[data-chk="${key}"]`);
+      if (!grp) return;
+      grp.querySelector('.yes').classList.toggle('active', val === true);
+      grp.querySelector('.no').classList.toggle('active', val === false);
+    }
+
+    function toggleCpHeaderEdit(showFull) {
+      const fullEl = document.getElementById('cpHeaderFull');
+      const sumEl = document.getElementById('cpHeaderSummary');
+      const btnHide = document.getElementById('btnHideHeader');
+      if (showFull) {
+        fullEl.style.display = 'block';
+        sumEl.style.display = 'none';
+        btnHide.style.display = 'inline-flex';
+      } else {
+        const prov = document.getElementById('cpProveedor').value.trim() || 'Sin proveedor';
+        const lProv = document.getElementById('cpLoteProv').value.trim() || 'Sin lote';
+        const lTraz = document.getElementById('cpLoteTraz').value.trim() || '—';
+        const cond = document.getElementById('cpConductor').value.trim();
+        const placa = document.getElementById('cpPlaca').value.trim();
+        document.getElementById('cpHeaderSummaryText').innerHTML = `
+          <strong>${lProv}</strong> (${lTraz}) • ${STATE.cpTipo}<br>
+          Proveedor: ${prov}${cond ? ` • Cond: ${cond}` : ''}${placa ? ` (${placa})` : ''}
+        `;
+        fullEl.style.display = 'none';
+        sumEl.style.display = 'flex';
+      }
+    }
+
+    function agregarPesada(e) {
+      e.preventDefault();
+      if (STATE.pesadas.length >= 40) {
+        showToast('Máximo 40 pesadas por CP (4 Órdenes × 10)', true);
+        return;
+      }
+      const sacos = parseInt(document.getElementById('inSacos').value, 10) || 0;
+      const kg = parseFloat(document.getElementById('inKg').value);
+      if (sacos <= 0 || Number.isNaN(kg) || kg <= 0) {
+        showToast('Ingresa sacos y kilos válidos', true);
+        return;
+      }
+      STATE.pesadas.push({ sacos, kg });
+      document.getElementById('inKg').value = '';
+      document.getElementById('inKg').focus();
+      renderOrdersGrid();
+      recalcCpTotals();
+    }
+
+    function removePesada(idx) {
+      STATE.pesadas.splice(idx, 1);
+      renderOrdersGrid();
+      recalcCpTotals();
+    }
+
+    function renderOrdersGrid() {
+      document.getElementById('pesadasCounter').textContent = `${STATE.pesadas.length} / 40 pesadas`;
+      let html = '';
+      for (let o = 0; o < 4; o++) {
+        const slice = STATE.pesadas.slice(o * 10, (o + 1) * 10);
+        const sSum = slice.reduce((a, b) => a + b.sacos, 0);
+        const kSum = slice.reduce((a, b) => a + b.kg, 0);
+        html += `
+          <div class="order-box">
+            <div class="order-head"><span>Orden ${o + 1}</span><span>${slice.length}/10</span></div>
+            <div class="order-list">
+              ${slice.length ? slice.map((p, i) => `
+                <div class="weigh-row">
+                  <span>#${o * 10 + i + 1} · <b>${p.sacos}</b> sc</span>
+                  <span><b>${fmtNum(p.kg, 1)}</b> kg <button type="button" class="weigh-del" onclick="removePesada(${o * 10 + i})">×</button></span>
+                </div>
+              `).join('') : '<div style="font-size:11px; color:var(--ink-muted); padding:8px; text-align:center;">Vacío</div>'}
             </div>
-          `;
-        }
-        const val = f.type === 'date' ? today : (f.default || '');
-        return `
-          <div class="${cls}">
-            <label>${f.label}</label>
-            <input type="${f.type}" id="fld_${f.key}" data-fkey="${f.key}" data-ftype="${f.type}"
-                   ${f.step ? `step="${f.step}"` : ''} ${f.required ? 'required' : ''}
-                   value="${val}" placeholder="${f.placeholder || (f.type === 'number' ? '0' : '')}"
-                   oninput="recalcLive()">
+            <div class="order-foot"><span>${sSum} sc</span><span>${fmtNum(kSum, 1)} kg</span></div>
           </div>
         `;
-      }).join('');
-
-      recalcLive();
-    }
-
-    function getVal(key) {
-      const el = document.getElementById(`fld_${key}`);
-      if (!el) return null;
-      const v = el.value.trim();
-      if (v === '') return null;
-      return el.dataset.ftype === 'number' ? Number(v) : v;
-    }
-
-    function recalcLive() {
-      if (!STATE.selectedReg) return;
-      const code = STATE.selectedReg.codigo_registro;
-      const left = document.getElementById('calcLeft');
-      const right = document.getElementById('calcRight');
-      const alertBox = document.getElementById('pproAlertBox');
-      alertBox.classList.remove('show');
-
-      if (code === 'RC.PD.03') {
-        const sum = (getVal('large_kg') || 0) + (getVal('medium_kg') || 0) + (getVal('mezclada_kg') || 0) + (getVal('midget_kg') || 0) + (getVal('tiny_kg') || 0);
-        const imp = getVal('impurezas_kg') || 0;
-        left.textContent = `Total Clasificado: ${fmtNum(sum, 1)} kg`;
-        right.textContent = `Impurezas: ${fmtNum(imp, 1)} kg`;
-      } else if (code === 'RC.PD.05') {
-        const hs = getVal('humedad_salida_pct');
-        const ks = getVal('kilos_secado') || 0;
-        left.textContent = `Secado: ${fmtNum(ks, 1)} kg`;
-        if (hs !== null) {
-          const ok = hs >= 12.0 && hs <= 18.0;
-          right.textContent = ok ? `✅ PPRO-03 OK (${hs}%)` : `⚠️ FUERA RANGO (${hs}%)`;
-          if (!ok) alertBox.classList.add('show');
-        } else {
-          right.textContent = 'Rango PPRO-03: 12% – 18%';
-        }
-      } else if (code === 'RC.PD.07') {
-        const sumCal = (getVal('medium_kg') || 0) + (getVal('midget_kg') || 0) + (getVal('tiny_kg') || 0);
-        const kIn = getVal('kilos_ingreso') ?? sumCal;
-        const kOut = getVal('kilos_salida') ?? kIn;
-        const mKg = kIn - kOut;
-        const mPct = kIn > 0 ? (mKg / kIn) * 100 : 0;
-        left.textContent = `Ingreso: ${fmtNum(kIn, 1)} kg`;
-        right.textContent = `Merma: ${fmtNum(mKg, 1)} kg (${fmtNum(mPct, 1)}%)`;
-      } else if (code === 'RC.PD.01') {
-        const kg = getVal('kilos_recibidos') || 0;
-        const pc = getVal('peso_caja') || 23;
-        const estCajas = pc > 0 ? Math.round(kg / pc) : 0;
-        left.textContent = `Kilos: ${fmtNum(kg, 1)} kg`;
-        right.textContent = `Cajas est.: ${estCajas}`;
-      } else {
-        const kIn = getVal('kilos_entrada') || 0;
-        const kOut = getVal('kilos_salida') || 0;
-        const mKg = kIn - kOut;
-        left.textContent = `Entrada: ${fmtNum(kIn, 1)} kg`;
-        right.textContent = `Merma: ${fmtNum(mKg, 1)} kg`;
       }
+      document.getElementById('ordersGrid').innerHTML = html;
     }
 
-    async function guardarDia(e) {
-      e.preventDefault();
-      if (!STATE.selectedLote || !STATE.selectedReg) return;
-      const code = STATE.selectedReg.codigo_registro;
-      const tpl = getTemplate(code);
-      const btn = document.getElementById('btnGuardar');
-      btn.disabled = true;
-      btn.textContent = '⏳ Guardando en Supabase...';
+    function calcCpMetrics() {
+      const totalSacos = STATE.pesadas.reduce((a, b) => a + b.sacos, 0);
+      const pesoBruto = STATE.pesadas.reduce((a, b) => a + b.kg, 0);
+      const descSacos = Number((totalSacos * 0.3).toFixed(2));
+      const impurezas = parseFloat(document.getElementById('cpImpurezas').value) || 0;
+      const corte = parseFloat(document.getElementById('cpCorte').value) || 0;
+      const totalDesc = Number((descSacos + impurezas + corte).toFixed(2));
+      const pesoNeto = Number((pesoBruto - totalDesc).toFixed(2));
+      const pesoCaja = parseFloat(document.getElementById('cpPesoCaja').value) || 22.6;
+      const totalCajas = pesoCaja > 0 ? Number((pesoNeto / pesoCaja).toFixed(2)) : 0;
+      return { totalSacos, pesoBruto, descSacos, impurezas, corte, totalDesc, pesoNeto, pesoCaja, totalCajas };
+    }
 
-      const dp = {};
-      tpl.fields.forEach(f => {
-        if (f.key === 'fecha') return;
-        const val = getVal(f.key);
-        if (val !== null) dp[f.key] = val;
-      });
+    function recalcCpTotals() {
+      const m = calcCpMetrics();
+      document.getElementById('resTotalSacos').textContent = m.totalSacos;
+      document.getElementById('resBruto').textContent = `${fmtNum(m.pesoBruto, 2)} kg`;
+      document.getElementById('resDescSacos').textContent = `${fmtNum(m.descSacos, 2)} kg`;
+      document.getElementById('resTotalDesc').textContent = `${fmtNum(m.totalDesc, 2)} kg`;
+      document.getElementById('resPesoNeto').textContent = `${fmtNum(m.pesoNeto, 2)} kg`;
+      document.getElementById('resTotalCajas').textContent = fmtNum(m.totalCajas, 2);
+    }
 
-      let kIn = null, kOut = null, mermaKg = null, mermaPct = null, cajas = null;
-      let cumple = true;
-      const alertas = [];
-
-      if (code === 'RC.PD.01') {
-        kIn = getVal('kilos_recibidos');
-        kOut = kIn;
-        cajas = getVal('total_cajas') !== null ? Math.round(getVal('total_cajas')) : null;
-      } else if (code === 'RC.PD.03') {
-        kOut = (getVal('large_kg') || 0) + (getVal('medium_kg') || 0) + (getVal('mezclada_kg') || 0) + (getVal('midget_kg') || 0) + (getVal('tiny_kg') || 0);
-        mermaKg = getVal('impurezas_kg') || 0;
-        kIn = Number((kOut + mermaKg).toFixed(2));
-        mermaPct = kIn > 0 ? Number(((mermaKg / kIn) * 100).toFixed(2)) : 0;
-        dp.total_clasificado = kOut;
-      } else if (code === 'RC.PD.05') {
-        kIn = getVal('kilos_secado');
-        kOut = kIn;
-        const hs = getVal('humedad_salida_pct');
-        if (hs !== null && (hs < 12.0 || hs > 18.0)) {
-          cumple = false;
-          alertas.push(`Desvío PPRO-03: Humedad salida ${hs}% fuera de rango 12%-18%`);
-        }
-      } else if (code === 'RC.PD.07') {
-        const sumCal = (getVal('medium_kg') || 0) + (getVal('midget_kg') || 0) + (getVal('tiny_kg') || 0);
-        kIn = getVal('kilos_ingreso') ?? (sumCal > 0 ? sumCal : null);
-        kOut = getVal('kilos_salida') ?? kIn;
-        if (kIn !== null && kOut !== null) {
-          mermaKg = Number((kIn - kOut).toFixed(2));
-          mermaPct = kIn > 0 ? Number(((mermaKg / kIn) * 100).toFixed(2)) : 0;
-        }
-      } else {
-        kIn = getVal('kilos_entrada');
-        kOut = getVal('kilos_salida');
-        cajas = getVal('total_cajas') !== null ? Math.round(getVal('total_cajas')) : null;
-        if (kIn !== null && kOut !== null) {
-          mermaKg = Number((kIn - kOut).toFixed(2));
-          mermaPct = kIn > 0 ? Number(((mermaKg / kIn) * 100).toFixed(2)) : 0;
-        }
-      }
-
-      const payload = {
-        lote_id: STATE.selectedLote.id,
-        codigo_registro: code,
-        fecha_registro: getVal('fecha') || new Date().toISOString().slice(0, 10),
-        turno: getVal('turno') || 'Mañana',
-        planilla: getVal('planilla') || getVal('n_guia') || null,
-        responsable_control: STATE.user.nombre,
-        kilos_entrada: kIn,
-        kilos_salida: kOut,
-        merma_kg: mermaKg,
-        merma_pct: mermaPct,
-        total_cajas: cajas,
-        datos_payload: dp,
-        cumple_norma: cumple,
-        alertas_desvios: alertas,
-        estado_drive: 'PENDIENTE',
-        origen: 'APP_WEB',
+    function buildCurrentCpObject() {
+      const m = calcCpMetrics();
+      return {
+        cp_numero: document.getElementById('cpNumero').value.trim() || '000001',
+        fecha_recepcion: document.getElementById('cpFecha').value,
+        tipo_mp: STATE.cpTipo,
+        responsable_control: document.getElementById('cpRespControl').value.trim(),
+        responsable_seguimiento: STATE.user.nombre,
+        lugar_recepcion: document.getElementById('cpLugar').value.trim(),
+        no_deposito: document.getElementById('cpDeposito').value.trim(),
+        proveedor: document.getElementById('cpProveedor').value.trim(),
+        lote_proveedor: document.getElementById('cpLoteProv').value.trim() || 'SIN-LOTE',
+        lote_trazabilidad: document.getElementById('cpLoteTraz').value.trim(),
+        departamento: document.getElementById('cpDepto').value.trim(),
+        provincia: document.getElementById('cpProv').value.trim(),
+        municipio: document.getElementById('cpMuni').value.trim(),
+        guia_transporte: document.getElementById('cpGuia').value.trim(),
+        nota_venta: document.getElementById('cpNotaVenta').value.trim(),
+        cfo: document.getElementById('cpCfo').value.trim(),
+        codigo_certificadora: document.getElementById('cpCert').value.trim(),
+        conductor: document.getElementById('cpConductor').value.trim(),
+        ci_conductor: document.getElementById('cpCi').value.trim(),
+        placa: document.getElementById('cpPlaca').value.trim(),
+        marca: document.getElementById('cpMarca').value.trim(),
+        color: document.getElementById('cpColor').value.trim(),
+        condiciones_transporte: { ...STATE.cpChecks },
+        pesadas: [...STATE.pesadas],
+        resumen: m,
       };
-
-      try {
-        await sbFetch('registros_produccion', {
-          method: 'POST',
-          headers: { 'Prefer': 'return=representation' },
-          body: JSON.stringify(payload),
-        });
-        showToast('✅ Registro guardado en Supabase');
-        renderAdaptedForm();
-        await loadRegistros();
-        if (window.innerWidth < 1024) setMobileView('excel');
-      } catch (err) {
-        showToast('Error al guardar: ' + err.message, true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '💾 Guardar en Supabase';
-      }
     }
 
-    async function loadRegistros() {
-      if (!STATE.selectedLote || !STATE.selectedReg) return;
-      const tbody = document.getElementById('excelTbody');
-      tbody.innerHTML = '<tr><td colspan="12" class="empty-state">Cargando planilla desde Supabase...</td></tr>';
-      try {
-        const q = `registros_produccion?select=*&lote_id=eq.${encodeURIComponent(STATE.selectedLote.id)}&codigo_registro=eq.${encodeURIComponent(STATE.selectedReg.codigo_registro)}&order=fecha_registro.asc,created_at.asc`;
-        STATE.registros = (await sbFetch(q)) || [];
-        renderExcelTable();
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="12" class="empty-state" style="color:var(--danger);">Error: ${err.message}</td></tr>`;
-      }
-    }
-
-    function cellValue(row, col) {
-      const dp = row.datos_payload || {};
-      if (dp[col.key] !== undefined && dp[col.key] !== null && dp[col.key] !== '') return dp[col.key];
-      if (col.fromCol && row[col.fromCol] !== undefined && row[col.fromCol] !== null) return row[col.fromCol];
-      return null;
-    }
-
-    function renderExcelTable() {
-      const rows = STATE.registros;
-      const tpl = getTemplate(STATE.selectedReg.codigo_registro);
-      const cols = tpl.columns;
-
-      document.getElementById('badgeDias').textContent = rows.length;
-
-      // KPIs dinámicos
-      let totIn = 0, totOut = 0, totMerma = 0, totCajas = 0;
-      rows.forEach(r => {
-        if (r.kilos_entrada) totIn += Number(r.kilos_entrada);
-        if (r.kilos_salida) totOut += Number(r.kilos_salida);
-        if (r.merma_kg) totMerma += Number(r.merma_kg);
-        if (r.total_cajas) totCajas += Number(r.total_cajas);
+    async function ensureLoteId(loteProv, loteTraz, tipoMp, pesoNeto) {
+      const existing = await sbFetch(`lotes_produccion?select=id&lote_proveedor=eq.${encodeURIComponent(loteProv)}&limit=1`);
+      if (existing && existing.length) return existing[0].id;
+      const created = await sbFetch('lotes_produccion', {
+        method: 'POST',
+        headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify({
+          lote_proveedor: loteProv,
+          lote_trazabilidad: loteTraz || null,
+          tipo_producto: tipoMp === 'ORGANICO' ? 'ORGANICO' : 'CONVENCIONAL',
+          recepcion_mp_kg: pesoNeto || null,
+        }),
       });
-      document.getElementById('kpiStrip').innerHTML = `
-        <div class="kpi-box"><div class="kpi-lbl">Días / Filas</div><div class="kpi-val">${rows.length}</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Σ Kilos Entrada</div><div class="kpi-val">${fmtNum(totIn, 1)} kg</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Σ Kilos Salida</div><div class="kpi-val green">${fmtNum(totOut, 1)} kg</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Σ Merma / Cajas</div><div class="kpi-val">${totCajas > 0 ? totCajas + ' cj' : fmtNum(totMerma, 1) + ' kg'}</div></div>
-      `;
+      return created[0].id;
+    }
 
-      document.getElementById('excelThead').innerHTML = `
-        <tr>
-          <th class="sticky-col"># / Fecha</th>
-          ${cols.map(c => `<th class="${c.num ? 'num' : ''}">${c.label}</th>`).join('')}
-          <th>Responsable</th>
-          <th></th>
-        </tr>
-      `;
-
-      const tbody = document.getElementById('excelTbody');
-      const tfoot = document.getElementById('excelTfoot');
-
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="${cols.length + 3}" class="empty-state">
-          Aún no hay datos en <b>${STATE.selectedReg.codigo_registro}</b> para el lote <b>${STATE.selectedLote.lote_proveedor}</b>.<br>
-          Carga el primer día en el formulario para verlo aquí en formato Excel con sus totales.
-        </td></tr>`;
-        tfoot.innerHTML = '';
+    async function guardarCpSupabase() {
+      if (!STATE.pesadas.length) {
+        showToast('Agrega al menos 1 pesada antes de guardar el CP', true);
+        return;
+      }
+      const cp = buildCurrentCpObject();
+      if (!cp.lote_proveedor || cp.lote_proveedor === 'SIN-LOTE') {
+        showToast('Ingresa el Nº Lote Proveedor en el Encabezado', true);
+        toggleCpHeaderEdit(true);
         return;
       }
 
-      tbody.innerHTML = rows.map((r, i) => `
-        <tr>
-          <td class="sticky-col"><strong>${i + 1}.</strong> ${r.fecha_registro || '—'}</td>
-          ${cols.map(c => {
-            const v = cellValue(r, c);
-            if (c.badge) {
-              return `<td>${v === false ? '<span class="badge-fail">DESVÍO</span>' : '<span class="badge-ok">CONFORME</span>'}</td>`;
-            }
-            if (c.num) return `<td class="num">${fmtNum(v, c.dec ?? 2)}</td>`;
-            return `<td>${v ?? '—'}</td>`;
-          }).join('')}
-          <td>${r.responsable_control || '—'}</td>
-          <td><button type="button" class="btn-del" onclick="eliminarFila('${r.id}')" title="Eliminar">🗑️</button></td>
-        </tr>
-      `).join('');
+      const btn = document.getElementById('btnGuardarCp');
+      btn.disabled = true;
+      btn.textContent = '⏳ Guardando CP...';
 
-      // Fila TOTALES / PROMEDIOS
-      tfoot.innerHTML = `
-        <tr>
-          <td class="sticky-col">TOTAL (${rows.length})</td>
-          ${cols.map(c => {
-            if (c.sum) {
-              const s = rows.reduce((acc, r) => acc + (Number(cellValue(r, c)) || 0), 0);
-              return `<td class="num">${fmtNum(s, c.dec ?? 1)}</td>`;
-            }
-            if (c.avg) {
-              const vals = rows.map(r => cellValue(r, c)).filter(v => v !== null && !Number.isNaN(Number(v))).map(Number);
-              const a = vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : null;
-              return `<td class="num">${a !== null ? 'Ø ' + fmtNum(a, c.dec ?? 1) : '—'}</td>`;
-            }
-            return `<td></td>`;
-          }).join('')}
-          <td></td>
-          <td></td>
-        </tr>
+      try {
+        const loteId = await ensureLoteId(cp.lote_proveedor, cp.lote_trazabilidad, cp.tipo_mp, cp.resumen.pesoNeto);
+        const row = {
+          lote_id: loteId,
+          codigo_registro: 'RC.PD.01',
+          fecha_registro: cp.fecha_recepcion || new Date().toISOString().slice(0, 10),
+          planilla: cp.cp_numero,
+          responsable_control: cp.responsable_control || STATE.user.nombre,
+          responsable_seguimiento: STATE.user.nombre,
+          kilos_entrada: cp.resumen.pesoBruto,
+          kilos_salida: cp.resumen.pesoNeto,
+          merma_kg: cp.resumen.totalDesc,
+          merma_pct: cp.resumen.pesoBruto > 0 ? Number(((cp.resumen.totalDesc / cp.resumen.pesoBruto) * 100).toFixed(2)) : 0,
+          total_cajas: Math.round(cp.resumen.totalCajas),
+          datos_payload: cp,
+          cumple_norma: Boolean(cp.condiciones_transporte.cumple_mp),
+          estado_drive: 'PENDIENTE',
+          drive_tab_name: cp.cp_numero,
+          origen: 'APP_WEB',
+        };
+
+        await sbFetch('registros_produccion', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify(row),
+        });
+
+        showToast(`✅ CP ${cp.cp_numero} guardado en Supabase. Listo para CP ${nextCpNumber(cp.cp_numero)}`);
+
+        // Mantener encabezado, incrementar Nº CP, limpiar solo pesadas y plegar encabezado
+        document.getElementById('cpNumero').value = nextCpNumber(cp.cp_numero);
+        STATE.pesadas = [];
+        document.getElementById('cpImpurezas').value = '0';
+        document.getElementById('cpCorte').value = '0';
+        renderOrdersGrid();
+        recalcCpTotals();
+        toggleCpHeaderEdit(false);
+        await loadRecentCps();
+      } catch (err) {
+        showToast('Error al guardar CP: ' + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Guardar CP y Siguiente';
+      }
+    }
+
+    async function loadRecentCps() {
+      const box = document.getElementById('recentCpsList');
+      try {
+        const rows = await sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.01&order=created_at.desc&limit=15');
+        STATE.recentCps = rows || [];
+        if (!STATE.recentCps.length) {
+          box.innerHTML = 'Aún no hay CPs guardados en Supabase.';
+          return;
+        }
+        box.innerHTML = STATE.recentCps.map((r, idx) => {
+          const dp = r.datos_payload || {};
+          const cpNum = dp.cp_numero || r.planilla || 'S/N';
+          const lp = dp.lote_proveedor || '—';
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+              <div>
+                <strong style="font-family:'JetBrains Mono',monospace; color:var(--primary);">CP ${cpNum}</strong>
+                · ${r.fecha_registro} · <b>${lp}</b>
+                <div style="font-size:11.5px; color:var(--ink-muted);">Neto: ${fmtNum(r.kilos_salida, 1)} kg · Cajas: ${r.total_cajas ?? 0}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-outline" onclick="openSavedCp(${idx})">📊 Ver Excel</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        box.innerHTML = `<span style="color:var(--danger);">Error: ${err.message}</span>`;
+      }
+    }
+
+    function buildCpExcelHtml(cp) {
+      const m = cp.resumen || {};
+      const pesadas = cp.pesadas || [];
+      let rowsHtml = '';
+      for (let i = 0; i < 10; i++) {
+        const p1 = pesadas[i] || {};
+        const p2 = pesadas[10 + i] || {};
+        const p3 = pesadas[20 + i] || {};
+        const p4 = pesadas[30 + i] || {};
+        rowsHtml += `
+          <tr>
+            <td class="num">${p1.sacos ?? ''}</td><td class="num">${p1.kg ?? ''}</td>
+            <td class="num">${p2.sacos ?? ''}</td><td class="num">${p2.kg ?? ''}</td>
+            <td class="num">${p3.sacos ?? ''}</td><td class="num">${p3.kg ?? ''}</td>
+            <td class="num">${p4.sacos ?? ''}</td><td class="num">${p4.kg ?? ''}</td>
+          </tr>
+        `;
+      }
+      const oSum = [0,1,2,3].map(o => {
+        const sl = pesadas.slice(o*10, (o+1)*10);
+        return { s: sl.reduce((a,b)=>a+b.sacos,0), k: sl.reduce((a,b)=>a+b.kg,0) };
+      });
+      const chk = cp.condiciones_transporte || {};
+      return `
+        <table class="cp-sheet">
+          <tr><th colspan="3">BENEFICIADORA INGAMA</th><th colspan="3">REGISTRO: RECEPCIÓN DE MATERIA PRIMA</th><th colspan="2">RC.PD.01 · No. ${cp.cp_numero}</th></tr>
+          <tr><td colspan="4"><strong>Resp. Control:</strong> ${cp.responsable_control || '—'}</td><td colspan="4"><strong>Resp. Seguimiento:</strong> ${cp.responsable_seguimiento || '—'}</td></tr>
+          <tr><td colspan="2"><strong>Tipo:</strong> ${cp.tipo_mp || '—'}</td><td colspan="2"><strong>Lugar:</strong> ${cp.lugar_recepcion || '—'}</td><td colspan="2"><strong>Fecha:</strong> ${cp.fecha_recepcion || '—'}</td><td colspan="2"><strong>Depósito:</strong> ${cp.no_deposito || '—'}</td></tr>
+          <tr><td colspan="3"><strong>Proveedor:</strong> ${cp.proveedor || '—'}</td><td colspan="3"><strong>Lote Proveedor:</strong> ${cp.lote_proveedor || '—'}</td><td colspan="2"><strong>Lote Traz.:</strong> ${cp.lote_trazabilidad || '—'}</td></tr>
+          <tr><td colspan="3"><strong>Depto:</strong> ${cp.departamento || '—'}</td><td colspan="3"><strong>Provincia:</strong> ${cp.provincia || '—'}</td><td colspan="2"><strong>Municipio:</strong> ${cp.municipio || '—'}</td></tr>
+          <tr><td colspan="2"><strong>Guía:</strong> ${cp.guia_transporte || '—'}</td><td colspan="2"><strong>Nota Venta:</strong> ${cp.nota_venta || '—'}</td><td colspan="2"><strong>CFO:</strong> ${cp.cfo || '—'}</td><td colspan="2"><strong>Cert.:</strong> ${cp.codigo_certificadora || '—'}</td></tr>
+          <tr><td colspan="3"><strong>Conductor:</strong> ${cp.conductor || '—'}</td><td colspan="2"><strong>C.I.:</strong> ${cp.ci_conductor || '—'}</td><td colspan="3"><strong>Placa/Vehículo:</strong> ${cp.placa || '—'} ${cp.marca || ''} ${cp.color || ''}</td></tr>
+          <tr><th colspan="8">CONDICIONES DE TRANSPORTE</th></tr>
+          <tr><td colspan="2">Físicos: <b>${chk.fisicos ? 'SÍ' : 'NO'}</b></td><td colspan="2">Químicos: <b>${chk.quimicos ? 'SÍ' : 'NO'}</b></td><td colspan="2">Biológicos: <b>${chk.biologicos ? 'SÍ' : 'NO'}</b></td><td colspan="2">Estado Transp.: <b>${chk.estado_transporte ? 'SÍ' : 'NO'}</b></td></tr>
+          <tr><th colspan="8">CONTROL DE PESO</th></tr>
+          <tr><th colspan="2">Orden 1</th><th colspan="2">Orden 2</th><th colspan="2">Orden 3</th><th colspan="2">Orden 4</th></tr>
+          <tr><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th></tr>
+          ${rowsHtml}
+          <tr class="tot">
+            <td class="num">${oSum[0].s}</td><td class="num">${fmtNum(oSum[0].k,1)}</td>
+            <td class="num">${oSum[1].s}</td><td class="num">${fmtNum(oSum[1].k,1)}</td>
+            <td class="num">${oSum[2].s}</td><td class="num">${fmtNum(oSum[2].k,1)}</td>
+            <td class="num">${oSum[3].s}</td><td class="num">${fmtNum(oSum[3].k,1)}</td>
+          </tr>
+          <tr><th colspan="8">RESUMEN Y DESCUENTOS</th></tr>
+          <tr><td colspan="2"><strong>Total Sacos:</strong> ${m.totalSacos ?? 0}</td><td colspan="2"><strong>Peso Bruto:</strong> ${fmtNum(m.pesoBruto,2)} kg</td><td colspan="2"><strong>Desc. Sacos (×0.3):</strong> ${fmtNum(m.descSacos,2)} kg</td><td colspan="2"><strong>Impurezas/Corte:</strong> ${fmtNum((m.impurezas||0)+(m.corte||0),2)} kg</td></tr>
+          <tr class="tot"><td colspan="3">TOTAL DESCUENTOS: ${fmtNum(m.totalDesc,2)} kg</td><td colspan="3">PESO NETO: ${fmtNum(m.pesoNeto,2)} kg</td><td colspan="2">CAJAS (${m.pesoCaja ?? 22.6} kg): ${fmtNum(m.totalCajas,2)}</td></tr>
+          <tr><td colspan="8"><strong>¿LA MATERIA PRIMA CUMPLE CON LOS REQUISITOS ESTABLECIDOS?</strong> ${chk.cumple_mp ? 'SÍ' : 'NO'}</td></tr>
+        </table>
       `;
     }
 
-    async function eliminarFila(id) {
-      if (!confirm('¿Eliminar esta fila en Supabase?')) return;
+    function openCpExcelModal() {
+      const cp = buildCurrentCpObject();
+      STATE.previewCpData = cp;
+      document.getElementById('modalCpTitle').textContent = `RC.PD.01 — Hoja CP ${cp.cp_numero}`;
+      document.getElementById('modalCpBody').innerHTML = buildCpExcelHtml(cp);
+      document.getElementById('cpExcelModal').classList.add('open');
+    }
+
+    function openSavedCp(idx) {
+      const row = STATE.recentCps[idx];
+      if (!row || !row.datos_payload) return;
+      const cp = row.datos_payload;
+      STATE.previewCpData = cp;
+      document.getElementById('modalCpTitle').textContent = `RC.PD.01 — Hoja CP ${cp.cp_numero || row.planilla}`;
+      document.getElementById('modalCpBody').innerHTML = buildCpExcelHtml(cp);
+      document.getElementById('cpExcelModal').classList.add('open');
+    }
+
+    function closeCpExcelModal() {
+      document.getElementById('cpExcelModal').classList.remove('open');
+    }
+
+    function downloadCpExcel() {
+      const cp = STATE.previewCpData || buildCurrentCpObject();
+      const sheetName = cp.cp_numero || '000001';
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>${sheetName}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>
+        <body>${buildCpExcelHtml(cp)}</body></html>
+      `;
+      const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `RC.PD.01_CP_${sheetName}.xls`;
+      a.click();
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // OTROS REGISTROS ASIGNADOS (RC.PD.03, 05, 07...)
+    // ═══════════════════════════════════════════════════════════
+    const OTHER_SPECS = {
+      'RC.PD.03': [
+        { key: 'lote_proveedor', label: 'Lote Proveedor', type: 'text', required: true, placeholder: 'ej. RG 01-CV' },
+        { key: 'fecha', label: 'Fecha', type: 'date', required: true },
+        { key: 'large_kg', label: 'Large (kg)', type: 'number', step: '0.1' },
+        { key: 'medium_kg', label: 'Medium (kg)', type: 'number', step: '0.1' },
+        { key: 'mezclada_kg', label: 'Mezclada (kg)', type: 'number', step: '0.1' },
+        { key: 'midget_kg', label: 'Midget (kg)', type: 'number', step: '0.1' },
+        { key: 'tiny_kg', label: 'Tiny (kg)', type: 'number', step: '0.1' },
+        { key: 'impurezas_kg', label: 'Impurezas (kg)', type: 'number', step: '0.1' },
+      ],
+      'RC.PD.05': [
+        { key: 'lote_proveedor', label: 'Lote Proveedor', type: 'text', required: true, placeholder: 'ej. RG 01-CV' },
+        { key: 'fecha', label: 'Fecha', type: 'date', required: true },
+        { key: 'cilindro', label: 'Cilindro Nº', type: 'text', placeholder: 'Cilindro 1' },
+        { key: 'calibre', label: 'Calibre', type: 'text', placeholder: 'Midget / Medium' },
+        { key: 'kilos_secado', label: 'Kilos Secado (kg)', type: 'number', step: '0.1', required: true },
+        { key: 'humedad_entrada', label: '%H Entrada', type: 'number', step: '0.1' },
+        { key: 'humedad_salida', label: '%H Salida (12-18%)', type: 'number', step: '0.1', required: true },
+        { key: 'temperatura_c', label: 'Temp. (°C)', type: 'number', step: '0.5' },
+      ],
+      'RC.PD.07': [
+        { key: 'lote_proveedor', label: 'Lote Proveedor', type: 'text', required: true, placeholder: 'ej. RG 01-CV' },
+        { key: 'fecha', label: 'Fecha', type: 'date', required: true },
+        { key: 'planilla', label: 'Nº Planilla', type: 'text', placeholder: 'PLLA 1' },
+        { key: 'medium_kg', label: 'Medium (kg)', type: 'number', step: '0.1' },
+        { key: 'midget_kg', label: 'Midget (kg)', type: 'number', step: '0.1' },
+        { key: 'kilos_ingreso', label: 'Kg Ingreso', type: 'number', step: '0.1' },
+        { key: 'kilos_salida', label: 'Kg Salida', type: 'number', step: '0.1' },
+      ],
+    };
+
+    function renderOtherForm(code) {
+      document.getElementById('otherFormTitle').textContent = `📝 ${code} — Nuevo Día`;
+      document.getElementById('otherCodeChip').textContent = code;
+      const fields = OTHER_SPECS[code] || [
+        { key: 'lote_proveedor', label: 'Lote Proveedor', type: 'text', required: true },
+        { key: 'fecha', label: 'Fecha', type: 'date', required: true },
+        { key: 'kilos_entrada', label: 'Kilos Entrada', type: 'number', step: '0.1' },
+        { key: 'kilos_salida', label: 'Kilos Salida', type: 'number', step: '0.1' },
+      ];
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('otherFormFields').innerHTML = fields.map(f => `
+        <div class="field">
+          <label>${f.label}</label>
+          <input type="${f.type}" id="of_${f.key}" data-okey="${f.key}" data-otype="${f.type}"
+                 ${f.step ? `step="${f.step}"` : ''} ${f.required ? 'required' : ''}
+                 value="${f.type === 'date' ? today : ''}" placeholder="${f.placeholder || ''}">
+        </div>
+      `).join('');
+    }
+
+    async function guardarOtherRegistro(e) {
+      e.preventDefault();
+      const code = STATE.selectedReg.codigo_registro;
+      const dp = {};
+      document.querySelectorAll('#otherFormFields input').forEach(inp => {
+        const v = inp.value.trim();
+        if (v !== '') dp[inp.dataset.okey] = inp.dataset.otype === 'number' ? Number(v) : v;
+      });
+      const loteProv = dp.lote_proveedor || 'SIN-LOTE';
       try {
-        await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
-        showToast('Fila eliminada');
-        await loadRegistros();
+        const loteId = await ensureLoteId(loteProv, '', 'CONVENCIONAL', null);
+        const kOut = dp.kilos_salida ?? dp.kilos_secado ?? ((dp.large_kg||0)+(dp.medium_kg||0)+(dp.mezclada_kg||0)+(dp.midget_kg||0)+(dp.tiny_kg||0) || null);
+        await sbFetch('registros_produccion', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify({
+            lote_id: loteId,
+            codigo_registro: code,
+            fecha_registro: dp.fecha || new Date().toISOString().slice(0, 10),
+            planilla: dp.planilla || null,
+            responsable_control: STATE.user.nombre,
+            kilos_entrada: dp.kilos_ingreso ?? dp.kilos_entrada ?? kOut,
+            kilos_salida: kOut,
+            datos_payload: dp,
+            estado_drive: 'PENDIENTE',
+            origen: 'APP_WEB',
+          }),
+        });
+        showToast(`✅ Guardado en ${code}`);
+        renderOtherForm(code);
+        loadOtherRegistros();
       } catch (err) {
         showToast('Error: ' + err.message, true);
       }
     }
 
-    function setMobileView(mode) {
-      const f = document.getElementById('panelForm');
-      const x = document.getElementById('panelExcel');
-      const bf = document.getElementById('tabBtnForm');
-      const bx = document.getElementById('tabBtnExcel');
-      if (mode === 'excel') {
-        f.classList.add('hidden-mobile'); x.classList.remove('hidden-mobile');
-        bx.classList.add('active'); bf.classList.remove('active');
-      } else {
-        x.classList.add('hidden-mobile'); f.classList.remove('hidden-mobile');
-        bf.classList.add('active'); bx.classList.remove('active');
-      }
-    }
-
-    function toggleExcelFull() {
-      const ws = document.getElementById('workspace');
-      const btn = document.getElementById('btnExpandExcel');
-      ws.classList.toggle('excel-full');
-      btn.textContent = ws.classList.contains('excel-full') ? '◧ Mostrar Formulario' : '⛶ Ampliar Excel';
-    }
-
-    function openNuevoLote() { document.getElementById('modalLote').classList.add('open'); }
-    function closeNuevoLote() { document.getElementById('modalLote').classList.remove('open'); }
-
-    async function crearLote(e) {
-      e.preventDefault();
+    async function loadOtherRegistros() {
+      const code = STATE.selectedReg.codigo_registro;
+      const tbody = document.getElementById('otherTbody');
       try {
-        const body = {
-          lote_proveedor: document.getElementById('newLoteProv').value.trim(),
-          lote_trazabilidad: document.getElementById('newLoteTraz').value.trim() || null,
-          tipo_producto: document.getElementById('newLoteTipo').value,
-          recepcion_mp_kg: document.getElementById('newLoteKg').value ? Number(document.getElementById('newLoteKg').value) : null,
-        };
-        const created = await sbFetch('lotes_produccion', {
-          method: 'POST',
-          headers: { 'Prefer': 'return=representation' },
-          body: JSON.stringify(body),
-        });
-        closeNuevoLote();
-        showToast('✅ Lote creado');
-        await enterApp();
-        if (created && created[0]) {
-          document.getElementById('selectLote').value = created[0].id;
-          onLoteChange();
+        const rows = await sbFetch(`registros_produccion?select=*&codigo_registro=eq.${encodeURIComponent(code)}&order=fecha_registro.desc,created_at.desc&limit=30`);
+        document.getElementById('otherThead').innerHTML = '<tr><th>Fecha</th><th>Lote</th><th class="num">Kg Entrada</th><th class="num">Kg Salida</th><th>Responsable</th></tr>';
+        if (!rows || !rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--ink-muted);">Sin registros aún.</td></tr>';
+          document.getElementById('otherTfoot').innerHTML = '';
+          return;
         }
+        let sIn = 0, sOut = 0;
+        tbody.innerHTML = rows.map(r => {
+          sIn += Number(r.kilos_entrada || 0);
+          sOut += Number(r.kilos_salida || 0);
+          return `<tr><td>${r.fecha_registro}</td><td>${(r.datos_payload||{}).lote_proveedor || r.drive_tab_name || '—'}</td><td class="num">${fmtNum(r.kilos_entrada,1)}</td><td class="num">${fmtNum(r.kilos_salida,1)}</td><td>${r.responsable_control || '—'}</td></tr>`;
+        }).join('');
+        document.getElementById('otherTfoot').innerHTML = `<tr><td colspan="2">TOTAL (${rows.length})</td><td class="num">${fmtNum(sIn,1)}</td><td class="num">${fmtNum(sOut,1)}</td><td></td></tr>`;
       } catch (err) {
-        showToast('Error creando lote: ' + err.message, true);
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--danger);">${err.message}</td></tr>`;
       }
     }
 
-    function exportarCSV() {
-      if (!STATE.registros.length) { showToast('No hay filas para exportar', true); return; }
-      const lines = [];
-      document.getElementById('excelTable').querySelectorAll('tr').forEach(tr => {
-        const cells = Array.from(tr.querySelectorAll('th, td')).slice(0, -1).map(td =>
-          `"${td.innerText.replace(/\r?\n/g, ' ').replace(/"/g, '""')}"`
-        );
-        lines.push(cells.join(','));
-      });
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${STATE.selectedReg.codigo_registro}_${STATE.selectedLote.lote_proveedor}.csv`;
-      a.click();
-    }
-
-    // Restaurar sesión si ya inició sesión en este dispositivo
+    // Restaurar sesión si existe
     const saved = localStorage.getItem(SESSION_KEY);
     if (saved) {
       try {
