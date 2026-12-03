@@ -20,6 +20,8 @@
       --primary: #065F46;
       --primary-hover: #047857;
       --primary-soft: #ECFDF5;
+      --accent: #0284C7;
+      --accent-soft: #E0F2FE;
       --warn: #D97706;
       --warn-soft: #FEF3C7;
       --danger: #DC2626;
@@ -74,9 +76,9 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.16);
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.18);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 14px; flex-shrink: 0;
+      font-weight: 800; font-size: 13.5px; flex-shrink: 0; font-family: 'JetBrains Mono', monospace;
     }
     .brand-title { font-size: 14.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -93,14 +95,14 @@
     .menu-btn:hover { background: rgba(255,255,255,0.28); }
     .menu-btn span { display: block; width: 20px; height: 2.2px; background: #fff; border-radius: 2px; }
 
-    /* ── Drawer Lateral Derecho (Solo RC del responsable) ── */
+    /* ── Drawer Lateral Derecho ── */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
       z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: 290px; max-width: 85vw;
+      position: fixed; top: 0; right: 0; bottom: 0; width: 300px; max-width: 86vw;
       background: #fff; z-index: 210; box-shadow: -8px 0 30px rgba(0,0,0,0.2);
       transform: translateX(100%); transition: transform 0.22s ease;
       display: flex; flex-direction: column;
@@ -122,17 +124,15 @@
       display: flex; flex-direction: column; gap: 3px;
     }
     .drawer-item:hover { border-color: #6EE7B7; }
-    .drawer-item.active {
-      background: var(--primary-soft); border-color: var(--primary);
-    }
+    .drawer-item.active { background: var(--primary-soft); border-color: var(--primary); }
     .drawer-item-top { display: flex; justify-content: space-between; align-items: center; }
     .drawer-code { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: var(--primary); }
     .drawer-name { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
     .drawer-foot { padding: 14px; border-top: 1px solid var(--border); }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 14px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 14px; }
 
-    /* ── Common UI ── */
+    /* ── Common Cards & Inputs ── */
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
@@ -157,7 +157,10 @@
       box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.12);
     }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (min-width: 720px) { .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 720px) {
+      .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .form-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    }
     .full { grid-column: 1 / -1; }
 
     .btn {
@@ -181,8 +184,9 @@
     }
     .chip.green { background: var(--primary-soft); color: var(--primary); border-color: #A7F3D0; }
     .chip.warn { background: var(--warn-soft); color: var(--warn); border-color: #FDE68A; }
+    .chip.danger { background: var(--danger-soft); color: var(--danger); border-color: #FCA5A5; }
 
-    /* ── RC.PD.01: Encabezado Inteligente Plegable ── */
+    /* ── Encabezado Inteligente Plegable ── */
     .header-summary {
       background: var(--primary-soft); border: 1.5px solid #A7F3D0;
       border-radius: 10px; padding: 12px;
@@ -190,9 +194,6 @@
     }
     .header-summary-info { font-size: 12.5px; line-height: 1.45; color: #064E3B; }
     .header-summary-info strong { font-size: 14px; font-family: 'JetBrains Mono', monospace; }
-    .cp-quick-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
-    }
     .tipo-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .tipo-pill {
       padding: 9px 6px; border: 1.5px solid var(--border-strong); border-radius: 9px;
@@ -201,7 +202,7 @@
     }
     .tipo-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* ── Checklist Transporte (4 checks Sí/No) ── */
+    /* ── Checklist Sí / No ── */
     .check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     @media (min-width: 640px) { .check-grid { grid-template-columns: 1fr 1fr; } }
     .check-row {
@@ -219,92 +220,108 @@
     .yn-btn.yes.active { background: #059669; color: #fff; border-color: #059669; }
     .yn-btn.no.active { background: var(--danger); color: #fff; border-color: var(--danger); }
 
-    /* ── Punto 3: Pesador Ágil (Orden 1..4) ── */
+    /* ── RC.PD.01 Pesador ── */
     .weigh-input-bar {
       display: grid; grid-template-columns: 88px 1fr auto; gap: 8px; align-items: end;
       background: var(--primary-soft); border: 1.5px solid #A7F3D0;
       padding: 12px; border-radius: 12px; margin-bottom: 12px;
     }
-    .orders-grid {
-      display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px;
-    }
+    .orders-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
     @media (min-width: 640px) { .orders-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1000px) { .orders-grid { grid-template-columns: repeat(4, 1fr); } }
-    .order-box {
-      border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: #fff;
-    }
-    .order-head {
-      background: #E8F0EC; color: #0F291E; padding: 7px 10px;
-      font-size: 11.5px; font-weight: 800; display: flex; justify-content: space-between;
-    }
+    .order-box { border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: #fff; }
+    .order-head { background: #E8F0EC; color: #0F291E; padding: 7px 10px; font-size: 11.5px; font-weight: 800; display: flex; justify-content: space-between; }
     .order-list { padding: 6px 8px; min-height: 44px; max-height: 220px; overflow-y: auto; }
-    .weigh-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 4px 6px; border-bottom: 1px dashed var(--border);
-      font-family: 'JetBrains Mono', monospace; font-size: 12px;
-    }
+    .weigh-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border-bottom: 1px dashed var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
     .weigh-row:last-child { border-bottom: none; }
-    .weigh-del {
-      background: none; border: none; color: var(--danger); font-weight: 800;
-      cursor: pointer; padding: 2px 6px; border-radius: 4px; font-size: 13px;
-    }
-    .weigh-del:hover { background: var(--danger-soft); }
-    .order-foot {
-      background: #F1F5F9; padding: 6px 10px; border-top: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 800;
-      display: flex; justify-content: space-between; color: var(--primary);
-    }
+    .weigh-del { background: none; border: none; color: var(--danger); font-weight: 800; cursor: pointer; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .order-foot { background: #F1F5F9; padding: 6px 10px; border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 800; display: flex; justify-content: space-between; color: var(--primary); }
 
-    /* ── Resumen & Descuentos (Fórmulas Exactas RC.PD.01) ── */
-    .resumen-box {
-      background: var(--surface-alt); border: 1.5px solid var(--border-strong);
-      border-radius: 12px; padding: 14px;
-    }
-    .res-line {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 0; border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
+    /* ── Resumen / Totales Box ── */
+    .resumen-box { background: var(--surface-alt); border: 1.5px solid var(--border-strong); border-radius: 12px; padding: 14px; }
+    .res-line { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .res-line:last-child { border-bottom: none; }
     .res-line .val { font-family: 'JetBrains Mono', monospace; font-weight: 800; }
     .res-line.highlight {
       background: var(--excel-total); margin: 6px -14px; padding: 10px 14px;
-      color: #064E3B; font-weight: 800; font-size: 15px; border-top: 2px solid #059669; border-bottom: 2px solid #059669;
+      color: #064E3B; font-weight: 800; font-size: 14.5px; border-top: 2px solid #059669; border-bottom: 2px solid #059669;
     }
 
-    /* ── Modal Hoja Excel Oficial CP ── */
+    /* ── Calibre Cards (RC.PD.03, 05, 07) ── */
+    .calibre-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .calibre-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .calibre-grid.cols-5 { grid-template-columns: repeat(5, 1fr); } .calibre-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+    .cal-box {
+      background: var(--surface-alt); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 10px;
+    }
+    .cal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 12px; font-weight: 800; color: var(--primary);
+    }
+    .cal-calc { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ink-soft); font-weight: 700; }
+
+    /* Cilindros Tabs (RC.PD.05) */
+    .cil-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .cil-tab {
+      padding: 10px 8px; border-radius: 9px; border: 1.5px solid var(--border-strong);
+      background: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; color: var(--ink-soft);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .cil-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cil-tab small { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; opacity: 0.9; }
+
+    /* Mode Toggle (RC.PD.07 Ingreso vs Salida) */
+    .mov-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .mov-btn {
+      padding: 12px 10px; border-radius: 10px; border: 2px solid var(--border-strong);
+      background: #fff; font-size: 13px; font-weight: 800; cursor: pointer; color: var(--ink-soft);
+    }
+    .mov-btn.in.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .mov-btn.out.active { background: var(--accent-soft); border-color: var(--accent); color: #0369A1; }
+
+    .saldos-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      background: #0F291E; color: #fff; padding: 10px; border-radius: 10px; margin-bottom: 12px;
+    }
+    .saldo-cell { text-align: center; }
+    .saldo-cell .lbl { font-size: 9.5px; opacity: 0.78; font-weight: 700; }
+    .saldo-cell .num { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 800; color: #6EE7B7; margin-top: 2px; }
+
+    .ppro-alert {
+      background: var(--danger-soft); border: 1.5px solid #F87171; color: #991B1B;
+      border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 12px; font-weight: 700; display: none;
+    }
+    .ppro-alert.show { display: block; }
+
+    /* ── Modal Hoja Excel Oficial ── */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
-      display: none; align-items: center; justify-content: center; padding: 12px; z-index: 300;
+      position: fixed; inset: 0; background: rgba(15,23,42,0.62);
+      display: none; align-items: center; justify-content: center; padding: 10px; z-index: 300;
     }
     .modal-bg.open { display: flex; }
     .modal-excel {
-      background: #fff; border-radius: 14px; width: 100%; max-width: 980px;
-      max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: 0 24px 50px rgba(0,0,0,0.3);
+      background: #fff; border-radius: 14px; width: 100%; max-width: 1180px;
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.35);
     }
     .modal-excel-head {
       background: var(--excel-head); color: #fff; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .modal-excel-body { padding: 14px; overflow: auto; }
-    table.cp-sheet {
-      width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 720px;
-    }
-    table.cp-sheet th, table.cp-sheet td {
-      border: 1px solid #94A3B8; padding: 5px 7px; text-align: left;
-    }
-    table.cp-sheet th { background: #E2E8F0; font-weight: 800; }
+    .modal-excel-body { padding: 12px; overflow: auto; }
+    table.cp-sheet { width: 100%; border-collapse: collapse; font-size: 11px; min-width: 780px; }
+    table.cp-sheet th, table.cp-sheet td { border: 1px solid #94A3B8; padding: 5px 6px; text-align: left; white-space: nowrap; }
+    table.cp-sheet th { background: #E2E8F0; font-weight: 800; color: #0F172A; text-align: center; }
     table.cp-sheet td.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
-    table.cp-sheet tr.tot td { background: var(--excel-total); font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+    table.cp-sheet tr.tot td { background: var(--excel-total); font-weight: 800; font-family: 'JetBrains Mono', monospace; border-top: 2px solid #059669; }
+    table.cp-sheet tr.subhead th { background: #F1F5F9; font-size: 10px; }
 
-    /* ── Otros RC (03, 05, 07...) ── */
-    .simple-table-wrap { overflow-x: auto; border: 1px solid var(--excel-grid); border-radius: 8px; }
-    table.excel-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 600px; }
-    table.excel-table th, table.excel-table td { border: 1px solid var(--excel-grid); padding: 8px 10px; white-space: nowrap; }
-    table.excel-table thead th { background: #E8F0EC; color: #0F291E; font-size: 11px; text-transform: uppercase; }
-    table.excel-table td.num, table.excel-table th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
-    table.excel-table tfoot td { background: var(--excel-total); font-weight: 800; font-family: 'JetBrains Mono', monospace; border-top: 2px solid #059669; }
+    .btn-del-inline {
+      background: none; border: none; color: var(--danger); cursor: pointer;
+      font-size: 13px; padding: 2px 5px; border-radius: 4px;
+    }
+    .btn-del-inline:hover { background: var(--danger-soft); }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -317,7 +334,7 @@
 </head>
 <body>
 
-  <!-- ══ LOGIN EXCLUSIVO CON CORREO + CÓDIGO ══ -->
+  <!-- ══ LOGIN EXCLUSIVO ══ -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-logo">IN</div>
@@ -339,23 +356,23 @@
     </div>
   </div>
 
-  <!-- ══ APP PRINCIPAL ══ -->
+  <!-- ══ APP SHELL ══ -->
   <div class="app-shell" id="appShell">
     <header>
       <div class="brand">
         <div class="brand-logo" id="hdrCodeBadge">01</div>
         <div style="min-width:0;">
-          <div class="brand-title" id="hdrRegTitle">RC.PD.01 — Recepción MP</div>
-          <div class="brand-sub" id="hdrUserSub">Elmo F. Espinoza Trujillo</div>
+          <div class="brand-title" id="hdrRegTitle">RC.PD.01 — Recepción de Materia Prima</div>
+          <div class="brand-sub" id="hdrUserSub">Encargado</div>
         </div>
       </div>
-      <!-- Botón de 3 líneas horizontales a la derecha -->
-      <button type="button" class="menu-btn" onclick="openDrawer()" aria-label="Mis Registros">
+      <!-- Botón 3 líneas horizontales al lado derecho -->
+      <button type="button" class="menu-btn" onclick="openDrawer()" aria-label="Mis Registros RC">
         <span></span><span></span><span></span>
       </button>
     </header>
 
-    <!-- Drawer Lateral Derecho (Solo RC del encargado) -->
+    <!-- Drawer Derecho: solo los RC del encargado -->
     <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
     <aside class="drawer" id="drawer">
       <div class="drawer-head">
@@ -377,13 +394,11 @@
     <div class="container">
 
       <!-- ═══════════════════════════════════════════════════════════
-           VISTA ESPECIALIZADA: RC.PD.01 (RECEPCIÓN DE MATERIA PRIMA / CP)
+           1) RC.PD.01 — RECEPCIÓN DE MATERIA PRIMA (POR CP)
            ═══════════════════════════════════════════════════════════ -->
       <div id="viewRcPd01" style="display:none;">
-
-        <!-- Barra rápida siempre visible: Nº CP + Fecha -->
         <div class="card">
-          <div class="cp-quick-bar">
+          <div class="form-grid" style="margin-bottom:12px;">
             <div class="field">
               <label>Nº CP (Correlativo)</label>
               <input type="text" id="cpNumero" value="000001" style="font-family:'JetBrains Mono',monospace; font-weight:800; font-size:16px; color:var(--primary);">
@@ -394,13 +409,11 @@
             </div>
           </div>
 
-          <!-- Resumen compacto cuando el encabezado ya fue llenado (para CP 2, 3, 4...) -->
           <div class="header-summary" id="cpHeaderSummary" style="display:none;">
             <div class="header-summary-info" id="cpHeaderSummaryText"></div>
             <button type="button" class="btn btn-sm btn-outline" onclick="toggleCpHeaderEdit(true)">✏️ Editar Encabezado</button>
           </div>
 
-          <!-- Punto 1 + Punto 2 (Encabezado completo + Condiciones de Transporte) -->
           <div id="cpHeaderFull">
             <div class="card-header" style="margin-top:4px;">
               <div class="card-title">1. Encabezado del CP y Transporte</div>
@@ -409,7 +422,7 @@
 
             <div class="field" style="margin-bottom:10px;">
               <label>Tipo de Materia Prima</label>
-              <div class="tipo-pills">
+              <div class="tipo-pills" id="cpTipoPills">
                 <button type="button" class="tipo-pill active" data-tipo="CONVENCIONAL" onclick="setTipoMp('CONVENCIONAL')">CONVENCIONAL</button>
                 <button type="button" class="tipo-pill" data-tipo="ORGANICO" onclick="setTipoMp('ORGANICO')">ORGÁNICO</button>
                 <button type="button" class="tipo-pill" data-tipo="FAIR TRADE" onclick="setTipoMp('FAIR TRADE')">FAIR TRADE</button>
@@ -447,159 +460,360 @@
               <div class="check-grid">
                 <div class="check-row">
                   <div class="check-text">Libre de Peligros Físicos<span class="check-sub">Astillas, piedras, clavos, alambres</span></div>
-                  <div class="yn-group" data-chk="fisicos">
-                    <button type="button" class="yn-btn yes active" onclick="setChk('fisicos', true)">Sí</button>
-                    <button type="button" class="yn-btn no" onclick="setChk('fisicos', false)">No</button>
-                  </div>
+                  <div class="yn-group" data-chk="fisicos"><button type="button" class="yn-btn yes active" onclick="setChk('fisicos', true)">Sí</button><button type="button" class="yn-btn no" onclick="setChk('fisicos', false)">No</button></div>
                 </div>
                 <div class="check-row">
                   <div class="check-text">Libre de Peligros Químicos<span class="check-sub">Combustible, lubricantes, pesticidas</span></div>
-                  <div class="yn-group" data-chk="quimicos">
-                    <button type="button" class="yn-btn yes active" onclick="setChk('quimicos', true)">Sí</button>
-                    <button type="button" class="yn-btn no" onclick="setChk('quimicos', false)">No</button>
-                  </div>
+                  <div class="yn-group" data-chk="quimicos"><button type="button" class="yn-btn yes active" onclick="setChk('quimicos', true)">Sí</button><button type="button" class="yn-btn no" onclick="setChk('quimicos', false)">No</button></div>
                 </div>
                 <div class="check-row">
                   <div class="check-text">Libre de Peligros Biológicos<span class="check-sub">Mohos, heces de roedores</span></div>
-                  <div class="yn-group" data-chk="biologicos">
-                    <button type="button" class="yn-btn yes active" onclick="setChk('biologicos', true)">Sí</button>
-                    <button type="button" class="yn-btn no" onclick="setChk('biologicos', false)">No</button>
-                  </div>
+                  <div class="yn-group" data-chk="biologicos"><button type="button" class="yn-btn yes active" onclick="setChk('biologicos', true)">Sí</button><button type="button" class="yn-btn no" onclick="setChk('biologicos', false)">No</button></div>
                 </div>
                 <div class="check-row">
                   <div class="check-text">Estado de Transporte Conforme<span class="check-sub">Carpa, pisos, paredes, limpieza</span></div>
-                  <div class="yn-group" data-chk="estado_transporte">
-                    <button type="button" class="yn-btn yes active" onclick="setChk('estado_transporte', true)">Sí</button>
-                    <button type="button" class="yn-btn no" onclick="setChk('estado_transporte', false)">No</button>
-                  </div>
+                  <div class="yn-group" data-chk="estado_transporte"><button type="button" class="yn-btn yes active" onclick="setChk('estado_transporte', true)">Sí</button><button type="button" class="yn-btn no" onclick="setChk('estado_transporte', false)">No</button></div>
                 </div>
                 <div class="check-row">
                   <div class="check-text">Etiqueta en Bolsas / Documentos</div>
-                  <div class="yn-group" data-chk="etiqueta_docs">
-                    <button type="button" class="yn-btn yes active" onclick="setChk('etiqueta_docs', true)">Sí</button>
-                    <button type="button" class="yn-btn no" onclick="setChk('etiqueta_docs', false)">No</button>
-                  </div>
+                  <div class="yn-group" data-chk="etiqueta_docs"><button type="button" class="yn-btn yes active" onclick="setChk('etiqueta_docs', true)">Sí</button><button type="button" class="yn-btn no" onclick="setChk('etiqueta_docs', false)">No</button></div>
                 </div>
                 <div class="check-row">
                   <div class="check-text">¿MP Cumple Requisitos Empresa?</div>
-                  <div class="yn-group" data-chk="cumple_mp">
-                    <button type="button" class="yn-btn yes active" onclick="setChk('cumple_mp', true)">Sí</button>
-                    <button type="button" class="yn-btn no" onclick="setChk('cumple_mp', false)">No</button>
-                  </div>
+                  <div class="yn-group" data-chk="cumple_mp"><button type="button" class="yn-btn yes active" onclick="setChk('cumple_mp', true)">Sí</button><button type="button" class="yn-btn no" onclick="setChk('cumple_mp', false)">No</button></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Punto 3: Control de Peso (4 Órdenes × 10 pesadas) -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">3. Control de Peso (Orden 1 a 4)</div>
             <span class="chip green" id="pesadasCounter">0 / 40 pesadas</span>
           </div>
-
           <form class="weigh-input-bar" onsubmit="agregarPesada(event)">
-            <div class="field">
-              <label># Sacos</label>
-              <input type="number" id="inSacos" value="3" min="1" step="1" required>
-            </div>
-            <div class="field">
-              <label>Peso (Kg)</label>
-              <input type="number" id="inKg" step="0.1" placeholder="ej. 219" required inputmode="decimal">
-            </div>
+            <div class="field"><label># Sacos</label><input type="number" id="inSacos" value="3" min="1" step="1" required></div>
+            <div class="field"><label>Peso (Kg)</label><input type="number" id="inKg" step="0.1" placeholder="ej. 219" required inputmode="decimal"></div>
             <button type="submit" class="btn btn-primary" style="width:auto; padding:11px 16px;">+ Pesada</button>
           </form>
-
-          <!-- 4 Órdenes -->
           <div class="orders-grid" id="ordersGrid"></div>
-
-          <!-- Resumen y Descuentos (Fórmulas exactas RC.PD.01) -->
           <div class="resumen-box">
             <div class="res-line"><span>Total Sacos</span><span class="val" id="resTotalSacos">0</span></div>
             <div class="res-line"><span>Peso Bruto Total</span><span class="val" id="resBruto">0.00 kg</span></div>
             <div class="res-line"><span>Descuento Sacos (× 0.3 kg)</span><span class="val" id="resDescSacos">0.00 kg</span></div>
-
             <div class="form-grid cols-3" style="margin:10px 0;">
-              <div class="field">
-                <label>Impurezas (Kg)</label>
-                <input type="number" id="cpImpurezas" value="0" step="0.1" oninput="recalcCpTotals()">
-              </div>
-              <div class="field">
-                <label>Corte (Kg)</label>
-                <input type="number" id="cpCorte" value="0" step="0.1" oninput="recalcCpTotals()">
-              </div>
-              <div class="field">
-                <label>Peso Compra Caja (Kg)</label>
-                <input type="number" id="cpPesoCaja" value="22.6" step="0.1" oninput="recalcCpTotals()">
-              </div>
+              <div class="field"><label>Impurezas (Kg)</label><input type="number" id="cpImpurezas" value="0" step="0.1" oninput="recalcCpTotals()"></div>
+              <div class="field"><label>Corte (Kg)</label><input type="number" id="cpCorte" value="0" step="0.1" oninput="recalcCpTotals()"></div>
+              <div class="field"><label>Peso Compra Caja (Kg)</label><input type="number" id="cpPesoCaja" value="22.6" step="0.1" oninput="recalcCpTotals()"></div>
             </div>
-
             <div class="res-line"><span>Total Descuentos</span><span class="val" id="resTotalDesc">0.00 kg</span></div>
             <div class="res-line highlight"><span>PESO NETO (Kg)</span><span class="val" id="resPesoNeto">0.00 kg</span></div>
             <div class="res-line" style="padding-top:10px;"><span><strong>TOTAL CAJAS</strong> (Peso Neto ÷ Peso Caja)</span><span class="val" style="font-size:17px; color:var(--primary);" id="resTotalCajas">0.00</span></div>
           </div>
-
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
-            <button type="button" class="btn btn-outline" onclick="openCpExcelModal()">📊 Ver Hoja CP (Excel)</button>
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.01')">📊 Ver Hoja CP (Excel)</button>
             <button type="button" class="btn btn-primary" id="btnGuardarCp" onclick="guardarCpSupabase()">💾 Guardar CP y Siguiente</button>
           </div>
         </div>
 
-        <!-- CPs Guardados en esta sesión / Supabase (para consultar o bajar Excel) -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">📁 CPs Guardados Recientes</div>
             <button type="button" class="btn btn-sm btn-outline" onclick="loadRecentCps()">🔄 Actualizar</button>
           </div>
-          <div id="recentCpsList" style="font-size:13px; color:var(--ink-muted);">Sin CPs guardados aún.</div>
+          <div id="recentCpsList" style="font-size:13px; color:var(--ink-muted);">Sin CPs aún.</div>
         </div>
       </div>
 
       <!-- ═══════════════════════════════════════════════════════════
-           VISTA PARA OTROS REGISTROS ASIGNADOS (RC.PD.03, 05, 07...)
+           ENCABEZADO DE LOTE INTELIGENTE COMPARTIDO PARA RC.PD.03, 05, 07
            ═══════════════════════════════════════════════════════════ -->
-      <div id="viewOtherRc" style="display:none;">
+      <div id="sharedLoteHeaderCard" class="card" style="display:none;">
+        <div class="header-summary" id="shSummary" style="display:none;">
+          <div class="header-summary-info" id="shSummaryText"></div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview(STATE.selectedReg.codigo_registro)">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="toggleSharedHeader(true)">✏️ Editar Lote</button>
+          </div>
+        </div>
+
+        <div id="shFull">
+          <div class="card-header">
+            <div class="card-title">1. Encabezado del Lote (se mantiene al cargar varios días)</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="toggleSharedHeader(false)">Fijar Lote ✓</button>
+          </div>
+          <div class="form-grid cols-4">
+            <div class="field">
+              <label>Nº Lote Proveedor (Pestaña)</label>
+              <input type="text" id="shLoteProv" placeholder="ej. RG 01-CV" oninput="onSharedLoteInput()">
+            </div>
+            <div class="field">
+              <label>Nº Lote Trazabilidad / Ingama</label>
+              <input type="text" id="shLoteTraz" placeholder="ej. CONV. 01" oninput="saveSharedHeaderLocal()">
+            </div>
+            <div class="field">
+              <label>Característica</label>
+              <select id="shCaract" onchange="saveSharedHeaderLocal()">
+                <option value="CON">CONVENCIONAL (CON)</option>
+                <option value="ORG">ORGÁNICO (ORG)</option>
+                <option value="FT">FAIR TRADE (FT)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Resp. de Control</label>
+              <input type="text" id="shRespControl" placeholder="Nombre responsable" oninput="saveSharedHeaderLocal()">
+            </div>
+          </div>
+
+          <!-- Exclusivo RC.PD.03: Cantidad Kg del Lote + Transportista -->
+          <div id="shExtraPd03" class="form-grid cols-3" style="margin-top:10px; display:none;">
+            <div class="field">
+              <label>Cantidad Total Lote (Kg MP)</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" step="0.1" id="shCantKgLote" placeholder="ej. 56952.4" oninput="saveSharedHeaderLocal(); recalcPd03();">
+                <button type="button" class="btn btn-sm btn-outline" title="Traer suma de CPs en RC.PD.01" onclick="pullKgFromPd01()">⚡ CP</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Nombre Transportista</label>
+              <input type="text" id="shTransportista" placeholder="Opcional" oninput="saveSharedHeaderLocal()">
+            </div>
+            <div class="field">
+              <label>¿Camión Apto Alimentos?</label>
+              <select id="shCamionApto" onchange="saveSharedHeaderLocal()">
+                <option value="SI">SÍ — Apto</option>
+                <option value="NO">NO</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           2) RC.PD.03 — PRE-LIMPIEZA Y CLASIFICADO (Bolsas × 60 kg)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewRcPd03" style="display:none;">
         <div class="card">
           <div class="card-header">
-            <div class="card-title" id="otherFormTitle">📝 Registro</div>
-            <span class="chip green" id="otherCodeChip">RC.PD</span>
+            <div class="card-title">2. Carga Diaria de Pre-Limpieza y Clasificado</div>
+            <span class="chip green">1 Bolsa = 60 Kg</span>
           </div>
-          <form onsubmit="guardarOtherRegistro(event)">
-            <div class="form-grid" id="otherFormFields"></div>
-            <button type="submit" class="btn btn-primary" style="margin-top:14px;" id="btnSaveOther">💾 Guardar en Supabase</button>
-          </form>
+
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="field"><label>Fecha</label><input type="date" id="pd03Fecha"></div>
+            <div class="field"><label>Nº Zaranda</label><input type="number" id="pd03Zaranda" value="2" step="1"></div>
+          </div>
+
+          <div class="calibre-grid cols-5">
+            <div class="cal-box">
+              <div class="cal-head"><span>LARGE</span><span class="cal-calc" id="pd03KgLarge">0 kg</span></div>
+              <div class="field"><label># Bolsas</label><input type="number" id="pd03BolLarge" step="1" min="0" placeholder="0" oninput="recalcPd03()"></div>
+            </div>
+            <div class="cal-box">
+              <div class="cal-head"><span>MEDIUM</span><span class="cal-calc" id="pd03KgMedium">0 kg</span></div>
+              <div class="field"><label># Bolsas</label><input type="number" id="pd03BolMedium" step="1" min="0" placeholder="0" oninput="recalcPd03()"></div>
+            </div>
+            <div class="cal-box">
+              <div class="cal-head"><span>MEZCLADA</span><span class="cal-calc" id="pd03KgMezclada">0 kg</span></div>
+              <div class="field"><label># Bolsas</label><input type="number" id="pd03BolMezclada" step="1" min="0" placeholder="0" oninput="recalcPd03()"></div>
+            </div>
+            <div class="cal-box">
+              <div class="cal-head"><span>MIDGET</span><span class="cal-calc" id="pd03KgMidget">0 kg</span></div>
+              <div class="field"><label># Bolsas</label><input type="number" id="pd03BolMidget" step="1" min="0" placeholder="0" oninput="recalcPd03()"></div>
+            </div>
+            <div class="cal-box">
+              <div class="cal-head"><span>TINNY</span><span class="cal-calc" id="pd03KgTinny">0 kg</span></div>
+              <div class="field"><label># Bolsas</label><input type="number" id="pd03BolTinny" step="1" min="0" placeholder="0" oninput="recalcPd03()"></div>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="field">
+              <label>OTROS: Ombligos - Tierra - Cocos (Kg)</label>
+              <input type="number" id="pd03OtrosKg" step="0.1" value="0" oninput="recalcPd03()">
+            </div>
+            <div class="field">
+              <label>Pérdida por Humedad (Kg)</label>
+              <input type="number" id="pd03HumedadKg" step="0.1" value="0" oninput="recalcPd03()">
+            </div>
+          </div>
+
+          <div class="resumen-box">
+            <div class="res-line"><span>Total Bolsas del Día</span><span class="val" id="pd03TotBol">0 bolsas</span></div>
+            <div class="res-line highlight"><span>TOTAL KILOS CLASIFICADOS HOY</span><span class="val" id="pd03TotKg">0 kg</span></div>
+            <div class="res-line"><span>Producción Acumulada Lote (con hoy)</span><span class="val" id="pd03AcumKg">0 kg</span></div>
+            <div class="res-line"><span>Saldo MPH Sin Clasificar Restante</span><span class="val" id="pd03SaldoKg">—</span></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.03')">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-primary" id="btnSavePd03" onclick="guardarPd03()">💾 Guardar Día</button>
+          </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📊 Registros Guardados</div>
-            <button type="button" class="btn btn-sm btn-outline" onclick="loadOtherRegistros()">🔄 Actualizar</button>
+            <div class="card-title">📋 Días Cargados en este Lote (<span id="pd03Count">0</span>)</div>
+            <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.PD.03')">📊 Abrir Planilla Completa</button>
           </div>
-          <div class="simple-table-wrap">
-            <table class="excel-table" id="otherTable">
-              <thead id="otherThead"></thead>
-              <tbody id="otherTbody"></tbody>
-              <tfoot id="otherTfoot"></tfoot>
-            </table>
+          <div id="pd03RowsList" style="font-size:13px; color:var(--ink-muted);">Sin días cargados para este lote.</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           3) RC.PD.05 — CONTROL DE INGRESO A CILINDROS (PPRO-03)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewRcPd05" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. Corrida / Proceso de Cilindrada (Cil. 1, 2 y 3)</div>
+            <span class="chip warn">PPRO-03 · %H Salida: 12% – 18%</span>
           </div>
+
+          <div class="form-grid cols-4" style="margin-bottom:12px;">
+            <div class="field"><label>Nº Proceso Cilindrada</label><input type="number" id="pd05Proceso" value="1" step="1" style="font-weight:800; color:var(--primary);"></div>
+            <div class="field"><label>Fecha Ingreso</label><input type="date" id="pd05FechaIn"></div>
+            <div class="field"><label>Fecha Salida</label><input type="date" id="pd05FechaOut"></div>
+            <div class="field"><label>P° Caldero (BAR)</label><input type="text" id="pd05Caldero" value="8-9"></div>
+          </div>
+
+          <div class="field" style="margin-bottom:6px;"><label>Selecciona Cilindro para cargar su Ingreso (Kg, %H Ingreso, %H Salida)</label></div>
+          <div class="cil-tabs">
+            <button type="button" class="cil-tab active" id="cilTab1" onclick="selectCilTab(1)"><span>Cilindro 1</span><small id="cilSum1">0 kg</small></button>
+            <button type="button" class="cil-tab" id="cilTab2" onclick="selectCilTab(2)"><span>Cilindro 2</span><small id="cilSum2">0 kg</small></button>
+            <button type="button" class="cil-tab" id="cilTab3" onclick="selectCilTab(3)"><span>Cilindro 3</span><small id="cilSum3">0 kg</small></button>
+          </div>
+
+          <div id="pd05CilBody" class="calibre-grid cols-5"></div>
+
+          <div class="ppro-alert" id="pd05Alert">
+            ⚠️ <strong>ALERTA PPRO-03:</strong> Hay valores de % Humedad de Salida fuera del límite operacional (12.0% a 18.0%). Verifica quemadores/tiempo.
+          </div>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-strong);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+              <div class="card-title" style="font-size:13.5px;">3. Salida Consolidada de Cilindros y Mermas (Corrida)</div>
+              <button type="button" class="btn btn-sm btn-outline" onclick="autoCalcHumedadPd05()">⚡ Cuadrar Humedad (Faltante = 0)</button>
+            </div>
+            <div class="form-grid cols-4" style="margin-bottom:12px;">
+              <div class="field"><label>Peso Bueno LAR-MED-MID-TINY (Kg)</label><input type="number" step="0.1" id="pd05PesoBueno" placeholder="ej. 10998" oninput="recalcPd05()"></div>
+              <div class="field"><label>Almendra Negra (Kg)</label><input type="number" step="0.1" id="pd05Negra" value="0" oninput="recalcPd05()"></div>
+              <div class="field"><label>Otras Impurezas / Ombligos (Kg)</label><input type="number" step="0.1" id="pd05Impurezas" value="0" oninput="recalcPd05()"></div>
+              <div class="field"><label>Pérdida Humedad (Kg)</label><input type="number" step="0.1" id="pd05HumedadKg" value="0" oninput="recalcPd05()"></div>
+            </div>
+          </div>
+
+          <div class="resumen-box">
+            <div class="res-line"><span>Total Ingreso Corrida (Cil 1+2+3)</span><span class="val" id="pd05TotIn">0.00 kg</span></div>
+            <div class="res-line"><span>Total Salida Balance (Bueno + Mermas)</span><span class="val" id="pd05TotBalance">0.00 kg</span></div>
+            <div class="res-line highlight"><span>MERMA TOTAL CORRIDA</span><span class="val" id="pd05TotMerma">0.00 kg (0.00%)</span></div>
+            <div class="res-line"><span>Desglose % Merma (Negra / Imp. / Hum.)</span><span class="val" id="pd05DesglosePct">0% / 0% / 0%</span></div>
+            <div class="res-line"><span>Faltante / Diferencia Balance</span><span class="val" id="pd05Faltante">0.00 kg</span></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.05')">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-primary" id="btnSavePd05" onclick="guardarPd05()">💾 Guardar Corrida y Siguiente</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Corridas Cargadas en este Lote (<span id="pd05Count">0</span>)</div>
+            <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.PD.05')">📊 Abrir Planilla Completa</button>
+          </div>
+          <div id="pd05RowsList" style="font-size:13px; color:var(--ink-muted);">Sin corridas cargadas para este lote.</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           4) RC.PD.07 — INGRESO Y SALIDA DE MPSC A SANCOCHADO (KARDEX)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewRcPd07" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. Kardex de Depósito y Sancochado</div>
+            <span class="chip green">Saldos en Vivo</span>
+          </div>
+
+          <!-- Saldos actuales en Depósito por Calibre -->
+          <div class="saldos-strip">
+            <div class="saldo-cell"><div class="lbl">SALDO LARGE</div><div class="num" id="sdLarge">0</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO MEDIUM</div><div class="num" id="sdMedium">0</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO MIDGET</div><div class="num" id="sdMidget">0</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO TINY</div><div class="num" id="sdTiny">0</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO TOTAL</div><div class="num" style="color:#FDE68A;" id="sdTotal">0 kg</div></div>
+          </div>
+
+          <!-- Selector de Movimiento -->
+          <div class="mov-toggle">
+            <button type="button" class="mov-btn in active" id="btnMovIn" onclick="setPd07Mode('INGRESO')">📥 Ingreso a Depósito</button>
+            <button type="button" class="mov-btn out" id="btnMovOut" onclick="setPd07Mode('SALIDA')">📤 Salida a Sancochado</button>
+          </div>
+
+          <!-- Modo A: INGRESO A DEPÓSITOS -->
+          <div id="pd07FormIn">
+            <div class="field" style="margin-bottom:10px;"><label>Fecha Ingreso a Depósito</label><input type="date" id="pd07FechaIn"></div>
+            <div class="calibre-grid cols-4">
+              <div class="cal-box"><div class="cal-head"><span>LARGE</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InLarge" placeholder="0" oninput="recalcPd07()"></div></div>
+              <div class="cal-box"><div class="cal-head"><span>MEDIUM</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InMedium" placeholder="0" oninput="recalcPd07()"></div></div>
+              <div class="cal-box"><div class="cal-head"><span>MIDGET</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InMidget" placeholder="0" oninput="recalcPd07()"></div></div>
+              <div class="cal-box"><div class="cal-head"><span>TINY</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InTiny" placeholder="0" oninput="recalcPd07()"></div></div>
+            </div>
+          </div>
+
+          <!-- Modo B: SALIDA A SANCOCHADO -->
+          <div id="pd07FormOut" style="display:none;">
+            <div class="form-grid" style="margin-bottom:10px;">
+              <div class="field"><label>Nº Planilla Sancochado</label><input type="number" step="1" id="pd07Plla" value="1" style="font-weight:800; color:#0369A1;"></div>
+              <div class="field"><label>Fecha Sancochado</label><input type="date" id="pd07FechaOut"></div>
+            </div>
+            <div class="calibre-grid cols-4" id="pd07OutCalibres"></div>
+          </div>
+
+          <div class="resumen-box">
+            <div class="res-line highlight"><span id="pd07TotalLbl">TOTAL INGRESO A DEPÓSITO</span><span class="val" id="pd07TotalVal">0.00 kg</span></div>
+            <div class="res-line"><span>Saldo Proyectado en Depósito tras guardar</span><span class="val" id="pd07SaldoProy">0.00 kg</span></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.07')">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-primary" id="btnSavePd07" onclick="guardarPd07()">💾 Guardar Movimiento</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Movimientos del Lote (<span id="pd07Count">0</span>)</div>
+            <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.PD.07')">📊 Abrir Kardex Excel</button>
+          </div>
+          <div id="pd07RowsList" style="font-size:13px; color:var(--ink-muted);">Sin movimientos para este lote.</div>
+        </div>
+      </div>
+
+      <!-- Fallback para otros RC si entra el Admin -->
+      <div id="viewGenericRc" style="display:none;">
+        <div class="card">
+          <div class="card-title" id="genTitle">Registro</div>
+          <p style="font-size:13px; color:var(--ink-muted); margin-top:8px;">Este registro se habilitará quirúrgicamente en la siguiente fase de escalamiento.</p>
         </div>
       </div>
 
     </div>
   </div>
 
-  <!-- ══ MODAL HOJA EXCEL OFICIAL RC.PD.01 ══ -->
-  <div class="modal-bg" id="cpExcelModal">
+  <!-- ══ MODAL HOJA EXCEL OFICIAL (01, 03, 05, 07) ══ -->
+  <div class="modal-bg" id="excelModal">
     <div class="modal-excel">
       <div class="modal-excel-head">
-        <strong id="modalCpTitle">RC.PD.01 — Hoja CP 000001</strong>
+        <strong id="modalExcelTitle">Hoja Oficial</strong>
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-sm btn-excel" onclick="downloadCpExcel()">⬇️ Descargar Excel (.xls)</button>
-          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeCpExcelModal()">✕</button>
+          <button type="button" class="btn btn-sm btn-excel" onclick="downloadCurrentExcel()">⬇️ Descargar Excel (.xls)</button>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeExcelModal()">✕</button>
         </div>
       </div>
-      <div class="modal-excel-body" id="modalCpBody"></div>
+      <div class="modal-excel-body" id="modalExcelBody"></div>
     </div>
   </div>
 
@@ -609,6 +823,7 @@
     const SB_URL = 'https://wqyxlhiqicsfvbhecgwe.supabase.co';
     const SB_KEY = 'sb_publishable_4lzI3NeyroWviQhOd0LHLQ_p766xPH1';
     const SESSION_KEY = 'ingama_planta_user_v1';
+    const SHARED_HEADER_KEY = 'ingama_shared_lote_hdr_v1';
 
     async function sbFetch(path, options = {}) {
       const headers = {
@@ -623,27 +838,59 @@
       return res.json();
     }
 
+    const CALIBRES_5 = [
+      { key: 'large', label: 'LARGE' },
+      { key: 'medium', label: 'MEDIUM' },
+      { key: 'mezclada', label: 'MEZCLADA' },
+      { key: 'midget', label: 'MIDGET' },
+      { key: 'tiny', label: 'TINY' },
+    ];
+    const CALIBRES_4 = [
+      { key: 'large', label: 'LARGE' },
+      { key: 'medium', label: 'MEDIUM' },
+      { key: 'midget', label: 'MIDGET' },
+      { key: 'tiny', label: 'TINY' },
+    ];
+
     const STATE = {
       user: null,
       catalogo: [],
       selectedReg: null,
-      // Estado RC.PD.01
+      // RC.PD.01
       cpTipo: 'CONVENCIONAL',
-      cpChecks: {
-        fisicos: true, quimicos: true, biologicos: true,
-        estado_transporte: true, etiqueta_docs: true, cumple_mp: true,
-      },
-      pesadas: [], // [{ sacos: 3, kg: 219 }, ...] hasta 40
+      cpChecks: { fisicos: true, quimicos: true, biologicos: true, estado_transporte: true, etiqueta_docs: true, cumple_mp: true },
+      pesadas: [],
       recentCps: [],
-      previewCpData: null,
+      previewCpObj: null,
+      // RC.PD.03, 05, 07 rows del lote actual
+      loteRows: [],
+      // RC.PD.05 estado de 3 cilindros
+      activeCil: 1,
+      cilData: { 1: {}, 2: {}, 3: {} },
+      // RC.PD.07 modo
+      pd07Mode: 'INGRESO',
+      // Excel export actual
+      excelExportHtml: '',
+      excelExportFilename: 'Registro.xls',
+      excelExportSheetName: 'Hoja1',
     };
+
+    function resetCilData() {
+      STATE.cilData = { 1: {}, 2: {}, 3: {} };
+      [1, 2, 3].forEach(c => {
+        CALIBRES_5.forEach(cal => {
+          STATE.cilData[c][cal.key] = { peso: '', h_in: '', h_out: '' };
+        });
+      });
+    }
+    resetCilData();
 
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.className = 'toast' + (isError ? ' error' : '');
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 3200);
+      setTimeout(() => { t.style.display = 'none'; }, 3300);
     }
 
     function fmtNum(v, dec = 2) {
@@ -653,12 +900,13 @@
       return n.toLocaleString('es-BO', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
 
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
     function nextCpNumber(curr) {
       const num = parseInt(String(curr || '0').replace(/\D/g, ''), 10) || 0;
       return String(num + 1).padStart(6, '0');
     }
 
-    // ── DRAWER DERECHO ──
+    // ── DRAWER ──
     function openDrawer() {
       document.getElementById('drawerBackdrop').classList.add('open');
       document.getElementById('drawer').classList.add('open');
@@ -678,7 +926,6 @@
       errBox.style.display = 'none';
       btn.disabled = true;
       btn.textContent = '⏳ Verificando...';
-
       try {
         const res = await sbFetch('rpc/login_planta', {
           method: 'POST',
@@ -716,7 +963,14 @@
       document.getElementById('hdrUserSub').textContent = `${STATE.user.nombre} • ${STATE.user.area}`;
       document.getElementById('drawerUserName').textContent = STATE.user.nombre;
       document.getElementById('drawerUserEmail').textContent = STATE.user.email;
-      document.getElementById('cpFecha').value = new Date().toISOString().slice(0, 10);
+
+      const t = todayISO();
+      ['cpFecha', 'pd03Fecha', 'pd05FechaIn', 'pd05FechaOut', 'pd07FechaIn', 'pd07FechaOut'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = t;
+      });
+      loadSharedHeaderLocal();
+      buildPd07OutCalibresInputs();
 
       try {
         const allCat = await sbFetch('catalogo_registros?select=*&modulo=eq.PRODUCCION&activo=eq.true&order=orden_flujo.asc');
@@ -724,9 +978,7 @@
         const isAll = allowed.includes('*');
         STATE.catalogo = (allCat || []).filter(c => isAll || allowed.includes(c.codigo_registro));
         renderDrawerList();
-        if (STATE.catalogo.length) {
-          selectRegistro(STATE.catalogo[0].codigo_registro);
-        }
+        if (STATE.catalogo.length) selectRegistro(STATE.catalogo[0].codigo_registro);
       } catch (err) {
         showToast('Error cargando catálogo: ' + err.message, true);
       }
@@ -738,7 +990,7 @@
                 onclick="selectRegistro('${c.codigo_registro}'); closeDrawer();">
           <div class="drawer-item-top">
             <span class="drawer-code">${c.codigo_registro}</span>
-            <span class="chip ${c.clasificacion === 'PPRO' ? 'warn' : 'green'}">${c.clasificacion}</span>
+            <span class="chip ${c.clasificacion === 'PPRO' ? 'warn' : (c.clasificacion === 'PCC' ? 'danger' : 'green')}">${c.clasificacion}</span>
           </div>
           <div class="drawer-name">${c.nombre}</div>
         </button>
@@ -749,34 +1001,189 @@
       STATE.selectedReg = STATE.catalogo.find(c => c.codigo_registro === codigo) || null;
       if (!STATE.selectedReg) return;
       renderDrawerList();
-      const shortNum = codigo.replace('RC.PD.', '');
-      document.getElementById('hdrCodeBadge').textContent = shortNum;
+      document.getElementById('hdrCodeBadge').textContent = codigo.replace('RC.PD.', '');
       document.getElementById('hdrRegTitle').textContent = `${codigo} — ${STATE.selectedReg.nombre}`;
+
+      ['viewRcPd01', 'viewRcPd03', 'viewRcPd05', 'viewRcPd07', 'viewGenericRc', 'sharedLoteHeaderCard'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+      });
 
       if (codigo === 'RC.PD.01') {
         document.getElementById('viewRcPd01').style.display = 'block';
-        document.getElementById('viewOtherRc').style.display = 'none';
         renderOrdersGrid();
         recalcCpTotals();
         loadRecentCps();
+      } else if (['RC.PD.03', 'RC.PD.05', 'RC.PD.07'].includes(codigo)) {
+        document.getElementById('sharedLoteHeaderCard').style.display = 'block';
+        document.getElementById('shExtraPd03').style.display = codigo === 'RC.PD.03' ? 'grid' : 'none';
+        updateSharedHeaderSummaryUI();
+
+        if (codigo === 'RC.PD.03') document.getElementById('viewRcPd03').style.display = 'block';
+        if (codigo === 'RC.PD.05') { document.getElementById('viewRcPd05').style.display = 'block'; renderCilInputs(); }
+        if (codigo === 'RC.PD.07') document.getElementById('viewRcPd07').style.display = 'block';
+        loadLoteRowsForCurrentReg();
       } else {
-        document.getElementById('viewRcPd01').style.display = 'none';
-        document.getElementById('viewOtherRc').style.display = 'block';
-        renderOtherForm(codigo);
-        loadOtherRegistros();
+        document.getElementById('viewGenericRc').style.display = 'block';
+        document.getElementById('genTitle').textContent = `${codigo} — ${STATE.selectedReg.nombre}`;
+      }
+    }
+
+    // ── ENCABEZADO COMPARTIDO DE LOTE (03, 05, 07) ──
+    function saveSharedHeaderLocal() {
+      const obj = {
+        loteProv: document.getElementById('shLoteProv').value.trim(),
+        loteTraz: document.getElementById('shLoteTraz').value.trim(),
+        caract: document.getElementById('shCaract').value,
+        respControl: document.getElementById('shRespControl').value.trim(),
+        cantKgLote: document.getElementById('shCantKgLote').value,
+        transportista: document.getElementById('shTransportista').value.trim(),
+        camionApto: document.getElementById('shCamionApto').value,
+      };
+      localStorage.setItem(SHARED_HEADER_KEY, JSON.stringify(obj));
+      updateSharedHeaderSummaryUI();
+    }
+
+    function loadSharedHeaderLocal() {
+      try {
+        const raw = localStorage.getItem(SHARED_HEADER_KEY);
+        if (!raw) return;
+        const o = JSON.parse(raw);
+        if (o.loteProv) document.getElementById('shLoteProv').value = o.loteProv;
+        if (o.loteTraz) document.getElementById('shLoteTraz').value = o.loteTraz;
+        if (o.caract) document.getElementById('shCaract').value = o.caract;
+        if (o.respControl) document.getElementById('shRespControl').value = o.respControl;
+        if (o.cantKgLote) document.getElementById('shCantKgLote').value = o.cantKgLote;
+        if (o.transportista) document.getElementById('shTransportista').value = o.transportista;
+        if (o.camionApto) document.getElementById('shCamionApto').value = o.camionApto;
+      } catch (_) {}
+    }
+
+    let _loteDebounce = null;
+    function onSharedLoteInput() {
+      saveSharedHeaderLocal();
+      clearTimeout(_loteDebounce);
+      _loteDebounce = setTimeout(() => { loadLoteRowsForCurrentReg(); }, 450);
+    }
+
+    function updateSharedHeaderSummaryUI() {
+      const lp = document.getElementById('shLoteProv').value.trim() || 'SIN LOTE';
+      const lt = document.getElementById('shLoteTraz').value.trim() || '—';
+      const ca = document.getElementById('shCaract').value;
+      const kg = document.getElementById('shCantKgLote').value;
+      const extra = (STATE.selectedReg && STATE.selectedReg.codigo_registro === 'RC.PD.03' && kg)
+        ? ` · MP Lote: <b>${fmtNum(kg, 1)} kg</b>` : '';
+      document.getElementById('shSummaryText').innerHTML =
+        `Lote: <strong>${lp}</strong> (${lt}) · ${ca}${extra}`;
+    }
+
+    function toggleSharedHeader(openEdit) {
+      if (!openEdit && !document.getElementById('shLoteProv').value.trim()) {
+        showToast('Ingresa el Nº Lote Proveedor primero', true);
+        return;
+      }
+      saveSharedHeaderLocal();
+      document.getElementById('shFull').style.display = openEdit ? 'block' : 'none';
+      document.getElementById('shSummary').style.display = openEdit ? 'none' : 'flex';
+      if (!openEdit) loadLoteRowsForCurrentReg();
+    }
+
+    function getSharedHdr() {
+      return {
+        lote_proveedor: document.getElementById('shLoteProv').value.trim(),
+        lote_trazabilidad: document.getElementById('shLoteTraz').value.trim(),
+        caracteristica: document.getElementById('shCaract').value,
+        responsable_control: document.getElementById('shRespControl').value.trim(),
+        responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
+        cantidad_kg_lote: parseFloat(document.getElementById('shCantKgLote').value) || 0,
+        transportista: document.getElementById('shTransportista').value.trim(),
+        camion_apto: document.getElementById('shCamionApto').value,
+      };
+    }
+
+    async function ensureLoteId(loteProv, loteTraz, tipoMp, pesoNeto) {
+      const existing = await sbFetch(`lotes_produccion?select=id&lote_proveedor=eq.${encodeURIComponent(loteProv)}&limit=1`);
+      if (existing && existing.length) return existing[0].id;
+      const created = await sbFetch('lotes_produccion', {
+        method: 'POST',
+        headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify({
+          lote_proveedor: loteProv,
+          lote_trazabilidad: loteTraz || null,
+          tipo_producto: (tipoMp === 'ORGANICO' || tipoMp === 'ORG') ? 'ORGANICO' : 'CONVENCIONAL',
+          recepcion_mp_kg: pesoNeto || null,
+        }),
+      });
+      return created[0].id;
+    }
+
+    async function pullKgFromPd01() {
+      const lp = document.getElementById('shLoteProv').value.trim();
+      if (!lp) { showToast('Escribe primero el Lote Proveedor', true); return; }
+      try {
+        const lotes = await sbFetch(`lotes_produccion?select=id,recepcion_mp_kg&lote_proveedor=eq.${encodeURIComponent(lp)}&limit=1`);
+        if (!lotes || !lotes.length) { showToast('No se encontró ese lote en RC.PD.01 aún', true); return; }
+        const cps = await sbFetch(`registros_produccion?select=kilos_salida&codigo_registro=eq.RC.PD.01&lote_id=eq.${lotes[0].id}`);
+        const sumCps = (cps || []).reduce((a, r) => a + (Number(r.kilos_salida) || 0), 0);
+        const finalKg = sumCps > 0 ? sumCps : (Number(lotes[0].recepcion_mp_kg) || 0);
+        if (finalKg > 0) {
+          document.getElementById('shCantKgLote').value = finalKg.toFixed(1);
+          saveSharedHeaderLocal();
+          recalcPd03();
+          showToast(`✅ Cargados ${fmtNum(finalKg, 1)} kg del lote ${lp}`);
+        } else {
+          showToast('Ese lote aún no tiene kilos registrados en RC.PD.01', true);
+        }
+      } catch (err) {
+        showToast('Error consultando RC.PD.01: ' + err.message, true);
+      }
+    }
+
+    async function loadLoteRowsForCurrentReg() {
+      if (!STATE.selectedReg) return;
+      const code = STATE.selectedReg.codigo_registro;
+      const lp = document.getElementById('shLoteProv').value.trim();
+      if (!lp) {
+        STATE.loteRows = [];
+        refreshCurrentRegCalculations();
+        return;
+      }
+      try {
+        const rows = await sbFetch(`registros_produccion?select=*&codigo_registro=eq.${encodeURIComponent(code)}&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`);
+        // Filtrar solo filas quirúrgicas nuevas (que traigan version_quirurgica o estructura esperada)
+        STATE.loteRows = rows || [];
+        refreshCurrentRegCalculations();
+      } catch (err) {
+        showToast('Error cargando filas del lote: ' + err.message, true);
+      }
+    }
+
+    function refreshCurrentRegCalculations() {
+      if (!STATE.selectedReg) return;
+      const c = STATE.selectedReg.codigo_registro;
+      if (c === 'RC.PD.03') { renderPd03List(); recalcPd03(); }
+      if (c === 'RC.PD.05') { renderPd05List(); recalcPd05(); }
+      if (c === 'RC.PD.07') { renderPd07List(); recalcPd07(); }
+    }
+
+    async function deleteRowById(id) {
+      if (!confirm('¿Eliminar este registro de Supabase?')) return;
+      try {
+        await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+        showToast('Registro eliminado');
+        if (STATE.selectedReg.codigo_registro === 'RC.PD.01') loadRecentCps();
+        else loadLoteRowsForCurrentReg();
+      } catch (err) {
+        showToast('Error al eliminar: ' + err.message, true);
       }
     }
 
     // ═══════════════════════════════════════════════════════════
-    // LÓGICA EXACTA RC.PD.01 (CP + ENCABEZADO INTELIGENTE + PESADAS)
+    // 1) LÓGICA RC.PD.01 (CP)
     // ═══════════════════════════════════════════════════════════
     function setTipoMp(tipo) {
       STATE.cpTipo = tipo;
-      document.querySelectorAll('.tipo-pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.tipo === tipo);
-      });
+      document.querySelectorAll('#cpTipoPills .tipo-pill').forEach(b => b.classList.toggle('active', b.dataset.tipo === tipo));
     }
-
     function setChk(key, val) {
       STATE.cpChecks[key] = val;
       const grp = document.querySelector(`.yn-group[data-chk="${key}"]`);
@@ -784,55 +1191,32 @@
       grp.querySelector('.yes').classList.toggle('active', val === true);
       grp.querySelector('.no').classList.toggle('active', val === false);
     }
-
     function toggleCpHeaderEdit(showFull) {
       const fullEl = document.getElementById('cpHeaderFull');
       const sumEl = document.getElementById('cpHeaderSummary');
-      const btnHide = document.getElementById('btnHideHeader');
+      document.getElementById('btnHideHeader').style.display = 'inline-flex';
       if (showFull) {
-        fullEl.style.display = 'block';
-        sumEl.style.display = 'none';
-        btnHide.style.display = 'inline-flex';
+        fullEl.style.display = 'block'; sumEl.style.display = 'none';
       } else {
         const prov = document.getElementById('cpProveedor').value.trim() || 'Sin proveedor';
         const lProv = document.getElementById('cpLoteProv').value.trim() || 'Sin lote';
         const lTraz = document.getElementById('cpLoteTraz').value.trim() || '—';
-        const cond = document.getElementById('cpConductor').value.trim();
-        const placa = document.getElementById('cpPlaca').value.trim();
-        document.getElementById('cpHeaderSummaryText').innerHTML = `
-          <strong>${lProv}</strong> (${lTraz}) • ${STATE.cpTipo}<br>
-          Proveedor: ${prov}${cond ? ` • Cond: ${cond}` : ''}${placa ? ` (${placa})` : ''}
-        `;
-        fullEl.style.display = 'none';
-        sumEl.style.display = 'flex';
+        document.getElementById('cpHeaderSummaryText').innerHTML = `<strong>${lProv}</strong> (${lTraz}) · ${STATE.cpTipo}<br>Proveedor: ${prov}`;
+        fullEl.style.display = 'none'; sumEl.style.display = 'flex';
       }
     }
-
     function agregarPesada(e) {
       e.preventDefault();
-      if (STATE.pesadas.length >= 40) {
-        showToast('Máximo 40 pesadas por CP (4 Órdenes × 10)', true);
-        return;
-      }
+      if (STATE.pesadas.length >= 40) { showToast('Máximo 40 pesadas por CP', true); return; }
       const sacos = parseInt(document.getElementById('inSacos').value, 10) || 0;
       const kg = parseFloat(document.getElementById('inKg').value);
-      if (sacos <= 0 || Number.isNaN(kg) || kg <= 0) {
-        showToast('Ingresa sacos y kilos válidos', true);
-        return;
-      }
+      if (sacos <= 0 || Number.isNaN(kg) || kg <= 0) return;
       STATE.pesadas.push({ sacos, kg });
       document.getElementById('inKg').value = '';
       document.getElementById('inKg').focus();
-      renderOrdersGrid();
-      recalcCpTotals();
+      renderOrdersGrid(); recalcCpTotals();
     }
-
-    function removePesada(idx) {
-      STATE.pesadas.splice(idx, 1);
-      renderOrdersGrid();
-      recalcCpTotals();
-    }
-
+    function removePesada(idx) { STATE.pesadas.splice(idx, 1); renderOrdersGrid(); recalcCpTotals(); }
     function renderOrdersGrid() {
       document.getElementById('pesadasCounter').textContent = `${STATE.pesadas.length} / 40 pesadas`;
       let html = '';
@@ -848,16 +1232,13 @@
                 <div class="weigh-row">
                   <span>#${o * 10 + i + 1} · <b>${p.sacos}</b> sc</span>
                   <span><b>${fmtNum(p.kg, 1)}</b> kg <button type="button" class="weigh-del" onclick="removePesada(${o * 10 + i})">×</button></span>
-                </div>
-              `).join('') : '<div style="font-size:11px; color:var(--ink-muted); padding:8px; text-align:center;">Vacío</div>'}
+                </div>`).join('') : '<div style="font-size:11px; color:var(--ink-muted); padding:8px; text-align:center;">Vacío</div>'}
             </div>
             <div class="order-foot"><span>${sSum} sc</span><span>${fmtNum(kSum, 1)} kg</span></div>
-          </div>
-        `;
+          </div>`;
       }
       document.getElementById('ordersGrid').innerHTML = html;
     }
-
     function calcCpMetrics() {
       const totalSacos = STATE.pesadas.reduce((a, b) => a + b.sacos, 0);
       const pesoBruto = STATE.pesadas.reduce((a, b) => a + b.kg, 0);
@@ -870,7 +1251,6 @@
       const totalCajas = pesoCaja > 0 ? Number((pesoNeto / pesoCaja).toFixed(2)) : 0;
       return { totalSacos, pesoBruto, descSacos, impurezas, corte, totalDesc, pesoNeto, pesoCaja, totalCajas };
     }
-
     function recalcCpTotals() {
       const m = calcCpMetrics();
       document.getElementById('resTotalSacos').textContent = m.totalSacos;
@@ -880,19 +1260,17 @@
       document.getElementById('resPesoNeto').textContent = `${fmtNum(m.pesoNeto, 2)} kg`;
       document.getElementById('resTotalCajas').textContent = fmtNum(m.totalCajas, 2);
     }
-
     function buildCurrentCpObject() {
-      const m = calcCpMetrics();
       return {
         cp_numero: document.getElementById('cpNumero').value.trim() || '000001',
         fecha_recepcion: document.getElementById('cpFecha').value,
         tipo_mp: STATE.cpTipo,
         responsable_control: document.getElementById('cpRespControl').value.trim(),
-        responsable_seguimiento: STATE.user.nombre,
+        responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
         lugar_recepcion: document.getElementById('cpLugar').value.trim(),
         no_deposito: document.getElementById('cpDeposito').value.trim(),
         proveedor: document.getElementById('cpProveedor').value.trim(),
-        lote_proveedor: document.getElementById('cpLoteProv').value.trim() || 'SIN-LOTE',
+        lote_proveedor: document.getElementById('cpLoteProv').value.trim(),
         lote_trazabilidad: document.getElementById('cpLoteTraz').value.trim(),
         departamento: document.getElementById('cpDepto').value.trim(),
         provincia: document.getElementById('cpProv').value.trim(),
@@ -908,136 +1286,538 @@
         color: document.getElementById('cpColor').value.trim(),
         condiciones_transporte: { ...STATE.cpChecks },
         pesadas: [...STATE.pesadas],
-        resumen: m,
+        resumen: calcCpMetrics(),
       };
     }
-
-    async function ensureLoteId(loteProv, loteTraz, tipoMp, pesoNeto) {
-      const existing = await sbFetch(`lotes_produccion?select=id&lote_proveedor=eq.${encodeURIComponent(loteProv)}&limit=1`);
-      if (existing && existing.length) return existing[0].id;
-      const created = await sbFetch('lotes_produccion', {
-        method: 'POST',
-        headers: { 'Prefer': 'return=representation' },
-        body: JSON.stringify({
-          lote_proveedor: loteProv,
-          lote_trazabilidad: loteTraz || null,
-          tipo_producto: tipoMp === 'ORGANICO' ? 'ORGANICO' : 'CONVENCIONAL',
-          recepcion_mp_kg: pesoNeto || null,
-        }),
-      });
-      return created[0].id;
-    }
-
     async function guardarCpSupabase() {
-      if (!STATE.pesadas.length) {
-        showToast('Agrega al menos 1 pesada antes de guardar el CP', true);
-        return;
-      }
+      if (!STATE.pesadas.length) { showToast('Agrega al menos 1 pesada', true); return; }
       const cp = buildCurrentCpObject();
-      if (!cp.lote_proveedor || cp.lote_proveedor === 'SIN-LOTE') {
-        showToast('Ingresa el Nº Lote Proveedor en el Encabezado', true);
-        toggleCpHeaderEdit(true);
-        return;
-      }
-
+      if (!cp.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor en el Encabezado', true); toggleCpHeaderEdit(true); return; }
       const btn = document.getElementById('btnGuardarCp');
-      btn.disabled = true;
-      btn.textContent = '⏳ Guardando CP...';
-
+      btn.disabled = true; btn.textContent = '⏳ Guardando CP...';
       try {
         const loteId = await ensureLoteId(cp.lote_proveedor, cp.lote_trazabilidad, cp.tipo_mp, cp.resumen.pesoNeto);
-        const row = {
-          lote_id: loteId,
-          codigo_registro: 'RC.PD.01',
-          fecha_registro: cp.fecha_recepcion || new Date().toISOString().slice(0, 10),
-          planilla: cp.cp_numero,
-          responsable_control: cp.responsable_control || STATE.user.nombre,
-          responsable_seguimiento: STATE.user.nombre,
-          kilos_entrada: cp.resumen.pesoBruto,
-          kilos_salida: cp.resumen.pesoNeto,
-          merma_kg: cp.resumen.totalDesc,
-          merma_pct: cp.resumen.pesoBruto > 0 ? Number(((cp.resumen.totalDesc / cp.resumen.pesoBruto) * 100).toFixed(2)) : 0,
-          total_cajas: Math.round(cp.resumen.totalCajas),
-          datos_payload: cp,
-          cumple_norma: Boolean(cp.condiciones_transporte.cumple_mp),
-          estado_drive: 'PENDIENTE',
-          drive_tab_name: cp.cp_numero,
-          origen: 'APP_WEB',
-        };
-
         await sbFetch('registros_produccion', {
           method: 'POST',
           headers: { 'Prefer': 'return=representation' },
-          body: JSON.stringify(row),
+          body: JSON.stringify({
+            lote_id: loteId,
+            codigo_registro: 'RC.PD.01',
+            fecha_registro: cp.fecha_recepcion || todayISO(),
+            planilla: cp.cp_numero,
+            responsable_control: cp.responsable_control || STATE.user.nombre,
+            responsable_seguimiento: STATE.user.nombre,
+            kilos_entrada: cp.resumen.pesoBruto,
+            kilos_salida: cp.resumen.pesoNeto,
+            merma_kg: cp.resumen.totalDesc,
+            merma_pct: cp.resumen.pesoBruto > 0 ? Number(((cp.resumen.totalDesc / cp.resumen.pesoBruto) * 100).toFixed(2)) : 0,
+            total_cajas: Math.round(cp.resumen.totalCajas),
+            datos_payload: cp,
+            cumple_norma: Boolean(cp.condiciones_transporte.cumple_mp),
+            estado_drive: 'PENDIENTE',
+            drive_tab_name: cp.cp_numero,
+            origen: 'APP_WEB',
+          }),
         });
+        // Sincronizar también al encabezado compartido por comodidad para 03, 05, 07
+        document.getElementById('shLoteProv').value = cp.lote_proveedor;
+        document.getElementById('shLoteTraz').value = cp.lote_trazabilidad;
+        saveSharedHeaderLocal();
 
-        showToast(`✅ CP ${cp.cp_numero} guardado en Supabase. Listo para CP ${nextCpNumber(cp.cp_numero)}`);
-
-        // Mantener encabezado, incrementar Nº CP, limpiar solo pesadas y plegar encabezado
+        showToast(`✅ CP ${cp.cp_numero} guardado. Listo para CP ${nextCpNumber(cp.cp_numero)}`);
         document.getElementById('cpNumero').value = nextCpNumber(cp.cp_numero);
         STATE.pesadas = [];
         document.getElementById('cpImpurezas').value = '0';
         document.getElementById('cpCorte').value = '0';
-        renderOrdersGrid();
-        recalcCpTotals();
-        toggleCpHeaderEdit(false);
-        await loadRecentCps();
+        renderOrdersGrid(); recalcCpTotals(); toggleCpHeaderEdit(false); loadRecentCps();
       } catch (err) {
         showToast('Error al guardar CP: ' + err.message, true);
       } finally {
-        btn.disabled = false;
-        btn.textContent = '💾 Guardar CP y Siguiente';
+        btn.disabled = false; btn.textContent = '💾 Guardar CP y Siguiente';
       }
     }
-
     async function loadRecentCps() {
       const box = document.getElementById('recentCpsList');
       try {
-        const rows = await sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.01&order=created_at.desc&limit=15');
+        const rows = await sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.01&order=created_at.desc&limit=12');
         STATE.recentCps = rows || [];
-        if (!STATE.recentCps.length) {
-          box.innerHTML = 'Aún no hay CPs guardados en Supabase.';
-          return;
-        }
+        if (!STATE.recentCps.length) { box.innerHTML = 'Aún no hay CPs guardados.'; return; }
         box.innerHTML = STATE.recentCps.map((r, idx) => {
           const dp = r.datos_payload || {};
-          const cpNum = dp.cp_numero || r.planilla || 'S/N';
-          const lp = dp.lote_proveedor || '—';
           return `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
               <div>
-                <strong style="font-family:'JetBrains Mono',monospace; color:var(--primary);">CP ${cpNum}</strong>
-                · ${r.fecha_registro} · <b>${lp}</b>
+                <strong style="font-family:'JetBrains Mono',monospace; color:var(--primary);">CP ${dp.cp_numero || r.planilla}</strong>
+                · ${r.fecha_registro} · <b>${dp.lote_proveedor || '—'}</b>
                 <div style="font-size:11.5px; color:var(--ink-muted);">Neto: ${fmtNum(r.kilos_salida, 1)} kg · Cajas: ${r.total_cajas ?? 0}</div>
               </div>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="btn btn-sm btn-outline" onclick="openSavedCp(${idx})">📊 Ver Excel</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openSavedCpExcel(${idx})">📊 Excel</button>
+                <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
               </div>
-            </div>
-          `;
+            </div>`;
         }).join('');
-      } catch (err) {
-        box.innerHTML = `<span style="color:var(--danger);">Error: ${err.message}</span>`;
+      } catch (err) { box.innerHTML = err.message; }
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 2) LÓGICA QUIRÚRGICA RC.PD.03 (BOLSAS × 60 = KG + ACUMULADOS + SALDO)
+    // ═══════════════════════════════════════════════════════════
+    function getPd03FormValues() {
+      const bLarge = parseInt(document.getElementById('pd03BolLarge').value, 10) || 0;
+      const bMed = parseInt(document.getElementById('pd03BolMedium').value, 10) || 0;
+      const bMez = parseInt(document.getElementById('pd03BolMezclada').value, 10) || 0;
+      const bMid = parseInt(document.getElementById('pd03BolMidget').value, 10) || 0;
+      const bTin = parseInt(document.getElementById('pd03BolTinny').value, 10) || 0;
+      const kLarge = bLarge * 60, kMed = bMed * 60, kMez = bMez * 60, kMid = bMid * 60, kTin = bTin * 60;
+      const totBol = bLarge + bMed + bMez + bMid + bTin;
+      const totKg = kLarge + kMed + kMez + kMid + kTin;
+      const otrosKg = parseFloat(document.getElementById('pd03OtrosKg').value) || 0;
+      const humedadKg = parseFloat(document.getElementById('pd03HumedadKg').value) || 0;
+      return {
+        fecha: document.getElementById('pd03Fecha').value || todayISO(),
+        zaranda: parseInt(document.getElementById('pd03Zaranda').value, 10) || 2,
+        bLarge, kLarge, bMed, kMed, bMez, kMez, bMid, kMid, bTin, kTin,
+        otrosKg, humedadKg, totBol, totKg,
+      };
+    }
+
+    function recalcPd03() {
+      const v = getPd03FormValues();
+      document.getElementById('pd03KgLarge').textContent = `${fmtNum(v.kLarge, 0)} kg`;
+      document.getElementById('pd03KgMedium').textContent = `${fmtNum(v.kMed, 0)} kg`;
+      document.getElementById('pd03KgMezclada').textContent = `${fmtNum(v.kMez, 0)} kg`;
+      document.getElementById('pd03KgMidget').textContent = `${fmtNum(v.kMid, 0)} kg`;
+      document.getElementById('pd03KgTinny').textContent = `${fmtNum(v.kTin, 0)} kg`;
+      document.getElementById('pd03TotBol').textContent = `${v.totBol} bolsas`;
+      document.getElementById('pd03TotKg').textContent = `${fmtNum(v.totKg, 0)} kg`;
+
+      const prevKg = STATE.loteRows.reduce((a, r) => a + (Number((r.datos_payload || {}).totKg ?? r.kilos_salida) || 0), 0);
+      const prevOtros = STATE.loteRows.reduce((a, r) => a + (Number((r.datos_payload || {}).otrosKg) || 0), 0);
+      const prevHum = STATE.loteRows.reduce((a, r) => a + (Number((r.datos_payload || {}).humedadKg) || 0), 0);
+      const acumConHoy = prevKg + v.totKg;
+      document.getElementById('pd03AcumKg').textContent = `${fmtNum(acumConHoy, 0)} kg`;
+
+      const cantLote = getSharedHdr().cantidad_kg_lote;
+      if (cantLote > 0) {
+        const saldo = cantLote - acumConHoy - (prevOtros + v.otrosKg) - (prevHum + v.humedadKg);
+        document.getElementById('pd03SaldoKg').textContent = `${fmtNum(saldo, 1)} kg`;
+      } else {
+        document.getElementById('pd03SaldoKg').textContent = 'Ingresa Cantidad Kg Lote arriba';
       }
     }
 
+    async function guardarPd03() {
+      const hdr = getSharedHdr();
+      if (!hdr.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
+      const v = getPd03FormValues();
+      if (v.totBol <= 0 && v.otrosKg <= 0) { showToast('Ingresa al menos bolsas de algún calibre', true); return; }
+
+      const btn = document.getElementById('btnSavePd03');
+      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      try {
+        const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, hdr.cantidad_kg_lote);
+        await sbFetch('registros_produccion', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify({
+            lote_id: loteId,
+            codigo_registro: 'RC.PD.03',
+            fecha_registro: v.fecha,
+            planilla: `Z-${v.zaranda}`,
+            responsable_control: hdr.responsable_control || STATE.user.nombre,
+            responsable_seguimiento: STATE.user.nombre,
+            kilos_entrada: v.totKg + v.otrosKg + v.humedadKg,
+            kilos_salida: v.totKg,
+            merma_kg: v.otrosKg + v.humedadKg,
+            datos_payload: { ...hdr, ...v, version_quirurgica: 1 },
+            estado_drive: 'PENDIENTE',
+            drive_tab_name: hdr.lote_proveedor,
+            origen: 'APP_WEB',
+          }),
+        });
+        showToast('✅ Día guardado en RC.PD.03');
+        ['pd03BolLarge', 'pd03BolMedium', 'pd03BolMezclada', 'pd03BolMidget', 'pd03BolTinny'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('pd03OtrosKg').value = '0';
+        document.getElementById('pd03HumedadKg').value = '0';
+        toggleSharedHeader(false);
+        await loadLoteRowsForCurrentReg();
+      } catch (err) {
+        showToast('Error: ' + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Guardar Día';
+      }
+    }
+
+    function renderPd03List() {
+      document.getElementById('pd03Count').textContent = STATE.loteRows.length;
+      const box = document.getElementById('pd03RowsList');
+      if (!STATE.loteRows.length) { box.innerHTML = 'Sin días cargados para este lote.'; return; }
+      let acum = 0;
+      box.innerHTML = STATE.loteRows.map((r, i) => {
+        const dp = r.datos_payload || {};
+        const kg = Number(dp.totKg ?? r.kilos_salida) || 0;
+        acum += kg;
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div>
+              <strong>Día ${i + 1} (${r.fecha_registro})</strong> · Zaranda ${dp.zaranda ?? 2}
+              <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
+                ${dp.totBol ?? '—'} bolsas = <b>${fmtNum(kg, 0)} kg</b> · Acum: ${fmtNum(acum, 0)} kg
+              </div>
+            </div>
+            <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+          </div>`;
+      }).join('');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 3) LÓGICA QUIRÚRGICA RC.PD.05 (CILINDROS 1, 2, 3 — PPRO-03)
+    // ═══════════════════════════════════════════════════════════
+    function selectCilTab(n) {
+      STATE.activeCil = n;
+      [1, 2, 3].forEach(c => document.getElementById(`cilTab${c}`).classList.toggle('active', c === n));
+      renderCilInputs();
+    }
+
+    function renderCilInputs() {
+      const c = STATE.activeCil;
+      document.getElementById('pd05CilBody').innerHTML = CALIBRES_5.map(cal => {
+        const d = STATE.cilData[c][cal.key];
+        return `
+          <div class="cal-box">
+            <div class="cal-head"><span>${cal.label} (Cil. ${c})</span></div>
+            <div class="field" style="margin-bottom:6px;">
+              <label>Peso Ingreso (Kg)</label>
+              <input type="number" step="0.1" value="${d.peso}" placeholder="0"
+                     oninput="onCilInput(${c}, '${cal.key}', 'peso', this.value)">
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>%H Ing.</label>
+                <input type="number" step="0.1" value="${d.h_in}" placeholder="22"
+                       oninput="onCilInput(${c}, '${cal.key}', 'h_in', this.value)">
+              </div>
+              <div class="field">
+                <label>%H Sal.</label>
+                <input type="number" step="0.1" value="${d.h_out}" placeholder="15"
+                       oninput="onCilInput(${c}, '${cal.key}', 'h_out', this.value)">
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      recalcPd05();
+    }
+
+    function onCilInput(cil, calKey, field, val) {
+      STATE.cilData[cil][calKey][field] = val;
+      recalcPd05();
+    }
+
+    function calcPd05Metrics() {
+      const cilSums = { 1: 0, 2: 0, 3: 0 };
+      let outOfRange = false;
+      [1, 2, 3].forEach(c => {
+        CALIBRES_5.forEach(cal => {
+          const d = STATE.cilData[c][cal.key];
+          const p = parseFloat(d.peso) || 0;
+          cilSums[c] += p;
+          if (d.h_out !== '' && d.h_out !== null) {
+            const ho = parseFloat(d.h_out);
+            if (!Number.isNaN(ho) && (ho < 12.0 || ho > 18.0)) outOfRange = true;
+          }
+        });
+      });
+      const totIngreso = cilSums[1] + cilSums[2] + cilSums[3];
+      const pesoBueno = parseFloat(document.getElementById('pd05PesoBueno').value) || 0;
+      const negra = parseFloat(document.getElementById('pd05Negra').value) || 0;
+      const impurezas = parseFloat(document.getElementById('pd05Impurezas').value) || 0;
+      const humedadKg = parseFloat(document.getElementById('pd05HumedadKg').value) || 0;
+      const mermaKg = Number((negra + impurezas + humedadKg).toFixed(2));
+      const totBalance = Number((pesoBueno + mermaKg).toFixed(2));
+      const mermaPct = totIngreso > 0 ? Number(((mermaKg * 100) / totIngreso).toFixed(2)) : 0;
+      const pctNegra = totIngreso > 0 ? Number(((negra * 100) / totIngreso).toFixed(2)) : 0;
+      const pctImp = totIngreso > 0 ? Number(((impurezas * 100) / totIngreso).toFixed(2)) : 0;
+      const pctHum = totIngreso > 0 ? Number(((humedadKg * 100) / totIngreso).toFixed(2)) : 0;
+      const faltante = Number((totIngreso - totBalance).toFixed(2));
+      return { cilSums, totIngreso, pesoBueno, negra, impurezas, humedadKg, mermaKg, totBalance, mermaPct, pctNegra, pctImp, pctHum, faltante, outOfRange };
+    }
+
+    function autoCalcHumedadPd05() {
+      const m = calcPd05Metrics();
+      const hum = Math.max(0, Number((m.totIngreso - m.pesoBueno - m.negra - m.impurezas).toFixed(2)));
+      document.getElementById('pd05HumedadKg').value = hum;
+      recalcPd05();
+    }
+
+    function recalcPd05() {
+      const m = calcPd05Metrics();
+      [1, 2, 3].forEach(c => {
+        const el = document.getElementById(`cilSum${c}`);
+        if (el) el.textContent = `${fmtNum(m.cilSums[c], 0)} kg`;
+      });
+      document.getElementById('pd05Alert').classList.toggle('show', m.outOfRange);
+      document.getElementById('pd05TotIn').textContent = `${fmtNum(m.totIngreso, 2)} kg`;
+      document.getElementById('pd05TotBalance').textContent = `${fmtNum(m.totBalance, 2)} kg`;
+      document.getElementById('pd05TotMerma').textContent = `${fmtNum(m.mermaKg, 2)} kg (${fmtNum(m.mermaPct, 2)}%)`;
+      document.getElementById('pd05DesglosePct').textContent = `${m.pctNegra}% / ${m.pctImp}% / ${m.pctHum}%`;
+      document.getElementById('pd05Faltante').textContent = `${fmtNum(m.faltante, 2)} kg`;
+    }
+
+    async function guardarPd05() {
+      const hdr = getSharedHdr();
+      if (!hdr.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
+      const m = calcPd05Metrics();
+      if (m.totIngreso <= 0) { showToast('Ingresa peso en al menos un cilindro', true); return; }
+
+      const procNum = parseInt(document.getElementById('pd05Proceso').value, 10) || 1;
+      const fechaIn = document.getElementById('pd05FechaIn').value || todayISO();
+      const fechaOut = document.getElementById('pd05FechaOut').value || fechaIn;
+      const caldero = document.getElementById('pd05Caldero').value.trim();
+
+      const btn = document.getElementById('btnSavePd05');
+      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      try {
+        const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, null);
+        const payload = {
+          ...hdr,
+          proceso_numero: procNum,
+          fecha_ingreso: fechaIn,
+          fecha_salida: fechaOut,
+          presion_caldero: caldero,
+          cilindros: JSON.parse(JSON.stringify(STATE.cilData)),
+          metricas: m,
+          version_quirurgica: 1,
+        };
+        await sbFetch('registros_produccion', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify({
+            lote_id: loteId,
+            codigo_registro: 'RC.PD.05',
+            fecha_registro: fechaIn,
+            planilla: `CIL-${procNum}`,
+            responsable_control: hdr.responsable_control || STATE.user.nombre,
+            responsable_seguimiento: STATE.user.nombre,
+            kilos_entrada: m.totIngreso,
+            kilos_salida: m.pesoBueno,
+            merma_kg: m.mermaKg,
+            merma_pct: m.mermaPct,
+            datos_payload: payload,
+            cumple_norma: !m.outOfRange,
+            alertas_desvios: m.outOfRange ? ['%H Salida fuera de 12%-18% (PPRO-03)'] : [],
+            estado_drive: 'PENDIENTE',
+            drive_tab_name: hdr.lote_proveedor,
+            origen: 'APP_WEB',
+          }),
+        });
+        showToast(`✅ Corrida #${procNum} guardada en RC.PD.05`);
+        document.getElementById('pd05Proceso').value = procNum + 1;
+        resetCilData();
+        document.getElementById('pd05PesoBueno').value = '';
+        document.getElementById('pd05Negra').value = '0';
+        document.getElementById('pd05Impurezas').value = '0';
+        document.getElementById('pd05HumedadKg').value = '0';
+        selectCilTab(1);
+        toggleSharedHeader(false);
+        await loadLoteRowsForCurrentReg();
+      } catch (err) {
+        showToast('Error: ' + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Guardar Corrida y Siguiente';
+      }
+    }
+
+    function renderPd05List() {
+      document.getElementById('pd05Count').textContent = STATE.loteRows.length;
+      const box = document.getElementById('pd05RowsList');
+      if (!STATE.loteRows.length) { box.innerHTML = 'Sin corridas cargadas para este lote.'; return; }
+      document.getElementById('pd05Proceso').value = STATE.loteRows.length + 1;
+      box.innerHTML = STATE.loteRows.map((r, i) => {
+        const dp = r.datos_payload || {};
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div>
+              <strong>Corrida #${dp.proceso_numero ?? (i + 1)}</strong> (${r.fecha_registro}) ${r.cumple_norma === false ? '<span class="chip danger">DESVÍO PPRO-03</span>' : ''}
+              <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
+                Ing: ${fmtNum(r.kilos_entrada, 0)} kg → Bueno: <b>${fmtNum(r.kilos_salida, 0)} kg</b> · Merma: ${fmtNum(r.merma_kg, 0)} kg (${fmtNum(r.merma_pct, 1)}%)
+              </div>
+            </div>
+            <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+          </div>`;
+      }).join('');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 4) LÓGICA QUIRÚRGICA RC.PD.07 (KARDEX DEPÓSITO ↔ SANCOCHADO)
+    // ═══════════════════════════════════════════════════════════
+    function buildPd07OutCalibresInputs() {
+      document.getElementById('pd07OutCalibres').innerHTML = CALIBRES_4.map(cal => `
+        <div class="cal-box">
+          <div class="cal-head"><span>${cal.label}</span></div>
+          <div class="field" style="margin-bottom:6px;">
+            <label>Salida Sancoch. (Kg)</label>
+            <input type="number" step="0.1" id="pd07Out_${cal.key}_kg" placeholder="0" oninput="recalcPd07()">
+          </div>
+          <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr; gap:5px;">
+            <div class="field"><label>%H</label><input type="number" step="0.1" id="pd07Out_${cal.key}_h" placeholder="5.8"></div>
+            <div class="field"><label>%Corte</label><input type="number" step="0.1" id="pd07Out_${cal.key}_c" placeholder="4.0"></div>
+            <div class="field"><label>Caja</label><input type="number" step="0.1" id="pd07Out_${cal.key}_p" value="22"></div>
+          </div>
+        </div>`).join('');
+    }
+
+    function setPd07Mode(mode) {
+      STATE.pd07Mode = mode;
+      document.getElementById('btnMovIn').classList.toggle('active', mode === 'INGRESO');
+      document.getElementById('btnMovOut').classList.toggle('active', mode === 'SALIDA');
+      document.getElementById('pd07FormIn').style.display = mode === 'INGRESO' ? 'block' : 'none';
+      document.getElementById('pd07FormOut').style.display = mode === 'SALIDA' ? 'block' : 'none';
+      recalcPd07();
+    }
+
+    function computePd07Saldos() {
+      const s = { large: 0, medium: 0, midget: 0, tiny: 0 };
+      let maxPlla = 0;
+      STATE.loteRows.forEach(r => {
+        const dp = r.datos_payload || {};
+        const ing = dp.ingreso || {};
+        const sal = dp.salida || {};
+        CALIBRES_4.forEach(c => {
+          s[c.key] += (Number(ing[c.key]) || 0) - (Number((sal[c.key] || {}).kg) || 0);
+        });
+        if (dp.n_plla && Number(dp.n_plla) > maxPlla) maxPlla = Number(dp.n_plla);
+      });
+      s.total = s.large + s.medium + s.midget + s.tiny;
+      return { saldos: s, nextPlla: maxPlla + 1 };
+    }
+
+    function recalcPd07() {
+      const { saldos } = computePd07Saldos();
+      document.getElementById('sdLarge').textContent = fmtNum(saldos.large, 0);
+      document.getElementById('sdMedium').textContent = fmtNum(saldos.medium, 0);
+      document.getElementById('sdMidget').textContent = fmtNum(saldos.midget, 0);
+      document.getElementById('sdTiny').textContent = fmtNum(saldos.tiny, 0);
+      document.getElementById('sdTotal').textContent = `${fmtNum(saldos.total, 0)} kg`;
+
+      if (STATE.pd07Mode === 'INGRESO') {
+        const tot = (parseFloat(document.getElementById('pd07InLarge').value) || 0) +
+                    (parseFloat(document.getElementById('pd07InMedium').value) || 0) +
+                    (parseFloat(document.getElementById('pd07InMidget').value) || 0) +
+                    (parseFloat(document.getElementById('pd07InTiny').value) || 0);
+        document.getElementById('pd07TotalLbl').textContent = 'TOTAL INGRESO A DEPÓSITO';
+        document.getElementById('pd07TotalVal').textContent = `${fmtNum(tot, 1)} kg`;
+        document.getElementById('pd07SaldoProy').textContent = `${fmtNum(saldos.total + tot, 1)} kg`;
+      } else {
+        const tot = CALIBRES_4.reduce((a, c) => a + (parseFloat(document.getElementById(`pd07Out_${c.key}_kg`).value) || 0), 0);
+        document.getElementById('pd07TotalLbl').textContent = 'TOTAL SALIDA A SANCOCHADO';
+        document.getElementById('pd07TotalVal').textContent = `${fmtNum(tot, 1)} kg`;
+        document.getElementById('pd07SaldoProy').textContent = `${fmtNum(saldos.total - tot, 1)} kg`;
+      }
+    }
+
+    async function guardarPd07() {
+      const hdr = getSharedHdr();
+      if (!hdr.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
+
+      const ingreso = { large: 0, medium: 0, midget: 0, tiny: 0 };
+      const salida = { large: {}, medium: {}, midget: {}, tiny: {} };
+      let fecha = todayISO(), plla = null, totIn = 0, totOut = 0;
+
+      if (STATE.pd07Mode === 'INGRESO') {
+        fecha = document.getElementById('pd07FechaIn').value || todayISO();
+        ingreso.large = parseFloat(document.getElementById('pd07InLarge').value) || 0;
+        ingreso.medium = parseFloat(document.getElementById('pd07InMedium').value) || 0;
+        ingreso.midget = parseFloat(document.getElementById('pd07InMidget').value) || 0;
+        ingreso.tiny = parseFloat(document.getElementById('pd07InTiny').value) || 0;
+        totIn = ingreso.large + ingreso.medium + ingreso.midget + ingreso.tiny;
+        if (totIn <= 0) { showToast('Ingresa kilos en al menos un calibre', true); return; }
+      } else {
+        fecha = document.getElementById('pd07FechaOut').value || todayISO();
+        plla = parseInt(document.getElementById('pd07Plla').value, 10) || 1;
+        CALIBRES_4.forEach(c => {
+          const kg = parseFloat(document.getElementById(`pd07Out_${c.key}_kg`).value) || 0;
+          const h = parseFloat(document.getElementById(`pd07Out_${c.key}_h`).value) || null;
+          const corte = parseFloat(document.getElementById(`pd07Out_${c.key}_c`).value) || null;
+          const caja = parseFloat(document.getElementById(`pd07Out_${c.key}_p`).value) || null;
+          salida[c.key] = { kg, h, corte, caja };
+          totOut += kg;
+        });
+        if (totOut <= 0) { showToast('Ingresa kilos de salida en al menos un calibre', true); return; }
+      }
+
+      const btn = document.getElementById('btnSavePd07');
+      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      try {
+        const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, null);
+        await sbFetch('registros_produccion', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify({
+            lote_id: loteId,
+            codigo_registro: 'RC.PD.07',
+            fecha_registro: fecha,
+            planilla: plla ? `PLLA ${plla}` : 'ING-DEP',
+            responsable_control: hdr.responsable_control || STATE.user.nombre,
+            responsable_seguimiento: STATE.user.nombre,
+            kilos_entrada: totIn || null,
+            kilos_salida: totOut || null,
+            datos_payload: { ...hdr, tipo_mov: STATE.pd07Mode, n_plla: plla, fecha, ingreso, salida, totIn, totOut, version_quirurgica: 1 },
+            estado_drive: 'PENDIENTE',
+            drive_tab_name: hdr.lote_proveedor,
+            origen: 'APP_WEB',
+          }),
+        });
+        showToast('✅ Movimiento guardado en RC.PD.07');
+        ['pd07InLarge', 'pd07InMedium', 'pd07InMidget', 'pd07InTiny'].forEach(id => document.getElementById(id).value = '');
+        CALIBRES_4.forEach(c => { document.getElementById(`pd07Out_${c.key}_kg`).value = ''; });
+        toggleSharedHeader(false);
+        await loadLoteRowsForCurrentReg();
+      } catch (err) {
+        showToast('Error: ' + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Guardar Movimiento';
+      }
+    }
+
+    function renderPd07List() {
+      const { nextPlla } = computePd07Saldos();
+      document.getElementById('pd07Plla').value = nextPlla;
+      document.getElementById('pd07Count').textContent = STATE.loteRows.length;
+      const box = document.getElementById('pd07RowsList');
+      if (!STATE.loteRows.length) { box.innerHTML = 'Sin movimientos cargados para este lote.'; return; }
+      box.innerHTML = STATE.loteRows.map(r => {
+        const dp = r.datos_payload || {};
+        const isIn = dp.tipo_mov === 'INGRESO' || (r.kilos_entrada > 0 && !r.kilos_salida);
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+            <div>
+              <span class="chip ${isIn ? 'green' : ''}">${isIn ? '📥 INGRESO DEP.' : `📤 PLLA ${dp.n_plla ?? ''}`}</span>
+              · <strong>${r.fecha_registro}</strong>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:12px; margin-left:6px;">
+                <b>${fmtNum(isIn ? r.kilos_entrada : r.kilos_salida, 0)} kg</b>
+              </span>
+            </div>
+            <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+          </div>`;
+      }).join('');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // GENERADOR DE HOJAS EXCEL OFICIALES (01, 03, 05, 07)
+    // ═══════════════════════════════════════════════════════════
     function buildCpExcelHtml(cp) {
       const m = cp.resumen || {};
       const pesadas = cp.pesadas || [];
       let rowsHtml = '';
       for (let i = 0; i < 10; i++) {
-        const p1 = pesadas[i] || {};
-        const p2 = pesadas[10 + i] || {};
-        const p3 = pesadas[20 + i] || {};
-        const p4 = pesadas[30 + i] || {};
-        rowsHtml += `
-          <tr>
-            <td class="num">${p1.sacos ?? ''}</td><td class="num">${p1.kg ?? ''}</td>
-            <td class="num">${p2.sacos ?? ''}</td><td class="num">${p2.kg ?? ''}</td>
-            <td class="num">${p3.sacos ?? ''}</td><td class="num">${p3.kg ?? ''}</td>
-            <td class="num">${p4.sacos ?? ''}</td><td class="num">${p4.kg ?? ''}</td>
-          </tr>
-        `;
+        const p1 = pesadas[i] || {}, p2 = pesadas[10 + i] || {}, p3 = pesadas[20 + i] || {}, p4 = pesadas[30 + i] || {};
+        rowsHtml += `<tr>
+          <td class="num">${p1.sacos ?? ''}</td><td class="num">${p1.kg ?? ''}</td>
+          <td class="num">${p2.sacos ?? ''}</td><td class="num">${p2.kg ?? ''}</td>
+          <td class="num">${p3.sacos ?? ''}</td><td class="num">${p3.kg ?? ''}</td>
+          <td class="num">${p4.sacos ?? ''}</td><td class="num">${p4.kg ?? ''}</td>
+        </tr>`;
       }
       const oSum = [0,1,2,3].map(o => {
         const sl = pesadas.slice(o*10, (o+1)*10);
@@ -1046,18 +1826,17 @@
       const chk = cp.condiciones_transporte || {};
       return `
         <table class="cp-sheet">
-          <tr><th colspan="3">BENEFICIADORA INGAMA</th><th colspan="3">REGISTRO: RECEPCIÓN DE MATERIA PRIMA</th><th colspan="2">RC.PD.01 · No. ${cp.cp_numero}</th></tr>
-          <tr><td colspan="4"><strong>Resp. Control:</strong> ${cp.responsable_control || '—'}</td><td colspan="4"><strong>Resp. Seguimiento:</strong> ${cp.responsable_seguimiento || '—'}</td></tr>
-          <tr><td colspan="2"><strong>Tipo:</strong> ${cp.tipo_mp || '—'}</td><td colspan="2"><strong>Lugar:</strong> ${cp.lugar_recepcion || '—'}</td><td colspan="2"><strong>Fecha:</strong> ${cp.fecha_recepcion || '—'}</td><td colspan="2"><strong>Depósito:</strong> ${cp.no_deposito || '—'}</td></tr>
-          <tr><td colspan="3"><strong>Proveedor:</strong> ${cp.proveedor || '—'}</td><td colspan="3"><strong>Lote Proveedor:</strong> ${cp.lote_proveedor || '—'}</td><td colspan="2"><strong>Lote Traz.:</strong> ${cp.lote_trazabilidad || '—'}</td></tr>
-          <tr><td colspan="3"><strong>Depto:</strong> ${cp.departamento || '—'}</td><td colspan="3"><strong>Provincia:</strong> ${cp.provincia || '—'}</td><td colspan="2"><strong>Municipio:</strong> ${cp.municipio || '—'}</td></tr>
-          <tr><td colspan="2"><strong>Guía:</strong> ${cp.guia_transporte || '—'}</td><td colspan="2"><strong>Nota Venta:</strong> ${cp.nota_venta || '—'}</td><td colspan="2"><strong>CFO:</strong> ${cp.cfo || '—'}</td><td colspan="2"><strong>Cert.:</strong> ${cp.codigo_certificadora || '—'}</td></tr>
-          <tr><td colspan="3"><strong>Conductor:</strong> ${cp.conductor || '—'}</td><td colspan="2"><strong>C.I.:</strong> ${cp.ci_conductor || '—'}</td><td colspan="3"><strong>Placa/Vehículo:</strong> ${cp.placa || '—'} ${cp.marca || ''} ${cp.color || ''}</td></tr>
+          <tr><th colspan="2">BENEFICIADORA INGAMA</th><th colspan="4">RECEPCIÓN DE MATERIA PRIMA</th><th colspan="2">RC.PD.01 · No. ${cp.cp_numero}</th></tr>
+          <tr><td colspan="4"><b>Resp. Control:</b> ${cp.responsable_control || '—'}</td><td colspan="4"><b>Resp. Seguimiento:</b> ${cp.responsable_seguimiento || '—'}</td></tr>
+          <tr><td colspan="2"><b>Tipo:</b> ${cp.tipo_mp || '—'}</td><td colspan="2"><b>Lugar:</b> ${cp.lugar_recepcion || '—'}</td><td colspan="2"><b>Fecha:</b> ${cp.fecha_recepcion || '—'}</td><td colspan="2"><b>Depósito:</b> ${cp.no_deposito || '—'}</td></tr>
+          <tr><td colspan="3"><b>Proveedor:</b> ${cp.proveedor || '—'}</td><td colspan="3"><b>Lote Proveedor:</b> ${cp.lote_proveedor || '—'}</td><td colspan="2"><b>Lote Traz.:</b> ${cp.lote_trazabilidad || '—'}</td></tr>
+          <tr><td colspan="3"><b>Depto:</b> ${cp.departamento || '—'}</td><td colspan="3"><b>Provincia:</b> ${cp.provincia || '—'}</td><td colspan="2"><b>Municipio:</b> ${cp.municipio || '—'}</td></tr>
+          <tr><td colspan="2"><b>Guía:</b> ${cp.guia_transporte || '—'}</td><td colspan="2"><b>Nota Venta:</b> ${cp.nota_venta || '—'}</td><td colspan="2"><b>CFO:</b> ${cp.cfo || '—'}</td><td colspan="2"><b>Cert.:</b> ${cp.codigo_certificadora || '—'}</td></tr>
+          <tr><td colspan="3"><b>Conductor:</b> ${cp.conductor || '—'}</td><td colspan="2"><b>C.I.:</b> ${cp.ci_conductor || '—'}</td><td colspan="3"><b>Vehículo:</b> ${cp.placa || '—'} ${cp.marca || ''} ${cp.color || ''}</td></tr>
           <tr><th colspan="8">CONDICIONES DE TRANSPORTE</th></tr>
           <tr><td colspan="2">Físicos: <b>${chk.fisicos ? 'SÍ' : 'NO'}</b></td><td colspan="2">Químicos: <b>${chk.quimicos ? 'SÍ' : 'NO'}</b></td><td colspan="2">Biológicos: <b>${chk.biologicos ? 'SÍ' : 'NO'}</b></td><td colspan="2">Estado Transp.: <b>${chk.estado_transporte ? 'SÍ' : 'NO'}</b></td></tr>
-          <tr><th colspan="8">CONTROL DE PESO</th></tr>
           <tr><th colspan="2">Orden 1</th><th colspan="2">Orden 2</th><th colspan="2">Orden 3</th><th colspan="2">Orden 4</th></tr>
-          <tr><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th></tr>
+          <tr class="subhead"><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th><th># Sacos</th><th>Kg</th></tr>
           ${rowsHtml}
           <tr class="tot">
             <td class="num">${oSum[0].s}</td><td class="num">${fmtNum(oSum[0].k,1)}</td>
@@ -1065,166 +1844,282 @@
             <td class="num">${oSum[2].s}</td><td class="num">${fmtNum(oSum[2].k,1)}</td>
             <td class="num">${oSum[3].s}</td><td class="num">${fmtNum(oSum[3].k,1)}</td>
           </tr>
-          <tr><th colspan="8">RESUMEN Y DESCUENTOS</th></tr>
-          <tr><td colspan="2"><strong>Total Sacos:</strong> ${m.totalSacos ?? 0}</td><td colspan="2"><strong>Peso Bruto:</strong> ${fmtNum(m.pesoBruto,2)} kg</td><td colspan="2"><strong>Desc. Sacos (×0.3):</strong> ${fmtNum(m.descSacos,2)} kg</td><td colspan="2"><strong>Impurezas/Corte:</strong> ${fmtNum((m.impurezas||0)+(m.corte||0),2)} kg</td></tr>
-          <tr class="tot"><td colspan="3">TOTAL DESCUENTOS: ${fmtNum(m.totalDesc,2)} kg</td><td colspan="3">PESO NETO: ${fmtNum(m.pesoNeto,2)} kg</td><td colspan="2">CAJAS (${m.pesoCaja ?? 22.6} kg): ${fmtNum(m.totalCajas,2)}</td></tr>
-          <tr><td colspan="8"><strong>¿LA MATERIA PRIMA CUMPLE CON LOS REQUISITOS ESTABLECIDOS?</strong> ${chk.cumple_mp ? 'SÍ' : 'NO'}</td></tr>
-        </table>
-      `;
+          <tr><td colspan="2"><b>Total Sacos:</b> ${m.totalSacos ?? 0}</td><td colspan="2"><b>Peso Bruto:</b> ${fmtNum(m.pesoBruto,2)} kg</td><td colspan="2"><b>Desc. Sacos (×0.3):</b> ${fmtNum(m.descSacos,2)} kg</td><td colspan="2"><b>Imp./Corte:</b> ${fmtNum((m.impurezas||0)+(m.corte||0),2)} kg</td></tr>
+          <tr class="tot"><td colspan="3">TOTAL DESCUENTOS: ${fmtNum(m.totalDesc,2)} kg</td><td colspan="3">PESO NETO: ${fmtNum(m.pesoNeto,2)} kg</td><td colspan="2">CAJAS (${m.pesoCaja ?? 22.6}): ${fmtNum(m.totalCajas,2)}</td></tr>
+          <tr><td colspan="8"><b>¿LA MATERIA PRIMA CUMPLE CON LOS REQUISITOS?</b> ${chk.cumple_mp ? 'SÍ' : 'NO'}</td></tr>
+        </table>`;
     }
 
-    function openCpExcelModal() {
-      const cp = buildCurrentCpObject();
-      STATE.previewCpData = cp;
-      document.getElementById('modalCpTitle').textContent = `RC.PD.01 — Hoja CP ${cp.cp_numero}`;
-      document.getElementById('modalCpBody').innerHTML = buildCpExcelHtml(cp);
-      document.getElementById('cpExcelModal').classList.add('open');
+    function buildPd03ExcelHtml() {
+      const hdr = getSharedHdr();
+      let acumBol = 0, acumKg = 0;
+      let sBL = 0, sKL = 0, sBM = 0, sKM = 0, sBZ = 0, sKZ = 0, sBD = 0, sKD = 0, sBT = 0, sKT = 0, sOt = 0, sHu = 0;
+      const cantLote = hdr.cantidad_kg_lote || 0;
+
+      const bodyRows = STATE.loteRows.map(r => {
+        const dp = r.datos_payload || {};
+        const bL = Number(dp.bLarge)||0, kL = Number(dp.kLarge ?? bL*60)||0;
+        const bM = Number(dp.bMed)||0,   kM = Number(dp.kMed ?? bM*60)||0;
+        const bZ = Number(dp.bMez)||0,   kZ = Number(dp.kMez ?? bZ*60)||0;
+        const bD = Number(dp.bMid)||0,   kD = Number(dp.kMid ?? bD*60)||0;
+        const bT = Number(dp.bTin)||0,   kT = Number(dp.kTin ?? bT*60)||0;
+        const ot = Number(dp.otrosKg)||0, hu = Number(dp.humedadKg)||0;
+        const tB = bL + bM + bZ + bD + bT;
+        const tK = kL + kM + kZ + kD + kT || Number(r.kilos_salida) || 0;
+        acumBol += tB; acumKg += tK;
+        sBL+=bL; sKL+=kL; sBM+=bM; sKM+=kM; sBZ+=bZ; sKZ+=kZ; sBD+=bD; sKD+=kD; sBT+=bT; sKT+=kT; sOt+=ot; sHu+=hu;
+        const saldoFila = cantLote > 0 ? (cantLote - acumKg) : 0;
+        return `<tr>
+          <td>${r.fecha_registro}</td><td class="num">${dp.zaranda ?? 2}</td>
+          <td class="num">${bL}</td><td class="num">${fmtNum(kL,0)}</td>
+          <td class="num">${bM}</td><td class="num">${fmtNum(kM,0)}</td>
+          <td class="num">${bZ}</td><td class="num">${fmtNum(kZ,0)}</td>
+          <td class="num">${bD}</td><td class="num">${fmtNum(kD,0)}</td>
+          <td class="num">${bT}</td><td class="num">${fmtNum(kT,0)}</td>
+          <td class="num">${fmtNum(ot,1)}</td><td class="num">${fmtNum(hu,1)}</td>
+          <td class="num"><b>${tB}</b></td><td class="num"><b>${fmtNum(tK,0)}</b></td>
+          <td class="num">${acumBol}</td><td class="num">${fmtNum(acumKg,0)}</td>
+          <td class="num">${cantLote > 0 ? fmtNum(saldoFila,1) : '—'}</td>
+        </tr>`;
+      }).join('');
+
+      const saldoFinal = cantLote > 0 ? (cantLote - acumKg - sOt - sHu) : 0;
+      return `
+        <table class="cp-sheet">
+          <tr><th colspan="4">BENEFICIADORA INGAMA</th><th colspan="11">REGISTRO: PRE - LIMPIEZA Y CLASIFICADO</th><th colspan="4">RC.PD.03 · Rev. 01</th></tr>
+          <tr><td colspan="6"><b>Resp. Control:</b> ${hdr.responsable_control || '—'}</td><td colspan="6"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'}</td><td colspan="4"><b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="3"><b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'}</td></tr>
+          <tr><td colspan="8"><b>Transportista:</b> ${hdr.transportista || '—'} · <b>Camión Apto:</b> ${hdr.camion_apto}</td><td colspan="5"><b>Característica:</b> ${hdr.caracteristica}</td><td colspan="6"><b>Cantidad Kg Lote:</b> ${fmtNum(cantLote, 1)} kg</td></tr>
+          <tr>
+            <th rowspan="2">FECHA</th><th rowspan="2">No. Zaranda</th>
+            <th colspan="2">LARGE</th><th colspan="2">MEDIUM</th><th colspan="2">MEZCLADA</th><th colspan="2">MIDGET</th><th colspan="2">TINNY</th>
+            <th rowspan="2">OTROS (Kg)</th><th rowspan="2">Pérd. Hum. (Kg)</th>
+            <th rowspan="2">BOLSAS</th><th rowspan="2">KILOS</th>
+            <th rowspan="2">Acum. Bolsas</th><th rowspan="2">Acum. Kg</th><th rowspan="2">Saldo MPH Sin Clasif.</th>
+          </tr>
+          <tr class="subhead"><th>Bolsas</th><th>Kg</th><th>Bolsas</th><th>Kg</th><th>Bolsas</th><th>Kg</th><th>Bolsas</th><th>Kg</th><th>Bolsas</th><th>Kg</th></tr>
+          ${bodyRows || '<tr><td colspan="19" style="text-align:center; padding:18px;">Sin días registrados aún</td></tr>'}
+          <tr class="tot">
+            <td colspan="2">TOTAL</td>
+            <td class="num">${sBL}</td><td class="num">${fmtNum(sKL,0)}</td>
+            <td class="num">${sBM}</td><td class="num">${fmtNum(sKM,0)}</td>
+            <td class="num">${sBZ}</td><td class="num">${fmtNum(sKZ,0)}</td>
+            <td class="num">${sBD}</td><td class="num">${fmtNum(sKD,0)}</td>
+            <td class="num">${sBT}</td><td class="num">${fmtNum(sKT,0)}</td>
+            <td class="num">${fmtNum(sOt,1)}</td><td class="num">${fmtNum(sHu,1)}</td>
+            <td class="num">${acumBol}</td><td class="num">${fmtNum(acumKg,0)}</td>
+            <td></td><td></td>
+            <td class="num">${cantLote > 0 ? fmtNum(saldoFinal,1) : '—'}</td>
+          </tr>
+        </table>`;
     }
 
-    function openSavedCp(idx) {
+    function buildPd05ExcelHtml() {
+      const hdr = getSharedHdr();
+      let gCal = { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0 };
+      let gIn = 0, gBueno = 0, gNegra = 0, gImp = 0, gHum = 0, gBalance = 0, gMerma = 0;
+
+      const corridasHtml = STATE.loteRows.map((r, idx) => {
+        const dp = r.datos_payload || {};
+        const cils = dp.cilindros || { 1: {}, 2: {}, 3: {} };
+        const m = dp.metricas || {};
+        gIn += Number(m.totIngreso ?? r.kilos_entrada) || 0;
+        gBueno += Number(m.pesoBueno ?? r.kilos_salida) || 0;
+        gNegra += Number(m.negra) || 0;
+        gImp += Number(m.impurezas) || 0;
+        gHum += Number(m.humedadKg) || 0;
+        gBalance += Number(m.totBalance) || 0;
+        gMerma += Number(m.mermaKg ?? r.merma_kg) || 0;
+
+        return [1, 2, 3].map(cNum => {
+          const cObj = cils[cNum] || {};
+          let rowSum = 0;
+          const calCells = CALIBRES_5.map(cal => {
+            const d = cObj[cal.key] || {};
+            const p = Number(d.peso) || 0;
+            rowSum += p;
+            gCal[cal.key] += p;
+            return `<td class="num">${p ? fmtNum(p,0) : ''}</td><td class="num">${d.h_in || ''}</td><td class="num">${d.h_out || ''}</td>`;
+          }).join('');
+
+          const salidaCells = cNum === 1 ? `
+            <td class="num" rowspan="3"><b>${fmtNum(m.pesoBueno ?? r.kilos_salida, 0)}</b></td>
+            <td class="num" rowspan="3">${fmtNum(m.negra, 1)}</td>
+            <td class="num" rowspan="3">${fmtNum(m.impurezas, 1)}</td>
+            <td class="num" rowspan="3">${fmtNum(m.humedadKg, 1)}</td>
+            <td class="num" rowspan="3"><b>${fmtNum(m.totBalance, 0)}</b></td>
+            <td class="num" rowspan="3"><b>${fmtNum(m.mermaKg ?? r.merma_kg, 1)}</b></td>
+            <td class="num" rowspan="3"><b>${fmtNum(m.mermaPct ?? r.merma_pct, 2)}%</b></td>
+          ` : '';
+
+          return `<tr>
+            ${cNum === 1 ? `<td rowspan="3" class="num"><b>${dp.proceso_numero ?? (idx + 1)}</b></td>` : ''}
+            <td class="num">${cNum}</td>
+            <td>${dp.fecha_ingreso || r.fecha_registro}</td>
+            <td>${dp.fecha_salida || r.fecha_registro}</td>
+            <td>${dp.presion_caldero || '8-9'}</td>
+            ${calCells}
+            <td class="num"><b>${fmtNum(rowSum, 0)}</b></td>
+            ${salidaCells}
+          </tr>`;
+        }).join('');
+      }).join('');
+
+      const gMermaPct = gIn > 0 ? (gMerma * 100) / gIn : 0;
+      return `
+        <table class="cp-sheet">
+          <tr><th colspan="5">BENEFICIADORA INGAMA</th><th colspan="17">CONTROL DE INGRESO DE ALMENDRA A CILINDROS (PPRO-03)</th><th colspan="6">RC.PD.05 · Rev. 01</th></tr>
+          <tr><td colspan="7"><b>Lote Proveedor:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="7"><b>Lote Ingama:</b> ${hdr.lote_trazabilidad || '—'}</td><td colspan="7"><b>Resp. Control:</b> ${hdr.responsable_control || '—'}</td><td colspan="7"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'}</td></tr>
+          <tr>
+            <th rowspan="2">Proc.</th><th rowspan="2">Cil.</th><th rowspan="2">F. Ingreso</th><th rowspan="2">F. Salida</th><th rowspan="2">P° Cald.</th>
+            <th colspan="3">LARGE</th><th colspan="3">MEDIUM</th><th colspan="3">MEZCLADA</th><th colspan="3">MIDGET</th><th colspan="3">TINY</th>
+            <th rowspan="2">TOTAL ING.</th>
+            <th rowspan="2">Peso Bueno</th><th rowspan="2">Alm. Negra</th><th rowspan="2">Otras Imp.</th><th rowspan="2">Humedad</th><th rowspan="2">TOTAL SAL.</th><th rowspan="2">MERMA Kg</th><th rowspan="2">MERMA %</th>
+          </tr>
+          <tr class="subhead">
+            <th>Peso</th><th>%Hi</th><th>%Hs</th><th>Peso</th><th>%Hi</th><th>%Hs</th><th>Peso</th><th>%Hi</th><th>%Hs</th><th>Peso</th><th>%Hi</th><th>%Hs</th><th>Peso</th><th>%Hi</th><th>%Hs</th>
+          </tr>
+          ${corridasHtml || '<tr><td colspan="28" style="text-align:center; padding:18px;">Sin corridas registradas aún</td></tr>'}
+          <tr class="tot">
+            <td colspan="5">TOTAL LOTE</td>
+            <td class="num">${fmtNum(gCal.large,0)}</td><td></td><td></td>
+            <td class="num">${fmtNum(gCal.medium,0)}</td><td></td><td></td>
+            <td class="num">${fmtNum(gCal.mezclada,0)}</td><td></td><td></td>
+            <td class="num">${fmtNum(gCal.midget,0)}</td><td></td><td></td>
+            <td class="num">${fmtNum(gCal.tiny,0)}</td><td></td><td></td>
+            <td class="num">${fmtNum(gIn,0)}</td>
+            <td class="num">${fmtNum(gBueno,0)}</td><td class="num">${fmtNum(gNegra,1)}</td><td class="num">${fmtNum(gImp,1)}</td><td class="num">${fmtNum(gHum,1)}</td><td class="num">${fmtNum(gBalance,0)}</td>
+            <td class="num">${fmtNum(gMerma,1)}</td><td class="num">${fmtNum(gMermaPct,2)}%</td>
+          </tr>
+        </table>`;
+    }
+
+    function buildPd07ExcelHtml() {
+      const hdr = getSharedHdr();
+      const s = { large: 0, medium: 0, midget: 0, tiny: 0 };
+      const sumIn = { large: 0, medium: 0, midget: 0, tiny: 0, tot: 0 };
+      const sumOut = { large: 0, medium: 0, midget: 0, tiny: 0, tot: 0 };
+
+      const rowsHtml = STATE.loteRows.map(r => {
+        const dp = r.datos_payload || {};
+        const ing = dp.ingreso || {};
+        const sal = dp.salida || {};
+        const isIn = dp.tipo_mov === 'INGRESO';
+
+        const iL = Number(ing.large)||0, iM = Number(ing.medium)||0, iD = Number(ing.midget)||0, iT = Number(ing.tiny)||0;
+        const rowInTot = iL + iM + iD + iT;
+        sumIn.large+=iL; sumIn.medium+=iM; sumIn.midget+=iD; sumIn.tiny+=iT; sumIn.tot+=rowInTot;
+
+        const oL = sal.large||{}, oM = sal.medium||{}, oD = sal.midget||{}, oT = sal.tiny||{};
+        const kL = Number(oL.kg)||0, kM = Number(oM.kg)||0, kD = Number(oD.kg)||0, kT = Number(oT.kg)||0;
+        const rowOutTot = kL + kM + kD + kT;
+        sumOut.large+=kL; sumOut.medium+=kM; sumOut.midget+=kD; sumOut.tiny+=kT; sumOut.tot+=rowOutTot;
+
+        s.large += iL - kL; s.medium += iM - kM; s.midget += iD - kD; s.tiny += iT - kT;
+        const sTot = s.large + s.medium + s.midget + s.tiny;
+
+        return `<tr>
+          <td>${isIn ? r.fecha_registro : ''}</td>
+          <td class="num">${iL || ''}</td><td class="num">${iM || ''}</td><td class="num">${iD || ''}</td><td class="num">${iT || ''}</td>
+          <td class="num"><b>${rowInTot || ''}</b></td>
+          <td class="num">${dp.n_plla || ''}</td><td>${!isIn ? r.fecha_registro : ''}</td>
+          <td class="num">${kL || ''}</td><td class="num">${oL.h ?? ''}</td><td class="num">${oL.corte ?? ''}</td><td class="num">${kL ? (oL.caja ?? '') : ''}</td>
+          <td class="num">${kM || ''}</td><td class="num">${oM.h ?? ''}</td><td class="num">${oM.corte ?? ''}</td><td class="num">${kM ? (oM.caja ?? '') : ''}</td>
+          <td class="num">${kD || ''}</td><td class="num">${oD.h ?? ''}</td><td class="num">${oD.corte ?? ''}</td><td class="num">${kD ? (oD.caja ?? '') : ''}</td>
+          <td class="num">${kT || ''}</td><td class="num">${oT.h ?? ''}</td><td class="num">${oT.corte ?? ''}</td><td class="num">${kT ? (oT.caja ?? '') : ''}</td>
+          <td class="num"><b>${rowOutTot || ''}</b></td>
+          <td class="num">${fmtNum(s.large,0)}</td><td class="num">${fmtNum(s.medium,0)}</td><td class="num">${fmtNum(s.midget,0)}</td><td class="num">${fmtNum(s.tiny,0)}</td>
+          <td class="num"><b>${fmtNum(sTot,0)}</b></td>
+        </tr>`;
+      }).join('');
+
+      const mermaDep = sumIn.tot - sumOut.tot;
+      return `
+        <table class="cp-sheet">
+          <tr><th colspan="6">BENEFICIADORA INGAMA</th><th colspan="19">INGRESO Y SALIDA DE MPSC A SANCOCHADO</th><th colspan="5">RC.PD.07 · Rev. 01</th></tr>
+          <tr><td colspan="8"><b>Lote Proveedor:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="8"><b>Lote Trazabilidad:</b> ${hdr.lote_trazabilidad || '—'}</td><td colspan="7"><b>Caract.:</b> ${hdr.caracteristica}</td><td colspan="7"><b>Seguimiento:</b> ${hdr.responsable_seguimiento || '—'}</td></tr>
+          <tr>
+            <th colspan="6">INGRESO A DEPÓSITOS [Kg]</th>
+            <th colspan="19">SALIDA A SANCOCHADO [Kg]</th>
+            <th colspan="5">SALDOS EN DEPÓSITO [Kg]</th>
+          </tr>
+          <tr class="subhead">
+            <th>F. Ing.</th><th>LARGE</th><th>MEDIUM</th><th>MIDGET</th><th>TINY</th><th>TOTAL</th>
+            <th>Plla</th><th>F. Sanc.</th>
+            <th>LARGE</th><th>%H</th><th>%C</th><th>Caja</th>
+            <th>MEDIUM</th><th>%H</th><th>%C</th><th>Caja</th>
+            <th>MIDGET</th><th>%H</th><th>%C</th><th>Caja</th>
+            <th>TINY</th><th>%H</th><th>%C</th><th>Caja</th>
+            <th>TOTAL SAL.</th>
+            <th>LARGE</th><th>MEDIUM</th><th>MIDGET</th><th>TINY</th><th>TOTAL SALDO</th>
+          </tr>
+          ${rowsHtml || '<tr><td colspan="30" style="text-align:center; padding:18px;">Sin movimientos aún</td></tr>'}
+          <tr class="tot">
+            <td>TOTAL</td>
+            <td class="num">${fmtNum(sumIn.large,0)}</td><td class="num">${fmtNum(sumIn.medium,0)}</td><td class="num">${fmtNum(sumIn.midget,0)}</td><td class="num">${fmtNum(sumIn.tiny,0)}</td><td class="num">${fmtNum(sumIn.tot,0)}</td>
+            <td colspan="2">TOTAL SALIDA</td>
+            <td class="num">${fmtNum(sumOut.large,0)}</td><td colspan="3"></td>
+            <td class="num">${fmtNum(sumOut.medium,0)}</td><td colspan="3"></td>
+            <td class="num">${fmtNum(sumOut.midget,0)}</td><td colspan="3"></td>
+            <td class="num">${fmtNum(sumOut.tiny,0)}</td><td colspan="3"></td>
+            <td class="num">${fmtNum(sumOut.tot,0)}</td>
+            <td colspan="4">Dif. / Saldo Final Depósito:</td><td class="num">${fmtNum(mermaDep,0)} kg</td>
+          </tr>
+        </table>`;
+    }
+
+    function openExcelPreview(code) {
+      let html = '', title = '', sheet = 'Hoja1', fname = `${code}.xls`;
+      if (code === 'RC.PD.01') {
+        const cp = buildCurrentCpObject();
+        html = buildCpExcelHtml(cp);
+        sheet = cp.cp_numero || '000001';
+        title = `RC.PD.01 — Hoja CP ${sheet}`;
+        fname = `RC.PD.01_CP_${sheet}.xls`;
+      } else {
+        const lp = getSharedHdr().lote_proveedor || 'SIN_LOTE';
+        sheet = lp.slice(0, 30);
+        title = `${code} — Pestaña Lote: ${lp}`;
+        fname = `${code}_${lp.replace(/\s+/g, '_')}.xls`;
+        if (code === 'RC.PD.03') html = buildPd03ExcelHtml();
+        if (code === 'RC.PD.05') html = buildPd05ExcelHtml();
+        if (code === 'RC.PD.07') html = buildPd07ExcelHtml();
+      }
+      STATE.excelExportHtml = html;
+      STATE.excelExportSheetName = sheet;
+      STATE.excelExportFilename = fname;
+      document.getElementById('modalExcelTitle').textContent = title;
+      document.getElementById('modalExcelBody').innerHTML = html;
+      document.getElementById('excelModal').classList.add('open');
+    }
+
+    function openSavedCpExcel(idx) {
       const row = STATE.recentCps[idx];
       if (!row || !row.datos_payload) return;
       const cp = row.datos_payload;
-      STATE.previewCpData = cp;
-      document.getElementById('modalCpTitle').textContent = `RC.PD.01 — Hoja CP ${cp.cp_numero || row.planilla}`;
-      document.getElementById('modalCpBody').innerHTML = buildCpExcelHtml(cp);
-      document.getElementById('cpExcelModal').classList.add('open');
+      const sheet = cp.cp_numero || row.planilla || '000001';
+      STATE.excelExportHtml = buildCpExcelHtml(cp);
+      STATE.excelExportSheetName = sheet;
+      STATE.excelExportFilename = `RC.PD.01_CP_${sheet}.xls`;
+      document.getElementById('modalExcelTitle').textContent = `RC.PD.01 — Hoja CP ${sheet}`;
+      document.getElementById('modalExcelBody').innerHTML = STATE.excelExportHtml;
+      document.getElementById('excelModal').classList.add('open');
     }
 
-    function closeCpExcelModal() {
-      document.getElementById('cpExcelModal').classList.remove('open');
-    }
+    function closeExcelModal() { document.getElementById('excelModal').classList.remove('open'); }
 
-    function downloadCpExcel() {
-      const cp = STATE.previewCpData || buildCurrentCpObject();
-      const sheetName = cp.cp_numero || '000001';
-      const html = `
+    function downloadCurrentExcel() {
+      const doc = `
         <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-        <head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>${sheetName}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>
-        <body>${buildCpExcelHtml(cp)}</body></html>
-      `;
-      const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        <head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>${STATE.excelExportSheetName}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>
+        <body>${STATE.excelExportHtml}</body></html>`;
+      const blob = new Blob([doc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `RC.PD.01_CP_${sheetName}.xls`;
+      a.download = STATE.excelExportFilename;
       a.click();
     }
 
-    // ═══════════════════════════════════════════════════════════
-    // OTROS REGISTROS ASIGNADOS (RC.PD.03, 05, 07...)
-    // ═══════════════════════════════════════════════════════════
-    const OTHER_SPECS = {
-      'RC.PD.03': [
-        { key: 'lote_proveedor', label: 'Lote Proveedor', type: 'text', required: true, placeholder: 'ej. RG 01-CV' },
-        { key: 'fecha', label: 'Fecha', type: 'date', required: true },
-        { key: 'large_kg', label: 'Large (kg)', type: 'number', step: '0.1' },
-        { key: 'medium_kg', label: 'Medium (kg)', type: 'number', step: '0.1' },
-        { key: 'mezclada_kg', label: 'Mezclada (kg)', type: 'number', step: '0.1' },
-        { key: 'midget_kg', label: 'Midget (kg)', type: 'number', step: '0.1' },
-        { key: 'tiny_kg', label: 'Tiny (kg)', type: 'number', step: '0.1' },
-        { key: 'impurezas_kg', label: 'Impurezas (kg)', type: 'number', step: '0.1' },
-      ],
-      'RC.PD.05': [
-        { key: 'lote_proveedor', label: 'Lote Proveedor', type: 'text', required: true, placeholder: 'ej. RG 01-CV' },
-        { key: 'fecha', label: 'Fecha', type: 'date', required: true },
-        { key: 'cilindro', label: 'Cilindro Nº', type: 'text', placeholder: 'Cilindro 1' },
-        { key: 'calibre', label: 'Calibre', type: 'text', placeholder: 'Midget / Medium' },
-        { key: 'kilos_secado', label: 'Kilos Secado (kg)', type: 'number', step: '0.1', required: true },
-        { key: 'humedad_entrada', label: '%H Entrada', type: 'number', step: '0.1' },
-        { key: 'humedad_salida', label: '%H Salida (12-18%)', type: 'number', step: '0.1', required: true },
-        { key: 'temperatura_c', label: 'Temp. (°C)', type: 'number', step: '0.5' },
-      ],
-      'RC.PD.07': [
-        { key: 'lote_proveedor', label: 'Lote Proveedor', type: 'text', required: true, placeholder: 'ej. RG 01-CV' },
-        { key: 'fecha', label: 'Fecha', type: 'date', required: true },
-        { key: 'planilla', label: 'Nº Planilla', type: 'text', placeholder: 'PLLA 1' },
-        { key: 'medium_kg', label: 'Medium (kg)', type: 'number', step: '0.1' },
-        { key: 'midget_kg', label: 'Midget (kg)', type: 'number', step: '0.1' },
-        { key: 'kilos_ingreso', label: 'Kg Ingreso', type: 'number', step: '0.1' },
-        { key: 'kilos_salida', label: 'Kg Salida', type: 'number', step: '0.1' },
-      ],
-    };
-
-    function renderOtherForm(code) {
-      document.getElementById('otherFormTitle').textContent = `📝 ${code} — Nuevo Día`;
-      document.getElementById('otherCodeChip').textContent = code;
-      const fields = OTHER_SPECS[code] || [
-        { key: 'lote_proveedor', label: 'Lote Proveedor', type: 'text', required: true },
-        { key: 'fecha', label: 'Fecha', type: 'date', required: true },
-        { key: 'kilos_entrada', label: 'Kilos Entrada', type: 'number', step: '0.1' },
-        { key: 'kilos_salida', label: 'Kilos Salida', type: 'number', step: '0.1' },
-      ];
-      const today = new Date().toISOString().slice(0, 10);
-      document.getElementById('otherFormFields').innerHTML = fields.map(f => `
-        <div class="field">
-          <label>${f.label}</label>
-          <input type="${f.type}" id="of_${f.key}" data-okey="${f.key}" data-otype="${f.type}"
-                 ${f.step ? `step="${f.step}"` : ''} ${f.required ? 'required' : ''}
-                 value="${f.type === 'date' ? today : ''}" placeholder="${f.placeholder || ''}">
-        </div>
-      `).join('');
-    }
-
-    async function guardarOtherRegistro(e) {
-      e.preventDefault();
-      const code = STATE.selectedReg.codigo_registro;
-      const dp = {};
-      document.querySelectorAll('#otherFormFields input').forEach(inp => {
-        const v = inp.value.trim();
-        if (v !== '') dp[inp.dataset.okey] = inp.dataset.otype === 'number' ? Number(v) : v;
-      });
-      const loteProv = dp.lote_proveedor || 'SIN-LOTE';
-      try {
-        const loteId = await ensureLoteId(loteProv, '', 'CONVENCIONAL', null);
-        const kOut = dp.kilos_salida ?? dp.kilos_secado ?? ((dp.large_kg||0)+(dp.medium_kg||0)+(dp.mezclada_kg||0)+(dp.midget_kg||0)+(dp.tiny_kg||0) || null);
-        await sbFetch('registros_produccion', {
-          method: 'POST',
-          headers: { 'Prefer': 'return=representation' },
-          body: JSON.stringify({
-            lote_id: loteId,
-            codigo_registro: code,
-            fecha_registro: dp.fecha || new Date().toISOString().slice(0, 10),
-            planilla: dp.planilla || null,
-            responsable_control: STATE.user.nombre,
-            kilos_entrada: dp.kilos_ingreso ?? dp.kilos_entrada ?? kOut,
-            kilos_salida: kOut,
-            datos_payload: dp,
-            estado_drive: 'PENDIENTE',
-            origen: 'APP_WEB',
-          }),
-        });
-        showToast(`✅ Guardado en ${code}`);
-        renderOtherForm(code);
-        loadOtherRegistros();
-      } catch (err) {
-        showToast('Error: ' + err.message, true);
-      }
-    }
-
-    async function loadOtherRegistros() {
-      const code = STATE.selectedReg.codigo_registro;
-      const tbody = document.getElementById('otherTbody');
-      try {
-        const rows = await sbFetch(`registros_produccion?select=*&codigo_registro=eq.${encodeURIComponent(code)}&order=fecha_registro.desc,created_at.desc&limit=30`);
-        document.getElementById('otherThead').innerHTML = '<tr><th>Fecha</th><th>Lote</th><th class="num">Kg Entrada</th><th class="num">Kg Salida</th><th>Responsable</th></tr>';
-        if (!rows || !rows.length) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--ink-muted);">Sin registros aún.</td></tr>';
-          document.getElementById('otherTfoot').innerHTML = '';
-          return;
-        }
-        let sIn = 0, sOut = 0;
-        tbody.innerHTML = rows.map(r => {
-          sIn += Number(r.kilos_entrada || 0);
-          sOut += Number(r.kilos_salida || 0);
-          return `<tr><td>${r.fecha_registro}</td><td>${(r.datos_payload||{}).lote_proveedor || r.drive_tab_name || '—'}</td><td class="num">${fmtNum(r.kilos_entrada,1)}</td><td class="num">${fmtNum(r.kilos_salida,1)}</td><td>${r.responsable_control || '—'}</td></tr>`;
-        }).join('');
-        document.getElementById('otherTfoot').innerHTML = `<tr><td colspan="2">TOTAL (${rows.length})</td><td class="num">${fmtNum(sIn,1)}</td><td class="num">${fmtNum(sOut,1)}</td><td></td></tr>`;
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--danger);">${err.message}</td></tr>`;
-      }
-    }
-
-    // Restaurar sesión si existe
+    // Restaurar sesión activa
     const saved = localStorage.getItem(SESSION_KEY);
     if (saved) {
       try {
