@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>INGAMA Planta — Registros de Producción (RC.PD)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --ink-soft: #475569;
+      --ink-muted: #64748B;
+      --primary: #065F46;
+      --primary-hover: #047857;
+      --primary-soft: #ECFDF5;
+      --warn: #D97706;
+      --warn-soft: #FEF3C7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --excel-head: #143628;
+      --excel-grid: #CBD5E1;
+      --excel-total: #DCFCE7;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* ── Header Independiente de Planta (Sin vínculos al Dashboard) ── */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 11px; opacity: 0.85; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.24);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 6px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; }
+
+    .container {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* ── Selector de Lote + Registro RC.PD ── */
+    .context-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .context-bar { grid-template-columns: 1.1fr 1.4fr auto; align-items: end; }
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field select:focus, .field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.12);
+    }
+    .lote-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .lote-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+    .chip.green { background: var(--primary-soft); color: var(--primary); border-color: #A7F3D0; }
+
+    /* ── Switcher Móvil / Tablet ── */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 12px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.28);
+    }
+    .count-badge {
+      background: rgba(255,255,255,0.22);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .mode-btn:not(.active) .count-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* ── Workspace Responsive (Celular / Tablet / PC) ── */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .mode-switcher { display: none; }
+      .workspace { grid-template-columns: 420px 1fr; }
+      .workspace.excel-full { grid-template-columns: 1fr; }
+      .workspace.excel-full .panel-form { display: none; }
+    }
+    @media (max-width: 1023px) {
+      .panel-form.hidden-mobile, .panel-excel.hidden-mobile { display: none; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .full { grid-column: 1 / -1; }
+    .sub-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .sub-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .auto-calc-bar {
+      background: var(--primary-soft);
+      border: 1px solid #A7F3D0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; margin-top: 14px; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 8px; white-space: nowrap; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-excel { background: #166534; color: #fff; }
+    .btn-excel:hover { background: #14532D; }
+
+    /* ── KPI Strip ── */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .kpi-strip { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
+    .kpi-val {
+      font-size: 18px; font-weight: 800; color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 2px;
+    }
+    .kpi-val.green { color: var(--primary); }
+
+    /* ── Planilla Real estilo Excel ── */
+    .excel-header-box {
+      background: var(--excel-head);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .excel-header-box .doc-title { font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+    .excel-header-box .doc-sub { font-size: 11px; opacity: 0.88; margin-top: 3px; }
+    .excel-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--excel-grid);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      background: #fff;
+    }
+    table.excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 700px;
+    }
+    table.excel-table th, table.excel-table td {
+      border: 1px solid var(--excel-grid);
+      padding: 8px 10px;
+      white-space: nowrap;
+      text-align: left;
+    }
+    table.excel-table thead th {
+      background: #E8F0EC;
+      color: #0F291E;
+      font-weight: 800;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    table.excel-table tbody tr:nth-child(even) { background: #F8FAFC; }
+    table.excel-table tbody tr:hover { background: #ECFDF5; }
+    table.excel-table td.num, table.excel-table th.num {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    table.excel-table td.sticky-col, table.excel-table th.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: inherit;
+      box-shadow: 2px 0 4px rgba(0,0,0,0.06);
+    }
+    table.excel-table thead th.sticky-col { background: #DCE8E2; z-index: 4; }
+    table.excel-table tfoot td {
+      background: var(--excel-total) !important;
+      color: #064E3B;
+      font-weight: 800;
+      border-top: 2px solid #059669;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .btn-del {
+      background: transparent; border: none; color: var(--danger);
+      cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 4px;
+    }
+    .btn-del:hover { background: var(--danger-soft); }
+    .empty-state {
+      text-align: center; padding: 36px 16px;
+      color: var(--ink-muted); font-size: 13px; line-height: 1.6;
+    }
+
+    /* ── Modal Nuevo Lote ── */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 200;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 14px; padding: 18px;
+      width: 100%; max-width: 420px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #065F46; color: #fff; padding: 12px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      z-index: 999; display: none;
+    }
+    .toast.error { background: var(--danger); }
+    .desktop-only { display: none; }
+    @media (min-width: 1024px) { .desktop-only { display: inline-flex; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">IN</div>
+      <div>
+        <div class="brand-title">INGAMA Planta — Producción</div>
+        <div class="brand-sub">App Exclusiva de Registros Diarios (RC.PD)</div>
+      </div>
+    </div>
+    <span class="status-pill"><span class="status-dot"></span><span id="sbStatus">Conectando...</span></span>
+  </header>
+
+  <div class="container">
+    <!-- ── Selector de Lote y Registro RC.PD ── -->
+    <div class="context-bar">
+      <div class="field">
+        <label>1. Lote de Producción</label>
+        <div class="lote-row">
+          <select id="selectLote" onchange="onContextChange()">
+            <option value="">Cargando lotes...</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-outline" onclick="openNuevoLote()">+ Lote</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>2. Registro de Producción (RC.PD)</label>
+        <select id="selectRegistro" onchange="onContextChange()">
+          <option value="">Cargando registros...</option>
+        </select>
+      </div>
+      <div class="lote-meta" id="loteMetaChips"></div>
+    </div>
+
+    <!-- ── Switcher Celular / Tablet ── -->
+    <div class="mode-switcher">
+      <button type="button" class="mode-btn active" id="tabBtnForm" onclick="setMobileView('form')">
+        📝 Ingresar Datos
+      </button>
+      <button type="button" class="mode-btn" id="tabBtnExcel" onclick="setMobileView('excel')">
+        📊 Cómo Estamos (Excel) <span class="count-badge" id="badgeDias">0</span>
+      </button>
+    </div>
+
+    <!-- ── Espacio de Trabajo ── -->
+    <div class="workspace" id="workspace">
+
+      <!-- FORMULARIO DIARIO -->
+      <section class="card panel-form" id="panelForm">
+        <div class="card-header">
+          <div class="card-title">📝 Cargar Día de Producción</div>
+          <span class="chip green" id="formCodigoChip">RC.PD</span>
+        </div>
+
+        <form id="prodForm" onsubmit="guardarDia(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label>Fecha</label>
+              <input type="date" id="fFecha" required>
+            </div>
+            <div class="field">
+              <label>Turno</label>
+              <select id="fTurno">
+                <option value="Mañana">Mañana</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noche">Noche</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nº Planilla / CP / Malla</label>
+              <input type="text" id="fPlanilla" placeholder="ej. PLLA 4 / CP-08 / M-09">
+            </div>
+            <div class="field">
+              <label>Responsable</label>
+              <input type="text" id="fResponsable" placeholder="Nombre responsable" value="Bismark Forero">
+            </div>
+            <div class="field">
+              <label>Kilos Entrada (kg)</label>
+              <input type="number" step="0.01" id="fKilosIn" placeholder="0.00" oninput="updateAutoMerma()">
+            </div>
+            <div class="field">
+              <label>Kilos Salida (kg)</label>
+              <input type="number" step="0.01" id="fKilosOut" placeholder="0.00" oninput="updateAutoMerma()">
+            </div>
+            <div class="field full">
+              <label>Total Cajas</label>
+              <input type="number" step="1" id="fCajas" placeholder="0">
+            </div>
+          </div>
+
+          <div class="auto-calc-bar">
+            <span>Merma: <span id="calcMermaKg">0.00 kg</span></span>
+            <span>% Merma: <span id="calcMermaPct">0.00%</span></span>
+          </div>
+
+          <div class="sub-section">
+            <div class="sub-title" id="dynSectionTitle">Datos Específicos del Registro</div>
+            <div class="form-grid" id="dynamicFields"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnGuardar">
+            💾 Guardar en Supabase
+          </button>
+        </form>
+      </section>
+
+      <!-- PLANILLA EXCEL REAL -->
+      <section class="card panel-excel hidden-mobile" id="panelExcel">
+        <div class="card-header">
+          <div class="card-title">📊 Planilla Real (Vista Excel)</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-outline desktop-only" id="btnExpandExcel" onclick="toggleExcelFull()">
+              ⛶ Ampliar Excel
+            </button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadRegistros()">🔄 Actualizar</button>
+            <button type="button" class="btn btn-sm btn-excel" onclick="exportarCSV()">⬇️ Descargar Excel (CSV)</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-lbl">Días Registrados</div>
+            <div class="kpi-val" id="kpiDias">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Σ Kilos Entrada</div>
+            <div class="kpi-val" id="kpiIn">0 kg</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Σ Kilos Salida</div>
+            <div class="kpi-val green" id="kpiOut">0 kg</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-lbl">Σ Cajas / Merma</div>
+            <div class="kpi-val" id="kpiCajas">0</div>
+          </div>
+        </div>
+
+        <div class="excel-header-box">
+          <div>
+            <div class="doc-title" id="excelSheetTitle">BENEFICIADORA INGAMA — REGISTRO</div>
+            <div class="doc-sub" id="excelSheetSubtitle">Lote Proveedor: — | Lote Trazabilidad: —</div>
+          </div>
+          <span class="chip" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.3);" id="excelClasifChip">OPERATIVO</span>
+        </div>
+
+        <div class="excel-wrap">
+          <table class="excel-table" id="excelTable">
+            <thead id="excelThead"></thead>
+            <tbody id="excelTbody">
+              <tr><td colspan="10" class="empty-state">Cargando planilla desde Supabase...</td></tr>
+            </tbody>
+            <tfoot id="excelTfoot"></tfoot>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Modal Crear Nuevo Lote -->
+  <div class="modal-bg" id="modalLote">
+    <div class="modal-card">
+      <div class="card-header">
+        <div class="card-title">➕ Crear Nuevo Lote</div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeNuevoLote()">✕</button>
+      </div>
+      <form onsubmit="crearLote(event)">
+        <div class="form-grid">
+          <div class="field full">
+            <label>Lote Proveedor (ej. RG 07-CV)</label>
+            <input type="text" id="newLoteProv" required placeholder="RG 07-CV">
+          </div>
+          <div class="field">
+            <label>Lote Trazabilidad</label>
+            <input type="text" id="newLoteTraz" placeholder="CONV. 15">
+          </div>
+          <div class="field">
+            <label>Tipo</label>
+            <select id="newLoteTipo">
+              <option value="CONVENCIONAL">CONVENCIONAL</option>
+              <option value="ORGANICO">ORGÁNICO</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Recepción MP (kg)</label>
+            <input type="number" step="0.01" id="newLoteKg" placeholder="58000">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar Lote</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Conexión directa e independiente a Supabase (App Planta aislada del Dashboard)
+    const SB_URL = 'https://wqyxlhiqicsfvbhecgwe.supabase.co';
+    const SB_KEY = 'sb_publishable_4lzI3NeyroWviQhOd0LHLQ_p766xPH1';
+
+    async function sbFetch(path, options = {}) {
+      const headers = {
+        'apikey': SB_KEY,
+        'Authorization': `Bearer ${SB_KEY}`,
+        'Content-Type': 'application/json',
+        ...(options.headers || {}),
+      };
+      const res = await fetch(`${SB_URL}/rest/v1/${path}`, { ...options, headers });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(txt || `HTTP ${res.status}`);
+      }
+      if (res.status === 204) return null;
+      return res.json();
+    }
+
+    const STATE = {
+      lotes: [],
+      catalogo: [],
+      registros: [],
+      selectedLote: null,
+      selectedReg: null,
+    };
+
+    const SPECIFIC_FIELDS = {
+      'RC.PD.02': [
+        { key: 'n_sacos', label: 'Nº Sacos', type: 'number' },
+        { key: 'peso_caja', label: 'Peso Caja (kg)', type: 'number' },
+        { key: 'n_guia', label: 'Nº Guía', type: 'text' },
+        { key: 'procedencia', label: 'Procedencia', type: 'text' },
+      ],
+      'RC.PD.03': [
+        { key: 'malla', label: 'Malla (M6..M12)', type: 'text' },
+        { key: 'sacos_m6', label: 'Sacos M6', type: 'number' },
+        { key: 'kg_m6', label: 'Kg M6', type: 'number' },
+        { key: 'sacos_m7', label: 'Sacos M7', type: 'number' },
+        { key: 'kg_m7', label: 'Kg M7', type: 'number' },
+      ],
+      'RC.PD.04': [
+        { key: 'autoclave_n', label: 'Autoclave Nº', type: 'text' },
+        { key: 'presion_psi', label: 'Presión (PSI)', type: 'number' },
+        { key: 'tiempo_min', label: 'Tiempo (min)', type: 'number' },
+      ],
+      'RC.PD.05': [
+        { key: 'cilindro', label: 'Cilindro Nº', type: 'text' },
+        { key: 'presion_psi', label: 'Presión (PSI)', type: 'number' },
+        { key: 'tiempo_min', label: 'Tiempo (min)', type: 'number' },
+        { key: 'humedad_pct', label: 'Humedad (%)', type: 'number' },
+      ],
+      'RC.PD.06': [
+        { key: 'mesa_n', label: 'Mesa / Línea', type: 'text' },
+        { key: 'almendra_entera_kg', label: 'Entera (kg)', type: 'number' },
+        { key: 'almendra_partida_kg', label: 'Partida (kg)', type: 'number' },
+      ],
+      'RC.PD.07': [
+        { key: 'seleccion_primera_kg', label: '1ra Calidad (kg)', type: 'number' },
+        { key: 'descarte_kg', label: 'Descarte (kg)', type: 'number' },
+      ],
+      'RC.PD.08': [
+        { key: 'reproceso_kg', label: 'Reproceso (kg)', type: 'number' },
+        { key: 'calibre', label: 'Calibre', type: 'text' },
+      ],
+      'RC.PD.09': [
+        { key: 'horno', label: 'Horno Nº', type: 'text' },
+        { key: 'temp_c', label: 'Temp. (°C) [PCC]', type: 'number' },
+        { key: 'tiempo_h', label: 'Tiempo (h)', type: 'number' },
+        { key: 'humedad_final', label: 'Humedad Final (%)', type: 'number' },
+      ],
+      'RC.PD.10': [
+        { key: 'Medium', label: 'Medium', type: 'number' },
+        { key: 'Midget', label: 'Midget', type: 'number' },
+        { key: 'Tiny', label: 'Tiny', type: 'number' },
+        { key: 'Chipped', label: 'Chipped', type: 'number' },
+        { key: 'Broken_AB', label: 'Broken A&B', type: 'number' },
+        { key: 'Broken_N', label: 'Broken N', type: 'number' },
+      ],
+      'RC.PD.11': [
+        { key: 'Medium', label: 'Medium', type: 'number' },
+        { key: 'Midget', label: 'Midget', type: 'number' },
+        { key: 'Tiny', label: 'Tiny', type: 'number' },
+        { key: 'kg_sellados', label: 'Kg Sellados', type: 'number' },
+        { key: 'lote_bolsas', label: 'Lote Bolsas', type: 'text' },
+        { key: 'lote_cartones', label: 'Lote Cartones', type: 'text' },
+      ],
+      'RC.PD.11.1': [
+        { key: 'Medium', label: 'Medium', type: 'number' },
+        { key: 'Midget', label: 'Midget', type: 'number' },
+        { key: 'Tiny', label: 'Tiny', type: 'number' },
+        { key: 'Chipped', label: 'Chipped', type: 'number' },
+        { key: 'Broken_AB', label: 'Broken A&B', type: 'number' },
+        { key: 'verificado_a', label: 'Verificado "A"', type: 'text' },
+      ],
+      'RC.PD.12': [
+        { key: 'Medium', label: 'Medium (Saldo)', type: 'number' },
+        { key: 'Midget', label: 'Midget (Saldo)', type: 'number' },
+        { key: 'Tiny', label: 'Tiny (Saldo)', type: 'number' },
+        { key: 'movimiento', label: 'Ingreso / Salida', type: 'text' },
+      ],
+      DEFAULT: [
+        { key: 'detalle', label: 'Detalle / Calibre', type: 'text' },
+        { key: 'observaciones', label: 'Observaciones', type: 'text' },
+      ],
+    };
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast' + (isError ? ' error' : '');
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    function fmtNum(v, decimals = 2) {
+      if (v === null || v === undefined || v === '') return '—';
+      const n = Number(v);
+      if (Number.isNaN(n)) return String(v);
+      return n.toLocaleString('es-BO', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function setMobileView(mode) {
+      const formEl = document.getElementById('panelForm');
+      const excelEl = document.getElementById('panelExcel');
+      const bForm = document.getElementById('tabBtnForm');
+      const bExcel = document.getElementById('tabBtnExcel');
+      if (mode === 'excel') {
+        formEl.classList.add('hidden-mobile');
+        excelEl.classList.remove('hidden-mobile');
+        bExcel.classList.add('active');
+        bForm.classList.remove('active');
+      } else {
+        excelEl.classList.add('hidden-mobile');
+        formEl.classList.remove('hidden-mobile');
+        bForm.classList.add('active');
+        bExcel.classList.remove('active');
+      }
+    }
+
+    function toggleExcelFull() {
+      const ws = document.getElementById('workspace');
+      const btn = document.getElementById('btnExpandExcel');
+      ws.classList.toggle('excel-full');
+      btn.textContent = ws.classList.contains('excel-full') ? '◧ Mostrar Formulario' : '⛶ Ampliar Excel';
+    }
+
+    function updateAutoMerma() {
+      const kIn = parseFloat(document.getElementById('fKilosIn').value);
+      const kOut = parseFloat(document.getElementById('fKilosOut').value);
+      if (!Number.isNaN(kIn) && !Number.isNaN(kOut)) {
+        const mKg = kIn - kOut;
+        const mPct = kIn > 0 ? (mKg / kIn) * 100 : 0;
+        document.getElementById('calcMermaKg').textContent = `${fmtNum(mKg)} kg`;
+        document.getElementById('calcMermaPct').textContent = `${fmtNum(mPct)}%`;
+      } else {
+        document.getElementById('calcMermaKg').textContent = '0.00 kg';
+        document.getElementById('calcMermaPct').textContent = '0.00%';
+      }
+    }
+
+    function renderDynamicFields(codigo) {
+      const fields = SPECIFIC_FIELDS[codigo] || SPECIFIC_FIELDS.DEFAULT;
+      document.getElementById('dynSectionTitle').textContent = `Campos de ${codigo}`;
+      document.getElementById('dynamicFields').innerHTML = fields.map(f => `
+        <div class="field">
+          <label>${f.label}</label>
+          <input type="${f.type === 'number' ? 'number' : 'text'}"
+                 ${f.type === 'number' ? 'step="any"' : ''}
+                 data-dyn-key="${f.key}"
+                 data-dyn-type="${f.type}"
+                 placeholder="${f.type === 'number' ? '0' : '...'}">
+        </div>
+      `).join('');
+    }
+
+    async function initApp() {
+      document.getElementById('fFecha').value = new Date().toISOString().slice(0, 10);
+      try {
+        const [lotes, catalogo] = await Promise.all([
+          sbFetch('lotes_produccion?select=*&order=lote_proveedor.asc'),
+          sbFetch('catalogo_registros?select=*&modulo=eq.PRODUCCION&activo=eq.true&order=orden_flujo.asc'),
+        ]);
+        STATE.lotes = lotes || [];
+        STATE.catalogo = catalogo || [];
+
+        const selLote = document.getElementById('selectLote');
+        selLote.innerHTML = STATE.lotes.map(l =>
+          `<option value="${l.id}">${l.lote_proveedor} — ${l.lote_trazabilidad || 'S/N'} (${l.tipo_producto})</option>`
+        ).join('');
+        const rg01 = STATE.lotes.find(l => l.lote_proveedor === 'RG 01-CV');
+        if (rg01) selLote.value = rg01.id;
+
+        const selReg = document.getElementById('selectRegistro');
+        selReg.innerHTML = STATE.catalogo.map(c =>
+          `<option value="${c.codigo_registro}">${c.codigo_registro} — ${c.nombre}</option>`
+        ).join('');
+        const pd03 = STATE.catalogo.find(c => c.codigo_registro === 'RC.PD.03');
+        if (pd03) selReg.value = pd03.codigo_registro;
+
+        document.getElementById('sbStatus').textContent = 'Supabase En Vivo';
+        onContextChange();
+      } catch (err) {
+        document.getElementById('sbStatus').textContent = 'Sin Conexión';
+        showToast('Error conectando con Supabase: ' + err.message, true);
+      }
+    }
+
+    function onContextChange() {
+      const loteId = document.getElementById('selectLote').value;
+      const codigo = document.getElementById('selectRegistro').value;
+      STATE.selectedLote = STATE.lotes.find(l => l.id === loteId) || null;
+      STATE.selectedReg = STATE.catalogo.find(c => c.codigo_registro === codigo) || null;
+
+      if (STATE.selectedLote) {
+        document.getElementById('loteMetaChips').innerHTML = `
+          <span class="chip green">Trazabilidad: ${STATE.selectedLote.lote_trazabilidad || '—'}</span>
+          <span class="chip">MP: ${fmtNum(STATE.selectedLote.recepcion_mp_kg, 1)} kg</span>
+          <span class="chip">${STATE.selectedLote.tipo_producto}</span>
+        `;
+      }
+      if (STATE.selectedReg) {
+        document.getElementById('formCodigoChip').textContent = STATE.selectedReg.codigo_registro;
+        document.getElementById('excelSheetTitle').textContent =
+          `BENEFICIADORA INGAMA — ${STATE.selectedReg.codigo_registro} (${STATE.selectedReg.nombre.toUpperCase()})`;
+        document.getElementById('excelClasifChip').textContent = STATE.selectedReg.clasificacion;
+        renderDynamicFields(STATE.selectedReg.codigo_registro);
+      }
+      if (STATE.selectedLote && STATE.selectedReg) {
+        document.getElementById('excelSheetSubtitle').textContent =
+          `Lote Proveedor: ${STATE.selectedLote.lote_proveedor} | Lote Trazabilidad: ${STATE.selectedLote.lote_trazabilidad || '—'}`;
+        loadRegistros();
+      }
+    }
+
+    async function loadRegistros() {
+      if (!STATE.selectedLote || !STATE.selectedReg) return;
+      const tbody = document.getElementById('excelTbody');
+      tbody.innerHTML = '<tr><td colspan="10" class="empty-state">Cargando planilla...</td></tr>';
+
+      try {
+        const q = `registros_produccion?select=*&lote_id=eq.${encodeURIComponent(STATE.selectedLote.id)}&codigo_registro=eq.${encodeURIComponent(STATE.selectedReg.codigo_registro)}&order=fecha_registro.asc,created_at.asc`;
+        const rows = await sbFetch(q);
+        STATE.registros = rows || [];
+        renderExcelTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="10" class="empty-state" style="color:var(--danger);">Error: ${err.message}</td></tr>`;
+      }
+    }
+
+    function renderExcelTable() {
+      const rows = STATE.registros;
+      let totIn = 0, totOut = 0, totMerma = 0, totCajas = 0;
+      const pSums = {};
+      const dynColsSet = new Set();
+
+      rows.forEach(r => {
+        if (r.kilos_entrada !== null) totIn += Number(r.kilos_entrada);
+        if (r.kilos_salida !== null) totOut += Number(r.kilos_salida);
+        if (r.merma_kg !== null) totMerma += Number(r.merma_kg);
+        if (r.total_cajas !== null) totCajas += Number(r.total_cajas);
+        const dp = r.datos_payload || {};
+        Object.keys(dp).forEach(k => {
+          dynColsSet.add(k);
+          if (typeof dp[k] === 'number' && !Number.isNaN(dp[k])) {
+            pSums[k] = (pSums[k] || 0) + dp[k];
+          }
+        });
+      });
+      const mermaPctTotal = totIn > 0 ? (totMerma / totIn) * 100 : 0;
+      const dynCols = Array.from(dynColsSet);
+
+      document.getElementById('badgeDias').textContent = rows.length;
+      document.getElementById('kpiDias').textContent = rows.length;
+      document.getElementById('kpiIn').textContent = `${fmtNum(totIn, 1)} kg`;
+      document.getElementById('kpiOut').textContent = `${fmtNum(totOut, 1)} kg`;
+      document.getElementById('kpiCajas').textContent = `${totCajas} cj (${fmtNum(mermaPctTotal, 1)}%)`;
+
+      document.getElementById('excelThead').innerHTML = `
+        <tr>
+          <th class="sticky-col"># / Fecha</th>
+          <th>Turno</th>
+          <th>Planilla / Ref</th>
+          <th class="num">Kg Entrada</th>
+          <th class="num">Kg Salida</th>
+          <th class="num">Merma Kg</th>
+          <th class="num">% Merma</th>
+          <th class="num">Cajas</th>
+          ${dynCols.map(c => `<th class="num">${c.replace(/_/g, ' ')}</th>`).join('')}
+          <th>Responsable</th>
+          <th></th>
+        </tr>
+      `;
+
+      const tbody = document.getElementById('excelTbody');
+      const tfoot = document.getElementById('excelTfoot');
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="${10 + dynCols.length}" class="empty-state">
+          Aún no hay registros para <b>${STATE.selectedReg.codigo_registro}</b> en el lote <b>${STATE.selectedLote.lote_proveedor}</b>.<br>
+          Carga el primer día en el formulario para ver aquí la planilla y sus sumatorias.
+        </td></tr>`;
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const dp = r.datos_payload || {};
+        return `
+          <tr>
+            <td class="sticky-col"><strong>${i + 1}.</strong> ${r.fecha_registro || '—'}</td>
+            <td>${r.turno || '—'}</td>
+            <td>${r.planilla || '—'}</td>
+            <td class="num">${fmtNum(r.kilos_entrada, 2)}</td>
+            <td class="num">${fmtNum(r.kilos_salida, 2)}</td>
+            <td class="num">${fmtNum(r.merma_kg, 2)}</td>
+            <td class="num">${r.merma_pct !== null && r.merma_pct !== undefined ? fmtNum(r.merma_pct, 2) + '%' : '—'}</td>
+            <td class="num">${r.total_cajas ?? '—'}</td>
+            ${dynCols.map(c => {
+              const val = dp[c];
+              return `<td class="num">${typeof val === 'number' ? fmtNum(val, Number.isInteger(val) ? 0 : 2) : (val ?? '—')}</td>`;
+            }).join('')}
+            <td>${r.responsable_control || '—'}</td>
+            <td><button type="button" class="btn-del" title="Eliminar fila" onclick="eliminarFila('${r.id}')">🗑️</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="sticky-col">TOTAL (${rows.length} días)</td>
+          <td>—</td>
+          <td>SUMATORIA</td>
+          <td class="num">${fmtNum(totIn, 2)}</td>
+          <td class="num">${fmtNum(totOut, 2)}</td>
+          <td class="num">${fmtNum(totMerma, 2)}</td>
+          <td class="num">${fmtNum(mermaPctTotal, 2)}%</td>
+          <td class="num">${totCajas}</td>
+          ${dynCols.map(c => `<td class="num">${pSums[c] !== undefined ? fmtNum(pSums[c], Number.isInteger(pSums[c]) ? 0 : 2) : '—'}</td>`).join('')}
+          <td></td>
+          <td></td>
+        </tr>
+      `;
+    }
+
+    async function guardarDia(e) {
+      e.preventDefault();
+      if (!STATE.selectedLote || !STATE.selectedReg) return;
+
+      const btn = document.getElementById('btnGuardar');
+      btn.disabled = true;
+      btn.textContent = '⏳ Guardando en Supabase...';
+
+      const kInVal = document.getElementById('fKilosIn').value;
+      const kOutVal = document.getElementById('fKilosOut').value;
+      const cajasVal = document.getElementById('fCajas').value;
+      const kIn = kInVal !== '' ? Number(kInVal) : null;
+      const kOut = kOutVal !== '' ? Number(kOutVal) : null;
+      const mermaKg = (kIn !== null && kOut !== null) ? Number((kIn - kOut).toFixed(3)) : null;
+      const mermaPct = (kIn && kIn > 0 && mermaKg !== null) ? Number(((mermaKg / kIn) * 100).toFixed(2)) : null;
+
+      const datos_payload = {};
+      document.querySelectorAll('#dynamicFields input').forEach(inp => {
+        const key = inp.dataset.dynKey;
+        const val = inp.value.trim();
+        if (val !== '') {
+          datos_payload[key] = inp.dataset.dynType === 'number' ? Number(val) : val;
+        }
+      });
+
+      const payload = {
+        lote_id: STATE.selectedLote.id,
+        codigo_registro: STATE.selectedReg.codigo_registro,
+        fecha_registro: document.getElementById('fFecha').value,
+        turno: document.getElementById('fTurno').value,
+        planilla: document.getElementById('fPlanilla').value.trim() || null,
+        responsable_control: document.getElementById('fResponsable').value.trim() || null,
+        kilos_entrada: kIn,
+        kilos_salida: kOut,
+        merma_kg: mermaKg,
+        merma_pct: mermaPct,
+        total_cajas: cajasVal !== '' ? parseInt(cajasVal, 10) : null,
+        datos_payload,
+        estado_drive: 'PENDIENTE',
+        origen: 'APP_WEB',
+      };
+
+      try {
+        await sbFetch('registros_produccion', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify(payload),
+        });
+        showToast('✅ Guardado en Supabase. Planilla actualizada.');
+        document.getElementById('fKilosIn').value = '';
+        document.getElementById('fKilosOut').value = '';
+        document.getElementById('fCajas').value = '';
+        document.getElementById('fPlanilla').value = '';
+        document.querySelectorAll('#dynamicFields input').forEach(i => i.value = '');
+        updateAutoMerma();
+        await loadRegistros();
+        if (window.innerWidth < 1024) setMobileView('excel');
+      } catch (err) {
+        showToast('Error al guardar: ' + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Guardar en Supabase';
+      }
+    }
+
+    async function eliminarFila(id) {
+      if (!confirm('¿Eliminar esta fila en Supabase?')) return;
+      try {
+        await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
+        showToast('Fila eliminada');
+        await loadRegistros();
+      } catch (err) {
+        showToast('Error: ' + err.message, true);
+      }
+    }
+
+    function openNuevoLote() { document.getElementById('modalLote').classList.add('open'); }
+    function closeNuevoLote() { document.getElementById('modalLote').classList.remove('open'); }
+
+    async function crearLote(e) {
+      e.preventDefault();
+      try {
+        const body = {
+          lote_proveedor: document.getElementById('newLoteProv').value.trim(),
+          lote_trazabilidad: document.getElementById('newLoteTraz').value.trim() || null,
+          tipo_producto: document.getElementById('newLoteTipo').value,
+          recepcion_mp_kg: document.getElementById('newLoteKg').value ? Number(document.getElementById('newLoteKg').value) : null,
+        };
+        const created = await sbFetch('lotes_produccion', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify(body),
+        });
+        closeNuevoLote();
+        showToast('✅ Lote creado en Supabase');
+        await initApp();
+        if (created && created[0]) {
+          document.getElementById('selectLote').value = created[0].id;
+          onContextChange();
+        }
+      } catch (err) {
+        showToast('Error creando lote: ' + err.message, true);
+      }
+    }
+
+    function exportarCSV() {
+      if (!STATE.registros.length) {
+        showToast('No hay filas para exportar', true);
+        return;
+      }
+      const table = document.getElementById('excelTable');
+      const lines = [];
+      table.querySelectorAll('tr').forEach(tr => {
+        const cells = Array.from(tr.querySelectorAll('th, td')).slice(0, -1).map(td => {
+          const txt = td.innerText.replace(/\r?\n/g, ' ').replace(/"/g, '""');
+          return `"${txt}"`;
+        });
+        lines.push(cells.join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${STATE.selectedReg.codigo_registro}_${STATE.selectedLote.lote_proveedor}.csv`;
+      a.click();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
