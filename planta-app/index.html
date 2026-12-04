@@ -392,6 +392,11 @@
     </aside>
 
     <div class="container">
+      <!-- Banner de Estado de Red y Cola Offline -->
+      <div id="offlineBanner" style="display:none; background:#FEF3C7; border:1.5px solid #F59E0B; color:#92400E; border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; font-weight:700; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <span id="offlineBannerText">📡 Sin internet: los registros se guardan en este celular.</span>
+        <button type="button" class="btn btn-sm btn-outline" id="btnSyncOffline" onclick="syncOfflineQueue(true)">☁️ Sincronizar Ahora</button>
+      </div>
 
       <!-- ═══════════════════════════════════════════════════════════
            1) RC.PD.01 — RECEPCIÓN DE MATERIA PRIMA (POR CP)
@@ -826,6 +831,7 @@
     const DRIVE_SECRET_TOKEN = 'INGAMA-DRIVE-2026';
     const SESSION_KEY = 'ingama_planta_user_v1';
     const SHARED_HEADER_KEY = 'ingama_shared_lote_hdr_v1';
+    const OFFLINE_QUEUE_KEY = 'ingama_offline_queue_v1';
 
     async function sbFetch(path, options = {}) {
       const headers = {
@@ -835,9 +841,10 @@
         ...(options.headers || {}),
       };
       const res = await fetch(`${SB_URL}/rest/v1/${path}`, { ...options, headers });
-      if (!res.ok) throw new Error((await res.text()) || `HTTP ${res.status}`);
-      if (res.status === 204) return null;
-      return res.json();
+      const text = await res.text();
+      if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
+      if (!text || res.status === 204) return null;
+      try { return JSON.parse(text); } catch { return null; }
     }
 
     const CALIBRES_5 = [
@@ -973,6 +980,8 @@
       });
       loadSharedHeaderLocal();
       buildPd07OutCalibresInputs();
+      updateOfflineBanner();
+      syncOfflineQueue(false);
 
       try {
         const allCat = await sbFetch('catalogo_registros?select=*&modulo=eq.PRODUCCION&activo=eq.true&order=orden_flujo.asc');
@@ -1382,11 +1391,102 @@
         document.getElementById('cpCorte').value = '0';
         renderOrdersGrid(); recalcCpTotals(); toggleCpHeaderEdit(false); loadRecentCps();
       } catch (err) {
-        showToast('Error al guardar CP: ' + err.message, true);
+        // Si falló por falta de internet, guardar en cola local del celular para auto-envío
+        if (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message))) {
+          enqueueOfflineCp(cp);
+          showToast(`📱 Sin internet: CP ${cp.cp_numero} guardado en el celular. Se enviará solo al reconectar.`);
+          document.getElementById('cpNumero').value = nextCpNumber(cp.cp_numero);
+          STATE.pesadas = [];
+          document.getElementById('cpImpurezas').value = '0';
+          document.getElementById('cpCorte').value = '0';
+          renderOrdersGrid(); recalcCpTotals(); toggleCpHeaderEdit(false);
+        } else {
+          showToast('Error al guardar CP: ' + err.message, true);
+        }
       } finally {
         btn.disabled = false; btn.textContent = '💾 Guardar CP y Siguiente';
       }
     }
+
+    // ── COLA OFFLINE EN CELULAR + AUTO-ENVÍO AL VOLVER EL INTERNET ──
+    function getOfflineQueue() {
+      try { return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]'); } catch { return []; }
+    }
+    function setOfflineQueue(q) {
+      localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(q));
+      updateOfflineBanner();
+    }
+    function enqueueOfflineCp(cp) {
+      const q = getOfflineQueue();
+      q.push({ tipo: 'RC.PD.01', cp, savedAt: new Date().toISOString() });
+      setOfflineQueue(q);
+    }
+    function updateOfflineBanner() {
+      const banner = document.getElementById('offlineBanner');
+      const txt = document.getElementById('offlineBannerText');
+      const btn = document.getElementById('btnSyncOffline');
+      if (!banner) return;
+      const q = getOfflineQueue();
+      if (!navigator.onLine) {
+        banner.style.display = 'flex';
+        txt.textContent = `📡 Sin internet (${q.length} pendiente${q.length === 1 ? '' : 's'} en este celular). Se enviará solo al volver la señal.`;
+        btn.style.display = 'none';
+      } else if (q.length > 0) {
+        banner.style.display = 'flex';
+        txt.textContent = `☁️ Hay ${q.length} registro${q.length === 1 ? '' : 's'} guardado${q.length === 1 ? '' : 's'} sin conexión listo${q.length === 1 ? '' : 's'} para enviar.`;
+        btn.style.display = 'inline-flex';
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+    async function syncOfflineQueue(manual = false) {
+      if (!navigator.onLine) { updateOfflineBanner(); return; }
+      const q = getOfflineQueue();
+      if (!q.length) { updateOfflineBanner(); return; }
+      if (manual) showToast(`☁️ Enviando ${q.length} registro(s) pendiente(s)...`);
+      const remaining = [];
+      let sent = 0;
+      for (const item of q) {
+        try {
+          const cp = item.cp;
+          const loteId = await ensureLoteId(cp.lote_proveedor, cp.lote_trazabilidad, cp.tipo_mp, cp.resumen.pesoNeto);
+          const inserted = await sbFetch('registros_produccion', {
+            method: 'POST',
+            headers: { 'Prefer': 'return=representation' },
+            body: JSON.stringify({
+              lote_id: loteId,
+              codigo_registro: 'RC.PD.01',
+              fecha_registro: cp.fecha_recepcion || todayISO(),
+              planilla: cp.cp_numero,
+              responsable_control: cp.responsable_control || (STATE.user ? STATE.user.nombre : ''),
+              responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
+              kilos_entrada: cp.resumen.pesoBruto,
+              kilos_salida: cp.resumen.pesoNeto,
+              merma_kg: cp.resumen.totalDesc,
+              merma_pct: cp.resumen.pesoBruto > 0 ? Number(((cp.resumen.totalDesc / cp.resumen.pesoBruto) * 100).toFixed(2)) : 0,
+              total_cajas: Math.round(cp.resumen.totalCajas),
+              datos_payload: cp,
+              cumple_norma: Boolean(cp.condiciones_transporte.cumple_mp),
+              estado_drive: 'PENDIENTE',
+              drive_tab_name: cp.cp_numero,
+              origen: 'APP_WEB',
+            }),
+          });
+          const rowId = inserted && inserted[0] ? inserted[0].id : null;
+          await syncCpToDrive(cp, rowId);
+          sent++;
+        } catch (_) {
+          remaining.push(item);
+        }
+      }
+      setOfflineQueue(remaining);
+      if (sent > 0) {
+        showToast(`✅ Conexión restablecida: ${sent} CP(s) enviados a Supabase + Drive`);
+        loadRecentCps();
+      }
+    }
+    window.addEventListener('online', () => { updateOfflineBanner(); syncOfflineQueue(false); });
+    window.addEventListener('offline', () => { updateOfflineBanner(); });
     async function loadRecentCps() {
       const box = document.getElementById('recentCpsList');
       try {
