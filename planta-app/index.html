@@ -428,6 +428,10 @@
            1) RC.PD.01 — RECEPCIÓN DE MATERIA PRIMA (POR CP)
            ═══════════════════════════════════════════════════════════ -->
       <div id="viewRcPd01" style="display:none;">
+        <div id="cpEditingBanner" style="display:none; background:#FEF3C7; border:1.5px solid #F59E0B; color:#92400E; border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; font-weight:700; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <span id="cpEditingBannerText">✏️ Editando CP</span>
+          <button type="button" class="btn btn-sm btn-outline" onclick="cancelEditCp()">Cancelar edición</button>
+        </div>
         <div class="card">
           <div class="form-grid" style="margin-bottom:12px;">
             <div class="field">
@@ -452,7 +456,7 @@
             </div>
 
             <div class="field" style="margin-bottom:10px;">
-              <label>Tipo de Materia Prima</label>
+              <label>Tipo de Materia Prima (selección múltiple: ej. Orgánico + Fair Trade)</label>
               <div class="tipo-pills" id="cpTipoPills">
                 <button type="button" class="tipo-pill active" data-tipo="CONVENCIONAL" onclick="setTipoMp('CONVENCIONAL')">CONVENCIONAL</button>
                 <button type="button" class="tipo-pill" data-tipo="ORGANICO" onclick="setTipoMp('ORGANICO')">ORGÁNICO</button>
@@ -892,7 +896,9 @@
       catalogo: [],
       selectedReg: null,
       // RC.PD.01
+      cpTipos: ['CONVENCIONAL'],
       cpTipo: 'CONVENCIONAL',
+      editingCpId: null,
       cpChecks: { fisicos: true, quimicos: true, biologicos: true, estado_transporte: true, etiqueta_docs: true, cumple_mp: true },
       pesadas: [],
       recentCps: [],
@@ -1217,9 +1223,88 @@
     // ═══════════════════════════════════════════════════════════
     // 1) LÓGICA RC.PD.01 (CP)
     // ═══════════════════════════════════════════════════════════
+    function renderTipoMpPills() {
+      STATE.cpTipo = STATE.cpTipos.join(', ');
+      document.querySelectorAll('#cpTipoPills .tipo-pill').forEach(b => {
+        b.classList.toggle('active', STATE.cpTipos.includes(b.dataset.tipo));
+      });
+    }
     function setTipoMp(tipo) {
-      STATE.cpTipo = tipo;
-      document.querySelectorAll('#cpTipoPills .tipo-pill').forEach(b => b.classList.toggle('active', b.dataset.tipo === tipo));
+      if (tipo === 'CONVENCIONAL') {
+        STATE.cpTipos = ['CONVENCIONAL'];
+      } else {
+        const list = STATE.cpTipos.filter(t => t !== 'CONVENCIONAL');
+        const idx = list.indexOf(tipo);
+        if (idx >= 0) list.splice(idx, 1);
+        else list.push(tipo);
+        STATE.cpTipos = list.length ? list : ['CONVENCIONAL'];
+      }
+      renderTipoMpPills();
+    }
+    function loadTipoMpFromString(str) {
+      const s = String(str || 'CONVENCIONAL').toUpperCase();
+      const picked = [];
+      if (s.includes('ORG')) picked.push('ORGANICO');
+      if (s.includes('FAIR')) picked.push('FAIR TRADE');
+      if (s.includes('CONV') || !picked.length) {
+        if (!picked.length) picked.push('CONVENCIONAL');
+      }
+      STATE.cpTipos = picked;
+      renderTipoMpPills();
+    }
+    function editSavedCp(idx) {
+      const row = STATE.recentCps[idx];
+      if (!row || !row.datos_payload) return;
+      const cp = row.datos_payload;
+      STATE.editingCpId = row.id;
+      document.getElementById('cpNumero').value = cp.cp_numero || row.planilla || '000001';
+      document.getElementById('cpFecha').value = cp.fecha_recepcion || row.fecha_registro || todayISO();
+      loadTipoMpFromString(cp.tipo_mp);
+      document.getElementById('cpRespControl').value = cp.responsable_control || '';
+      document.getElementById('cpLugar').value = cp.lugar_recepcion || 'Riberalta';
+      document.getElementById('cpDeposito').value = cp.no_deposito || '';
+      document.getElementById('cpProveedor').value = cp.proveedor || '';
+      document.getElementById('cpLoteProv').value = cp.lote_proveedor || '';
+      document.getElementById('cpLoteTraz').value = cp.lote_trazabilidad || '';
+      document.getElementById('cpDepto').value = cp.departamento || 'PANDO';
+      document.getElementById('cpProv').value = cp.provincia || '';
+      document.getElementById('cpMuni').value = cp.municipio || '';
+      document.getElementById('cpGuia').value = cp.guia_transporte || '';
+      document.getElementById('cpNotaVenta').value = cp.nota_venta || '';
+      document.getElementById('cpCfo').value = cp.cfo || '';
+      document.getElementById('cpCert').value = cp.codigo_certificadora || '';
+      document.getElementById('cpConductor').value = cp.conductor || '';
+      document.getElementById('cpCi').value = cp.ci_conductor || '';
+      document.getElementById('cpPlaca').value = cp.placa || '';
+      document.getElementById('cpMarca').value = cp.marca || '';
+      document.getElementById('cpColor').value = cp.color || '';
+      const chk = cp.condiciones_transporte || {};
+      ['fisicos','quimicos','biologicos','estado_transporte','etiqueta_docs','cumple_mp'].forEach(k => {
+        setChk(k, chk[k] !== false);
+      });
+      STATE.pesadas = Array.isArray(cp.pesadas) ? cp.pesadas.map(p => ({ sacos: Number(p.sacos)||0, kg: Number(p.kg)||0 })) : [];
+      const res = cp.resumen || {};
+      document.getElementById('cpImpurezas').value = res.impurezas ?? 0;
+      document.getElementById('cpCorte').value = res.corte ?? 0;
+      document.getElementById('cpPesoCaja').value = res.pesoCaja ?? 22.6;
+      renderOrdersGrid();
+      recalcCpTotals();
+      toggleCpHeaderEdit(true);
+      const banner = document.getElementById('cpEditingBanner');
+      document.getElementById('cpEditingBannerText').textContent = `✏️ Editando CP ${cp.cp_numero || row.planilla} — al guardar se actualizará en Supabase y Google Drive`;
+      banner.style.display = 'flex';
+      document.getElementById('btnGuardarCp').textContent = `💾 Actualizar CP ${cp.cp_numero || row.planilla}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function cancelEditCp() {
+      STATE.editingCpId = null;
+      document.getElementById('cpEditingBanner').style.display = 'none';
+      document.getElementById('btnGuardarCp').textContent = '💾 Guardar CP y Siguiente';
+      STATE.pesadas = [];
+      document.getElementById('cpImpurezas').value = '0';
+      document.getElementById('cpCorte').value = '0';
+      renderOrdersGrid();
+      recalcCpTotals();
     }
     function setChk(key, val) {
       STATE.cpChecks[key] = val;
@@ -1370,35 +1455,45 @@
       if (!STATE.pesadas.length) { showToast('Agrega al menos 1 pesada', true); return; }
       const cp = buildCurrentCpObject();
       if (!cp.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor en el Encabezado', true); toggleCpHeaderEdit(true); return; }
+      const isEditing = Boolean(STATE.editingCpId);
       const btn = document.getElementById('btnGuardarCp');
-      btn.disabled = true; btn.textContent = '⏳ Guardando en Supabase y Drive...';
+      btn.disabled = true; btn.textContent = isEditing ? '⏳ Actualizando en Supabase y Drive...' : '⏳ Guardando en Supabase y Drive...';
       try {
         const loteId = await ensureLoteId(cp.lote_proveedor, cp.lote_trazabilidad, cp.tipo_mp, cp.resumen.pesoNeto);
-        const inserted = await sbFetch('registros_produccion', {
-          method: 'POST',
-          headers: { 'Prefer': 'return=representation' },
-          body: JSON.stringify({
-            lote_id: loteId,
-            codigo_registro: 'RC.PD.01',
-            fecha_registro: cp.fecha_recepcion || todayISO(),
-            planilla: cp.cp_numero,
-            responsable_control: cp.responsable_control || STATE.user.nombre,
-            responsable_seguimiento: STATE.user.nombre,
-            kilos_entrada: cp.resumen.pesoBruto,
-            kilos_salida: cp.resumen.pesoNeto,
-            merma_kg: cp.resumen.totalDesc,
-            merma_pct: cp.resumen.pesoBruto > 0 ? Number(((cp.resumen.totalDesc / cp.resumen.pesoBruto) * 100).toFixed(2)) : 0,
-            total_cajas: Math.round(cp.resumen.totalCajas),
-            datos_payload: cp,
-            cumple_norma: Boolean(cp.condiciones_transporte.cumple_mp),
-            estado_drive: 'PENDIENTE',
-            drive_tab_name: cp.cp_numero,
-            origen: 'APP_WEB',
-          }),
-        });
-        const rowId = inserted && inserted[0] ? inserted[0].id : null;
+        const rowBody = {
+          lote_id: loteId,
+          codigo_registro: 'RC.PD.01',
+          fecha_registro: cp.fecha_recepcion || todayISO(),
+          planilla: cp.cp_numero,
+          responsable_control: cp.responsable_control || STATE.user.nombre,
+          responsable_seguimiento: STATE.user.nombre,
+          kilos_entrada: cp.resumen.pesoBruto,
+          kilos_salida: cp.resumen.pesoNeto,
+          merma_kg: cp.resumen.totalDesc,
+          merma_pct: cp.resumen.pesoBruto > 0 ? Number(((cp.resumen.totalDesc / cp.resumen.pesoBruto) * 100).toFixed(2)) : 0,
+          total_cajas: Math.round(cp.resumen.totalCajas),
+          datos_payload: cp,
+          cumple_norma: Boolean(cp.condiciones_transporte.cumple_mp),
+          estado_drive: 'PENDIENTE',
+          drive_tab_name: cp.cp_numero,
+          origen: 'APP_WEB',
+        };
+        let rowId = STATE.editingCpId;
+        if (isEditing) {
+          await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, {
+            method: 'PATCH',
+            body: JSON.stringify(rowBody),
+          });
+        } else {
+          const inserted = await sbFetch('registros_produccion', {
+            method: 'POST',
+            headers: { 'Prefer': 'return=representation' },
+            body: JSON.stringify(rowBody),
+          });
+          rowId = inserted && inserted[0] ? inserted[0].id : null;
+        }
 
-        // Enviar en vivo al Google Sheet de Drive
+        // Enviar en vivo al Google Sheet de Drive (crea o actualiza la pestaña del CP)
         const driveRes = await syncCpToDrive(cp, rowId);
 
         // Sincronizar también al encabezado compartido por comodidad para 03, 05, 07
@@ -1407,10 +1502,12 @@
         saveSharedHeaderLocal();
 
         if (driveRes.ok) {
-          showToast(`✅ CP ${cp.cp_numero} guardado en Supabase + Google Drive!`);
+          showToast(isEditing ? `✅ CP ${cp.cp_numero} actualizado en Supabase + Google Drive!` : `✅ CP ${cp.cp_numero} guardado en Supabase + Google Drive!`);
         } else {
           showToast(`✅ Guardado en Supabase (Drive pendiente: ${driveRes.error})`, true);
         }
+        STATE.editingCpId = null;
+        document.getElementById('cpEditingBanner').style.display = 'none';
         document.getElementById('cpNumero').value = nextCpNumber(cp.cp_numero);
         STATE.pesadas = [];
         document.getElementById('cpImpurezas').value = '0';
@@ -1530,7 +1627,8 @@
                 <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
                 <div style="font-size:11.5px; color:var(--ink-muted);">Neto: ${fmtNum(r.kilos_salida, 1)} kg · Cajas: ${r.total_cajas ?? 0}</div>
               </div>
-              <div style="display:flex; gap:6px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-outline" onclick="editSavedCp(${idx})">✏️ Editar</button>
                 ${!synced ? `<button type="button" class="btn btn-sm btn-outline" onclick="retryCpDrive(${idx})">☁️ Drive</button>` : ''}
                 <button type="button" class="btn btn-sm btn-outline" onclick="openSavedCpExcel(${idx})">📊 Excel</button>
                 <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
