@@ -822,6 +822,8 @@
   <script>
     const SB_URL = 'https://wqyxlhiqicsfvbhecgwe.supabase.co';
     const SB_KEY = 'sb_publishable_4lzI3NeyroWviQhOd0LHLQ_p766xPH1';
+    const DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx-POwDRIlSIvSkfbf3Eej9ZWYcGCG3wB5m1wGa126hfSFHb71Wnnd0PnqH3YjdQzgzQQ/exec';
+    const DRIVE_SECRET_TOKEN = 'INGAMA-DRIVE-2026';
     const SESSION_KEY = 'ingama_planta_user_v1';
     const SHARED_HEADER_KEY = 'ingama_shared_lote_hdr_v1';
 
@@ -1289,15 +1291,56 @@
         resumen: calcCpMetrics(),
       };
     }
+    async function syncCpToDrive(cp, rowId) {
+      try {
+        const res = await fetch(DRIVE_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            token: DRIVE_SECRET_TOKEN,
+            codigo_registro: 'RC.PD.01',
+            datos: cp,
+          }),
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || 'Respuesta inválida de Drive');
+        if (rowId) {
+          await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({
+              estado_drive: 'SINCRONIZADO',
+              drive_spreadsheet_id: '14E6s93GykPGqpVJH9f4gyKiXYV5yutpIvWOAFF7OmYg',
+            }),
+          });
+        }
+        return { ok: true, tab: data.tab };
+      } catch (err) {
+        return { ok: false, error: err.message };
+      }
+    }
+
+    async function retryCpDrive(idx) {
+      const row = STATE.recentCps[idx];
+      if (!row || !row.datos_payload) return;
+      showToast('☁️ Enviando CP a Google Drive...');
+      const dRes = await syncCpToDrive(row.datos_payload, row.id);
+      if (dRes.ok) {
+        showToast(`✅ CP ${dRes.tab} guardado en Google Drive!`);
+        loadRecentCps();
+      } else {
+        showToast('Error enviando a Drive: ' + dRes.error, true);
+      }
+    }
+
     async function guardarCpSupabase() {
       if (!STATE.pesadas.length) { showToast('Agrega al menos 1 pesada', true); return; }
       const cp = buildCurrentCpObject();
       if (!cp.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor en el Encabezado', true); toggleCpHeaderEdit(true); return; }
       const btn = document.getElementById('btnGuardarCp');
-      btn.disabled = true; btn.textContent = '⏳ Guardando CP...';
+      btn.disabled = true; btn.textContent = '⏳ Guardando en Supabase y Drive...';
       try {
         const loteId = await ensureLoteId(cp.lote_proveedor, cp.lote_trazabilidad, cp.tipo_mp, cp.resumen.pesoNeto);
-        await sbFetch('registros_produccion', {
+        const inserted = await sbFetch('registros_produccion', {
           method: 'POST',
           headers: { 'Prefer': 'return=representation' },
           body: JSON.stringify({
@@ -1319,12 +1362,21 @@
             origen: 'APP_WEB',
           }),
         });
+        const rowId = inserted && inserted[0] ? inserted[0].id : null;
+
+        // Enviar en vivo al Google Sheet de Drive
+        const driveRes = await syncCpToDrive(cp, rowId);
+
         // Sincronizar también al encabezado compartido por comodidad para 03, 05, 07
         document.getElementById('shLoteProv').value = cp.lote_proveedor;
         document.getElementById('shLoteTraz').value = cp.lote_trazabilidad;
         saveSharedHeaderLocal();
 
-        showToast(`✅ CP ${cp.cp_numero} guardado. Listo para CP ${nextCpNumber(cp.cp_numero)}`);
+        if (driveRes.ok) {
+          showToast(`✅ CP ${cp.cp_numero} guardado en Supabase + Google Drive!`);
+        } else {
+          showToast(`✅ Guardado en Supabase (Drive pendiente: ${driveRes.error})`, true);
+        }
         document.getElementById('cpNumero').value = nextCpNumber(cp.cp_numero);
         STATE.pesadas = [];
         document.getElementById('cpImpurezas').value = '0';
@@ -1344,14 +1396,17 @@
         if (!STATE.recentCps.length) { box.innerHTML = 'Aún no hay CPs guardados.'; return; }
         box.innerHTML = STATE.recentCps.map((r, idx) => {
           const dp = r.datos_payload || {};
+          const synced = r.estado_drive === 'SINCRONIZADO';
           return `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
               <div>
                 <strong style="font-family:'JetBrains Mono',monospace; color:var(--primary);">CP ${dp.cp_numero || r.planilla}</strong>
                 · ${r.fecha_registro} · <b>${dp.lote_proveedor || '—'}</b>
+                <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
                 <div style="font-size:11.5px; color:var(--ink-muted);">Neto: ${fmtNum(r.kilos_salida, 1)} kg · Cajas: ${r.total_cajas ?? 0}</div>
               </div>
               <div style="display:flex; gap:6px;">
+                ${!synced ? `<button type="button" class="btn btn-sm btn-outline" onclick="retryCpDrive(${idx})">☁️ Drive</button>` : ''}
                 <button type="button" class="btn btn-sm btn-outline" onclick="openSavedCpExcel(${idx})">📊 Excel</button>
                 <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
               </div>
