@@ -1293,11 +1293,10 @@
     }
     async function syncCpToDrive(cp, rowId) {
       try {
-        const res = await fetch(DRIVE_WEBHOOK_URL, {
+        const res = await fetch('/api/sync-drive', {
           method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            token: DRIVE_SECRET_TOKEN,
             codigo_registro: 'RC.PD.01',
             datos: cp,
           }),
@@ -1309,7 +1308,7 @@
             method: 'PATCH',
             body: JSON.stringify({
               estado_drive: 'SINCRONIZADO',
-              drive_spreadsheet_id: '14E6s93GykPGqpVJH9f4gyKiXYV5yutpIvWOAFF7OmYg',
+              drive_spreadsheet_id: '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU',
             }),
           });
         }
