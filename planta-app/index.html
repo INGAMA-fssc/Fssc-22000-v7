@@ -350,6 +350,63 @@
       z-index: 999; display: none; max-width: 92vw; text-align: center;
     }
     .toast.error { background: var(--danger); }
+
+    /* ── Acordeón de Lotes (CPs Agrupados) ── */
+    .lote-group {
+      border: 1.5px solid var(--border-strong); border-radius: 12px; margin-bottom: 10px;
+      overflow: hidden; background: #fff; transition: border-color 0.15s;
+    }
+    .lote-group.open { border-color: var(--primary); }
+    .lote-group-btn {
+      width: 100%; text-align: left; background: var(--surface-alt); border: none;
+      padding: 12px 14px; cursor: pointer; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; color: var(--ink);
+    }
+    .lote-group.open .lote-group-btn { background: var(--primary-soft); }
+    .lote-group-chevron { font-size: 14px; font-weight: 800; color: var(--primary); transition: transform 0.2s; }
+    .lote-group.open .lote-group-chevron { transform: rotate(180deg); }
+    .lote-group-body { display: none; padding: 4px 12px 8px; border-top: 1px solid var(--border); background: #fff; }
+    .lote-group.open .lote-group-body { display: block; }
+
+    /* ── Panel de Trazabilidad (01 -> 03 -> 05 -> 07) ── */
+    .traz-kpi-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    @media (min-width: 720px) { .traz-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .traz-kpi {
+      background: #0A2463; color: #fff; border-radius: 10px; padding: 10px 12px;
+      border-bottom: 3px solid var(--crimson);
+    }
+    .traz-kpi .k-lbl { font-size: 10px; font-weight: 700; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.4px; }
+    .traz-kpi .k-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800; color: #93C5FD; margin-top: 2px; }
+    .traz-kpi .k-sub { font-size: 10.5px; opacity: 0.85; margin-top: 2px; }
+
+    .traz-card {
+      border: 1.5px solid var(--border-strong); border-radius: 14px; background: #fff;
+      margin-bottom: 14px; overflow: hidden; box-shadow: 0 2px 6px rgba(10,36,99,0.05);
+    }
+    .traz-card-head {
+      background: linear-gradient(135deg, #0A2463 0%, #163A8A 100%); color: #fff;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .traz-stages {
+      display: grid; grid-template-columns: 1fr; gap: 8px; padding: 12px;
+    }
+    @media (min-width: 760px) { .traz-stages { grid-template-columns: repeat(2, 1fr); } }
+    .traz-stage {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 12px;
+    }
+    .traz-stage-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-weight: 800; color: var(--primary); margin-bottom: 6px; font-size: 12.5px;
+    }
+    .traz-row { display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+    .traz-row:last-child { border-bottom: none; }
+    .traz-row b { font-family: 'JetBrains Mono', monospace; color: var(--ink); }
+    .traz-bar-wrap { height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .traz-bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
   </style>
 </head>
 <body>
@@ -628,6 +685,11 @@
       <!-- ═══════════════════════════════════════════════════════════
            2) RC.PD.03 — PRE-LIMPIEZA Y CLASIFICADO (Bolsas × 60 kg)
            ═══════════════════════════════════════════════════════════ -->
+      <div id="sharedEditingBanner" style="display:none; background:#FEF3C7; border:1.5px solid #F59E0B; color:#92400E; border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; font-weight:700; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <span id="sharedEditingBannerText">✏️ Editando registro guardado</span>
+        <button type="button" class="btn btn-sm btn-outline" onclick="cancelEditRow()">Cancelar edición</button>
+      </div>
+
       <div id="viewRcPd03" style="display:none;">
         <div class="card">
           <div class="card-header">
@@ -827,6 +889,24 @@
         </div>
       </div>
 
+      <!-- ═══════════════════════════════════════════════════════════
+           5) PANEL DE TRAZABILIDAD EN VIVO (RC.PD.01 → 03 → 05 → 07)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewTrazabilidad" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔀 Trazabilidad de Lotes (01 → 03 → 05 → 07)</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadTrazabilidad()">🔄 Actualizar</button>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label>Buscar Lote Proveedor o Lote Trazabilidad</label>
+            <input type="text" id="trazSearch" placeholder="ej. RG 01-CV, CONV. 01..." oninput="renderTrazabilidad()">
+          </div>
+          <div class="traz-kpi-grid" id="trazGlobalKpis"></div>
+          <div id="trazLotesContainer" style="font-size:13px; color:var(--ink-muted);">Cargando trazabilidad...</div>
+        </div>
+      </div>
+
       <!-- Fallback para otros RC si entra el Admin -->
       <div id="viewGenericRc" style="display:none;">
         <div class="card">
@@ -895,6 +975,7 @@
       user: null,
       catalogo: [],
       selectedReg: null,
+      activeView: 'REG', // 'REG' | 'TRAZ'
       // RC.PD.01
       cpTipos: ['CONVENCIONAL'],
       cpTipo: 'CONVENCIONAL',
@@ -902,14 +983,19 @@
       cpChecks: { fisicos: true, quimicos: true, biologicos: true, estado_transporte: true, etiqueta_docs: true, cumple_mp: true },
       pesadas: [],
       recentCps: [],
+      openCpGroups: new Set(),
       previewCpObj: null,
-      // RC.PD.03, 05, 07 rows del lote actual
+      // RC.PD.03, 05, 07 rows del lote actual y edición en vivo
       loteRows: [],
+      editingRowId: null,
+      editingRowReg: null,
       // RC.PD.05 estado de 3 cilindros
       activeCil: 1,
       cilData: { 1: {}, 2: {}, 3: {} },
       // RC.PD.07 modo
       pd07Mode: 'INGRESO',
+      // Trazabilidad
+      trazLotes: [],
       // Excel export actual
       excelExportHtml: '',
       excelExportFilename: 'Registro.xls',
@@ -1028,8 +1114,18 @@
     }
 
     function renderDrawerList() {
-      document.getElementById('drawerRegList').innerHTML = STATE.catalogo.map(c => `
-        <button type="button" class="drawer-item ${STATE.selectedReg && STATE.selectedReg.codigo_registro === c.codigo_registro ? 'active' : ''}"
+      const trazActive = STATE.activeView === 'TRAZ';
+      const trazBtn = `
+        <button type="button" class="drawer-item ${trazActive ? 'active' : ''}" style="border-left:4px solid var(--crimson); margin-bottom:10px;"
+                onclick="openTrazabilidadView(); closeDrawer();">
+          <div class="drawer-item-top">
+            <span class="drawer-code">🔀 TRAZABILIDAD</span>
+            <span class="chip green">EN VIVO</span>
+          </div>
+          <div class="drawer-name">Balance de Lotes (01 → 03 → 05 → 07) y Mermas</div>
+        </button>`;
+      document.getElementById('drawerRegList').innerHTML = trazBtn + STATE.catalogo.map(c => `
+        <button type="button" class="drawer-item ${!trazActive && STATE.selectedReg && STATE.selectedReg.codigo_registro === c.codigo_registro ? 'active' : ''}"
                 onclick="selectRegistro('${c.codigo_registro}'); closeDrawer();">
           <div class="drawer-item-top">
             <span class="drawer-code">${c.codigo_registro}</span>
@@ -1040,15 +1136,32 @@
       `).join('');
     }
 
+    function openTrazabilidadView() {
+      STATE.activeView = 'TRAZ';
+      cancelEditRow(true);
+      renderDrawerList();
+      document.getElementById('hdrCodeBadge').textContent = 'TRZ';
+      document.getElementById('hdrRegTitle').textContent = '🔀 Trazabilidad de Lotes (01 → 03 → 05 → 07)';
+      ['viewRcPd01', 'viewRcPd03', 'viewRcPd05', 'viewRcPd07', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      document.getElementById('viewTrazabilidad').style.display = 'block';
+      loadTrazabilidad();
+    }
+
     function selectRegistro(codigo) {
+      STATE.activeView = 'REG';
       STATE.selectedReg = STATE.catalogo.find(c => c.codigo_registro === codigo) || null;
       if (!STATE.selectedReg) return;
+      cancelEditRow(true);
       renderDrawerList();
       document.getElementById('hdrCodeBadge').textContent = codigo.replace('RC.PD.', '');
       document.getElementById('hdrRegTitle').textContent = `${codigo} — ${STATE.selectedReg.nombre}`;
 
-      ['viewRcPd01', 'viewRcPd03', 'viewRcPd05', 'viewRcPd07', 'viewGenericRc', 'sharedLoteHeaderCard'].forEach(id => {
-        document.getElementById(id).style.display = 'none';
+      ['viewRcPd01', 'viewRcPd03', 'viewRcPd05', 'viewRcPd07', 'viewTrazabilidad', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
       });
 
       if (codigo === 'RC.PD.01') {
@@ -1411,14 +1524,14 @@
         resumen: calcCpMetrics(),
       };
     }
-    async function syncCpToDrive(cp, rowId) {
+    async function syncRegToDrive(codigo, datos, rowId) {
       try {
         const res = await fetch('/api/sync-drive', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            codigo_registro: 'RC.PD.01',
-            datos: cp,
+            codigo_registro: codigo,
+            datos,
           }),
         });
         const data = await res.json();
@@ -1428,14 +1541,18 @@
             method: 'PATCH',
             body: JSON.stringify({
               estado_drive: 'SINCRONIZADO',
-              drive_spreadsheet_id: '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU',
+              drive_spreadsheet_id: data.spreadsheetId || (codigo === 'RC.PD.01' ? '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU' : null),
             }),
           });
         }
-        return { ok: true, tab: data.tab };
+        return { ok: true, tab: data.tab || datos.lote_proveedor || '' };
       } catch (err) {
         return { ok: false, error: err.message };
       }
+    }
+
+    async function syncCpToDrive(cp, rowId) {
+      return syncRegToDrive('RC.PD.01', cp, rowId);
     }
 
     async function retryCpDrive(idx) {
@@ -1448,6 +1565,36 @@
         loadRecentCps();
       } else {
         showToast('Error enviando a Drive: ' + dRes.error, true);
+      }
+    }
+
+    async function retryRegDrive(idx) {
+      const row = STATE.loteRows[idx];
+      if (!row || !row.datos_payload) return;
+      showToast(`☁️ Enviando ${row.codigo_registro} a Google Drive...`);
+      const dRes = await syncRegToDrive(row.codigo_registro, row.datos_payload, row.id);
+      if (dRes.ok) {
+        showToast(`✅ ${row.codigo_registro} (${dRes.tab}) sincronizado en Drive!`);
+        loadLoteRowsForCurrentReg();
+      } else {
+        showToast('Error enviando a Drive: ' + dRes.error, true);
+      }
+    }
+
+    function cancelEditRow(silent = false) {
+      STATE.editingRowId = null;
+      STATE.editingRowReg = null;
+      const b = document.getElementById('sharedEditingBanner');
+      if (b) b.style.display = 'none';
+      const b03 = document.getElementById('btnSavePd03');
+      if (b03) b03.textContent = '💾 Guardar Día';
+      const b05 = document.getElementById('btnSavePd05');
+      if (b05) b05.textContent = '💾 Guardar Corrida y Siguiente';
+      const b07 = document.getElementById('btnSavePd07');
+      if (b07) b07.textContent = '💾 Guardar Movimiento';
+      if (!silent) {
+        refreshCurrentRegCalculations();
+        showToast('Edición cancelada');
       }
     }
 
@@ -1544,6 +1691,11 @@
       q.push({ tipo: 'RC.PD.01', cp, savedAt: new Date().toISOString() });
       setOfflineQueue(q);
     }
+    function enqueueOfflineReg(codigo, loteMeta, rowBody, driveDatos) {
+      const q = getOfflineQueue();
+      q.push({ tipo: codigo, loteMeta, rowBody, driveDatos, savedAt: new Date().toISOString() });
+      setOfflineQueue(q);
+    }
     function updateOfflineBanner() {
       const banner = document.getElementById('offlineBanner');
       const txt = document.getElementById('offlineBannerText');
@@ -1571,32 +1723,44 @@
       let sent = 0;
       for (const item of q) {
         try {
-          const cp = item.cp;
-          const loteId = await ensureLoteId(cp.lote_proveedor, cp.lote_trazabilidad, cp.tipo_mp, cp.resumen.pesoNeto);
-          const inserted = await sbFetch('registros_produccion', {
-            method: 'POST',
-            headers: { 'Prefer': 'return=representation' },
-            body: JSON.stringify({
-              lote_id: loteId,
-              codigo_registro: 'RC.PD.01',
-              fecha_registro: cp.fecha_recepcion || todayISO(),
-              planilla: cp.cp_numero,
-              responsable_control: cp.responsable_control || (STATE.user ? STATE.user.nombre : ''),
-              responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
-              kilos_entrada: cp.resumen.pesoBruto,
-              kilos_salida: cp.resumen.pesoNeto,
-              merma_kg: cp.resumen.totalDesc,
-              merma_pct: cp.resumen.pesoBruto > 0 ? Number(((cp.resumen.totalDesc / cp.resumen.pesoBruto) * 100).toFixed(2)) : 0,
-              total_cajas: Math.round(cp.resumen.totalCajas),
-              datos_payload: cp,
-              cumple_norma: Boolean(cp.condiciones_transporte.cumple_mp),
-              estado_drive: 'PENDIENTE',
-              drive_tab_name: cp.cp_numero,
-              origen: 'APP_WEB',
-            }),
-          });
-          const rowId = inserted && inserted[0] ? inserted[0].id : null;
-          await syncCpToDrive(cp, rowId);
+          if (item.tipo === 'RC.PD.01' && item.cp) {
+            const cp = item.cp;
+            const loteId = await ensureLoteId(cp.lote_proveedor, cp.lote_trazabilidad, cp.tipo_mp, cp.resumen.pesoNeto);
+            const inserted = await sbFetch('registros_produccion', {
+              method: 'POST',
+              headers: { 'Prefer': 'return=representation' },
+              body: JSON.stringify({
+                lote_id: loteId,
+                codigo_registro: 'RC.PD.01',
+                fecha_registro: cp.fecha_recepcion || todayISO(),
+                planilla: cp.cp_numero,
+                responsable_control: cp.responsable_control || (STATE.user ? STATE.user.nombre : ''),
+                responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
+                kilos_entrada: cp.resumen.pesoBruto,
+                kilos_salida: cp.resumen.pesoNeto,
+                merma_kg: cp.resumen.totalDesc,
+                merma_pct: cp.resumen.pesoBruto > 0 ? Number(((cp.resumen.totalDesc / cp.resumen.pesoBruto) * 100).toFixed(2)) : 0,
+                total_cajas: Math.round(cp.resumen.totalCajas),
+                datos_payload: cp,
+                cumple_norma: Boolean(cp.condiciones_transporte.cumple_mp),
+                estado_drive: 'PENDIENTE',
+                drive_tab_name: cp.cp_numero,
+                origen: 'APP_WEB',
+              }),
+            });
+            const rowId = inserted && inserted[0] ? inserted[0].id : null;
+            await syncCpToDrive(cp, rowId);
+          } else if (item.rowBody && item.loteMeta) {
+            const lm = item.loteMeta;
+            const loteId = await ensureLoteId(lm.lote_proveedor, lm.lote_trazabilidad, lm.caracteristica, lm.cantidad_kg_lote);
+            const inserted = await sbFetch('registros_produccion', {
+              method: 'POST',
+              headers: { 'Prefer': 'return=representation' },
+              body: JSON.stringify({ ...item.rowBody, lote_id: loteId }),
+            });
+            const rowId = inserted && inserted[0] ? inserted[0].id : null;
+            await syncRegToDrive(item.tipo, item.driveDatos || item.rowBody.datos_payload, rowId);
+          }
           sent++;
         } catch (_) {
           remaining.push(item);
@@ -1604,28 +1768,57 @@
       }
       setOfflineQueue(remaining);
       if (sent > 0) {
-        showToast(`✅ Conexión restablecida: ${sent} CP(s) enviados a Supabase + Drive`);
-        loadRecentCps();
+        showToast(`✅ Conexión restablecida: ${sent} registro(s) enviados a Supabase + Drive`);
+        if (STATE.activeView === 'TRAZ') loadTrazabilidad();
+        else if (STATE.selectedReg && STATE.selectedReg.codigo_registro === 'RC.PD.01') loadRecentCps();
+        else loadLoteRowsForCurrentReg();
       }
     }
     window.addEventListener('online', () => { updateOfflineBanner(); syncOfflineQueue(false); });
     window.addEventListener('offline', () => { updateOfflineBanner(); });
-    async function loadRecentCps() {
+
+    function toggleCpGroup(key) {
+      if (STATE.openCpGroups.has(key)) STATE.openCpGroups.delete(key);
+      else STATE.openCpGroups.add(key);
+      renderRecentCpsGrouped();
+    }
+
+    function renderRecentCpsGrouped() {
       const box = document.getElementById('recentCpsList');
-      try {
-        const rows = await sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.01&order=created_at.desc&limit=12');
-        STATE.recentCps = rows || [];
-        if (!STATE.recentCps.length) { box.innerHTML = 'Aún no hay CPs guardados.'; return; }
-        box.innerHTML = STATE.recentCps.map((r, idx) => {
+      if (!STATE.recentCps.length) { box.innerHTML = 'Aún no hay CPs guardados.'; return; }
+
+      const groups = new Map();
+      STATE.recentCps.forEach((r, idx) => {
+        const dp = r.datos_payload || {};
+        const lp = (dp.lote_proveedor || 'SIN LOTE').trim() || 'SIN LOTE';
+        const lt = (dp.lote_trazabilidad || '').trim();
+        const key = `${lp}||${lt}`;
+        if (!groups.has(key)) {
+          groups.set(key, { key, lp, lt, items: [], totNeto: 0, totCajas: 0, syncedCount: 0, lastDate: r.fecha_registro || '' });
+        }
+        const g = groups.get(key);
+        g.items.push({ r, idx });
+        g.totNeto += Number(r.kilos_salida) || 0;
+        g.totCajas += Number(r.total_cajas) || 0;
+        if (r.estado_drive === 'SINCRONIZADO') g.syncedCount++;
+        if ((r.fecha_registro || '') > g.lastDate) g.lastDate = r.fecha_registro;
+      });
+
+      const groupList = Array.from(groups.values());
+      box.innerHTML = groupList.map(g => {
+        const isOpen = STATE.openCpGroups.has(g.key);
+        const pend = g.items.length - g.syncedCount;
+        const safeKey = g.key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const rowsHtml = g.items.map(({ r, idx }) => {
           const dp = r.datos_payload || {};
           const synced = r.estado_drive === 'SINCRONIZADO';
           return `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
               <div>
                 <strong style="font-family:'JetBrains Mono',monospace; color:var(--primary);">CP ${dp.cp_numero || r.planilla}</strong>
-                · ${r.fecha_registro} · <b>${dp.lote_proveedor || '—'}</b>
+                · ${r.fecha_registro}
                 <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
-                <div style="font-size:11.5px; color:var(--ink-muted);">Neto: ${fmtNum(r.kilos_salida, 1)} kg · Cajas: ${r.total_cajas ?? 0}</div>
+                <div style="font-size:11.5px; color:var(--ink-muted);">Neto: ${fmtNum(r.kilos_salida, 1)} kg · Cajas: ${r.total_cajas ?? 0}${dp.tipo_mp ? ` · ${dp.tipo_mp}` : ''}</div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-outline" onclick="editSavedCp(${idx})">✏️ Editar</button>
@@ -1635,6 +1828,34 @@
               </div>
             </div>`;
         }).join('');
+
+        return `
+          <div class="lote-group ${isOpen ? 'open' : ''}">
+            <button type="button" class="lote-group-btn" onclick="toggleCpGroup('${safeKey}')">
+              <div style="min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <strong style="font-size:13.5px; color:var(--primary);">📦 ${g.lp}</strong>
+                  ${g.lt ? `<span class="chip">${g.lt}</span>` : ''}
+                  <span class="chip green">${g.items.length} CP${g.items.length === 1 ? '' : 's'}</span>
+                  ${pend === 0 ? '<span class="chip green">✅ Drive</span>' : `<span class="chip warn">⏳ ${pend} pend.</span>`}
+                </div>
+                <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px; font-family:'JetBrains Mono',monospace;">
+                  Neto Lote: <b>${fmtNum(g.totNeto, 1)} kg</b> · Cajas: <b>${g.totCajas}</b> · Últ: ${g.lastDate}
+                </div>
+              </div>
+              <span class="lote-group-chevron">▾</span>
+            </button>
+            <div class="lote-group-body">${rowsHtml}</div>
+          </div>`;
+      }).join('');
+    }
+
+    async function loadRecentCps() {
+      const box = document.getElementById('recentCpsList');
+      try {
+        const rows = await sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.01&order=created_at.desc&limit=120');
+        STATE.recentCps = rows || [];
+        renderRecentCpsGrouped();
       } catch (err) { box.innerHTML = err.message; }
     }
 
@@ -1670,9 +1891,10 @@
       document.getElementById('pd03TotBol').textContent = `${v.totBol} bolsas`;
       document.getElementById('pd03TotKg').textContent = `${fmtNum(v.totKg, 0)} kg`;
 
-      const prevKg = STATE.loteRows.reduce((a, r) => a + (Number((r.datos_payload || {}).totKg ?? r.kilos_salida) || 0), 0);
-      const prevOtros = STATE.loteRows.reduce((a, r) => a + (Number((r.datos_payload || {}).otrosKg) || 0), 0);
-      const prevHum = STATE.loteRows.reduce((a, r) => a + (Number((r.datos_payload || {}).humedadKg) || 0), 0);
+      const otherRows = STATE.loteRows.filter(r => r.id !== STATE.editingRowId);
+      const prevKg = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).totKg ?? r.kilos_salida) || 0), 0);
+      const prevOtros = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).otrosKg) || 0), 0);
+      const prevHum = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).humedadKg) || 0), 0);
       const acumConHoy = prevKg + v.totKg;
       document.getElementById('pd03AcumKg').textContent = `${fmtNum(acumConHoy, 0)} kg`;
 
@@ -1685,45 +1907,95 @@
       }
     }
 
+    function editPd03(idx) {
+      const r = STATE.loteRows[idx];
+      if (!r) return;
+      const dp = r.datos_payload || {};
+      STATE.editingRowId = r.id;
+      STATE.editingRowReg = 'RC.PD.03';
+      document.getElementById('pd03Fecha').value = dp.fecha || r.fecha_registro || todayISO();
+      document.getElementById('pd03Zaranda').value = dp.zaranda ?? 2;
+      document.getElementById('pd03BolLarge').value = dp.bLarge || '';
+      document.getElementById('pd03BolMedium').value = dp.bMed || '';
+      document.getElementById('pd03BolMezclada').value = dp.bMez || '';
+      document.getElementById('pd03BolMidget').value = dp.bMid || '';
+      document.getElementById('pd03BolTinny').value = dp.bTin || '';
+      document.getElementById('pd03OtrosKg').value = dp.otrosKg ?? 0;
+      document.getElementById('pd03HumedadKg').value = dp.humedadKg ?? 0;
+      document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando Día (${r.fecha_registro}) de RC.PD.03 — Al guardar se actualizará`;
+      document.getElementById('sharedEditingBanner').style.display = 'flex';
+      document.getElementById('btnSavePd03').textContent = '💾 Actualizar Día';
+      recalcPd03();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`✏️ Día ${r.fecha_registro} cargado para editar`);
+    }
+
     async function guardarPd03() {
       const hdr = getSharedHdr();
       if (!hdr.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
       const v = getPd03FormValues();
       if (v.totBol <= 0 && v.otrosKg <= 0) { showToast('Ingresa al menos bolsas de algún calibre', true); return; }
 
+      const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.03');
+      const payload = { ...hdr, ...v, version_quirurgica: 1 };
+      const rowBodyBase = {
+        codigo_registro: 'RC.PD.03',
+        fecha_registro: v.fecha,
+        planilla: `Z-${v.zaranda}`,
+        responsable_control: hdr.responsable_control || STATE.user.nombre,
+        responsable_seguimiento: STATE.user.nombre,
+        kilos_entrada: v.totKg + v.otrosKg + v.humedadKg,
+        kilos_salida: v.totKg,
+        merma_kg: v.otrosKg + v.humedadKg,
+        datos_payload: payload,
+        estado_drive: 'PENDIENTE',
+        drive_tab_name: hdr.lote_proveedor,
+        origen: 'APP_WEB',
+      };
+
       const btn = document.getElementById('btnSavePd03');
-      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      btn.disabled = true; btn.textContent = isEditing ? '⏳ Actualizando...' : '⏳ Guardando...';
       try {
         const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, hdr.cantidad_kg_lote);
-        await sbFetch('registros_produccion', {
-          method: 'POST',
-          headers: { 'Prefer': 'return=representation' },
-          body: JSON.stringify({
-            lote_id: loteId,
-            codigo_registro: 'RC.PD.03',
-            fecha_registro: v.fecha,
-            planilla: `Z-${v.zaranda}`,
-            responsable_control: hdr.responsable_control || STATE.user.nombre,
-            responsable_seguimiento: STATE.user.nombre,
-            kilos_entrada: v.totKg + v.otrosKg + v.humedadKg,
-            kilos_salida: v.totKg,
-            merma_kg: v.otrosKg + v.humedadKg,
-            datos_payload: { ...hdr, ...v, version_quirurgica: 1 },
-            estado_drive: 'PENDIENTE',
-            drive_tab_name: hdr.lote_proveedor,
-            origen: 'APP_WEB',
-          }),
-        });
-        showToast('✅ Día guardado en RC.PD.03');
+        let rowId = STATE.editingRowId;
+        if (isEditing) {
+          await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }),
+          });
+        } else {
+          const inserted = await sbFetch('registros_produccion', {
+            method: 'POST',
+            headers: { 'Prefer': 'return=representation' },
+            body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }),
+          });
+          rowId = inserted && inserted[0] ? inserted[0].id : null;
+        }
+
+        const driveRes = await syncRegToDrive('RC.PD.03', payload, rowId);
+        if (driveRes.ok) {
+          showToast(isEditing ? '✅ Día actualizado en Supabase + Drive!' : '✅ Día guardado en Supabase + Drive!');
+        } else {
+          showToast(isEditing ? '✅ Día actualizado en Supabase (Drive pendiente)' : '✅ Día guardado en Supabase (Drive pendiente)');
+        }
+        cancelEditRow(true);
         ['pd03BolLarge', 'pd03BolMedium', 'pd03BolMezclada', 'pd03BolMidget', 'pd03BolTinny'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('pd03OtrosKg').value = '0';
         document.getElementById('pd03HumedadKg').value = '0';
         toggleSharedHeader(false);
         await loadLoteRowsForCurrentReg();
       } catch (err) {
-        showToast('Error: ' + err.message, true);
+        if (!isEditing && (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message)))) {
+          enqueueOfflineReg('RC.PD.03', hdr, rowBodyBase, payload);
+          showToast('📱 Sin internet: Día RC.PD.03 guardado en el celular. Se enviará al reconectar.');
+          ['pd03BolLarge', 'pd03BolMedium', 'pd03BolMezclada', 'pd03BolMidget', 'pd03BolTinny'].forEach(id => document.getElementById(id).value = '');
+          document.getElementById('pd03OtrosKg').value = '0';
+          document.getElementById('pd03HumedadKg').value = '0';
+        } else {
+          showToast('Error: ' + err.message, true);
+        }
       } finally {
-        btn.disabled = false; btn.textContent = '💾 Guardar Día';
+        btn.disabled = false; btn.textContent = (STATE.editingRowId && STATE.editingRowReg === 'RC.PD.03') ? '💾 Actualizar Día' : '💾 Guardar Día';
       }
     }
 
@@ -1735,16 +2007,22 @@
       box.innerHTML = STATE.loteRows.map((r, i) => {
         const dp = r.datos_payload || {};
         const kg = Number(dp.totKg ?? r.kilos_salida) || 0;
+        const synced = r.estado_drive === 'SINCRONIZADO';
         acum += kg;
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
             <div>
               <strong>Día ${i + 1} (${r.fecha_registro})</strong> · Zaranda ${dp.zaranda ?? 2}
+              <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
               <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
                 ${dp.totBol ?? '—'} bolsas = <b>${fmtNum(kg, 0)} kg</b> · Acum: ${fmtNum(acum, 0)} kg
               </div>
             </div>
-            <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="editPd03(${i})">✏️ Editar</button>
+              ${!synced ? `<button type="button" class="btn btn-sm btn-outline" onclick="retryRegDrive(${i})">☁️ Drive</button>` : ''}
+              <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            </div>
           </div>`;
       }).join('');
     }
@@ -1842,54 +2120,106 @@
       document.getElementById('pd05Faltante').textContent = `${fmtNum(m.faltante, 2)} kg`;
     }
 
+    function editPd05(idx) {
+      const r = STATE.loteRows[idx];
+      if (!r) return;
+      const dp = r.datos_payload || {};
+      const m = dp.metricas || {};
+      STATE.editingRowId = r.id;
+      STATE.editingRowReg = 'RC.PD.05';
+      document.getElementById('pd05Proceso').value = dp.proceso_numero ?? (idx + 1);
+      document.getElementById('pd05FechaIn').value = dp.fecha_ingreso || r.fecha_registro || todayISO();
+      document.getElementById('pd05FechaOut').value = dp.fecha_salida || r.fecha_registro || todayISO();
+      document.getElementById('pd05Caldero').value = dp.presion_caldero || '8-9';
+      resetCilData();
+      if (dp.cilindros) {
+        [1, 2, 3].forEach(c => {
+          CALIBRES_5.forEach(cal => {
+            if (dp.cilindros[c] && dp.cilindros[c][cal.key]) {
+              STATE.cilData[c][cal.key] = { ...dp.cilindros[c][cal.key] };
+            }
+          });
+        });
+      }
+      document.getElementById('pd05PesoBueno').value = m.pesoBueno ?? r.kilos_salida ?? '';
+      document.getElementById('pd05Negra').value = m.negra ?? 0;
+      document.getElementById('pd05Impurezas').value = m.impurezas ?? 0;
+      document.getElementById('pd05HumedadKg').value = m.humedadKg ?? 0;
+      document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando Corrida #${dp.proceso_numero ?? (idx + 1)} de RC.PD.05 — Al guardar se actualizará`;
+      document.getElementById('sharedEditingBanner').style.display = 'flex';
+      document.getElementById('btnSavePd05').textContent = '💾 Actualizar Corrida';
+      selectCilTab(1);
+      recalcPd05();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`✏️ Corrida #${dp.proceso_numero ?? (idx + 1)} cargada para editar`);
+    }
+
     async function guardarPd05() {
       const hdr = getSharedHdr();
       if (!hdr.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
       const m = calcPd05Metrics();
       if (m.totIngreso <= 0) { showToast('Ingresa peso en al menos un cilindro', true); return; }
 
+      const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.05');
       const procNum = parseInt(document.getElementById('pd05Proceso').value, 10) || 1;
       const fechaIn = document.getElementById('pd05FechaIn').value || todayISO();
       const fechaOut = document.getElementById('pd05FechaOut').value || fechaIn;
       const caldero = document.getElementById('pd05Caldero').value.trim();
 
+      const payload = {
+        ...hdr,
+        proceso_numero: procNum,
+        fecha_ingreso: fechaIn,
+        fecha_salida: fechaOut,
+        presion_caldero: caldero,
+        cilindros: JSON.parse(JSON.stringify(STATE.cilData)),
+        metricas: m,
+        version_quirurgica: 1,
+      };
+      const rowBodyBase = {
+        codigo_registro: 'RC.PD.05',
+        fecha_registro: fechaIn,
+        planilla: `CIL-${procNum}`,
+        responsable_control: hdr.responsable_control || STATE.user.nombre,
+        responsable_seguimiento: STATE.user.nombre,
+        kilos_entrada: m.totIngreso,
+        kilos_salida: m.pesoBueno,
+        merma_kg: m.mermaKg,
+        merma_pct: m.mermaPct,
+        datos_payload: payload,
+        cumple_norma: !m.outOfRange,
+        alertas_desvios: m.outOfRange ? ['%H Salida fuera de 12%-18% (PPRO-03)'] : [],
+        estado_drive: 'PENDIENTE',
+        drive_tab_name: hdr.lote_proveedor,
+        origen: 'APP_WEB',
+      };
+
       const btn = document.getElementById('btnSavePd05');
-      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      btn.disabled = true; btn.textContent = isEditing ? '⏳ Actualizando...' : '⏳ Guardando...';
       try {
         const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, null);
-        const payload = {
-          ...hdr,
-          proceso_numero: procNum,
-          fecha_ingreso: fechaIn,
-          fecha_salida: fechaOut,
-          presion_caldero: caldero,
-          cilindros: JSON.parse(JSON.stringify(STATE.cilData)),
-          metricas: m,
-          version_quirurgica: 1,
-        };
-        await sbFetch('registros_produccion', {
-          method: 'POST',
-          headers: { 'Prefer': 'return=representation' },
-          body: JSON.stringify({
-            lote_id: loteId,
-            codigo_registro: 'RC.PD.05',
-            fecha_registro: fechaIn,
-            planilla: `CIL-${procNum}`,
-            responsable_control: hdr.responsable_control || STATE.user.nombre,
-            responsable_seguimiento: STATE.user.nombre,
-            kilos_entrada: m.totIngreso,
-            kilos_salida: m.pesoBueno,
-            merma_kg: m.mermaKg,
-            merma_pct: m.mermaPct,
-            datos_payload: payload,
-            cumple_norma: !m.outOfRange,
-            alertas_desvios: m.outOfRange ? ['%H Salida fuera de 12%-18% (PPRO-03)'] : [],
-            estado_drive: 'PENDIENTE',
-            drive_tab_name: hdr.lote_proveedor,
-            origen: 'APP_WEB',
-          }),
-        });
-        showToast(`✅ Corrida #${procNum} guardada en RC.PD.05`);
+        let rowId = STATE.editingRowId;
+        if (isEditing) {
+          await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }),
+          });
+        } else {
+          const inserted = await sbFetch('registros_produccion', {
+            method: 'POST',
+            headers: { 'Prefer': 'return=representation' },
+            body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }),
+          });
+          rowId = inserted && inserted[0] ? inserted[0].id : null;
+        }
+
+        const driveRes = await syncRegToDrive('RC.PD.05', payload, rowId);
+        if (driveRes.ok) {
+          showToast(isEditing ? `✅ Corrida #${procNum} actualizada en Supabase + Drive!` : `✅ Corrida #${procNum} guardada en Supabase + Drive!`);
+        } else {
+          showToast(isEditing ? `✅ Corrida #${procNum} actualizada en Supabase (Drive pendiente)` : `✅ Corrida #${procNum} guardada en Supabase (Drive pendiente)`);
+        }
+        cancelEditRow(true);
         document.getElementById('pd05Proceso').value = procNum + 1;
         resetCilData();
         document.getElementById('pd05PesoBueno').value = '';
@@ -1900,9 +2230,21 @@
         toggleSharedHeader(false);
         await loadLoteRowsForCurrentReg();
       } catch (err) {
-        showToast('Error: ' + err.message, true);
+        if (!isEditing && (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message)))) {
+          enqueueOfflineReg('RC.PD.05', hdr, rowBodyBase, payload);
+          showToast(`📱 Sin internet: Corrida #${procNum} guardada en el celular. Se enviará al reconectar.`);
+          document.getElementById('pd05Proceso').value = procNum + 1;
+          resetCilData();
+          document.getElementById('pd05PesoBueno').value = '';
+          document.getElementById('pd05Negra').value = '0';
+          document.getElementById('pd05Impurezas').value = '0';
+          document.getElementById('pd05HumedadKg').value = '0';
+          selectCilTab(1);
+        } else {
+          showToast('Error: ' + err.message, true);
+        }
       } finally {
-        btn.disabled = false; btn.textContent = '💾 Guardar Corrida y Siguiente';
+        btn.disabled = false; btn.textContent = (STATE.editingRowId && STATE.editingRowReg === 'RC.PD.05') ? '💾 Actualizar Corrida' : '💾 Guardar Corrida y Siguiente';
       }
     }
 
@@ -1910,18 +2252,27 @@
       document.getElementById('pd05Count').textContent = STATE.loteRows.length;
       const box = document.getElementById('pd05RowsList');
       if (!STATE.loteRows.length) { box.innerHTML = 'Sin corridas cargadas para este lote.'; return; }
-      document.getElementById('pd05Proceso').value = STATE.loteRows.length + 1;
+      if (!(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.05')) {
+        document.getElementById('pd05Proceso').value = STATE.loteRows.length + 1;
+      }
       box.innerHTML = STATE.loteRows.map((r, i) => {
         const dp = r.datos_payload || {};
+        const synced = r.estado_drive === 'SINCRONIZADO';
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
             <div>
-              <strong>Corrida #${dp.proceso_numero ?? (i + 1)}</strong> (${r.fecha_registro}) ${r.cumple_norma === false ? '<span class="chip danger">DESVÍO PPRO-03</span>' : ''}
+              <strong>Corrida #${dp.proceso_numero ?? (i + 1)}</strong> (${r.fecha_registro})
+              <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
+              ${r.cumple_norma === false ? '<span class="chip danger">DESVÍO PPRO-03</span>' : ''}
               <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
                 Ing: ${fmtNum(r.kilos_entrada, 0)} kg → Bueno: <b>${fmtNum(r.kilos_salida, 0)} kg</b> · Merma: ${fmtNum(r.merma_kg, 0)} kg (${fmtNum(r.merma_pct, 1)}%)
               </div>
             </div>
-            <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="editPd05(${i})">✏️ Editar</button>
+              ${!synced ? `<button type="button" class="btn btn-sm btn-outline" onclick="retryRegDrive(${i})">☁️ Drive</button>` : ''}
+              <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            </div>
           </div>`;
       }).join('');
     }
@@ -1958,6 +2309,7 @@
       const s = { large: 0, medium: 0, midget: 0, tiny: 0 };
       let maxPlla = 0;
       STATE.loteRows.forEach(r => {
+        if (STATE.editingRowId && r.id === STATE.editingRowId) return;
         const dp = r.datos_payload || {};
         const ing = dp.ingreso || {};
         const sal = dp.salida || {};
@@ -1968,6 +2320,41 @@
       });
       s.total = s.large + s.medium + s.midget + s.tiny;
       return { saldos: s, nextPlla: maxPlla + 1 };
+    }
+
+    function editPd07(idx) {
+      const r = STATE.loteRows[idx];
+      if (!r) return;
+      const dp = r.datos_payload || {};
+      const isIn = dp.tipo_mov === 'INGRESO' || (r.kilos_entrada > 0 && !r.kilos_salida);
+      STATE.editingRowId = r.id;
+      STATE.editingRowReg = 'RC.PD.07';
+      setPd07Mode(isIn ? 'INGRESO' : 'SALIDA');
+      if (isIn) {
+        document.getElementById('pd07FechaIn').value = dp.fecha || r.fecha_registro || todayISO();
+        const ing = dp.ingreso || {};
+        document.getElementById('pd07InLarge').value = ing.large || '';
+        document.getElementById('pd07InMedium').value = ing.medium || '';
+        document.getElementById('pd07InMidget').value = ing.midget || '';
+        document.getElementById('pd07InTiny').value = ing.tiny || '';
+      } else {
+        document.getElementById('pd07FechaOut').value = dp.fecha || r.fecha_registro || todayISO();
+        document.getElementById('pd07Plla').value = dp.n_plla ?? 1;
+        const sal = dp.salida || {};
+        CALIBRES_4.forEach(c => {
+          const d = sal[c.key] || {};
+          document.getElementById(`pd07Out_${c.key}_kg`).value = d.kg || '';
+          document.getElementById(`pd07Out_${c.key}_h`).value = d.h ?? '';
+          document.getElementById(`pd07Out_${c.key}_c`).value = d.corte ?? '';
+          document.getElementById(`pd07Out_${c.key}_p`).value = d.caja ?? 22;
+        });
+      }
+      document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando ${isIn ? 'Ingreso a Depósito' : `PLLA ${dp.n_plla ?? ''}`} (${r.fecha_registro}) de RC.PD.07`;
+      document.getElementById('sharedEditingBanner').style.display = 'flex';
+      document.getElementById('btnSavePd07').textContent = '💾 Actualizar Movimiento';
+      recalcPd07();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('✏️ Movimiento cargado para editar');
     }
 
     function recalcPd07() {
@@ -2024,59 +2411,261 @@
         if (totOut <= 0) { showToast('Ingresa kilos de salida en al menos un calibre', true); return; }
       }
 
+      const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.07');
+      const payload = { ...hdr, tipo_mov: STATE.pd07Mode, n_plla: plla, fecha, ingreso, salida, totIn, totOut, version_quirurgica: 1 };
+      const rowBodyBase = {
+        codigo_registro: 'RC.PD.07',
+        fecha_registro: fecha,
+        planilla: plla ? `PLLA ${plla}` : 'ING-DEP',
+        responsable_control: hdr.responsable_control || STATE.user.nombre,
+        responsable_seguimiento: STATE.user.nombre,
+        kilos_entrada: totIn || null,
+        kilos_salida: totOut || null,
+        datos_payload: payload,
+        estado_drive: 'PENDIENTE',
+        drive_tab_name: hdr.lote_proveedor,
+        origen: 'APP_WEB',
+      };
+
       const btn = document.getElementById('btnSavePd07');
-      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      btn.disabled = true; btn.textContent = isEditing ? '⏳ Actualizando...' : '⏳ Guardando...';
       try {
         const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, null);
-        await sbFetch('registros_produccion', {
-          method: 'POST',
-          headers: { 'Prefer': 'return=representation' },
-          body: JSON.stringify({
-            lote_id: loteId,
-            codigo_registro: 'RC.PD.07',
-            fecha_registro: fecha,
-            planilla: plla ? `PLLA ${plla}` : 'ING-DEP',
-            responsable_control: hdr.responsable_control || STATE.user.nombre,
-            responsable_seguimiento: STATE.user.nombre,
-            kilos_entrada: totIn || null,
-            kilos_salida: totOut || null,
-            datos_payload: { ...hdr, tipo_mov: STATE.pd07Mode, n_plla: plla, fecha, ingreso, salida, totIn, totOut, version_quirurgica: 1 },
-            estado_drive: 'PENDIENTE',
-            drive_tab_name: hdr.lote_proveedor,
-            origen: 'APP_WEB',
-          }),
-        });
-        showToast('✅ Movimiento guardado en RC.PD.07');
+        let rowId = STATE.editingRowId;
+        if (isEditing) {
+          await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }),
+          });
+        } else {
+          const inserted = await sbFetch('registros_produccion', {
+            method: 'POST',
+            headers: { 'Prefer': 'return=representation' },
+            body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }),
+          });
+          rowId = inserted && inserted[0] ? inserted[0].id : null;
+        }
+        const driveRes = await syncRegToDrive('RC.PD.07', payload, rowId);
+        if (driveRes.ok) {
+          showToast(isEditing ? '✅ Movimiento actualizado en Supabase + Drive!' : '✅ Movimiento guardado en Supabase + Drive!');
+        } else {
+          showToast(isEditing ? '✅ Movimiento actualizado en Supabase (Drive pendiente)' : '✅ Movimiento guardado en Supabase (Drive pendiente)');
+        }
+        cancelEditRow(true);
         ['pd07InLarge', 'pd07InMedium', 'pd07InMidget', 'pd07InTiny'].forEach(id => document.getElementById(id).value = '');
         CALIBRES_4.forEach(c => { document.getElementById(`pd07Out_${c.key}_kg`).value = ''; });
         toggleSharedHeader(false);
         await loadLoteRowsForCurrentReg();
       } catch (err) {
-        showToast('Error: ' + err.message, true);
+        if (!isEditing && (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message)))) {
+          enqueueOfflineReg('RC.PD.07', hdr, rowBodyBase, payload);
+          showToast('📱 Sin internet: Movimiento RC.PD.07 guardado en el celular. Se enviará al reconectar.');
+          ['pd07InLarge', 'pd07InMedium', 'pd07InMidget', 'pd07InTiny'].forEach(id => document.getElementById(id).value = '');
+          CALIBRES_4.forEach(c => { document.getElementById(`pd07Out_${c.key}_kg`).value = ''; });
+        } else {
+          showToast('Error: ' + err.message, true);
+        }
       } finally {
-        btn.disabled = false; btn.textContent = '💾 Guardar Movimiento';
+        btn.disabled = false; btn.textContent = (STATE.editingRowId && STATE.editingRowReg === 'RC.PD.07') ? '💾 Actualizar Movimiento' : '💾 Guardar Movimiento';
       }
     }
 
     function renderPd07List() {
       const { nextPlla } = computePd07Saldos();
-      document.getElementById('pd07Plla').value = nextPlla;
+      if (!(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.07')) {
+        document.getElementById('pd07Plla').value = nextPlla;
+      }
       document.getElementById('pd07Count').textContent = STATE.loteRows.length;
       const box = document.getElementById('pd07RowsList');
       if (!STATE.loteRows.length) { box.innerHTML = 'Sin movimientos cargados para este lote.'; return; }
-      box.innerHTML = STATE.loteRows.map(r => {
+      box.innerHTML = STATE.loteRows.map((r, i) => {
         const dp = r.datos_payload || {};
         const isIn = dp.tipo_mov === 'INGRESO' || (r.kilos_entrada > 0 && !r.kilos_salida);
+        const synced = r.estado_drive === 'SINCRONIZADO';
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
             <div>
               <span class="chip ${isIn ? 'green' : ''}">${isIn ? '📥 INGRESO DEP.' : `📤 PLLA ${dp.n_plla ?? ''}`}</span>
               · <strong>${r.fecha_registro}</strong>
               <span style="font-family:'JetBrains Mono',monospace; font-size:12px; margin-left:6px;">
                 <b>${fmtNum(isIn ? r.kilos_entrada : r.kilos_salida, 0)} kg</b>
               </span>
+              <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
             </div>
-            <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="editPd07(${i})">✏️ Editar</button>
+              ${!synced ? `<button type="button" class="btn btn-sm btn-outline" onclick="retryRegDrive(${i})">☁️ Drive</button>` : ''}
+              <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 5) PANEL DE TRAZABILIDAD EN VIVO (RC.PD.01 → 03 → 05 → 07)
+    // ═══════════════════════════════════════════════════════════
+    async function loadTrazabilidad() {
+      const box = document.getElementById('trazLotesContainer');
+      box.innerHTML = 'Cargando trazabilidad en vivo desde Supabase...';
+      try {
+        const rows = await sbFetch('registros_produccion?select=*&codigo_registro=in.(RC.PD.01,RC.PD.03,RC.PD.05,RC.PD.07)&order=fecha_registro.desc,created_at.desc&limit=500');
+        const map = new Map();
+
+        (rows || []).forEach(r => {
+          const dp = r.datos_payload || {};
+          const lp = (dp.lote_proveedor || r.drive_tab_name || 'SIN LOTE').trim() || 'SIN LOTE';
+          if (!map.has(lp)) {
+            map.set(lp, {
+              lp,
+              lt: (dp.lote_trazabilidad || '').trim(),
+              tipo: dp.tipo_mp || dp.caracteristica || '',
+              lastDate: r.fecha_registro || '',
+              r01: { cps: 0, bruto: 0, desc: 0, neto: 0, cajas: 0 },
+              r03: { dias: 0, bolsas: 0, clasif: 0, otros: 0, hum: 0 },
+              r05: { corridas: 0, ingreso: 0, bueno: 0, merma: 0, negra: 0, imp: 0, hum: 0, desvios: 0 },
+              r07: { ingDep: 0, salSanc: 0, pllas: 0, saldos: { large: 0, medium: 0, midget: 0, tiny: 0 } },
+            });
+          }
+          const L = map.get(lp);
+          if (!L.lt && dp.lote_trazabilidad) L.lt = String(dp.lote_trazabilidad).trim();
+          if (!L.tipo && (dp.tipo_mp || dp.caracteristica)) L.tipo = dp.tipo_mp || dp.caracteristica;
+          if ((r.fecha_registro || '') > L.lastDate) L.lastDate = r.fecha_registro;
+
+          if (r.codigo_registro === 'RC.PD.01') {
+            L.r01.cps++;
+            L.r01.bruto += Number(r.kilos_entrada) || 0;
+            L.r01.neto += Number(r.kilos_salida) || 0;
+            L.r01.desc += Number(r.merma_kg) || 0;
+            L.r01.cajas += Number(r.total_cajas) || 0;
+          } else if (r.codigo_registro === 'RC.PD.03') {
+            L.r03.dias++;
+            L.r03.bolsas += Number(dp.totBol) || 0;
+            L.r03.clasif += Number(dp.totKg ?? r.kilos_salida) || 0;
+            L.r03.otros += Number(dp.otrosKg) || 0;
+            L.r03.hum += Number(dp.humedadKg) || 0;
+          } else if (r.codigo_registro === 'RC.PD.05') {
+            const m = dp.metricas || {};
+            L.r05.corridas++;
+            L.r05.ingreso += Number(r.kilos_entrada) || 0;
+            L.r05.bueno += Number(r.kilos_salida) || 0;
+            L.r05.merma += Number(r.merma_kg) || 0;
+            L.r05.negra += Number(m.negra) || 0;
+            L.r05.imp += Number(m.impurezas) || 0;
+            L.r05.hum += Number(m.humedadKg) || 0;
+            if (r.cumple_norma === false) L.r05.desvios++;
+          } else if (r.codigo_registro === 'RC.PD.07') {
+            const ing = dp.ingreso || {};
+            const sal = dp.salida || {};
+            L.r07.ingDep += Number(r.kilos_entrada) || 0;
+            L.r07.salSanc += Number(r.kilos_salida) || 0;
+            if (Number(r.kilos_salida) > 0) L.r07.pllas++;
+            CALIBRES_4.forEach(c => {
+              L.r07.saldos[c.key] += (Number(ing[c.key]) || 0) - (Number((sal[c.key] || {}).kg) || 0);
+            });
+          }
+        });
+
+        STATE.trazLotes = Array.from(map.values()).sort((a, b) => (b.lastDate || '').localeCompare(a.lastDate || ''));
+        renderTrazabilidad();
+      } catch (err) {
+        box.innerHTML = 'Error cargando trazabilidad: ' + err.message;
+      }
+    }
+
+    function usarLoteEnRegistros(lp, lt, kgNeto, targetReg) {
+      document.getElementById('shLoteProv').value = lp || '';
+      document.getElementById('shLoteTraz').value = lt || '';
+      if (kgNeto > 0) document.getElementById('shCantKgLote').value = Number(kgNeto).toFixed(1);
+      saveSharedHeaderLocal();
+      selectRegistro(targetReg || 'RC.PD.03');
+      toggleSharedHeader(false);
+      showToast(`📦 Lote ${lp} cargado en ${targetReg || 'RC.PD.03'}`);
+    }
+
+    function renderTrazabilidad() {
+      const q = (document.getElementById('trazSearch').value || '').trim().toLowerCase();
+      const list = STATE.trazLotes.filter(L =>
+        !q || L.lp.toLowerCase().includes(q) || (L.lt || '').toLowerCase().includes(q) || (L.tipo || '').toLowerCase().includes(q)
+      );
+
+      const tot01 = list.reduce((a, L) => a + L.r01.neto, 0);
+      const tot03 = list.reduce((a, L) => a + L.r03.clasif, 0);
+      const tot05 = list.reduce((a, L) => a + L.r05.bueno, 0);
+      const tot07 = list.reduce((a, L) => a + L.r07.salSanc, 0);
+      document.getElementById('trazGlobalKpis').innerHTML = `
+        <div class="traz-kpi"><div class="k-lbl">01 · MP Neta</div><div class="k-val">${fmtNum(tot01, 0)} kg</div><div class="k-sub">${list.length} lote(s)</div></div>
+        <div class="traz-kpi"><div class="k-lbl">03 · Clasificado</div><div class="k-val">${fmtNum(tot03, 0)} kg</div><div class="k-sub">${tot01 > 0 ? fmtNum((tot03 / tot01) * 100, 1) + '% de MP' : '—'}</div></div>
+        <div class="traz-kpi"><div class="k-lbl">05 · Seco Bueno</div><div class="k-val">${fmtNum(tot05, 0)} kg</div><div class="k-sub">${tot03 > 0 ? fmtNum((tot05 / tot03) * 100, 1) + '% de 03' : '—'}</div></div>
+        <div class="traz-kpi"><div class="k-lbl">07 · Sancochado</div><div class="k-val">${fmtNum(tot07, 0)} kg</div><div class="k-sub">${tot01 > 0 ? fmtNum((tot07 / tot01) * 100, 1) + '% rend. global' : '—'}</div></div>`;
+
+      const box = document.getElementById('trazLotesContainer');
+      if (!list.length) {
+        box.innerHTML = 'No hay lotes que coincidan con la búsqueda.';
+        return;
+      }
+
+      box.innerHTML = list.map(L => {
+        const perd03 = L.r03.otros + L.r03.hum;
+        const saldoSinClasif = L.r01.neto > 0 ? (L.r01.neto - L.r03.clasif - perd03) : 0;
+        const pctAvance03 = L.r01.neto > 0 ? Math.min(100, Math.max(0, (L.r03.clasif / L.r01.neto) * 100)) : 0;
+        const mermaPct05 = L.r05.ingreso > 0 ? (L.r05.merma / L.r05.ingreso) * 100 : 0;
+        const saldoDep = L.r07.ingDep - L.r07.salSanc;
+        const mermaTotal = L.r01.desc + perd03 + L.r05.merma;
+        const rendBase = L.r07.salSanc > 0 ? L.r07.salSanc : (L.r05.bueno > 0 ? L.r05.bueno : L.r03.clasif);
+        const rendPct = L.r01.neto > 0 ? (rendBase / L.r01.neto) * 100 : 0;
+        const safeLp = L.lp.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const safeLt = (L.lt || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        return `
+          <div class="traz-card">
+            <div class="traz-card-head">
+              <div>
+                <div style="font-size:15px; font-weight:800;">📦 ${L.lp} ${L.lt ? `<span style="opacity:0.85; font-size:12px; font-weight:600;">(${L.lt})</span>` : ''}</div>
+                <div style="font-size:11px; opacity:0.85; margin-top:2px;">
+                  ${L.tipo || 'SIN TIPO'} · Último mov: ${L.lastDate || '—'} · Merma acumulada: <b>${fmtNum(mermaTotal, 1)} kg</b>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                ${L.r01.neto > 0 ? `<span class="chip" style="background:rgba(255,255,255,0.18); color:#fff;">Rend: ${fmtNum(rendPct, 1)}%</span>` : ''}
+                <button type="button" class="btn btn-sm" style="background:#fff; color:var(--primary);" onclick="usarLoteEnRegistros('${safeLp}','${safeLt}',${L.r01.neto},'RC.PD.03')">➡️ Abrir en 03</button>
+              </div>
+            </div>
+            <div class="traz-stages">
+              <div class="traz-stage">
+                <div class="traz-stage-head"><span>1. RC.PD.01 · Recepción MP</span><span class="chip green">${L.r01.cps} CPs</span></div>
+                <div class="traz-row"><span>Peso Bruto</span><b>${fmtNum(L.r01.bruto, 1)} kg</b></div>
+                <div class="traz-row"><span>Descuentos (Sacos/Imp/Corte)</span><b>-${fmtNum(L.r01.desc, 1)} kg</b></div>
+                <div class="traz-row"><span>Peso Neto Ingresado</span><b style="color:var(--primary);">${fmtNum(L.r01.neto, 1)} kg (${L.r01.cajas} cajas)</b></div>
+              </div>
+
+              <div class="traz-stage">
+                <div class="traz-stage-head"><span>2. RC.PD.03 · Clasificado</span><span class="chip">${L.r03.dias} día(s)</span></div>
+                <div class="traz-row"><span>Clasificado (${L.r03.bolsas} bolsas)</span><b style="color:var(--primary);">${fmtNum(L.r03.clasif, 0)} kg</b></div>
+                <div class="traz-row"><span>Pérdidas (Otros + Humedad)</span><b>${fmtNum(perd03, 1)} kg</b></div>
+                <div class="traz-row"><span>Saldo MPH Sin Clasificar</span><b style="color:${saldoSinClasif > 0 ? '#B45309' : '#047857'};">${fmtNum(saldoSinClasif, 1)} kg</b></div>
+                <div class="traz-bar-wrap"><div class="traz-bar-fill" style="width:${pctAvance03.toFixed(1)}%;"></div></div>
+              </div>
+
+              <div class="traz-stage">
+                <div class="traz-stage-head">
+                  <span>3. RC.PD.05 · Cilindros</span>
+                  <span class="chip ${L.r05.desvios > 0 ? 'danger' : 'green'}">${L.r05.corridas} corr. ${L.r05.desvios > 0 ? `· ⚠️ ${L.r05.desvios} PPRO` : '· ✅ PPRO'}</span>
+                </div>
+                <div class="traz-row"><span>Ingreso a Cilindros</span><b>${fmtNum(L.r05.ingreso, 1)} kg</b></div>
+                <div class="traz-row"><span>Seco Bueno (LAR-MED-MID-TINY)</span><b style="color:var(--primary);">${fmtNum(L.r05.bueno, 1)} kg</b></div>
+                <div class="traz-row"><span>Merma Secado (Neg/Imp/Hum)</span><b style="color:var(--crimson);">${fmtNum(L.r05.merma, 1)} kg (${fmtNum(mermaPct05, 1)}%)</b></div>
+              </div>
+
+              <div class="traz-stage">
+                <div class="traz-stage-head"><span>4. RC.PD.07 · Depósito & Sancochado</span><span class="chip">${L.r07.pllas} Plla(s)</span></div>
+                <div class="traz-row"><span>Ingreso a Depósitos</span><b>${fmtNum(L.r07.ingDep, 1)} kg</b></div>
+                <div class="traz-row"><span>Salida a Sancochado</span><b style="color:var(--primary);">${fmtNum(L.r07.salSanc, 1)} kg</b></div>
+                <div class="traz-row"><span>Saldo en Depósito</span><b style="color:${saldoDep > 0 ? '#0369A1' : '#047857'};">${fmtNum(saldoDep, 1)} kg</b></div>
+                <div style="font-size:10.5px; color:var(--ink-muted); margin-top:4px; font-family:'JetBrains Mono',monospace;">
+                  L:${fmtNum(L.r07.saldos.large,0)} · M:${fmtNum(L.r07.saldos.medium,0)} · Md:${fmtNum(L.r07.saldos.midget,0)} · T:${fmtNum(L.r07.saldos.tiny,0)}
+                </div>
+              </div>
+            </div>
           </div>`;
       }).join('');
     }
