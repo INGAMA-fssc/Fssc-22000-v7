@@ -458,6 +458,24 @@
       background: var(--crimson); border-radius: 0 0 4px 4px;
     }
     .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+    /* Barra de acciones: Guardar / Hoja / Recientes */
+    .bottom-nav { gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+    .ab-btn { margin: 0; }
+    .ab-small { flex-direction: column; gap: 1px; padding: 6px 10px; min-width: 64px; font-size: 18px; line-height: 1.1; }
+    .ab-small span { font-size: 10px; font-weight: 800; }
+    .ab-main { flex: 1; width: auto; font-size: 14px; }
+    .orig-actions { display: none !important; }
+    .sheet-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 240; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .recent-sheet { display: none; }
+    .recent-sheet.open {
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 250; margin: 0;
+      max-height: 78vh; overflow-y: auto; border-radius: 20px 20px 0 0;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.3); animation: ingSheetUp 0.25s ease;
+    }
+    @keyframes ingSheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (min-width: 900px) { .recent-sheet.open { left: 50%; right: auto; width: min(760px, 94vw); transform: translateX(-50%); animation: none; } }
     @media (min-width: 900px) {
       .bottom-nav { left: 50%; right: auto; transform: translateX(-50%); width: min(640px, 92vw); bottom: 12px; border-radius: 18px; border: 1px solid var(--border-strong); }
     }
@@ -578,8 +596,9 @@
       </div>
     </header>
 
-    <!-- Barra de navegación inferior -->
-    <nav class="bottom-nav" id="bottomNav" aria-label="Navegación principal"></nav>
+    <!-- Barra de acciones inferior (Guardar / Hoja Excel / Recientes) -->
+    <div class="sheet-backdrop" id="recentBackdrop" onclick="closeRecentSheet()"></div>
+    <nav class="bottom-nav" id="bottomNav" aria-label="Acciones"></nav>
 
     <!-- Drawer Derecho: solo los RC del encargado -->
     <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
@@ -737,10 +756,13 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card recent-sheet" id="recentSheet">
           <div class="card-header">
             <div class="card-title">📁 CPs Guardados Recientes</div>
-            <button type="button" class="btn btn-sm btn-outline" onclick="loadRecentCps()">🔄 Actualizar</button>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="loadRecentCps()">🔄 Actualizar</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="closeRecentSheet()">✕</button>
+            </div>
           </div>
           <div id="recentCpsList" style="font-size:13px; color:var(--ink-muted);">Sin CPs aún.</div>
         </div>
@@ -1265,26 +1287,60 @@
       renderBottomNav();
     }
 
-    // ── Navegación inferior + tema (solo interfaz) ──
+    // ── Barra de acciones inferior: Guardar / Hoja Excel / Recientes (solo interfaz) ──
+    const SAVE_BTN_BY_REG = { 'RC.PD.01': 'btnGuardarCp', 'RC.PD.03': 'btnSavePd03', 'RC.PD.05': 'btnSavePd05', 'RC.PD.07': 'btnSavePd07' };
+
+    function openRecentSheet() {
+      document.getElementById('recentSheet').classList.add('open');
+      document.getElementById('recentBackdrop').classList.add('open');
+      loadRecentCps();
+    }
+    function closeRecentSheet() {
+      const s = document.getElementById('recentSheet');
+      if (s) s.classList.remove('open');
+      const b = document.getElementById('recentBackdrop');
+      if (b) b.classList.remove('open');
+    }
+    function actionBarSave() {
+      const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
+      const real = code && document.getElementById(SAVE_BTN_BY_REG[code]);
+      if (real && !real.disabled) real.click();
+    }
+    function actionBarExcel() {
+      const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
+      if (code && SAVE_BTN_BY_REG[code]) openExcelPreview(code);
+    }
+
     function renderBottomNav() {
       const nav = document.getElementById('bottomNav');
       if (!nav) return;
-      const cat = STATE.catalogo || [];
-      const maxRegs = cat.length > 4 ? 3 : cat.length;
-      const trazActive = STATE.activeView === 'TRAZ';
-      let html = cat.slice(0, maxRegs).map(c => {
-        const active = !trazActive && STATE.selectedReg && STATE.selectedReg.codigo_registro === c.codigo_registro;
-        const short = c.codigo_registro.replace('RC.PD.', '');
-        const name = String(c.nombre || '').split(/[\s\/\-]+/).slice(0, 2).join(' ');
-        return `<button type="button" class="bn-item ${active ? 'active' : ''}" onclick="selectRegistro('${c.codigo_registro}')">
-          <span class="bn-ico bn-code">${short}</span><span class="bn-lbl">${name}</span></button>`;
-      }).join('');
-      html += `<button type="button" class="bn-item ${trazActive ? 'active' : ''}" onclick="openTrazabilidadView()">
-        <span class="bn-ico">🔀</span><span class="bn-lbl">Trazabilidad</span></button>`;
-      if (cat.length > 4) {
-        html += `<button type="button" class="bn-item" onclick="openDrawer()"><span class="bn-ico">☰</span><span class="bn-lbl">Más</span></button>`;
+      const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
+      const real = code && document.getElementById(SAVE_BTN_BY_REG[code]);
+      if (STATE.activeView === 'TRAZ' || !real) {
+        nav.style.display = 'none';
+        closeRecentSheet();
+        return;
       }
-      nav.innerHTML = html;
+      nav.style.display = 'flex';
+      if (code !== 'RC.PD.01') closeRecentSheet();
+      const saveLbl = real.textContent.trim() || '💾 Guardar';
+      nav.innerHTML =
+        (code === 'RC.PD.01' ? `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="openRecentSheet()">📁<span>Recientes</span></button>` : '') +
+        `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="actionBarExcel()">📊<span>Hoja</span></button>` +
+        `<button type="button" class="btn btn-primary ab-btn ab-main" ${real.disabled ? 'disabled' : ''} onclick="actionBarSave()">${saveLbl}</button>`;
+    }
+
+    function initActionBar() {
+      Object.values(SAVE_BTN_BY_REG).forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        if (b.parentElement) b.parentElement.classList.add('orig-actions');
+        new MutationObserver(() => renderBottomNav()).observe(b, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
+      });
+      document.getElementById('recentSheet').addEventListener('click', e => {
+        const t = e.target.closest('button');
+        if (t && /editSavedCp|openSavedCpExcel/.test(t.getAttribute('onclick') || '')) closeRecentSheet();
+      });
     }
 
     function applyTheme(t) {
@@ -1301,7 +1357,7 @@
     function toggleTheme() {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     }
-    document.addEventListener('DOMContentLoaded', () => applyTheme(document.documentElement.getAttribute('data-theme') || 'light'));
+    document.addEventListener('DOMContentLoaded', () => { applyTheme(document.documentElement.getAttribute('data-theme') || 'light'); initActionBar(); });
 
     function openTrazabilidadView() {
       STATE.activeView = 'TRAZ';
