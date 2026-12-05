@@ -109,19 +109,19 @@ function syncRcPd01(ss, cp) {
   sh.getRange('P8').setValue(tipo.indexOf('CONV') >= 0);
 
   sh.getRange('A10').setValue('Lugar de Recepción: ' + (cp.lugar_recepcion || 'Riberalta'));
-  sh.getRange('F10').setValue('Fecha de Recepción: ' + (cp.fecha_recepcion || ''));
+  sh.getRange('J10').setValue(cp.fecha_recepcion || '');
   sh.getRange('O10').setValue(cp.no_deposito || '');
 
-  sh.getRange('A12').setValue('Proveedor: ' + (cp.proveedor || ''));
-  sh.getRange('F12').setValue('Nº  Lote  Proveedor: ' + (cp.lote_proveedor || ''));
-  sh.getRange('M12').setValue('Nº  Lote Trazabilidad: ' + (cp.lote_trazabilidad || ''));
+  sh.getRange('C12').setValue(cp.proveedor || '');
+  sh.getRange('J12').setValue(cp.lote_proveedor || '');
+  sh.getRange('P12').setValue(cp.lote_trazabilidad || '');
 
-  sh.getRange('A14').setValue('DEPARTAMENTO: ' + (cp.departamento || ''));
-  sh.getRange('F14').setValue('PROVINCIA: ' + (cp.provincia || ''));
-  sh.getRange('M14').setValue('MUNICIPIO: ' + (cp.municipio || ''));
+  sh.getRange('D14').setValue(cp.departamento || '');
+  sh.getRange('I14').setValue(cp.provincia || '');
+  sh.getRange('O14').setValue(cp.municipio || '');
 
-  sh.getRange('A16').setValue('GUÍA DE TRANSPORTE:  ' + (cp.guia_transporte || ''));
-  sh.getRange('F16').setValue('NOTA DE VENTA:  ' + (cp.nota_venta || ''));
+  sh.getRange('E16').setValue(cp.guia_transporte || '');
+  sh.getRange('J16').setValue(cp.nota_venta || '');
   sh.getRange('B18').setValue(cp.cfo || '');
   sh.getRange('P18').setValue(cp.codigo_certificadora || '');
 

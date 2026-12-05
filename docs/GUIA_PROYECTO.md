@@ -139,11 +139,18 @@ c:\ANTIGRAVITY\INGAMA\
 │   └── src/
 │       ├── core/         # Memoria de cálculos y reglas
 │       └── integrations/ # Extractores de Google Sheets (RC.CC, RC.PD, RC.TR)
+├── planta-app/           # PWA Móvil independiente para encargados de planta (ingama-planta.vercel.app)
+│   ├── index.html        # App quirúrgica (RC.PD.01, 03, 05, 07 + Trazabilidad + Firma Táctil + Offline)
+│   ├── api/sync-drive.js # Proxy Serverless hacia Google Apps Script (Datos Producción 2027)
+│   └── google-apps-script-2027.gs # Script unificado para Google Drive (01, 03, 05, 07 + Firmas)
+├── supabase/migrations/  # Esquema PostgreSQL escalable (catalogo_registros, lotes, registros, usuarios_planta)
 ├── deploy/               # Scripts operativos de despliegue y actualización (.cmd, .ps1)
 ├── docs/                 # Documentación maestra y manuales del proyecto
-│   ├── GUIA_PROYECTO.md        # Esta Guía Maestra
-│   ├── REGLAS_Y_CONFIGURACION.md # Reglas de desarrollo, commits y configuración
-│   ├── AGENTS.md               # Directivas para Asistentes e IAs
-│   └── informes_historicos/    # Archivos e informes previos archivados
+│   ├── GUIA_PROYECTO.md               # Esta Guía Maestra
+│   ├── GUIA_PLANTA_APP_Y_SUPABASE.md  # Especificación completa de INGAMA Planta, Fórmulas, Firmas y Supabase
+│   ├── ESPECIFICACION_ESQUEMAS_REGISTROS.md # Especificación de registros y matrices PPRO/PCC
+│   ├── REGLAS_Y_CONFIGURACION.md      # Reglas de desarrollo, commits y configuración
+│   ├── AGENTS.md                      # Directivas para Asistentes e IAs
+│   └── informes_historicos/           # Archivos e informes previos archivados
 └── temp/                 # CARPETA ÚNICA DE TEMPORALES Y PRUEBAS (Ignorada por Git)
 ```

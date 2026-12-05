@@ -2377,8 +2377,19 @@
     async function loadRecentCps() {
       const box = document.getElementById('recentCpsList');
       try {
-        const rows = await sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.01&order=created_at.desc&limit=120');
+        const rows = await sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.01&order=planilla.desc,created_at.desc&limit=120');
         STATE.recentCps = rows || [];
+        if (!STATE.editingCpId && !STATE.pesadas.length && STATE.recentCps.length) {
+          let maxNum = 0;
+          STATE.recentCps.forEach(r => {
+            const raw = (r.datos_payload && r.datos_payload.cp_numero) || r.planilla || '0';
+            const n = parseInt(String(raw).replace(/\D/g, ''), 10) || 0;
+            if (n > maxNum) maxNum = n;
+          });
+          if (maxNum > 0) {
+            document.getElementById('cpNumero').value = String(maxNum + 1).padStart(6, '0');
+          }
+        }
         renderRecentCpsGrouped();
       } catch (err) { box.innerHTML = err.message; }
     }
