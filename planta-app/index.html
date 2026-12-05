@@ -459,13 +459,42 @@
     }
     .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
 
-    /* Barra de acciones: Guardar / Hoja / Recientes */
-    .bottom-nav { gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+    /* Barra de acciones: Guardar / Firma / Hoja / Recientes */
+    .bottom-nav { gap: 6px; padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); }
     .ab-btn { margin: 0; }
-    .ab-small { flex-direction: column; gap: 1px; padding: 6px 10px; min-width: 64px; font-size: 18px; line-height: 1.1; }
-    .ab-small span { font-size: 10px; font-weight: 800; }
-    .ab-main { flex: 1; width: auto; font-size: 14px; }
+    .ab-small { flex-direction: column; gap: 1px; padding: 6px 8px; min-width: 58px; font-size: 17px; line-height: 1.1; }
+    .ab-small span { font-size: 9.5px; font-weight: 800; }
+    .ab-sign-req { border-color: #F59E0B !important; background: #FFFBEB !important; color: #B45309 !important; }
+    .ab-sign-ok { border-color: #10B981 !important; background: #ECFDF5 !important; color: #047857 !important; }
+    html[data-theme="dark"] .ab-sign-req { background: #2E2410 !important; color: #FBBF24 !important; border-color: #B45309 !important; }
+    html[data-theme="dark"] .ab-sign-ok { background: #0E2A22 !important; color: #34D399 !important; border-color: #059669 !important; }
+    .ab-main { flex: 1; width: auto; font-size: 13.5px; padding: 10px 12px; }
     .orig-actions { display: none !important; }
+
+    /* Modal de Firma Digital Táctil */
+    .firma-card {
+      background: var(--surface); border-radius: 16px; width: 100%; max-width: 480px;
+      overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,0.4); border: 1px solid var(--border-strong);
+    }
+    .firma-head {
+      background: linear-gradient(135deg, #0A2463 0%, #10348C 100%); color: #fff;
+      padding: 12px 16px; border-bottom: 3px solid var(--crimson);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .firma-body { padding: 14px 16px; }
+    .firma-canvas-wrap {
+      border: 2px dashed #94A3B8; border-radius: 12px; background: #FFFFFF;
+      position: relative; overflow: hidden; margin: 8px 0 10px;
+    }
+    #firmaCanvas {
+      display: block; width: 100%; height: 160px; touch-action: none; cursor: crosshair; background: #FFFFFF;
+    }
+    .firma-guide {
+      position: absolute; left: 16px; right: 16px; bottom: 28px;
+      border-bottom: 1px dashed #CBD5E1; pointer-events: none;
+      text-align: center; font-size: 10px; color: #94A3B8; padding-top: 4px;
+    }
+    .sig-img-excel { height: 34px; max-width: 135px; object-fit: contain; vertical-align: middle; background: #fff; }
     .sheet-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 240; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
     .recent-sheet { display: none; }
@@ -1082,6 +1111,36 @@
     </div>
   </div>
 
+  <!-- ══ MODAL FIRMA DIGITAL OBLIGATORIA (CONTROL) ══ -->
+  <div class="modal-bg" id="firmaModal">
+    <div class="firma-card">
+      <div class="firma-head">
+        <div>
+          <strong style="font-size:14.5px;">✍️ Firma Obligatoria — Resp. Control</strong>
+          <div style="font-size:11px; opacity:0.88;" id="firmaSignerSub">Dibuja tu firma con el dedo</div>
+        </div>
+        <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeFirmaModal()">✕</button>
+      </div>
+      <div class="firma-body">
+        <div style="font-size:12px; color:var(--ink-soft); display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span>Firmante: <strong id="firmaSignerName">—</strong></span>
+          <span class="chip warn" style="font-size:10px;">2da Firma (Seguimiento): Dashboard</span>
+        </div>
+        <div class="firma-canvas-wrap">
+          <canvas id="firmaCanvas" width="440" height="160"></canvas>
+          <div class="firma-guide">Firma aquí sobre la línea</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between;">
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="clearFirmaCanvas()">🧹 Limpiar</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btnReuseFirma" style="display:none;" onclick="reuseLastFirma()">⚡ Repetir firma</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:auto; flex:1; min-width:160px;" id="btnConfirmFirma" onclick="confirmFirmaCanvas()">✅ Confirmar Firma</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1089,6 +1148,12 @@
     const SB_KEY = 'sb_publishable_4lzI3NeyroWviQhOd0LHLQ_p766xPH1';
     const DRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx-POwDRIlSIvSkfbf3Eej9ZWYcGCG3wB5m1wGa126hfSFHb71Wnnd0PnqH3YjdQzgzQQ/exec';
     const DRIVE_SECRET_TOKEN = 'INGAMA-DRIVE-2026';
+    const DRIVE_SHEET_IDS_2027 = {
+      'RC.PD.01': '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU',
+      'RC.PD.03': '1MHFf_S64MDX3ESzyv1UFwDOWK1SfIHxHKXrAQvaTZ9Q',
+      'RC.PD.05': '1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc',
+      'RC.PD.07': '1z-tkPzDyZ5HG0N3dKcpTmXOj3wPQdxO2ZGzDuPYSX0E',
+    };
     const SESSION_KEY = 'ingama_planta_user_v1';
     const SHARED_HEADER_KEY = 'ingama_shared_lote_hdr_v1';
     const OFFLINE_QUEUE_KEY = 'ingama_offline_queue_v1';
@@ -1146,6 +1211,12 @@
       pd07Mode: 'INGRESO',
       // Trazabilidad
       trazLotes: [],
+      // Firma digital obligatoria (Control en Planta; Seguimiento se autoriza luego en Dashboard)
+      currentFirma: null,
+      lastSessionFirma: null,
+      firmaHasStroke: false,
+      pendingSaveAfterSign: false,
+      existingApprovalMeta: null,
       // Excel export actual
       excelExportHtml: '',
       excelExportFilename: 'Registro.xls',
@@ -1324,10 +1395,219 @@
       nav.style.display = 'flex';
       if (code !== 'RC.PD.01') closeRecentSheet();
       const saveLbl = real.textContent.trim() || '💾 Guardar';
+      const signed = Boolean(STATE.currentFirma);
       nav.innerHTML =
         (code === 'RC.PD.01' ? `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="openRecentSheet()">📁<span>Recientes</span></button>` : '') +
         `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="actionBarExcel()">📊<span>Hoja</span></button>` +
+        `<button type="button" class="btn btn-outline ab-btn ab-small ${signed ? 'ab-sign-ok' : 'ab-sign-req'}" onclick="openFirmaModal(false)">${signed ? '✅<span>Firmado</span>' : '✍️<span>Firmar*</span>'}</button>` +
         `<button type="button" class="btn btn-primary ab-btn ab-main" ${real.disabled ? 'disabled' : ''} onclick="actionBarSave()">${saveLbl}</button>`;
+    }
+
+    // ── FIRMA DIGITAL TÁCTIL (OBLIGATORIA EN 01, 03, 05, 07) ──
+    function getCurrentSignerName() {
+      const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
+      if (code === 'RC.PD.01') {
+        const v = (document.getElementById('cpRespControl').value || '').trim();
+        if (v) return v;
+      } else {
+        const v = (document.getElementById('shRespControl').value || '').trim();
+        if (v) return v;
+      }
+      return (STATE.user && STATE.user.nombre) || 'Responsable de Control';
+    }
+
+    function clearCurrentFirma() {
+      STATE.currentFirma = null;
+      STATE.existingApprovalMeta = null;
+      STATE.pendingSaveAfterSign = false;
+      renderBottomNav();
+    }
+
+    function loadFirmaFromPayload(dp) {
+      const d = dp || {};
+      STATE.currentFirma = d.firma_control || null;
+      STATE.existingApprovalMeta = {
+        estado_aprobacion: d.estado_aprobacion || 'PENDIENTE_SEGUIMIENTO',
+        firma_seguimiento: d.firma_seguimiento || null,
+        firma_seguimiento_por: d.firma_seguimiento_por || null,
+        firma_seguimiento_fecha: d.firma_seguimiento_fecha || null,
+      };
+      renderBottomNav();
+    }
+
+    function buildFirmaMetadata() {
+      const prev = STATE.existingApprovalMeta || {};
+      return {
+        firma_control: STATE.currentFirma || null,
+        firma_control_por: getCurrentSignerName(),
+        firma_control_fecha: new Date().toISOString(),
+        estado_aprobacion: prev.estado_aprobacion || 'PENDIENTE_SEGUIMIENTO',
+        firma_seguimiento: prev.firma_seguimiento || null,
+        firma_seguimiento_por: prev.firma_seguimiento_por || null,
+        firma_seguimiento_fecha: prev.firma_seguimiento_fecha || null,
+      };
+    }
+
+    function requireFirmaBeforeSave() {
+      if (STATE.currentFirma) return true;
+      STATE.pendingSaveAfterSign = true;
+      showToast('✍️ Firma obligatoria: firma abajo para confirmar el guardado', true);
+      openFirmaModal(true);
+      return false;
+    }
+
+    function openFirmaModal(autoSaveAfter = false) {
+      if (!autoSaveAfter) STATE.pendingSaveAfterSign = false;
+      document.getElementById('firmaSignerName').textContent = getCurrentSignerName();
+      document.getElementById('btnConfirmFirma').textContent = STATE.pendingSaveAfterSign ? '✅ Firmar y Guardar Ahora' : '✅ Confirmar Firma';
+      const reuseBtn = document.getElementById('btnReuseFirma');
+      if (reuseBtn) reuseBtn.style.display = STATE.lastSessionFirma ? 'inline-flex' : 'none';
+      document.getElementById('firmaModal').classList.add('open');
+      setupFirmaCanvasSize();
+      if (STATE.currentFirma) {
+        drawDataUrlOnFirmaCanvas(STATE.currentFirma);
+      } else {
+        clearFirmaCanvas();
+      }
+    }
+
+    function closeFirmaModal() {
+      STATE.pendingSaveAfterSign = false;
+      document.getElementById('firmaModal').classList.remove('open');
+    }
+
+    function setupFirmaCanvasSize() {
+      const canvas = document.getElementById('firmaCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round(rect.width || 420));
+      const h = 160;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#0A2463';
+      ctx.lineWidth = 2.6;
+    }
+
+    function clearFirmaCanvas() {
+      const canvas = document.getElementById('firmaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      STATE.firmaHasStroke = false;
+    }
+
+    function drawDataUrlOnFirmaCanvas(dataUrl) {
+      const canvas = document.getElementById('firmaCanvas');
+      if (!canvas || !dataUrl) return;
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.onload = () => {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        STATE.firmaHasStroke = true;
+      };
+      img.src = dataUrl;
+    }
+
+    function reuseLastFirma() {
+      if (!STATE.lastSessionFirma) return;
+      drawDataUrlOnFirmaCanvas(STATE.lastSessionFirma);
+    }
+
+    function initFirmaCanvasEvents() {
+      const canvas = document.getElementById('firmaCanvas');
+      if (!canvas) return;
+      let drawing = false;
+      let lastX = 0, lastY = 0;
+
+      const getPos = (ev) => {
+        const r = canvas.getBoundingClientRect();
+        const t = (ev.touches && ev.touches[0]) || (ev.changedTouches && ev.changedTouches[0]) || ev;
+        return {
+          x: (t.clientX - r.left) * (canvas.width / (r.width || canvas.width)),
+          y: (t.clientY - r.top) * (canvas.height / (r.height || canvas.height)),
+        };
+      };
+
+      const start = (ev) => {
+        ev.preventDefault();
+        drawing = true;
+        const p = getPos(ev);
+        lastX = p.x; lastY = p.y;
+        const ctx = canvas.getContext('2d');
+        ctx.strokeStyle = '#0A2463';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#0A2463';
+        ctx.fill();
+        STATE.firmaHasStroke = true;
+      };
+
+      const move = (ev) => {
+        if (!drawing) return;
+        ev.preventDefault();
+        const p = getPos(ev);
+        const ctx = canvas.getContext('2d');
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        lastX = p.x; lastY = p.y;
+        STATE.firmaHasStroke = true;
+      };
+
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function confirmFirmaCanvas() {
+      if (!STATE.firmaHasStroke) {
+        showToast('Dibuja tu firma en el recuadro blanco primero', true);
+        return;
+      }
+      const src = document.getElementById('firmaCanvas');
+      // Exportar versión compacta (300x105 PNG) ideal para Supabase + Google Sheets
+      const out = document.createElement('canvas');
+      out.width = 300; out.height = 105;
+      const octx = out.getContext('2d');
+      octx.fillStyle = '#FFFFFF';
+      octx.fillRect(0, 0, out.width, out.height);
+      octx.drawImage(src, 0, 0, out.width, out.height);
+      const dataUrl = out.toDataURL('image/png');
+      STATE.currentFirma = dataUrl;
+      STATE.lastSessionFirma = dataUrl;
+      const shouldAutoSave = STATE.pendingSaveAfterSign;
+      STATE.pendingSaveAfterSign = false;
+      document.getElementById('firmaModal').classList.remove('open');
+      renderBottomNav();
+      if (shouldAutoSave) {
+        actionBarSave();
+      } else {
+        showToast('✅ Firma registrada lista para guardar');
+      }
+    }
+
+    function renderFirmaImgHtml(dataUrl, fallbackText = '⏳ Pendiente firma') {
+      if (!dataUrl) return `<span style="color:#64748B; font-style:italic;">${fallbackText}</span>`;
+      return `<img src="${dataUrl}" alt="Firma" class="sig-img-excel">`;
     }
 
     function initActionBar() {
@@ -1357,7 +1637,7 @@
     function toggleTheme() {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     }
-    document.addEventListener('DOMContentLoaded', () => { applyTheme(document.documentElement.getAttribute('data-theme') || 'light'); initActionBar(); });
+    document.addEventListener('DOMContentLoaded', () => { applyTheme(document.documentElement.getAttribute('data-theme') || 'light'); initActionBar(); initFirmaCanvasEvents(); });
 
     function openTrazabilidadView() {
       STATE.activeView = 'TRAZ';
@@ -1378,6 +1658,7 @@
       STATE.selectedReg = STATE.catalogo.find(c => c.codigo_registro === codigo) || null;
       if (!STATE.selectedReg) return;
       cancelEditRow(true);
+      clearCurrentFirma();
       renderDrawerList();
       document.getElementById('hdrCodeBadge').textContent = codigo.replace('RC.PD.', '');
       document.getElementById('hdrRegTitle').textContent = `${codigo} — ${STATE.selectedReg.nombre}`;
@@ -1630,6 +1911,7 @@
       document.getElementById('cpEditingBannerText').textContent = `✏️ Editando CP ${cp.cp_numero || row.planilla} — al guardar se actualizará en Supabase y Google Drive`;
       banner.style.display = 'flex';
       document.getElementById('btnGuardarCp').textContent = `💾 Actualizar CP ${cp.cp_numero || row.planilla}`;
+      loadFirmaFromPayload(cp);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function cancelEditCp() {
@@ -1639,6 +1921,7 @@
       STATE.pesadas = [];
       document.getElementById('cpImpurezas').value = '0';
       document.getElementById('cpCorte').value = '0';
+      clearCurrentFirma();
       renderOrdersGrid();
       recalcCpTotals();
     }
@@ -1745,16 +2028,29 @@
         condiciones_transporte: { ...STATE.cpChecks },
         pesadas: [...STATE.pesadas],
         resumen: calcCpMetrics(),
+        ...buildFirmaMetadata(),
       };
     }
     async function syncRegToDrive(codigo, datos, rowId) {
       try {
+        let enrichedDatos = { ...(datos || {}) };
+        if (['RC.PD.03', 'RC.PD.05', 'RC.PD.07'].includes(codigo) && enrichedDatos.lote_proveedor) {
+          try {
+            const lp = enrichedDatos.lote_proveedor;
+            const rows = await sbFetch(`registros_produccion?select=fecha_registro,kilos_entrada,kilos_salida,merma_kg,merma_pct,cumple_norma,datos_payload&codigo_registro=eq.${encodeURIComponent(codigo)}&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`);
+            if (Array.isArray(rows) && rows.length) {
+              enrichedDatos.filas_lote = rows;
+            }
+          } catch (_) {}
+        }
+        const targetSheetId = DRIVE_SHEET_IDS_2027[codigo] || null;
         const res = await fetch('/api/sync-drive', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             codigo_registro: codigo,
-            datos,
+            spreadsheet_id: targetSheetId,
+            datos: enrichedDatos,
           }),
         });
         const data = await res.json();
@@ -1764,11 +2060,11 @@
             method: 'PATCH',
             body: JSON.stringify({
               estado_drive: 'SINCRONIZADO',
-              drive_spreadsheet_id: data.spreadsheetId || (codigo === 'RC.PD.01' ? '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU' : null),
+              drive_spreadsheet_id: data.spreadsheetId || targetSheetId,
             }),
           });
         }
-        return { ok: true, tab: data.tab || datos.lote_proveedor || '' };
+        return { ok: true, tab: data.tab || enrichedDatos.lote_proveedor || '' };
       } catch (err) {
         return { ok: false, error: err.message };
       }
@@ -1815,6 +2111,7 @@
       if (b05) b05.textContent = '💾 Guardar Corrida y Siguiente';
       const b07 = document.getElementById('btnSavePd07');
       if (b07) b07.textContent = '💾 Guardar Movimiento';
+      clearCurrentFirma();
       if (!silent) {
         refreshCurrentRegCalculations();
         showToast('Edición cancelada');
@@ -1823,8 +2120,10 @@
 
     async function guardarCpSupabase() {
       if (!STATE.pesadas.length) { showToast('Agrega al menos 1 pesada', true); return; }
+      const lProvChk = document.getElementById('cpLoteProv').value.trim();
+      if (!lProvChk) { showToast('Ingresa el Nº Lote Proveedor en el Encabezado', true); toggleCpHeaderEdit(true); return; }
+      if (!requireFirmaBeforeSave()) return;
       const cp = buildCurrentCpObject();
-      if (!cp.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor en el Encabezado', true); toggleCpHeaderEdit(true); return; }
       const isEditing = Boolean(STATE.editingCpId);
       const btn = document.getElementById('btnGuardarCp');
       btn.disabled = true; btn.textContent = isEditing ? '⏳ Actualizando en Supabase y Drive...' : '⏳ Guardando en Supabase y Drive...';
@@ -1882,6 +2181,7 @@
         STATE.pesadas = [];
         document.getElementById('cpImpurezas').value = '0';
         document.getElementById('cpCorte').value = '0';
+        clearCurrentFirma();
         renderOrdersGrid(); recalcCpTotals(); toggleCpHeaderEdit(false); loadRecentCps();
       } catch (err) {
         // Si falló por falta de internet, guardar en cola local del celular para auto-envío
@@ -1892,6 +2192,7 @@
           STATE.pesadas = [];
           document.getElementById('cpImpurezas').value = '0';
           document.getElementById('cpCorte').value = '0';
+          clearCurrentFirma();
           renderOrdersGrid(); recalcCpTotals(); toggleCpHeaderEdit(false);
         } else {
           showToast('Error al guardar CP: ' + err.message, true);
@@ -2148,6 +2449,7 @@
       document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando Día (${r.fecha_registro}) de RC.PD.03 — Al guardar se actualizará`;
       document.getElementById('sharedEditingBanner').style.display = 'flex';
       document.getElementById('btnSavePd03').textContent = '💾 Actualizar Día';
+      loadFirmaFromPayload(dp);
       recalcPd03();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(`✏️ Día ${r.fecha_registro} cargado para editar`);
@@ -2158,9 +2460,10 @@
       if (!hdr.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
       const v = getPd03FormValues();
       if (v.totBol <= 0 && v.otrosKg <= 0) { showToast('Ingresa al menos bolsas de algún calibre', true); return; }
+      if (!requireFirmaBeforeSave()) return;
 
       const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.03');
-      const payload = { ...hdr, ...v, version_quirurgica: 1 };
+      const payload = { ...hdr, ...v, ...buildFirmaMetadata(), version_quirurgica: 1 };
       const rowBodyBase = {
         codigo_registro: 'RC.PD.03',
         fecha_registro: v.fecha,
@@ -2214,6 +2517,7 @@
           ['pd03BolLarge', 'pd03BolMedium', 'pd03BolMezclada', 'pd03BolMidget', 'pd03BolTinny'].forEach(id => document.getElementById(id).value = '');
           document.getElementById('pd03OtrosKg').value = '0';
           document.getElementById('pd03HumedadKg').value = '0';
+          clearCurrentFirma();
         } else {
           showToast('Error: ' + err.message, true);
         }
@@ -2371,6 +2675,7 @@
       document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando Corrida #${dp.proceso_numero ?? (idx + 1)} de RC.PD.05 — Al guardar se actualizará`;
       document.getElementById('sharedEditingBanner').style.display = 'flex';
       document.getElementById('btnSavePd05').textContent = '💾 Actualizar Corrida';
+      loadFirmaFromPayload(dp);
       selectCilTab(1);
       recalcPd05();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2382,6 +2687,7 @@
       if (!hdr.lote_proveedor) { showToast('Ingresa el Nº Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
       const m = calcPd05Metrics();
       if (m.totIngreso <= 0) { showToast('Ingresa peso en al menos un cilindro', true); return; }
+      if (!requireFirmaBeforeSave()) return;
 
       const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.05');
       const procNum = parseInt(document.getElementById('pd05Proceso').value, 10) || 1;
@@ -2397,6 +2703,7 @@
         presion_caldero: caldero,
         cilindros: JSON.parse(JSON.stringify(STATE.cilData)),
         metricas: m,
+        ...buildFirmaMetadata(),
         version_quirurgica: 1,
       };
       const rowBodyBase = {
@@ -2462,6 +2769,7 @@
           document.getElementById('pd05Negra').value = '0';
           document.getElementById('pd05Impurezas').value = '0';
           document.getElementById('pd05HumedadKg').value = '0';
+          clearCurrentFirma();
           selectCilTab(1);
         } else {
           showToast('Error: ' + err.message, true);
@@ -2575,6 +2883,7 @@
       document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando ${isIn ? 'Ingreso a Depósito' : `PLLA ${dp.n_plla ?? ''}`} (${r.fecha_registro}) de RC.PD.07`;
       document.getElementById('sharedEditingBanner').style.display = 'flex';
       document.getElementById('btnSavePd07').textContent = '💾 Actualizar Movimiento';
+      loadFirmaFromPayload(dp);
       recalcPd07();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast('✏️ Movimiento cargado para editar');
@@ -2633,9 +2942,10 @@
         });
         if (totOut <= 0) { showToast('Ingresa kilos de salida en al menos un calibre', true); return; }
       }
+      if (!requireFirmaBeforeSave()) return;
 
       const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.07');
-      const payload = { ...hdr, tipo_mov: STATE.pd07Mode, n_plla: plla, fecha, ingreso, salida, totIn, totOut, version_quirurgica: 1 };
+      const payload = { ...hdr, tipo_mov: STATE.pd07Mode, n_plla: plla, fecha, ingreso, salida, totIn, totOut, ...buildFirmaMetadata(), version_quirurgica: 1 };
       const rowBodyBase = {
         codigo_registro: 'RC.PD.07',
         fecha_registro: fecha,
@@ -2685,6 +2995,7 @@
           showToast('📱 Sin internet: Movimiento RC.PD.07 guardado en el celular. Se enviará al reconectar.');
           ['pd07InLarge', 'pd07InMedium', 'pd07InMidget', 'pd07InTiny'].forEach(id => document.getElementById(id).value = '');
           CALIBRES_4.forEach(c => { document.getElementById(`pd07Out_${c.key}_kg`).value = ''; });
+          clearCurrentFirma();
         } else {
           showToast('Error: ' + err.message, true);
         }
@@ -2917,7 +3228,10 @@
       return `
         <table class="cp-sheet">
           <tr><th colspan="2">BENEFICIADORA INGAMA</th><th colspan="4">RECEPCIÓN DE MATERIA PRIMA</th><th colspan="2">RC.PD.01 · No. ${cp.cp_numero}</th></tr>
-          <tr><td colspan="4"><b>Resp. Control:</b> ${cp.responsable_control || '—'}</td><td colspan="4"><b>Resp. Seguimiento:</b> ${cp.responsable_seguimiento || '—'}</td></tr>
+          <tr>
+            <td colspan="4"><b>Resp. Control:</b> ${cp.responsable_control || '—'} · <b>Firma:</b> ${renderFirmaImgHtml(cp.firma_control, 'Sin firmar')}</td>
+            <td colspan="4"><b>Resp. Seguimiento:</b> ${cp.responsable_seguimiento || '—'} · <b>Firma:</b> ${renderFirmaImgHtml(cp.firma_seguimiento, '⏳ Pendiente autorización')}</td>
+          </tr>
           <tr><td colspan="2"><b>Tipo:</b> ${cp.tipo_mp || '—'}</td><td colspan="2"><b>Lugar:</b> ${cp.lugar_recepcion || '—'}</td><td colspan="2"><b>Fecha:</b> ${cp.fecha_recepcion || '—'}</td><td colspan="2"><b>Depósito:</b> ${cp.no_deposito || '—'}</td></tr>
           <tr><td colspan="3"><b>Proveedor:</b> ${cp.proveedor || '—'}</td><td colspan="3"><b>Lote Proveedor:</b> ${cp.lote_proveedor || '—'}</td><td colspan="2"><b>Lote Traz.:</b> ${cp.lote_trazabilidad || '—'}</td></tr>
           <tr><td colspan="3"><b>Depto:</b> ${cp.departamento || '—'}</td><td colspan="3"><b>Provincia:</b> ${cp.provincia || '—'}</td><td colspan="2"><b>Municipio:</b> ${cp.municipio || '—'}</td></tr>
@@ -2974,10 +3288,13 @@
       }).join('');
 
       const saldoFinal = cantLote > 0 ? (cantLote - acumKg - sOt - sHu) : 0;
+      const lastDp03 = (STATE.loteRows[STATE.loteRows.length - 1] || {}).datos_payload || {};
+      const fCtrl03 = STATE.currentFirma || lastDp03.firma_control || null;
+      const fSeg03 = lastDp03.firma_seguimiento || null;
       return `
         <table class="cp-sheet">
           <tr><th colspan="4">BENEFICIADORA INGAMA</th><th colspan="11">REGISTRO: PRE - LIMPIEZA Y CLASIFICADO</th><th colspan="4">RC.PD.03 · Rev. 01</th></tr>
-          <tr><td colspan="6"><b>Resp. Control:</b> ${hdr.responsable_control || '—'}</td><td colspan="6"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'}</td><td colspan="4"><b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="3"><b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'}</td></tr>
+          <tr><td colspan="6"><b>Resp. Control:</b> ${hdr.responsable_control || '—'} · ${renderFirmaImgHtml(fCtrl03, 'Sin firmar')}</td><td colspan="6"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'} · ${renderFirmaImgHtml(fSeg03, '⏳ Pendiente autorización')}</td><td colspan="4"><b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="3"><b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'}</td></tr>
           <tr><td colspan="8"><b>Transportista:</b> ${hdr.transportista || '—'} · <b>Camión Apto:</b> ${hdr.camion_apto}</td><td colspan="5"><b>Característica:</b> ${hdr.caracteristica}</td><td colspan="6"><b>Cantidad Kg Lote:</b> ${fmtNum(cantLote, 1)} kg</td></tr>
           <tr>
             <th rowspan="2">FECHA</th><th rowspan="2">No. Zaranda</th>
@@ -3055,10 +3372,13 @@
       }).join('');
 
       const gMermaPct = gIn > 0 ? (gMerma * 100) / gIn : 0;
+      const lastDp05 = (STATE.loteRows[STATE.loteRows.length - 1] || {}).datos_payload || {};
+      const fCtrl05 = STATE.currentFirma || lastDp05.firma_control || null;
+      const fSeg05 = lastDp05.firma_seguimiento || null;
       return `
         <table class="cp-sheet">
           <tr><th colspan="5">BENEFICIADORA INGAMA</th><th colspan="17">CONTROL DE INGRESO DE ALMENDRA A CILINDROS (PPRO-03)</th><th colspan="6">RC.PD.05 · Rev. 01</th></tr>
-          <tr><td colspan="7"><b>Lote Proveedor:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="7"><b>Lote Ingama:</b> ${hdr.lote_trazabilidad || '—'}</td><td colspan="7"><b>Resp. Control:</b> ${hdr.responsable_control || '—'}</td><td colspan="7"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'}</td></tr>
+          <tr><td colspan="6"><b>Lote Proveedor:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="6"><b>Lote Ingama:</b> ${hdr.lote_trazabilidad || '—'}</td><td colspan="8"><b>Resp. Control:</b> ${hdr.responsable_control || '—'} · ${renderFirmaImgHtml(fCtrl05, 'Sin firmar')}</td><td colspan="8"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'} · ${renderFirmaImgHtml(fSeg05, '⏳ Pendiente autorización')}</td></tr>
           <tr>
             <th rowspan="2">Proc.</th><th rowspan="2">Cil.</th><th rowspan="2">F. Ingreso</th><th rowspan="2">F. Salida</th><th rowspan="2">P° Cald.</th>
             <th colspan="3">LARGE</th><th colspan="3">MEDIUM</th><th colspan="3">MEZCLADA</th><th colspan="3">MIDGET</th><th colspan="3">TINY</th>
@@ -3123,10 +3443,13 @@
       }).join('');
 
       const mermaDep = sumIn.tot - sumOut.tot;
+      const lastDp07 = (STATE.loteRows[STATE.loteRows.length - 1] || {}).datos_payload || {};
+      const fCtrl07 = STATE.currentFirma || lastDp07.firma_control || null;
+      const fSeg07 = lastDp07.firma_seguimiento || null;
       return `
         <table class="cp-sheet">
           <tr><th colspan="6">BENEFICIADORA INGAMA</th><th colspan="19">INGRESO Y SALIDA DE MPSC A SANCOCHADO</th><th colspan="5">RC.PD.07 · Rev. 01</th></tr>
-          <tr><td colspan="8"><b>Lote Proveedor:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="8"><b>Lote Trazabilidad:</b> ${hdr.lote_trazabilidad || '—'}</td><td colspan="7"><b>Caract.:</b> ${hdr.caracteristica}</td><td colspan="7"><b>Seguimiento:</b> ${hdr.responsable_seguimiento || '—'}</td></tr>
+          <tr><td colspan="6"><b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="6"><b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'} (${hdr.caracteristica})</td><td colspan="9"><b>Resp. Control:</b> ${hdr.responsable_control || '—'} · ${renderFirmaImgHtml(fCtrl07, 'Sin firmar')}</td><td colspan="9"><b>Seguimiento:</b> ${hdr.responsable_seguimiento || '—'} · ${renderFirmaImgHtml(fSeg07, '⏳ Pendiente autorización')}</td></tr>
           <tr>
             <th colspan="6">INGRESO A DEPÓSITOS [Kg]</th>
             <th colspan="19">SALIDA A SANCOCHADO [Kg]</th>

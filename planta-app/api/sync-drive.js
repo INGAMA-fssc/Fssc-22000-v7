@@ -1,3 +1,10 @@
+const SHEET_IDS_2027 = {
+  'RC.PD.01': '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU',
+  'RC.PD.03': '1MHFf_S64MDX3ESzyv1UFwDOWK1SfIHxHKXrAQvaTZ9Q',
+  'RC.PD.05': '1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc',
+  'RC.PD.07': '1z-tkPzDyZ5HG0N3dKcpTmXOj3wPQdxO2ZGzDuPYSX0E',
+};
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
@@ -10,9 +17,11 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    const codigo = body.codigo_registro || 'RC.PD.01';
     const payload = {
       token: DRIVE_SECRET_TOKEN,
-      codigo_registro: body.codigo_registro || 'RC.PD.01',
+      codigo_registro: codigo,
+      spreadsheet_id: body.spreadsheet_id || SHEET_IDS_2027[codigo] || null,
       datos: body.datos || {},
     };
 

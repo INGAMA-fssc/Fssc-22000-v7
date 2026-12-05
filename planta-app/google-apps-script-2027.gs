@@ -1,0 +1,413 @@
+/**
+ * =========================================================================
+ * INGAMA — GOOGLE APPS SCRIPT UNIFICADO (DATOS PRODUCCIÓN 2027)
+ * Conecta RC.PD.01, RC.PD.03, RC.PD.05 y RC.PD.07 + Firmas Digitales (1 y 2)
+ * =========================================================================
+ * Instrucciones:
+ * 1. Abre tu archivo RC.PD.01 de "Datos Producción 2027" -> Extensiones -> Apps Script.
+ * 2. Reemplaza todo el código por este archivo y guarda (Ctrl+S).
+ * 3. Haz clic en "Implementar" -> "Gestionar implementaciones" -> ícono lápiz (Editar)
+ *    -> en Versión elige "Nueva versión" -> "Implementar" (mantiene tu misma URL /exec).
+ */
+
+const SECRET_TOKEN = 'INGAMA-DRIVE-2026';
+
+// IDs reales de tus 4 archivos en la carpeta "Datos Producción 2027"
+const SHEET_IDS_2027 = {
+  'RC.PD.01': '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU',
+  'RC.PD.03': '1MHFf_S64MDX3ESzyv1UFwDOWK1SfIHxHKXrAQvaTZ9Q',
+  'RC.PD.05': '1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc',
+  'RC.PD.07': '1z-tkPzDyZ5HG0N3dKcpTmXOj3wPQdxO2ZGzDuPYSX0E',
+};
+
+function doPost(e) {
+  try {
+    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (body.token !== SECRET_TOKEN) {
+      return jsonOut({ ok: false, error: 'Token inválido' });
+    }
+    const codigo = body.codigo_registro || 'RC.PD.01';
+    const ssId = body.spreadsheet_id || SHEET_IDS_2027[codigo];
+    if (!ssId) {
+      return jsonOut({ ok: false, error: 'Código de registro no soportado: ' + codigo });
+    }
+    const ss = SpreadsheetApp.openById(ssId);
+    const d = body.datos || {};
+
+    let tabName = '';
+    if (codigo === 'RC.PD.01') tabName = syncRcPd01(ss, d);
+    else if (codigo === 'RC.PD.03') tabName = syncRcPd03(ss, d);
+    else if (codigo === 'RC.PD.05') tabName = syncRcPd05(ss, d);
+    else if (codigo === 'RC.PD.07') tabName = syncRcPd07(ss, d);
+    else return jsonOut({ ok: false, error: 'Sin manejador para ' + codigo });
+
+    SpreadsheetApp.flush();
+    return jsonOut({ ok: true, codigo: codigo, spreadsheetId: ssId, tab: tabName });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err && err.message ? err.message : err) });
+  }
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Inserta imagen PNG base64 (firma_control o firma_seguimiento) sobre una celda
+function putSignatureImage(sheet, dataUrl, col, row, widthPx, heightPx) {
+  if (!dataUrl || String(dataUrl).indexOf('data:image') !== 0) return;
+  try {
+    const parts = String(dataUrl).split(',');
+    if (parts.length < 2) return;
+    const bytes = Utilities.base64Decode(parts[1]);
+    const blob = Utilities.newBlob(bytes, 'image/png', 'firma.png');
+    // Eliminar imágenes previas ancladas en la misma celda para no encimar al editar
+    sheet.getImages().forEach(function (img) {
+      const a = img.getAnchorCell();
+      if (a.getRow() === row && a.getColumn() === col) img.remove();
+    });
+    const over = sheet.insertImage(blob, col, row, 4, 2);
+    over.setWidth(widthPx || 120);
+    over.setHeight(heightPx || 36);
+  } catch (_) {}
+}
+
+function getOrCreateLotSheet(ss, rawName) {
+  const name = String(rawName || 'SIN_LOTE').trim().slice(0, 30) || 'SIN_LOTE';
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    const inicio = ss.getSheetByName('INICIO');
+    if (inicio && ss.getSheets().length > 1) {
+      try { ss.deleteSheet(inicio); } catch (_) {}
+    }
+  } else {
+    sh.clear();
+    sh.getImages().forEach(function (img) { img.remove(); });
+  }
+  return sh;
+}
+
+// =========================================================================
+// 1) RC.PD.01 — Clona la pestaña plantilla oficial y llena el CP + Firmas
+// =========================================================================
+function syncRcPd01(ss, cp) {
+  const tabName = String(cp.cp_numero || '000001').trim();
+  let sh = ss.getSheetByName(tabName);
+  if (!sh) {
+    const tpl = ss.getSheetByName('PLANTILLA') || ss.getSheets()[0];
+    sh = tpl.copyTo(ss).setName(tabName);
+  }
+
+  sh.getRange('P4').setValue(tabName);
+  sh.getRange('A5').setValue('Responsable de Control: ' + (cp.responsable_control || ''));
+  sh.getRange('A6').setValue('Responsable de Seguimiento: ' + (cp.responsable_seguimiento || ''));
+
+  const tipo = String(cp.tipo_mp || 'CONVENCIONAL').toUpperCase();
+  sh.getRange('E8').setValue(tipo.indexOf('ORG') >= 0);
+  sh.getRange('L8').setValue(tipo.indexOf('FAIR') >= 0);
+  sh.getRange('P8').setValue(tipo.indexOf('CONV') >= 0);
+
+  sh.getRange('A10').setValue('Lugar de Recepción: ' + (cp.lugar_recepcion || 'Riberalta'));
+  sh.getRange('F10').setValue('Fecha de Recepción: ' + (cp.fecha_recepcion || ''));
+  sh.getRange('O10').setValue(cp.no_deposito || '');
+
+  sh.getRange('A12').setValue('Proveedor: ' + (cp.proveedor || ''));
+  sh.getRange('F12').setValue('Nº  Lote  Proveedor: ' + (cp.lote_proveedor || ''));
+  sh.getRange('M12').setValue('Nº  Lote Trazabilidad: ' + (cp.lote_trazabilidad || ''));
+
+  sh.getRange('A14').setValue('DEPARTAMENTO: ' + (cp.departamento || ''));
+  sh.getRange('F14').setValue('PROVINCIA: ' + (cp.provincia || ''));
+  sh.getRange('M14').setValue('MUNICIPIO: ' + (cp.municipio || ''));
+
+  sh.getRange('A16').setValue('GUÍA DE TRANSPORTE:  ' + (cp.guia_transporte || ''));
+  sh.getRange('F16').setValue('NOTA DE VENTA:  ' + (cp.nota_venta || ''));
+  sh.getRange('B18').setValue(cp.cfo || '');
+  sh.getRange('P18').setValue(cp.codigo_certificadora || '');
+
+  sh.getRange('A20').setValue('Nombre del Conductor: ' + (cp.conductor || ''));
+  sh.getRange('F20').setValue('C.I.: ' + (cp.ci_conductor || '') + '     Placa: ' + (cp.placa || ''));
+  sh.getRange('M20').setValue('Marca: ' + (cp.marca || '') + '     Color: ' + (cp.color || ''));
+
+  const chk = cp.condiciones_transporte || {};
+  const etq = chk.etiqueta_docs !== false;
+  sh.getRange('I18').setValue(etq); sh.getRange('L18').setValue(etq);
+  const f = chk.fisicos !== false, q = chk.quimicos !== false, b = chk.biologicos !== false, et = chk.estado_transporte !== false;
+  sh.getRange('B26').setValue(f);  sh.getRange('D26').setValue(!f);
+  sh.getRange('F26').setValue(q);  sh.getRange('H26').setValue(!q);
+  sh.getRange('J26').setValue(b);  sh.getRange('L26').setValue(!b);
+  sh.getRange('N26').setValue(et); sh.getRange('P26').setValue(!et);
+
+  // Limpiar y escribir las hasta 40 pesadas (4 órdenes x 10 filas en filas 31..40)
+  sh.getRange('A31:B40').clearContent();
+  sh.getRange('D31:E40').clearContent();
+  sh.getRange('G31:H40').clearContent();
+  sh.getRange('J31:K40').clearContent();
+
+  const pesadas = Array.isArray(cp.pesadas) ? cp.pesadas : [];
+  const cols = [[1, 2], [4, 5], [7, 8], [10, 11]];
+  for (var o = 0; o < 4; o++) {
+    for (var i = 0; i < 10; i++) {
+      var p = pesadas[o * 10 + i];
+      if (p) {
+        sh.getRange(31 + i, cols[o][0]).setValue(Number(p.sacos) || 0);
+        sh.getRange(31 + i, cols[o][1]).setValue(Number(p.kg) || 0);
+      }
+    }
+  }
+
+  const res = cp.resumen || {};
+  sh.getRange('P38').setValue(Number(res.impurezas) || 0);
+  sh.getRange('P39').setValue(Number(res.corte) || 0);
+  const pCaja = Number(res.pesoCaja) || 22.6;
+  sh.getRange('E43').setValue(pCaja);
+  sh.getRange('N43').setValue(pCaja);
+
+  const cumple = chk.cumple_mp !== false;
+  sh.getRange('N45').setValue(cumple);
+  sh.getRange('P45').setValue(!cumple);
+
+  // Firmas 1 (Control en O5) y 2 (Seguimiento en O6 cuando se autorice)
+  putSignatureImage(sh, cp.firma_control, 15, 5, 115, 32);
+  putSignatureImage(sh, cp.firma_seguimiento, 15, 6, 115, 32);
+  return tabName;
+}
+
+// =========================================================================
+// 2) RC.PD.03 — PRE-LIMPIEZA Y CLASIFICADO (Pestaña por Lote)
+// =========================================================================
+function syncRcPd03(ss, d) {
+  const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
+  const rows = Array.isArray(d.filas_lote) && d.filas_lote.length
+    ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
+    : [d];
+  const last = rows[rows.length - 1] || d;
+  const cantLote = Number(d.cantidad_kg_lote || last.cantidad_kg_lote) || 0;
+
+  sh.getRange('A1:S1').merge().setValue('BENEFICIADORA INGAMA — REGISTRO PRE-LIMPIEZA Y CLASIFICADO (RC.PD.03 · Rev. 01)')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('A2:F2').merge().setValue('Resp. Control: ' + (d.responsable_control || last.responsable_control || ''));
+  sh.getRange('G2:I2').merge().setValue('Firma Control:');
+  sh.getRange('J2:O2').merge().setValue('Resp. Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
+  sh.getRange('P2:S2').merge().setValue('Firma Seguimiento:');
+  sh.setRowHeight(2, 40);
+
+  sh.getRange('A3:F3').merge().setValue('Lote Proveedor: ' + (d.lote_proveedor || ''));
+  sh.getRange('G3:L3').merge().setValue('Lote Trazabilidad: ' + (d.lote_trazabilidad || ''));
+  sh.getRange('M3:P3').merge().setValue('Característica: ' + (d.caracteristica || ''));
+  sh.getRange('Q3:S3').merge().setValue('Cant. Kg Lote: ' + cantLote);
+  sh.getRange('A2:S3').setFontWeight('bold').setBackground('#EEF3FC');
+
+  const headers = [
+    'FECHA', 'Zaranda',
+    'LARGE Bol', 'LARGE Kg', 'MEDIUM Bol', 'MEDIUM Kg', 'MEZCLADA Bol', 'MEZCLADA Kg',
+    'MIDGET Bol', 'MIDGET Kg', 'TINNY Bol', 'TINNY Kg',
+    'OTROS Kg', 'Pérd. Hum Kg', 'TOT BOLSAS', 'TOT KILOS',
+    'Acum. Bolsas', 'Acum. Kg', 'Saldo MPH Sin Clasif.'
+  ];
+  sh.getRange(5, 1, 1, headers.length).setValues([headers])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  rows.forEach(function (r, idx) {
+    const rn = 6 + idx;
+    sh.getRange(rn, 1, 1, 14).setValues([[
+      r.fecha || '', Number(r.zaranda) || 2,
+      Number(r.bLarge) || 0, '=C' + rn + '*60',
+      Number(r.bMed) || 0,   '=E' + rn + '*60',
+      Number(r.bMez) || 0,   '=G' + rn + '*60',
+      Number(r.bMid) || 0,   '=I' + rn + '*60',
+      Number(r.bTin) || 0,   '=K' + rn + '*60',
+      Number(r.otrosKg) || 0, Number(r.humedadKg) || 0
+    ]]);
+    sh.getRange(rn, 15).setFormula('=C' + rn + '+E' + rn + '+G' + rn + '+I' + rn + '+K' + rn);
+    sh.getRange(rn, 16).setFormula('=D' + rn + '+F' + rn + '+H' + rn + '+J' + rn + '+L' + rn);
+    sh.getRange(rn, 17).setFormula(idx === 0 ? '=O' + rn : '=Q' + (rn - 1) + '+O' + rn);
+    sh.getRange(rn, 18).setFormula(idx === 0 ? '=P' + rn : '=R' + (rn - 1) + '+P' + rn);
+    sh.getRange(rn, 19).setFormula(cantLote > 0 ? ('=' + cantLote + '-R' + rn) : '0');
+  });
+
+  const totRow = 6 + rows.length;
+  const endR = totRow - 1;
+  sh.getRange(totRow, 1, 1, 2).merge().setValue('TOTAL LOTE');
+  for (var c = 3; c <= 16; c++) {
+    var colLet = columnToLetter(c);
+    sh.getRange(totRow, c).setFormula('=SUM(' + colLet + '6:' + colLet + endR + ')');
+  }
+  if (cantLote > 0) {
+    sh.getRange(totRow, 19).setFormula('=' + cantLote + '-P' + totRow + '-M' + totRow + '-N' + totRow);
+  }
+  sh.getRange(totRow, 1, 1, 19).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(5, 1, rows.length + 2, 19).setBorder(true, true, true, true, true, true);
+
+  putSignatureImage(sh, last.firma_control || d.firma_control, 8, 2, 115, 34);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 17, 2, 115, 34);
+  return sh.getName();
+}
+
+// =========================================================================
+// 3) RC.PD.05 — CONTROL DE INGRESO A CILINDROS PPRO-03 (Pestaña por Lote)
+// =========================================================================
+function syncRcPd05(ss, d) {
+  const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
+  const rows = Array.isArray(d.filas_lote) && d.filas_lote.length
+    ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
+    : [d];
+  const last = rows[rows.length - 1] || d;
+
+  sh.getRange('A1:AB1').merge().setValue('BENEFICIADORA INGAMA — CONTROL DE INGRESO A CILINDROS PPRO-03 (RC.PD.05 · Rev. 01)')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('A2:G2').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Lote Ingama: ' + (d.lote_trazabilidad || ''));
+  sh.getRange('H2:N2').merge().setValue('Resp. Control: ' + (d.responsable_control || last.responsable_control || ''));
+  sh.getRange('O2:R2').merge().setValue('Firma Control:');
+  sh.getRange('S2:X2').merge().setValue('Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
+  sh.getRange('Y2:AB2').merge().setValue('Firma Seguimiento:');
+  sh.setRowHeight(2, 40);
+  sh.getRange('A2:AB2').setFontWeight('bold').setBackground('#EEF3FC');
+
+  const hdrs = [
+    'Proc.', 'Cil.', 'F. Ingreso', 'F. Salida', 'P° Cald.',
+    'LARGE Kg', '%Hi', '%Hs', 'MEDIUM Kg', '%Hi', '%Hs', 'MEZCLADA Kg', '%Hi', '%Hs',
+    'MIDGET Kg', '%Hi', '%Hs', 'TINY Kg', '%Hi', '%Hs',
+    'TOTAL ING.', 'Peso Bueno', 'Alm. Negra', 'Otras Imp.', 'Humedad Kg', 'TOTAL SAL.', 'MERMA Kg', 'MERMA %'
+  ];
+  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  const cals = ['large', 'medium', 'mezclada', 'midget', 'tiny'];
+  let curRow = 5;
+  rows.forEach(function (r, idx) {
+    const cils = r.cilindros || {};
+    const m = r.metricas || {};
+    for (var c = 1; c <= 3; c++) {
+      var co = cils[c] || {};
+      var line = [
+        c === 1 ? (r.proceso_numero || (idx + 1)) : '',
+        c,
+        r.fecha_ingreso || '',
+        r.fecha_salida || '',
+        r.presion_caldero || '8-9'
+      ];
+      cals.forEach(function (k) {
+        var cell = co[k] || {};
+        line.push(Number(cell.peso) || 0, cell.h_in || '', cell.h_out || '');
+      });
+      sh.getRange(curRow, 1, 1, 20).setValues([line]);
+      sh.getRange(curRow, 21).setFormula('=F' + curRow + '+I' + curRow + '+L' + curRow + '+O' + curRow + '+R' + curRow);
+      if (c === 1) {
+        sh.getRange(curRow, 22, 1, 4).setValues([[
+          Number(m.pesoBueno) || 0, Number(m.negra) || 0, Number(m.impurezas) || 0, Number(m.humedadKg) || 0
+        ]]);
+        sh.getRange(curRow, 26).setFormula('=SUM(V' + curRow + ':Y' + curRow + ')');
+        sh.getRange(curRow, 27).setFormula('=SUM(W' + curRow + ':Y' + curRow + ')');
+        sh.getRange(curRow, 28).setFormula('=IF(SUM(U' + curRow + ':U' + (curRow + 2) + ')>0, AA' + curRow + '*100/SUM(U' + curRow + ':U' + (curRow + 2) + '), 0)');
+      }
+      curRow++;
+    }
+  });
+
+  const endR = curRow - 1;
+  sh.getRange(curRow, 1, 1, 5).merge().setValue('TOTAL LOTE');
+  [6, 9, 12, 15, 18, 21, 22, 23, 24, 25, 26, 27].forEach(function (colIdx) {
+    var L = columnToLetter(colIdx);
+    sh.getRange(curRow, colIdx).setFormula('=SUM(' + L + '5:' + L + endR + ')');
+  });
+  sh.getRange(curRow, 28).setFormula('=IF(U' + curRow + '>0, AA' + curRow + '*100/U' + curRow + ', 0)');
+  sh.getRange(curRow, 1, 1, 28).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, (curRow - 3), 28).setBorder(true, true, true, true, true, true);
+
+  putSignatureImage(sh, last.firma_control || d.firma_control, 16, 2, 115, 34);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 26, 2, 115, 34);
+  return sh.getName();
+}
+
+// =========================================================================
+// 4) RC.PD.07 — KARDEX DEPÓSITO Y SANCOCHADO (Pestaña por Lote)
+// =========================================================================
+function syncRcPd07(ss, d) {
+  const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
+  const rows = Array.isArray(d.filas_lote) && d.filas_lote.length
+    ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
+    : [d];
+  const last = rows[rows.length - 1] || d;
+
+  sh.getRange('A1:AD1').merge().setValue('BENEFICIADORA INGAMA — INGRESO Y SALIDA DE MPSC A SANCOCHADO (RC.PD.07 · Rev. 01)')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('A2:H2').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Traz.: ' + (d.lote_trazabilidad || ''));
+  sh.getRange('I2:O2').merge().setValue('Resp. Control: ' + (d.responsable_control || last.responsable_control || ''));
+  sh.getRange('P2:S2').merge().setValue('Firma Control:');
+  sh.getRange('T2:Z2').merge().setValue('Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
+  sh.getRange('AA2:AD2').merge().setValue('Firma Seguimiento:');
+  sh.setRowHeight(2, 40);
+  sh.getRange('A2:AD2').setFontWeight('bold').setBackground('#EEF3FC');
+
+  const hdrs = [
+    'F. Ing.', 'IN LARGE', 'IN MEDIUM', 'IN MIDGET', 'IN TINY', 'TOTAL IN',
+    'Nº Plla', 'F. Sanc.',
+    'OUT LARGE', '%H', '%C', 'Caja',
+    'OUT MEDIUM', '%H', '%C', 'Caja',
+    'OUT MIDGET', '%H', '%C', 'Caja',
+    'OUT TINY', '%H', '%C', 'Caja',
+    'TOTAL OUT',
+    'SALDO LARGE', 'SALDO MEDIUM', 'SALDO MIDGET', 'SALDO TINY', 'SALDO TOTAL'
+  ];
+  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  rows.forEach(function (r, idx) {
+    const rn = 5 + idx;
+    const isIn = r.tipo_mov === 'INGRESO';
+    const ing = r.ingreso || {};
+    const sal = r.salida || {};
+    const oL = sal.large || {}, oM = sal.medium || {}, oD = sal.midget || {}, oT = sal.tiny || {};
+
+    sh.getRange(rn, 1, 1, 25).setValues([[
+      isIn ? (r.fecha || '') : '',
+      Number(ing.large) || 0, Number(ing.medium) || 0, Number(ing.midget) || 0, Number(ing.tiny) || 0,
+      '=SUM(B' + rn + ':E' + rn + ')',
+      r.n_plla || '', !isIn ? (r.fecha || '') : '',
+      Number(oL.kg) || 0, oL.h || '', oL.corte || '', oL.kg ? (oL.caja || 22) : '',
+      Number(oM.kg) || 0, oM.h || '', oM.corte || '', oM.kg ? (oM.caja || 22) : '',
+      Number(oD.kg) || 0, oD.h || '', oD.corte || '', oD.kg ? (oD.caja || 22) : '',
+      Number(oT.kg) || 0, oT.h || '', oT.corte || '', oT.kg ? (oT.caja || 22) : '',
+      '=I' + rn + '+M' + rn + '+Q' + rn + '+U' + rn
+    ]]);
+
+    if (idx === 0) {
+      sh.getRange(rn, 26).setFormula('=B' + rn + '-I' + rn);
+      sh.getRange(rn, 27).setFormula('=C' + rn + '-M' + rn);
+      sh.getRange(rn, 28).setFormula('=D' + rn + '-Q' + rn);
+      sh.getRange(rn, 29).setFormula('=E' + rn + '-U' + rn);
+    } else {
+      sh.getRange(rn, 26).setFormula('=Z' + (rn - 1) + '+B' + rn + '-I' + rn);
+      sh.getRange(rn, 27).setFormula('=AA' + (rn - 1) + '+C' + rn + '-M' + rn);
+      sh.getRange(rn, 28).setFormula('=AB' + (rn - 1) + '+D' + rn + '-Q' + rn);
+      sh.getRange(rn, 29).setFormula('=AC' + (rn - 1) + '+E' + rn + '-U' + rn);
+    }
+    sh.getRange(rn, 30).setFormula('=SUM(Z' + rn + ':AC' + rn + ')');
+  });
+
+  const totRow = 5 + rows.length;
+  const endR = totRow - 1;
+  sh.getRange(totRow, 1).setValue('TOTAL');
+  [2, 3, 4, 5, 6, 9, 13, 17, 21, 25].forEach(function (colIdx) {
+    var L = columnToLetter(colIdx);
+    sh.getRange(totRow, colIdx).setFormula('=SUM(' + L + '5:' + L + endR + ')');
+  });
+  sh.getRange(totRow, 30).setFormula('=F' + totRow + '-Y' + totRow);
+  sh.getRange(totRow, 1, 1, 30).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, rows.length + 2, 30).setBorder(true, true, true, true, true, true);
+
+  putSignatureImage(sh, last.firma_control || d.firma_control, 17, 2, 115, 34);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 28, 2, 115, 34);
+  return sh.getName();
+}
+
+function columnToLetter(column) {
+  var temp, letter = '';
+  while (column > 0) {
+    temp = (column - 1) % 26;
+    letter = String.fromCharCode(temp + 65) + letter;
+    column = (column - temp - 1) / 26;
+  }
+  return letter;
+}
