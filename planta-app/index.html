@@ -693,10 +693,7 @@
               <button type="button" class="btn btn-sm btn-outline" id="btnHideHeader" style="display:none;" onclick="toggleCpHeaderEdit(false)">Listo ✓</button>
             </div>
 
-            <div class="field" style="margin-bottom:10px;">
-              <label>Responsable de Control</label>
-              <input type="text" id="cpRespControl" placeholder="Nombre del encargado">
-            </div>
+            <input type="hidden" id="cpRespControl">
 
             <div class="field" style="margin-bottom:12px;">
               <label>Tipo de Materia Prima (selección múltiple: ej. Orgánico + Fair Trade)</label>
@@ -708,34 +705,56 @@
             </div>
 
             <div class="form-grid" style="margin-bottom:10px;">
-              <div class="field"><label>Lugar de Recepción</label><input type="text" id="cpLugar" value="Riberalta"></div>
-              <div class="field"><label>Nº Depósito</label><input type="text" id="cpDeposito" placeholder="ej. 2"></div>
+              <div class="field"><label>Lugar de Recepción</label><input type="text" id="cpLugar" list="dlCpLugar" value="Riberalta" oninput="saveCpHeaderDraft()"></div>
+              <div class="field">
+                <label>Nº Depósito</label>
+                <select id="cpDeposito" onchange="saveCpHeaderDraft()">
+                  <option value="1">Depósito 1</option>
+                  <option value="2" selected>Depósito 2</option>
+                </select>
+              </div>
             </div>
 
             <div class="form-grid cols-3" style="margin-bottom:10px;">
-              <div class="field"><label>Proveedor</label><input type="text" id="cpProveedor" placeholder="ej. Ricardo Gamarra"></div>
-              <div class="field"><label>Nº Lote Proveedor</label><input type="text" id="cpLoteProv" placeholder="ej. RG 01-CV"></div>
-              <div class="field"><label>Nº Lote Trazabilidad</label><input type="text" id="cpLoteTraz" placeholder="ej. CONV. 01"></div>
+              <div class="field"><label>Proveedor</label><input type="text" id="cpProveedor" list="dlCpProveedor" placeholder="ej. Ricardo Gamarra" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Nº Lote Proveedor</label><input type="text" id="cpLoteProv" list="dlCpLoteProv" placeholder="ej. RG 01-CV" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Nº Lote Trazabilidad</label><input type="text" id="cpLoteTraz" list="dlCpLoteTraz" placeholder="ej. CONV. 01" oninput="saveCpHeaderDraft()"></div>
 
-              <div class="field"><label>Departamento</label><input type="text" id="cpDepto" value="PANDO"></div>
-              <div class="field"><label>Provincia</label><input type="text" id="cpProv" placeholder="ej. Madre de Dios"></div>
-              <div class="field"><label>Municipio</label><input type="text" id="cpMuni" placeholder="ej. El Sena"></div>
+              <div class="field"><label>Departamento</label><input type="text" id="cpDepto" list="dlCpDepto" value="PANDO" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Provincia</label><input type="text" id="cpProv" list="dlCpProv" placeholder="ej. Madre de Dios" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Municipio</label><input type="text" id="cpMuni" list="dlCpMuni" placeholder="ej. El Sena" oninput="saveCpHeaderDraft()"></div>
             </div>
 
             <div class="form-grid cols-4" style="margin-bottom:10px;">
-              <div class="field"><label>Guía Transporte</label><input type="text" id="cpGuia" placeholder="ej. 01"></div>
-              <div class="field"><label>Nota de Venta</label><input type="text" id="cpNotaVenta" placeholder="ej. 01"></div>
-              <div class="field"><label>CFO</label><input type="text" id="cpCfo" placeholder="ej. RIB-C2503627"></div>
-              <div class="field"><label>Cód. Certificadora</label><input type="text" id="cpCert" placeholder="ej. BO-BIO-140"></div>
+              <div class="field"><label>Guía Transporte</label><input type="text" id="cpGuia" list="dlCpGuia" placeholder="01 a 05" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Nota de Venta</label><input type="text" id="cpNotaVenta" list="dlCpNotaVenta" placeholder="01 a 05" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>CFO</label><input type="text" id="cpCfo" placeholder="ej. RIB-C2503627" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Cód. Certificadora</label><input type="text" id="cpCert" value="BO-BIO-140" placeholder="BO-BIO-140" oninput="saveCpHeaderDraft()"></div>
             </div>
 
             <div class="form-grid cols-3">
-              <div class="field"><label>Nombre del Conductor</label><input type="text" id="cpConductor" placeholder="Nombre conductor"></div>
-              <div class="field"><label>C.I. Conductor</label><input type="text" id="cpCi" placeholder="C.I."></div>
-              <div class="field"><label>Placa</label><input type="text" id="cpPlaca" placeholder="ej. 1193-NFY"></div>
-              <div class="field"><label>Marca</label><input type="text" id="cpMarca" placeholder="ej. Volvo"></div>
-              <div class="field"><label>Color</label><input type="text" id="cpColor" placeholder="ej. Blanco"></div>
+              <div class="field"><label>Nombre del Conductor</label><input type="text" id="cpConductor" list="dlCpConductor" placeholder="Nombre conductor" oninput="onCpConductorPick(); saveCpHeaderDraft();"></div>
+              <div class="field"><label>C.I. Conductor</label><input type="text" id="cpCi" list="dlCpCi" placeholder="C.I." oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Placa</label><input type="text" id="cpPlaca" list="dlCpPlaca" placeholder="ej. 1193-NFY" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Marca</label><input type="text" id="cpMarca" list="dlCpMarca" placeholder="ej. Volvo" oninput="saveCpHeaderDraft()"></div>
+              <div class="field"><label>Color</label><input type="text" id="cpColor" list="dlCpColor" placeholder="ej. Blanco" oninput="saveCpHeaderDraft()"></div>
             </div>
+
+            <!-- Listas inteligentes que aprenden de cada CP guardado -->
+            <datalist id="dlCpLugar"></datalist>
+            <datalist id="dlCpProveedor"></datalist>
+            <datalist id="dlCpLoteProv"></datalist>
+            <datalist id="dlCpLoteTraz"></datalist>
+            <datalist id="dlCpDepto"></datalist>
+            <datalist id="dlCpProv"></datalist>
+            <datalist id="dlCpMuni"></datalist>
+            <datalist id="dlCpGuia"></datalist>
+            <datalist id="dlCpNotaVenta"></datalist>
+            <datalist id="dlCpConductor"></datalist>
+            <datalist id="dlCpCi"></datalist>
+            <datalist id="dlCpPlaca"></datalist>
+            <datalist id="dlCpMarca"></datalist>
+            <datalist id="dlCpColor"></datalist>
 
             <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-strong);">
               <div class="card-title" style="margin-bottom:10px; font-size:13.5px;">2. Condiciones de Transporte y Documentos</div>
@@ -1336,6 +1355,8 @@
     };
     const SESSION_KEY = 'ingama_planta_user_v1';
     const SHARED_HEADER_KEY = 'ingama_shared_lote_hdr_v1';
+    const CP_HEADER_DRAFT_KEY = 'ingama_cp_hdr_draft_v1';
+    const SAVED_FIRMA_KEY = 'ingama_saved_firma_v1';
     const OFFLINE_QUEUE_KEY = 'ingama_offline_queue_v1';
 
     async function sbFetch(path, options = {}) {
@@ -1509,10 +1530,18 @@
         if (el) el.value = t;
       });
       loadSharedHeaderLocal();
+      loadCpHeaderDraft();
       ['cpRespControl', 'shRespControl', 'genRespControl'].forEach(id => {
         const el = document.getElementById(id);
         if (el && !el.value.trim() && STATE.user && STATE.user.nombre) el.value = STATE.user.nombre;
       });
+      try {
+        const savedSig = localStorage.getItem(SAVED_FIRMA_KEY);
+        if (savedSig) {
+          STATE.lastSessionFirma = savedSig;
+          STATE.currentFirma = savedSig;
+        }
+      } catch (_) {}
       buildPd07OutCalibresInputs();
       updateOfflineBanner();
       syncOfflineQueue(false);
@@ -1653,7 +1682,8 @@
     }
 
     function clearCurrentFirma() {
-      STATE.currentFirma = null;
+      // Mantiene automáticamente la firma guardada del encargado si existe (puede limpiarla/re-firmar tocando ✅ Firmado)
+      STATE.currentFirma = STATE.lastSessionFirma || null;
       STATE.existingApprovalMeta = null;
       STATE.pendingSaveAfterSign = false;
       renderBottomNav();
@@ -1882,6 +1912,7 @@
       }
       STATE.currentFirma = dataUrl;
       STATE.lastSessionFirma = dataUrl;
+      try { localStorage.setItem(SAVED_FIRMA_KEY, dataUrl); } catch (_) {}
       const shouldAutoSave = STATE.pendingSaveAfterSign;
       STATE.pendingSaveAfterSign = false;
       document.getElementById('firmaModal').classList.remove('open');
@@ -2902,8 +2933,130 @@
             document.getElementById('cpNumero').value = String(maxNum + 1).padStart(6, '0');
           }
         }
+        rebuildCpLearningLists(STATE.recentCps);
         renderRecentCpsGrouped();
       } catch (err) { box.innerHTML = err.message; }
+    }
+
+    // ── APRENDIZAJE AUTOMÁTICO DE LISTAS RC.PD.01 + RECORDAR ENCABEZADO ──
+    const CP_DRIVER_PROFILES = {};
+    function saveCpHeaderDraft() {
+      try {
+        const d = {
+          lugar: document.getElementById('cpLugar').value.trim(),
+          deposito: document.getElementById('cpDeposito').value,
+          proveedor: document.getElementById('cpProveedor').value.trim(),
+          loteProv: document.getElementById('cpLoteProv').value.trim(),
+          loteTraz: document.getElementById('cpLoteTraz').value.trim(),
+          depto: document.getElementById('cpDepto').value.trim(),
+          prov: document.getElementById('cpProv').value.trim(),
+          muni: document.getElementById('cpMuni').value.trim(),
+          guia: document.getElementById('cpGuia').value.trim(),
+          notaVenta: document.getElementById('cpNotaVenta').value.trim(),
+          cert: document.getElementById('cpCert').value.trim() || 'BO-BIO-140',
+          conductor: document.getElementById('cpConductor').value.trim(),
+          ci: document.getElementById('cpCi').value.trim(),
+          placa: document.getElementById('cpPlaca').value.trim(),
+          marca: document.getElementById('cpMarca').value.trim(),
+          color: document.getElementById('cpColor').value.trim(),
+        };
+        localStorage.setItem(CP_HEADER_DRAFT_KEY, JSON.stringify(d));
+      } catch (_) {}
+    }
+    function loadCpHeaderDraft() {
+      try {
+        const raw = localStorage.getItem(CP_HEADER_DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.lugar) document.getElementById('cpLugar').value = d.lugar;
+        if (d.deposito === '1' || d.deposito === '2') document.getElementById('cpDeposito').value = d.deposito;
+        if (d.proveedor) document.getElementById('cpProveedor').value = d.proveedor;
+        if (d.loteProv) document.getElementById('cpLoteProv').value = d.loteProv;
+        if (d.loteTraz) document.getElementById('cpLoteTraz').value = d.loteTraz;
+        if (d.depto) document.getElementById('cpDepto').value = d.depto;
+        if (d.prov) document.getElementById('cpProv').value = d.prov;
+        if (d.muni) document.getElementById('cpMuni').value = d.muni;
+        if (d.guia) document.getElementById('cpGuia').value = d.guia;
+        if (d.notaVenta) document.getElementById('cpNotaVenta').value = d.notaVenta;
+        document.getElementById('cpCert').value = d.cert || 'BO-BIO-140';
+        if (d.conductor) document.getElementById('cpConductor').value = d.conductor;
+        if (d.ci) document.getElementById('cpCi').value = d.ci;
+        if (d.placa) document.getElementById('cpPlaca').value = d.placa;
+        if (d.marca) document.getElementById('cpMarca').value = d.marca;
+        if (d.color) document.getElementById('cpColor').value = d.color;
+      } catch (_) {}
+    }
+    function fillDatalist(id, valuesSet) {
+      const dl = document.getElementById(id);
+      if (!dl) return;
+      const arr = Array.from(valuesSet).map(v => String(v || '').trim()).filter(Boolean);
+      dl.innerHTML = arr.map(v => `<option value="${v.replace(/"/g, '&quot;')}"></option>`).join('');
+    }
+    function rebuildCpLearningLists(rows) {
+      const sets = {
+        lugar: new Set(['Riberalta']),
+        proveedor: new Set(),
+        loteProv: new Set(),
+        loteTraz: new Set(),
+        depto: new Set(['PANDO', 'BENI', 'LA PAZ']),
+        prov: new Set(['Madre de Dios', 'Vaca Díez', 'Nicolás Suárez', 'Manuripi', 'Federico Román']),
+        muni: new Set(['El Sena', 'Riberalta', 'Puerto Gonzalo Moreno', 'San Lorenzo', 'Cobija']),
+        guia: new Set(['01', '02', '03', '04', '05']),
+        notaVenta: new Set(['01', '02', '03', '04', '05']),
+        conductor: new Set(),
+        ci: new Set(),
+        placa: new Set(),
+        marca: new Set(),
+        color: new Set(),
+      };
+      (rows || []).forEach(r => {
+        const dp = r.datos_payload || {};
+        if (dp.lugar_recepcion) sets.lugar.add(dp.lugar_recepcion);
+        if (dp.proveedor) sets.proveedor.add(dp.proveedor);
+        if (dp.lote_proveedor && dp.lote_proveedor !== 'POR DEFINIR') sets.loteProv.add(dp.lote_proveedor);
+        if (dp.lote_trazabilidad) sets.loteTraz.add(dp.lote_trazabilidad);
+        if (dp.departamento) sets.depto.add(dp.departamento);
+        if (dp.provincia) sets.prov.add(dp.provincia);
+        if (dp.municipio) sets.muni.add(dp.municipio);
+        if (dp.guia_transporte) sets.guia.add(dp.guia_transporte);
+        if (dp.nota_venta) sets.notaVenta.add(dp.nota_venta);
+        if (dp.conductor) {
+          sets.conductor.add(dp.conductor);
+          CP_DRIVER_PROFILES[dp.conductor.trim().toLowerCase()] = {
+            ci: dp.ci_conductor || '',
+            placa: dp.placa || '',
+            marca: dp.marca || '',
+            color: dp.color || '',
+          };
+        }
+        if (dp.ci_conductor) sets.ci.add(dp.ci_conductor);
+        if (dp.placa) sets.placa.add(dp.placa);
+        if (dp.marca) sets.marca.add(dp.marca);
+        if (dp.color) sets.color.add(dp.color);
+      });
+      fillDatalist('dlCpLugar', sets.lugar);
+      fillDatalist('dlCpProveedor', sets.proveedor);
+      fillDatalist('dlCpLoteProv', sets.loteProv);
+      fillDatalist('dlCpLoteTraz', sets.loteTraz);
+      fillDatalist('dlCpDepto', sets.depto);
+      fillDatalist('dlCpProv', sets.prov);
+      fillDatalist('dlCpMuni', sets.muni);
+      fillDatalist('dlCpGuia', sets.guia);
+      fillDatalist('dlCpNotaVenta', sets.notaVenta);
+      fillDatalist('dlCpConductor', sets.conductor);
+      fillDatalist('dlCpCi', sets.ci);
+      fillDatalist('dlCpPlaca', sets.placa);
+      fillDatalist('dlCpMarca', sets.marca);
+      fillDatalist('dlCpColor', sets.color);
+    }
+    function onCpConductorPick() {
+      const name = (document.getElementById('cpConductor').value || '').trim().toLowerCase();
+      const prof = CP_DRIVER_PROFILES[name];
+      if (!prof) return;
+      if (prof.ci) document.getElementById('cpCi').value = prof.ci;
+      if (prof.placa) document.getElementById('cpPlaca').value = prof.placa;
+      if (prof.marca) document.getElementById('cpMarca').value = prof.marca;
+      if (prof.color) document.getElementById('cpColor').value = prof.color;
     }
 
     // ═══════════════════════════════════════════════════════════
