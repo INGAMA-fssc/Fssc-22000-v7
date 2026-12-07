@@ -12,10 +12,11 @@
 
 const SECRET_TOKEN = 'INGAMA-DRIVE-2026';
 
-// IDs reales de tus 4 archivos en la carpeta "Datos Producción 2027"
+// IDs reales de tus 5 archivos en la carpeta "Datos Producción 2027"
 const SHEET_IDS_2027 = {
   'RC.PD.01': '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU',
   'RC.PD.03': '1MHFf_S64MDX3ESzyv1UFwDOWK1SfIHxHKXrAQvaTZ9Q',
+  'RC.PD.04': '1IaWUVrat-NDpfNCa1KNiebrxeRdOPHoD6bKqsKg7-vg',
   'RC.PD.05': '1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc',
   'RC.PD.07': '1z-tkPzDyZ5HG0N3dKcpTmXOj3wPQdxO2ZGzDuPYSX0E',
 };
@@ -37,6 +38,7 @@ function doPost(e) {
     let tabName = '';
     if (codigo === 'RC.PD.01') tabName = syncRcPd01(ss, d);
     else if (codigo === 'RC.PD.03') tabName = syncRcPd03(ss, d);
+    else if (codigo === 'RC.PD.04') tabName = syncRcPd04(ss, d);
     else if (codigo === 'RC.PD.05') tabName = syncRcPd05(ss, d);
     else if (codigo === 'RC.PD.07') tabName = syncRcPd07(ss, d);
     else return jsonOut({ ok: false, error: 'Sin manejador para ' + codigo });
@@ -241,6 +243,79 @@ function syncRcPd03(ss, d) {
 
   putSignatureImage(sh, last.firma_control || d.firma_control, 8, 2, 115, 34);
   putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 17, 2, 115, 34);
+  return sh.getName();
+}
+
+// =========================================================================
+// 2B) RC.PD.04 — PRE-LIMPIEZA Y CLASIFICADO DIGITAL (ACUM. POR CALIBRE)
+// =========================================================================
+function syncRcPd04(ss, d) {
+  const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
+  const rows = Array.isArray(d.filas_lote) && d.filas_lote.length
+    ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
+    : [d];
+  const last = rows[rows.length - 1] || d;
+  const cantLote = Number(d.cantidad_kg_lote || last.cantidad_kg_lote) || 0;
+
+  sh.getRange('A1:Z1').merge().setValue('BENEFICIADORA INGAMA — PRE-LIMPIEZA Y CLASIFICADO DIGITAL (RC.PD.04 · Rev. 01)')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('A2:G2').merge().setValue('Resp. Control: ' + (d.responsable_control || last.responsable_control || ''));
+  sh.getRange('H2:L2').merge().setValue('Firma Control:');
+  sh.getRange('M2:T2').merge().setValue('Resp. Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
+  sh.getRange('U2:Z2').merge().setValue('Firma Seguimiento:');
+  sh.setRowHeight(2, 40);
+  sh.getRange('A2:Z2').setFontWeight('bold').setBackground('#EEF3FC');
+
+  const hdrs = [
+    'Lote Traz.', 'Lote Prov.', 'Cant. MPH', 'Zar.', 'Fecha',
+    'LARGE Bol', 'LARGE Kg', 'MED Bol', 'MED Kg', 'MEZ Bol', 'MEZ Kg', 'MID Bol', 'MID Kg', 'TINY Bol', 'TINY Kg',
+    'TIERRA Kg', 'HUMEDAD Kg', 'TOT Bol', 'TOT Kg',
+    'Acum LARGE', 'Acum MED', 'Acum MEZ', 'Acum MID', 'Acum TINY', 'Acum TIERRA', 'Acum HUM'
+  ];
+  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  rows.forEach(function (r, idx) {
+    const rn = 5 + idx;
+    sh.getRange(rn, 1, 1, 17).setValues([[
+      idx === 0 ? (d.lote_trazabilidad || '') : '',
+      idx === 0 ? (d.lote_proveedor || '') : '',
+      idx === 0 ? cantLote : '',
+      Number(r.zaranda) || 2,
+      r.fecha || '',
+      Number(r.bLarge) || 0, '=F' + rn + '*60',
+      Number(r.bMed) || 0,   '=H' + rn + '*60',
+      Number(r.bMez) || 0,   '=J' + rn + '*60',
+      Number(r.bMid) || 0,   '=L' + rn + '*60',
+      Number(r.bTin) || 0,   '=N' + rn + '*60',
+      Number(r.tierraKg != null ? r.tierraKg : r.otrosKg) || 0,
+      Number(r.humedadKg) || 0
+    ]]);
+    sh.getRange(rn, 18).setFormula('=F' + rn + '+H' + rn + '+J' + rn + '+L' + rn + '+N' + rn);
+    sh.getRange(rn, 19).setFormula('=G' + rn + '+I' + rn + '+K' + rn + '+M' + rn + '+O' + rn);
+    const prev = rn - 1;
+    sh.getRange(rn, 20).setFormula(idx === 0 ? '=G' + rn : '=T' + prev + '+G' + rn);
+    sh.getRange(rn, 21).setFormula(idx === 0 ? '=I' + rn : '=U' + prev + '+I' + rn);
+    sh.getRange(rn, 22).setFormula(idx === 0 ? '=K' + rn : '=V' + prev + '+K' + rn);
+    sh.getRange(rn, 23).setFormula(idx === 0 ? '=M' + rn : '=W' + prev + '+M' + rn);
+    sh.getRange(rn, 24).setFormula(idx === 0 ? '=O' + rn : '=X' + prev + '+O' + rn);
+    sh.getRange(rn, 25).setFormula(idx === 0 ? '=P' + rn : '=Y' + prev + '+P' + rn);
+    sh.getRange(rn, 26).setFormula(idx === 0 ? '=Q' + rn : '=Z' + prev + '+Q' + rn);
+  });
+
+  const totRow = 5 + rows.length;
+  const endR = totRow - 1;
+  sh.getRange(totRow, 1, 1, 5).merge().setValue('TOTAL LOTE');
+  for (var c = 6; c <= 19; c++) {
+    var L = columnToLetter(c);
+    sh.getRange(totRow, c).setFormula('=SUM(' + L + '5:' + L + endR + ')');
+  }
+  sh.getRange(totRow, 20, 1, 7).merge().setFormula('="TOTAL + TIERRA: " & TEXT(S' + totRow + '+P' + totRow + ', "#,##0.0") & " kg"');
+  sh.getRange(totRow, 1, 1, 26).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, rows.length + 2, 26).setBorder(true, true, true, true, true, true);
+
+  putSignatureImage(sh, last.firma_control || d.firma_control, 9, 2, 115, 34);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 22, 2, 115, 34);
   return sh.getName();
 }
 
