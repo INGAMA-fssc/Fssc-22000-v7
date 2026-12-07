@@ -215,62 +215,52 @@ function syncRcPd01(ss, cp) {
 }
 
 // =========================================================================
-// 1B) RC.PD.02 — RESUMEN RECEPCIÓN DE MATERIA PRIMA (CONSOLIDADO POR LOTE)
+// 1B) RC.PD.02 — RECEPCIÓN CASTAÑA EN CÁSCARA (FORMATO OFICIAL 12 COLUMNAS, SIN FIRMA)
 // =========================================================================
 function syncRcPd02(ss, d) {
   const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
   const cps = Array.isArray(d.cps) ? d.cps : [];
 
-  sh.getRange('A1:O1').merge().setValue('BENEFICIADORA INGAMA — RESUMEN RECEPCIÓN DE MATERIA PRIMA (RC.PD.02 · Rev. 01)')
-    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange('A2:E2').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Lote Traz.: ' + (d.lote_trazabilidad || ''));
-  sh.getRange('F2:I2').merge().setValue('Resp. Control: ' + (d.responsable_control || ''));
-  sh.getRange('J2:K2').merge().setValue('Firma Control:');
-  sh.getRange('L2:N2').merge().setValue('Seguimiento: ' + (d.responsable_seguimiento || ''));
-  sh.getRange('O2').setValue('Firma Seg.:');
-  sh.setRowHeight(2, 40);
-  sh.getRange('A2:O2').setFontWeight('bold').setBackground('#EEF3FC');
+  sh.getRange('A1:C1').merge().setValue('BENEFICIADORA INGAMA').setFontWeight('bold');
+  sh.getRange('D1:I1').merge().setValue('REGISTRO — RECEPCIÓN CASTAÑA EN CÁSCARA').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('J1:L1').merge().setValue('CÓDIGO: RC.PD.02 · Rev. 01').setFontWeight('bold').setHorizontalAlignment('right');
+  sh.getRange('A1:L1').setBackground('#0A2463').setFontColor('#FFFFFF');
 
   const hdrs = [
-    'Fecha', 'Nº CP', 'Proveedor', 'Guía', 'CFO', 'Conductor / Placa',
-    '# Sacos', 'Peso Bruto (Kg)', 'Desc. Sacos', 'Impurezas', 'Corte', 'Total Desc.', 'Peso Neto (Kg)', 'Peso Caja', 'Total Cajas'
+    'Fecha Recepción', 'Nº Guía', 'PROVEEDOR', 'LOTE Proveedor', 'LOTE TRAZABILIDAD',
+    'Municipio de Procedencia', 'CP-', 'Nº SACOS', 'KILOS', 'P/Cja', 'CAJAS', 'CFO'
   ];
-  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+  sh.getRange(3, 1, 1, hdrs.length).setValues([hdrs])
     .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
 
   cps.forEach(function (c, idx) {
-    const rn = 5 + idx;
-    sh.getRange(rn, 1, 1, 15).setValues([[
+    const rn = 4 + idx;
+    sh.getRange(rn, 1).setNumberFormat('@');
+    sh.getRange(rn, 7).setNumberFormat('@');
+    sh.getRange(rn, 1, 1, 12).setValues([[
       fmtFechaLatam(c.fecha),
-      c.cp_numero || '',
-      c.proveedor || '',
       c.guia || '',
-      c.cfo || '',
-      (c.conductor || '') + (c.placa ? ' (' + c.placa + ')' : ''),
+      c.proveedor || '',
+      c.lote_proveedor || d.lote_proveedor || '',
+      c.lote_trazabilidad || d.lote_trazabilidad || '',
+      c.municipio || '',
+      c.cp_numero || '',
       Number(c.sacos) || 0,
-      Number(c.bruto) || 0,
-      Number(c.desc_sacos) || 0,
-      Number(c.impurezas) || 0,
-      Number(c.corte) || 0,
-      '=I' + rn + '+J' + rn + '+K' + rn,
-      '=H' + rn + '-L' + rn,
-      Number(c.peso_caja) || 22.0,
-      '=IF(N' + rn + '>0, M' + rn + '/N' + rn + ', 0)'
+      Number(c.neto) || 0,
+      Number(c.peso_caja) || 22.6,
+      '=IF(J' + rn + '>0, I' + rn + '/J' + rn + ', 0)',
+      c.cfo || ''
     ]]);
   });
 
-  const totRow = 5 + cps.length;
-  const endR = Math.max(5, totRow - 1);
-  sh.getRange(totRow, 1, 1, 6).merge().setValue('TOTAL LOTE (' + cps.length + ' CPs)');
-  [7, 8, 9, 10, 11, 12, 13, 15].forEach(function (colIdx) {
-    var L = columnToLetter(colIdx);
-    sh.getRange(totRow, colIdx).setFormula('=SUM(' + L + '5:' + L + endR + ')');
-  });
-  sh.getRange(totRow, 1, 1, 15).setBackground('#E8F0FE').setFontWeight('bold');
-  sh.getRange(4, 1, cps.length + 2, 15).setBorder(true, true, true, true, true, true);
-
-  putSignatureImage(sh, d.firma_control, 10, 2, 115, 34);
-  putSignatureImage(sh, d.firma_seguimiento, 15, 2, 115, 34);
+  const totRow = 4 + cps.length;
+  const endR = Math.max(4, totRow - 1);
+  sh.getRange(totRow, 1, 1, 7).merge().setValue('TOTAL (' + cps.length + ' CPs)');
+  sh.getRange(totRow, 8).setFormula('=SUM(H4:H' + endR + ')');
+  sh.getRange(totRow, 9).setFormula('=SUM(I4:I' + endR + ')');
+  sh.getRange(totRow, 11).setFormula('=SUM(K4:K' + endR + ')');
+  sh.getRange(totRow, 1, 1, 12).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(3, 1, cps.length + 2, 12).setBorder(true, true, true, true, true, true);
   return sh.getName();
 }
 

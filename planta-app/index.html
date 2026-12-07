@@ -1667,10 +1667,11 @@
       const saveLbl = real.textContent.trim() || '💾 Guardar';
       const signed = Boolean(STATE.currentFirma);
       const showRec = (code === 'RC.PD.01' || code === 'RC.PD.02');
+      const showSign = (code !== 'RC.PD.02');
       nav.innerHTML =
         (showRec ? `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="openRecentSheet()">📁<span>Recientes</span></button>` : '') +
         `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="actionBarExcel()">📊<span>Hoja</span></button>` +
-        `<button type="button" class="btn btn-outline ab-btn ab-small ${signed ? 'ab-sign-ok' : 'ab-sign-req'}" onclick="openFirmaModal(false)">${signed ? '✅<span>Firmado</span>' : '✍️<span>Firmar*</span>'}</button>` +
+        (showSign ? `<button type="button" class="btn btn-outline ab-btn ab-small ${signed ? 'ab-sign-ok' : 'ab-sign-req'}" onclick="openFirmaModal(false)">${signed ? '✅<span>Firmado</span>' : '✍️<span>Firmar*</span>'}</button>` : '') +
         `<button type="button" class="btn btn-primary ab-btn ab-main" ${real.disabled ? 'disabled' : ''} onclick="actionBarSave()">${saveLbl}</button>`;
     }
 
@@ -3320,7 +3321,6 @@
       const g = STATE.pd02Groups[idx];
       if (!g || !g.cps.length) { showToast('No hay lote con CPs en RC.PD.01 para consolidar', true); return; }
       STATE.pd02ActiveGroupIdx = idx;
-      if (!requireFirmaBeforeSave()) return;
 
       const cpsResumen = g.cps.map(r => {
         const dp = r.datos_payload || {};
@@ -3328,21 +3328,17 @@
         return {
           cp_numero: dp.cp_numero || r.planilla,
           fecha: dp.fecha_recepcion || r.fecha_registro,
-          proveedor: dp.proveedor || '',
           guia: dp.guia_transporte || '',
-          nota_venta: dp.nota_venta || '',
+          proveedor: dp.proveedor || '',
+          lote_proveedor: dp.lote_proveedor || '',
+          lote_trazabilidad: dp.lote_trazabilidad || '',
+          municipio: dp.municipio || '',
           cfo: dp.cfo || '',
-          deposito: dp.no_deposito || '',
-          conductor: dp.conductor || '',
-          placa: dp.placa || '',
           sacos: Number(m.totalSacos) || 0,
           bruto: Number(r.kilos_entrada ?? m.pesoBruto) || 0,
-          desc_sacos: Number(m.descSacos) || 0,
-          impurezas: Number(m.impurezas) || 0,
-          corte: Number(m.corte) || 0,
           total_desc: Number(r.merma_kg ?? m.totalDesc) || 0,
           neto: Number(r.kilos_salida ?? m.pesoNeto) || 0,
-          peso_caja: Number(m.pesoCaja) || 22.0,
+          peso_caja: Number(m.pesoCaja) || 22.6,
           cajas: Number(m.totalCajas ?? r.total_cajas) || 0,
           cumple: r.cumple_norma !== false,
         };
@@ -3352,14 +3348,12 @@
         lote_proveedor: g.lp,
         lote_trazabilidad: g.lt,
         caracteristica: mapTipoMpToCaract(g.tipo_mp),
-        responsable_control: g.respControl || (STATE.user ? STATE.user.nombre : ''),
-        responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
+        responsable_control: STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo',
         proveedor: g.proveedor || '',
         total_cps: cpsResumen.length,
         totales: { totSacos: g.totSacos, totBruto: g.totBruto, totDesc: g.totDesc, totNeto: g.totNeto, totCajas: g.totCajas },
         cps: cpsResumen,
-        ...buildFirmaMetadata(),
-        version_quirurgica: 1,
+        version_quirurgica: 2,
       };
       const rowBodyBase = {
         codigo_registro: 'RC.PD.02',
@@ -3399,7 +3393,6 @@
         }
         const driveRes = await syncRegToDrive('RC.PD.02', payload, rowId);
         showToast(driveRes.ok ? `✅ Resumen RC.PD.02 (${g.lp}) guardado en Supabase + Drive!` : '✅ Guardado en Supabase (Drive pendiente)');
-        clearCurrentFirma();
         await loadPd02ForSelectedLote();
       } catch (err) {
         showToast('Error guardando RC.PD.02: ' + err.message, true);
@@ -4498,41 +4491,45 @@
     function buildPd02ExcelHtml() {
       const g = STATE.pd02Groups[STATE.pd02ActiveGroupIdx || 0];
       if (!g) return '<p style="padding:16px;">Sin lote seleccionado.</p>';
-      let sSc = 0, sBr = 0, sDs = 0, sIm = 0, sCo = 0, sTd = 0, sNt = 0, sCj = 0;
+      let sSc = 0, sNt = 0, sCj = 0;
       const bodyRows = (g.cps || []).map(r => {
         const dp = r.datos_payload || {};
         const m = dp.resumen || {};
-        const sc = Number(m.totalSacos)||0, br = Number(r.kilos_entrada ?? m.pesoBruto)||0;
-        const ds = Number(m.descSacos)||0, im = Number(m.impurezas)||0, co = Number(m.corte)||0;
-        const td = Number(r.merma_kg ?? m.totalDesc)||0, nt = Number(r.kilos_salida ?? m.pesoNeto)||0;
-        const cj = Number(m.totalCajas ?? r.total_cajas)||0;
-        sSc+=sc; sBr+=br; sDs+=ds; sIm+=im; sCo+=co; sTd+=td; sNt+=nt; sCj+=cj;
+        const sc = Number(m.totalSacos) || 0;
+        const nt = Number(r.kilos_salida ?? m.pesoNeto) || 0;
+        const pc = Number(m.pesoCaja) || 22.6;
+        const cj = Number(m.totalCajas ?? r.total_cajas) || 0;
+        sSc += sc; sNt += nt; sCj += cj;
         return `<tr>
           <td>${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)}</td>
+          <td class="num">${dp.guia_transporte || ''}</td>
+          <td>${dp.proveedor || ''}</td>
+          <td>${dp.lote_proveedor || ''}</td>
+          <td>${dp.lote_trazabilidad || ''}</td>
+          <td>${dp.municipio || ''}</td>
           <td class="num"><b>${dp.cp_numero || r.planilla}</b></td>
-          <td>${dp.proveedor || '—'}</td><td>${dp.guia_transporte || '—'}</td><td>${dp.cfo || '—'}</td>
-          <td>${dp.conductor || '—'} (${dp.placa || '—'})</td>
-          <td class="num">${sc}</td><td class="num">${fmtNum(br,1)}</td>
-          <td class="num">${fmtNum(ds,1)}</td><td class="num">${fmtNum(im,1)}</td><td class="num">${fmtNum(co,1)}</td>
-          <td class="num">${fmtNum(td,1)}</td><td class="num"><b>${fmtNum(nt,1)}</b></td>
-          <td class="num">${m.pesoCaja ?? 22}</td><td class="num"><b>${fmtNum(cj,2)}</b></td>
+          <td class="num">${sc}</td>
+          <td class="num"><b>${fmtNum(nt, 1)}</b></td>
+          <td class="num">${fmtNum(pc, 1)}</td>
+          <td class="num"><b>${fmtNum(cj, 1)}</b></td>
+          <td>${dp.cfo || ''}</td>
         </tr>`;
       }).join('');
       return `
         <table class="cp-sheet">
-          <tr><th colspan="3">BENEFICIADORA INGAMA</th><th colspan="9">RESUMEN RECEPCIÓN DE MATERIA PRIMA</th><th colspan="3">RC.PD.02 · Rev. 01</th></tr>
-          <tr><td colspan="5"><b>Lote Prov.:</b> ${g.lp}</td><td colspan="5"><b>Lote Traz.:</b> ${g.lt || '—'} (${g.tipo_mp})</td><td colspan="5"><b>Resp. Control:</b> ${g.respControl || '—'} · ${renderFirmaImgHtml(STATE.currentFirma, 'Sin firmar')}</td></tr>
+          <tr><th colspan="3">BENEFICIADORA INGAMA</th><th colspan="6">REGISTRO — RECEPCIÓN CASTAÑA EN CÁSCARA</th><th colspan="3">RC.PD.02 · Rev. 01</th></tr>
           <tr class="subhead">
-            <th>Fecha</th><th>Nº CP</th><th>Proveedor</th><th>Guía</th><th>CFO</th><th>Conductor / Placa</th>
-            <th>Sacos</th><th>Bruto Kg</th><th>D.Sacos</th><th>Imp.</th><th>Corte</th><th>Tot.Desc</th><th>Peso Neto</th><th>Caja</th><th>Cajas</th>
+            <th>Fecha Recepción</th><th>Nº Guía</th><th>PROVEEDOR</th><th>LOTE Proveedor</th><th>LOTE TRAZABILIDAD</th><th>Municipio de Procedencia</th>
+            <th>CP-</th><th>Nº SACOS</th><th>KILOS</th><th>P/Cja</th><th>CAJAS</th><th>CFO</th>
           </tr>
-          ${bodyRows || '<tr><td colspan="15" style="text-align:center; padding:18px;">Sin CPs para este lote</td></tr>'}
+          ${bodyRows || '<tr><td colspan="12" style="text-align:center; padding:18px;">Sin CPs para este lote</td></tr>'}
           <tr class="tot">
-            <td colspan="6">TOTAL LOTE (${g.cps.length} CPs)</td>
-            <td class="num">${sSc}</td><td class="num">${fmtNum(sBr,1)}</td>
-            <td class="num">${fmtNum(sDs,1)}</td><td class="num">${fmtNum(sIm,1)}</td><td class="num">${fmtNum(sCo,1)}</td>
-            <td class="num">${fmtNum(sTd,1)}</td><td class="num">${fmtNum(sNt,1)}</td>
-            <td></td><td class="num">${fmtNum(sCj,2)}</td>
+            <td colspan="7">TOTAL (${g.cps.length} CPs)</td>
+            <td class="num">${sSc}</td>
+            <td class="num">${fmtNum(sNt, 1)}</td>
+            <td></td>
+            <td class="num">${fmtNum(sCj, 1)}</td>
+            <td></td>
           </tr>
         </table>`;
     }
