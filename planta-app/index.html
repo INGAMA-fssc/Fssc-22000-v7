@@ -2637,17 +2637,29 @@
           } catch (_) {}
         }
         const targetSheetId = DRIVE_SHEET_IDS_2027[codigo] || null;
-        const res = await fetch('/api/sync-drive', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            codigo_registro: codigo,
-            spreadsheet_id: targetSheetId,
-            datos: enrichedDatos,
-          }),
-        });
-        const data = await res.json();
-        if (!data || !data.ok) throw new Error((data && data.error) || 'Respuesta inválida de Drive');
+        let data = null;
+        let lastErr = '';
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            const res = await fetch('/api/sync-drive', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                codigo_registro: codigo,
+                spreadsheet_id: targetSheetId,
+                datos: enrichedDatos,
+              }),
+            });
+            const rawText = await res.text();
+            try { data = JSON.parse(rawText); } catch { data = null; }
+            if (data && data.ok) break;
+            lastErr = (data && data.error) || `HTTP ${res.status}`;
+          } catch (e) {
+            lastErr = e.message || String(e);
+          }
+          if (attempt < 2) await new Promise(r => setTimeout(r, 1200));
+        }
+        if (!data || !data.ok) throw new Error(lastErr || 'Respuesta inválida de Drive');
         if (rowId) {
           await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, {
             method: 'PATCH',

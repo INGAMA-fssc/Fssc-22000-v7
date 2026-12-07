@@ -29,22 +29,41 @@ export default async function handler(req, res) {
       datos: body.datos || {},
     };
 
-    const upstream = await fetch(DRIVE_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
-      redirect: 'follow',
-    });
+    let lastErr = null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const upstream = await fetch(DRIVE_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow',
+        });
 
-    const text = await upstream.text();
-    let parsed;
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      return res.status(502).json({ ok: false, error: 'Respuesta no JSON de Google Drive', raw: text.slice(0, 300) });
+        const text = await upstream.text();
+        let parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch {
+          lastErr = { status: 502, body: { ok: false, error: 'Respuesta no JSON de Google Drive', raw: text.slice(0, 240) } };
+          console.error(`[sync-drive] attempt ${attempt} non-JSON (${upstream.status}):`, text.slice(0, 200));
+          if (attempt < 2) { await new Promise(r => setTimeout(r, 900)); continue; }
+          return res.status(502).json(lastErr.body);
+        }
+
+        if (upstream.ok && parsed && parsed.ok) {
+          return res.status(200).json(parsed);
+        }
+        lastErr = { status: upstream.ok ? 200 : 502, body: parsed };
+        console.error(`[sync-drive] attempt ${attempt} failed:`, parsed);
+        if (attempt < 2) { await new Promise(r => setTimeout(r, 900)); continue; }
+        return res.status(lastErr.status).json(lastErr.body);
+      } catch (e) {
+        lastErr = { status: 500, body: { ok: false, error: e.message || String(e) } };
+        console.error(`[sync-drive] attempt ${attempt} exception:`, e);
+        if (attempt < 2) { await new Promise(r => setTimeout(r, 900)); continue; }
+      }
     }
-
-    return res.status(upstream.ok ? 200 : 502).json(parsed);
+    return res.status(lastErr ? lastErr.status : 500).json(lastErr ? lastErr.body : { ok: false, error: 'Error desconocido en Drive' });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message || String(err) });
   }

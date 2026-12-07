@@ -1,3 +1,8 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "functions": {
+    "api/sync-drive.js": {
+      "maxDuration": 30
+    }
+  }
 }
