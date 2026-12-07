@@ -487,14 +487,14 @@
       position: relative; overflow: hidden; margin: 8px 0 10px;
     }
     #firmaCanvas {
-      display: block; width: 100%; height: 160px; touch-action: none; cursor: crosshair; background: #FFFFFF;
+      display: block; width: 100%; height: 170px; touch-action: none; cursor: crosshair; background: transparent;
     }
     .firma-guide {
       position: absolute; left: 16px; right: 16px; bottom: 28px;
       border-bottom: 1px dashed #CBD5E1; pointer-events: none;
       text-align: center; font-size: 10px; color: #94A3B8; padding-top: 4px;
     }
-    .sig-img-excel { height: 34px; max-width: 135px; object-fit: contain; vertical-align: middle; background: #fff; }
+    .sig-img-excel { height: 34px; max-width: 135px; object-fit: contain; vertical-align: middle; background: transparent; }
     .sheet-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 240; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
     .recent-sheet { display: none; }
@@ -1433,6 +1433,10 @@
         if (el) el.value = t;
       });
       loadSharedHeaderLocal();
+      ['cpRespControl', 'shRespControl', 'genRespControl'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value.trim() && STATE.user && STATE.user.nombre) el.value = STATE.user.nombre;
+      });
       buildPd07OutCalibresInputs();
       updateOfflineBanner();
       syncOfflineQueue(false);
@@ -1613,27 +1617,25 @@
       const canvas = document.getElementById('firmaCanvas');
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(300, Math.round(rect.width || 420));
-      const h = 160;
+      const w = Math.max(300, Math.round(rect.width || 420)) * 2;
+      const h = 170 * 2;
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
       }
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#0A2463';
-      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = '#0B1F5C';
+      ctx.lineWidth = 4.2;
     }
 
     function clearFirmaCanvas() {
       const canvas = document.getElementById('firmaCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       STATE.firmaHasStroke = false;
     }
 
@@ -1643,9 +1645,11 @@
       const ctx = canvas.getContext('2d');
       const img = new Image();
       img.onload = () => {
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const pad = 20;
+        const scale = Math.min((canvas.width - pad * 2) / img.width, (canvas.height - pad * 2) / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        ctx.drawImage(img, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
         STATE.firmaHasStroke = true;
       };
       img.src = dataUrl;
@@ -1660,7 +1664,7 @@
       const canvas = document.getElementById('firmaCanvas');
       if (!canvas) return;
       let drawing = false;
-      let lastX = 0, lastY = 0;
+      let pts = [];
 
       const getPos = (ev) => {
         const r = canvas.getBoundingClientRect();
@@ -1675,15 +1679,15 @@
         ev.preventDefault();
         drawing = true;
         const p = getPos(ev);
-        lastX = p.x; lastY = p.y;
+        pts = [p];
         const ctx = canvas.getContext('2d');
-        ctx.strokeStyle = '#0A2463';
-        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = '#0B1F5C';
+        ctx.fillStyle = '#0B1F5C';
+        ctx.lineWidth = 4.2;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#0A2463';
+        ctx.arc(p.x, p.y, 2.0, 0, Math.PI * 2);
         ctx.fill();
         STATE.firmaHasStroke = true;
       };
@@ -1692,16 +1696,31 @@
         if (!drawing) return;
         ev.preventDefault();
         const p = getPos(ev);
+        pts.push(p);
         const ctx = canvas.getContext('2d');
-        ctx.beginPath();
-        ctx.moveTo(lastX, lastY);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-        lastX = p.x; lastY = p.y;
+        ctx.strokeStyle = '#0B1F5C';
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (pts.length >= 3) {
+          const prev = pts[pts.length - 2];
+          const prev2 = pts[pts.length - 3];
+          const mid1 = { x: (prev2.x + prev.x) / 2, y: (prev2.y + prev.y) / 2 };
+          const mid2 = { x: (prev.x + p.x) / 2, y: (prev.y + p.y) / 2 };
+          ctx.beginPath();
+          ctx.moveTo(mid1.x, mid1.y);
+          ctx.quadraticCurveTo(prev.x, prev.y, mid2.x, mid2.y);
+          ctx.stroke();
+        } else if (pts.length === 2) {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
         STATE.firmaHasStroke = true;
       };
 
-      const end = () => { drawing = false; };
+      const end = () => { drawing = false; pts = []; };
 
       canvas.addEventListener('mousedown', start);
       canvas.addEventListener('mousemove', move);
@@ -1711,20 +1730,57 @@
       canvas.addEventListener('touchend', end);
     }
 
+    function exportTransparentCroppedFirma(src) {
+      const w = src.width, h = src.height;
+      const ctx = src.getContext('2d');
+      const imgData = ctx.getImageData(0, 0, w, h).data;
+      let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const a = imgData[i + 3];
+          const isWhiteBg = imgData[i] > 240 && imgData[i + 1] > 240 && imgData[i + 2] > 240;
+          if (a > 20 && !isWhiteBg) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+            found = true;
+          }
+        }
+      }
+      if (!found) return null;
+      const pad = 12;
+      minX = Math.max(0, minX - pad);
+      minY = Math.max(0, minY - pad);
+      maxX = Math.min(w - 1, maxX + pad);
+      maxY = Math.min(h - 1, maxY + pad);
+      const cw = Math.max(1, maxX - minX + 1);
+      const ch = Math.max(1, maxY - minY + 1);
+
+      // Exportar PNG transparente nítido manteniendo proporción (máx 280x88)
+      const scale = Math.min(280 / cw, 88 / ch, 1);
+      const outW = Math.max(60, Math.round(cw * scale));
+      const outH = Math.max(24, Math.round(ch * scale));
+      const out = document.createElement('canvas');
+      out.width = outW; out.height = outH;
+      const octx = out.getContext('2d');
+      octx.clearRect(0, 0, outW, outH);
+      octx.drawImage(src, minX, minY, cw, ch, 0, 0, outW, outH);
+      return out.toDataURL('image/png');
+    }
+
     function confirmFirmaCanvas() {
       if (!STATE.firmaHasStroke) {
         showToast('Dibuja tu firma en el recuadro blanco primero', true);
         return;
       }
       const src = document.getElementById('firmaCanvas');
-      // Exportar versión compacta (300x105 PNG) ideal para Supabase + Google Sheets
-      const out = document.createElement('canvas');
-      out.width = 300; out.height = 105;
-      const octx = out.getContext('2d');
-      octx.fillStyle = '#FFFFFF';
-      octx.fillRect(0, 0, out.width, out.height);
-      octx.drawImage(src, 0, 0, out.width, out.height);
-      const dataUrl = out.toDataURL('image/png');
+      const dataUrl = exportTransparentCroppedFirma(src);
+      if (!dataUrl) {
+        showToast('Dibuja tu firma en el recuadro blanco primero', true);
+        return;
+      }
       STATE.currentFirma = dataUrl;
       STATE.lastSessionFirma = dataUrl;
       const shouldAutoSave = STATE.pendingSaveAfterSign;
@@ -2101,7 +2157,7 @@
         lote_proveedor: document.getElementById('shLoteProv').value.trim(),
         lote_trazabilidad: document.getElementById('shLoteTraz').value.trim(),
         caracteristica: document.getElementById('shCaract').value,
-        responsable_control: document.getElementById('shRespControl').value.trim(),
+        responsable_control: document.getElementById('shRespControl').value.trim() || (STATE.user ? STATE.user.nombre : ''),
         responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
         cantidad_kg_lote: parseFloat(document.getElementById('shCantKgLote').value) || 0,
         transportista: document.getElementById('shTransportista').value.trim(),
@@ -2357,7 +2413,7 @@
         cp_numero: document.getElementById('cpNumero').value.trim() || '000001',
         fecha_recepcion: document.getElementById('cpFecha').value,
         tipo_mp: STATE.cpTipo,
-        responsable_control: document.getElementById('cpRespControl').value.trim(),
+        responsable_control: document.getElementById('cpRespControl').value.trim() || (STATE.user ? STATE.user.nombre : ''),
         responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
         lugar_recepcion: document.getElementById('cpLugar').value.trim(),
         no_deposito: document.getElementById('cpDeposito').value.trim(),
