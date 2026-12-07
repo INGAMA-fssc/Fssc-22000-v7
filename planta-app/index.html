@@ -1472,6 +1472,18 @@
       syncOfflineQueue(false);
 
       try {
+        if (STATE.user && STATE.user.email) {
+          try {
+            const fresh = await sbFetch('rpc/get_permisos_planta', {
+              method: 'POST',
+              body: JSON.stringify({ p_email: STATE.user.email }),
+            });
+            if (fresh && fresh.ok && Array.isArray(fresh.registros_permitidos)) {
+              STATE.user = { ...STATE.user, ...fresh };
+              localStorage.setItem(SESSION_KEY, JSON.stringify(STATE.user));
+            }
+          } catch (_) {}
+        }
         const allCat = await sbFetch('catalogo_registros?select=*&activo=eq.true&order=modulo.asc,orden_flujo.asc');
         const allowed = STATE.user.registros_permitidos || [];
         const isAll = allowed.includes('*');
