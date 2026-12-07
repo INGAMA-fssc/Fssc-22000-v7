@@ -1540,6 +1540,12 @@
         if (savedSig) {
           STATE.lastSessionFirma = savedSig;
           STATE.currentFirma = savedSig;
+          cleanWhiteBgDataUrl(savedSig).then(clean => {
+            if (!clean) return;
+            STATE.lastSessionFirma = clean;
+            if (STATE.currentFirma === savedSig) STATE.currentFirma = clean;
+            try { localStorage.setItem(SAVED_FIRMA_KEY, clean); } catch (_) {}
+          });
         }
       } catch (_) {}
       buildPd07OutCalibresInputs();
@@ -1691,7 +1697,13 @@
 
     function loadFirmaFromPayload(dp) {
       const d = dp || {};
-      STATE.currentFirma = d.firma_control || null;
+      const rawSig = d.firma_control || STATE.lastSessionFirma || null;
+      STATE.currentFirma = rawSig;
+      if (rawSig) {
+        cleanWhiteBgDataUrl(rawSig).then(clean => {
+          if (clean && STATE.currentFirma === rawSig) STATE.currentFirma = clean;
+        });
+      }
       STATE.existingApprovalMeta = {
         estado_aprobacion: d.estado_aprobacion || 'PENDIENTE_SEGUIMIENTO',
         firma_seguimiento: d.firma_seguimiento || null,
@@ -1896,7 +1908,39 @@
       const octx = out.getContext('2d');
       octx.clearRect(0, 0, outW, outH);
       octx.drawImage(src, minX, minY, cw, ch, 0, 0, outW, outH);
+      // Eliminar cualquier fondo blanco/gris claro para transparencia 100% real en Excel y Drive
+      const outImg = octx.getImageData(0, 0, outW, outH);
+      const px = outImg.data;
+      for (let i = 0; i < px.length; i += 4) {
+        const lum = (px[i] + px[i + 1] + px[i + 2]) / 3;
+        if (lum > 225) {
+          px[i + 3] = 0;
+        } else if (lum > 180 && px[i + 3] > 0) {
+          px[i + 3] = Math.round(px[i + 3] * ((225 - lum) / 45));
+        }
+      }
+      octx.putImageData(outImg, 0, 0);
       return out.toDataURL('image/png');
+    }
+
+    function cleanWhiteBgDataUrl(dataUrl) {
+      return new Promise(resolve => {
+        if (!dataUrl || String(dataUrl).indexOf('data:image') !== 0) { resolve(dataUrl); return; }
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const c = document.createElement('canvas');
+            c.width = img.width; c.height = img.height;
+            const ctx = c.getContext('2d');
+            ctx.clearRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0);
+            const cleaned = exportTransparentCroppedFirma(c);
+            resolve(cleaned || dataUrl);
+          } catch (_) { resolve(dataUrl); }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
     function confirmFirmaCanvas() {
@@ -2470,7 +2514,7 @@
       document.getElementById('cpNumero').value = cp.cp_numero || row.planilla || '000001';
       document.getElementById('cpFecha').value = cp.fecha_recepcion || row.fecha_registro || todayISO();
       loadTipoMpFromString(cp.tipo_mp);
-      document.getElementById('cpRespControl').value = cp.responsable_control || '';
+      document.getElementById('cpRespControl').value = STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo';
       document.getElementById('cpLugar').value = cp.lugar_recepcion || 'Riberalta';
       document.getElementById('cpDeposito').value = cp.no_deposito || '';
       document.getElementById('cpProveedor').value = cp.proveedor || '';
@@ -2599,8 +2643,8 @@
         cp_numero: document.getElementById('cpNumero').value.trim() || '000001',
         fecha_recepcion: document.getElementById('cpFecha').value,
         tipo_mp: STATE.cpTipo,
-        responsable_control: document.getElementById('cpRespControl').value.trim() || (STATE.user ? STATE.user.nombre : ''),
-        responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
+        responsable_control: STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo',
+        responsable_seguimiento: '',
         lugar_recepcion: document.getElementById('cpLugar').value.trim(),
         no_deposito: document.getElementById('cpDeposito').value.trim(),
         proveedor: document.getElementById('cpProveedor').value.trim(),
@@ -2740,7 +2784,7 @@
           fecha_registro: cp.fecha_recepcion || todayISO(),
           planilla: cp.cp_numero,
           responsable_control: cp.responsable_control || STATE.user.nombre,
-          responsable_seguimiento: STATE.user.nombre,
+          responsable_seguimiento: '',
           kilos_entrada: cp.resumen.pesoBruto,
           kilos_salida: cp.resumen.pesoNeto,
           merma_kg: cp.resumen.totalDesc,
@@ -2946,7 +2990,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
               <div>
                 <strong style="font-family:'JetBrains Mono',monospace; color:var(--primary);">CP ${dp.cp_numero || r.planilla}</strong>
-                · ${r.fecha_registro}
+                · ${fmtDateLatam(r.fecha_registro)}
                 <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
                 <div style="font-size:11.5px; color:var(--ink-muted);">Neto: ${fmtNum(r.kilos_salida, 1)} kg · Cajas: ${r.total_cajas ?? 0}${dp.tipo_mp ? ` · ${dp.tipo_mp}` : ''}</div>
               </div>
@@ -2970,7 +3014,7 @@
                   ${pend === 0 ? '<span class="chip green">✅ Drive</span>' : `<span class="chip warn">⏳ ${pend} pend.</span>`}
                 </div>
                 <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px; font-family:'JetBrains Mono',monospace;">
-                  Neto Lote: <b>${fmtNum(g.totNeto, 1)} kg</b> · Cajas: <b>${g.totCajas}</b> · Últ: ${g.lastDate}
+                  Neto Lote: <b>${fmtNum(g.totNeto, 1)} kg</b> · Cajas: <b>${g.totCajas}</b> · Últ: ${fmtDateLatam(g.lastDate)}
                 </div>
               </div>
               <span class="lote-group-chevron">▾</span>

@@ -89,6 +89,11 @@ function fmtFechaLatam(val) {
   return m ? (m[3] + '/' + m[2] + '/' + m[1]) : String(val);
 }
 
+// Escribe fecha exactamente como 'DD/MM/YYYY' sin que Google Sheets invierta mes/día
+function putDateLatam(range, val) {
+  range.setNumberFormat('@').setValue(fmtFechaLatam(val));
+}
+
 // Inserta imagen PNG base64 (firma_control o firma_seguimiento) sobre una celda
 function putSignatureImage(sheet, dataUrl, col, row, widthPx, heightPx) {
   if (!dataUrl || String(dataUrl).indexOf('data:image') !== 0) return;
@@ -145,7 +150,7 @@ function syncRcPd01(ss, cp) {
   sh.getRange('P8').setValue(tipo.indexOf('CONV') >= 0);
 
   sh.getRange('A10').setValue('Lugar de Recepción: ' + (cp.lugar_recepcion || 'Riberalta'));
-  sh.getRange('J10').setValue(fmtFechaLatam(cp.fecha_recepcion));
+  putDateLatam(sh.getRange('J10'), cp.fecha_recepcion);
   sh.getRange('O10').setValue(cp.no_deposito || '');
 
   sh.getRange('C12').setValue(cp.proveedor || '');
