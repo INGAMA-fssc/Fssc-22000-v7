@@ -876,24 +876,48 @@
       <div id="viewRcPd02" style="display:none;">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📦 Resumen Inteligente de Recepción (RC.PD.02)</div>
-            <button type="button" class="btn btn-sm btn-outline" onclick="loadPd02ForSelectedLote()">🔄 Actualizar desde RC.PD.01</button>
+            <div class="card-title">📦 Resumen de Recepción por Lote (RC.PD.02)</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadPd02ForSelectedLote()">🔄 Actualizar</button>
           </div>
-          <div class="field" style="margin-bottom:10px;">
-            <label>Buscar por Lote Proveedor, Lote Trazabilidad o Proveedor</label>
-            <input type="text" id="pd02Search" placeholder="ej. MB 01-CV, RG 01-CV, CONV. 01..." oninput="renderPd02Grouped()">
+
+          <div style="background:var(--primary-soft); border:1.5px solid var(--primary-border); border-radius:10px; padding:10px 12px; margin-bottom:12px;">
+            <div class="field" style="margin-bottom:6px;">
+              <label for="pd02LoteSelect" style="color:var(--primary);">Lote Proveedor</label>
+              <select id="pd02LoteSelect" onchange="onSelectPd02Lote(this.value)" style="font-weight:800;">
+                <option value="">Cargando lotes desde RC.PD.01...</option>
+              </select>
+            </div>
+            <div id="pd02TrazInfo" style="font-size:12px; color:var(--ink-soft); font-weight:600;">
+              Lote de Trazabilidad: <b>—</b>
+            </div>
           </div>
+
           <div class="saldos-strip" style="grid-template-columns: repeat(4, 1fr);">
-            <div class="saldo-cell"><div class="lbl">LOTES / CPs</div><div class="num" id="pd02TotCps">0 / 0</div></div>
+            <div class="saldo-cell"><div class="lbl">CPs LOTE</div><div class="num" id="pd02TotCps">0</div></div>
             <div class="saldo-cell"><div class="lbl">TOTAL SACOS</div><div class="num" id="pd02TotSacos">0</div></div>
             <div class="saldo-cell"><div class="lbl">PESO NETO TOTAL</div><div class="num" style="color:#FDE68A;" id="pd02TotNeto">0 kg</div></div>
             <div class="saldo-cell"><div class="lbl">TOTAL CAJAS</div><div class="num" id="pd02TotCajas">0</div></div>
           </div>
-          <div id="pd02CpsTable" style="font-size:12.5px; color:var(--ink-muted);">Cargando lotes desde RC.PD.01...</div>
+
+          <div id="pd02CpsTable" style="overflow-x:auto; border:1px solid var(--border); border-radius:10px; background:#fff; padding:6px;">
+            Cargando tabla del lote...
+          </div>
+
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
             <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.02')">📊 Ver Hoja Excel</button>
             <button type="button" class="btn btn-primary" id="btnSavePd02" onclick="guardarPd02()">💾 Guardar Resumen RC.PD.02</button>
           </div>
+        </div>
+
+        <div class="card recent-sheet" id="recentPd02Sheet">
+          <div class="card-header">
+            <div class="card-title">📁 Lotes Guardados en RC.PD.02</div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="loadPd02ForSelectedLote()">🔄 Actualizar</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="closeRecentSheet()">✕</button>
+            </div>
+          </div>
+          <div id="recentPd02List" style="font-size:13px; color:var(--ink-muted);">Sin resúmenes guardados en RC.PD.02 aún.</div>
         </div>
       </div>
 
@@ -1346,6 +1370,7 @@
       loteRows: [],
       pd02Cps: [],
       pd02Groups: [],
+      pd02SavedRows: [],
       pd02OpenGroups: new Set(),
       pd02ActiveGroupIdx: 0,
       pd01LotesList: [],
@@ -1544,13 +1569,23 @@
     const SAVE_BTN_BY_REG = { 'RC.PD.01': 'btnGuardarCp', 'RC.PD.02': 'btnSavePd02', 'RC.PD.03': 'btnSavePd03', 'RC.PD.04': 'btnSavePd04', 'RC.PD.05': 'btnSavePd05', 'RC.PD.07': 'btnSavePd07', '__GENERIC__': 'btnSaveGeneric' };
 
     function openRecentSheet() {
+      const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
+      if (code === 'RC.PD.02') {
+        const s2 = document.getElementById('recentPd02Sheet');
+        if (s2) s2.classList.add('open');
+        document.getElementById('recentBackdrop').classList.add('open');
+        renderPd02SavedSheet();
+        return;
+      }
       document.getElementById('recentSheet').classList.add('open');
       document.getElementById('recentBackdrop').classList.add('open');
       loadRecentCps();
     }
     function closeRecentSheet() {
-      const s = document.getElementById('recentSheet');
-      if (s) s.classList.remove('open');
+      ['recentSheet', 'recentPd02Sheet'].forEach(id => {
+        const s = document.getElementById(id);
+        if (s) s.classList.remove('open');
+      });
       const b = document.getElementById('recentBackdrop');
       if (b) b.classList.remove('open');
     }
@@ -1579,11 +1614,12 @@
         return;
       }
       nav.style.display = 'flex';
-      if (code !== 'RC.PD.01') closeRecentSheet();
+      if (code !== 'RC.PD.01' && code !== 'RC.PD.02') closeRecentSheet();
       const saveLbl = real.textContent.trim() || '💾 Guardar';
       const signed = Boolean(STATE.currentFirma);
+      const showRec = (code === 'RC.PD.01' || code === 'RC.PD.02');
       nav.innerHTML =
-        (code === 'RC.PD.01' ? `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="openRecentSheet()">📁<span>Recientes</span></button>` : '') +
+        (showRec ? `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="openRecentSheet()">📁<span>Recientes</span></button>` : '') +
         `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="actionBarExcel()">📊<span>Hoja</span></button>` +
         `<button type="button" class="btn btn-outline ab-btn ab-small ${signed ? 'ab-sign-ok' : 'ab-sign-req'}" onclick="openFirmaModal(false)">${signed ? '✅<span>Firmado</span>' : '✍️<span>Firmar*</span>'}</button>` +
         `<button type="button" class="btn btn-primary ab-btn ab-main" ${real.disabled ? 'disabled' : ''} onclick="actionBarSave()">${saveLbl}</button>`;
@@ -2857,25 +2893,27 @@
     }
 
     // ═══════════════════════════════════════════════════════════
-    // 1B) LÓGICA INTELIGENTE RC.PD.02 (AGRUPADO POR LOTE PROV. + TRAZ. DESDE 01)
+    // 1B) LÓGICA INTELIGENTE RC.PD.02 (SELECTOR LOTE + TABLA DRIVE + RECIENTES)
     // ═══════════════════════════════════════════════════════════
-    function togglePd02Group(key, idx) {
-      if (STATE.pd02OpenGroups.has(key)) STATE.pd02OpenGroups.delete(key);
-      else STATE.pd02OpenGroups.add(key);
+    function onSelectPd02Lote(idxStr) {
+      const idx = parseInt(idxStr, 10);
+      if (Number.isNaN(idx) || !STATE.pd02Groups[idx]) return;
       STATE.pd02ActiveGroupIdx = idx;
-      renderPd02Grouped();
+      renderPd02SelectedLote();
     }
 
     async function loadPd02ForSelectedLote() {
       const box = document.getElementById('pd02CpsTable');
-      box.innerHTML = 'Consolidando lotes automáticamente desde RC.PD.01...';
+      const sel = document.getElementById('pd02LoteSelect');
+      box.innerHTML = '<div style="padding:14px; color:#64748B;">Consolidando lotes desde RC.PD.01...</div>';
       try {
         const [allCps, saved02] = await Promise.all([
           sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.01&order=planilla.asc,created_at.asc&limit=300'),
-          sbFetch('registros_produccion?select=id,drive_tab_name,estado_drive,updated_at&codigo_registro=eq.RC.PD.02&limit=200'),
+          sbFetch('registros_produccion?select=*&codigo_registro=eq.RC.PD.02&order=updated_at.desc,created_at.desc&limit=200'),
         ]);
+        STATE.pd02SavedRows = saved02 || [];
         const syncedMap = new Map();
-        (saved02 || []).forEach(s => {
+        STATE.pd02SavedRows.forEach(s => {
           syncedMap.set(String(s.drive_tab_name || '').trim(), s);
         });
 
@@ -2913,86 +2951,85 @@
         });
 
         STATE.pd02Groups = Array.from(groups.values()).sort((a, b) => (b.lastDate || '').localeCompare(a.lastDate || ''));
-        if (STATE.pd02Groups.length && !STATE.pd02OpenGroups.size) {
-          STATE.pd02OpenGroups.add(STATE.pd02Groups[0].key);
+        if (!STATE.pd02Groups.length) {
+          sel.innerHTML = '<option value="">Sin lotes en RC.PD.01 aún</option>';
+          document.getElementById('pd02TrazInfo').innerHTML = 'Lote de Trazabilidad: <b>—</b>';
+          document.getElementById('pd02TotCps').textContent = '0';
+          document.getElementById('pd02TotSacos').textContent = '0';
+          document.getElementById('pd02TotNeto').textContent = '0 kg';
+          document.getElementById('pd02TotCajas').textContent = '0';
+          box.innerHTML = '<div style="padding:14px; color:#64748B;">Aún no hay CPs registrados en RC.PD.01.</div>';
+          renderPd02SavedSheet();
+          return;
         }
-        renderPd02Grouped();
+        if (STATE.pd02ActiveGroupIdx >= STATE.pd02Groups.length) STATE.pd02ActiveGroupIdx = 0;
+        sel.innerHTML = STATE.pd02Groups.map((g, i) =>
+          `<option value="${i}">📦 ${g.lp}${g.proveedor && g.proveedor !== g.lp ? ` — ${g.proveedor}` : ''}</option>`
+        ).join('');
+        sel.value = String(STATE.pd02ActiveGroupIdx);
+        renderPd02SelectedLote();
+        renderPd02SavedSheet();
       } catch (err) {
-        box.innerHTML = 'Error cargando RC.PD.02: ' + err.message;
+        box.innerHTML = '<div style="padding:14px; color:#B91C1C;">Error cargando RC.PD.02: ' + err.message + '</div>';
       }
     }
 
-    function renderPd02Grouped() {
+    function renderPd02SelectedLote() {
+      const g = STATE.pd02Groups[STATE.pd02ActiveGroupIdx || 0];
       const box = document.getElementById('pd02CpsTable');
-      const q = (document.getElementById('pd02Search') ? document.getElementById('pd02Search').value : '').trim().toLowerCase();
-      const list = STATE.pd02Groups.filter(g =>
-        !q || g.lp.toLowerCase().includes(q) || (g.lt || '').toLowerCase().includes(q) || (g.proveedor || '').toLowerCase().includes(q)
-      );
+      if (!g) return;
+      document.getElementById('pd02TrazInfo').innerHTML = `
+        Lote de Trazabilidad: <strong style="color:var(--primary);">${g.lt || 'Sin asignar'}</strong>
+        · Tipo: <b>${g.tipo_mp}</b>
+        · <span class="chip ${g.syncedDrive ? 'green' : 'warn'}">${g.syncedDrive ? '✅ Enviado a Drive' : '⏳ Pendiente de enviar'}</span>`;
+      document.getElementById('pd02TotCps').textContent = g.cps.length;
+      document.getElementById('pd02TotSacos').textContent = g.totSacos;
+      document.getElementById('pd02TotNeto').textContent = `${fmtNum(g.totNeto, 1)} kg`;
+      document.getElementById('pd02TotCajas').textContent = fmtNum(g.totCajas, 1);
+      box.innerHTML = buildPd02ExcelHtml();
+    }
 
-      const gCps = list.reduce((a, g) => a + g.cps.length, 0);
-      const gSc = list.reduce((a, g) => a + g.totSacos, 0);
-      const gNt = list.reduce((a, g) => a + g.totNeto, 0);
-      const gCj = list.reduce((a, g) => a + g.totCajas, 0);
-      document.getElementById('pd02TotCps').textContent = `${list.length} / ${gCps}`;
-      document.getElementById('pd02TotSacos').textContent = gSc;
-      document.getElementById('pd02TotNeto').textContent = `${fmtNum(gNt, 1)} kg`;
-      document.getElementById('pd02TotCajas').textContent = fmtNum(gCj, 1);
-
-      if (!list.length) {
-        box.innerHTML = 'No hay lotes recibidos en RC.PD.01 que coincidan.';
+    function renderPd02SavedSheet() {
+      const box = document.getElementById('recentPd02List');
+      if (!box) return;
+      if (!STATE.pd02SavedRows.length) {
+        box.innerHTML = 'Aún no se ha enviado ningún lote desde RC.PD.02.';
         return;
       }
-
-      box.innerHTML = list.map(g => {
-        const realIdx = STATE.pd02Groups.indexOf(g);
-        const isOpen = STATE.pd02OpenGroups.has(g.key);
-        const safeKey = g.key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        const rowsHtml = g.cps.map(r => {
-          const dp = r.datos_payload || {};
-          const m = dp.resumen || {};
-          return `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
-              <div>
-                <strong style="font-family:'JetBrains Mono',monospace; color:var(--primary);">CP ${dp.cp_numero || r.planilla}</strong>
-                · ${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)}
-                ${dp.proveedor ? `· ${dp.proveedor}` : ''}
-                ${dp.guia_transporte ? `· Guía: ${dp.guia_transporte}` : ''}
-                <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
-                  Sacos: <b>${m.totalSacos ?? 0}</b> · Bruto: ${fmtNum(r.kilos_entrada, 1)} kg · Desc: ${fmtNum(r.merma_kg, 1)} kg · <b>Neto: ${fmtNum(r.kilos_salida, 1)} kg</b> · Cajas: <b>${fmtNum(m.totalCajas ?? r.total_cajas, 2)}</b>
-                </div>
-              </div>
-            </div>`;
-        }).join('');
-
+      box.innerHTML = STATE.pd02SavedRows.map((r, i) => {
+        const dp = r.datos_payload || {};
+        const synced = r.estado_drive === 'SINCRONIZADO';
+        const lp = dp.lote_proveedor || r.drive_tab_name || '—';
+        const lt = dp.lote_trazabilidad || '';
         return `
-          <div class="lote-group ${isOpen ? 'open' : ''}">
-            <button type="button" class="lote-group-btn" onclick="togglePd02Group('${safeKey}', ${realIdx})">
-              <div style="min-width:0;">
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <strong style="font-size:13.5px; color:var(--primary);">📦 ${g.lp}</strong>
-                  ${g.lt ? `<span class="chip">${g.lt}</span>` : '<span class="chip">Sin Traz.</span>'}
-                  <span class="chip green">${g.cps.length} CP${g.cps.length === 1 ? '' : 's'}</span>
-                  ${g.syncedDrive ? '<span class="chip green">✅ Drive 02</span>' : '<span class="chip warn">⏳ Pend. 02</span>'}
-                </div>
-                <div style="font-size:11.5px; color:var(--ink-muted); margin-top:4px; font-family:'JetBrains Mono',monospace;">
-                  Sacos: <b>${g.totSacos}</b> · Bruto: <b>${fmtNum(g.totBruto, 1)} kg</b> · Neto: <b style="color:var(--primary);">${fmtNum(g.totNeto, 1)} kg</b> · Cajas: <b>${fmtNum(g.totCajas, 1)}</b>
-                </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+            <div>
+              <strong style="color:var(--primary);">📦 ${lp}</strong>
+              ${lt ? `<span class="chip" style="margin-left:4px;">${lt}</span>` : ''}
+              <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
+              <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
+                ${dp.total_cps ?? '—'} CPs · Neto: <b>${fmtNum(r.kilos_salida, 1)} kg</b> · Cajas: <b>${r.total_cajas ?? 0}</b> · ${fmtDateLatam(r.fecha_registro)}
               </div>
-              <span class="lote-group-chevron">▾</span>
-            </button>
-            <div class="lote-group-body">
-              ${rowsHtml}
-              <div style="background:var(--primary-soft); border-radius:8px; padding:8px 10px; margin:8px 0; font-family:'JetBrains Mono',monospace; font-size:11.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-                <span><b>SUMA AUTOMÁTICA LOTE:</b></span>
-                <span>Sacos: <b>${g.totSacos}</b> · Bruto: <b>${fmtNum(g.totBruto, 1)} kg</b> · Desc: <b>${fmtNum(g.totDesc, 1)} kg</b> · Neto: <b>${fmtNum(g.totNeto, 1)} kg</b> · Cajas: <b>${fmtNum(g.totCajas, 2)}</b></span>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; padding-bottom:6px;">
-                <button type="button" class="btn btn-sm btn-outline" onclick="openPd02GroupExcel(${realIdx})">📊 Hoja Excel</button>
-                <button type="button" class="btn btn-sm btn-primary" style="width:auto; flex:1;" onclick="guardarPd02(${realIdx})">☁️ Guardar y Enviar este Lote a Drive</button>
-              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="retryPd02Drive(${i})">${synced ? '🔄 Drive' : '☁️ Drive'}</button>
+              <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
             </div>
           </div>`;
       }).join('');
+    }
+
+    async function retryPd02Drive(idx) {
+      const r = STATE.pd02SavedRows[idx];
+      if (!r || !r.datos_payload) return;
+      showToast('☁️ Enviando RC.PD.02 a Google Drive...');
+      const dRes = await syncRegToDrive('RC.PD.02', r.datos_payload, r.id);
+      if (dRes.ok) {
+        showToast(`✅ Lote ${dRes.tab} actualizado en RC.PD.02 de Drive!`);
+        await loadPd02ForSelectedLote();
+      } else {
+        showToast('Error enviando a Drive: ' + dRes.error, true);
+      }
     }
 
     function openPd02GroupExcel(idx) {
