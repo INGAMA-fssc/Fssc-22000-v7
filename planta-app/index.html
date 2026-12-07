@@ -571,7 +571,12 @@
     html[data-theme="dark"] .drawer-code { color: #8DBBFF; }
     html[data-theme="dark"] .drawer-item:hover { border-color: #4F86D9; }
     html[data-theme="dark"] .bottom-nav { box-shadow: 0 -6px 22px rgba(0,0,0,0.5); }
-    html[data-theme="dark"] table.cp-sheet th { color: #0F172A; }
+    html[data-theme="dark"] .modal-excel-body,
+    html[data-theme="dark"] #pd02CpsTable { background: #FFFFFF !important; color: #0F172A !important; }
+    html[data-theme="dark"] table.cp-sheet,
+    html[data-theme="dark"] table.cp-sheet th,
+    html[data-theme="dark"] table.cp-sheet td { color: #0F172A !important; }
+    html[data-theme="dark"] table.cp-sheet tr.tot td { background: #E8F0FE !important; color: #0A2463 !important; }
     html[data-theme="dark"] .login-card { background: #131C2E; }
     html[data-theme="dark"] .login-title { color: #E8EEF9; }
     html[data-theme="dark"] .traz-kpi, html[data-theme="dark"] .saldos-strip { background: #0F2A66; }
@@ -689,35 +694,44 @@
             </div>
 
             <div class="field" style="margin-bottom:10px;">
+              <label>Responsable de Control</label>
+              <input type="text" id="cpRespControl" placeholder="Nombre del encargado">
+            </div>
+
+            <div class="field" style="margin-bottom:12px;">
               <label>Tipo de Materia Prima (selección múltiple: ej. Orgánico + Fair Trade)</label>
               <div class="tipo-pills" id="cpTipoPills">
-                <button type="button" class="tipo-pill active" data-tipo="CONVENCIONAL" onclick="setTipoMp('CONVENCIONAL')">CONVENCIONAL</button>
                 <button type="button" class="tipo-pill" data-tipo="ORGANICO" onclick="setTipoMp('ORGANICO')">ORGÁNICO</button>
                 <button type="button" class="tipo-pill" data-tipo="FAIR TRADE" onclick="setTipoMp('FAIR TRADE')">FAIR TRADE</button>
+                <button type="button" class="tipo-pill active" data-tipo="CONVENCIONAL" onclick="setTipoMp('CONVENCIONAL')">CONVENCIONAL</button>
               </div>
             </div>
 
-            <div class="form-grid cols-3">
+            <div class="form-grid" style="margin-bottom:10px;">
+              <div class="field"><label>Lugar de Recepción</label><input type="text" id="cpLugar" value="Riberalta"></div>
+              <div class="field"><label>Nº Depósito</label><input type="text" id="cpDeposito" placeholder="ej. 2"></div>
+            </div>
+
+            <div class="form-grid cols-3" style="margin-bottom:10px;">
               <div class="field"><label>Proveedor</label><input type="text" id="cpProveedor" placeholder="ej. Ricardo Gamarra"></div>
               <div class="field"><label>Nº Lote Proveedor</label><input type="text" id="cpLoteProv" placeholder="ej. RG 01-CV"></div>
               <div class="field"><label>Nº Lote Trazabilidad</label><input type="text" id="cpLoteTraz" placeholder="ej. CONV. 01"></div>
 
-              <div class="field"><label>Lugar Recepción</label><input type="text" id="cpLugar" value="Riberalta"></div>
-              <div class="field"><label>Nº Depósito</label><input type="text" id="cpDeposito" placeholder="ej. 2"></div>
-              <div class="field"><label>Resp. de Control</label><input type="text" id="cpRespControl" placeholder="Nombre"></div>
-
               <div class="field"><label>Departamento</label><input type="text" id="cpDepto" value="PANDO"></div>
               <div class="field"><label>Provincia</label><input type="text" id="cpProv" placeholder="ej. Madre de Dios"></div>
               <div class="field"><label>Municipio</label><input type="text" id="cpMuni" placeholder="ej. El Sena"></div>
+            </div>
 
+            <div class="form-grid cols-4" style="margin-bottom:10px;">
               <div class="field"><label>Guía Transporte</label><input type="text" id="cpGuia" placeholder="ej. 01"></div>
               <div class="field"><label>Nota de Venta</label><input type="text" id="cpNotaVenta" placeholder="ej. 01"></div>
               <div class="field"><label>CFO</label><input type="text" id="cpCfo" placeholder="ej. RIB-C2503627"></div>
-
               <div class="field"><label>Cód. Certificadora</label><input type="text" id="cpCert" placeholder="ej. BO-BIO-140"></div>
-              <div class="field"><label>Conductor</label><input type="text" id="cpConductor" placeholder="Nombre conductor"></div>
-              <div class="field"><label>C.I. Conductor</label><input type="text" id="cpCi" placeholder="C.I."></div>
+            </div>
 
+            <div class="form-grid cols-3">
+              <div class="field"><label>Nombre del Conductor</label><input type="text" id="cpConductor" placeholder="Nombre conductor"></div>
+              <div class="field"><label>C.I. Conductor</label><input type="text" id="cpCi" placeholder="C.I."></div>
               <div class="field"><label>Placa</label><input type="text" id="cpPlaca" placeholder="ej. 1193-NFY"></div>
               <div class="field"><label>Marca</label><input type="text" id="cpMarca" placeholder="ej. Volvo"></div>
               <div class="field"><label>Color</label><input type="text" id="cpColor" placeholder="ej. Blanco"></div>
