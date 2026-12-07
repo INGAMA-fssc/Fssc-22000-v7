@@ -1086,11 +1086,54 @@
         </div>
       </div>
 
-      <!-- Fallback para otros RC si entra el Admin -->
+      <!-- ═══════════════════════════════════════════════════════════
+           6) FORMULARIO UNIVERSAL DE CALIDAD (RC.CC) Y PRERREQUISITOS (PPR)
+           ═══════════════════════════════════════════════════════════ -->
       <div id="viewGenericRc" style="display:none;">
         <div class="card">
-          <div class="card-title" id="genTitle">Registro</div>
-          <p style="font-size:13px; color:var(--ink-muted); margin-top:8px;">Este registro se habilitará quirúrgicamente en la siguiente fase de escalamiento.</p>
+          <div class="card-header">
+            <div class="card-title" id="genTitle">Registro</div>
+            <span class="chip green" id="genClasifBadge">CALIDAD</span>
+          </div>
+          <div id="genLimitesBox" style="display:none; background:var(--warn-soft); border:1px solid #F59E0B; color:#92400E; border-radius:10px; padding:9px 12px; margin-bottom:12px; font-size:12px; font-weight:700;"></div>
+
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="field"><label>Fecha</label><input type="date" id="genFecha"></div>
+            <div class="field"><label>Nº Planilla / Turno / Área</label><input type="text" id="genPlanilla" placeholder="ej. PLLA 01 / Mañana / Área Blanca"></div>
+            <div class="field"><label>Lote Proveedor (opcional en PPR)</label><input type="text" id="genLoteProv" placeholder="ej. RG 01-CV (o GENERAL)"></div>
+            <div class="field"><label>Lote Trazabilidad</label><input type="text" id="genLoteTraz" placeholder="ej. CONV. 01"></div>
+            <div class="field"><label>Resp. de Control</label><input type="text" id="genRespControl" placeholder="Nombre del inspector"></div>
+            <div class="field"><label>Parámetro / Medición Principal</label><input type="text" id="genMedicion" placeholder="ej. %H 14.2%, Chías 1.5%, Fe OK"></div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="field">
+              <label>¿Cumple Norma / Límite FSSC?</label>
+              <select id="genCumple">
+                <option value="SI">✅ SÍ — Conforme</option>
+                <option value="NO">⚠️ NO — Desvío / Acción Correctiva</option>
+              </select>
+            </div>
+            <div class="field"><label>Cantidad / Muestra (Kg o Unid.)</label><input type="number" step="0.1" id="genCantidad" placeholder="0"></div>
+          </div>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label>Observaciones / Detalle de Verificación / Acción Correctiva</label>
+            <textarea id="genObs" rows="3" placeholder="Detalle del control realizado..."></textarea>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:12px;">
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview(STATE.selectedReg ? STATE.selectedReg.codigo_registro : 'RC.CC.01')">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-primary" id="btnSaveGeneric" onclick="guardarGenericRc()">💾 Guardar Registro</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Registros Recientes (<span id="genCount">0</span>)</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadGenericRows()">🔄 Actualizar</button>
+          </div>
+          <div id="genRowsList" style="font-size:13px; color:var(--ink-muted);">Sin registros guardados aún.</div>
         </div>
       </div>
 
@@ -1323,7 +1366,7 @@
       syncOfflineQueue(false);
 
       try {
-        const allCat = await sbFetch('catalogo_registros?select=*&modulo=eq.PRODUCCION&activo=eq.true&order=orden_flujo.asc');
+        const allCat = await sbFetch('catalogo_registros?select=*&activo=eq.true&order=modulo.asc,orden_flujo.asc');
         const allowed = STATE.user.registros_permitidos || [];
         const isAll = allowed.includes('*');
         STATE.catalogo = (allCat || []).filter(c => isAll || allowed.includes(c.codigo_registro));
@@ -1345,21 +1388,35 @@
           </div>
           <div class="drawer-name">Balance de Lotes (01 → 03 → 05 → 07) y Mermas</div>
         </button>`;
-      document.getElementById('drawerRegList').innerHTML = trazBtn + STATE.catalogo.map(c => `
-        <button type="button" class="drawer-item ${!trazActive && STATE.selectedReg && STATE.selectedReg.codigo_registro === c.codigo_registro ? 'active' : ''}"
-                onclick="selectRegistro('${c.codigo_registro}'); closeDrawer();">
-          <div class="drawer-item-top">
-            <span class="drawer-code">${c.codigo_registro}</span>
-            <span class="chip ${c.clasificacion === 'PPRO' ? 'warn' : (c.clasificacion === 'PCC' ? 'danger' : 'green')}">${c.clasificacion}</span>
-          </div>
-          <div class="drawer-name">${c.nombre}</div>
-        </button>
-      `).join('');
+      const modOrder = ['PRODUCCION', 'CALIDAD', 'PPR', 'TRAZABILIDAD'];
+      const modTitles = {
+        PRODUCCION: '🏭 Producción (RC.PD)',
+        CALIDAD: '🧪 Calidad (RC.CC)',
+        PPR: '🛡️ Prerrequisitos (PPR 8.2.4)',
+        TRAZABILIDAD: '🔗 Trazabilidad (RC.TR)',
+      };
+      const modsPresent = modOrder.filter(m => STATE.catalogo.some(c => c.modulo === m));
+      const showHeaders = modsPresent.length > 1;
+      const listHtml = modsPresent.map(mod => {
+        const items = STATE.catalogo.filter(c => c.modulo === mod);
+        const hdr = showHeaders ? `<div class="drawer-lbl" style="margin-top:12px;">${modTitles[mod] || mod}</div>` : '';
+        return hdr + items.map(c => `
+          <button type="button" class="drawer-item ${!trazActive && STATE.selectedReg && STATE.selectedReg.codigo_registro === c.codigo_registro ? 'active' : ''}"
+                  onclick="selectRegistro('${c.codigo_registro}'); closeDrawer();">
+            <div class="drawer-item-top">
+              <span class="drawer-code">${c.codigo_registro}</span>
+              <span class="chip ${c.clasificacion === 'PPRO' ? 'warn' : (c.clasificacion === 'PCC' ? 'danger' : 'green')}">${c.clasificacion}</span>
+            </div>
+            <div class="drawer-name">${c.nombre}</div>
+          </button>
+        `).join('');
+      }).join('');
+      document.getElementById('drawerRegList').innerHTML = trazBtn + listHtml;
       renderBottomNav();
     }
 
     // ── Barra de acciones inferior: Guardar / Hoja Excel / Recientes (solo interfaz) ──
-    const SAVE_BTN_BY_REG = { 'RC.PD.01': 'btnGuardarCp', 'RC.PD.03': 'btnSavePd03', 'RC.PD.05': 'btnSavePd05', 'RC.PD.07': 'btnSavePd07' };
+    const SAVE_BTN_BY_REG = { 'RC.PD.01': 'btnGuardarCp', 'RC.PD.03': 'btnSavePd03', 'RC.PD.05': 'btnSavePd05', 'RC.PD.07': 'btnSavePd07', '__GENERIC__': 'btnSaveGeneric' };
 
     function openRecentSheet() {
       document.getElementById('recentSheet').classList.add('open');
@@ -1372,21 +1429,25 @@
       const b = document.getElementById('recentBackdrop');
       if (b) b.classList.remove('open');
     }
+    function getSaveBtnForCode(code) {
+      if (!code) return null;
+      return document.getElementById(SAVE_BTN_BY_REG[code] || SAVE_BTN_BY_REG.__GENERIC__);
+    }
     function actionBarSave() {
       const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
-      const real = code && document.getElementById(SAVE_BTN_BY_REG[code]);
+      const real = getSaveBtnForCode(code);
       if (real && !real.disabled) real.click();
     }
     function actionBarExcel() {
       const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
-      if (code && SAVE_BTN_BY_REG[code]) openExcelPreview(code);
+      if (code) openExcelPreview(code);
     }
 
     function renderBottomNav() {
       const nav = document.getElementById('bottomNav');
       if (!nav) return;
       const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
-      const real = code && document.getElementById(SAVE_BTN_BY_REG[code]);
+      const real = getSaveBtnForCode(code);
       if (STATE.activeView === 'TRAZ' || !real) {
         nav.style.display = 'none';
         closeRecentSheet();
@@ -1685,6 +1746,124 @@
       } else {
         document.getElementById('viewGenericRc').style.display = 'block';
         document.getElementById('genTitle').textContent = `${codigo} — ${STATE.selectedReg.nombre}`;
+        const badge = document.getElementById('genClasifBadge');
+        badge.textContent = STATE.selectedReg.clasificacion || 'CALIDAD';
+        badge.className = 'chip ' + (STATE.selectedReg.clasificacion === 'PCC' ? 'danger' : (STATE.selectedReg.clasificacion === 'PPRO' ? 'warn' : 'green'));
+        const limBox = document.getElementById('genLimitesBox');
+        const lim = STATE.selectedReg.limites_criticos || {};
+        if (lim.descripcion) {
+          limBox.textContent = `⚠️ Límite / Control FSSC: ${lim.descripcion}`;
+          limBox.style.display = 'block';
+        } else {
+          limBox.style.display = 'none';
+        }
+        const gf = document.getElementById('genFecha');
+        if (gf && !gf.value) gf.value = todayISO();
+        loadGenericRows();
+      }
+    }
+
+    async function loadGenericRows() {
+      if (!STATE.selectedReg) return;
+      const code = STATE.selectedReg.codigo_registro;
+      const box = document.getElementById('genRowsList');
+      try {
+        const rows = await sbFetch(`registros_produccion?select=*&codigo_registro=eq.${encodeURIComponent(code)}&order=fecha_registro.desc,created_at.desc&limit=40`);
+        STATE.loteRows = rows || [];
+        document.getElementById('genCount').textContent = STATE.loteRows.length;
+        if (!STATE.loteRows.length) { box.innerHTML = 'Sin registros guardados aún para este formato.'; return; }
+        box.innerHTML = STATE.loteRows.map((r, i) => {
+          const dp = r.datos_payload || {};
+          const synced = r.estado_drive === 'SINCRONIZADO';
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+              <div>
+                <strong>${r.fecha_registro}</strong> · ${r.planilla || '—'} · <b>${dp.lote_proveedor || 'GENERAL'}</b>
+                <span class="chip ${r.cumple_norma === false ? 'danger' : 'green'}" style="margin-left:4px;">${r.cumple_norma === false ? '⚠️ Desvío' : '✅ Conforme'}</span>
+                <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
+                <div style="font-size:11.5px; color:var(--ink-muted);">${dp.medicion || ''}${dp.observaciones ? ' · ' + dp.observaciones : ''}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (err) {
+        box.innerHTML = 'Error cargando registros: ' + err.message;
+      }
+    }
+
+    async function guardarGenericRc() {
+      if (!STATE.selectedReg) return;
+      const code = STATE.selectedReg.codigo_registro;
+      const fecha = document.getElementById('genFecha').value || todayISO();
+      const planilla = document.getElementById('genPlanilla').value.trim() || code;
+      const lp = document.getElementById('genLoteProv').value.trim() || 'GENERAL';
+      const lt = document.getElementById('genLoteTraz').value.trim();
+      const respCtrl = document.getElementById('genRespControl').value.trim() || (STATE.user ? STATE.user.nombre : '');
+      const medicion = document.getElementById('genMedicion').value.trim();
+      const cumple = document.getElementById('genCumple').value === 'SI';
+      const cant = parseFloat(document.getElementById('genCantidad').value) || null;
+      const obs = document.getElementById('genObs').value.trim();
+      if (!medicion && !obs) { showToast('Ingresa la medición u observación del control', true); return; }
+      if (!requireFirmaBeforeSave()) return;
+
+      const payload = {
+        codigo_registro: code,
+        lote_proveedor: lp,
+        lote_trazabilidad: lt,
+        fecha,
+        planilla,
+        responsable_control: respCtrl,
+        responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
+        medicion,
+        cantidad: cant,
+        cumple_norma: cumple,
+        observaciones: obs,
+        ...buildFirmaMetadata(),
+      };
+      const rowBodyBase = {
+        codigo_registro: code,
+        fecha_registro: fecha,
+        planilla,
+        responsable_control: respCtrl,
+        responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
+        kilos_entrada: cant,
+        datos_payload: payload,
+        cumple_norma: cumple,
+        alertas_desvios: cumple ? [] : [`Desvío reportado en ${code}`],
+        estado_drive: 'PENDIENTE',
+        drive_tab_name: lp,
+        origen: 'APP_WEB',
+      };
+
+      const btn = document.getElementById('btnSaveGeneric');
+      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      try {
+        const loteId = await ensureLoteId(lp, lt, 'CONVENCIONAL', null);
+        await sbFetch('registros_produccion', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }),
+        });
+        showToast(`✅ Registro guardado en ${code}`);
+        document.getElementById('genMedicion').value = '';
+        document.getElementById('genCantidad').value = '';
+        document.getElementById('genObs').value = '';
+        clearCurrentFirma();
+        await loadGenericRows();
+      } catch (err) {
+        if (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message))) {
+          enqueueOfflineReg(code, { lote_proveedor: lp, lote_trazabilidad: lt, caracteristica: 'CONVENCIONAL', cantidad_kg_lote: null }, rowBodyBase, payload);
+          showToast(`📱 Sin internet: ${code} guardado en el celular. Se enviará al reconectar.`);
+          document.getElementById('genMedicion').value = '';
+          document.getElementById('genObs').value = '';
+          clearCurrentFirma();
+        } else {
+          showToast('Error: ' + err.message, true);
+        }
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Guardar Registro';
       }
     }
 
@@ -1831,7 +2010,8 @@
         await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
         showToast('Registro eliminado');
         if (STATE.selectedReg.codigo_registro === 'RC.PD.01') loadRecentCps();
-        else loadLoteRowsForCurrentReg();
+        else if (['RC.PD.03', 'RC.PD.05', 'RC.PD.07'].includes(STATE.selectedReg.codigo_registro)) loadLoteRowsForCurrentReg();
+        else loadGenericRows();
       } catch (err) {
         showToast('Error al eliminar: ' + err.message, true);
       }
@@ -3491,6 +3671,31 @@
         </table>`;
     }
 
+    function buildGenericExcelHtml(code) {
+      const reg = STATE.selectedReg || { codigo_registro: code, nombre: code, clasificacion: 'CALIDAD' };
+      const rowsHtml = (STATE.loteRows || []).map(r => {
+        const dp = r.datos_payload || {};
+        return `<tr>
+          <td>${r.fecha_registro || ''}</td>
+          <td>${r.planilla || ''}</td>
+          <td>${dp.lote_proveedor || 'GENERAL'}</td>
+          <td>${dp.lote_trazabilidad || '—'}</td>
+          <td>${dp.medicion || '—'}</td>
+          <td class="num">${dp.cantidad ?? ''}</td>
+          <td><b>${r.cumple_norma === false ? 'NO (DESVÍO)' : 'SÍ'}</b></td>
+          <td>${dp.observaciones || ''}</td>
+          <td>${dp.responsable_control || ''} ${renderFirmaImgHtml(dp.firma_control, '')}</td>
+          <td>${renderFirmaImgHtml(dp.firma_seguimiento, '⏳ Pendiente')}</td>
+        </tr>`;
+      }).join('');
+      return `
+        <table class="cp-sheet">
+          <tr><th colspan="2">BENEFICIADORA INGAMA</th><th colspan="6">${reg.nombre}</th><th colspan="2">${reg.codigo_registro} · ${reg.clasificacion}</th></tr>
+          <tr class="subhead"><th>Fecha</th><th>Planilla/Área</th><th>Lote Prov.</th><th>Lote Traz.</th><th>Medición / Parámetro</th><th>Cant.</th><th>Cumple</th><th>Observaciones</th><th>Control + Firma 1</th><th>Seguimiento (Firma 2)</th></tr>
+          ${rowsHtml || '<tr><td colspan="10" style="text-align:center; padding:18px;">Sin registros aún</td></tr>'}
+        </table>`;
+    }
+
     function openExcelPreview(code) {
       let html = '', title = '', sheet = 'Hoja1', fname = `${code}.xls`;
       if (code === 'RC.PD.01') {
@@ -3499,7 +3704,7 @@
         sheet = cp.cp_numero || '000001';
         title = `RC.PD.01 — Hoja CP ${sheet}`;
         fname = `RC.PD.01_CP_${sheet}.xls`;
-      } else {
+      } else if (['RC.PD.03', 'RC.PD.05', 'RC.PD.07'].includes(code)) {
         const lp = getSharedHdr().lote_proveedor || 'SIN_LOTE';
         sheet = lp.slice(0, 30);
         title = `${code} — Pestaña Lote: ${lp}`;
@@ -3507,6 +3712,11 @@
         if (code === 'RC.PD.03') html = buildPd03ExcelHtml();
         if (code === 'RC.PD.05') html = buildPd05ExcelHtml();
         if (code === 'RC.PD.07') html = buildPd07ExcelHtml();
+      } else {
+        sheet = code.slice(0, 30);
+        title = `${code} — Hoja de Control`;
+        fname = `${code}_INGAMA.xls`;
+        html = buildGenericExcelHtml(code);
       }
       STATE.excelExportHtml = html;
       STATE.excelExportSheetName = sheet;

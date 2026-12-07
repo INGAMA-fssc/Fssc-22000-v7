@@ -127,3 +127,44 @@ Opera sobre **3 tablas maestras relacionales + JSONB indexado** (definidas en [2
        * En **`RC.PD.05`**: `proceso_numero`, `presion_caldero`, matriz `cilindros[1..3][calibre]`, `metricas`, firmas.
        * En **`RC.PD.07`**: `tipo_mov` (`INGRESO`/`SALIDA`), `n_plla`, `ingreso{4 calibres}`, `salida{4 calibres con %H, %Corte, Caja}`, firmas.
        * En **futuros registros (`RC.PD.09` Horno PCC-01, `RC.PD.10` Embalado, `RC.PD.11` Sellado, etc.)**: usarán exactamente esta misma tabla `registros_produccion` guardando sus kilos/cajas en las columnas estándar y sus campos específicos (temperaturas de horno, tiempos, calidades de exportación, etc.) dentro de `datos_payload`.
+
+---
+
+## 7. Estructura 2027 en Google Drive: Calidad (`RC.CC`) y Prerrequisitos (`PPR § 8.2.4`)
+
+Creada dentro de `SISTEMA INGAMA 2026 Automatizacion` (`1SXk76Q_xDzB08IxUJngYIzzVcoX-UkrA`), lista y vinculada en `public.catalogo_registros` (migración [20261207000000_seed_calidad_y_ppr_catalogo.sql](file:///c:/ANTIGRAVITY/INGAMA/supabase/migrations/20261207000000_seed_calidad_y_ppr_catalogo.sql)):
+
+### A. Carpeta `Datos Calidad 2027` (`1c-SqYuB8P9UVLi_u2FWJV2AMDo6OlND0`)
+| Código | Clasificación | Nombre Oficial | Google Sheet ID (2027) |
+| :--- | :---: | :--- | :--- |
+| **`RC.CC.1.1`** | **PPRO-01** | Control % Corte (Chías) — Recepción Almendra | `1Z-DgejXI5w9i_tgGCCdYuLgD5UnjdIhG6ka5wh7DVtI` |
+| **`RC.CC.14`** | **PPRO-02** | Control % Humedad MPH Almacenada (≤ 25%) | `1a7PhFGAEd4eVlr8GhBCRXhQ6U3Ibt4q05SO52eHaP-0` |
+| **`RC.CC.01`** | **PPRO-04** | Control % Podrida / Ombligo — Seleccionado MPS | `11ObPBPEQs2nIoOSK1xyI2WUhTr9_4TtbbHdn5E5YWz4` |
+| **`RC.CC.17`** | **CALIDAD** | Control Sancochado de Almendra en Cáscara (Autoclave) | `1c5lq72y6R7k2LAXEi2uahjJ9Ep_hVAYG_vIrihW_rhg` |
+| **`RC.CC.02`** | **PPRO-05** | Control % Chías — Seleccionado Almendra Pelada Cruda | `1y7efGN3o74Rx4Be42EmbWdJ8a6lQ06DQbEI1pnXuPsE` |
+| **`RC.CC.04`** | **CALIDAD** | Control de Calidad Almendra Deshidratada por Zarandas | `1IZBYhHimBoEqB2VjPdX_wIm5oa-A7rLY4JgBLIWSkho` |
+| **`RC.CC.05`** | **PPRO-06** | Control Calidad Producto Terminado | `1oyfsbAkw9UE86gUVF8pq_WVlVyqR6DJKzE5cvvjVzMA` |
+| **`RC.CC.06`** | **CALIDAD** | Control de Integridad de Vacío y Cajas Pinchadas en PT | `1NRiEwktvOeQxfPb0eDVV7mm4LyjmG0gRfR5njvjOlm4` |
+| **`RC.CC.07`** | **PCC-02** | Control Detector de Metales | `1vJNrF9UJ7Rv-kUFG4pJRCjP0U0fwvXMkx5HKyHs-avo` |
+| **`RC.CC.08`** | **CALIDAD** | Control de Trampas Magnéticas e Inspección de Mallas | `1fz5MWqsXw3uYVETKVsIDDUWv5rlZTgY4aJ2SHoRPIUg` |
+| **`RC.CC.09`** | **CALIDAD** | Certificado de Análisis Microbiológico e Inocuidad | `1Q8biUAP5UtwtXe-KbALMA97Ef2yiDGk0s3-nm_N4HtQ` |
+| **`RC.CC.10`** | **CALIDAD** | Control Inspección del Contenedor Previo Aceptación | `13pXeHRYUpVSTBAwBFhyTkeUFAdv15-yLaGDFw1YsNhU` |
+| **`RC.CC.11`** | **PPRO-07** | Control Embalado de Broken | `1cSIkxHXl7wPy3QE9vdTsSFtQU100V8JFH0uk1r3GXU0` |
+| **`RC.CC.13`** | **CALIDAD** | Control Gravimétrico y Balanza de Peso PT | `1DJEAMNxjV_CktC1z3RFAxefCBP2_f9d3VDH35oEAgA4` |
+
+### B. Carpeta `Prerrequisitos 2027` (`134wg0wzaEKDVisHw3sOkoJKKIMeUiTCd`)
+| Código / Cláusula | Carpeta / Archivo en Drive 2027 | ID |
+| :--- | :--- | :--- |
+| **`RC.PP.01`** | Verificación de PPRs — Área Gris (Sheet) | `1C8iCnQGnGauZ1GXKEZ_mnplps2iSk8l4eRDxfebIVbY` |
+| **`RC.PP.02`** | Verificación de PPRs — Área Blanca (Sheet) | `1ksuNbjbmqtgKqW7k3PM-L0NQXcCszHCCrMk_M2a74Ac` |
+| **`8.2.4 a),b)`** | Infraestructuras | `1aWlaWJZ5i-dJ1ZGe6a-yhrupRKWdUlSL` |
+| **`8.2.4 c)`** | Servicios (Aire, Agua, Energía y otros Servicios) | `1cTthpQHv059H41wyOgGiakFbAUL7zfVP` |
+| **`8.2.4 d)`** | Servicios Plagas, Eliminación de Residuos | `18uLs_fEBguB4QCuc4vfZ5njYqVT3H-_r` |
+| **`8.2.4 e)`** | Idoneidad, Limpieza y Mantenimiento de los Equipos | `1ry5ryIPZnU1bL0pqnkLnSlhOs2xblyVr` |
+| **`8.2.4 f)`** | Gestión de Proveedores | `1JNF9ciwtpPGzyeZ6h76ncJKEcFptm0Kx` |
+| **`8.2.4 g)`** | Gestión de Materiales Comprados | `1i8n2MxYET0FoHkdHOT_3NwLpTyF8xKNT` |
+| **`8.2.4 h)`** | Prevención para la Contaminación Cruzada | `1nSNSyaHFQSvgea-J24MScV6Lg58xHwY4` |
+| **`8.2.4 i)`** | Sanitización (Limpieza y Desinfección) | `1TdvUCuTD6eYMTwkHjg2Ya3iWEkGemXDb` |
+| **`8.2.4 j)`** | Higiene del Personal | `1PPoHLunwGrH-EAlV7-j6DLr_eTi-M-2h` |
+| **`8.2.4 k)`** | Información del Producto - Concientización del Consumidor | `1OZbMMSXc6YDT-4gW8y0juOgwCoB-1A2d` |
+| **`8.2.4 Otros`** | Otros Aspectos | `1wVHuuGzGnjS5rw4vcrRKW5EsXtQ3N1eS` |
