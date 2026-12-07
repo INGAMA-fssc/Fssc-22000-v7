@@ -96,6 +96,7 @@ Para garantizar trazabilidad auditable sin riesgo de pérdida de datos en planta
 | Código | Archivo en `Datos Producción 2027` | Spreadsheet ID | Estructura de Pestañas |
 | :--- | :--- | :--- | :--- |
 | **`RC.PD.01`** | `RC.PD.01` | `1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU` | 1 pestaña por CP (`000001`, `000002`, ...) clonada de plantilla oficial |
+| **`RC.PD.02`** | `RC.PD.02` | `1_BuyFsNwZBmGhBY9XzIkfOFTKc2ZsQKaY0kiNkJ4feA` | 1 pestaña por Lote (Resumen Consolidado de CPs de `RC.PD.01`) |
 | **`RC.PD.03`** | `RC.PD.03` | `1MHFf_S64MDX3ESzyv1UFwDOWK1SfIHxHKXrAQvaTZ9Q` | 1 pestaña por Lote (`RG 01-CV`, ...) con fórmulas `=Bol*60` y saldos |
 | **`RC.PD.04`** | `RC.PD.04` | `1IaWUVrat-NDpfNCa1KNiebrxeRdOPHoD6bKqsKg7-vg` | 1 pestaña por Lote (Pre-Limpieza Digital con acumulados por calibre) |
 | **`RC.PD.05`** | `RC.PD.05` | `1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc` | 1 pestaña por Lote con bloques de 3 cilindros por corrida y mermas |

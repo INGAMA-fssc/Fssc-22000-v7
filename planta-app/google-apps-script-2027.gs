@@ -12,9 +12,10 @@
 
 const SECRET_TOKEN = 'INGAMA-DRIVE-2026';
 
-// IDs reales de tus 5 archivos en la carpeta "Datos Producción 2027"
+// IDs reales de tus 6 archivos en la carpeta "Datos Producción 2027"
 const SHEET_IDS_2027 = {
   'RC.PD.01': '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU',
+  'RC.PD.02': '1_BuyFsNwZBmGhBY9XzIkfOFTKc2ZsQKaY0kiNkJ4feA',
   'RC.PD.03': '1MHFf_S64MDX3ESzyv1UFwDOWK1SfIHxHKXrAQvaTZ9Q',
   'RC.PD.04': '1IaWUVrat-NDpfNCa1KNiebrxeRdOPHoD6bKqsKg7-vg',
   'RC.PD.05': '1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc',
@@ -37,6 +38,7 @@ function doPost(e) {
 
     let tabName = '';
     if (codigo === 'RC.PD.01') tabName = syncRcPd01(ss, d);
+    else if (codigo === 'RC.PD.02') tabName = syncRcPd02(ss, d);
     else if (codigo === 'RC.PD.03') tabName = syncRcPd03(ss, d);
     else if (codigo === 'RC.PD.04') tabName = syncRcPd04(ss, d);
     else if (codigo === 'RC.PD.05') tabName = syncRcPd05(ss, d);
@@ -53,6 +55,13 @@ function doPost(e) {
 function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Convierte fechas ISO 'YYYY-MM-DD' -> 'DD/MM/YYYY' para Google Drive
+function fmtFechaLatam(val) {
+  if (!val) return '';
+  var m = String(val).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? (m[3] + '/' + m[2] + '/' + m[1]) : String(val);
 }
 
 // Inserta imagen PNG base64 (firma_control o firma_seguimiento) sobre una celda
@@ -111,7 +120,7 @@ function syncRcPd01(ss, cp) {
   sh.getRange('P8').setValue(tipo.indexOf('CONV') >= 0);
 
   sh.getRange('A10').setValue('Lugar de Recepción: ' + (cp.lugar_recepcion || 'Riberalta'));
-  sh.getRange('J10').setValue(cp.fecha_recepcion || '');
+  sh.getRange('J10').setValue(fmtFechaLatam(cp.fecha_recepcion));
   sh.getRange('O10').setValue(cp.no_deposito || '');
 
   sh.getRange('C12').setValue(cp.proveedor || '');
@@ -176,6 +185,66 @@ function syncRcPd01(ss, cp) {
 }
 
 // =========================================================================
+// 1B) RC.PD.02 — RESUMEN RECEPCIÓN DE MATERIA PRIMA (CONSOLIDADO POR LOTE)
+// =========================================================================
+function syncRcPd02(ss, d) {
+  const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
+  const cps = Array.isArray(d.cps) ? d.cps : [];
+
+  sh.getRange('A1:O1').merge().setValue('BENEFICIADORA INGAMA — RESUMEN RECEPCIÓN DE MATERIA PRIMA (RC.PD.02 · Rev. 01)')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('A2:E2').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Lote Traz.: ' + (d.lote_trazabilidad || ''));
+  sh.getRange('F2:I2').merge().setValue('Resp. Control: ' + (d.responsable_control || ''));
+  sh.getRange('J2:K2').merge().setValue('Firma Control:');
+  sh.getRange('L2:N2').merge().setValue('Seguimiento: ' + (d.responsable_seguimiento || ''));
+  sh.getRange('O2').setValue('Firma Seg.:');
+  sh.setRowHeight(2, 40);
+  sh.getRange('A2:O2').setFontWeight('bold').setBackground('#EEF3FC');
+
+  const hdrs = [
+    'Fecha', 'Nº CP', 'Proveedor', 'Guía', 'CFO', 'Conductor / Placa',
+    '# Sacos', 'Peso Bruto (Kg)', 'Desc. Sacos', 'Impurezas', 'Corte', 'Total Desc.', 'Peso Neto (Kg)', 'Peso Caja', 'Total Cajas'
+  ];
+  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  cps.forEach(function (c, idx) {
+    const rn = 5 + idx;
+    sh.getRange(rn, 1, 1, 15).setValues([[
+      fmtFechaLatam(c.fecha),
+      c.cp_numero || '',
+      c.proveedor || '',
+      c.guia || '',
+      c.cfo || '',
+      (c.conductor || '') + (c.placa ? ' (' + c.placa + ')' : ''),
+      Number(c.sacos) || 0,
+      Number(c.bruto) || 0,
+      Number(c.desc_sacos) || 0,
+      Number(c.impurezas) || 0,
+      Number(c.corte) || 0,
+      '=I' + rn + '+J' + rn + '+K' + rn,
+      '=H' + rn + '-L' + rn,
+      Number(c.peso_caja) || 22.0,
+      '=IF(N' + rn + '>0, M' + rn + '/N' + rn + ', 0)'
+    ]]);
+  });
+
+  const totRow = 5 + cps.length;
+  const endR = Math.max(5, totRow - 1);
+  sh.getRange(totRow, 1, 1, 6).merge().setValue('TOTAL LOTE (' + cps.length + ' CPs)');
+  [7, 8, 9, 10, 11, 12, 13, 15].forEach(function (colIdx) {
+    var L = columnToLetter(colIdx);
+    sh.getRange(totRow, colIdx).setFormula('=SUM(' + L + '5:' + L + endR + ')');
+  });
+  sh.getRange(totRow, 1, 1, 15).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, cps.length + 2, 15).setBorder(true, true, true, true, true, true);
+
+  putSignatureImage(sh, d.firma_control, 10, 2, 115, 34);
+  putSignatureImage(sh, d.firma_seguimiento, 15, 2, 115, 34);
+  return sh.getName();
+}
+
+// =========================================================================
 // 2) RC.PD.03 — PRE-LIMPIEZA Y CLASIFICADO (Pestaña por Lote)
 // =========================================================================
 function syncRcPd03(ss, d) {
@@ -213,7 +282,7 @@ function syncRcPd03(ss, d) {
   rows.forEach(function (r, idx) {
     const rn = 6 + idx;
     sh.getRange(rn, 1, 1, 14).setValues([[
-      r.fecha || '', Number(r.zaranda) || 2,
+      fmtFechaLatam(r.fecha), Number(r.zaranda) || 2,
       Number(r.bLarge) || 0, '=C' + rn + '*60',
       Number(r.bMed) || 0,   '=E' + rn + '*60',
       Number(r.bMez) || 0,   '=G' + rn + '*60',
@@ -282,7 +351,7 @@ function syncRcPd04(ss, d) {
       idx === 0 ? (d.lote_proveedor || '') : '',
       idx === 0 ? cantLote : '',
       Number(r.zaranda) || 2,
-      r.fecha || '',
+      fmtFechaLatam(r.fecha),
       Number(r.bLarge) || 0, '=F' + rn + '*60',
       Number(r.bMed) || 0,   '=H' + rn + '*60',
       Number(r.bMez) || 0,   '=J' + rn + '*60',
@@ -358,8 +427,8 @@ function syncRcPd05(ss, d) {
       var line = [
         c === 1 ? (r.proceso_numero || (idx + 1)) : '',
         c,
-        r.fecha_ingreso || '',
-        r.fecha_salida || '',
+        fmtFechaLatam(r.fecha_ingreso),
+        fmtFechaLatam(r.fecha_salida),
         r.presion_caldero || '8-9'
       ];
       cals.forEach(function (k) {
@@ -436,10 +505,10 @@ function syncRcPd07(ss, d) {
     const oL = sal.large || {}, oM = sal.medium || {}, oD = sal.midget || {}, oT = sal.tiny || {};
 
     sh.getRange(rn, 1, 1, 25).setValues([[
-      isIn ? (r.fecha || '') : '',
+      isIn ? fmtFechaLatam(r.fecha) : '',
       Number(ing.large) || 0, Number(ing.medium) || 0, Number(ing.midget) || 0, Number(ing.tiny) || 0,
       '=SUM(B' + rn + ':E' + rn + ')',
-      r.n_plla || '', !isIn ? (r.fecha || '') : '',
+      r.n_plla || '', !isIn ? fmtFechaLatam(r.fecha) : '',
       Number(oL.kg) || 0, oL.h || '', oL.corte || '', oL.kg ? (oL.caja || 22) : '',
       Number(oM.kg) || 0, oM.h || '', oM.corte || '', oM.kg ? (oM.caja || 22) : '',
       Number(oD.kg) || 0, oD.h || '', oD.corte || '', oD.kg ? (oD.caja || 22) : '',
