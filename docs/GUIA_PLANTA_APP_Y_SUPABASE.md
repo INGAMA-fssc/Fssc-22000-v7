@@ -130,9 +130,14 @@ Opera sobre **3 tablas maestras relacionales + JSONB indexado** (definidas en [2
 
 ---
 
-## 7. Estructura 2027 en Google Drive: Calidad (`RC.CC`) y Prerrequisitos (`PPR § 8.2.4`)
+## 7. Estructura 2027 Independiente en Google Drive: `SISTEMA INGAMA 2027 Automatizacion`
 
-Creada dentro de `SISTEMA INGAMA 2026 Automatizacion` (`1SXk76Q_xDzB08IxUJngYIzzVcoX-UkrA`), lista y vinculada en `public.catalogo_registros` (migración [20261207000000_seed_calidad_y_ppr_catalogo.sql](file:///c:/ANTIGRAVITY/INGAMA/supabase/migrations/20261207000000_seed_calidad_y_ppr_catalogo.sql)):
+Para mantener separación total respecto a 2026, toda la operación 2027 vive en la nueva carpeta raíz **`SISTEMA INGAMA 2027 Automatizacion`** (`1BVs3XHGmA-coXXVgfL5Vwf5se8wMPaBK`, dentro de `FSSC_22000_Automatizacion`), con 3 subcarpetas principales:
+* **`Datos Producción 2027`** (`1k8jvnGyLOoNdj2guJ_KKWE6ckf87-Qc7`)
+* **`Datos Calidad 2027`** (`1c-SqYuB8P9UVLi_u2FWJV2AMDo6OlND0`)
+* **`Prerrequisitos 2027`** (`134wg0wzaEKDVisHw3sOkoJKKIMeUiTCd`)
+
+Vinculada en `public.catalogo_registros` (migración [20261207000000_seed_calidad_y_ppr_catalogo.sql](file:///c:/ANTIGRAVITY/INGAMA/supabase/migrations/20261207000000_seed_calidad_y_ppr_catalogo.sql)):
 
 ### A. Carpeta `Datos Calidad 2027` (`1c-SqYuB8P9UVLi_u2FWJV2AMDo6OlND0`)
 | Código | Clasificación | Nombre Oficial | Google Sheet ID (2027) |
@@ -168,3 +173,17 @@ Creada dentro de `SISTEMA INGAMA 2026 Automatizacion` (`1SXk76Q_xDzB08IxUJngYIzz
 | **`8.2.4 j)`** | Higiene del Personal | `1PPoHLunwGrH-EAlV7-j6DLr_eTi-M-2h` |
 | **`8.2.4 k)`** | Información del Producto - Concientización del Consumidor | `1OZbMMSXc6YDT-4gW8y0juOgwCoB-1A2d` |
 | **`8.2.4 Otros`** | Otros Aspectos | `1wVHuuGzGnjS5rw4vcrRKW5EsXtQ3N1eS` |
+
+### C. Inventario Real de Registros Detectados dentro de cada Cláusula PPR (`8.2.4`)
+Relevados de las carpetas actuales para ir digitalizándolos en `Prerrequisitos 2027` e `INGAMA Planta`:
+* **8.2.4 a),b) Infraestructuras**: `RC.IN.01` (Inspección de Infraestructura por Área).
+* **8.2.4 c) Servicios**: `RC.SE.01` (Verificación de Servicios: Aire, Agua, Energía).
+* **8.2.4 d) Plagas y Residuos**: `Control de Plagas`, `Eliminación de Desperdicios`, `Eliminación de Residuos`, `RC.VPL.01` (Verificación Plagas y Residuos por Área).
+* **8.2.4 e) Equipos**: `RC.EQ.01` (Verificación de Equipos) + Calibraciones.
+* **8.2.4 f) Proveedores**: `RC.VPR.01` (Verificación de Proveedores).
+* **8.2.4 g) Materiales Comprados**: `RC.IS.01` (Materiales e Insumos), `RC.IS.02` (Material de Embalaje), `RC.VMC.01` (Verificación Materiales Comprados).
+* **8.2.4 h) Contaminación Cruzada**: `Materiales Quebradizos` (Madera, Metales, Vidrios/Plásticos por área).
+* **8.2.4 i) Sanitización (L+D)**: `RC.LD.01` (Limpieza y Desinfección — 32 áreas operativas) + `RC.VLD.01` (Verificación L+D).
+* **8.2.4 j) Higiene del Personal**: `RC.HP.02` (Entrega/Devolución EPP), `RC.HP.03` (Higiene Personal — Elmo), `RC.HP.04` (Control de Enfermedades), `RC.HP.05` (Lavado de Ropa), `RC.VHP.01` (Verificación Higiene Personal).
+* **8.2.4 k) Información del Producto**: `RC.VIC.01` (Verificación Información del Producto / Consumidor).
+* **8.2.4 Otros Aspectos**: Almacenamiento, Transporte, Food Defense / Fraude.
