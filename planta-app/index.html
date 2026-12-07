@@ -926,7 +926,7 @@
           </div>
 
           <div class="saldos-strip" style="grid-template-columns: repeat(4, 1fr);">
-            <div class="saldo-cell"><div class="lbl">CPs LOTE</div><div class="num" id="pd02TotCps">0</div></div>
+            <div class="saldo-cell"><div class="lbl">TOTAL CPs</div><div class="num" id="pd02TotCps">0</div></div>
             <div class="saldo-cell"><div class="lbl">TOTAL SACOS</div><div class="num" id="pd02TotSacos">0</div></div>
             <div class="saldo-cell"><div class="lbl">PESO NETO TOTAL</div><div class="num" style="color:#FDE68A;" id="pd02TotNeto">0 kg</div></div>
             <div class="saldo-cell"><div class="lbl">TOTAL CAJAS</div><div class="num" id="pd02TotCajas">0</div></div>
@@ -2299,14 +2299,15 @@
     }
 
     async function ensureLoteId(loteProv, loteTraz, tipoMp, pesoNeto) {
-      const existing = await sbFetch(`lotes_produccion?select=id&lote_proveedor=eq.${encodeURIComponent(loteProv)}&limit=1`);
+      const keyProv = String(loteProv || '').trim() || 'POR DEFINIR';
+      const existing = await sbFetch(`lotes_produccion?select=id&lote_proveedor=eq.${encodeURIComponent(keyProv)}&limit=1`);
       if (existing && existing.length) return existing[0].id;
       const created = await sbFetch('lotes_produccion', {
         method: 'POST',
         headers: { 'Prefer': 'return=representation' },
         body: JSON.stringify({
-          lote_proveedor: loteProv,
-          lote_trazabilidad: loteTraz || null,
+          lote_proveedor: keyProv,
+          lote_trazabilidad: String(loteTraz || '').trim() || null,
           tipo_producto: (tipoMp === 'ORGANICO' || tipoMp === 'ORG') ? 'ORGANICO' : 'CONVENCIONAL',
           recepcion_mp_kg: pesoNeto || null,
         }),
@@ -2365,13 +2366,64 @@
       if (c === 'RC.PD.07') { renderPd07List(); recalcPd07(); }
     }
 
-    async function deleteRowById(id) {
-      if (!confirm('¿Eliminar este registro de Supabase?')) return;
+    async function deleteDriveTab(codigo, tabName) {
+      const targetSheetId = DRIVE_SHEET_IDS_2027[codigo] || null;
+      if (!targetSheetId || !tabName) return { ok: false, error: 'Sin pestaña de Drive' };
       try {
+        const res = await fetch('/api/sync-drive', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'delete',
+            codigo_registro: codigo,
+            spreadsheet_id: targetSheetId,
+            tab_name: tabName,
+          }),
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || 'Error en Drive');
+        return { ok: true, deleted: Boolean(data.deleted), actionEcho: data.action === 'delete' };
+      } catch (err) {
+        return { ok: false, error: err.message };
+      }
+    }
+
+    async function deleteRowById(id) {
+      if (!confirm('¿Eliminar este registro de Supabase y Google Drive?')) return;
+      try {
+        const found = await sbFetch(`registros_produccion?select=id,codigo_registro,planilla,drive_tab_name,datos_payload&id=eq.${encodeURIComponent(id)}&limit=1`);
+        const row = found && found[0] ? found[0] : null;
         await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
-        showToast('Registro eliminado');
-        if (STATE.selectedReg.codigo_registro === 'RC.PD.01') loadRecentCps();
-        else if (['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07'].includes(STATE.selectedReg.codigo_registro)) loadLoteRowsForCurrentReg();
+
+        let driveMsg = '';
+        if (row) {
+          const code = row.codigo_registro;
+          const dp = row.datos_payload || {};
+          const tabName = String(row.drive_tab_name || dp.cp_numero || row.planilla || dp.lote_proveedor || '').trim();
+          if (code === 'RC.PD.01' || code === 'RC.PD.02') {
+            const dRes = await deleteDriveTab(code, tabName);
+            driveMsg = (dRes.ok && dRes.actionEcho)
+              ? ' y Google Drive'
+              : ' (Drive pendiente: actualiza Apps Script)';
+          } else if (['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07'].includes(code) && tabName) {
+            const rem = await sbFetch(`registros_produccion?select=id,datos_payload&codigo_registro=eq.${encodeURIComponent(code)}&drive_tab_name=eq.${encodeURIComponent(tabName)}&order=fecha_registro.asc,created_at.asc&limit=1`);
+            if (rem && rem.length) {
+              const sRes = await syncRegToDrive(code, rem[0].datos_payload || { lote_proveedor: tabName }, null);
+              driveMsg = sRes.ok ? ' y actualizado en Google Drive' : ' (Drive pendiente)';
+            } else {
+              const dRes = await deleteDriveTab(code, tabName);
+              driveMsg = (dRes.ok && dRes.actionEcho)
+                ? ' y pestaña eliminada en Google Drive'
+                : ' (Drive pendiente: actualiza Apps Script)';
+            }
+          }
+        }
+
+        showToast(`🗑️ Eliminado de Supabase${driveMsg}`);
+        const curCode = STATE.selectedReg ? STATE.selectedReg.codigo_registro : '';
+        if (curCode === 'RC.PD.01') loadRecentCps();
+        else if (curCode === 'RC.PD.02') loadPd02ForSelectedLote();
+        else if (['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07'].includes(curCode)) loadLoteRowsForCurrentReg();
         else loadGenericRows();
       } catch (err) {
         showToast('Error al eliminar: ' + err.message, true);
@@ -2663,8 +2715,6 @@
 
     async function guardarCpSupabase() {
       if (!STATE.pesadas.length) { showToast('Agrega al menos 1 pesada', true); return; }
-      const lProvChk = document.getElementById('cpLoteProv').value.trim();
-      if (!lProvChk) { showToast('Ingresa el Nº Lote Proveedor en el Encabezado', true); toggleCpHeaderEdit(true); return; }
       if (!requireFirmaBeforeSave()) return;
       const cp = buildCurrentCpObject();
       const isEditing = Boolean(STATE.editingCpId);
@@ -2708,10 +2758,11 @@
         // Enviar en vivo al Google Sheet de Drive (crea o actualiza la pestaña del CP)
         const driveRes = await syncCpToDrive(cp, rowId);
 
-        // Sincronizar también al encabezado compartido por comodidad para 03, 05, 07
-        document.getElementById('shLoteProv').value = cp.lote_proveedor;
-        document.getElementById('shLoteTraz').value = cp.lote_trazabilidad;
+        // Sincronizar también al encabezado compartido si hay lote definido + guardar borrador actual
+        if (cp.lote_proveedor) document.getElementById('shLoteProv').value = cp.lote_proveedor;
+        if (cp.lote_trazabilidad) document.getElementById('shLoteTraz').value = cp.lote_trazabilidad;
         saveSharedHeaderLocal();
+        saveCpHeaderDraft();
 
         if (driveRes.ok) {
           showToast(isEditing ? `✅ CP ${cp.cp_numero} actualizado en Supabase + Google Drive!` : `✅ CP ${cp.cp_numero} guardado en Supabase + Google Drive!`);
@@ -3149,10 +3200,14 @@
         Lote de Trazabilidad: <strong style="color:var(--primary);">${g.lt || 'Sin asignar'}</strong>
         · Tipo: <b>${g.tipo_mp}</b>
         · <span class="chip ${g.syncedDrive ? 'green' : 'warn'}">${g.syncedDrive ? '✅ Enviado a Drive' : '⏳ Pendiente de enviar'}</span>`;
-      document.getElementById('pd02TotCps').textContent = g.cps.length;
-      document.getElementById('pd02TotSacos').textContent = g.totSacos;
-      document.getElementById('pd02TotNeto').textContent = `${fmtNum(g.totNeto, 1)} kg`;
-      document.getElementById('pd02TotCajas').textContent = fmtNum(g.totCajas, 1);
+      const totCpsAll = STATE.pd02Groups.reduce((a, x) => a + x.cps.length, 0);
+      const totSacosAll = STATE.pd02Groups.reduce((a, x) => a + x.totSacos, 0);
+      const totNetoAll = STATE.pd02Groups.reduce((a, x) => a + x.totNeto, 0);
+      const totCajasAll = STATE.pd02Groups.reduce((a, x) => a + x.totCajas, 0);
+      document.getElementById('pd02TotCps').textContent = totCpsAll;
+      document.getElementById('pd02TotSacos').textContent = totSacosAll;
+      document.getElementById('pd02TotNeto').textContent = `${fmtNum(totNetoAll, 1)} kg`;
+      document.getElementById('pd02TotCajas').textContent = fmtNum(totCajasAll, 1);
       box.innerHTML = buildPd02ExcelHtml();
     }
 

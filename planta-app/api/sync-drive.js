@@ -22,8 +22,10 @@ export default async function handler(req, res) {
     const codigo = body.codigo_registro || 'RC.PD.01';
     const payload = {
       token: DRIVE_SECRET_TOKEN,
+      action: body.action || 'upsert',
       codigo_registro: codigo,
       spreadsheet_id: body.spreadsheet_id || SHEET_IDS_2027[codigo] || null,
+      tab_name: body.tab_name || '',
       datos: body.datos || {},
     };
 

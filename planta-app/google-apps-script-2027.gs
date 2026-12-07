@@ -34,7 +34,15 @@ function doPost(e) {
       return jsonOut({ ok: false, error: 'Código de registro no soportado: ' + codigo });
     }
     const ss = SpreadsheetApp.openById(ssId);
+    const action = String(body.action || 'upsert').toLowerCase();
     const d = body.datos || {};
+
+    if (action === 'delete') {
+      const targetTab = String(body.tab_name || d.cp_numero || d.lote_proveedor || '').trim();
+      const delRes = deleteTabSafe(ss, targetTab);
+      SpreadsheetApp.flush();
+      return jsonOut({ ok: true, action: 'delete', codigo: codigo, spreadsheetId: ssId, tab: targetTab, deleted: delRes.deleted, reason: delRes.reason || '' });
+    }
 
     let tabName = '';
     if (codigo === 'RC.PD.01') tabName = syncRcPd01(ss, d);
@@ -55,6 +63,23 @@ function doPost(e) {
 function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Elimina de forma segura una pestaña en Drive (nunca borra PLANTILLA ni la última hoja)
+function deleteTabSafe(ss, rawName) {
+  const name = String(rawName || '').trim();
+  if (!name || name.toUpperCase() === 'PLANTILLA' || name.toUpperCase() === 'INICIO') {
+    return { deleted: false, reason: 'Pestaña protegida o vacía' };
+  }
+  const sh = ss.getSheetByName(name) || ss.getSheetByName(name.slice(0, 30));
+  if (!sh) return { deleted: false, reason: 'No existe en Drive' };
+  if (ss.getSheets().length <= 1) {
+    sh.clear();
+    sh.getImages().forEach(function (img) { img.remove(); });
+    return { deleted: true, reason: 'Última hoja limpiada' };
+  }
+  ss.deleteSheet(sh);
+  return { deleted: true };
 }
 
 // Convierte fechas ISO 'YYYY-MM-DD' -> 'DD/MM/YYYY' para Google Drive
