@@ -814,6 +814,15 @@
             <div class="card-title">1. Encabezado del Lote (se mantiene al cargar varios días)</div>
             <button type="button" class="btn btn-sm btn-outline" onclick="toggleSharedHeader(false)">Fijar Lote ✓</button>
           </div>
+          <div style="background:var(--primary-soft); border:1.5px solid var(--primary-border); border-radius:10px; padding:10px 12px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+              <label for="shLotePicker" style="font-size:11px; font-weight:800; color:var(--primary); text-transform:uppercase; margin:0;">📦 Elegir Lote Recibido en RC.PD.01</label>
+              <button type="button" class="btn btn-sm btn-outline" style="min-height:30px; padding:4px 8px;" onclick="loadPd01LotesPicker(true)">🔄 Actualizar Lotes</button>
+            </div>
+            <select id="shLotePicker" onchange="onPickPd01Lote(this.value)" style="width:100%; padding:10px 11px; border:1.5px solid var(--primary-border); border-radius:9px; font-size:13.5px; font-weight:700; background:var(--surface); color:var(--ink);">
+              <option value="">Cargando lotes de RC.PD.01...</option>
+            </select>
+          </div>
           <div class="form-grid cols-4">
             <div class="field">
               <label>Nº Lote Proveedor (Pestaña)</label>
@@ -1245,6 +1254,7 @@
       previewCpObj: null,
       // RC.PD.03, 05, 07 rows del lote actual y edición en vivo
       loteRows: [],
+      pd01LotesList: [],
       editingRowId: null,
       editingRowReg: null,
       // RC.PD.05 estado de 3 cilindros
@@ -1742,6 +1752,7 @@
         if (codigo === 'RC.PD.03') document.getElementById('viewRcPd03').style.display = 'block';
         if (codigo === 'RC.PD.05') { document.getElementById('viewRcPd05').style.display = 'block'; renderCilInputs(); }
         if (codigo === 'RC.PD.07') document.getElementById('viewRcPd07').style.display = 'block';
+        loadPd01LotesPicker(false);
         loadLoteRowsForCurrentReg();
       } else {
         document.getElementById('viewGenericRc').style.display = 'block';
@@ -1902,6 +1913,102 @@
       saveSharedHeaderLocal();
       clearTimeout(_loteDebounce);
       _loteDebounce = setTimeout(() => { loadLoteRowsForCurrentReg(); }, 450);
+    }
+
+    function mapTipoMpToCaract(tipoMp) {
+      const s = String(tipoMp || '').toUpperCase();
+      if (s.includes('ORG')) return 'ORG';
+      if (s.includes('FAIR') || s.includes('FT')) return 'FT';
+      return 'CON';
+    }
+
+    async function loadPd01LotesPicker(manual = false) {
+      const sel = document.getElementById('shLotePicker');
+      if (!sel) return;
+      try {
+        const rows = await sbFetch('registros_produccion?select=kilos_salida,total_cajas,fecha_registro,datos_payload&codigo_registro=eq.RC.PD.01&order=fecha_registro.desc,created_at.desc&limit=250');
+        const map = new Map();
+        (rows || []).forEach(r => {
+          const dp = r.datos_payload || {};
+          const lp = String(dp.lote_proveedor || 'POR DEFINIR').trim() || 'POR DEFINIR';
+          if (!map.has(lp)) {
+            map.set(lp, {
+              lp,
+              lt: String(dp.lote_trazabilidad || '').trim(),
+              tipo_mp: dp.tipo_mp || 'CONVENCIONAL',
+              respControl: dp.responsable_control || '',
+              cps: 0,
+              netoKg: 0,
+              cajas: 0,
+              lastDate: r.fecha_registro || '',
+            });
+          }
+          const L = map.get(lp);
+          if (!L.lt && dp.lote_trazabilidad) L.lt = String(dp.lote_trazabilidad).trim();
+          if (!L.respControl && dp.responsable_control) L.respControl = dp.responsable_control;
+          L.cps++;
+          L.netoKg += Number(r.kilos_salida) || 0;
+          L.cajas += Number(r.total_cajas) || 0;
+        });
+
+        STATE.pd01LotesList = Array.from(map.values());
+        if (!STATE.pd01LotesList.length) {
+          sel.innerHTML = '<option value="">Aún no hay lotes cargados en RC.PD.01</option>';
+          return;
+        }
+
+        const currentLp = document.getElementById('shLoteProv').value.trim();
+        let matchedIdx = STATE.pd01LotesList.findIndex(L => L.lp === currentLp);
+
+        sel.innerHTML =
+          '<option value="">— Selecciona un lote recibido en RC.PD.01 —</option>' +
+          STATE.pd01LotesList.map((L, i) => {
+            const trazTxt = L.lt ? ` (${L.lt})` : '';
+            return `<option value="${i}">📦 ${L.lp}${trazTxt} · ${L.cps} CP${L.cps === 1 ? '' : 's'} · ${fmtNum(L.netoKg, 1)} kg · ${L.tipo_mp}</option>`;
+          }).join('') +
+          '<option value="__MANUAL__">✏️ Escribir otro lote manualmente...</option>';
+
+        if (matchedIdx >= 0) {
+          sel.value = String(matchedIdx);
+          const L = STATE.pd01LotesList[matchedIdx];
+          if (!document.getElementById('shCantKgLote').value && L.netoKg > 0) {
+            document.getElementById('shCantKgLote').value = L.netoKg.toFixed(1);
+            saveSharedHeaderLocal();
+            refreshCurrentRegCalculations();
+          }
+        } else if (!currentLp && STATE.pd01LotesList.length > 0) {
+          sel.value = '0';
+          onPickPd01Lote('0', true);
+        }
+        if (manual) showToast(`✅ ${STATE.pd01LotesList.length} lote(s) cargados desde RC.PD.01`);
+      } catch (err) {
+        sel.innerHTML = '<option value="">Sin conexión (usa ingreso manual abajo)</option>';
+      }
+    }
+
+    function onPickPd01Lote(val, silent = false) {
+      if (!val || val === '__MANUAL__') {
+        if (val === '__MANUAL__') {
+          document.getElementById('shLoteProv').value = '';
+          document.getElementById('shLoteTraz').value = '';
+          document.getElementById('shCantKgLote').value = '';
+          document.getElementById('shLoteProv').focus();
+          saveSharedHeaderLocal();
+        }
+        return;
+      }
+      const L = STATE.pd01LotesList[Number(val)];
+      if (!L) return;
+      document.getElementById('shLoteProv').value = L.lp;
+      document.getElementById('shLoteTraz').value = L.lt || '';
+      document.getElementById('shCaract').value = mapTipoMpToCaract(L.tipo_mp);
+      if (L.netoKg > 0) document.getElementById('shCantKgLote').value = L.netoKg.toFixed(1);
+      if (!document.getElementById('shRespControl').value.trim() && L.respControl) {
+        document.getElementById('shRespControl').value = L.respControl;
+      }
+      saveSharedHeaderLocal();
+      loadLoteRowsForCurrentReg();
+      if (!silent) showToast(`📦 Lote ${L.lp} cargado (${L.cps} CPs · ${fmtNum(L.netoKg, 1)} kg netos)`);
     }
 
     function updateSharedHeaderSummaryUI() {
