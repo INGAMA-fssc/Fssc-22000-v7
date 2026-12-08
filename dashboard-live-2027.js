@@ -879,66 +879,10 @@
     }
   }
 
-  // ── PWA INSTALL PROMPT + SERVICE WORKER ──
-  let deferredInstallPrompt = null;
-  function isRunningStandalone() {
-    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  }
-  function updateInstallButtons() {
-    const standalone = isRunningStandalone();
-    const b1 = document.getElementById('btnInstallDashPwa');
-    const b2 = document.getElementById('btnInstallLoginPwa');
-    if (b1) b1.style.display = standalone ? 'none' : 'inline-flex';
-    if (b2) b2.style.display = standalone ? 'none' : 'flex';
-  }
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    updateInstallButtons();
-  });
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    updateInstallButtons();
-    showLiveToast('✅ Dashboard INGAMA instalado correctamente!');
-  });
-
-  function showInstallGuideModal() {
-    injectStyles();
-    ensureModals();
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    document.getElementById('lvPreviewTitle').textContent = '📲 Instalar Dashboard INGAMA (App)';
-    document.getElementById('lvPreviewBody').innerHTML = `
-      <div style="text-align:center; padding:8px 6px;">
-        <img src="/icon-192.png" alt="INGAMA" style="width:76px; height:76px; border-radius:18px; box-shadow:0 8px 20px rgba(10,36,99,0.25); margin-bottom:10px;">
-        <h3 style="margin:0 0 6px; color:#0A2463;">INGAMA — Dashboard FSSC 22000</h3>
-        <p style="margin:0 0 14px; font-size:13px; color:#475569;">Instálalo directo en tu computadora o celular con el ícono oficial de INGAMA:</p>
-        <div style="text-align:left; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.65; color:#0F172A;">
-          ${isIos
-            ? '<b>En iPhone / iPad (Safari):</b><br>1. Toca el botón <b>Compartir (⬆️)</b> abajo.<br>2. Selecciona <b>"Agregar a pantalla de inicio"</b> → <b>Agregar</b>.'
-            : '<b>En Chrome / Edge (PC o Android):</b><br>1. Haz clic en el ícono de <b>Instalar (⊕ / 💻↓)</b> al lado derecho de la barra de dirección, o en el menú <b>⋮ → Guardar y compartir → Instalar página como app</b> (en celular: <b>⋮ → Instalar aplicación</b>).<br>2. Confirma <b>Instalar</b> y aparecerá con el logo de INGAMA en tu escritorio/inicio.'
-          }
-        </div>
-      </div>
-    `;
-    document.getElementById('lvPreviewFooter').innerHTML = `<button type="button" class="lv-btn lv-btn-navy" onclick="window.INGAMA_LIVE.closePreview()">Entendido</button>`;
-    document.getElementById('lvPreviewModal').classList.add('open');
-  }
-
-  async function installDashPwa() {
-    if (!deferredInstallPrompt) {
-      showInstallGuideModal();
-      return;
-    }
-    deferredInstallPrompt.prompt();
-    const res = await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    if (res && res.outcome === 'accepted') updateInstallButtons();
-  }
-
+  // ── SERVICE WORKER (instalación nativa en la barra de direcciones del navegador) ──
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
-      updateInstallButtons();
     });
   }
 
@@ -955,7 +899,6 @@
     closeSignModal,
     clearSignCanvas,
     confirmApproveFirma2,
-    installPwa: installDashPwa,
   };
 
   // Cargar badge silencioso al iniciar el Dashboard
