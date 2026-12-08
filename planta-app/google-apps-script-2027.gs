@@ -230,52 +230,77 @@ function syncRcPd01(ss, cp) {
 }
 
 // =========================================================================
-// 1B) RC.PD.02 — RECEPCIÓN CASTAÑA EN CÁSCARA (FORMATO OFICIAL 12 COLUMNAS, SIN FIRMA)
+// 1B) RC.PD.02 — RECEPCIÓN CASTAÑA EN CÁSCARA (ESTRUCTURA OFICIAL 15 COLUMNAS A..O)
 // =========================================================================
+function cleanCpNumGs(v) {
+  return String(v || '').trim().replace(/^P-/i, '');
+}
+function cleanGuiaNumGs(v) {
+  const s = String(v || '').trim();
+  if (!s) return '';
+  return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
+}
+
 function syncRcPd02(ss, d) {
   const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
   const cps = Array.isArray(d.cps) ? d.cps : [];
+  const hoyTxt = fmtFechaLatam(Utilities.formatDate(new Date(), 'America/La_Paz', 'yyyy-MM-dd'));
 
-  sh.getRange('A1:C1').merge().setValue('BENEFICIADORA INGAMA').setFontWeight('bold');
-  sh.getRange('D1:I1').merge().setValue('REGISTRO — RECEPCIÓN CASTAÑA EN CÁSCARA').setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange('J1:L1').merge().setValue('CÓDIGO: RC.PD.02 · Rev. 01').setFontWeight('bold').setHorizontalAlignment('right');
-  sh.getRange('A1:L1').setBackground('#0A2463').setFontColor('#FFFFFF');
+  // Encabezado oficial idéntico al Drive 2026 (Filas 1 a 3)
+  sh.getRange('A1:B3').merge().setValue('BENEFICIADORA\nINGAMA')
+    .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange('C1:L1').merge().setValue('REGISTRO')
+    .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange('C2:L3').merge().setValue('RECEPCION CASTAÑA EN CASCARA')
+    .setFontWeight('bold').setFontSize(12).setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange('M1:O1').merge().setValue('CODIGO: RC.PD.02').setFontWeight('bold').setVerticalAlignment('middle');
+  sh.getRange('M2:O2').merge().setValue('REVISION: 01').setFontWeight('bold').setVerticalAlignment('middle');
+  sh.getRange('M3:O3').merge().setValue('Fecha: ' + hoyTxt).setFontWeight('bold').setVerticalAlignment('middle');
+  sh.getRange('A1:O3').setBackground('#FFFFFF').setFontColor('#0F172A').setBorder(true, true, true, true, true, true);
 
+  // Fila 4: 15 columnas oficiales A..O
   const hdrs = [
-    'Fecha Recepción', 'Nº Guía', 'PROVEEDOR', 'LOTE Proveedor', 'LOTE TRAZABILIDAD',
-    'Municipio de Procedencia', 'CP-', 'Nº SACOS', 'KILOS', 'P/Cja', 'CAJAS', 'CFO'
+    'Fecha Recepcion', 'Nº Guia', 'PROVEEDOR', 'LOTE Proveedor', 'LOTE TRAZABILIDAD',
+    'Municipio de Procedencia', 'CP-', 'Nº SACOS', 'KILOS', 'P/Cja', 'CAJAS',
+    'LOTE IA', 'CFO', 'TC.', 'Kgs. utilizados'
   ];
-  sh.getRange(3, 1, 1, hdrs.length).setValues([hdrs])
-    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center').setWrap(true);
 
   cps.forEach(function (c, idx) {
-    const rn = 4 + idx;
+    const rn = 5 + idx;
     sh.getRange(rn, 1).setNumberFormat('@');
+    sh.getRange(rn, 2).setNumberFormat('@');
     sh.getRange(rn, 7).setNumberFormat('@');
-    sh.getRange(rn, 1, 1, 12).setValues([[
+    sh.getRange(rn, 1, 1, 15).setValues([[
       fmtFechaLatam(c.fecha),
-      c.guia || '',
+      cleanGuiaNumGs(c.guia),
       c.proveedor || '',
       c.lote_proveedor || d.lote_proveedor || '',
       c.lote_trazabilidad || d.lote_trazabilidad || '',
       c.municipio || '',
-      c.cp_numero || '',
+      cleanCpNumGs(c.cp_numero),
       Number(c.sacos) || 0,
       Number(c.neto) || 0,
       Number(c.peso_caja) || 22.6,
       '=IF(J' + rn + '>0, I' + rn + '/J' + rn + ', 0)',
-      c.cfo || ''
+      '',
+      c.cfo || '',
+      '',
+      ''
     ]]);
+    sh.getRange(rn, 8).setNumberFormat('#,##0');
+    sh.getRange(rn, 9, 1, 3).setNumberFormat('#,##0.00');
   });
 
-  const totRow = 4 + cps.length;
-  const endR = Math.max(4, totRow - 1);
+  const totRow = 5 + cps.length;
+  const endR = Math.max(5, totRow - 1);
   sh.getRange(totRow, 1, 1, 7).merge().setValue('TOTAL (' + cps.length + ' CPs)');
-  sh.getRange(totRow, 8).setFormula('=SUM(H4:H' + endR + ')');
-  sh.getRange(totRow, 9).setFormula('=SUM(I4:I' + endR + ')');
-  sh.getRange(totRow, 11).setFormula('=SUM(K4:K' + endR + ')');
-  sh.getRange(totRow, 1, 1, 12).setBackground('#E8F0FE').setFontWeight('bold');
-  sh.getRange(3, 1, cps.length + 2, 12).setBorder(true, true, true, true, true, true);
+  sh.getRange(totRow, 8).setFormula('=SUM(H5:H' + endR + ')').setNumberFormat('#,##0');
+  sh.getRange(totRow, 9).setFormula('=SUM(I5:I' + endR + ')').setNumberFormat('#,##0.00');
+  sh.getRange(totRow, 11).setFormula('=SUM(K5:K' + endR + ')').setNumberFormat('#,##0.00');
+  sh.getRange(totRow, 1, 1, 15).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, cps.length + 2, 15).setBorder(true, true, true, true, true, true);
   return sh.getName();
 }
 
@@ -330,6 +355,8 @@ function syncRcPd03(ss, d) {
     sh.getRange(rn, 17).setFormula(idx === 0 ? '=O' + rn : '=Q' + (rn - 1) + '+O' + rn);
     sh.getRange(rn, 18).setFormula(idx === 0 ? '=P' + rn : '=R' + (rn - 1) + '+P' + rn);
     sh.getRange(rn, 19).setFormula(cantLote > 0 ? ('=' + cantLote + '-R' + rn) : '0');
+    sh.getRange(rn, 16).setNumberFormat('#,##0.00');
+    sh.getRange(rn, 18, 1, 2).setNumberFormat('#,##0.00');
   });
 
   const totRow = 6 + rows.length;
@@ -339,8 +366,9 @@ function syncRcPd03(ss, d) {
     var colLet = columnToLetter(c);
     sh.getRange(totRow, c).setFormula('=SUM(' + colLet + '6:' + colLet + endR + ')');
   }
+  sh.getRange(totRow, 16).setNumberFormat('#,##0.00');
   if (cantLote > 0) {
-    sh.getRange(totRow, 19).setFormula('=' + cantLote + '-P' + totRow + '-M' + totRow + '-N' + totRow);
+    sh.getRange(totRow, 19).setFormula('=' + cantLote + '-P' + totRow).setNumberFormat('#,##0.00');
   }
   sh.getRange(totRow, 1, 1, 19).setBackground('#E8F0FE').setFontWeight('bold');
   sh.getRange(5, 1, rows.length + 2, 19).setBorder(true, true, true, true, true, true);

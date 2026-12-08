@@ -1669,6 +1669,14 @@
       const m = String(str).match(/^(\d{4})-(\d{2})-(\d{2})/);
       return m ? `${m[3]}/${m[2]}/${m[1]}` : String(str);
     }
+    function cleanCpNum(v) {
+      return String(v ?? '').trim().replace(/^P-/i, '');
+    }
+    function cleanGuiaNum(v) {
+      const s = String(v ?? '').trim();
+      if (!s) return '';
+      return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
+    }
     function nextCpNumber(curr) {
       const num = parseInt(String(curr || '0').replace(/\D/g, ''), 10) || 0;
       return String(num + 1).padStart(6, '0');
@@ -2472,7 +2480,7 @@
           '<option value="">— Selecciona un lote recibido en RC.PD.01 —</option>' +
           STATE.pd01LotesList.map((L, i) => {
             const trazTxt = L.lt ? ` (${L.lt})` : '';
-            return `<option value="${i}">📦 ${L.lp}${trazTxt} · ${L.cps} CP${L.cps === 1 ? '' : 's'} · ${fmtNum(L.netoKg, 1)} kg · ${L.tipo_mp}</option>`;
+            return `<option value="${i}">📦 ${L.lp}${trazTxt} · ${L.cps} CP${L.cps === 1 ? '' : 's'} · ${fmtNum(L.netoKg, 2)} kg · ${L.tipo_mp}</option>`;
           }).join('') +
           '<option value="__MANUAL__">✏️ Escribir otro lote manualmente...</option>';
 
@@ -2480,7 +2488,7 @@
           sel.value = String(matchedIdx);
           const L = STATE.pd01LotesList[matchedIdx];
           if (!document.getElementById('shCantKgLote').value && L.netoKg > 0) {
-            document.getElementById('shCantKgLote').value = L.netoKg.toFixed(1);
+            document.getElementById('shCantKgLote').value = L.netoKg.toFixed(2);
             saveSharedHeaderLocal();
             refreshCurrentRegCalculations();
           }
@@ -2502,6 +2510,7 @@
           document.getElementById('shCantKgLote').value = '';
           document.getElementById('shLoteProv').focus();
           saveSharedHeaderLocal();
+          refreshCurrentRegCalculations();
         }
         return;
       }
@@ -2510,13 +2519,13 @@
       document.getElementById('shLoteProv').value = L.lp;
       document.getElementById('shLoteTraz').value = L.lt || '';
       document.getElementById('shCaract').value = mapTipoMpToCaract(L.tipo_mp);
-      if (L.netoKg > 0) document.getElementById('shCantKgLote').value = L.netoKg.toFixed(1);
+      if (L.netoKg > 0) document.getElementById('shCantKgLote').value = L.netoKg.toFixed(2);
       if (!document.getElementById('shRespControl').value.trim() && L.respControl) {
         document.getElementById('shRespControl').value = L.respControl;
       }
       saveSharedHeaderLocal();
       loadLoteRowsForCurrentReg();
-      if (!silent) showToast(`📦 Lote ${L.lp} cargado (${L.cps} CPs · ${fmtNum(L.netoKg, 1)} kg netos)`);
+      if (!silent) showToast(`📦 Lote ${L.lp} cargado (${L.cps} CPs · ${fmtNum(L.netoKg, 2)} kg netos)`);
     }
 
     function updateSharedHeaderSummaryUI() {
@@ -2525,7 +2534,7 @@
       const ca = document.getElementById('shCaract').value;
       const kg = document.getElementById('shCantKgLote').value;
       const extra = (STATE.selectedReg && STATE.selectedReg.codigo_registro === 'RC.PD.03' && kg)
-        ? ` · MP Lote: <b>${fmtNum(kg, 1)} kg</b>` : '';
+        ? ` · MP Lote: <b>${fmtNum(kg, 2)} kg</b>` : '';
       document.getElementById('shSummaryText').innerHTML =
         `Lote: <strong>${lp}</strong> (${lt}) · ${ca}${extra}`;
     }
@@ -2581,10 +2590,11 @@
         const sumCps = (cps || []).reduce((a, r) => a + (Number(r.kilos_salida) || 0), 0);
         const finalKg = sumCps > 0 ? sumCps : (Number(lotes[0].recepcion_mp_kg) || 0);
         if (finalKg > 0) {
-          document.getElementById('shCantKgLote').value = finalKg.toFixed(1);
+          document.getElementById('shCantKgLote').value = finalKg.toFixed(2);
           saveSharedHeaderLocal();
           recalcPd03();
-          showToast(`✅ Cargados ${fmtNum(finalKg, 1)} kg del lote ${lp}`);
+          renderPd03List();
+          showToast(`✅ Cargados ${fmtNum(finalKg, 2)} kg del lote ${lp}`);
         } else {
           showToast('Ese lote aún no tiene kilos registrados en RC.PD.01', true);
         }
@@ -2855,7 +2865,7 @@
     }
     function buildCurrentCpObject() {
       return {
-        cp_numero: document.getElementById('cpNumero').value.trim() || '000001',
+        cp_numero: cleanCpNum(document.getElementById('cpNumero').value) || '000001',
         fecha_recepcion: document.getElementById('cpFecha').value,
         tipo_mp: STATE.cpTipo,
         responsable_control: STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo',
@@ -2868,7 +2878,7 @@
         departamento: document.getElementById('cpDepto').value.trim(),
         provincia: document.getElementById('cpProv').value.trim(),
         municipio: document.getElementById('cpMuni').value.trim(),
-        guia_transporte: document.getElementById('cpGuia').value.trim(),
+        guia_transporte: cleanGuiaNum(document.getElementById('cpGuia').value),
         nota_venta: document.getElementById('cpNotaVenta').value.trim(),
         cfo: document.getElementById('cpCfo').value.trim(),
         codigo_certificadora: document.getElementById('cpCert').value.trim(),
@@ -3330,8 +3340,8 @@
         depto: new Set(['PANDO', 'BENI', 'LA PAZ']),
         prov: new Set(['Madre de Dios', 'Vaca Díez', 'Nicolás Suárez', 'Manuripi', 'Federico Román']),
         muni: new Set(['El Sena', 'Riberalta', 'Puerto Gonzalo Moreno', 'San Lorenzo', 'Cobija']),
-        guia: new Set(['01', '02', '03', '04', '05']),
-        notaVenta: new Set(['01', '02', '03', '04', '05']),
+        guia: new Set(['1', '2', '3', '4', '5']),
+        notaVenta: new Set(['1', '2', '3', '4', '5']),
         conductor: new Set(),
         ci: new Set(),
         placa: new Set(),
@@ -3347,7 +3357,7 @@
         if (dp.departamento) sets.depto.add(dp.departamento);
         if (dp.provincia) sets.prov.add(dp.provincia);
         if (dp.municipio) sets.muni.add(dp.municipio);
-        if (dp.guia_transporte) sets.guia.add(dp.guia_transporte);
+        if (dp.guia_transporte) sets.guia.add(cleanGuiaNum(dp.guia_transporte));
         if (dp.nota_venta) sets.notaVenta.add(dp.nota_venta);
         if (dp.conductor) {
           sets.conductor.add(dp.conductor);
@@ -3484,8 +3494,8 @@
       const totCajasAll = STATE.pd02Groups.reduce((a, x) => a + x.totCajas, 0);
       document.getElementById('pd02TotCps').textContent = totCpsAll;
       document.getElementById('pd02TotSacos').textContent = totSacosAll;
-      document.getElementById('pd02TotNeto').textContent = `${fmtNum(totNetoAll, 1)} kg`;
-      document.getElementById('pd02TotCajas').textContent = fmtNum(totCajasAll, 1);
+      document.getElementById('pd02TotNeto').textContent = `${fmtNum(totNetoAll, 2)} kg`;
+      document.getElementById('pd02TotCajas').textContent = fmtNum(totCajasAll, 2);
       box.innerHTML = buildPd02ExcelHtml();
     }
 
@@ -3508,7 +3518,7 @@
               ${lt ? `<span class="chip" style="margin-left:4px;">${lt}</span>` : ''}
               <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
               <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
-                ${dp.total_cps ?? '—'} CPs · Neto: <b>${fmtNum(r.kilos_salida, 1)} kg</b> · Cajas: <b>${r.total_cajas ?? 0}</b> · ${fmtDateLatam(r.fecha_registro)}
+                ${dp.total_cps ?? '—'} CPs · Neto: <b>${fmtNum(r.kilos_salida, 2)} kg</b> · Cajas: <b>${fmtNum((dp.totales && dp.totales.totCajas) ?? r.total_cajas ?? 0, 2)}</b> · ${fmtDateLatam(r.fecha_registro)}
               </div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -3546,21 +3556,24 @@
       const cpsResumen = g.cps.map(r => {
         const dp = r.datos_payload || {};
         const m = dp.resumen || {};
+        const nt = Number(r.kilos_salida ?? m.pesoNeto) || 0;
+        const pc = Number(m.pesoCaja) || 22.6;
+        const cj = Number(m.totalCajas ?? (pc > 0 ? nt / pc : 0)) || 0;
         return {
-          cp_numero: dp.cp_numero || r.planilla,
+          cp_numero: cleanCpNum(dp.cp_numero || r.planilla),
           fecha: dp.fecha_recepcion || r.fecha_registro,
-          guia: dp.guia_transporte || '',
+          guia: cleanGuiaNum(dp.guia_transporte),
           proveedor: dp.proveedor || '',
           lote_proveedor: dp.lote_proveedor || '',
           lote_trazabilidad: dp.lote_trazabilidad || '',
           municipio: dp.municipio || '',
           cfo: dp.cfo || '',
           sacos: Number(m.totalSacos) || 0,
-          bruto: Number(r.kilos_entrada ?? m.pesoBruto) || 0,
-          total_desc: Number(r.merma_kg ?? m.totalDesc) || 0,
-          neto: Number(r.kilos_salida ?? m.pesoNeto) || 0,
-          peso_caja: Number(m.pesoCaja) || 22.6,
-          cajas: Number(m.totalCajas ?? r.total_cajas) || 0,
+          bruto: Number((Number(r.kilos_entrada ?? m.pesoBruto) || 0).toFixed(2)),
+          total_desc: Number((Number(r.merma_kg ?? m.totalDesc) || 0).toFixed(2)),
+          neto: Number(nt.toFixed(2)),
+          peso_caja: Number(pc.toFixed(2)),
+          cajas: Number(cj.toFixed(2)),
           cumple: r.cumple_norma !== false,
         };
       });
@@ -3652,21 +3665,19 @@
       document.getElementById('pd03KgMidget').textContent = `${fmtNum(v.kMid, 0)} kg`;
       document.getElementById('pd03KgTinny').textContent = `${fmtNum(v.kTin, 0)} kg`;
       document.getElementById('pd03TotBol').textContent = `${v.totBol} bolsas`;
-      document.getElementById('pd03TotKg').textContent = `${fmtNum(v.totKg, 0)} kg`;
+      document.getElementById('pd03TotKg').textContent = `${fmtNum(v.totKg, 2)} kg`;
 
       const otherRows = STATE.loteRows.filter(r => r.id !== STATE.editingRowId);
       const prevKg = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).totKg ?? r.kilos_salida) || 0), 0);
-      const prevOtros = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).otrosKg) || 0), 0);
-      const prevHum = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).humedadKg) || 0), 0);
       const acumConHoy = prevKg + v.totKg;
-      document.getElementById('pd03AcumKg').textContent = `${fmtNum(acumConHoy, 0)} kg`;
+      document.getElementById('pd03AcumKg').textContent = `${fmtNum(acumConHoy, 2)} kg`;
 
       const cantLote = getSharedHdr().cantidad_kg_lote;
       if (cantLote > 0) {
-        const saldo = cantLote - acumConHoy - (prevOtros + v.otrosKg) - (prevHum + v.humedadKg);
-        document.getElementById('pd03SaldoKg').textContent = `${fmtNum(saldo, 1)} kg`;
+        const saldo = cantLote - acumConHoy;
+        document.getElementById('pd03SaldoKg').textContent = `${fmtNum(saldo, 2)} kg`;
       } else {
-        document.getElementById('pd03SaldoKg').textContent = 'Ingresa Cantidad Kg Lote arriba';
+        document.getElementById('pd03SaldoKg').textContent = 'Selecciona un lote arriba';
       }
     }
 
@@ -3769,19 +3780,21 @@
       document.getElementById('pd03Count').textContent = STATE.loteRows.length;
       const box = document.getElementById('pd03RowsList');
       if (!STATE.loteRows.length) { box.innerHTML = 'Sin días cargados para este lote.'; return; }
+      const cantLote = getSharedHdr().cantidad_kg_lote;
       let acum = 0;
       box.innerHTML = STATE.loteRows.map((r, i) => {
         const dp = r.datos_payload || {};
         const kg = Number(dp.totKg ?? r.kilos_salida) || 0;
         const synced = r.estado_drive === 'SINCRONIZADO';
         acum += kg;
+        const saldoTxt = cantLote > 0 ? ` · Saldo: <b>${fmtNum(cantLote - acum, 2)} kg</b>` : '';
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
             <div>
-              <strong>Día ${i + 1} (${r.fecha_registro})</strong> · Zaranda ${dp.zaranda ?? 2}
+              <strong>Día ${i + 1} (${fmtDateLatam(r.fecha_registro)})</strong> · Zaranda ${dp.zaranda ?? 2}
               <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
               <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
-                ${dp.totBol ?? '—'} bolsas = <b>${fmtNum(kg, 0)} kg</b> · Acum: ${fmtNum(acum, 0)} kg
+                ${dp.totBol ?? '—'} bolsas = <b>${fmtNum(kg, 2)} kg</b> · Acum: <b>${fmtNum(acum, 2)} kg</b>${saldoTxt}
               </div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -4723,16 +4736,16 @@
         sSc += sc; sNt += nt; sCj += cj;
         return `<tr>
           <td>${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)}</td>
-          <td class="num">${dp.guia_transporte || ''}</td>
+          <td class="num">${cleanGuiaNum(dp.guia_transporte)}</td>
           <td>${dp.proveedor || ''}</td>
           <td>${dp.lote_proveedor || ''}</td>
           <td>${dp.lote_trazabilidad || ''}</td>
           <td>${dp.municipio || ''}</td>
-          <td class="num"><b>${dp.cp_numero || r.planilla}</b></td>
+          <td class="num"><b>${cleanCpNum(dp.cp_numero || r.planilla)}</b></td>
           <td class="num">${sc}</td>
-          <td class="num"><b>${fmtNum(nt, 1)}</b></td>
-          <td class="num">${fmtNum(pc, 1)}</td>
-          <td class="num"><b>${fmtNum(cj, 1)}</b></td>
+          <td class="num"><b>${fmtNum(nt, 2)}</b></td>
+          <td class="num">${fmtNum(pc, 2)}</td>
+          <td class="num"><b>${fmtNum(cj, 2)}</b></td>
           <td>${dp.cfo || ''}</td>
         </tr>`;
       }).join('');
@@ -4747,9 +4760,9 @@
           <tr class="tot">
             <td colspan="7">TOTAL (${g.cps.length} CPs)</td>
             <td class="num">${sSc}</td>
-            <td class="num">${fmtNum(sNt, 1)}</td>
+            <td class="num">${fmtNum(sNt, 2)}</td>
             <td></td>
-            <td class="num">${fmtNum(sCj, 1)}</td>
+            <td class="num">${fmtNum(sCj, 2)}</td>
             <td></td>
           </tr>
         </table>`;
@@ -4775,20 +4788,20 @@
         sBL+=bL; sKL+=kL; sBM+=bM; sKM+=kM; sBZ+=bZ; sKZ+=kZ; sBD+=bD; sKD+=kD; sBT+=bT; sKT+=kT; sOt+=ot; sHu+=hu;
         const saldoFila = cantLote > 0 ? (cantLote - acumKg) : 0;
         return `<tr>
-          <td>${r.fecha_registro}</td><td class="num">${dp.zaranda ?? 2}</td>
+          <td>${fmtDateLatam(r.fecha_registro)}</td><td class="num">${dp.zaranda ?? 2}</td>
           <td class="num">${bL}</td><td class="num">${fmtNum(kL,0)}</td>
           <td class="num">${bM}</td><td class="num">${fmtNum(kM,0)}</td>
           <td class="num">${bZ}</td><td class="num">${fmtNum(kZ,0)}</td>
           <td class="num">${bD}</td><td class="num">${fmtNum(kD,0)}</td>
           <td class="num">${bT}</td><td class="num">${fmtNum(kT,0)}</td>
-          <td class="num">${fmtNum(ot,1)}</td><td class="num">${fmtNum(hu,1)}</td>
-          <td class="num"><b>${tB}</b></td><td class="num"><b>${fmtNum(tK,0)}</b></td>
-          <td class="num">${acumBol}</td><td class="num">${fmtNum(acumKg,0)}</td>
-          <td class="num">${cantLote > 0 ? fmtNum(saldoFila,1) : '—'}</td>
+          <td class="num">${fmtNum(ot,2)}</td><td class="num">${fmtNum(hu,2)}</td>
+          <td class="num"><b>${tB}</b></td><td class="num"><b>${fmtNum(tK,2)}</b></td>
+          <td class="num">${acumBol}</td><td class="num">${fmtNum(acumKg,2)}</td>
+          <td class="num">${cantLote > 0 ? fmtNum(saldoFila,2) : '—'}</td>
         </tr>`;
       }).join('');
 
-      const saldoFinal = cantLote > 0 ? (cantLote - acumKg - sOt - sHu) : 0;
+      const saldoFinal = cantLote > 0 ? (cantLote - acumKg) : 0;
       const lastDp03 = (STATE.loteRows[STATE.loteRows.length - 1] || {}).datos_payload || {};
       const fCtrl03 = STATE.currentFirma || lastDp03.firma_control || null;
       const fSeg03 = lastDp03.firma_seguimiento || null;
@@ -4796,7 +4809,7 @@
         <table class="cp-sheet">
           <tr><th colspan="4">BENEFICIADORA INGAMA</th><th colspan="11">REGISTRO: PRE - LIMPIEZA Y CLASIFICADO</th><th colspan="4">RC.PD.03 · Rev. 01</th></tr>
           <tr><td colspan="6"><b>Resp. Control:</b> ${hdr.responsable_control || '—'} · ${renderFirmaImgHtml(fCtrl03, 'Sin firmar')}</td><td colspan="6"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'} · ${renderFirmaImgHtml(fSeg03, '⏳ Pendiente autorización')}</td><td colspan="4"><b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="3"><b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'}</td></tr>
-          <tr><td colspan="8"><b>Transportista:</b> ${hdr.transportista || '—'} · <b>Camión Apto:</b> ${hdr.camion_apto}</td><td colspan="5"><b>Característica:</b> ${hdr.caracteristica}</td><td colspan="6"><b>Cantidad Kg Lote:</b> ${fmtNum(cantLote, 1)} kg</td></tr>
+          <tr><td colspan="8"><b>Transportista:</b> ${hdr.transportista || '—'} · <b>Camión Apto:</b> ${hdr.camion_apto}</td><td colspan="5"><b>Característica:</b> ${hdr.caracteristica}</td><td colspan="6"><b>Cantidad Kg Lote:</b> ${fmtNum(cantLote, 2)} kg</td></tr>
           <tr>
             <th rowspan="2">FECHA</th><th rowspan="2">No. Zaranda</th>
             <th colspan="2">LARGE</th><th colspan="2">MEDIUM</th><th colspan="2">MEZCLADA</th><th colspan="2">MIDGET</th><th colspan="2">TINNY</th>
@@ -4813,10 +4826,10 @@
             <td class="num">${sBZ}</td><td class="num">${fmtNum(sKZ,0)}</td>
             <td class="num">${sBD}</td><td class="num">${fmtNum(sKD,0)}</td>
             <td class="num">${sBT}</td><td class="num">${fmtNum(sKT,0)}</td>
-            <td class="num">${fmtNum(sOt,1)}</td><td class="num">${fmtNum(sHu,1)}</td>
-            <td class="num">${acumBol}</td><td class="num">${fmtNum(acumKg,0)}</td>
+            <td class="num">${fmtNum(sOt,2)}</td><td class="num">${fmtNum(sHu,2)}</td>
+            <td class="num">${acumBol}</td><td class="num">${fmtNum(acumKg,2)}</td>
             <td></td><td></td>
-            <td class="num">${cantLote > 0 ? fmtNum(saldoFinal,1) : '—'}</td>
+            <td class="num">${cantLote > 0 ? fmtNum(saldoFinal,2) : '—'}</td>
           </tr>
         </table>`;
     }

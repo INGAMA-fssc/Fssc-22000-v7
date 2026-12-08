@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ingama-planta-v25';
+const CACHE_NAME = 'ingama-planta-v26';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/logo.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {

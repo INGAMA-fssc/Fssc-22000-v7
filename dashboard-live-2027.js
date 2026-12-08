@@ -1297,19 +1297,22 @@
       const pc = Number(m.pesoCaja) || 22.6;
       const cj = Number(m.totalCajas ?? r.total_cajas) || 0;
       sSc += sc; sNt += nt; sCj += cj;
+      const cpClean = String(dp.cp_numero || r.planilla || '').trim().replace(/^P-/i, '');
+      const guiaRaw = String(dp.guia_transporte || '').trim();
+      const guiaClean = /^\d+$/.test(guiaRaw) ? String(parseInt(guiaRaw, 10)) : guiaRaw;
       return `
         <tr style="cursor:pointer;" onclick="window.INGAMA_LIVE.openPreview('${r.id}')" title="Clic para abrir planilla oficial RC.PD.01">
           <td>${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)}</td>
-          <td class="lv-num">${esc(dp.guia_transporte || '')}</td>
+          <td class="lv-num">${esc(guiaClean)}</td>
           <td>${esc(dp.proveedor || '')}</td>
           <td><b>${esc(dp.lote_proveedor || '')}</b></td>
           <td>${esc(dp.lote_trazabilidad || '')}</td>
           <td>${esc(dp.municipio || '')}</td>
-          <td class="lv-num"><b>${esc(dp.cp_numero || r.planilla)}</b></td>
+          <td class="lv-num"><b>${esc(cpClean)}</b></td>
           <td class="lv-num">${sc}</td>
-          <td class="lv-num"><b>${fmtNum(nt, 1)}</b></td>
-          <td class="lv-num">${fmtNum(pc, 1)}</td>
-          <td class="lv-num"><b>${fmtNum(cj, 1)}</b></td>
+          <td class="lv-num"><b>${fmtNum(nt, 2)}</b></td>
+          <td class="lv-num">${fmtNum(pc, 2)}</td>
+          <td class="lv-num"><b>${fmtNum(cj, 2)}</b></td>
           <td>${esc(dp.cfo || '')}</td>
           <td>${isApproved(r) ? '<span class="lv-chip ok">✅ Aprobado</span>' : '<span class="lv-chip warn">⏳ Pend.</span>'}</td>
         </tr>`;
@@ -1339,9 +1342,9 @@
               <tr class="lv-tot">
                 <td colspan="7">TOTAL CONSOLIDADO (${list.length} CPs)</td>
                 <td class="lv-num">${sSc}</td>
-                <td class="lv-num">${fmtNum(sNt, 1)}</td>
+                <td class="lv-num">${fmtNum(sNt, 2)}</td>
                 <td></td>
-                <td class="lv-num">${fmtNum(sCj, 1)}</td>
+                <td class="lv-num">${fmtNum(sCj, 2)}</td>
                 <td colspan="2"></td>
               </tr>
             </tbody>
