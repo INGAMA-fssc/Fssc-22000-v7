@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ingama-dashboard-v1';
+const CACHE_NAME = 'ingama-dashboard-v2';
 const ASSETS = ['/', '/index.html', '/dashboard-live-2027.js', '/manifest.json', '/icon-192.png', '/icon-512.png', '/logo.png'];
 
 self.addEventListener('install', (event) => {

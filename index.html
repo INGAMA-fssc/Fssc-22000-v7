@@ -2960,15 +2960,7 @@ html[data-theme="light"] .login-error {
   <div class="login-card" id="loginCard">
 
     <div class="login-logo">
-
-      <div class="login-logo-circle">
-
-        i
-
-        <div class="login-logo-dot"></div>
-
-      </div>
-
+      <img src="/icon-192.png" alt="INGAMA" style="width:82px; height:82px; border-radius:20px; box-shadow:0 10px 28px rgba(10,36,99,0.38); object-fit:cover; background:#fff;">
     </div>
 
     <div class="login-title">INGAMA</div>
@@ -3035,6 +3027,10 @@ html[data-theme="light"] .login-error {
 
     </button>
 
+    <button type="button" id="btnInstallLoginPwa" onclick="window.INGAMA_LIVE && window.INGAMA_LIVE.installPwa()" style="width:100%; margin-top:10px; padding:10px 14px; border-radius:12px; border:1.5px solid rgba(56,189,248,0.45); background:rgba(10,36,99,0.22); color:#E0F2FE; font-weight:700; font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <span>📲</span> Instalar Dashboard INGAMA en este dispositivo
+    </button>
+
   </div>
 
 </div>
@@ -3083,12 +3079,12 @@ html[data-theme="light"] .login-error {
 
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
 
-      <div>
-
-        <div class="sb-badge">FSSC 22000 v6</div>
-
-        <div class="sb-name">INGAMA <em>Beneficiadora</em></div>
-
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="/icon-192.png" alt="INGAMA" style="width:42px; height:42px; border-radius:10px; object-fit:cover; background:#fff; flex-shrink:0; box-shadow:0 3px 10px rgba(0,0,0,0.25);">
+        <div>
+          <div class="sb-badge">FSSC 22000 v6</div>
+          <div class="sb-name">INGAMA <em>Beneficiadora</em></div>
+        </div>
       </div>
 
       <button class="sb-close-btn" onclick="toggleSidebar()" title="Ocultar panel izquierdo">☰</button>
@@ -3442,7 +3438,7 @@ html[data-theme="light"] .login-error {
 
     <div class="tb-right" style="display:flex;align-items:center;gap:12px">
 
-      <button type="button" id="btnInstallDashPwa" onclick="window.INGAMA_LIVE && window.INGAMA_LIVE.installPwa()" style="display:none; align-items:center; gap:6px; background:#0A2463; color:#fff; border:1px solid rgba(255,255,255,0.2); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer;">📲 Instalar App</button>
+      <button type="button" id="btnInstallDashPwa" onclick="window.INGAMA_LIVE && window.INGAMA_LIVE.installPwa()" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg,#0A2463,#1D4ED8); color:#fff; border:1px solid rgba(255,255,255,0.25); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; box-shadow:0 2px 8px rgba(10,36,99,0.25);">📲 Instalar App</button>
 
       <div class="theme-switch"><button id="themeLight" class="active" onclick="setTheme('light')">☀️ Claro</button><button id="themeDark" onclick="setTheme('dark')">🌙 Oscuro</button></div>
 
@@ -25440,7 +25436,7 @@ function exportProdTabFlujoToWord() {
 }
 </script>
 
-<script src="/dashboard-live-2027.js?v=1"></script>
+<script src="/dashboard-live-2027.js?v=2"></script>
 </body>
 
 </html>
