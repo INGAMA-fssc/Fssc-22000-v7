@@ -1,7 +1,7 @@
 /**
  * =========================================================================
- * INGAMA DASHBOARD — CENTRO DE CONTROL EN VIVO 2027 (FSSC 22000 v6)
- * 100% Supabase en Vivo (Cero Scrapers) · 6 Perfiles (incl. RRHH) · Firma 2
+ * INGAMA — CENTRO EJECUTIVO EN VIVO 2027 (FSSC 22000 v6 → v7 · ISO 22002:2025)
+ * 100% Supabase en Tiempo Real · 6 Perfiles Ejecutivos · Chart.js · Firma 2
  * =========================================================================
  */
 (function () {
@@ -22,96 +22,105 @@
   const LIVE_STATE = {
     rows: [],
     catalogo: [],
+    personal: [],
     lastSyncAt: null,
     loading: false,
     loadedOnce: false,
-    subtab: 'mapa', // 'mapa' | 'aprobaciones' | 'recepcion' | 'trazabilidad' | 'rrhh'
-    filterStatus: 'PENDIENTE', // 'PENDIENTE' | 'APROBADO' | 'TODOS'
+    subtab: 'ejecutivo', // 'ejecutivo' | 'mapa' | 'aprobaciones' | 'recepcion' | 'trazabilidad' | 'rrhh'
+    filterStatus: 'PENDIENTE',
     searchQuery: '',
-    previewRole: 'ADMIN', // 'ADMIN' | 'GERENTE_GENERAL' | 'GERENTE_ADM' | 'JEFE_CALIDAD' | 'RRHH' | 'ASESOR'
+    previewRole: 'ADMIN',
     activeApproveRow: null,
     firmaHasStroke: false,
     savedFirma2: null,
+    charts: {},
   };
 
-  const PPR_CLAUSES_OFFICIAL = [
-    { key: '8.2.4_a', code: '8.2.4 a,b', icon: '🏭', title: 'Infraestructuras y Layout', filter: 'ppr01', btn: 'sb-ppr01', owner: 'Producción / Mant.' },
-    { key: '8.2.4_b', code: '8.2.4 c', icon: '💧', title: 'Servicios (Agua, Aire, Energía)', filter: 'ppr02', btn: 'sb-ppr02', owner: 'Mantenimiento' },
-    { key: '8.2.4_c', code: '8.2.4 d', icon: '🐛', title: 'Control de Plagas y Residuos', filter: 'ppr03', btn: 'sb-ppr03', owner: 'Calidad' },
-    { key: '8.2.4_d', code: '8.2.4 e', icon: '🔧', title: 'Idoneidad y Mantenimiento', filter: 'ppr04', btn: 'sb-ppr04', owner: 'Mantenimiento' },
-    { key: '8.2.4_e', code: '8.2.4 f', icon: '🤝', title: 'Gestión de Proveedores', filter: 'ppr05', btn: 'sb-ppr05', owner: 'Gerencia Adm.' },
-    { key: '8.2.4_f', code: '8.2.4 g', icon: '📦', title: 'Materiales Comprados', filter: 'ppr06', btn: 'sb-ppr06', owner: 'Almacén / Adm.' },
-    { key: '8.2.4_g', code: '8.2.4 h', icon: '🚫', title: 'Contaminación Cruzada y Alérgenos', filter: 'ppr07', btn: 'sb-ppr07', owner: 'Calidad' },
-    { key: '8.2.4_h', code: '8.2.4 i', icon: '🧹', title: 'Sanitización (Limpieza POES)', filter: 'ppr08', btn: 'sb-ppr08', owner: 'Calidad / Planta' },
-    { key: '8.2.4_i', code: '8.2.4 j', icon: '👥', title: 'Higiene del Personal y EPP', filter: 'ppr09', btn: 'sb-ppr09', owner: 'RRHH / Calidad' },
-    { key: '8.2.4_j', code: '8.2.4 k', icon: '🏷️', title: 'Información del Producto y Rotulado', filter: 'ppr10', btn: 'sb-ppr10', owner: 'Calidad / Empaque' },
-    { key: '8.2.4_k', code: '8.2.4 +', icon: '🚚', title: 'Transporte, Almacenamiento y Quebradizos', filter: 'ppr11', btn: 'sb-ppr11', owner: 'Producción / Calidad' },
+  // Mapeo dual ISO/TS 22002-1 (v6) -> ISO 22002-100:2025 + ISO 22002-1:2025 (FSSC 22000 v7)
+  const PPR_CLAUSES_V7 = [
+    { key: '8.2.4_a', v6: '8.2.4 a,b', v7: 'ISO 22002-100 §5–6', icon: '🏭', title: 'Infraestructuras, Edificios y Layout', filter: 'ppr01', btn: 'sb-ppr01', owner: 'Producción / Mant.' },
+    { key: '8.2.4_b', v6: '8.2.4 c', v7: 'ISO 22002-100 §7', icon: '💧', title: 'Suministros: Agua, Aire y Energía', filter: 'ppr02', btn: 'sb-ppr02', owner: 'Mantenimiento' },
+    { key: '8.2.4_c', v6: '8.2.4 d', v7: 'ISO 22002-100 §8 & §13', icon: '🛡️', title: 'Manejo de Residuos y Control Vectorial', filter: 'ppr03', btn: 'sb-ppr03', owner: 'Calidad' },
+    { key: '8.2.4_d', v6: '8.2.4 e', v7: 'ISO 22002-100 §9', icon: '🔧', title: 'Idoneidad, Calibración y Mantenimiento', filter: 'ppr04', btn: 'sb-ppr04', owner: 'Mantenimiento' },
+    { key: '8.2.4_e', v6: '8.2.4 f', v7: 'ISO 22002-100 §10.1', icon: '🤝', title: 'Evaluación y Aprobación de Proveedores', filter: 'ppr05', btn: 'sb-ppr05', owner: 'Gerencia Adm.' },
+    { key: '8.2.4_f', v6: '8.2.4 g', v7: 'ISO 22002-100 §10.2', icon: '📦', title: 'Recepción de Materiales e Insumos', filter: 'ppr06', btn: 'sb-ppr06', owner: 'Almacén / Adm.' },
+    { key: '8.2.4_g', v6: '8.2.4 h', v7: 'ISO 22002-1:2025 §11', icon: '🔄', title: 'Prevención de Contaminación Cruzada', filter: 'ppr07', btn: 'sb-ppr07', owner: 'Calidad' },
+    { key: '8.2.4_h', v6: '8.2.4 i', v7: 'ISO 22002-100 §12', icon: '🧹', title: 'Limpieza, Saneamiento y Validación POES', filter: 'ppr08', btn: 'sb-ppr08', owner: 'Calidad / Planta' },
+    { key: '8.2.4_i', v6: '8.2.4 j', v7: 'ISO 22002-100 §14', icon: '👥', title: 'Higiene del Personal, Salud e Indumentaria', filter: 'ppr09', btn: 'sb-ppr09', owner: 'RRHH / Calidad' },
+    { key: '8.2.4_j', v6: '8.2.4 k', v7: 'ISO 22002-1:2025 §16', icon: '🏷️', title: 'Información del Producto y Trazabilidad', filter: 'ppr10', btn: 'sb-ppr10', owner: 'Calidad / Empaque' },
+    { key: '8.2.4_k', v6: '8.2.4 +', v7: 'ISO 22002-100 §15', icon: '🚚', title: 'Almacenamiento, Despacho y Materiales Frágiles', filter: 'ppr11', btn: 'sb-ppr11', owner: 'Producción / Calidad' },
   ];
 
   const ROLE_CONFIG = {
     ADMIN: {
       label: '👑 Administrador',
-      badge: 'ACCESO TOTAL',
-      color: '#0A2463',
-      desc: 'Control completo del sistema FSSC 22000 v6: todos los módulos en vivo 2027, trazabilidad 360°, autorizaciones Firma 2, RRHH, Calidad y configuración de perfiles.',
+      eyebrow: 'GOBERNANZA DIGITAL SGIA · ACCESO MAESTRO',
+      headline: 'Centro de Mando Integral FSSC 22000 v7',
+      normRef: 'ISO 22000:2018 + ISO 22002:2025 + FSSC v7 Gobernanza Digital',
+      desc: 'Supervisión total en tiempo real de Producción, Calidad, PPRs ISO 22002:2025, RRHH, integridad de datos digitales y doble firma sincronizada con Google Drive.',
       canApprove: true,
-      defaultSubtab: 'mapa',
-      tabs: ['mapa', 'aprobaciones', 'recepcion', 'trazabilidad', 'rrhh'],
+      defaultSubtab: 'ejecutivo',
+      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'rrhh', 'mapa'],
       pillars: ['produccion', 'calidad', 'ppr', 'rrhh', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
     },
     GERENTE_GENERAL: {
       label: '🏢 Gerente General',
-      badge: 'DIRECCIÓN EJECUTIVA',
-      color: '#1D4ED8',
-      desc: 'Resumen ejecutivo de zafra 2027: volumen recibido en vivo, rendimientos y saldos por lote, alertas críticas, cumplimiento SGIA y Revisión por la Dirección.',
+      eyebrow: 'ALTA DIRECCIÓN · CLÁUSULAS §5 & §9.3',
+      headline: 'Tablero Estratégico de Zafra y Desempeño SGIA',
+      normRef: 'ISO 22000 §5.1 Liderazgo · §9.3 Revisión Dirección · FSSC v7 2.5.16 Desperdicios (FLW)',
+      desc: 'Indicadores macro de volumen acopiado, eficiencia y mermas reales (ODS/FLW v7), liberación de lotes, cultura organizacional y preparación para auditoría v7.',
       canApprove: true,
-      defaultSubtab: 'mapa',
-      tabs: ['mapa', 'aprobaciones', 'recepcion', 'trazabilidad'],
+      defaultSubtab: 'ejecutivo',
+      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'mapa'],
       pillars: ['produccion', 'calidad', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-parent-mejora'],
     },
     GERENTE_ADM: {
       label: '📊 Gerente Adm.',
-      badge: 'ADMINISTRACIÓN',
-      color: '#0F766E',
-      desc: 'Control administrativo y operativo: recepción de castaña por proveedor (RC.PD.01 / RC.PD.02), guías, CFO, sacos, kilos netos, cajas, almacén y gestión de proveedores.',
+      eyebrow: 'CADENA DE ABASTECIMIENTO · ISO 22002-100 §10 & §15',
+      headline: 'Control de Acopio, Proveedores e Inventarios',
+      normRef: 'ISO 22002-100:2025 §10 Compras · RC.PD.01 / RC.PD.02 / RC.PD.07 Kardex',
+      desc: 'Consolidado ejecutivo por proveedor, control de sacos, kilos brutos vs descuentos vs kilos netos, cajas equivalentes, certificados CFO, guías y depósitos.',
       canApprove: false,
-      defaultSubtab: 'recepcion',
-      tabs: ['mapa', 'recepcion', 'trazabilidad'],
+      defaultSubtab: 'ejecutivo',
+      tabs: ['ejecutivo', 'recepcion', 'trazabilidad', 'mapa'],
       pillars: ['produccion', 'ppr'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control'],
     },
     JEFE_CALIDAD: {
       label: '🔬 Jefe de Calidad',
-      badge: 'FIRMA 2 · INOCUIDAD',
-      color: '#047857',
-      desc: 'Control de inocuidad y autorización oficial (Firma 2 — Seguimiento): registros RC.CC, HACCP/PCCs, PPRs §8.2.4, Salidas No Conformes y Trazabilidad 360°.',
+      eyebrow: 'LÍDER EQUIPO DE INOCUIDAD · §8.5.4 HACCP & FIRMA 2',
+      headline: 'Verificación Operacional, Liberación y Control PCC/PPRO',
+      normRef: 'ISO 22000 §8.5 · ISO 22002-1:2025 · FSSC v7 2.5.7 Monitoreo Ambiental',
+      desc: 'Autorización oficial con Firma 2 (Seguimiento), verificación higiénica de transporte en recepción, control de mermas por impurezas/corte, PCCs y registros RC.CC.',
       canApprove: true,
-      defaultSubtab: 'aprobaciones',
-      tabs: ['mapa', 'aprobaciones', 'recepcion', 'trazabilidad'],
+      defaultSubtab: 'ejecutivo',
+      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'mapa'],
       pillars: ['produccion', 'calidad', 'ppr', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
     },
     RRHH: {
       label: '👥 RRHH',
-      badge: 'GESTIÓN HUMANA · §7.2',
-      color: '#7C3AED',
-      desc: 'Gestión de personas e inocuidad: Higiene del Personal y EPP (§8.2.4 j), Cultura de Inocuidad (FSSC 2.5.8), Plan de Capacitación BPM/HACCP y vigencia de Carnets Sanitarios.',
+      eyebrow: 'COMPETENCIA Y CULTURA · §7.2 & FSSC v7 2.5.8',
+      headline: 'Gestión de Competencias, Higiene y Cultura de Inocuidad',
+      normRef: 'ISO 22000 §7.2 Competencia · ISO 22002-100 §14 Higiene · FSSC v7 2.5.8 Cultura Conductual',
+      desc: 'Matriz real de personal habilitado en planta, cumplimiento de higiene e indumentaria, programa anual de capacitación BPM/HACCP, carnets sanitarios y evidencia conductual.',
       canApprove: false,
-      defaultSubtab: 'rrhh',
-      tabs: ['mapa', 'rrhh'],
+      defaultSubtab: 'ejecutivo',
+      tabs: ['ejecutivo', 'rrhh', 'mapa'],
       pillars: ['rrhh', 'ppr', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-ppr', 'sb-parent-reqs'],
     },
     ASESOR: {
       label: '📋 Asesor FSSC',
-      badge: 'AUDITORÍA · SOLO LECTURA',
-      color: '#B45309',
-      desc: 'Vista de auditoría normativa FSSC 22000 v6 (solo lectura): cláusulas ISO 22000, PPRs §8.2.4, Plan HACCP, evidencias con doble firma, CAPA y Trazabilidad 360°.',
+      eyebrow: 'AUDITORÍA Y TRANSICIÓN · FSSC 22000 v6 → v7',
+      headline: 'Evaluación de Conformidad, Evidencia Digital y Brechas v7',
+      normRef: 'Esquema FSSC 22000 v7 (Mayo 2026) · GFSI v2024 · Ventana Mayo 2027 – Abril 2028',
+      desc: 'Revisión independiente (solo lectura) de trazabilidad digital inalterable, doble firma electrónica, balance de masa por lote y transición a ISO 22002:2025.',
       canApprove: false,
-      defaultSubtab: 'mapa',
-      tabs: ['mapa', 'aprobaciones', 'recepcion', 'trazabilidad', 'rrhh'],
+      defaultSubtab: 'ejecutivo',
+      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'rrhh', 'mapa'],
       pillars: ['produccion', 'calidad', 'ppr', 'rrhh', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
     },
@@ -164,152 +173,164 @@
     return dp.estado_aprobacion === 'APROBADO' && Boolean(dp.firma_seguimiento);
   }
 
+  function destroyCharts() {
+    Object.keys(LIVE_STATE.charts).forEach(k => {
+      try { if (LIVE_STATE.charts[k]) LIVE_STATE.charts[k].destroy(); } catch (_) {}
+    });
+    LIVE_STATE.charts = {};
+  }
+
   function injectStyles() {
     if (document.getElementById('live2027Styles')) return;
     const st = document.createElement('style');
     st.id = 'live2027Styles';
     st.textContent = `
-      .lv-wrap { max-width: 1400px; margin: 0 auto; padding: 4px 2px 48px; }
+      .lv-wrap { max-width: 1420px; margin: 0 auto; padding: 2px 2px 48px; }
 
-      /* Hero Ejecutivo */
-      .lv-hero {
-        position: relative; overflow: hidden;
-        display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
-        background: linear-gradient(135deg, #071A4B 0%, #0A2463 52%, #134E4A 100%);
-        color:#fff; border-radius:18px; padding:20px 24px; margin-bottom:16px;
-        box-shadow:0 14px 34px rgba(10,36,99,0.24); border:1px solid rgba(255,255,255,0.12);
+      /* Encabezado Editorial Ejecutivo (armonizado con SGIA) */
+      .lv-top-bar {
+        display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;
+        padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--border, #E5E7EB);
       }
-      .lv-hero::after {
-        content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px;
-        background:radial-gradient(circle, rgba(16,185,129,0.25) 0%, transparent 70%); pointer-events:none;
+      .lv-eyebrow {
+        font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.14em;
+        color:var(--accent, #059669); display:flex; align-items:center; gap:8px; margin-bottom:4px;
       }
-      .lv-hero-left { display:flex; align-items:center; gap:14px; position:relative; z-index:1; }
-      .lv-hero-logo { width:52px; height:52px; border-radius:14px; background:#fff; object-fit:cover; box-shadow:0 6px 18px rgba(0,0,0,0.28); flex-shrink:0; }
-      .lv-hero h2 { margin:0; font-size:20px; font-weight:800; letter-spacing:-0.015em; color:#fff; line-height:1.2; }
-      .lv-hero p { margin:5px 0 0; font-size:12.5px; color:rgba(226,232,240,0.9); }
-      .lv-live-pill { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; background:rgba(16,185,129,0.2); border:1px solid rgba(52,211,153,0.45); color:#6EE7B7; padding:3px 10px; border-radius:999px; margin-bottom:5px; }
-      .lv-live-dot { width:7px; height:7px; border-radius:50%; background:#34D399; box-shadow:0 0 8px #34D399; }
-      .lv-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; position:relative; z-index:1; }
+      .lv-pulse { width:8px; height:8px; border-radius:50%; background:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,0.22); display:inline-block; }
+      .lv-h1 {
+        font-family:var(--serif, "Fraunces", Georgia, serif); font-size:26px; font-weight:700;
+        color:var(--ink, #111827); margin:0; line-height:1.2; letter-spacing:-0.01em;
+      }
+      .lv-norm-sub {
+        font-size:12.5px; color:var(--ink3, #6B7280); margin-top:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+      }
+
+      /* Selector de Perfiles Estilo Enterprise */
+      .lv-role-shell {
+        background:var(--bg-elevated, #FFFFFF); border:1px solid var(--border, #E5E7EB);
+        border-radius:14px; padding:12px 16px; margin-bottom:16px; box-shadow:var(--shadow-sm);
+      }
+      .lv-role-tabs { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+      .lv-role-tab {
+        border:1px solid var(--border, #E5E7EB); background:var(--bg, #F9FAFB); color:var(--ink2, #374151);
+        border-radius:9px; padding:7px 13px; font-size:12.5px; font-weight:700; cursor:pointer; transition:all .15s;
+      }
+      .lv-role-tab:hover { border-color:var(--accent, #059669); color:var(--ink, #111827); }
+      .lv-role-tab.active {
+        background:linear-gradient(135deg, #064E3B 0%, #0A2463 100%); color:#FFFFFF; border-color:transparent;
+        box-shadow:0 4px 12px rgba(6,78,59,0.22);
+      }
+      .lv-role-context {
+        margin-top:10px; padding-top:10px; border-top:1px solid var(--border-soft, #F3F4F6);
+        display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+        font-size:12.5px; color:var(--ink2, #374151);
+      }
+
+      /* Tarjetas KPI Estilo .stat Nativo */
+      .lv-stat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:16px; }
+      .lv-stat {
+        background:var(--bg-elevated, #FFFFFF); border:1px solid var(--border, #E5E7EB);
+        border-radius:12px; padding:16px 18px; box-shadow:var(--shadow-sm); position:relative; overflow:hidden;
+      }
+      .lv-stat::before { content:""; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--stat-accent, #059669); }
+      .lv-stat-lbl { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink3, #6B7280); }
+      .lv-stat-val { font-family:var(--serif, "Fraunces", Georgia, serif); font-size:28px; font-weight:700; color:var(--ink, #111827); margin:4px 0 3px; line-height:1.15; }
+      .lv-stat-foot { font-size:12px; color:var(--ink3, #6B7280); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+
+      /* Barra de Sub-vistas */
+      .lv-nav {
+        display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; padding:5px;
+        background:var(--bg-muted, #F3F4F6); border:1px solid var(--border, #E5E7EB); border-radius:11px;
+      }
+      .lv-nav-btn {
+        border:none; background:transparent; color:var(--ink2, #374151); border-radius:8px;
+        padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; transition:all .15s;
+      }
+      .lv-nav-btn:hover { color:var(--ink, #111827); }
+      .lv-nav-btn.active { background:var(--bg-elevated, #FFFFFF); color:var(--ink, #111827); box-shadow:var(--shadow-sm); }
+
+      /* Paneles Ejecutivos de 2 Columnas */
+      .lv-split { display:grid; grid-template-columns:1.35fr 1fr; gap:16px; margin-bottom:16px; }
+      @media (max-width: 980px) { .lv-split { grid-template-columns:1fr; } }
+      .lv-panel {
+        background:var(--bg-elevated, #FFFFFF); border:1px solid var(--border, #E5E7EB);
+        border-radius:14px; padding:18px 20px; margin-bottom:16px; box-shadow:var(--shadow-sm);
+      }
+      .lv-panel-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+      .lv-panel-title { font-family:var(--serif, "Fraunces", Georgia, serif); font-size:17px; font-weight:700; color:var(--ink, #111827); display:flex; align-items:center; gap:8px; }
+      .lv-panel-sub { font-size:12px; color:var(--ink3, #6B7280); }
+      .lv-chart-box { position:relative; height:235px; width:100%; }
 
       /* Botones */
-      .lv-btn { border:1px solid transparent; border-radius:10px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:all .15s; font-family:inherit; }
-      .lv-btn-primary { background:#10B981; color:#042F2E; }
-      .lv-btn-primary:hover { background:#34D399; transform:translateY(-1px); }
-      .lv-btn-navy { background:#0A2463; color:#fff; }
-      .lv-btn-navy:hover { background:#154399; }
+      .lv-btn { border:1px solid transparent; border-radius:9px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:all .15s; font-family:inherit; }
+      .lv-btn-primary { background:#059669; color:#FFFFFF; }
+      .lv-btn-primary:hover { background:#047857; }
+      .lv-btn-navy { background:#0A2463; color:#FFFFFF; }
+      .lv-btn-navy:hover { background:#1E3A8A; }
       .lv-btn-ghost { background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.28); }
-      .lv-btn-ghost:hover { background:rgba(255,255,255,0.24); }
-      .lv-btn-outline { background:var(--panel, #fff); color:var(--ink, #0F172A); border-color:var(--border, #CBD5E1); }
-      .lv-btn-outline:hover { border-color:#1D4ED8; color:#1D4ED8; }
+      .lv-btn-outline { background:var(--bg-elevated, #FFFFFF); color:var(--ink, #111827); border-color:var(--border, #D1D5DB); }
+      .lv-btn-outline:hover { border-color:#059669; color:#059669; }
 
-      /* Barra de 6 Perfiles */
-      .lv-rolebar {
-        background:var(--panel, #fff); border:1px solid var(--border, #E2E8F0);
-        border-radius:14px; padding:12px 16px; margin-bottom:16px;
-        box-shadow:0 2px 10px rgba(15,23,42,0.04);
-      }
-      .lv-role-row { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
-      .lv-role-pill {
-        border:1px solid var(--border, #CBD5E1); background:transparent; color:var(--ink, #1E293B);
-        border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; transition:all .15s;
-      }
-      .lv-role-pill:hover { border-color:#0A2463; }
-      .lv-role-pill.active { background:#0A2463; color:#fff; border-color:#0A2463; box-shadow:0 4px 12px rgba(10,36,99,0.22); }
-      .lv-role-desc {
-        margin-top:9px; padding:8px 12px; border-radius:10px; font-size:12.5px;
-        background:rgba(10,36,99,0.06); border-left:3.5px solid #0A2463; color:var(--ink, #1E293B);
-        display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
-      }
-      :root[data-theme="dark"] .lv-role-desc { background:rgba(56,189,248,0.08); border-left-color:#38BDF8; color:#E2E8F0; }
+      /* Chips y Estados */
+      .lv-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:var(--bg-muted, #F3F4F6); color:var(--ink2, #374151); border:1px solid var(--border, #E5E7EB); }
+      .lv-chip.ok { background:#ECFDF5; color:#065F46; border-color:#A7F3D0; }
+      .lv-chip.warn { background:#FFFBEB; color:#92400E; border-color:#FDE68A; }
+      .lv-chip.blue { background:#EFF6FF; color:#1E40AF; border-color:#BFDBFE; }
+      .lv-chip.gold { background:#FEFCE8; color:#854D0E; border-color:#FEF08A; }
+      :root[data-theme="dark"] .lv-chip.ok { background:rgba(16,185,129,0.15); color:#6EE7B7; border-color:rgba(16,185,129,0.3); }
+      :root[data-theme="dark"] .lv-chip.warn { background:rgba(245,158,11,0.15); color:#FCD34D; border-color:rgba(245,158,11,0.3); }
+      :root[data-theme="dark"] .lv-chip.blue { background:rgba(59,130,246,0.15); color:#93C5FD; border-color:rgba(59,130,246,0.3); }
+      :root[data-theme="dark"] .lv-chip.gold { background:rgba(212,175,55,0.16); color:#FDE047; border-color:rgba(212,175,55,0.35); }
 
-      /* KPIs Ejecutivos */
-      .lv-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(215px, 1fr)); gap:12px; margin-bottom:16px; }
-      .lv-kpi {
-        background:var(--panel, #fff); border:1px solid var(--border, #E2E8F0);
-        border-radius:14px; padding:15px 17px; position:relative; overflow:hidden;
-        box-shadow:0 2px 10px rgba(15,23,42,0.04);
+      /* Grids de Arquitectura FSSC v7 */
+      .lv-grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; }
+      .lv-grid-4 { display:grid; grid-template-columns:repeat(auto-fill, minmax(235px, 1fr)); gap:10px; }
+      .lv-box {
+        border:1px solid var(--border, #E5E7EB); border-radius:12px; padding:14px 16px;
+        background:var(--bg, #F9FAFB); display:flex; flex-direction:column; gap:7px; transition:all .15s;
       }
-      .lv-kpi-bar { position:absolute; top:0; left:0; right:0; height:3.5px; }
-      .lv-kpi-lbl { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--ink2, #64748B); }
-      .lv-kpi-val { font-size:25px; font-weight:800; color:var(--ink, #0F172A); margin-top:4px; font-family:'JetBrains Mono', monospace; }
-      .lv-kpi-sub { font-size:12px; color:var(--ink2, #64748B); margin-top:3px; }
+      :root[data-theme="dark"] .lv-box { background:rgba(17,24,39,0.65); }
+      .lv-box.clickable { cursor:pointer; }
+      .lv-box.clickable:hover { border-color:var(--accent, #10B981); transform:translateY(-1px); box-shadow:var(--shadow-md); }
+      .lv-box-code { font-family:var(--mono, monospace); font-size:11px; font-weight:700; color:var(--accent, #059669); }
+      .lv-box-title { font-size:13.5px; font-weight:800; color:var(--ink, #111827); }
+      .lv-box-desc { font-size:12px; color:var(--ink3, #6B7280); line-height:1.45; }
 
-      /* Sub-pestañas */
-      .lv-subtabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; padding:5px; background:var(--panel, #fff); border:1px solid var(--border, #E2E8F0); border-radius:13px; }
-      .lv-subtab { border:none; background:transparent; color:var(--ink2, #475569); border-radius:9px; padding:9px 14px; font-size:13px; font-weight:700; cursor:pointer; transition:all .15s; display:inline-flex; align-items:center; gap:6px; }
-      .lv-subtab:hover { background:rgba(10,36,99,0.07); color:var(--ink, #0F172A); }
-      .lv-subtab.active { background:#0A2463; color:#fff; box-shadow:0 4px 12px rgba(10,36,99,0.22); }
-      :root[data-theme="dark"] .lv-subtab.active { background:#1D4ED8; color:#fff; }
-
-      /* Tarjetas y Grid de Cláusulas FSSC 2027 */
-      .lv-card { background:var(--panel, #fff); border:1px solid var(--border, #E2E8F0); border-radius:15px; padding:18px; margin-bottom:16px; box-shadow:0 2px 12px rgba(15,23,42,0.04); }
-      .lv-sec-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-      .lv-sec-title { font-size:16px; font-weight:800; color:var(--ink, #0F172A); display:flex; align-items:center; gap:8px; }
-      .lv-pillar-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:14px; margin-bottom:16px; }
-      .lv-pillar {
-        background:var(--panel, #fff); border:1px solid var(--border, #E2E8F0); border-radius:15px;
-        padding:16px 18px; display:flex; flex-direction:column; gap:10px; transition:transform .15s, box-shadow .15s;
-      }
-      .lv-pillar:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(15,23,42,0.08); }
-      .lv-pillar.live { border-top:4px solid #10B981; }
-      .lv-pillar.ready { border-top:4px solid #3B82F6; }
-      .lv-pillar.rrhh { border-top:4px solid #8B5CF6; }
-      .lv-pillar-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
-      .lv-pillar-title { font-size:15px; font-weight:800; color:var(--ink, #0F172A); }
-      .lv-pillar-code { font-size:11px; font-weight:700; color:var(--ink2, #64748B); font-family:'JetBrains Mono', monospace; }
-      .lv-pillar-desc { font-size:12.5px; color:var(--ink2, #475569); line-height:1.45; }
-      .lv-pillar-metrics { display:flex; gap:8px; flex-wrap:wrap; }
-      .lv-pillar-foot { margin-top:auto; padding-top:10px; border-top:1px dashed var(--border, #E2E8F0); display:flex; gap:8px; flex-wrap:wrap; }
-
-      /* Mini Grid PPR / Calidad / RRHH */
-      .lv-mini-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px; }
-      .lv-mini-card {
-        border:1px solid var(--border, #E2E8F0); border-radius:11px; padding:11px 13px;
-        background:var(--bg, #F8FAFC); display:flex; flex-direction:column; gap:4px; cursor:pointer; transition:all .15s;
-      }
-      .lv-mini-card:hover { border-color:#1D4ED8; transform:translateY(-1px); }
-      :root[data-theme="dark"] .lv-mini-card { background:rgba(15,23,42,0.55); }
-      .lv-mini-card-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
-      .lv-mini-title { font-size:12.5px; font-weight:700; color:var(--ink, #0F172A); }
-      .lv-mini-sub { font-size:11px; color:var(--ink2, #64748B); }
-
-      /* Tarjetas CP Aprobaciones */
+      /* Lista de Aprobaciones y Bitácora */
       .lv-cp-item {
-        display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
-        padding:14px 16px; border:1px solid var(--border, #E2E8F0); border-radius:13px; margin-bottom:10px;
-        background:var(--bg, #F8FAFC);
+        display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+        padding:14px 16px; border:1px solid var(--border, #E5E7EB); border-radius:12px; margin-bottom:10px;
+        background:var(--bg, #F9FAFB);
       }
-      :root[data-theme="dark"] .lv-cp-item { background:rgba(15,23,42,0.55); }
+      :root[data-theme="dark"] .lv-cp-item { background:rgba(17,24,39,0.65); }
+      .lv-audit-row {
+        display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 11px;
+        border-bottom:1px solid var(--border-soft, #F3F4F6); font-size:12.5px;
+      }
+      .lv-audit-row:last-child { border-bottom:none; }
 
-      /* Chips */
-      .lv-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:#E2E8F0; color:#1E293B; }
-      .lv-chip.ok { background:#DCFCE7; color:#166534; }
-      .lv-chip.warn { background:#FEF3C7; color:#92400E; }
-      .lv-chip.blue { background:#DBEAFE; color:#1E40AF; }
-      .lv-chip.purple { background:#EDE9FE; color:#5B21B6; }
-
-      /* Tablas (siempre alto contraste) */
-      .lv-table-wrap { overflow-x:auto; border:1px solid var(--border, #CBD5E1); border-radius:12px; background:#fff; }
+      /* Tablas Oficiales (contraste garantizado) */
+      .lv-table-wrap { overflow-x:auto; border:1px solid var(--border, #D1D5DB); border-radius:11px; background:#FFFFFF; }
       .lv-table { width:100%; border-collapse:collapse; font-size:12.5px; color:#0F172A; }
-      .lv-table th { background:#0A2463; color:#fff; padding:9px 10px; text-align:left; font-size:11.5px; white-space:nowrap; }
-      .lv-table td { padding:7.5px 10px; border-bottom:1px solid #E2E8F0; color:#0F172A; white-space:nowrap; }
-      .lv-table tr:nth-child(even) td { background:#F8FAFC; }
-      .lv-table tr.lv-tot td { background:#E8F0FE; font-weight:800; color:#0A2463; border-top:2px solid #0A2463; }
-      .lv-num { text-align:right; font-family:'JetBrains Mono', monospace; }
+      .lv-table th { background:#091911; color:#FFFFFF; padding:9px 11px; text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; white-space:nowrap; }
+      .lv-table td { padding:8px 11px; border-bottom:1px solid #E5E7EB; color:#0F172A; white-space:nowrap; }
+      .lv-table tr:nth-child(even) td { background:#F9FAFB; }
+      .lv-table tr.lv-tot td { background:#ECFDF5; font-weight:800; color:#064E3B; border-top:2px solid #064E3B; }
+      .lv-num { text-align:right; font-family:var(--mono, monospace); }
 
       /* Modales */
-      .lv-modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.72); z-index:10050; display:none; align-items:center; justify-content:center; padding:16px; backdrop-filter:blur(4px); }
+      .lv-modal-backdrop { position:fixed; inset:0; background:rgba(3,7,18,0.75); z-index:10050; display:none; align-items:center; justify-content:center; padding:16px; backdrop-filter:blur(4px); }
       .lv-modal-backdrop.open { display:flex; }
-      .lv-modal { background:#fff; color:#0F172A; border-radius:16px; width:min(960px, 100%); max-height:92vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.35); }
-      .lv-modal-hdr { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:#0A2463; color:#fff; }
-      .lv-modal-body { padding:16px 18px; overflow-y:auto; flex:1; background:#fff; color:#0F172A; }
-      .lv-modal-ftr { display:flex; justify-content:flex-end; gap:8px; padding:12px 18px; border-top:1px solid #E2E8F0; background:#F8FAFC; }
-      .lv-sig-pad { width:100%; height:170px; border:2px dashed #94A3B8; border-radius:12px; background:#fff; touch-action:none; cursor:crosshair; display:block; }
+      .lv-modal { background:#FFFFFF; color:#0F172A; border-radius:16px; width:min(960px, 100%); max-height:92vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.4); }
+      .lv-modal-hdr { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:#091911; color:#FFFFFF; }
+      .lv-modal-body { padding:16px 18px; overflow-y:auto; flex:1; background:#FFFFFF; color:#0F172A; }
+      .lv-modal-ftr { display:flex; justify-content:flex-end; gap:8px; padding:12px 18px; border-top:1px solid #E5E7EB; background:#F9FAFB; }
+      .lv-sig-pad { width:100%; height:170px; border:2px dashed #94A3B8; border-radius:12px; background:#FFFFFF; touch-action:none; cursor:crosshair; display:block; }
       .lv-sheet-tbl { width:100%; border-collapse:collapse; font-size:12px; color:#0F172A; }
       .lv-sheet-tbl th, .lv-sheet-tbl td { border:1px solid #94A3B8; padding:5px 7px; color:#0F172A; }
-      .lv-sheet-tbl th { background:#0A2463; color:#fff; }
+      .lv-sheet-tbl th { background:#0A2463; color:#FFFFFF; }
       .lv-sheet-tbl .sub th { background:#E8F0FE; color:#0A2463; }
-      .lv-toast { position:fixed; bottom:20px; right:20px; z-index:10100; background:#0A2463; color:#fff; padding:12px 16px; border-radius:12px; font-size:13px; font-weight:700; box-shadow:0 12px 30px rgba(0,0,0,0.28); display:none; max-width:380px; }
+      .lv-toast { position:fixed; bottom:20px; right:20px; z-index:10100; background:#064E3B; color:#FFFFFF; padding:12px 16px; border-radius:11px; font-size:13px; font-weight:700; box-shadow:0 12px 30px rgba(0,0,0,0.3); display:none; max-width:390px; }
       .lv-toast.err { background:#B91C1C; }
       .lv-toast.show { display:block; }
     `;
@@ -352,21 +373,21 @@
             <button type="button" class="lv-btn lv-btn-ghost" onclick="window.INGAMA_LIVE.closeSignModal()">✕</button>
           </div>
           <div class="lv-modal-body">
-            <div id="lvSignSummary" style="background:#EEF3FC; border:1px solid #BFDBFE; border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; color:#0A2463;"></div>
+            <div id="lvSignSummary" style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:12.5px; color:#064E3B;"></div>
             <div style="margin-bottom:10px;">
               <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Nombre del Responsable de Seguimiento (Firma 2)</label>
-              <input type="text" id="lvSigner2Name" placeholder="ej. Nombre del Jefe de Calidad / Gerente" style="width:100%; padding:9px 11px; border:1.5px solid #CBD5E1; border-radius:9px; font-size:13.5px; font-weight:600; color:#0F172A; background:#fff; box-sizing:border-box;">
+              <input type="text" id="lvSigner2Name" placeholder="ej. Jefe de Calidad / Gerente" style="width:100%; padding:9px 11px; border:1.5px solid #CBD5E1; border-radius:9px; font-size:13.5px; font-weight:600; color:#0F172A; background:#fff; box-sizing:border-box;">
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-size:12px; font-weight:700; color:#334155;">Dibuja tu firma (transparente para Supabase y Google Drive):</span>
+              <span style="font-size:12px; font-weight:700; color:#334155;">Firma digital transparente (Supabase + Google Drive):</span>
               <button type="button" class="lv-btn lv-btn-outline" style="padding:4px 10px; font-size:11.5px;" onclick="window.INGAMA_LIVE.clearSignCanvas()">🧹 Limpiar</button>
             </div>
             <canvas id="lvSignCanvas" class="lv-sig-pad"></canvas>
-            <div id="lvSavedSigHint" style="font-size:11.5px; color:#15803D; margin-top:6px; display:none;">✅ Se cargó tu firma guardada. Puedes aprobar directo o limpiar para firmar de nuevo.</div>
+            <div id="lvSavedSigHint" style="font-size:11.5px; color:#15803D; margin-top:6px; display:none;">✅ Firma guardada cargada. Puedes aprobar directo o limpiar para volver a firmar.</div>
           </div>
           <div class="lv-modal-ftr">
             <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.closeSignModal()">Cancelar</button>
-            <button type="button" class="lv-btn lv-btn-primary" id="lvBtnConfirmSign" onclick="window.INGAMA_LIVE.confirmApproveFirma2()">✅ Autorizar y Enviar a Drive</button>
+            <button type="button" class="lv-btn lv-btn-primary" id="lvBtnConfirmSign" onclick="window.INGAMA_LIVE.confirmApproveFirma2()">✅ Autorizar y Sincronizar Drive</button>
           </div>
         </div>
       </div>
@@ -380,9 +401,7 @@
     if (!canvas || canvas._ready) return;
     canvas._ready = true;
     const ctx = canvas.getContext('2d');
-    let drawing = false;
-    let lastPt = null;
-    let lastMid = null;
+    let drawing = false, lastPt = null, lastMid = null;
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -395,13 +414,11 @@
       ctx.strokeStyle = '#0A2463';
       ctx.lineWidth = 2.4;
     }
-
     function getPt(e) {
       const r = canvas.getBoundingClientRect();
       const t = e.touches ? e.touches[0] : e;
       return { x: t.clientX - r.left, y: t.clientY - r.top };
     }
-
     function start(e) {
       e.preventDefault();
       if (canvas.width < 10) resize();
@@ -481,23 +498,25 @@
     const container = document.getElementById('view-live2027');
     if (container && !LIVE_STATE.loadedOnce) {
       injectStyles();
-      container.innerHTML = '<div class="lv-wrap"><div class="lv-card" style="text-align:center; padding:42px; font-weight:700;">⏳ Conectando en vivo con Supabase 2027...</div></div>';
+      container.innerHTML = '<div class="lv-wrap"><div class="lv-panel" style="text-align:center; padding:44px; font-weight:700;">⏳ Sincronizando datos reales desde Supabase 2027...</div></div>';
     }
     try {
-      const [rows, cat] = await Promise.all([
+      const [rows, cat, staff] = await Promise.all([
         sbFetch('registros_produccion?select=*&order=fecha_registro.desc,created_at.desc&limit=300'),
         sbFetch('catalogo_registros?select=*&activo=eq.true&order=modulo.asc,orden_flujo.asc'),
+        sbFetch('rpc/listar_personal_sgia', { method: 'POST', body: '{}' }).catch(() => []),
       ]);
       LIVE_STATE.rows = (rows || []).filter(isRow2027);
       LIVE_STATE.catalogo = cat || [];
+      LIVE_STATE.personal = Array.isArray(staff) ? staff : [];
       LIVE_STATE.lastSyncAt = new Date();
       LIVE_STATE.loadedOnce = true;
       updateSidebarBadge();
       renderLive2027();
-      if (!silent) showLiveToast(`✅ Datos 2027 actualizados en vivo (${LIVE_STATE.rows.length} registros)`);
+      if (!silent) showLiveToast(`✅ Sincronización completada (${LIVE_STATE.rows.length} registros en vivo)`);
     } catch (err) {
       if (container) {
-        container.innerHTML = `<div class="lv-wrap"><div class="lv-card" style="color:#B91C1C;">❌ Error conectando con Supabase: ${esc(err.message)}</div></div>`;
+        container.innerHTML = `<div class="lv-wrap"><div class="lv-panel" style="color:#B91C1C;">❌ Error conectando con Supabase: ${esc(err.message)}</div></div>`;
       }
     } finally {
       LIVE_STATE.loading = false;
@@ -531,21 +550,393 @@
       if (el) el.style.display = cfg.sidebarIds.includes(id) ? '' : 'none';
     });
     if (!cfg.tabs.includes(LIVE_STATE.subtab)) {
-      LIVE_STATE.subtab = cfg.defaultSubtab || 'mapa';
+      LIVE_STATE.subtab = cfg.defaultSubtab || 'ejecutivo';
     }
     renderLive2027();
   }
 
-  function openExternalView(viewName) {
-    if (typeof window.setView === 'function') window.setView(viewName);
+  function openExternalView(v) { if (typeof window.setView === 'function') window.setView(v); }
+  function openExternalPpr(f, b) { if (typeof window.selectPPRFilter === 'function') window.selectPPRFilter(f, b); }
+  function openExternalFssc(m, b) { if (typeof window.selectFSSCModule === 'function') window.selectFSSCModule(m, b); }
+
+  function computeMetrics() {
+    const cps = LIVE_STATE.rows.filter(r => r.codigo_registro === 'RC.PD.01');
+    const pendCount = cps.filter(r => !isApproved(r)).length;
+    const apprCount = cps.filter(r => isApproved(r)).length;
+    const driveSynced = cps.filter(r => r.estado_drive === 'SINCRONIZADO').length;
+    const signed1 = cps.filter(r => Boolean(r.datos_payload && r.datos_payload.firma_control)).length;
+    const cumpleCount = cps.filter(r => r.cumple_norma !== false).length;
+
+    let totSacos = 0, totBruto = 0, totDesc = 0, totNeto = 0, totCajas = 0, dep1 = 0, dep2 = 0;
+    const provMap = new Map();
+    cps.forEach(r => {
+      const dp = r.datos_payload || {};
+      const m = dp.resumen || {};
+      const sc = Number(m.totalSacos) || 0;
+      const br = Number(r.kilos_entrada ?? m.pesoBruto) || 0;
+      const ds = Number(r.merma_kg ?? m.totalDesc) || 0;
+      const nt = Number(r.kilos_salida ?? m.pesoNeto) || 0;
+      const cj = Number(m.totalCajas ?? r.total_cajas) || 0;
+      totSacos += sc; totBruto += br; totDesc += ds; totNeto += nt; totCajas += cj;
+      if (String(dp.no_deposito) === '1') dep1 += nt;
+      if (String(dp.no_deposito) === '2') dep2 += nt;
+
+      const pName = (dp.proveedor || `CP ${dp.cp_numero || r.planilla}`).trim();
+      if (!provMap.has(pName)) provMap.set(pName, { prov: pName, cps: 0, sacos: 0, bruto: 0, desc: 0, neto: 0, cajas: 0 });
+      const pg = provMap.get(pName);
+      pg.cps++; pg.sacos += sc; pg.bruto += br; pg.desc += ds; pg.neto += nt; pg.cajas += cj;
+    });
+
+    const mermaPct = totBruto > 0 ? (totDesc / totBruto) * 100 : 0;
+    const approvalPct = cps.length > 0 ? Math.round((apprCount / cps.length) * 100) : 0;
+    const drivePct = cps.length > 0 ? Math.round((driveSynced / cps.length) * 100) : 0;
+    const cumplePct = cps.length > 0 ? Math.round((cumpleCount / cps.length) * 100) : 100;
+
+    return {
+      cps, pendCount, apprCount, driveSynced, signed1, cumpleCount,
+      totSacos, totBruto, totDesc, totNeto, totCajas, dep1, dep2,
+      mermaPct, approvalPct, drivePct, cumplePct,
+      proveedores: Array.from(provMap.values()),
+      catProd: LIVE_STATE.catalogo.filter(c => c.modulo === 'PRODUCCION'),
+      catCal: LIVE_STATE.catalogo.filter(c => c.modulo === 'CALIDAD'),
+      catPpr: LIVE_STATE.catalogo.filter(c => c.modulo === 'PPR'),
+    };
   }
 
-  function openExternalPpr(filter, btnId) {
-    if (typeof window.selectPPRFilter === 'function') window.selectPPRFilter(filter, btnId);
+  function renderRoleKpis(roleKey, M) {
+    if (roleKey === 'GERENTE_GENERAL') {
+      return `
+        <div class="lv-stat-grid">
+          <div class="lv-stat" style="--stat-accent:#059669;">
+            <div class="lv-stat-lbl">Volumen Neto Acopiado (2027)</div>
+            <div class="lv-stat-val">${fmtNum(M.totNeto, 1)} kg</div>
+            <div class="lv-stat-foot"><b>${fmtNum(M.totCajas, 1)}</b> cajas · ${M.cps.length} CPs reales</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#0A2463;">
+            <div class="lv-stat-lbl">Tasa de Descuento / Merma (FLW v7)</div>
+            <div class="lv-stat-val">${fmtNum(M.mermaPct, 2)}%</div>
+            <div class="lv-stat-foot">${fmtNum(M.totDesc, 1)} kg descontados sobre ${fmtNum(M.totBruto, 1)} kg brutos</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:${M.pendCount > 0 ? '#D97706' : '#059669'};">
+            <div class="lv-stat-lbl">Liberación Ejecutiva (Doble Firma)</div>
+            <div class="lv-stat-val">${M.approvalPct}%</div>
+            <div class="lv-stat-foot">${M.apprCount} aprobados · <b>${M.pendCount} pendientes</b></div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#b08a3e;">
+            <div class="lv-stat-lbl">Ventana Transición FSSC 22000 v7</div>
+            <div class="lv-stat-val">May 2027</div>
+            <div class="lv-stat-foot">${LIVE_STATE.catalogo.length} registros 2027 listos en Supabase</div>
+          </div>
+        </div>`;
+    }
+    if (roleKey === 'GERENTE_ADM') {
+      return `
+        <div class="lv-stat-grid">
+          <div class="lv-stat" style="--stat-accent:#0F766E;">
+            <div class="lv-stat-lbl">Proveedores / Entregas Activas</div>
+            <div class="lv-stat-val">${M.proveedores.length} / ${M.cps.length} CPs</div>
+            <div class="lv-stat-foot">${M.totSacos} sacos recepcionados</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#059669;">
+            <div class="lv-stat-lbl">Peso Neto Liquidable</div>
+            <div class="lv-stat-val">${fmtNum(M.totNeto, 1)} kg</div>
+            <div class="lv-stat-foot">Equivalente a <b>${fmtNum(M.totCajas, 1)} cajas</b></div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#1D4ED8;">
+            <div class="lv-stat-lbl">Distribución por Depósito</div>
+            <div class="lv-stat-val" style="font-size:21px;">D1: ${fmtNum(M.dep1, 0)} · D2: ${fmtNum(M.dep2, 0)} kg</div>
+            <div class="lv-stat-foot">Trazabilidad física en planta Riberalta</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#b08a3e;">
+            <div class="lv-stat-lbl">Respaldo Documental Drive</div>
+            <div class="lv-stat-val">${M.drivePct}%</div>
+            <div class="lv-stat-foot">${M.driveSynced} de ${M.cps.length} planillas sincronizadas</div>
+          </div>
+        </div>`;
+    }
+    if (roleKey === 'JEFE_CALIDAD') {
+      return `
+        <div class="lv-stat-grid">
+          <div class="lv-stat" style="--stat-accent:${M.pendCount > 0 ? '#D97706' : '#059669'};">
+            <div class="lv-stat-lbl">Bandeja Firma 2 (Seguimiento)</div>
+            <div class="lv-stat-val">${M.pendCount} pend.</div>
+            <div class="lv-stat-foot">${M.apprCount} registros liberados con doble firma</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#059669;">
+            <div class="lv-stat-lbl">Conformidad Sanitaria Recepción</div>
+            <div class="lv-stat-val">${M.cumplePct}%</div>
+            <div class="lv-stat-foot">${M.cumpleCount}/${M.cps.length} CPs cumplen transporte e inocuidad</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#1D4ED8;">
+            <div class="lv-stat-lbl">Descuento Técnico (Sacos/Imp/Corte)</div>
+            <div class="lv-stat-val">${fmtNum(M.totDesc, 1)} kg</div>
+            <div class="lv-stat-foot">${fmtNum(M.mermaPct, 2)}% sobre peso bruto recibido</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#047857;">
+            <div class="lv-stat-lbl">Catálogo Calidad & PPR 2027</div>
+            <div class="lv-stat-val">${M.catCal.length + M.catPpr.length} reg.</div>
+            <div class="lv-stat-foot">${M.catCal.length} RC.CC + ${M.catPpr.length} ISO 22002:2025</div>
+          </div>
+        </div>`;
+    }
+    if (roleKey === 'RRHH') {
+      const activos = LIVE_STATE.personal.filter(p => p.activo).length;
+      return `
+        <div class="lv-stat-grid">
+          <div class="lv-stat" style="--stat-accent:#7C3AED;">
+            <div class="lv-stat-lbl">Personal Habilitado en SGIA Digital</div>
+            <div class="lv-stat-val">${activos} activos</div>
+            <div class="lv-stat-foot">Matriz de roles verificada en Supabase</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#059669;">
+            <div class="lv-stat-lbl">Evidencia Conductual (Firma 1 Planta)</div>
+            <div class="lv-stat-val">${M.signed1}/${M.cps.length}</div>
+            <div class="lv-stat-foot">Registros firmados digitalmente en origen (FSSC v7 2.5.8)</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#0A2463;">
+            <div class="lv-stat-lbl">Pilar Higiene & Salud (ISO 22002-100)</div>
+            <div class="lv-stat-val">§14</div>
+            <div class="lv-stat-foot">EPP, lavado de manos y carnets sanitarios</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#b08a3e;">
+            <div class="lv-stat-lbl">Competencia Operativa (§7.2)</div>
+            <div class="lv-stat-val">4 ejes</div>
+            <div class="lv-stat-foot">Higiene · BPM/HACCP · Salud · Cultura v7</div>
+          </div>
+        </div>`;
+    }
+    if (roleKey === 'ASESOR') {
+      return `
+        <div class="lv-stat-grid">
+          <div class="lv-stat" style="--stat-accent:#b08a3e;">
+            <div class="lv-stat-lbl">Trazabilidad & Firma en Origen (v7)</div>
+            <div class="lv-stat-val">${M.cps.length ? Math.round((M.signed1 / M.cps.length) * 100) : 100}%</div>
+            <div class="lv-stat-foot">${M.signed1}/${M.cps.length} registros con Firma 1 verificable</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:${M.pendCount > 0 ? '#D97706' : '#059669'};">
+            <div class="lv-stat-lbl">Cierre de Verificación (Firma 2)</div>
+            <div class="lv-stat-val">${M.apprCount}/${M.cps.length}</div>
+            <div class="lv-stat-foot">${M.pendCount} pendientes de firma de Seguimiento</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#1D4ED8;">
+            <div class="lv-stat-lbl">Sincronización Espejo (Supabase ↔ Drive)</div>
+            <div class="lv-stat-val">${M.drivePct}%</div>
+            <div class="lv-stat-foot">Integridad documental para auditoría no anunciada</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#059669;">
+            <div class="lv-stat-lbl">Arquitectura ISO 22002:2025</div>
+            <div class="lv-stat-val">11 PPRs</div>
+            <div class="lv-stat-foot">Mapeados de ISO/TS 22002-1 a serie 2025</div>
+          </div>
+        </div>`;
+    }
+    // ADMIN (default)
+    return `
+      <div class="lv-stat-grid">
+        <div class="lv-stat" style="--stat-accent:#0A2463;">
+          <div class="lv-stat-lbl">Recepción en Vivo 2027 (RC.PD.01)</div>
+          <div class="lv-stat-val">${M.cps.length} CPs</div>
+          <div class="lv-stat-foot">${M.totSacos} sacos · <b>${fmtNum(M.totNeto, 1)} kg netos</b></div>
+        </div>
+        <div class="lv-stat" style="--stat-accent:#059669;">
+          <div class="lv-stat-lbl">Cajas Equivalentes & Merma</div>
+          <div class="lv-stat-val">${fmtNum(M.totCajas, 1)} cj</div>
+          <div class="lv-stat-foot">Descuento real: ${fmtNum(M.totDesc, 1)} kg (${fmtNum(M.mermaPct, 2)}%)</div>
+        </div>
+        <div class="lv-stat" style="--stat-accent:${M.pendCount > 0 ? '#D97706' : '#059669'};">
+          <div class="lv-stat-lbl">Gobernanza Digital FSSC v7</div>
+          <div class="lv-stat-val">${M.apprCount}/${M.cps.length} ok</div>
+          <div class="lv-stat-foot"><b>${M.pendCount} pend. Firma 2</b> · Drive ${M.drivePct}%</div>
+        </div>
+        <div class="lv-stat" style="--stat-accent:#b08a3e;">
+          <div class="lv-stat-lbl">Catálogo Maestro 2027 (Supabase)</div>
+          <div class="lv-stat-val">${LIVE_STATE.catalogo.length} reg.</div>
+          <div class="lv-stat-foot">${M.catProd.length} Prod. · ${M.catCal.length} Calidad · ${M.catPpr.length} PPR</div>
+        </div>
+      </div>`;
   }
 
-  function openExternalFssc(mod, btnId) {
-    if (typeof window.selectFSSCModule === 'function') window.selectFSSCModule(mod, btnId);
+  function renderEjecutivoRoleTab(roleKey, roleCfg, M) {
+    // Bloque superior común con gráficos reales Chart.js + bitácora / foco según rol
+    const auditItems = M.cps.slice(0, 6).map(r => {
+      const dp = r.datos_payload || {};
+      const ok = isApproved(r);
+      return `
+        <div class="lv-audit-row">
+          <div>
+            <strong style="font-family:var(--mono); color:var(--ink);">CP ${esc(dp.cp_numero || r.planilla)}</strong>
+            <span style="color:var(--ink3);"> · ${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)} · ${esc(dp.proveedor || 'Proveedor por definir')}</span>
+            <div style="font-size:11.5px; color:var(--ink3);">
+              Control: <b>${esc(dp.responsable_control || r.responsable_control || '—')}</b> ·
+              Seguimiento: <b>${esc(dp.responsable_seguimiento || 'Pendiente')}</b>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="lv-chip ${ok ? 'ok' : 'warn'}">${ok ? '✅ Doble Firma' : '⏳ Firma 2'}</span>
+            <button type="button" class="lv-btn lv-btn-outline" style="padding:5px 9px; font-size:11.5px;" onclick="window.INGAMA_LIVE.openPreview('${r.id}')">📊</button>
+            ${roleCfg.canApprove && !ok ? `<button type="button" class="lv-btn lv-btn-primary" style="padding:5px 9px; font-size:11.5px;" onclick="window.INGAMA_LIVE.openSignModal('${r.id}')">✍️ Firmar</button>` : ''}
+          </div>
+        </div>`;
+    }).join('') || '<div style="padding:18px; color:var(--ink3); text-align:center;">Sin registros 2027 aún.</div>';
+
+    let roleSpecificBottom = '';
+
+    if (roleKey === 'RRHH') {
+      roleSpecificBottom = renderRrhhTab(M.catPpr);
+    } else if (roleKey === 'GERENTE_ADM') {
+      roleSpecificBottom = renderRecepcionTab(M.cps);
+    } else if (roleKey === 'JEFE_CALIDAD') {
+      const checksSummary = M.cps.map(r => {
+        const dp = r.datos_payload || {};
+        const c = dp.condiciones_transporte || {};
+        return `
+          <tr>
+            <td class="lv-num"><b>${esc(dp.cp_numero || r.planilla)}</b></td>
+            <td>${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)}</td>
+            <td>${esc(dp.proveedor || '—')}</td>
+            <td>${c.fisicos !== false ? '✅ Conforme' : '❌ Desvío'}</td>
+            <td>${c.quimicos !== false ? '✅ Conforme' : '❌ Desvío'}</td>
+            <td>${c.biologicos !== false ? '✅ Conforme' : '❌ Desvío'}</td>
+            <td>${c.estado_transporte !== false ? '✅ Conforme' : '❌ Desvío'}</td>
+            <td>${c.cumple_mp !== false ? '<span class="lv-chip ok">APROBADA</span>' : '<span class="lv-chip warn">OBSERVADA</span>'}</td>
+            <td>${isApproved(r) ? '<span class="lv-chip ok">✅ Firmado</span>' : `<button type="button" class="lv-btn lv-btn-primary" style="padding:4px 9px; font-size:11px;" onclick="window.INGAMA_LIVE.openSignModal('${r.id}')">✍️ Autorizar</button>`}</td>
+          </tr>`;
+      }).join('');
+      roleSpecificBottom = `
+        <div class="lv-panel">
+          <div class="lv-panel-hdr">
+            <div>
+              <div class="lv-panel-title">🔬 Matriz de Inspección Sanitaria de Recepción en Vivo (ISO 22002-100 §10.2)</div>
+              <div class="lv-panel-sub">Verificación real de condiciones de transporte e inocuidad de materia prima por cada CP</div>
+            </div>
+            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('haccp')">🛡️ Ir a Plan HACCP / PCCs</button>
+          </div>
+          <div class="lv-table-wrap">
+            <table class="lv-table">
+              <thead>
+                <tr><th>CP-</th><th>Fecha</th><th>Proveedor</th><th>Peligros Físicos</th><th>Peligros Químicos</th><th>Peligros Biológicos</th><th>Estado Transporte</th><th>Dictamen MP</th><th>Firma 2</th></tr>
+              </thead>
+              <tbody>${checksSummary || '<tr><td colspan="9" style="text-align:center; padding:16px;">Sin recepciones registradas</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>`;
+    } else {
+      // ADMIN, GERENTE_GENERAL, ASESOR -> Matriz de Transición FSSC 22000 v7 (Mayo 2026)
+      roleSpecificBottom = `
+        <div class="lv-panel">
+          <div class="lv-panel-hdr">
+            <div>
+              <div class="lv-panel-title">🏛️ Hoja de Ruta Normativa — Esquema FSSC 22000 Versión 7 (GFSI v2024)</div>
+              <div class="lv-panel-sub">Publicado en Mayo 2026 · Ventana oficial de transición: 1 Mayo 2027 – 30 Abril 2028</div>
+            </div>
+            <span class="lv-chip gold">FSSC 22000 v7 READY</span>
+          </div>
+          <div class="lv-grid-4">
+            <div class="lv-box clickable" onclick="window.INGAMA_LIVE.setSubtab('mapa')">
+              <div class="lv-box-code">1 · SERIE ISO 22002:2025</div>
+              <div class="lv-box-title">Nueva Arquitectura PPR</div>
+              <div class="lv-box-desc">Migración de ISO/TS 22002-1 hacia la base transversal <b>ISO 22002-100:2025</b> + módulo sectorial <b>ISO 22002-1:2025</b> (${M.catPpr.length} registros catalogados).</div>
+            </div>
+            <div class="lv-box clickable" onclick="window.INGAMA_LIVE.setSubtab('aprobaciones')">
+              <div class="lv-box-code">2 · GOBERNANZA DIGITAL v7</div>
+              <div class="lv-box-title">Integridad de Datos & Doble Firma</div>
+              <div class="lv-box-desc">Trazabilidad electrónica inalterable en Supabase + respaldo espejo en Google Drive con Firma 1 (Planta) y Firma 2 (Seguimiento).</div>
+            </div>
+            <div class="lv-box clickable" onclick="window.INGAMA_LIVE.setSubtab('rrhh')">
+              <div class="lv-box-code">3 · REQUISITO 2.5.8 (v7)</div>
+              <div class="lv-box-title">Cultura Basada en Evidencia</div>
+              <div class="lv-box-desc">Compromiso diario verificable del personal operativo, matriz de competencias §7.2, higiene ISO 22002-100 §14 y formación continua.</div>
+            </div>
+            <div class="lv-box clickable" onclick="window.INGAMA_LIVE.setSubtab('trazabilidad')">
+              <div class="lv-box-code">4 · REQUISITO 2.5.16 (ODS)</div>
+              <div class="lv-box-title">Mermas (FLW) y Empaque</div>
+              <div class="lv-box-desc">Medición real de descuentos y mermas en línea (${fmtNum(M.mermaPct, 2)}% actual en recepción) y control de integridad de empaque.</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    return `
+      <div class="lv-split">
+        <div class="lv-panel" style="margin-bottom:0;">
+          <div class="lv-panel-hdr">
+            <div>
+              <div class="lv-panel-title">📊 Volumen Neto vs Descuento Técnico por CP / Proveedor (En Vivo)</div>
+              <div class="lv-panel-sub">Datos reales extraídos directamente de Supabase (RC.PD.01 · Cero simulaciones)</div>
+            </div>
+            <span class="lv-chip ok">Chart.js Live</span>
+          </div>
+          <div class="lv-chart-box"><canvas id="lvChartVolumen"></canvas></div>
+        </div>
+
+        <div class="lv-panel" style="margin-bottom:0;">
+          <div class="lv-panel-hdr">
+            <div>
+              <div class="lv-panel-title">🛡️ Bitácora de Gobernanza Digital & Firma 2</div>
+              <div class="lv-panel-sub">Evidencia objetiva en tiempo real para auditoría FSSC 22000 v7</div>
+            </div>
+            ${roleCfg.tabs.includes('aprobaciones') ? `<button type="button" class="lv-btn lv-btn-outline" style="padding:5px 10px; font-size:11.5px;" onclick="window.INGAMA_LIVE.setSubtab('aprobaciones')">Ver todos</button>` : ''}
+          </div>
+          <div>${auditItems}</div>
+        </div>
+      </div>
+      ${roleSpecificBottom}
+    `;
+  }
+
+  function mountExecutiveCharts(M) {
+    destroyCharts();
+    if (typeof window.Chart !== 'function') return;
+    const canvas = document.getElementById('lvChartVolumen');
+    if (!canvas) return;
+
+    const sorted = [...M.cps].reverse();
+    const labels = sorted.map(r => {
+      const dp = r.datos_payload || {};
+      const cp = dp.cp_numero || r.planilla;
+      const pr = dp.proveedor ? ` (${dp.proveedor.split(' ')[0]})` : '';
+      return `CP ${cp}${pr}`;
+    });
+    const netos = sorted.map(r => Number(r.kilos_salida ?? (r.datos_payload && r.datos_payload.resumen && r.datos_payload.resumen.pesoNeto)) || 0);
+    const mermas = sorted.map(r => Number(r.merma_kg ?? (r.datos_payload && r.datos_payload.resumen && r.datos_payload.resumen.totalDesc)) || 0);
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const tickColor = isDark ? '#9CA3AF' : '#4B5563';
+    const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)';
+
+    LIVE_STATE.charts.volumen = new window.Chart(canvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: labels.length ? labels : ['Sin CPs'],
+        datasets: [
+          {
+            label: 'Peso Neto Validado (kg)',
+            data: labels.length ? netos : [0],
+            backgroundColor: '#059669',
+            borderRadius: 7,
+            maxBarThickness: 48,
+          },
+          {
+            label: 'Descuento Técnico / Merma (kg)',
+            data: labels.length ? mermas : [0],
+            backgroundColor: '#D97706',
+            borderRadius: 7,
+            maxBarThickness: 48,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', labels: { color: tickColor, font: { weight: '600', size: 11 } } },
+        },
+        scales: {
+          x: { ticks: { color: tickColor, font: { size: 11, weight: '600' } }, grid: { display: false } },
+          y: { ticks: { color: tickColor, font: { size: 11 } }, grid: { color: gridColor }, beginAtZero: true },
+        },
+      },
+    });
   }
 
   function renderLive2027() {
@@ -553,317 +944,242 @@
     if (!container) return;
     injectStyles();
     ensureModals();
+    destroyCharts();
 
-    const cps = LIVE_STATE.rows.filter(r => r.codigo_registro === 'RC.PD.01');
-    const pendCount = cps.filter(r => !isApproved(r)).length;
-    const apprCount = cps.filter(r => isApproved(r)).length;
-    let totSacos = 0, totNeto = 0, totCajas = 0;
-    cps.forEach(r => {
-      const m = (r.datos_payload && r.datos_payload.resumen) || {};
-      totSacos += Number(m.totalSacos) || 0;
-      totNeto += Number(r.kilos_salida ?? m.pesoNeto) || 0;
-      totCajas += Number(m.totalCajas ?? r.total_cajas) || 0;
-    });
-
+    const M = computeMetrics();
     const roleCfg = ROLE_CONFIG[LIVE_STATE.previewRole] || ROLE_CONFIG.ADMIN;
-    const catProd = LIVE_STATE.catalogo.filter(c => c.modulo === 'PRODUCCION');
-    const catCal = LIVE_STATE.catalogo.filter(c => c.modulo === 'CALIDAD');
-    const catPpr = LIVE_STATE.catalogo.filter(c => c.modulo === 'PPR');
 
     const roleButtons = Object.keys(ROLE_CONFIG).map(k =>
-      `<button type="button" class="lv-role-pill ${LIVE_STATE.previewRole === k ? 'active' : ''}" onclick="window.INGAMA_LIVE.setRole('${k}')">${ROLE_CONFIG[k].label}</button>`
+      `<button type="button" class="lv-role-tab ${LIVE_STATE.previewRole === k ? 'active' : ''}" onclick="window.INGAMA_LIVE.setRole('${k}')">${ROLE_CONFIG[k].label}</button>`
     ).join('');
 
     const allTabsMeta = [
-      { id: 'mapa', label: '🗺️ Mapa FSSC 2027 (Cláusulas)' },
-      { id: 'aprobaciones', label: `✍️ Autorizaciones Firma 2 (${pendCount} pend.)` },
-      { id: 'recepcion', label: '📦 Recepción 2027 (RC.PD.02)' },
-      { id: 'trazabilidad', label: '🏭 Flujo & Trazabilidad' },
-      { id: 'rrhh', label: '👥 RRHH & Cultura' },
+      { id: 'ejecutivo', label: `🎯 Panel ${roleCfg.label.replace(/^[^\s]+\s/, '')}` },
+      { id: 'aprobaciones', label: `✍️ Autorizaciones Firma 2 (${M.pendCount})` },
+      { id: 'recepcion', label: '📦 Recepción RC.PD.02' },
+      { id: 'trazabilidad', label: '🏭 Balance & Trazabilidad' },
+      { id: 'rrhh', label: '👥 Competencia & RRHH' },
+      { id: 'mapa', label: '🗺️ Arquitectura FSSC v7' },
     ];
     const tabsHtml = allTabsMeta
       .filter(t => roleCfg.tabs.includes(t.id))
-      .map(t => `<button type="button" class="lv-subtab ${LIVE_STATE.subtab === t.id ? 'active' : ''}" onclick="window.INGAMA_LIVE.setSubtab('${t.id}')">${t.label}</button>`)
+      .map(t => `<button type="button" class="lv-nav-btn ${LIVE_STATE.subtab === t.id ? 'active' : ''}" onclick="window.INGAMA_LIVE.setSubtab('${t.id}')">${t.label}</button>`)
       .join('');
 
     let bodyHtml = '';
-    if (LIVE_STATE.subtab === 'mapa') bodyHtml = renderMapaFsscTab(cps, pendCount, apprCount, totNeto, totCajas, catProd, catCal, catPpr, roleCfg);
-    else if (LIVE_STATE.subtab === 'aprobaciones') bodyHtml = renderAprobacionesTab(cps, roleCfg);
-    else if (LIVE_STATE.subtab === 'recepcion') bodyHtml = renderRecepcionTab(cps);
+    if (LIVE_STATE.subtab === 'ejecutivo') bodyHtml = renderEjecutivoRoleTab(LIVE_STATE.previewRole, roleCfg, M);
+    else if (LIVE_STATE.subtab === 'aprobaciones') bodyHtml = renderAprobacionesTab(M.cps, roleCfg);
+    else if (LIVE_STATE.subtab === 'recepcion') bodyHtml = renderRecepcionTab(M.cps);
     else if (LIVE_STATE.subtab === 'trazabilidad') bodyHtml = renderTrazabilidadTab();
-    else if (LIVE_STATE.subtab === 'rrhh') bodyHtml = renderRrhhTab(catPpr);
+    else if (LIVE_STATE.subtab === 'rrhh') bodyHtml = renderRrhhTab(M.catPpr);
+    else if (LIVE_STATE.subtab === 'mapa') bodyHtml = renderMapaFsscTab(M, roleCfg);
 
     container.innerHTML = `
       <div class="lv-wrap">
-        <div class="lv-hero">
-          <div class="lv-hero-left">
-            <img src="/icon-192.png" alt="INGAMA" class="lv-hero-logo">
-            <div>
-              <div class="lv-live-pill"><span class="lv-live-dot"></span> SUPABASE EN VIVO 2027 · SIN SCRAPERS</div>
-              <h2>Centro de Control SGIA — INGAMA 2027</h2>
-              <p>Estructura FSSC 22000 v6 por cláusulas · Doble Firma sincronizada a Drive · Última sync: ${fmtTimeNow(LIVE_STATE.lastSyncAt)}</p>
+        <div class="lv-top-bar">
+          <div>
+            <div class="lv-eyebrow"><span class="lv-pulse"></span> ${esc(roleCfg.eyebrow)}</div>
+            <h1 class="lv-h1">${esc(roleCfg.headline)}</h1>
+            <div class="lv-norm-sub">
+              <span class="lv-chip gold">${esc(roleCfg.normRef)}</span>
+              <span>· Conexión directa Supabase 2027 (cero scrapers) · Sync: ${fmtTimeNow(LIVE_STATE.lastSyncAt)}</span>
             </div>
           </div>
-          <div class="lv-actions">
-            <button type="button" class="lv-btn lv-btn-primary" onclick="window.INGAMA_LIVE.reload(false)">🔄 Actualizar en Vivo</button>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="lv-btn lv-btn-primary" onclick="window.INGAMA_LIVE.reload(false)">🔄 Sincronizar en Vivo</button>
           </div>
         </div>
 
-        <div class="lv-rolebar">
-          <div class="lv-role-row">
-            <span style="font-size:12px; font-weight:800; color:var(--ink2,#64748B); margin-right:2px;">👁️ Vista por Perfil:</span>
+        <div class="lv-role-shell">
+          <div class="lv-role-tabs">
+            <span style="font-size:11.5px; font-weight:800; color:var(--ink3); text-transform:uppercase; letter-spacing:.06em; margin-right:6px;">Perfil Activo:</span>
             ${roleButtons}
           </div>
-          <div class="lv-role-desc">
-            <span><b>${esc(roleCfg.label)}:</b> ${esc(roleCfg.desc)}</span>
-            <span class="lv-chip blue">${esc(roleCfg.badge)}</span>
+          <div class="lv-role-context">
+            <span>${esc(roleCfg.desc)}</span>
+            <span class="lv-chip ${roleCfg.canApprove ? 'ok' : 'blue'}">${roleCfg.canApprove ? '✍️ Habilitado para Firma 2' : '👁️ Perfil de Consulta / Seguimiento'}</span>
           </div>
         </div>
 
-        <div class="lv-kpis">
-          <div class="lv-kpi">
-            <div class="lv-kpi-bar" style="background:linear-gradient(90deg,#0A2463,#2563EB);"></div>
-            <div class="lv-kpi-lbl">CPs Recibidos 2027 (RC.PD.01)</div>
-            <div class="lv-kpi-val">${cps.length}</div>
-            <div class="lv-kpi-sub">${totSacos} sacos registrados en planta</div>
-          </div>
-          <div class="lv-kpi">
-            <div class="lv-kpi-bar" style="background:linear-gradient(90deg,#0D9488,#10B981);"></div>
-            <div class="lv-kpi-lbl">Peso Neto Recibido</div>
-            <div class="lv-kpi-val">${fmtNum(totNeto, 1)} kg</div>
-            <div class="lv-kpi-sub">${fmtNum(totCajas, 1)} cajas equivalentes</div>
-          </div>
-          <div class="lv-kpi">
-            <div class="lv-kpi-bar" style="background:linear-gradient(90deg,#D97706,#F59E0B);"></div>
-            <div class="lv-kpi-lbl">Autorización Firma 2</div>
-            <div class="lv-kpi-val" style="color:${pendCount > 0 ? '#D97706' : '#16A34A'};">${pendCount} pend. / ${apprCount} ok</div>
-            <div class="lv-kpi-sub">${pendCount > 0 ? 'Esperando firma de Seguimiento' : 'Todo autorizado con doble firma'}</div>
-          </div>
-          <div class="lv-kpi">
-            <div class="lv-kpi-bar" style="background:linear-gradient(90deg,#7C3AED,#A855F7);"></div>
-            <div class="lv-kpi-lbl">Catálogo SGIA 2027 (Supabase)</div>
-            <div class="lv-kpi-val">${LIVE_STATE.catalogo.length} reg.</div>
-            <div class="lv-kpi-sub">${catProd.length} Prod. · ${catCal.length} Calidad · ${catPpr.length} PPR</div>
-          </div>
-        </div>
+        ${renderRoleKpis(LIVE_STATE.previewRole, M)}
 
-        <div class="lv-subtabs">${tabsHtml}</div>
+        <div class="lv-nav">${tabsHtml}</div>
 
         ${bodyHtml}
       </div>
     `;
+
+    if (LIVE_STATE.subtab === 'ejecutivo') {
+      setTimeout(() => mountExecutiveCharts(M), 40);
+    }
   }
 
-  function renderMapaFsscTab(cps, pendCount, apprCount, totNeto, totCajas, catProd, catCal, catPpr, roleCfg) {
+  function renderMapaFsscTab(M, roleCfg) {
     const show = (p) => roleCfg.pillars.includes(p);
 
-    const pillarsHtml = `
-      <div class="lv-pillar-grid">
-        ${show('produccion') ? `
-        <div class="lv-pillar live">
-          <div class="lv-pillar-top">
-            <div>
-              <div class="lv-pillar-code">CLÁUSULA §8.5 · OPERACIÓN DE PLANTA</div>
-              <div class="lv-pillar-title">🏭 Producción y Trazabilidad (RC.PD)</div>
-            </div>
-            <span class="lv-chip ok">🟢 EN VIVO</span>
+    const pprHtml = show('ppr') ? `
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">🏗️ Matriz de Equivalencia PPR — ISO/TS 22002-1 (v6) ➔ ISO 22002-100 & 22002-1:2025 (FSSC v7)</div>
+            <div class="lv-panel-sub">Las 11 subcarpetas normativas 2027 ya están estructuradas en Google Drive y catalogadas en Supabase</div>
           </div>
-          <div class="lv-pillar-desc">Recepción de materia prima (RC.PD.01), consolidado por lote (RC.PD.02), pre-limpieza (03), secado (04), descascarado (05) y almacén/kardex (07) directo desde Supabase.</div>
-          <div class="lv-pillar-metrics">
-            <span class="lv-chip blue">${cps.length} CPs</span>
-            <span class="lv-chip ok">${fmtNum(totNeto, 1)} kg netos</span>
-            <span class="lv-chip ${pendCount > 0 ? 'warn' : 'ok'}">${pendCount} pend. Firma 2</span>
-          </div>
-          <div class="lv-pillar-foot">
-            ${roleCfg.tabs.includes('aprobaciones') ? `<button type="button" class="lv-btn lv-btn-primary" onclick="window.INGAMA_LIVE.setSubtab('aprobaciones')">✍️ Autorizaciones (${pendCount})</button>` : ''}
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.setSubtab('recepcion')">📦 Ver RC.PD.02</button>
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.setSubtab('trazabilidad')">🏭 Balance Lotes</button>
-          </div>
-        </div>` : ''}
-
-        ${show('calidad') ? `
-        <div class="lv-pillar ready">
-          <div class="lv-pillar-top">
-            <div>
-              <div class="lv-pillar-code">CLÁUSULA §8.5.4 · INOCUIDAD & PCC/PPRO</div>
-              <div class="lv-pillar-title">🔬 Control de Calidad y HACCP (RC.CC)</div>
-            </div>
-            <span class="lv-chip blue">🟡 ${catCal.length} EN CATÁLOGO</span>
-          </div>
-          <div class="lv-pillar-desc">Los ${catCal.length || 14} registros oficiales RC.CC ya están creados en Google Drive 2027 y catalogados en Supabase. Listos para encender captura en planta y tendencias en vivo.</div>
-          <div class="lv-pillar-metrics">
-            <span class="lv-chip blue">${catCal.length} registros RC.CC</span>
-            <span class="lv-chip">HACCP / PCCs</span>
-            <span class="lv-chip">Salidas No Conformes</span>
-          </div>
-          <div class="lv-pillar-foot">
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('haccp')">🛡️ Plan HACCP</button>
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('ncs')">⚠️ No Conformes</button>
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('tendencias')">📈 Tendencias</button>
-          </div>
-        </div>` : ''}
-
-        ${show('rrhh') ? `
-        <div class="lv-pillar rrhh">
-          <div class="lv-pillar-top">
-            <div>
-              <div class="lv-pillar-code">CLÁUSULA §7.2 · §8.2.4 j · FSSC 2.5.8</div>
-              <div class="lv-pillar-title">👥 Recursos Humanos y Cultura</div>
-            </div>
-            <span class="lv-chip purple">✨ PERFIL RRHH</span>
-          </div>
-          <div class="lv-pillar-desc">Higiene del personal y uso de EPP, capacitaciones BPM/HACCP, control de carnets sanitarios, salud del personal y evaluación de Cultura de Inocuidad Alimentaria.</div>
-          <div class="lv-pillar-metrics">
-            <span class="lv-chip purple">Higiene & EPP</span>
-            <span class="lv-chip purple">Capacitaciones</span>
-            <span class="lv-chip purple">Carnets Sanitarios</span>
-          </div>
-          <div class="lv-pillar-foot">
-            ${roleCfg.tabs.includes('rrhh') ? `<button type="button" class="lv-btn lv-btn-navy" onclick="window.INGAMA_LIVE.setSubtab('rrhh')">👥 Abrir Espacio RRHH</button>` : ''}
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('cultura')">✨ Cultura de Inocuidad</button>
-          </div>
-        </div>` : ''}
-
-        ${show('fssc') ? `
-        <div class="lv-pillar ready">
-          <div class="lv-pillar-top">
-            <div>
-              <div class="lv-pillar-code">CLÁUSULAS §9–§10 · FSSC 22000 v6</div>
-              <div class="lv-pillar-title">🛡️ Requisitos FSSC v6 y Mejora Continua</div>
-            </div>
-            <span class="lv-chip blue">📋 AUDITORÍA</span>
-          </div>
-          <div class="lv-pillar-desc">Defensa Alimentaria, Fraude Alimentario, Gestión de Desperdicios, Auditorías Internas, Acciones Correctivas (CAPA), Cláusulas ISO 22000 y Revisión por la Dirección.</div>
-          <div class="lv-pillar-metrics">
-            <span class="lv-chip">Defensa & Fraude</span>
-            <span class="lv-chip">Auditorías</span>
-            <span class="lv-chip">Revisión Dirección</span>
-          </div>
-          <div class="lv-pillar-foot">
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goFssc('defensa_fraude','sb-reqs-defensa')">🔒 Defensa/Fraude</button>
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goFssc('auditorias','sb-mejora-auditorias')">📋 Auditorías</button>
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goFssc('desempeno','sb-mejora-desempeno')">📊 Rev. Dirección</button>
-          </div>
-        </div>` : ''}
-      </div>
-    `;
-
-    const pprGridHtml = show('ppr') ? `
-      <div class="lv-card">
-        <div class="lv-sec-hdr">
-          <div class="lv-sec-title">🏗️ Programas de Prerrequisitos 2027 — ISO/TS 22002-1 (§8.2.4 a–k)</div>
-          <span class="lv-chip blue">11 Cláusulas configuradas en Drive 2027</span>
+          <span class="lv-chip blue">ISO 22002:2025</span>
         </div>
-        <div class="lv-mini-grid">
-          ${PPR_CLAUSES_OFFICIAL.map(p => {
-            const linked = catPpr.filter(c => String(c.subcarpeta_drive || '').toLowerCase().includes(p.key.toLowerCase()));
+        <div class="lv-grid-4">
+          ${PPR_CLAUSES_V7.map(p => {
+            const linked = M.catPpr.filter(c => String(c.subcarpeta_drive || '').toLowerCase().includes(p.key.toLowerCase()));
             return `
-              <div class="lv-mini-card" onclick="window.INGAMA_LIVE.goPpr('${p.filter}','${p.btn}')">
-                <div class="lv-mini-card-top">
-                  <span style="font-size:11px; font-weight:800; color:#0A2463; font-family:'JetBrains Mono',monospace;">${p.icon} ${p.code}</span>
-                  <span class="lv-chip ${linked.length ? 'ok' : ''}">${linked.length ? `${linked.length} reg.` : 'Listo'}</span>
+              <div class="lv-box clickable" onclick="window.INGAMA_LIVE.goPpr('${p.filter}','${p.btn}')">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="lv-box-code">${p.icon} ${esc(p.v7)}</span>
+                  <span class="lv-chip ${linked.length ? 'ok' : ''}">${linked.length ? `${linked.length} reg.` : `v6 ${p.v6}`}</span>
                 </div>
-                <div class="lv-mini-title">${esc(p.title)}</div>
-                <div class="lv-mini-sub">Responsable: ${esc(p.owner)}</div>
-              </div>
-            `;
+                <div class="lv-box-title">${esc(p.title)}</div>
+                <div class="lv-box-desc">Responsable: <b>${esc(p.owner)}</b></div>
+              </div>`;
           }).join('')}
         </div>
-      </div>
-    ` : '';
+      </div>` : '';
 
-    const calGridHtml = (show('calidad') && catCal.length) ? `
-      <div class="lv-card">
-        <div class="lv-sec-hdr">
-          <div class="lv-sec-title">🔬 Catálogo Oficial de Calidad 2027 en Supabase (${catCal.length} Registros RC.CC)</div>
-          <span class="lv-chip">Se encenderán en vivo al activar captura Calidad</span>
+    const calHtml = (show('calidad') && M.catCal.length) ? `
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">🔬 Registros Operativos de Calidad 2027 (${M.catCal.length} RC.CC en Supabase)</div>
+            <div class="lv-panel-sub">Conectados a la carpeta Datos Calidad 2027 · Listos para captura digital sin papel</div>
+          </div>
+          <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('tendencias')">📈 Ver Tendencias Históricas</button>
         </div>
-        <div class="lv-mini-grid">
-          ${catCal.map(c => {
+        <div class="lv-grid-4">
+          ${M.catCal.map(c => {
             const count = LIVE_STATE.rows.filter(r => r.codigo_registro === c.codigo_registro).length;
             return `
-              <div class="lv-mini-card" onclick="window.INGAMA_LIVE.goView('tendencias')">
-                <div class="lv-mini-card-top">
-                  <span style="font-size:11.5px; font-weight:800; color:#047857; font-family:'JetBrains Mono',monospace;">${esc(c.codigo_registro)}</span>
-                  <span class="lv-chip ${count > 0 ? 'ok' : ''}">${count > 0 ? `${count} en vivo` : 'En espera'}</span>
+              <div class="lv-box clickable" onclick="window.INGAMA_LIVE.goView('tendencias')">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="lv-box-code">${esc(c.codigo_registro)}</span>
+                  <span class="lv-chip ${count > 0 ? 'ok' : ''}">${count > 0 ? `${count} en vivo` : 'Catalogado'}</span>
                 </div>
-                <div class="lv-mini-title">${esc(c.nombre)}</div>
-                <div class="lv-mini-sub">Carpeta Drive 2027 conectada</div>
-              </div>
-            `;
+                <div class="lv-box-title">${esc(c.nombre)}</div>
+              </div>`;
           }).join('')}
         </div>
-      </div>
-    ` : '';
+      </div>` : '';
 
-    return pillarsHtml + pprGridHtml + calGridHtml;
+    const reqsHtml = show('fssc') ? `
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">🛡️ Requisitos Adicionales FSSC 22000 v7 (2.5.1 – 2.5.18) y Mejora Continua</div>
+            <div class="lv-panel-sub">Acceso directo a los módulos normativos complementarios del SGIA INGAMA</div>
+          </div>
+        </div>
+        <div class="lv-grid-3">
+          <div class="lv-box clickable" onclick="window.INGAMA_LIVE.goFssc('defensa_fraude','sb-reqs-defensa')">
+            <div class="lv-box-code">FSSC 2.5.3 & 2.5.4</div>
+            <div class="lv-box-title">🔒 Protección de Planta y Autenticidad</div>
+            <div class="lv-box-desc">Evaluación de amenazas operativas, mitigación de vulnerabilidades en materias primas y cadena de custodia.</div>
+          </div>
+          <div class="lv-box clickable" onclick="window.INGAMA_LIVE.goFssc('auditorias','sb-mejora-auditorias')">
+            <div class="lv-box-code">ISO 22000 §9.2 & §10.1</div>
+            <div class="lv-box-title">📋 Auditorías Internas y Gestión CAPA</div>
+            <div class="lv-box-desc">Programa anual de auditorías por proceso, seguimiento de hallazgos y verificación de eficacia de acciones correctivas.</div>
+          </div>
+          <div class="lv-box clickable" onclick="window.INGAMA_LIVE.goFssc('desempeno','sb-mejora-desempeno')">
+            <div class="lv-box-code">ISO 22000 §9.3 · FSSC 2.5.16</div>
+            <div class="lv-box-title">📊 Revisión por la Dirección y Sostenibilidad</div>
+            <div class="lv-box-desc">Entradas y salidas ejecutivas de desempeño SGIA, metas de reducción de mermas (ODS) y asignación de recursos.</div>
+          </div>
+        </div>
+      </div>` : '';
+
+    return pprHtml + calHtml + reqsHtml;
   }
 
   function renderRrhhTab(catPpr) {
-    const rrhhCards = [
+    const staffRows = LIVE_STATE.personal.map(p => {
+      const regs = Array.isArray(p.registros_permitidos) ? p.registros_permitidos : [];
+      const regBadge = regs.includes('*') ? 'Todos los registros (*)' : `${regs.length} registros (${regs.join(', ')})`;
+      return `
+        <tr>
+          <td><b>${esc(p.nombre)}</b></td>
+          <td>${esc(p.area || '—')}</td>
+          <td><span class="lv-chip blue">${esc(p.rol)}</span></td>
+          <td>${esc(regBadge)}</td>
+          <td>${p.puede_ver_dashboard ? '✅ Dashboard + Planta' : '📱 App Planta'}</td>
+          <td>${p.activo ? '<span class="lv-chip ok">ACTIVO</span>' : '<span class="lv-chip warn">INACTIVO</span>'}</td>
+        </tr>`;
+    }).join('');
+
+    const rrhhModules = [
       {
-        code: '§8.2.4 j · PPR Higiene',
-        icon: '🧤',
-        title: 'Higiene del Personal, Indumentaria y EPP',
-        desc: 'Control diario de ingreso a planta: lavado de manos, cofia, barbijo, botas, uñas cortas, ausencia de joyas y estado de salud del personal operativo.',
-        status: 'Listo para activar en App Planta',
-        actionLbl: 'Abrir PPR 8.2.4 j',
-        actionJs: "window.INGAMA_LIVE.goPpr('ppr09','sb-ppr09')",
+        code: 'ISO 22002-100:2025 §14 (ex 8.2.4 j)',
+        title: '🧤 Higiene Diaria, Salud e Indumentaria (EPP)',
+        desc: 'Verificación de ingreso a salas de proceso: lavado y sanitización de manos, uso correcto de cofia, barbijo, botas, ausencia de objetos personales y aptitud médica.',
+        btn: 'Abrir PPR Higiene Personal',
+        js: "window.INGAMA_LIVE.goPpr('ppr09','sb-ppr09')",
       },
       {
-        code: 'FSSC 2.5.8 · Cultura',
-        icon: '✨',
-        title: 'Cultura de Inocuidad Alimentaria',
-        desc: 'Seguimiento del plan de cultura de inocuidad, comunicación interna, encuestas al personal, liderazgo y objetivos medibles de compromiso en planta.',
-        status: 'Módulo disponible',
-        actionLbl: 'Ver Cultura de Inocuidad',
-        actionJs: "window.INGAMA_LIVE.goView('cultura')",
+        code: 'FSSC 22000 v7 · Requisito 2.5.8',
+        title: '✨ Cultura de Inocuidad y Calidad (Evidencia Conductual)',
+        desc: 'En v7 se exige evidencia conductual cotidiana en todos los niveles: reportes preventivos, comunicación abierta, liderazgo en piso y medición anual de cultura.',
+        btn: 'Abrir Plan de Cultura SGIA',
+        js: "window.INGAMA_LIVE.goView('cultura')",
       },
       {
-        code: '§7.2 · Competencia',
-        icon: '🎓',
-        title: 'Capacitaciones BPM, POES y HACCP',
-        desc: 'Registro de asistencias, evaluaciones de eficacia, inducción de personal nuevo de zafra y cronograma anual de formación FSSC 22000 v6.',
-        status: 'Próximo módulo 2027',
-        actionLbl: 'Ver Cláusulas ISO 22000',
-        actionJs: "window.INGAMA_LIVE.goView('clausulas')",
+        code: 'ISO 22000:2018 §7.2 · Competencia',
+        title: '🎓 Matriz de Competencias y Capacitación BPM / HACCP',
+        desc: 'Inducción obligatoria de personal de zafra, formación específica para operadores de PCC/PPRO (autoclave, secado, recepción) y evaluación objetiva de eficacia.',
+        btn: 'Ver Cláusula §7.2 ISO 22000',
+        js: "window.INGAMA_LIVE.goView('clausulas')",
       },
       {
-        code: '§8.2.4 j · Salud',
-        icon: '🩺',
-        title: 'Carnets Sanitarios y Control Médico',
-        desc: 'Control de vigencia de carnets sanitarios de operarios, fechas de vencimiento y alertas preventivas para renovación antes de auditorías.',
-        status: 'Próximo módulo 2027',
-        actionLbl: 'Ver Requisitos FSSC',
-        actionJs: "window.INGAMA_LIVE.goView('reqs')",
+        code: 'Requisitos Legales & ISO 22002-100 §14.2',
+        title: '🩺 Control de Carnets Sanitarios y Exámenes Médicos',
+        desc: 'Seguimiento digital de fechas de emisión y vencimiento de carnets sanitarios del personal de planta con alertas tempranas de renovación.',
+        btn: 'Ver Requisitos Normativos',
+        js: "window.INGAMA_LIVE.goView('reqs')",
       },
     ];
 
     return `
-      <div class="lv-card" style="border-top:4px solid #7C3AED;">
-        <div class="lv-sec-hdr">
-          <div class="lv-sec-title">👥 Espacio de Recursos Humanos (RRHH) — FSSC 22000 v6</div>
-          <span class="lv-chip purple">Gestión Humana & Cultura de Inocuidad</span>
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">👥 Matriz en Vivo de Personal Habilitado y Competencia Digital (Supabase)</div>
+            <div class="lv-panel-sub">Control de accesos y asignación formal de registros operativos bajo ISO 22000 §7.2 y Gobernanza Digital FSSC v7</div>
+          </div>
+          <span class="lv-chip ok">${LIVE_STATE.personal.length} usuarios registrados</span>
         </div>
-        <p style="margin:0 0 14px; font-size:13px; color:var(--ink2,#475569);">
-          Este perfil concentra únicamente los controles de personas, higiene, capacitación y cultura de inocuidad. A medida que carguemos los registros de RRHH en Supabase 2027, los indicadores se llenarán en tiempo real (sin datos inventados).
-        </p>
-        <div class="lv-pillar-grid">
-          ${rrhhCards.map(c => `
-            <div class="lv-pillar rrhh">
-              <div class="lv-pillar-top">
-                <div>
-                  <div class="lv-pillar-code">${esc(c.code)}</div>
-                  <div class="lv-pillar-title">${c.icon} ${esc(c.title)}</div>
-                </div>
-                <span class="lv-chip purple">${esc(c.status)}</span>
+        <div class="lv-table-wrap">
+          <table class="lv-table">
+            <thead>
+              <tr><th>Nombre Completo</th><th>Área</th><th>Rol SGIA</th><th>Alcance / Registros Asignados</th><th>Canal Autorizado</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+              ${staffRows || '<tr><td colspan="6" style="text-align:center; padding:16px;">Cargando personal autorizado...</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">🎓 Pilares Operativos de Recursos Humanos — FSSC 22000 v7</div>
+            <div class="lv-panel-sub">Estructura lista para conectar registros digitales diarios de RRHH en Supabase 2027</div>
+          </div>
+        </div>
+        <div class="lv-grid-4">
+          ${rrhhModules.map(m => `
+            <div class="lv-box">
+              <div class="lv-box-code">${esc(m.code)}</div>
+              <div class="lv-box-title">${esc(m.title)}</div>
+              <div class="lv-box-desc">${esc(m.desc)}</div>
+              <div style="margin-top:auto; padding-top:8px;">
+                <button type="button" class="lv-btn lv-btn-outline" style="width:100%; justify-content:center;" onclick="${m.js}">${esc(m.btn)} ➔</button>
               </div>
-              <div class="lv-pillar-desc">${esc(c.desc)}</div>
-              <div class="lv-pillar-foot">
-                <button type="button" class="lv-btn lv-btn-outline" onclick="${c.actionJs}">${esc(c.actionLbl)} ➔</button>
-              </div>
-            </div>
-          `).join('')}
+            </div>`).join('')}
         </div>
       </div>
     `;
@@ -879,16 +1195,15 @@
     const filterBar = `
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center; justify-content:space-between;">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="lv-role-pill ${LIVE_STATE.filterStatus === 'PENDIENTE' ? 'active' : ''}" onclick="window.INGAMA_LIVE.setFilter('PENDIENTE')">⏳ Pendientes (${cps.filter(r => !isApproved(r)).length})</button>
-          <button type="button" class="lv-role-pill ${LIVE_STATE.filterStatus === 'APROBADO' ? 'active' : ''}" onclick="window.INGAMA_LIVE.setFilter('APROBADO')">✅ Aprobados (${cps.filter(r => isApproved(r)).length})</button>
-          <button type="button" class="lv-role-pill ${LIVE_STATE.filterStatus === 'TODOS' ? 'active' : ''}" onclick="window.INGAMA_LIVE.setFilter('TODOS')">📋 Todos (${cps.length})</button>
+          <button type="button" class="lv-role-tab ${LIVE_STATE.filterStatus === 'PENDIENTE' ? 'active' : ''}" onclick="window.INGAMA_LIVE.setFilter('PENDIENTE')">⏳ Pendientes (${cps.filter(r => !isApproved(r)).length})</button>
+          <button type="button" class="lv-role-tab ${LIVE_STATE.filterStatus === 'APROBADO' ? 'active' : ''}" onclick="window.INGAMA_LIVE.setFilter('APROBADO')">✅ Aprobados (${cps.filter(r => isApproved(r)).length})</button>
+          <button type="button" class="lv-role-tab ${LIVE_STATE.filterStatus === 'TODOS' ? 'active' : ''}" onclick="window.INGAMA_LIVE.setFilter('TODOS')">📋 Todos (${cps.length})</button>
         </div>
-        ${!roleCfg.canApprove ? '<span class="lv-chip warn">🔒 Modo solo lectura para este perfil</span>' : ''}
-      </div>
-    `;
+        ${!roleCfg.canApprove ? '<span class="lv-chip warn">🔒 Vista de solo lectura para este perfil</span>' : ''}
+      </div>`;
 
     if (!filtered.length) {
-      return `<div class="lv-card">${filterBar}<div style="padding:26px; text-align:center; color:#64748B;">No hay registros en este filtro.</div></div>`;
+      return `<div class="lv-panel">${filterBar}<div style="padding:26px; text-align:center; color:var(--ink3);">No hay registros en este estado.</div></div>`;
     }
 
     const items = filtered.map(r => {
@@ -900,21 +1215,21 @@
         : '<span class="lv-chip">Sin firma 1</span>';
       const sig2Html = dp.firma_seguimiento
         ? `<img src="${dp.firma_seguimiento}" alt="Firma 2" style="height:26px; max-width:92px; object-fit:contain; vertical-align:middle; background:#fff; border:1px solid #86EFAC; border-radius:4px; padding:1px 4px;">`
-        : '<span class="lv-chip warn">⏳ Falta Firma 2</span>';
+        : '<span class="lv-chip warn">⏳ Pendiente Firma 2</span>';
 
       return `
         <div class="lv-cp-item">
           <div style="min-width:260px; flex:1;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <strong style="font-size:15px; color:#1D4ED8; font-family:'JetBrains Mono',monospace;">CP ${esc(dp.cp_numero || r.planilla)}</strong>
+              <strong style="font-size:15px; color:var(--ink); font-family:var(--mono);">CP ${esc(dp.cp_numero || r.planilla)}</strong>
               <span class="lv-chip blue">${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)}</span>
               <span class="lv-chip ${approved ? 'ok' : 'warn'}">${approved ? '✅ Aprobado (Doble Firma)' : '⏳ Pendiente Seguimiento'}</span>
               <span class="lv-chip ${r.estado_drive === 'SINCRONIZADO' ? 'ok' : 'warn'}">${r.estado_drive === 'SINCRONIZADO' ? '☁️ Drive OK' : '⏳ Drive'}</span>
             </div>
-            <div style="font-size:13px; margin-top:6px; color:var(--ink,#0F172A);">
+            <div style="font-size:13px; margin-top:6px; color:var(--ink);">
               <b>Proveedor:</b> ${esc(dp.proveedor || '—')} · <b>Lote Prov.:</b> ${esc(dp.lote_proveedor || 'Sin asignar')} · <b>Traz.:</b> ${esc(dp.lote_trazabilidad || '—')}
             </div>
-            <div style="font-size:12.5px; margin-top:4px; color:var(--ink2,#475569); font-family:'JetBrains Mono',monospace;">
+            <div style="font-size:12.5px; margin-top:4px; color:var(--ink3); font-family:var(--mono);">
               Sacos: <b>${m.totalSacos ?? 0}</b> · Bruto: <b>${fmtNum(r.kilos_entrada ?? m.pesoBruto, 1)} kg</b> · Neto: <b>${fmtNum(r.kilos_salida ?? m.pesoNeto, 1)} kg</b> · Cajas: <b>${fmtNum(m.totalCajas ?? r.total_cajas, 1)}</b>
             </div>
             <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:8px; font-size:12px;">
@@ -926,11 +1241,10 @@
             <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.openPreview('${r.id}')">📊 Ver Planilla</button>
             ${roleCfg.canApprove ? `<button type="button" class="lv-btn ${approved ? 'lv-btn-outline' : 'lv-btn-primary'}" onclick="window.INGAMA_LIVE.openSignModal('${r.id}')">${approved ? '🔄 Re-firmar' : '✍️ Autorizar (Firma 2)'}</button>` : ''}
           </div>
-        </div>
-      `;
+        </div>`;
     }).join('');
 
-    return `<div class="lv-card">${filterBar}${items}</div>`;
+    return `<div class="lv-panel">${filterBar}${items}</div>`;
   }
 
   function renderRecepcionTab(cps) {
@@ -941,12 +1255,11 @@
       return `${dp.cp_numero || r.planilla} ${dp.proveedor || ''} ${dp.lote_proveedor || ''} ${dp.lote_trazabilidad || ''} ${dp.municipio || ''} ${dp.cfo || ''}`.toLowerCase().includes(q);
     });
 
-    // Resumen por proveedor (en vivo)
     const byProv = new Map();
     list.forEach(r => {
       const dp = r.datos_payload || {};
       const m = dp.resumen || {};
-      const prov = (dp.proveedor || 'Sin proveedor').trim() || 'Sin proveedor';
+      const prov = (dp.proveedor || 'Sin proveedor asignado').trim() || 'Sin proveedor asignado';
       if (!byProv.has(prov)) byProv.set(prov, { prov, cps: 0, sacos: 0, neto: 0, cajas: 0 });
       const g = byProv.get(prov);
       g.cps++;
@@ -956,16 +1269,15 @@
     });
 
     const provStrip = Array.from(byProv.values()).map(g => `
-      <div class="lv-mini-card" onclick="window.INGAMA_LIVE.setSearch('${esc(g.prov === 'Sin proveedor' ? '' : g.prov)}')">
-        <div class="lv-mini-card-top">
-          <span class="lv-mini-title">🤝 ${esc(g.prov)}</span>
+      <div class="lv-box clickable" onclick="window.INGAMA_LIVE.setSearch('${esc(g.prov === 'Sin proveedor asignado' ? '' : g.prov)}')">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="lv-box-title">🤝 ${esc(g.prov)}</span>
           <span class="lv-chip blue">${g.cps} CP${g.cps === 1 ? '' : 's'}</span>
         </div>
-        <div class="lv-mini-sub" style="font-family:'JetBrains Mono',monospace;">
+        <div class="lv-box-desc" style="font-family:var(--mono);">
           ${g.sacos} sacos · <b>${fmtNum(g.neto, 1)} kg</b> · ${fmtNum(g.cajas, 1)} cajas
         </div>
-      </div>
-    `).join('');
+      </div>`).join('');
 
     let sSc = 0, sNt = 0, sCj = 0;
     const rowsHtml = list.map(r => {
@@ -977,7 +1289,7 @@
       const cj = Number(m.totalCajas ?? r.total_cajas) || 0;
       sSc += sc; sNt += nt; sCj += cj;
       return `
-        <tr style="cursor:pointer;" onclick="window.INGAMA_LIVE.openPreview('${r.id}')" title="Clic para ver planilla completa">
+        <tr style="cursor:pointer;" onclick="window.INGAMA_LIVE.openPreview('${r.id}')" title="Clic para abrir planilla oficial RC.PD.01">
           <td>${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)}</td>
           <td class="lv-num">${esc(dp.guia_transporte || '')}</td>
           <td>${esc(dp.proveedor || '')}</td>
@@ -995,11 +1307,14 @@
     }).join('');
 
     return `
-      ${provStrip ? `<div class="lv-card"><div class="lv-sec-hdr"><div class="lv-sec-title">🤝 Resumen por Proveedor 2027 (Clic para filtrar)</div>${q ? `<button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.setSearch('')">✕ Limpiar filtro</button>` : ''}</div><div class="lv-mini-grid">${provStrip}</div></div>` : ''}
-      <div class="lv-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-          <strong style="font-size:15px;">📦 Resumen de Recepción 2027 (Formato Oficial RC.PD.02)</strong>
-          <input type="text" value="${esc(LIVE_STATE.searchQuery)}" oninput="window.INGAMA_LIVE.setSearch(this.value)" placeholder="🔍 Buscar proveedor, lote, CP o CFO..." style="padding:8px 12px; border:1.5px solid var(--border,#CBD5E1); border-radius:9px; font-size:13px; min-width:250px; background:var(--panel,#fff); color:var(--ink,#0F172A);">
+      ${provStrip ? `<div class="lv-panel"><div class="lv-panel-hdr"><div class="lv-panel-title">🤝 Consolidado por Proveedor 2027 (Clic para filtrar)</div>${q ? `<button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.setSearch('')">✕ Quitar filtro</button>` : ''}</div><div class="lv-grid-4">${provStrip}</div></div>` : ''}
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">📦 Libro Oficial de Recepción de Castaña en Cáscara (RC.PD.02)</div>
+            <div class="lv-panel-sub">12 columnas reglamentarias sincronizadas en vivo desde RC.PD.01</div>
+          </div>
+          <input type="text" value="${esc(LIVE_STATE.searchQuery)}" oninput="window.INGAMA_LIVE.setSearch(this.value)" placeholder="🔍 Filtrar por proveedor, lote, CP o CFO..." style="padding:8px 12px; border:1.5px solid var(--border,#CBD5E1); border-radius:9px; font-size:12.5px; min-width:260px; background:var(--bg-elevated,#fff); color:var(--ink,#0F172A);">
         </div>
         <div class="lv-table-wrap">
           <table class="lv-table">
@@ -1013,7 +1328,7 @@
             <tbody>
               ${rowsHtml || '<tr><td colspan="13" style="text-align:center; padding:18px; color:#64748B;">Sin registros para mostrar</td></tr>'}
               <tr class="lv-tot">
-                <td colspan="7">TOTAL (${list.length} CPs)</td>
+                <td colspan="7">TOTAL CONSOLIDADO (${list.length} CPs)</td>
                 <td class="lv-num">${sSc}</td>
                 <td class="lv-num">${fmtNum(sNt, 1)}</td>
                 <td></td>
@@ -1023,15 +1338,14 @@
             </tbody>
           </table>
         </div>
-      </div>
-    `;
+      </div>`;
   }
 
   function renderTrazabilidadTab() {
     const byLot = new Map();
     LIVE_STATE.rows.forEach(r => {
       const dp = r.datos_payload || {};
-      const lp = String(dp.lote_proveedor || r.drive_tab_name || 'SIN LOTE').trim() || 'SIN LOTE';
+      const lp = String(dp.lote_proveedor || r.drive_tab_name || 'POR ASIGNAR').trim() || 'POR ASIGNAR';
       if (!byLot.has(lp)) {
         byLot.set(lp, { lp, lt: dp.lote_trazabilidad || '', pd01: 0, pd03: 0, pd04: 0, pd05: 0, pd07In: 0, pd07Out: 0, cps: 0 });
       }
@@ -1055,14 +1369,16 @@
         <td class="lv-num">${g.pd04 ? `${fmtNum(g.pd04, 1)} kg` : '—'}</td>
         <td class="lv-num">${g.pd05 ? `${fmtNum(g.pd05, 1)} kg` : '—'}</td>
         <td class="lv-num">${(g.pd07In || g.pd07Out) ? `${fmtNum(g.pd07In - g.pd07Out, 1)} kg` : '—'}</td>
-      </tr>
-    `).join('');
+      </tr>`).join('');
 
     return `
-      <div class="lv-card">
-        <div class="lv-sec-hdr">
-          <div class="lv-sec-title">🏭 Balance de Masa por Lote 2027 (En Vivo desde Supabase)</div>
-          <span class="lv-chip ok">Cero datos simulados</span>
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">🏭 Balance de Masa y Trazabilidad Continua 2027 (ISO 22000 §8.3)</div>
+            <div class="lv-panel-sub">Reconstrucción instantánea de lotes en proceso desde recepción hasta almacén (&lt; 4 horas meta auditoría GFSI)</div>
+          </div>
+          <span class="lv-chip ok">Datos Reales Supabase</span>
         </div>
         <div class="lv-table-wrap">
           <table class="lv-table">
@@ -1071,16 +1387,15 @@
                 <th>Lote Proveedor</th><th>Lote Trazabilidad</th><th class="lv-num">CPs</th>
                 <th class="lv-num">RC.PD.01 Recepción</th><th class="lv-num">RC.PD.03 Pre-Limpieza</th>
                 <th class="lv-num">RC.PD.04 Secado</th><th class="lv-num">RC.PD.05 Descascarado</th>
-                <th class="lv-num">RC.PD.07 Saldo Almacén</th>
+                <th class="lv-num">RC.PD.07 Saldo Kardex</th>
               </tr>
             </thead>
             <tbody>
-              ${rowsHtml || '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">Aún no hay lotes cargados en 2027</td></tr>'}
+              ${rowsHtml || '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">Aún no hay lotes registrados en 2027</td></tr>'}
             </tbody>
           </table>
         </div>
-      </div>
-    `;
+      </div>`;
   }
 
   function openPreview(rowId) {
@@ -1164,20 +1479,18 @@
           <th>Ord 3 Sacos</th><th>Ord 3 Kg</th><th>Ord 4 Sacos</th><th>Ord 4 Kg</th>
         </tr>
         ${pesRows}
-        <tr style="background:#E8F0FE; font-weight:800;">
+        <tr style="background:#ECFDF5; font-weight:800;">
           <td colspan="2">Total Sacos: ${m.totalSacos ?? 0}</td>
           <td colspan="2">Bruto: ${fmtNum(m.pesoBruto ?? r.kilos_entrada, 1)} kg</td>
           <td colspan="2">Desc.: ${fmtNum(m.totalDesc ?? r.merma_kg, 1)} kg</td>
           <td colspan="2">Neto: ${fmtNum(m.pesoNeto ?? r.kilos_salida, 1)} kg</td>
           <td>Cajas: ${fmtNum(m.totalCajas ?? r.total_cajas, 2)}</td>
         </tr>
-      </table>
-    `;
+      </table>`;
 
     document.getElementById('lvPreviewFooter').innerHTML = `
       <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.closePreview()">Cerrar</button>
-      ${roleCfg.canApprove ? `<button type="button" class="lv-btn lv-btn-primary" onclick="window.INGAMA_LIVE.closePreview(); window.INGAMA_LIVE.openSignModal('${r.id}')">✍️ ${isApproved(r) ? 'Actualizar Firma 2' : 'Autorizar y Firmar (Firma 2)'}</button>` : ''}
-    `;
+      ${roleCfg.canApprove ? `<button type="button" class="lv-btn lv-btn-primary" onclick="window.INGAMA_LIVE.closePreview(); window.INGAMA_LIVE.openSignModal('${r.id}')">✍️ ${isApproved(r) ? 'Actualizar Firma 2' : 'Autorizar y Firmar (Firma 2)'}</button>` : ''}`;
     document.getElementById('lvPreviewModal').classList.add('open');
   }
 
@@ -1197,8 +1510,7 @@
 
     document.getElementById('lvSignSummary').innerHTML = `
       <b>Registro:</b> RC.PD.01 · <b>CP ${esc(dp.cp_numero || r.planilla)}</b> (${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)})<br>
-      <b>Proveedor:</b> ${esc(dp.proveedor || '—')} · <b>Peso Neto:</b> ${fmtNum(r.kilos_salida ?? m.pesoNeto, 1)} kg · <b>Cajas:</b> ${fmtNum(m.totalCajas ?? r.total_cajas, 1)}
-    `;
+      <b>Proveedor:</b> ${esc(dp.proveedor || '—')} · <b>Peso Neto:</b> ${fmtNum(r.kilos_salida ?? m.pesoNeto, 1)} kg · <b>Cajas:</b> ${fmtNum(m.totalCajas ?? r.total_cajas, 1)}`;
     const savedName = localStorage.getItem(SIGNER_NAME_KEY) || dp.responsable_seguimiento || '';
     document.getElementById('lvSigner2Name').value = savedName;
 
@@ -1312,11 +1624,10 @@
       showLiveToast('Error al aprobar: ' + err.message, true);
     } finally {
       btn.disabled = false;
-      btn.textContent = '✅ Autorizar y Enviar a Drive';
+      btn.textContent = '✅ Autorizar y Sincronizar Drive';
     }
   }
 
-  // ── SERVICE WORKER (instalación nativa en la barra de direcciones del navegador) ──
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
