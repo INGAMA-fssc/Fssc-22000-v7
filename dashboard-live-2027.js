@@ -66,38 +66,38 @@
     },
     GERENTE_GENERAL: {
       label: '🏢 Gerente General',
-      eyebrow: 'ALTA DIRECCIÓN · CLÁUSULAS §5 & §9.3',
-      headline: 'Tablero Estratégico de Zafra y Desempeño SGIA',
-      normRef: 'ISO 22000 §5.1 Liderazgo · §9.3 Revisión Dirección · FSSC v7 2.5.16 Desperdicios (FLW)',
-      desc: 'Indicadores macro de volumen acopiado, eficiencia y mermas reales (ODS/FLW v7), liberación de lotes, cultura organizacional y preparación para auditoría v7.',
-      canApprove: true,
+      eyebrow: 'DIRECCIÓN GENERAL · ENFOQUE 100% PRODUCTIVO',
+      headline: 'Panel Ejecutivo de Producción y Rendimiento de Zafra',
+      normRef: 'Flujo Productivo Completo RC.PD.01 ➔ RC.PD.13 · Rendimientos, Mermas y Despacho',
+      desc: 'Vista exclusiva de producción: kilos recepcionados, avance por etapa (RC.PD.01 a RC.PD.13), rendimiento real cáscara→almendra, cajas embaladas y despachos de exportación.',
+      canApprove: false,
       defaultSubtab: 'ejecutivo',
-      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'mapa'],
-      pillars: ['produccion', 'calidad', 'fssc'],
-      sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-parent-mejora'],
+      tabs: ['ejecutivo', 'recepcion', 'trazabilidad'],
+      pillars: ['produccion'],
+      sidebarIds: ['sb-live2027', 'sb-parent-control'],
     },
     GERENTE_ADM: {
       label: '📊 Gerente Adm.',
-      eyebrow: 'CADENA DE ABASTECIMIENTO · ISO 22002-100 §10 & §15',
-      headline: 'Control de Acopio, Proveedores e Inventarios',
-      normRef: 'ISO 22002-100:2025 §10 Compras · RC.PD.01 / RC.PD.02 / RC.PD.07 Kardex',
-      desc: 'Consolidado ejecutivo por proveedor, control de sacos, kilos brutos vs descuentos vs kilos netos, cajas equivalentes, certificados CFO, guías y depósitos.',
-      canApprove: false,
+      eyebrow: 'GERENCIA ADMINISTRATIVA · VISIÓN INTEGRAL + SEGUIMIENTO PRODUCCIÓN',
+      headline: 'Control Integral SGIA y Seguimiento de Producción (Firma 2)',
+      normRef: 'Acceso Total SGIA (Producción · Calidad · PPRs · Mejora) · Responsable Firma 2 Producción',
+      desc: 'Visión completa de toda la planta (igual que 2026 por áreas) más la bandeja oficial de Seguimiento y Autorización (Firma 2) de los registros de Producción (RC.PD.01 a 13).',
+      canApprove: true,
       defaultSubtab: 'ejecutivo',
-      tabs: ['ejecutivo', 'recepcion', 'trazabilidad', 'mapa'],
-      pillars: ['produccion', 'ppr'],
-      sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control'],
+      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'rrhh', 'mapa'],
+      pillars: ['produccion', 'calidad', 'ppr', 'rrhh', 'fssc'],
+      sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
     },
     JEFE_CALIDAD: {
       label: '🔬 Jefe de Calidad',
-      eyebrow: 'LÍDER EQUIPO DE INOCUIDAD · §8.5.4 HACCP & FIRMA 2',
-      headline: 'Verificación Operacional, Liberación y Control PCC/PPRO',
-      normRef: 'ISO 22000 §8.5 · ISO 22002-1:2025 · FSSC v7 2.5.7 Monitoreo Ambiental',
-      desc: 'Autorización oficial con Firma 2 (Seguimiento), verificación higiénica de transporte en recepción, control de mermas por impurezas/corte, PCCs y registros RC.CC.',
-      canApprove: true,
+      eyebrow: 'JEFATURA DE CALIDAD · SEGUIMIENTO DE INOCUIDAD Y TENDENCIAS',
+      headline: 'Seguimiento de Calidad, Tendencias RC.CC y Control PCC/PPRO',
+      normRef: 'ISO 22000 §8.5 · ISO 22002-1:2025 · Tendencias RC.CC.01–14 · HACCP & PPRs',
+      desc: 'Seguimiento integral de Calidad: tendencias de inocuidad (RC.CC), inspección sanitaria en recepción, Plan HACCP/PCCs, PPRs ISO 22002:2025, Salidas No Conformes y Trazabilidad.',
+      canApprove: false,
       defaultSubtab: 'ejecutivo',
-      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'mapa'],
-      pillars: ['produccion', 'calidad', 'ppr', 'fssc'],
+      tabs: ['ejecutivo', 'trazabilidad', 'mapa'],
+      pillars: ['calidad', 'ppr', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
     },
     RRHH: {
@@ -163,7 +163,7 @@
 
   function isRow2027(r) {
     if (r.codigo_registro === 'RC.PD.01') return true;
-    if (r.origen === 'APP_WEB') return true;
+    if (r.origen === 'APP_WEB' || r.origen === 'API') return true;
     if (r.fecha_registro && r.fecha_registro >= '2026-12-01') return true;
     return false;
   }
@@ -605,77 +605,81 @@
 
   function renderRoleKpis(roleKey, M) {
     if (roleKey === 'GERENTE_GENERAL') {
+      const pd10Kg = LIVE_STATE.rows.filter(r => r.codigo_registro === 'RC.PD.10').reduce((a, r) => a + (Number(r.kilos_salida) || 0), 0);
+      const pd10Cj = LIVE_STATE.rows.filter(r => r.codigo_registro === 'RC.PD.10').reduce((a, r) => a + (Number(r.total_cajas) || 0), 0);
+      const pd13Cj = LIVE_STATE.rows.filter(r => r.codigo_registro === 'RC.PD.13').reduce((a, r) => a + (Number(r.total_cajas) || 0), 0);
+      const rendPct = M.totNeto > 0 && pd10Kg > 0 ? (pd10Kg / M.totNeto) * 100 : 0;
       return `
         <div class="lv-stat-grid">
           <div class="lv-stat" style="--stat-accent:#059669;">
-            <div class="lv-stat-lbl">Volumen Neto Acopiado (2027)</div>
+            <div class="lv-stat-lbl">Castaña Recibida (RC.PD.01)</div>
             <div class="lv-stat-val">${fmtNum(M.totNeto, 1)} kg</div>
-            <div class="lv-stat-foot"><b>${fmtNum(M.totCajas, 1)}</b> cajas · ${M.cps.length} CPs reales</div>
+            <div class="lv-stat-foot"><b>${M.totSacos}</b> sacos · ${M.cps.length} CPs · ${fmtNum(M.totCajas, 0)} cj cáscara</div>
           </div>
           <div class="lv-stat" style="--stat-accent:#0A2463;">
-            <div class="lv-stat-lbl">Tasa de Descuento / Merma (FLW v7)</div>
-            <div class="lv-stat-val">${fmtNum(M.mermaPct, 2)}%</div>
-            <div class="lv-stat-foot">${fmtNum(M.totDesc, 1)} kg descontados sobre ${fmtNum(M.totBruto, 1)} kg brutos</div>
-          </div>
-          <div class="lv-stat" style="--stat-accent:${M.pendCount > 0 ? '#D97706' : '#059669'};">
-            <div class="lv-stat-lbl">Liberación Ejecutiva (Doble Firma)</div>
-            <div class="lv-stat-val">${M.approvalPct}%</div>
-            <div class="lv-stat-foot">${M.apprCount} aprobados · <b>${M.pendCount} pendientes</b></div>
+            <div class="lv-stat-lbl">Producto Embalado (RC.PD.10)</div>
+            <div class="lv-stat-val">${fmtNum(pd10Kg, 0)} kg</div>
+            <div class="lv-stat-foot"><b>${fmtNum(pd10Cj, 0)} cajas</b> de 20 kg terminadas</div>
           </div>
           <div class="lv-stat" style="--stat-accent:#b08a3e;">
-            <div class="lv-stat-lbl">Ventana Transición FSSC 22000 v7</div>
-            <div class="lv-stat-val">May 2027</div>
-            <div class="lv-stat-foot">${LIVE_STATE.catalogo.length} registros 2027 listos en Supabase</div>
+            <div class="lv-stat-lbl">Rendimiento Cáscara ➔ Almendra</div>
+            <div class="lv-stat-val">${rendPct > 0 ? fmtNum(rendPct, 2) + '%' : '—'}</div>
+            <div class="lv-stat-foot">Relación real PD.10 / PD.01 en planta</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#1D4ED8;">
+            <div class="lv-stat-lbl">Despachos Exportación (RC.PD.13)</div>
+            <div class="lv-stat-val">${fmtNum(pd13Cj, 0)} cj</div>
+            <div class="lv-stat-foot">${fmtNum(pd13Cj * 20, 0)} kg despachados</div>
           </div>
         </div>`;
     }
     if (roleKey === 'GERENTE_ADM') {
       return `
         <div class="lv-stat-grid">
-          <div class="lv-stat" style="--stat-accent:#0F766E;">
-            <div class="lv-stat-lbl">Proveedores / Entregas Activas</div>
-            <div class="lv-stat-val">${M.proveedores.length} / ${M.cps.length} CPs</div>
-            <div class="lv-stat-foot">${M.totSacos} sacos recepcionados</div>
+          <div class="lv-stat" style="--stat-accent:${M.pendCount > 0 ? '#D97706' : '#059669'};">
+            <div class="lv-stat-lbl">Seguimiento Producción (Firma 2)</div>
+            <div class="lv-stat-val">${M.pendCount} pend.</div>
+            <div class="lv-stat-foot">${M.apprCount} aprobados · Responsable de Seguimiento PD</div>
           </div>
           <div class="lv-stat" style="--stat-accent:#059669;">
-            <div class="lv-stat-lbl">Peso Neto Liquidable</div>
+            <div class="lv-stat-lbl">Peso Neto Recibido (RC.PD.01/02)</div>
             <div class="lv-stat-val">${fmtNum(M.totNeto, 1)} kg</div>
-            <div class="lv-stat-foot">Equivalente a <b>${fmtNum(M.totCajas, 1)} cajas</b></div>
+            <div class="lv-stat-foot"><b>${M.totSacos} sacos</b> · ${fmtNum(M.totCajas, 1)} cajas</div>
           </div>
           <div class="lv-stat" style="--stat-accent:#1D4ED8;">
-            <div class="lv-stat-lbl">Distribución por Depósito</div>
-            <div class="lv-stat-val" style="font-size:21px;">D1: ${fmtNum(M.dep1, 0)} · D2: ${fmtNum(M.dep2, 0)} kg</div>
-            <div class="lv-stat-foot">Trazabilidad física en planta Riberalta</div>
+            <div class="lv-stat-lbl">Cobertura Integral SGIA 2027</div>
+            <div class="lv-stat-val">${LIVE_STATE.catalogo.length} reg.</div>
+            <div class="lv-stat-foot">${M.catProd.length} Prod. · ${M.catCal.length} Calidad · ${M.catPpr.length} PPR</div>
           </div>
           <div class="lv-stat" style="--stat-accent:#b08a3e;">
-            <div class="lv-stat-lbl">Respaldo Documental Drive</div>
+            <div class="lv-stat-lbl">Respaldo Espejo Google Drive</div>
             <div class="lv-stat-val">${M.drivePct}%</div>
-            <div class="lv-stat-foot">${M.driveSynced} de ${M.cps.length} planillas sincronizadas</div>
+            <div class="lv-stat-foot">${M.driveSynced}/${M.cps.length} planillas sincronizadas</div>
           </div>
         </div>`;
     }
     if (roleKey === 'JEFE_CALIDAD') {
       return `
         <div class="lv-stat-grid">
-          <div class="lv-stat" style="--stat-accent:${M.pendCount > 0 ? '#D97706' : '#059669'};">
-            <div class="lv-stat-lbl">Bandeja Firma 2 (Seguimiento)</div>
-            <div class="lv-stat-val">${M.pendCount} pend.</div>
-            <div class="lv-stat-foot">${M.apprCount} registros liberados con doble firma</div>
-          </div>
           <div class="lv-stat" style="--stat-accent:#059669;">
             <div class="lv-stat-lbl">Conformidad Sanitaria Recepción</div>
             <div class="lv-stat-val">${M.cumplePct}%</div>
-            <div class="lv-stat-foot">${M.cumpleCount}/${M.cps.length} CPs cumplen transporte e inocuidad</div>
-          </div>
-          <div class="lv-stat" style="--stat-accent:#1D4ED8;">
-            <div class="lv-stat-lbl">Descuento Técnico (Sacos/Imp/Corte)</div>
-            <div class="lv-stat-val">${fmtNum(M.totDesc, 1)} kg</div>
-            <div class="lv-stat-foot">${fmtNum(M.mermaPct, 2)}% sobre peso bruto recibido</div>
+            <div class="lv-stat-foot">${M.cumpleCount}/${M.cps.length} CPs cumplen inspección transporte</div>
           </div>
           <div class="lv-stat" style="--stat-accent:#047857;">
-            <div class="lv-stat-lbl">Catálogo Calidad & PPR 2027</div>
-            <div class="lv-stat-val">${M.catCal.length + M.catPpr.length} reg.</div>
-            <div class="lv-stat-foot">${M.catCal.length} RC.CC + ${M.catPpr.length} ISO 22002:2025</div>
+            <div class="lv-stat-lbl">Registros Calidad RC.CC 2027</div>
+            <div class="lv-stat-val">${M.catCal.length} reg.</div>
+            <div class="lv-stat-foot">Seguimiento de tendencias e inocuidad</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#1D4ED8;">
+            <div class="lv-stat-lbl">PPRs ISO 22002:2025</div>
+            <div class="lv-stat-val">11 cláus.</div>
+            <div class="lv-stat-foot">${M.catPpr.length} registros PPR catalogados en 2027</div>
+          </div>
+          <div class="lv-stat" style="--stat-accent:#b08a3e;">
+            <div class="lv-stat-lbl">Descuento Impurezas / Corte</div>
+            <div class="lv-stat-val">${fmtNum(M.mermaPct, 2)}%</div>
+            <div class="lv-stat-foot">${fmtNum(M.totDesc, 1)} kg sobre peso bruto</div>
           </div>
         </div>`;
     }
@@ -781,10 +785,12 @@
 
     let roleSpecificBottom = '';
 
-    if (roleKey === 'RRHH') {
+    if (roleKey === 'GERENTE_GENERAL') {
+      roleSpecificBottom = renderTrazabilidadTab();
+    } else if (roleKey === 'RRHH') {
       roleSpecificBottom = renderRrhhTab(M.catPpr);
     } else if (roleKey === 'GERENTE_ADM') {
-      roleSpecificBottom = renderRecepcionTab(M.cps);
+      roleSpecificBottom = renderAprobacionesTab(M.cps, roleCfg) + renderTrazabilidadTab();
     } else if (roleKey === 'JEFE_CALIDAD') {
       const checksSummary = M.cps.map(r => {
         const dp = r.datos_payload || {};
@@ -799,24 +805,27 @@
             <td>${c.biologicos !== false ? '✅ Conforme' : '❌ Desvío'}</td>
             <td>${c.estado_transporte !== false ? '✅ Conforme' : '❌ Desvío'}</td>
             <td>${c.cumple_mp !== false ? '<span class="lv-chip ok">APROBADA</span>' : '<span class="lv-chip warn">OBSERVADA</span>'}</td>
-            <td>${isApproved(r) ? '<span class="lv-chip ok">✅ Firmado</span>' : `<button type="button" class="lv-btn lv-btn-primary" style="padding:4px 9px; font-size:11px;" onclick="window.INGAMA_LIVE.openSignModal('${r.id}')">✍️ Autorizar</button>`}</td>
           </tr>`;
       }).join('');
       roleSpecificBottom = `
         <div class="lv-panel">
           <div class="lv-panel-hdr">
             <div>
-              <div class="lv-panel-title">🔬 Matriz de Inspección Sanitaria de Recepción en Vivo (ISO 22002-100 §10.2)</div>
-              <div class="lv-panel-sub">Verificación real de condiciones de transporte e inocuidad de materia prima por cada CP</div>
+              <div class="lv-panel-title">🔬 Seguimiento de Calidad — Tendencias, HACCP e Inspección Sanitaria</div>
+              <div class="lv-panel-sub">Acceso directo a Tendencias RC.CC, Plan HACCP y control sanitario en recepción</div>
             </div>
-            <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('haccp')">🛡️ Ir a Plan HACCP / PCCs</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="lv-btn lv-btn-primary" onclick="window.INGAMA_LIVE.goView('tendencias')">📈 Tendencias de Inocuidad</button>
+              <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('haccp')">🛡️ Plan HACCP</button>
+              <button type="button" class="lv-btn lv-btn-outline" onclick="window.INGAMA_LIVE.goView('ncs')">⚠️ No Conformes</button>
+            </div>
           </div>
           <div class="lv-table-wrap">
             <table class="lv-table">
               <thead>
-                <tr><th>CP-</th><th>Fecha</th><th>Proveedor</th><th>Peligros Físicos</th><th>Peligros Químicos</th><th>Peligros Biológicos</th><th>Estado Transporte</th><th>Dictamen MP</th><th>Firma 2</th></tr>
+                <tr><th>CP-</th><th>Fecha</th><th>Proveedor</th><th>Peligros Físicos</th><th>Peligros Químicos</th><th>Peligros Biológicos</th><th>Estado Transporte</th><th>Dictamen MP</th></tr>
               </thead>
-              <tbody>${checksSummary || '<tr><td colspan="9" style="text-align:center; padding:16px;">Sin recepciones registradas</td></tr>'}</tbody>
+              <tbody>${checksSummary || '<tr><td colspan="8" style="text-align:center; padding:16px;">Sin recepciones registradas</td></tr>'}</tbody>
             </table>
           </div>
         </div>`;
@@ -1342,56 +1351,118 @@
   }
 
   function renderTrazabilidadTab() {
+    const STAGES = [
+      { code: 'RC.PD.01', name: 'Recepción MP' },
+      { code: 'RC.PD.03', name: 'Pre-Limpieza' },
+      { code: 'RC.PD.04', name: 'Digital' },
+      { code: 'RC.PD.05', name: 'Cilindros' },
+      { code: 'RC.PD.06', name: 'Pelado Inic.' },
+      { code: 'RC.PD.07', name: 'Kardex MPSC' },
+      { code: 'RC.PD.08', name: 'Quebrado' },
+      { code: 'RC.PD.09', name: 'Deshidratado' },
+      { code: 'RC.PD.10', name: 'Embalado' },
+      { code: 'RC.PD.11', name: 'Sellado' },
+      { code: 'RC.PD.12', name: 'Almacén PT' },
+      { code: 'RC.PD.13', name: 'Exportación' },
+    ];
     const byLot = new Map();
     LIVE_STATE.rows.forEach(r => {
       const dp = r.datos_payload || {};
       const lp = String(dp.lote_proveedor || r.drive_tab_name || 'POR ASIGNAR').trim() || 'POR ASIGNAR';
       if (!byLot.has(lp)) {
-        byLot.set(lp, { lp, lt: dp.lote_trazabilidad || '', pd01: 0, pd03: 0, pd04: 0, pd05: 0, pd07In: 0, pd07Out: 0, cps: 0 });
+        const obj = { lp, lt: dp.lote_trazabilidad || '', isTest: Boolean(dp.es_prueba_2026), cps: 0, stages: {}, cajas: {} };
+        STAGES.forEach(s => { obj.stages[s.code] = 0; obj.cajas[s.code] = 0; });
+        byLot.set(lp, obj);
       }
       const g = byLot.get(lp);
       if (!g.lt && dp.lote_trazabilidad) g.lt = dp.lote_trazabilidad;
+      if (dp.es_prueba_2026) g.isTest = true;
       const c = r.codigo_registro;
-      if (c === 'RC.PD.01') { g.cps++; g.pd01 += Number(r.kilos_salida) || 0; }
-      else if (c === 'RC.PD.03') g.pd03 += Number(r.kilos_salida) || 0;
-      else if (c === 'RC.PD.04') g.pd04 += Number(r.kilos_salida) || 0;
-      else if (c === 'RC.PD.05') g.pd05 += Number(r.kilos_salida) || 0;
-      else if (c === 'RC.PD.07') { g.pd07In += Number(r.kilos_entrada) || 0; g.pd07Out += Number(r.kilos_salida) || 0; }
+      if (c === 'RC.PD.01') g.cps++;
+      if (g.stages[c] !== undefined) {
+        g.stages[c] += Number(r.kilos_salida) || 0;
+        g.cajas[c] += Number(r.total_cajas) || 0;
+      }
     });
 
-    const rowsHtml = Array.from(byLot.values()).map(g => `
+    // Etapas detalladas del lote más completo (ej. RG 01-CV)
+    const lots = Array.from(byLot.values()).sort((a, b) => (b.stages['RC.PD.10'] || 0) - (a.stages['RC.PD.10'] || 0));
+    const focusLot = lots[0];
+    let stageCardsHtml = '';
+    if (focusLot) {
+      const baseKg = focusLot.stages['RC.PD.01'] || 0;
+      stageCardsHtml = `
+        <div class="lv-panel">
+          <div class="lv-panel-hdr">
+            <div>
+              <div class="lv-panel-title">🏭 Flujo Completo de Producción RC.PD.01 ➔ RC.PD.13 — Lote ${esc(focusLot.lp)} (${esc(focusLot.lt || '—')})</div>
+              <div class="lv-panel-sub">Trazabilidad punta a punta en vivo desde Supabase · Rendimiento final: <b>${baseKg && focusLot.stages['RC.PD.10'] ? fmtNum((focusLot.stages['RC.PD.10'] / baseKg) * 100, 2) + '%' : 'En proceso'}</b></div>
+            </div>
+            ${focusLot.isTest ? '<span class="lv-chip gold">🧪 Lote Completo de Prueba (2026 ➔ 2027)</span>' : '<span class="lv-chip ok">🟢 Lote Real 2027</span>'}
+          </div>
+          <div class="lv-grid-4">
+            ${STAGES.map(st => {
+              const kg = focusLot.stages[st.code] || 0;
+              const cj = focusLot.cajas[st.code] || 0;
+              const pct = baseKg > 0 && kg > 0 ? Math.min(100, (kg / baseKg) * 100) : 0;
+              return `
+                <div class="lv-box">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="lv-box-code">${st.code}</span>
+                    <span class="lv-chip ${kg > 0 ? 'ok' : ''}">${kg > 0 ? fmtNum(pct, 1) + '%' : 'Pend.'}</span>
+                  </div>
+                  <div class="lv-box-title">${st.name}</div>
+                  <div style="font-family:var(--mono); font-size:15px; font-weight:800; color:var(--ink);">${kg > 0 ? fmtNum(kg, 0) + ' kg' : '—'}</div>
+                  <div class="lv-box-desc">${cj > 0 ? `<b>${fmtNum(cj, 0)} cajas</b>` : (kg > 0 ? 'En proceso continuo' : 'Sin registro aún')}</div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    const rowsHtml = lots.map(g => {
+      const base = g.stages['RC.PD.01'] || 0;
+      const emb = g.stages['RC.PD.10'] || 0;
+      const rend = base > 0 && emb > 0 ? `${fmtNum((emb / base) * 100, 1)}%` : '—';
+      return `
       <tr>
-        <td><b>${esc(g.lp)}</b></td>
+        <td><b>${esc(g.lp)}</b> ${g.isTest ? '<span class="lv-chip gold" style="margin-left:4px;">Prueba</span>' : ''}</td>
         <td>${esc(g.lt || '—')}</td>
         <td class="lv-num">${g.cps}</td>
-        <td class="lv-num"><b>${fmtNum(g.pd01, 1)} kg</b></td>
-        <td class="lv-num">${g.pd03 ? `${fmtNum(g.pd03, 1)} kg` : '—'}</td>
-        <td class="lv-num">${g.pd04 ? `${fmtNum(g.pd04, 1)} kg` : '—'}</td>
-        <td class="lv-num">${g.pd05 ? `${fmtNum(g.pd05, 1)} kg` : '—'}</td>
-        <td class="lv-num">${(g.pd07In || g.pd07Out) ? `${fmtNum(g.pd07In - g.pd07Out, 1)} kg` : '—'}</td>
-      </tr>`).join('');
+        <td class="lv-num"><b>${fmtNum(g.stages['RC.PD.01'], 0)}</b></td>
+        <td class="lv-num">${g.stages['RC.PD.03'] ? fmtNum(g.stages['RC.PD.03'], 0) : '—'}</td>
+        <td class="lv-num">${g.stages['RC.PD.05'] ? fmtNum(g.stages['RC.PD.05'], 0) : '—'}</td>
+        <td class="lv-num">${g.stages['RC.PD.06'] ? fmtNum(g.stages['RC.PD.06'], 0) : '—'}</td>
+        <td class="lv-num">${g.stages['RC.PD.08'] ? fmtNum(g.stages['RC.PD.08'], 0) : '—'}</td>
+        <td class="lv-num">${g.stages['RC.PD.09'] ? fmtNum(g.stages['RC.PD.09'], 0) : '—'}</td>
+        <td class="lv-num"><b>${emb ? `${fmtNum(emb, 0)} (${g.cajas['RC.PD.10']} cj)` : '—'}</b></td>
+        <td class="lv-num">${g.cajas['RC.PD.13'] ? `${g.cajas['RC.PD.13']} cj` : '—'}</td>
+        <td class="lv-num"><b>${rend}</b></td>
+      </tr>`;
+    }).join('');
 
     return `
+      ${stageCardsHtml}
       <div class="lv-panel">
         <div class="lv-panel-hdr">
           <div>
-            <div class="lv-panel-title">🏭 Balance de Masa y Trazabilidad Continua 2027 (ISO 22000 §8.3)</div>
-            <div class="lv-panel-sub">Reconstrucción instantánea de lotes en proceso desde recepción hasta almacén (&lt; 4 horas meta auditoría GFSI)</div>
+            <div class="lv-panel-title">📊 Balance de Masa Consolidado por Lote (RC.PD.01 ➔ RC.PD.13)</div>
+            <div class="lv-panel-sub">Todos los kilos y cajas reales registrados en Supabase (en kg salvo cajas indicadas)</div>
           </div>
-          <span class="lv-chip ok">Datos Reales Supabase</span>
+          <span class="lv-chip ok">13 Etapas Conectadas</span>
         </div>
         <div class="lv-table-wrap">
           <table class="lv-table">
             <thead>
               <tr>
-                <th>Lote Proveedor</th><th>Lote Trazabilidad</th><th class="lv-num">CPs</th>
-                <th class="lv-num">RC.PD.01 Recepción</th><th class="lv-num">RC.PD.03 Pre-Limpieza</th>
-                <th class="lv-num">RC.PD.04 Secado</th><th class="lv-num">RC.PD.05 Descascarado</th>
-                <th class="lv-num">RC.PD.07 Saldo Kardex</th>
+                <th>Lote Prov.</th><th>Trazab.</th><th class="lv-num">CPs</th>
+                <th class="lv-num">01 Recep.</th><th class="lv-num">03 Pre-Limp.</th><th class="lv-num">05 Cilind.</th>
+                <th class="lv-num">06 Pelado</th><th class="lv-num">08 Quebr.</th><th class="lv-num">09 Deshid.</th>
+                <th class="lv-num">10 Embal.</th><th class="lv-num">13 Export.</th><th class="lv-num">Rend. %</th>
               </tr>
             </thead>
             <tbody>
-              ${rowsHtml || '<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748B;">Aún no hay lotes registrados en 2027</td></tr>'}
+              ${rowsHtml || '<tr><td colspan="12" style="text-align:center; padding:18px; color:#64748B;">Aún no hay lotes registrados</td></tr>'}
             </tbody>
           </table>
         </div>
