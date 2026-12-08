@@ -1223,6 +1223,208 @@
       </div>
 
       <!-- ═══════════════════════════════════════════════════════════
+           4B) RC.CC.1.1 — CONTROL DE CALIDAD % CORTE (CHÍAS) · PPRO-01 (<10%)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewRcCc1_1" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. Muestreo % Corte (Chías) por CP — RC.CC.1.1</div>
+            <span class="chip warn">PPRO-01 · Tolerancia &lt; 10%</span>
+          </div>
+
+          <div style="background:var(--primary-soft); border:1.5px solid var(--primary-border); border-radius:10px; padding:10px 12px; margin-bottom:12px;">
+            <label for="cc11CpPicker" style="font-size:11px; font-weight:800; color:var(--primary); text-transform:uppercase; display:block; margin-bottom:5px;">⚡ Autocompletar desde CP recibido en RC.PD.01</label>
+            <select id="cc11CpPicker" onchange="onPickCc11Cp(this.value)" style="width:100%; padding:9px 10px; border:1.5px solid var(--primary-border); border-radius:8px; font-weight:700; background:var(--surface); color:var(--ink);">
+              <option value="">— Elegir CP del lote seleccionado (o llenar manual) —</option>
+            </select>
+          </div>
+
+          <div class="form-grid cols-4" style="margin-bottom:10px;">
+            <div class="field"><label>Fecha</label><input type="date" id="cc11Fecha"></div>
+            <div class="field"><label>Nº CP</label><input type="text" id="cc11CpNum" placeholder="000001" style="font-weight:800; font-family:'JetBrains Mono',monospace;"></div>
+            <div class="field"><label>Nº Bolsas CP</label><input type="number" step="1" min="0" id="cc11Bolsas" placeholder="120" oninput="onCc11BolsasInput()"></div>
+            <div class="field"><label>Bolsas Muestra (10%)</label><input type="number" step="1" min="0" id="cc11BolsasMuestra" placeholder="12"></div>
+          </div>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label>Nombre del Proveedor</label>
+            <input type="text" id="cc11Proveedor" placeholder="ej. Ricardo Gamarra Tellez">
+          </div>
+
+          <div class="calibre-grid cols-4" style="margin-bottom:12px;">
+            <div class="cal-box"><div class="cal-head"><span>MUESTRA 1</span></div><div class="field"><label>Chías / %</label><input type="number" step="0.1" min="0" id="cc11M1" placeholder="0" oninput="recalcCc11()"></div></div>
+            <div class="cal-box"><div class="cal-head"><span>MUESTRA 2</span></div><div class="field"><label>Chías / %</label><input type="number" step="0.1" min="0" id="cc11M2" placeholder="0" oninput="recalcCc11()"></div></div>
+            <div class="cal-box"><div class="cal-head"><span>MUESTRA 3</span></div><div class="field"><label>Chías / %</label><input type="number" step="0.1" min="0" id="cc11M3" placeholder="0" oninput="recalcCc11()"></div></div>
+            <div class="cal-box"><div class="cal-head"><span>MUESTRA 4</span></div><div class="field"><label>Chías / %</label><input type="number" step="0.1" min="0" id="cc11M4" placeholder="0" oninput="recalcCc11()"></div></div>
+          </div>
+
+          <div class="ppro-alert" id="cc11Alert">
+            ⚠️ <strong>EXCESO DE TOLERANCIA (&ge; 10%):</strong> Supera la tolerancia &lt;10%. Aplicar descuento correspondiente en RC.PD.01 / RC.CC.01.
+          </div>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label>Observaciones</label>
+            <input type="text" id="cc11Obs" placeholder="Opcional (ej. promedio o nota de muestreo)">
+          </div>
+
+          <div class="resumen-box">
+            <div class="res-line highlight"><span>TOTAL % CORTE (M1 + M2 + M3 + M4)</span><span class="val" id="cc11TotPct">0.0 %</span></div>
+            <div class="res-line"><span>Diferencia Tolerancia (&lt; 10%)</span><span class="val" id="cc11TolVal">-10.0</span></div>
+            <div class="res-line"><span>Promedio % Corte del Lote</span><span class="val" id="cc11AvgLote">—</span></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.CC.1.1')">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-primary" id="btnSaveCc11" onclick="guardarCc11()">💾 Guardar Muestreo</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 CPs Muestreados en este Lote (<span id="cc11Count">0</span>)</div>
+            <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.CC.1.1')">📊 Abrir Planilla Completa</button>
+          </div>
+          <div id="cc11RowsList" style="font-size:13px; color:var(--ink-muted);">Sin muestreos en RC.CC.1.1 para este lote.</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           4C) RC.CC.14 — CONTROL % HUMEDAD DE LA MPH ALMACENADA · PPRO-02 (≤25%)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewRcCc14" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. Control % Humedad MPH Almacenada (RC.CC.14)</div>
+            <span class="chip warn">PPRO-02 · Límite &le; 25.0%</span>
+          </div>
+
+          <div class="saldos-strip" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="saldo-cell"><div class="lbl">PROM. RECEPCIÓN</div><div class="num" id="cc14AvgRec">—</div></div>
+            <div class="saldo-cell"><div class="lbl">PROM. ALMACÉN</div><div class="num" id="cc14AvgAlm">—</div></div>
+            <div class="saldo-cell"><div class="lbl">ÚLT. SALIDA PROC.</div><div class="num" style="color:#FDE68A;" id="cc14LastSal">—</div></div>
+          </div>
+
+          <div class="mov-toggle">
+            <button type="button" class="mov-btn in active" id="btnCc14Rec" onclick="setCc14Mode('RECEPCION')">📥 Al Inicio / Recepción</button>
+            <button type="button" class="mov-btn out" id="btnCc14Alm" onclick="setCc14Mode('ALMACEN')">🌡️ Control Almacén / Salida</button>
+          </div>
+
+          <div class="form-grid cols-3" style="margin-bottom:10px;">
+            <div class="field"><label id="cc14FechaLbl">Fecha de Recepción</label><input type="date" id="cc14Fecha"></div>
+            <div class="field" id="cc14FechaSalBox" style="display:none;"><label>Fecha Salida a Proceso (opc.)</label><input type="date" id="cc14FechaSalida"></div>
+            <div class="field"><label>% de Humedad (&le; 25.0%)</label><input type="number" step="0.01" min="0" max="60" id="cc14Humedad" placeholder="ej. 24.50" style="font-weight:800; color:var(--primary);" oninput="recalcCc14()"></div>
+            <div class="field">
+              <label>Nº Dep. Almacenado</label>
+              <select id="cc14Deposito">
+                <option value="1">Depósito 1</option>
+                <option value="2" selected>Depósito 2</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="field"><label>Proveedor / Referencia</label><input type="text" id="cc14Proveedor" placeholder="ej. Ricardo Gamarra Tellez"></div>
+            <div class="field"><label>Observaciones</label><input type="text" id="cc14Obs" placeholder="ej. Muestra representativa conforme"></div>
+          </div>
+
+          <div class="ppro-alert" id="cc14Alert">
+            ⚠️ <strong>ALERTA CRÍTICA PPRO-02 (&gt; 25.0%):</strong> Humedad supera el límite permitido anti-aflatoxina (&le; 25%). Aumentar personal para agilizar el secado.
+          </div>
+
+          <div class="resumen-box">
+            <div class="res-line highlight"><span>DICTAMEN PPRO-02 (&le; 25.0%)</span><span class="val" id="cc14Dictamen">Ingresa % Humedad</span></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.CC.14')">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-primary" id="btnSaveCc14" onclick="guardarCc14()">💾 Guardar Humedad</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Controles de Humedad del Lote (<span id="cc14Count">0</span>)</div>
+            <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.CC.14')">📊 Abrir Planilla Completa</button>
+          </div>
+          <div id="cc14RowsList" style="font-size:13px; color:var(--ink-muted);">Sin controles de humedad en este lote.</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           4D) RC.CC.17 — CONTROL DEL SANCOCHADO EN AUTOCLAVE (16 COLUMNAS)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewRcCc17" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. Carga de Sancochado en Autoclave (RC.CC.17)</div>
+            <span class="chip green">Autoclave · Cáscara</span>
+          </div>
+
+          <div class="form-grid cols-4" style="margin-bottom:10px;">
+            <div class="field"><label>Fecha</label><input type="date" id="cc17Fecha"></div>
+            <div class="field"><label>Nº Planilla (Plla)</label><input type="number" step="1" min="1" id="cc17Plla" value="1" style="font-weight:800; color:var(--primary);"></div>
+            <div class="field"><label>Hora</label><input type="time" id="cc17Hora"></div>
+            <div class="field">
+              <label>Tipo de Almendra</label>
+              <input type="text" id="cc17Tipo" list="dlCc17Tipos" placeholder="ej. midget, med-mid">
+              <datalist id="dlCc17Tipos">
+                <option value="midget"></option>
+                <option value="medium"></option>
+                <option value="large"></option>
+                <option value="tiny"></option>
+                <option value="med-mid"></option>
+                <option value="larg-mid"></option>
+                <option value="mid-tiny"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-grid cols-3" style="margin-bottom:10px;">
+            <div class="field"><label>Kilos Planilla</label><input type="number" step="1" min="0" id="cc17KilosPlla" placeholder="ej. 4000"></div>
+            <div class="field"><label>% H de Ingreso</label><input type="number" step="0.01" min="0" id="cc17HumIn" placeholder="ej. 5.70"></div>
+            <div class="field"><label>% de Corte</label><input type="number" step="0.1" min="0" id="cc17Corte" placeholder="ej. 4"></div>
+          </div>
+
+          <div class="form-grid cols-4" style="margin-bottom:10px;">
+            <div class="field"><label>Manómetro Distribuidor</label><input type="text" id="cc17ManDist" value="7 bar"></div>
+            <div class="field"><label>Manómetro Autoclave</label><input type="text" id="cc17ManAuto" value="4 bar"></div>
+            <div class="field"><label>Número de Purga</label><input type="number" step="1" min="0" id="cc17Purga" value="2"></div>
+            <div class="field"><label>Tiempo (Min:Seg)</label><input type="text" id="cc17Tiempo" placeholder="2:05" value="2:05"></div>
+          </div>
+
+          <div class="form-grid cols-4" style="margin-bottom:10px;">
+            <div class="field"><label>Kilos por Bolsa</label><input type="number" step="1" min="1" id="cc17KgBolsa" value="50" oninput="recalcCc17()"></div>
+            <div class="field"><label>Bolsas de Ingreso</label><input type="number" step="1" min="0" id="cc17BolIn" value="8" oninput="recalcCc17()"></div>
+            <div class="field"><label>Kilos por Carga (Auto)</label><input type="number" id="cc17KgCarga" value="400" readonly style="font-weight:800; background:var(--surface-2);"></div>
+            <div class="field"><label>Bolsas Salida / Carga</label><input type="number" step="1" min="0" id="cc17BolOut" value="6" oninput="recalcCc17()"></div>
+          </div>
+
+          <div class="field" style="margin-bottom:12px;">
+            <label>Observaciones</label>
+            <input type="text" id="cc17Obs" placeholder="Opcional">
+          </div>
+
+          <div class="resumen-box">
+            <div class="res-line highlight"><span>CARGA AUTOCLAVE ACTUAL</span><span class="val" id="cc17ResumenCarga">400 kg (8 bolsas ing. → 6 sal.)</span></div>
+            <div class="res-line"><span>Total Acumulado Cargas en Lote</span><span class="val" id="cc17AcumLote">0 kg</span></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.CC.17')">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-primary" id="btnSaveCc17" onclick="guardarCc17()">💾 Guardar Carga Autoclave</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Cargas de Autoclave en este Lote (<span id="cc17Count">0</span>)</div>
+            <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.CC.17')">📊 Abrir Planilla Completa</button>
+          </div>
+          <div id="cc17RowsList" style="font-size:13px; color:var(--ink-muted);">Sin cargas de autoclave en este lote.</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
            5) PANEL DE TRAZABILIDAD EN VIVO (RC.PD.01 → 03 → 05 → 07)
            ═══════════════════════════════════════════════════════════ -->
       <div id="viewTrazabilidad" style="display:none;">
@@ -1352,7 +1554,11 @@
       'RC.PD.04': '1IaWUVrat-NDpfNCa1KNiebrxeRdOPHoD6bKqsKg7-vg',
       'RC.PD.05': '1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc',
       'RC.PD.07': '1z-tkPzDyZ5HG0N3dKcpTmXOj3wPQdxO2ZGzDuPYSX0E',
+      'RC.CC.1.1': '1Z-DgejXI5w9i_tgGCCdYuLgD5UnjdIhG6ka5wh7DVtI',
+      'RC.CC.14': '1a7PhFGAEd4eVlr8GhBCRXhQ6U3Ibt4q05SO52eHaP-0',
+      'RC.CC.17': '1c5lq72y6R7k2LAXEi2uahjJ9Ep_hVAYG_vIrihW_rhg',
     };
+    const LOTE_BASED_REGS = ['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07', 'RC.CC.1.1', 'RC.CC.14', 'RC.CC.17'];
     const SESSION_KEY = 'ingama_planta_user_v1';
     const SHARED_HEADER_KEY = 'ingama_shared_lote_hdr_v1';
     const CP_HEADER_DRAFT_KEY = 'ingama_cp_hdr_draft_v1';
@@ -1414,8 +1620,10 @@
       // RC.PD.05 estado de 3 cilindros
       activeCil: 1,
       cilData: { 1: {}, 2: {}, 3: {} },
-      // RC.PD.07 modo
+      // RC.PD.07 y RC.CC.14 modos
       pd07Mode: 'INGRESO',
+      cc14Mode: 'RECEPCION',
+      cc11LotCps: [],
       // Trazabilidad
       trazLotes: [],
       // Firma digital obligatoria (Control en Planta; Seguimiento se autoriza luego en Dashboard)
@@ -1615,7 +1823,7 @@
     }
 
     // ── Barra de acciones inferior: Guardar / Hoja Excel / Recientes (solo interfaz) ──
-    const SAVE_BTN_BY_REG = { 'RC.PD.01': 'btnGuardarCp', 'RC.PD.02': 'btnSavePd02', 'RC.PD.03': 'btnSavePd03', 'RC.PD.04': 'btnSavePd04', 'RC.PD.05': 'btnSavePd05', 'RC.PD.07': 'btnSavePd07', '__GENERIC__': 'btnSaveGeneric' };
+    const SAVE_BTN_BY_REG = { 'RC.PD.01': 'btnGuardarCp', 'RC.PD.02': 'btnSavePd02', 'RC.PD.03': 'btnSavePd03', 'RC.PD.04': 'btnSavePd04', 'RC.PD.05': 'btnSavePd05', 'RC.PD.07': 'btnSavePd07', 'RC.CC.1.1': 'btnSaveCc11', 'RC.CC.14': 'btnSaveCc14', 'RC.CC.17': 'btnSaveCc17', '__GENERIC__': 'btnSaveGeneric' };
 
     function openRecentSheet() {
       const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
@@ -1667,7 +1875,7 @@
       const saveLbl = real.textContent.trim() || '💾 Guardar';
       const signed = Boolean(STATE.currentFirma);
       const showRec = (code === 'RC.PD.01' || code === 'RC.PD.02');
-      const showSign = (code !== 'RC.PD.02');
+      const showSign = (code !== 'RC.PD.02' && code !== 'RC.CC.1.1');
       nav.innerHTML =
         (showRec ? `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="openRecentSheet()">📁<span>Recientes</span></button>` : '') +
         `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="actionBarExcel()">📊<span>Hoja</span></button>` +
@@ -2024,10 +2232,10 @@
       cancelEditRow(true);
       clearCurrentFirma();
       renderDrawerList();
-      document.getElementById('hdrCodeBadge').textContent = codigo.replace('RC.PD.', '');
+      document.getElementById('hdrCodeBadge').textContent = codigo.replace(/^RC\.(PD|CC|PP)\./, '');
       document.getElementById('hdrRegTitle').textContent = `${codigo} — ${STATE.selectedReg.nombre}`;
 
-      ['viewRcPd01', 'viewRcPd02', 'viewRcPd03', 'viewRcPd04', 'viewRcPd05', 'viewRcPd07', 'viewTrazabilidad', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
+      ['viewRcPd01', 'viewRcPd02', 'viewRcPd03', 'viewRcPd04', 'viewRcPd05', 'viewRcPd07', 'viewRcCc1_1', 'viewRcCc14', 'viewRcCc17', 'viewTrazabilidad', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
       });
@@ -2040,7 +2248,7 @@
       } else if (codigo === 'RC.PD.02') {
         document.getElementById('viewRcPd02').style.display = 'block';
         loadPd02ForSelectedLote();
-      } else if (['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07'].includes(codigo)) {
+      } else if (LOTE_BASED_REGS.includes(codigo)) {
         document.getElementById('sharedLoteHeaderCard').style.display = 'block';
         document.getElementById('shExtraPd03').style.display = (codigo === 'RC.PD.03' || codigo === 'RC.PD.04') ? 'grid' : 'none';
         updateSharedHeaderSummaryUI();
@@ -2049,6 +2257,9 @@
         if (codigo === 'RC.PD.04') document.getElementById('viewRcPd04').style.display = 'block';
         if (codigo === 'RC.PD.05') { document.getElementById('viewRcPd05').style.display = 'block'; renderCilInputs(); }
         if (codigo === 'RC.PD.07') document.getElementById('viewRcPd07').style.display = 'block';
+        if (codigo === 'RC.CC.1.1') { document.getElementById('viewRcCc1_1').style.display = 'block'; initCc11Defaults(); }
+        if (codigo === 'RC.CC.14') { document.getElementById('viewRcCc14').style.display = 'block'; initCc14Defaults(); }
+        if (codigo === 'RC.CC.17') { document.getElementById('viewRcCc17').style.display = 'block'; initCc17Defaults(); }
         loadPd01LotesPicker(false);
         loadLoteRowsForCurrentReg();
       } else {
@@ -2409,6 +2620,9 @@
       if (c === 'RC.PD.04') { renderPd04List(); recalcPd04(); }
       if (c === 'RC.PD.05') { renderPd05List(); recalcPd05(); }
       if (c === 'RC.PD.07') { renderPd07List(); recalcPd07(); }
+      if (c === 'RC.CC.1.1') { loadCc11LotCpsPicker(); renderCc11List(); recalcCc11(); }
+      if (c === 'RC.CC.14') { renderCc14List(); recalcCc14(); }
+      if (c === 'RC.CC.17') { renderCc17List(); recalcCc17(); }
     }
 
     async function deleteDriveTab(codigo, tabName) {
@@ -2450,7 +2664,7 @@
             driveMsg = (dRes.ok && dRes.actionEcho)
               ? ' y Google Drive'
               : ' (Drive pendiente: actualiza Apps Script)';
-          } else if (['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07'].includes(code) && tabName) {
+          } else if (LOTE_BASED_REGS.includes(code) && tabName) {
             const rem = await sbFetch(`registros_produccion?select=id,datos_payload&codigo_registro=eq.${encodeURIComponent(code)}&drive_tab_name=eq.${encodeURIComponent(tabName)}&order=fecha_registro.asc,created_at.asc&limit=1`);
             if (rem && rem.length) {
               const sRes = await syncRegToDrive(code, rem[0].datos_payload || { lote_proveedor: tabName }, null);
@@ -2468,7 +2682,7 @@
         const curCode = STATE.selectedReg ? STATE.selectedReg.codigo_registro : '';
         if (curCode === 'RC.PD.01') loadRecentCps();
         else if (curCode === 'RC.PD.02') loadPd02ForSelectedLote();
-        else if (['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07'].includes(curCode)) loadLoteRowsForCurrentReg();
+        else if (LOTE_BASED_REGS.includes(curCode)) loadLoteRowsForCurrentReg();
         else loadGenericRows();
       } catch (err) {
         showToast('Error al eliminar: ' + err.message, true);
@@ -2672,7 +2886,7 @@
     async function syncRegToDrive(codigo, datos, rowId) {
       try {
         let enrichedDatos = { ...(datos || {}) };
-        if (['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07'].includes(codigo) && enrichedDatos.lote_proveedor) {
+        if (LOTE_BASED_REGS.includes(codigo) && enrichedDatos.lote_proveedor) {
           try {
             const lp = enrichedDatos.lote_proveedor;
             const rows = await sbFetch(`registros_produccion?select=fecha_registro,kilos_entrada,kilos_salida,merma_kg,merma_pct,cumple_norma,datos_payload&codigo_registro=eq.${encodeURIComponent(codigo)}&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`);
@@ -2763,6 +2977,12 @@
       if (b05) b05.textContent = '💾 Guardar Corrida y Siguiente';
       const b07 = document.getElementById('btnSavePd07');
       if (b07) b07.textContent = '💾 Guardar Movimiento';
+      const b11 = document.getElementById('btnSaveCc11');
+      if (b11) b11.textContent = '💾 Guardar Muestreo';
+      const b14 = document.getElementById('btnSaveCc14');
+      if (b14) b14.textContent = '💾 Guardar Humedad';
+      const b17 = document.getElementById('btnSaveCc17');
+      if (b17) b17.textContent = '💾 Guardar Carga Autoclave';
       clearCurrentFirma();
       if (!silent) {
         refreshCurrentRegCalculations();
@@ -3033,6 +3253,7 @@
         if (!STATE.editingCpId && !STATE.pesadas.length && STATE.recentCps.length) {
           let maxNum = 0;
           STATE.recentCps.forEach(r => {
+            if (r.datos_payload && r.datos_payload.es_prueba_2026) return;
             const raw = (r.datos_payload && r.datos_payload.cp_numero) || r.planilla || '0';
             const n = parseInt(String(raw).replace(/\D/g, ''), 10) || 0;
             if (n > maxNum) maxNum = n;
@@ -4870,7 +5091,7 @@
         title = `RC.PD.02 — Resumen Lote: ${lp}`;
         fname = `RC.PD.02_${lp.replace(/\s+/g, '_')}.xls`;
         html = buildPd02ExcelHtml();
-      } else if (['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07'].includes(code)) {
+      } else if (LOTE_BASED_REGS.includes(code)) {
         const lp = getSharedHdr().lote_proveedor || 'SIN_LOTE';
         sheet = lp.slice(0, 30);
         title = `${code} — Pestaña Lote: ${lp}`;
@@ -4879,6 +5100,9 @@
         if (code === 'RC.PD.04') html = buildPd04ExcelHtml();
         if (code === 'RC.PD.05') html = buildPd05ExcelHtml();
         if (code === 'RC.PD.07') html = buildPd07ExcelHtml();
+        if (code === 'RC.CC.1.1') html = buildCc11ExcelHtml();
+        if (code === 'RC.CC.14') html = buildCc14ExcelHtml();
+        if (code === 'RC.CC.17') html = buildCc17ExcelHtml();
       } else {
         sheet = code.slice(0, 30);
         title = `${code} — Hoja de Control`;
@@ -4907,6 +5131,572 @@
     }
 
     function closeExcelModal() { document.getElementById('excelModal').classList.remove('open'); }
+
+    // ═══════════════════════════════════════════════════════════
+    // 7) LÓGICA QUIRÚRGICA CALIDAD ELMO: RC.CC.1.1, RC.CC.14 Y RC.CC.17
+    // ═══════════════════════════════════════════════════════════
+    function initCc11Defaults() {
+      const f = document.getElementById('cc11Fecha');
+      if (f && !f.value) f.value = todayISO();
+    }
+    async function loadCc11LotCpsPicker() {
+      const sel = document.getElementById('cc11CpPicker');
+      if (!sel) return;
+      const lp = (document.getElementById('shLoteProv').value || '').trim();
+      try {
+        const all = await sbFetch('registros_produccion?select=id,planilla,fecha_registro,datos_payload&codigo_registro=eq.RC.PD.01&order=planilla.asc,created_at.asc&limit=200');
+        STATE.cc11LotCps = (all || []).filter(r => {
+          if (!lp) return true;
+          const rlp = String((r.datos_payload && r.datos_payload.lote_proveedor) || '').trim();
+          return rlp === lp || (!rlp && lp === 'POR DEFINIR');
+        });
+        sel.innerHTML = '<option value="">— Elegir CP recibido en RC.PD.01 (o llenar manual) —</option>' +
+          STATE.cc11LotCps.map((r, i) => {
+            const dp = r.datos_payload || {};
+            const m = dp.resumen || {};
+            return `<option value="${i}">CP ${dp.cp_numero || r.planilla} · ${fmtDateLatam(dp.fecha_recepcion || r.fecha_registro)} · ${m.totalSacos || 0} bolsas · ${dp.proveedor || '—'}</option>`;
+          }).join('');
+      } catch (_) {}
+    }
+    function onPickCc11Cp(idxStr) {
+      if (idxStr === '') return;
+      const r = STATE.cc11LotCps[Number(idxStr)];
+      if (!r) return;
+      const dp = r.datos_payload || {};
+      const m = dp.resumen || {};
+      const bolsas = Number(m.totalSacos) || 0;
+      document.getElementById('cc11Fecha').value = dp.fecha_recepcion || r.fecha_registro || todayISO();
+      document.getElementById('cc11CpNum').value = dp.cp_numero || r.planilla || '';
+      document.getElementById('cc11Bolsas').value = bolsas || '';
+      document.getElementById('cc11BolsasMuestra').value = bolsas > 0 ? Math.max(1, Math.round(bolsas * 0.10)) : '';
+      document.getElementById('cc11Proveedor').value = dp.proveedor || '';
+    }
+    function onCc11BolsasInput() {
+      const b = parseInt(document.getElementById('cc11Bolsas').value, 10) || 0;
+      if (b > 0) document.getElementById('cc11BolsasMuestra').value = Math.max(1, Math.round(b * 0.10));
+    }
+    function recalcCc11() {
+      const m1 = parseFloat(document.getElementById('cc11M1').value) || 0;
+      const m2 = parseFloat(document.getElementById('cc11M2').value) || 0;
+      const m3 = parseFloat(document.getElementById('cc11M3').value) || 0;
+      const m4 = parseFloat(document.getElementById('cc11M4').value) || 0;
+      const tot = m1 + m2 + m3 + m4;
+      const tol = tot - 10;
+      document.getElementById('cc11TotPct').textContent = `${fmtNum(tot, 1)} %`;
+      const tolEl = document.getElementById('cc11TolVal');
+      tolEl.textContent = `${tol > 0 ? '+' : ''}${fmtNum(tol, 1)} (${tot < 10 ? '✅ Conforme <10%' : '⚠️ Exceso ≥10%'})`;
+      tolEl.style.color = tot < 10 ? '#059669' : '#DC2626';
+      const al = document.getElementById('cc11Alert');
+      if (al) al.style.display = tot >= 10 ? 'block' : 'none';
+
+      const rows = STATE.loteRows || [];
+      if (rows.length) {
+        const avg = rows.reduce((a, r) => a + (Number(r.datos_payload && r.datos_payload.total_pct) || 0), 0) / rows.length;
+        document.getElementById('cc11AvgLote').textContent = `${fmtNum(avg, 2)} % (${rows.length} CPs)`;
+      } else {
+        document.getElementById('cc11AvgLote').textContent = '—';
+      }
+      return { m1, m2, m3, m4, tot, tol };
+    }
+    function renderCc11List() {
+      const box = document.getElementById('cc11RowsList');
+      const cnt = document.getElementById('cc11Count');
+      if (!box) return;
+      if (cnt) cnt.textContent = STATE.loteRows.length;
+      if (!STATE.loteRows.length) { box.innerHTML = 'Sin muestreos en RC.CC.1.1 para este lote.'; return; }
+      box.innerHTML = STATE.loteRows.map((r, i) => {
+        const dp = r.datos_payload || {};
+        const synced = r.estado_drive === 'SINCRONIZADO';
+        const ok = (Number(dp.total_pct) || 0) < 10;
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+            <div>
+              <strong style="color:var(--primary); font-family:'JetBrains Mono',monospace;">CP ${dp.cp_numero || r.planilla}</strong> · ${fmtDateLatam(dp.fecha || r.fecha_registro)}
+              <span class="chip ${ok ? 'green' : 'danger'}">${fmtNum(dp.total_pct, 1)}% Corte</span>
+              <span class="chip ${synced ? 'green' : 'warn'}">${synced ? '✅ Drive' : '⏳ Pend.'}</span>
+              <div style="font-size:11.5px; color:var(--ink-muted);">Bolsas: ${dp.bolsas || 0} (Muestra: ${dp.bolsas_muestra || 0}) · M1-M4: [${dp.m1||0}, ${dp.m2||0}, ${dp.m3||0}, ${dp.m4||0}] · ${dp.proveedor || ''}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="editCc11Row(${i})">✏️</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="retryRegDrive(${i})">${synced ? '🔄' : '☁️'}</button>
+              <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function editCc11Row(idx) {
+      const r = STATE.loteRows[idx];
+      if (!r || !r.datos_payload) return;
+      const dp = r.datos_payload;
+      STATE.editingRowId = r.id;
+      STATE.editingRowReg = 'RC.CC.1.1';
+      document.getElementById('cc11Fecha').value = dp.fecha || r.fecha_registro || todayISO();
+      document.getElementById('cc11CpNum').value = dp.cp_numero || r.planilla || '';
+      document.getElementById('cc11Bolsas').value = dp.bolsas ?? '';
+      document.getElementById('cc11BolsasMuestra').value = dp.bolsas_muestra ?? '';
+      document.getElementById('cc11Proveedor').value = dp.proveedor || '';
+      document.getElementById('cc11M1').value = dp.m1 ?? 0;
+      document.getElementById('cc11M2').value = dp.m2 ?? 0;
+      document.getElementById('cc11M3').value = dp.m3 ?? 0;
+      document.getElementById('cc11M4').value = dp.m4 ?? 0;
+      document.getElementById('cc11Obs').value = dp.observaciones || '';
+      recalcCc11();
+      document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando RC.CC.1.1 — CP ${dp.cp_numero || r.planilla}`;
+      document.getElementById('sharedEditingBanner').style.display = 'flex';
+      document.getElementById('btnSaveCc11').textContent = '💾 Actualizar Muestreo';
+      renderBottomNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function guardarCc11() {
+      const hdr = getSharedHdr();
+      if (!hdr.lote_proveedor) { showToast('Selecciona o escribe primero el Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
+      const cpNum = (document.getElementById('cc11CpNum').value || '').trim();
+      if (!cpNum) { showToast('Ingresa o selecciona el Nº CP', true); return; }
+      const c = recalcCc11();
+      const fecha = document.getElementById('cc11Fecha').value || todayISO();
+      const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.CC.1.1');
+      const payload = {
+        ...hdr,
+        responsable_control: STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo',
+        fecha,
+        cp_numero: cpNum,
+        bolsas: parseInt(document.getElementById('cc11Bolsas').value, 10) || 0,
+        bolsas_muestra: parseInt(document.getElementById('cc11BolsasMuestra').value, 10) || 0,
+        proveedor: (document.getElementById('cc11Proveedor').value || '').trim(),
+        m1: c.m1, m2: c.m2, m3: c.m3, m4: c.m4,
+        total_pct: c.tot,
+        tolerancia_diff: c.tol,
+        observaciones: (document.getElementById('cc11Obs').value || '').trim(),
+        version_quirurgica: 1,
+      };
+      const rowBodyBase = {
+        codigo_registro: 'RC.CC.1.1',
+        fecha_registro: fecha,
+        planilla: cpNum,
+        responsable_control: payload.responsable_control,
+        responsable_seguimiento: '',
+        kilos_entrada: payload.bolsas,
+        kilos_salida: payload.bolsas_muestra,
+        merma_pct: c.tot,
+        cumple_norma: c.tot < 10,
+        datos_payload: payload,
+        estado_drive: 'PENDIENTE',
+        drive_tab_name: hdr.lote_proveedor,
+        origen: 'APP_WEB',
+      };
+      const btn = document.getElementById('btnSaveCc11');
+      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      try {
+        const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica);
+        let rowId = isEditing ? STATE.editingRowId : null;
+        if (isEditing) {
+          await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, { method: 'PATCH', body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }) });
+        } else {
+          const ins = await sbFetch('registros_produccion', { method: 'POST', headers: { 'Prefer': 'return=representation' }, body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }) });
+          rowId = ins && ins[0] ? ins[0].id : null;
+        }
+        const dRes = await syncRegToDrive('RC.CC.1.1', payload, rowId);
+        showToast(dRes.ok ? `✅ RC.CC.1.1 (CP ${cpNum}) guardado en Supabase + Drive!` : '✅ Guardado en Supabase (Drive pendiente)');
+        ['cc11CpNum','cc11Bolsas','cc11BolsasMuestra','cc11M1','cc11M2','cc11M3','cc11M4','cc11Obs'].forEach(id => { document.getElementById(id).value = ''; });
+        cancelEditRow(true);
+        await loadLoteRowsForCurrentReg();
+      } catch (err) {
+        if (!navigator.onLine || /Failed to fetch|NetworkError/i.test(String(err.message))) {
+          enqueueOfflineReg('RC.CC.1.1', hdr, rowBodyBase, payload);
+          showToast('📱 Sin internet: RC.CC.1.1 guardado en celular para auto-envío.');
+        } else showToast('Error guardando RC.CC.1.1: ' + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Guardar Muestreo'; renderBottomNav();
+      }
+    }
+    function buildCc11ExcelHtml() {
+      const hdr = getSharedHdr();
+      const rows = STATE.loteRows || [];
+      let sumBol = 0, sumMue = 0, sumPct = 0;
+      const body = rows.map(r => {
+        const dp = r.datos_payload || {};
+        const b = Number(dp.bolsas)||0, bm = Number(dp.bolsas_muestra)||0, tp = Number(dp.total_pct)||0, tl = tp - 10;
+        sumBol += b; sumMue += bm; sumPct += tp;
+        return `<tr>
+          <td>${fmtDateLatam(dp.fecha || r.fecha_registro)}</td>
+          <td class="num"><b>${dp.cp_numero || r.planilla}</b></td>
+          <td class="num">${b}</td><td class="num">${bm}</td>
+          <td class="num">${dp.m1||0}</td><td class="num">${dp.m2||0}</td><td class="num">${dp.m3||0}</td><td class="num">${dp.m4||0}</td>
+          <td class="num"><b>${fmtNum(tp,1)}</b></td><td class="num">${fmtNum(tl,1)}</td>
+          <td>${dp.proveedor || ''}</td><td>${dp.responsable_control || 'Elmo F. Espinoza Trujillo'}</td><td>${dp.observaciones || ''}</td>
+        </tr>`;
+      }).join('');
+      const avg = rows.length ? (sumPct / rows.length) : 0;
+      return `<table class="cp-sheet">
+        <tr><th colspan="3">BENEFICIADORA INGAMA</th><th colspan="7">CONTROL DE CALIDAD % CORTE (CHÍAS) — PPRO-01</th><th colspan="3">RC.CC.1.1 · Rev. 01</th></tr>
+        <tr><td colspan="6"><b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="7"><b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'} · Tolerancia &lt; 10%</td></tr>
+        <tr class="subhead"><th>Fecha</th><th>Nº CP</th><th>Nº Bolsas</th><th>Muestra (10%)</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>Total %</th><th>Tol. &lt;10%</th><th>Proveedor</th><th>Responsable</th><th>Observaciones</th></tr>
+        ${body || '<tr><td colspan="13" style="text-align:center; padding:16px;">Sin muestreos cargados</td></tr>'}
+        <tr class="tot"><td colspan="2">PROMEDIO / TOTAL (${rows.length})</td><td class="num">${sumBol}</td><td class="num">${sumMue}</td><td colspan="4"></td><td class="num">${fmtNum(avg,2)}%</td><td class="num">${fmtNum(avg-10,2)}</td><td colspan="3"></td></tr>
+      </table>`;
+    }
+
+    // ── RC.CC.14 (HUMEDAD MPH ALMACENADA ≤ 25%) ──
+    function initCc14Defaults() {
+      const f = document.getElementById('cc14Fecha');
+      if (f && !f.value) f.value = todayISO();
+    }
+    function setCc14Mode(m) {
+      STATE.cc14Mode = m;
+      document.getElementById('btnCc14Rec').classList.toggle('active', m === 'RECEPCION');
+      document.getElementById('btnCc14Alm').classList.toggle('active', m === 'ALMACEN');
+      document.getElementById('cc14FechaLbl').textContent = m === 'RECEPCION' ? 'Fecha de Recepción' : 'Fecha de Control';
+      document.getElementById('cc14FechaSalBox').style.display = m === 'ALMACEN' ? 'block' : 'none';
+    }
+    function recalcCc14() {
+      const raw = document.getElementById('cc14Humedad').value;
+      const h = parseFloat(raw);
+      const dic = document.getElementById('cc14Dictamen');
+      const al = document.getElementById('cc14Alert');
+      if (Number.isFinite(h) && raw !== '') {
+        const ok = h <= 25.0;
+        dic.textContent = ok ? `✅ ${fmtNum(h, 2)}% — CONFORME (≤ 25.0%)` : `⚠️ ${fmtNum(h, 2)}% — FUERA DE LÍMITE (> 25.0%)`;
+        dic.style.color = ok ? '#059669' : '#DC2626';
+        if (al) al.style.display = ok ? 'none' : 'block';
+      } else {
+        dic.textContent = 'Ingresa % Humedad';
+        dic.style.color = '';
+        if (al) al.style.display = 'none';
+      }
+      const rows = STATE.loteRows || [];
+      const recs = rows.filter(r => ((r.datos_payload && r.datos_payload.modo) || 'RECEPCION') === 'RECEPCION');
+      const alms = rows.filter(r => (r.datos_payload && r.datos_payload.modo) === 'ALMACEN');
+      const avgR = recs.length ? recs.reduce((a, r) => a + (Number(r.datos_payload.humedad_pct)||0), 0) / recs.length : null;
+      const avgA = alms.length ? alms.reduce((a, r) => a + (Number(r.datos_payload.humedad_pct)||0), 0) / alms.length : null;
+      const lastSal = [...alms].reverse().find(r => r.datos_payload && r.datos_payload.fecha_salida);
+      document.getElementById('cc14AvgRec').textContent = avgR !== null ? `${fmtNum(avgR, 2)}%` : '—';
+      document.getElementById('cc14AvgAlm').textContent = avgA !== null ? `${fmtNum(avgA, 2)}%` : '—';
+      document.getElementById('cc14LastSal').textContent = lastSal ? `${fmtNum(lastSal.datos_payload.humedad_pct, 1)}%` : '—';
+      return Number.isFinite(h) ? h : null;
+    }
+    function renderCc14List() {
+      const box = document.getElementById('cc14RowsList');
+      const cnt = document.getElementById('cc14Count');
+      if (!box) return;
+      if (cnt) cnt.textContent = STATE.loteRows.length;
+      if (!STATE.loteRows.length) { box.innerHTML = 'Sin controles de humedad en este lote.'; return; }
+      box.innerHTML = STATE.loteRows.map((r, i) => {
+        const dp = r.datos_payload || {};
+        const synced = r.estado_drive === 'SINCRONIZADO';
+        const h = Number(dp.humedad_pct) || 0;
+        const ok = h <= 25;
+        const isRec = (dp.modo || 'RECEPCION') === 'RECEPCION';
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+            <div>
+              <span class="chip ${isRec ? 'green' : 'warn'}">${isRec ? '📥 Recepción' : '🌡️ Almacén'}</span>
+              <strong>${fmtDateLatam(dp.fecha || r.fecha_registro)}</strong>
+              <span class="chip ${ok ? 'green' : 'danger'}">${fmtNum(h, 2)}% H</span>
+              <span class="chip ${synced ? 'green' : 'warn'}">${synced ? '✅ Drive' : '⏳ Pend.'}</span>
+              <div style="font-size:11.5px; color:var(--ink-muted);">Dep. ${dp.no_deposito || '2'} · ${dp.proveedor || hdrLoteFallback()} ${dp.fecha_salida ? `· Salida: ${fmtDateLatam(dp.fecha_salida)}` : ''} ${dp.observaciones ? `· ${dp.observaciones}` : ''}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="editCc14Row(${i})">✏️</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="retryRegDrive(${i})">${synced ? '🔄' : '☁️'}</button>
+              <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function hdrLoteFallback() { return (document.getElementById('shLoteProv').value || '').trim(); }
+    function editCc14Row(idx) {
+      const r = STATE.loteRows[idx];
+      if (!r || !r.datos_payload) return;
+      const dp = r.datos_payload;
+      STATE.editingRowId = r.id;
+      STATE.editingRowReg = 'RC.CC.14';
+      setCc14Mode(dp.modo || 'RECEPCION');
+      document.getElementById('cc14Fecha').value = dp.fecha || r.fecha_registro || todayISO();
+      document.getElementById('cc14FechaSalida').value = dp.fecha_salida || '';
+      document.getElementById('cc14Humedad').value = dp.humedad_pct ?? '';
+      document.getElementById('cc14Deposito').value = dp.no_deposito || '2';
+      document.getElementById('cc14Proveedor').value = dp.proveedor || '';
+      document.getElementById('cc14Obs').value = dp.observaciones || '';
+      loadFirmaFromPayload(dp);
+      recalcCc14();
+      document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando RC.CC.14 (${fmtDateLatam(dp.fecha || r.fecha_registro)})`;
+      document.getElementById('sharedEditingBanner').style.display = 'flex';
+      document.getElementById('btnSaveCc14').textContent = '💾 Actualizar Humedad';
+      renderBottomNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function guardarCc14() {
+      const hdr = getSharedHdr();
+      if (!hdr.lote_proveedor) { showToast('Selecciona o escribe primero el Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
+      const h = recalcCc14();
+      if (h === null) { showToast('Ingresa el % de Humedad medido', true); return; }
+      if (!requireFirmaBeforeSave()) return;
+      const fecha = document.getElementById('cc14Fecha').value || todayISO();
+      const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.CC.14');
+      const payload = {
+        ...hdr,
+        responsable_control: STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo',
+        modo: STATE.cc14Mode,
+        fecha,
+        fecha_recepcion: STATE.cc14Mode === 'RECEPCION' ? fecha : '',
+        fecha_control: STATE.cc14Mode === 'ALMACEN' ? fecha : '',
+        fecha_salida: STATE.cc14Mode === 'ALMACEN' ? (document.getElementById('cc14FechaSalida').value || '') : '',
+        humedad_pct: h,
+        no_deposito: document.getElementById('cc14Deposito').value || '2',
+        proveedor: (document.getElementById('cc14Proveedor').value || '').trim() || hdr.lote_proveedor,
+        observaciones: (document.getElementById('cc14Obs').value || '').trim(),
+        ...buildFirmaMetadata(),
+        version_quirurgica: 1,
+      };
+      const rowBodyBase = {
+        codigo_registro: 'RC.CC.14',
+        fecha_registro: fecha,
+        planilla: STATE.cc14Mode === 'RECEPCION' ? 'HUM-REC' : 'HUM-ALM',
+        responsable_control: payload.responsable_control,
+        responsable_seguimiento: payload.firma_seguimiento_por || '',
+        merma_pct: h,
+        cumple_norma: h <= 25.0,
+        datos_payload: payload,
+        estado_drive: 'PENDIENTE',
+        drive_tab_name: hdr.lote_proveedor,
+        origen: 'APP_WEB',
+      };
+      const btn = document.getElementById('btnSaveCc14');
+      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      try {
+        const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica);
+        let rowId = isEditing ? STATE.editingRowId : null;
+        if (isEditing) {
+          await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, { method: 'PATCH', body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }) });
+        } else {
+          const ins = await sbFetch('registros_produccion', { method: 'POST', headers: { 'Prefer': 'return=representation' }, body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }) });
+          rowId = ins && ins[0] ? ins[0].id : null;
+        }
+        const dRes = await syncRegToDrive('RC.CC.14', payload, rowId);
+        showToast(dRes.ok ? `✅ Humedad ${fmtNum(h,2)}% guardada en Supabase + Drive!` : '✅ Guardado en Supabase (Drive pendiente)');
+        document.getElementById('cc14Humedad').value = '';
+        document.getElementById('cc14Obs').value = '';
+        cancelEditRow(true);
+        await loadLoteRowsForCurrentReg();
+      } catch (err) {
+        if (!navigator.onLine || /Failed to fetch|NetworkError/i.test(String(err.message))) {
+          enqueueOfflineReg('RC.CC.14', hdr, rowBodyBase, payload);
+          showToast('📱 Sin internet: RC.CC.14 guardado en celular.');
+        } else showToast('Error guardando RC.CC.14: ' + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Guardar Humedad'; renderBottomNav();
+      }
+    }
+    function buildCc14ExcelHtml() {
+      const hdr = getSharedHdr();
+      const rows = STATE.loteRows || [];
+      const body = rows.map(r => {
+        const dp = r.datos_payload || {};
+        const isRec = (dp.modo || 'RECEPCION') === 'RECEPCION';
+        const car = String(dp.caracteristica || hdr.caracteristica || 'CON').toUpperCase();
+        const h = Number(dp.humedad_pct) || 0;
+        return `<tr>
+          <td>${isRec ? fmtDateLatam(dp.fecha || r.fecha_registro) : ''}</td>
+          <td class="num">${isRec ? fmtNum(h,2) + '%' : ''}</td>
+          <td>${dp.proveedor || hdr.lote_proveedor || ''}</td>
+          <td class="num">${car === 'ORG' ? 'X' : '0'}</td><td class="num">${car === 'CON' ? 'X' : '0'}</td><td class="num">${car === 'FT' ? 'X' : '0'}</td>
+          <td class="num">${dp.no_deposito || '2'}</td>
+          <td>${!isRec ? fmtDateLatam(dp.fecha || r.fecha_registro) : ''}</td>
+          <td>${!isRec && dp.fecha_salida ? fmtDateLatam(dp.fecha_salida) : ''}</td>
+          <td class="num">${!isRec ? fmtNum(h,2) + '%' : ''}</td>
+          <td><b>${h <= 25 ? 'CONFORME' : 'ALERTA >25%'}</b></td>
+          <td>${dp.observaciones || ''}</td>
+        </tr>`;
+      }).join('');
+      return `<table class="cp-sheet">
+        <tr><th colspan="3">BENEFICIADORA INGAMA</th><th colspan="6">CONTROL % DE HUMEDAD DE LA MPH ALMACENADA (PPRO-02 ≤ 25%)</th><th colspan="3">RC.CC.14 · Rev. 02</th></tr>
+        <tr><td colspan="6"><b>Resp. Control:</b> ${STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo'} ${renderFirmaImgHtml(STATE.currentFirma, '')}</td><td colspan="6"><b>Lote:</b> ${hdr.lote_proveedor || '—'} (${hdr.lote_trazabilidad || '—'})</td></tr>
+        <tr class="subhead"><th>Fecha Recep.</th><th>%H Recep.</th><th>Proveedor / Lote</th><th>ORG</th><th>CONV</th><th>FT</th><th>Nº Dep.</th><th>Fecha Control</th><th>Fecha Salida</th><th>%H Control</th><th>Dictamen</th><th>Observaciones</th></tr>
+        ${body || '<tr><td colspan="12" style="text-align:center; padding:16px;">Sin controles cargados</td></tr>'}
+      </table>`;
+    }
+
+    // ── RC.CC.17 (SANCOCHADO EN AUTOCLAVE — 16 COLUMNAS) ──
+    function initCc17Defaults() {
+      const f = document.getElementById('cc17Fecha');
+      if (f && !f.value) f.value = todayISO();
+      const h = document.getElementById('cc17Hora');
+      if (h && !h.value) {
+        const now = new Date();
+        h.value = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      }
+      recalcCc17();
+    }
+    function recalcCc17() {
+      const kgB = parseFloat(document.getElementById('cc17KgBolsa').value) || 0;
+      const bIn = parseInt(document.getElementById('cc17BolIn').value, 10) || 0;
+      const bOut = parseInt(document.getElementById('cc17BolOut').value, 10) || 0;
+      const kgCarga = Math.round(kgB * bIn);
+      document.getElementById('cc17KgCarga').value = kgCarga;
+      document.getElementById('cc17ResumenCarga').textContent = `${fmtNum(kgCarga, 0)} kg (${bIn} bolsas ing. → ${bOut} sal.)`;
+      const acum = (STATE.loteRows || []).reduce((a, r) => a + (Number(r.datos_payload && r.datos_payload.kg_carga) || 0), 0);
+      document.getElementById('cc17AcumLote').textContent = `${fmtNum(acum + (STATE.editingRowId ? 0 : kgCarga), 0)} kg`;
+      return { kgB, bIn, bOut, kgCarga };
+    }
+    function renderCc17List() {
+      const box = document.getElementById('cc17RowsList');
+      const cnt = document.getElementById('cc17Count');
+      if (!box) return;
+      if (cnt) cnt.textContent = STATE.loteRows.length;
+      if (!STATE.loteRows.length) { box.innerHTML = 'Sin cargas de autoclave en este lote.'; return; }
+      box.innerHTML = STATE.loteRows.map((r, i) => {
+        const dp = r.datos_payload || {};
+        const synced = r.estado_drive === 'SINCRONIZADO';
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+            <div>
+              <strong style="color:var(--primary);">Plla ${dp.planilla_num || r.planilla}</strong> · ${fmtDateLatam(dp.fecha || r.fecha_registro)} · <b>${dp.hora || ''}</b>
+              <span class="chip green">${dp.tipo_almendra || '—'} · ${dp.kg_carga || 0} kg</span>
+              <span class="chip ${synced ? 'green' : 'warn'}">${synced ? '✅ Drive' : '⏳ Pend.'}</span>
+              <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">${dp.manometro_dist || '7 bar'} / ${dp.manometro_auto || '4 bar'} · Purga ${dp.num_purga ?? 2} · T: ${dp.tiempo || '—'} · Bolsas ${dp.bolsas_ingreso||0}→${dp.bolsas_salida||0}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="editCc17Row(${i})">✏️</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="retryRegDrive(${i})">${synced ? '🔄' : '☁️'}</button>
+              <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function editCc17Row(idx) {
+      const r = STATE.loteRows[idx];
+      if (!r || !r.datos_payload) return;
+      const dp = r.datos_payload;
+      STATE.editingRowId = r.id;
+      STATE.editingRowReg = 'RC.CC.17';
+      document.getElementById('cc17Fecha').value = dp.fecha || r.fecha_registro || todayISO();
+      document.getElementById('cc17Plla').value = dp.planilla_num || 1;
+      document.getElementById('cc17Hora').value = dp.hora || '';
+      document.getElementById('cc17Tipo').value = dp.tipo_almendra || '';
+      document.getElementById('cc17KilosPlla').value = dp.kilos_planilla ?? '';
+      document.getElementById('cc17HumIn').value = dp.humedad_ingreso ?? '';
+      document.getElementById('cc17Corte').value = dp.corte_pct ?? '';
+      document.getElementById('cc17ManDist').value = dp.manometro_dist || '7 bar';
+      document.getElementById('cc17ManAuto').value = dp.manometro_auto || '4 bar';
+      document.getElementById('cc17Purga').value = dp.num_purga ?? 2;
+      document.getElementById('cc17Tiempo').value = dp.tiempo || '2:05';
+      document.getElementById('cc17KgBolsa').value = dp.kg_por_bolsa ?? 50;
+      document.getElementById('cc17BolIn').value = dp.bolsas_ingreso ?? 8;
+      document.getElementById('cc17BolOut').value = dp.bolsas_salida ?? 6;
+      document.getElementById('cc17Obs').value = dp.observaciones || '';
+      loadFirmaFromPayload(dp);
+      recalcCc17();
+      document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando RC.CC.17 — Plla ${dp.planilla_num} (${dp.hora || ''})`;
+      document.getElementById('sharedEditingBanner').style.display = 'flex';
+      document.getElementById('btnSaveCc17').textContent = '💾 Actualizar Carga';
+      renderBottomNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    async function guardarCc17() {
+      const hdr = getSharedHdr();
+      if (!hdr.lote_proveedor) { showToast('Selecciona o escribe primero el Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
+      if (!requireFirmaBeforeSave()) return;
+      const c = recalcCc17();
+      const fecha = document.getElementById('cc17Fecha').value || todayISO();
+      const plla = String(document.getElementById('cc17Plla').value || '1').trim();
+      const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.CC.17');
+      const payload = {
+        ...hdr,
+        responsable_control: STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo',
+        fecha,
+        planilla_num: plla,
+        hora: document.getElementById('cc17Hora').value || '',
+        tipo_almendra: (document.getElementById('cc17Tipo').value || '').trim(),
+        kilos_planilla: parseFloat(document.getElementById('cc17KilosPlla').value) || 0,
+        humedad_ingreso: parseFloat(document.getElementById('cc17HumIn').value) || 0,
+        corte_pct: parseFloat(document.getElementById('cc17Corte').value) || 0,
+        manometro_dist: (document.getElementById('cc17ManDist').value || '7 bar').trim(),
+        manometro_auto: (document.getElementById('cc17ManAuto').value || '4 bar').trim(),
+        num_purga: parseInt(document.getElementById('cc17Purga').value, 10) || 2,
+        tiempo: (document.getElementById('cc17Tiempo').value || '').trim(),
+        kg_por_bolsa: c.kgB,
+        bolsas_ingreso: c.bIn,
+        kg_carga: c.kgCarga,
+        bolsas_salida: c.bOut,
+        observaciones: (document.getElementById('cc17Obs').value || '').trim(),
+        ...buildFirmaMetadata(),
+        version_quirurgica: 1,
+      };
+      const rowBodyBase = {
+        codigo_registro: 'RC.CC.17',
+        fecha_registro: fecha,
+        planilla: `PLLA-${plla}`,
+        responsable_control: payload.responsable_control,
+        responsable_seguimiento: payload.firma_seguimiento_por || '',
+        kilos_entrada: c.kgCarga,
+        kilos_salida: c.kgCarga,
+        cumple_norma: true,
+        datos_payload: payload,
+        estado_drive: 'PENDIENTE',
+        drive_tab_name: hdr.lote_proveedor,
+        origen: 'APP_WEB',
+      };
+      const btn = document.getElementById('btnSaveCc17');
+      btn.disabled = true; btn.textContent = '⏳ Guardando...';
+      try {
+        const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica);
+        let rowId = isEditing ? STATE.editingRowId : null;
+        if (isEditing) {
+          await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, { method: 'PATCH', body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }) });
+        } else {
+          const ins = await sbFetch('registros_produccion', { method: 'POST', headers: { 'Prefer': 'return=representation' }, body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }) });
+          rowId = ins && ins[0] ? ins[0].id : null;
+        }
+        const dRes = await syncRegToDrive('RC.CC.17', payload, rowId);
+        showToast(dRes.ok ? `✅ Carga Autoclave (${c.kgCarga} kg) guardada en Supabase + Drive!` : '✅ Guardada en Supabase (Drive pendiente)');
+        const now = new Date();
+        document.getElementById('cc17Hora').value = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        document.getElementById('cc17Obs').value = '';
+        cancelEditRow(true);
+        await loadLoteRowsForCurrentReg();
+      } catch (err) {
+        if (!navigator.onLine || /Failed to fetch|NetworkError/i.test(String(err.message))) {
+          enqueueOfflineReg('RC.CC.17', hdr, rowBodyBase, payload);
+          showToast('📱 Sin internet: Carga RC.CC.17 guardada en celular.');
+        } else showToast('Error guardando RC.CC.17: ' + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = '💾 Guardar Carga Autoclave'; renderBottomNav();
+      }
+    }
+    function buildCc17ExcelHtml() {
+      const hdr = getSharedHdr();
+      const rows = STATE.loteRows || [];
+      let sumKg = 0, sumIn = 0, sumOut = 0;
+      const body = rows.map(r => {
+        const dp = r.datos_payload || {};
+        sumKg += Number(dp.kg_carga)||0; sumIn += Number(dp.bolsas_ingreso)||0; sumOut += Number(dp.bolsas_salida)||0;
+        return `<tr>
+          <td>${fmtDateLatam(dp.fecha || r.fecha_registro)}</td>
+          <td class="num">${dp.planilla_num || ''}</td>
+          <td class="num">${dp.hora || ''}</td>
+          <td>${dp.tipo_almendra || ''}</td>
+          <td class="num">${fmtNum(dp.kilos_planilla||0,0)}</td>
+          <td class="num">${fmtNum(dp.humedad_ingreso||0,2)}%</td>
+          <td class="num">${fmtNum(dp.corte_pct||0,1)}%</td>
+          <td>${dp.manometro_dist || '7 bar'}</td>
+          <td>${dp.manometro_auto || '4 bar'}</td>
+          <td class="num">${dp.num_purga ?? 2}</td>
+          <td class="num">${dp.tiempo || ''}</td>
+          <td class="num">${dp.kg_por_bolsa || 50}</td>
+          <td class="num"><b>${dp.kg_carga || 0}</b></td>
+          <td class="num">${dp.bolsas_ingreso || 0}</td>
+          <td class="num">${dp.bolsas_salida || 0}</td>
+          <td>${dp.observaciones || ''}</td>
+        </tr>`;
+      }).join('');
+      return `<table class="cp-sheet">
+        <tr><th colspan="4">BENEFICIADORA INGAMA</th><th colspan="9">CONTROL DEL SANCOCHADO DE ALMENDRA EN CÁSCARA (AUTOCLAVE)</th><th colspan="3">RC.CC.17 · Rev. 02</th></tr>
+        <tr><td colspan="8"><b>Resp. Control:</b> ${STATE.user ? STATE.user.nombre : 'Elmo F. Espinoza Trujillo'} ${renderFirmaImgHtml(STATE.currentFirma, '')}</td><td colspan="8"><b>Lote:</b> ${hdr.lote_proveedor || '—'} (${hdr.lote_trazabilidad || '—'})</td></tr>
+        <tr class="subhead"><th>FECHA</th><th>Plla</th><th>Hora</th><th>Tipo</th><th>Kilos</th><th>%H Ing.</th><th>% Corte</th><th>Man. Dist.</th><th>Man. Auto.</th><th>Purga</th><th>Tiempo</th><th>Kg/Bolsa</th><th>Kg Carga</th><th>Bol. Ing.</th><th>Bol. Sal.</th><th>Obs.</th></tr>
+        ${body || '<tr><td colspan="16" style="text-align:center; padding:16px;">Sin cargas registradas</td></tr>'}
+        <tr class="tot"><td colspan="12">TOTAL CARGAS (${rows.length})</td><td class="num">${fmtNum(sumKg,0)}</td><td class="num">${sumIn}</td><td class="num">${sumOut}</td><td></td></tr>
+      </table>`;
+    }
 
     function downloadCurrentExcel() {
       const doc = `

@@ -4,7 +4,19 @@ const SHEET_IDS_2027 = {
   'RC.PD.03': '1MHFf_S64MDX3ESzyv1UFwDOWK1SfIHxHKXrAQvaTZ9Q',
   'RC.PD.04': '1IaWUVrat-NDpfNCa1KNiebrxeRdOPHoD6bKqsKg7-vg',
   'RC.PD.05': '1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc',
+  'RC.PD.06': '18P3TbaKX9GjFD3ye2UBtR5iVnK4HFv79V7-knpT3JHg',
   'RC.PD.07': '1z-tkPzDyZ5HG0N3dKcpTmXOj3wPQdxO2ZGzDuPYSX0E',
+  'RC.PD.08': '1AxmDDanD0vRUp-fbi6DQYk6tAbKsS-AkVnDdvztRlZs',
+  'RC.PD.09': '1M-LHo4FDBtIqMpiHRhjfjHY-spyo8iV5bp6SQ8x8OMc',
+  'RC.PD.10': '170fJb9MQcaO4ukgaV-E0OBzsWYbytmK-m1aKH1Xjj2k',
+  'RC.PD.11': '1ab92oE9pPxhYukQqN8rO7KqIg_Sl7kVT-hYs5Klpr5s',
+  'RC.PD.11.1': '1eqSblamgGFhDz9o2Q9K3enjHrDtnLcVGjIirECCx6Y0',
+  'RC.PD.12': '1MX9AlquCYMZVxLDajYopZ9oBtCaGGrl6kNordxlj7Uo',
+  'RC.PD.13': '1FktKbcSzJgAaBoC7PFABRAcCivCaaSnLVjVlj9mDh-s',
+  'RC.PD.15': '14MbQIZt7f68zgGrcNULH5riLW0s1PB_2jvh4O1nXF3A',
+  'RC.CC.1.1': '1Z-DgejXI5w9i_tgGCCdYuLgD5UnjdIhG6ka5wh7DVtI',
+  'RC.CC.14': '1a7PhFGAEd4eVlr8GhBCRXhQ6U3Ibt4q05SO52eHaP-0',
+  'RC.CC.17': '1c5lq72y6R7k2LAXEi2uahjJ9Ep_hVAYG_vIrihW_rhg',
 };
 
 export default async function handler(req, res) {

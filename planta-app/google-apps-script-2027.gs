@@ -12,14 +12,26 @@
 
 const SECRET_TOKEN = 'INGAMA-DRIVE-2026';
 
-// IDs reales de tus 6 archivos en la carpeta "Datos Producción 2027"
+// IDs reales de tus archivos en "Datos Producción 2027" y "Datos Calidad 2027"
 const SHEET_IDS_2027 = {
   'RC.PD.01': '1Te0Y_BDVk7TeBhW84HIocVK7potDeAD65TAiOiyPykU',
   'RC.PD.02': '1_BuyFsNwZBmGhBY9XzIkfOFTKc2ZsQKaY0kiNkJ4feA',
   'RC.PD.03': '1MHFf_S64MDX3ESzyv1UFwDOWK1SfIHxHKXrAQvaTZ9Q',
   'RC.PD.04': '1IaWUVrat-NDpfNCa1KNiebrxeRdOPHoD6bKqsKg7-vg',
   'RC.PD.05': '1lVguGljb-e1ighSVayAx77yfjol6vy1qP1vkizpGLIc',
+  'RC.PD.06': '18P3TbaKX9GjFD3ye2UBtR5iVnK4HFv79V7-knpT3JHg',
   'RC.PD.07': '1z-tkPzDyZ5HG0N3dKcpTmXOj3wPQdxO2ZGzDuPYSX0E',
+  'RC.PD.08': '1AxmDDanD0vRUp-fbi6DQYk6tAbKsS-AkVnDdvztRlZs',
+  'RC.PD.09': '1M-LHo4FDBtIqMpiHRhjfjHY-spyo8iV5bp6SQ8x8OMc',
+  'RC.PD.10': '170fJb9MQcaO4ukgaV-E0OBzsWYbytmK-m1aKH1Xjj2k',
+  'RC.PD.11': '1ab92oE9pPxhYukQqN8rO7KqIg_Sl7kVT-hYs5Klpr5s',
+  'RC.PD.11.1': '1eqSblamgGFhDz9o2Q9K3enjHrDtnLcVGjIirECCx6Y0',
+  'RC.PD.12': '1MX9AlquCYMZVxLDajYopZ9oBtCaGGrl6kNordxlj7Uo',
+  'RC.PD.13': '1FktKbcSzJgAaBoC7PFABRAcCivCaaSnLVjVlj9mDh-s',
+  'RC.PD.15': '14MbQIZt7f68zgGrcNULH5riLW0s1PB_2jvh4O1nXF3A',
+  'RC.CC.1.1': '1Z-DgejXI5w9i_tgGCCdYuLgD5UnjdIhG6ka5wh7DVtI',
+  'RC.CC.14': '1a7PhFGAEd4eVlr8GhBCRXhQ6U3Ibt4q05SO52eHaP-0',
+  'RC.CC.17': '1c5lq72y6R7k2LAXEi2uahjJ9Ep_hVAYG_vIrihW_rhg',
 };
 
 function doPost(e) {
@@ -51,6 +63,9 @@ function doPost(e) {
     else if (codigo === 'RC.PD.04') tabName = syncRcPd04(ss, d);
     else if (codigo === 'RC.PD.05') tabName = syncRcPd05(ss, d);
     else if (codigo === 'RC.PD.07') tabName = syncRcPd07(ss, d);
+    else if (codigo === 'RC.CC.1.1') tabName = syncRcCc1_1(ss, d);
+    else if (codigo === 'RC.CC.14') tabName = syncRcCc14(ss, d);
+    else if (codigo === 'RC.CC.17') tabName = syncRcCc17(ss, d);
     else return jsonOut({ ok: false, error: 'Sin manejador para ' + codigo });
 
     SpreadsheetApp.flush();
@@ -563,6 +578,197 @@ function syncRcPd07(ss, d) {
 
   putSignatureImage(sh, last.firma_control || d.firma_control, 17, 2, 115, 34);
   putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 28, 2, 115, 34);
+  return sh.getName();
+}
+
+// =========================================================================
+// 5) RC.CC.1.1 — CONTROL DE CALIDAD % CORTE (CHÍAS) — PPRO-01 (SIN FIRMA)
+// =========================================================================
+function syncRcCc1_1(ss, d) {
+  const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
+  const rows = Array.isArray(d.filas_lote) && d.filas_lote.length
+    ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
+    : [d];
+
+  sh.getRange('A1:C1').merge().setValue('BENEFICIADORA INGAMA').setFontWeight('bold');
+  sh.getRange('D1:J1').merge().setValue('REGISTRO — CONTROL DE CALIDAD % CORTE (CHÍAS)').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('K1:M1').merge().setValue('CÓDIGO: RC.CC.1.1 · Rev. 01').setFontWeight('bold').setHorizontalAlignment('right');
+  sh.getRange('A1:M1').setBackground('#0A2463').setFontColor('#FFFFFF');
+  sh.getRange('A2:M2').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Lote Traz.: ' + (d.lote_trazabilidad || '') + ' | PPRO-01 Tolerancia < 10%')
+    .setBackground('#EEF3FC').setFontWeight('bold');
+
+  const hdrs = [
+    'Fecha', 'Nº CP', 'Nº Bolsas', 'Nº Bolsas Muestra (10%)',
+    'Muestra 1', 'Muestra 2', 'Muestra 3', 'Muestra 4', 'Total %', 'Tolerancia <10%',
+    'NOMBRE DEL PROVEEDOR', 'RESPONSABLE', 'OBSERVACIONES'
+  ];
+  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  rows.forEach(function (r, idx) {
+    const rn = 5 + idx;
+    sh.getRange(rn, 1).setNumberFormat('@');
+    sh.getRange(rn, 2).setNumberFormat('@');
+    sh.getRange(rn, 1, 1, 13).setValues([[
+      fmtFechaLatam(r.fecha),
+      r.cp_numero || '',
+      Number(r.bolsas) || 0,
+      Number(r.bolsas_muestra) || 0,
+      Number(r.m1) || 0,
+      Number(r.m2) || 0,
+      Number(r.m3) || 0,
+      Number(r.m4) || 0,
+      '=SUM(E' + rn + ':H' + rn + ')',
+      '=I' + rn + '-10',
+      r.proveedor || '',
+      r.responsable_control || 'Elmo F. Espinoza Trujillo',
+      r.observaciones || ''
+    ]]);
+  });
+
+  const totRow = 5 + rows.length;
+  const endR = Math.max(5, totRow - 1);
+  sh.getRange(totRow, 1, 1, 2).merge().setValue('PROMEDIO / TOTAL (' + rows.length + ' CPs)');
+  sh.getRange(totRow, 3).setFormula('=SUM(C5:C' + endR + ')');
+  sh.getRange(totRow, 4).setFormula('=SUM(D5:D' + endR + ')');
+  sh.getRange(totRow, 9).setFormula('=AVERAGE(I5:I' + endR + ')').setNumberFormat('0.00');
+  sh.getRange(totRow, 10).setFormula('=I' + totRow + '-10').setNumberFormat('0.00');
+  sh.getRange(totRow, 1, 1, 13).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, rows.length + 2, 13).setBorder(true, true, true, true, true, true);
+  return sh.getName();
+}
+
+// =========================================================================
+// 6) RC.CC.14 — CONTROL % HUMEDAD DE LA MPH ALMACENADA (PPRO-02 ≤ 25%)
+// =========================================================================
+function syncRcCc14(ss, d) {
+  const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
+  const rows = Array.isArray(d.filas_lote) && d.filas_lote.length
+    ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
+    : [d];
+  const last = rows[rows.length - 1] || d;
+
+  sh.getRange('A1:L1').merge().setValue('BENEFICIADORA INGAMA — CONTROL DE % DE HUMEDAD DE LA MPH ALMACENADA (PPRO-02 · RC.CC.14 · Rev. 02)')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('A2:D2').merge().setValue('Resp. Control: ' + (last.responsable_control || d.responsable_control || 'Elmo F. Espinoza Trujillo'));
+  sh.getRange('E2:F2').merge().setValue('Firma Control:');
+  sh.getRange('G2:J2').merge().setValue('Resp. Seguimiento: ' + (last.responsable_seguimiento || d.responsable_seguimiento || ''));
+  sh.getRange('K2:L2').merge().setValue('Firma Seg.:');
+  sh.setRowHeight(2, 40);
+  sh.getRange('A2:L2').setBackground('#EEF3FC').setFontWeight('bold');
+  sh.getRange('A3:L3').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Lote Traz.: ' + (d.lote_trazabilidad || '') + ' | Límite Permitido: ≤ 25.0%')
+    .setBackground('#F8FAFC').setFontWeight('bold');
+
+  const hdrs = [
+    'Fecha Recepción', '% Humedad Recep.', 'Proveedor / Lote',
+    'ORG', 'CONV.', 'FT', 'Nº Dep. Almacenado',
+    'Fecha Control', 'Fecha Salida Proceso', '% Humedad Control/Salida', 'Dictamen (≤25%)', 'Observaciones'
+  ];
+  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  rows.forEach(function (r, idx) {
+    const rn = 5 + idx;
+    const car = String(r.caracteristica || 'CON').toUpperCase();
+    const isRec = (r.modo || 'RECEPCION') === 'RECEPCION';
+    sh.getRange(rn, 1).setNumberFormat('@');
+    sh.getRange(rn, 8).setNumberFormat('@');
+    sh.getRange(rn, 9).setNumberFormat('@');
+    const hVal = Number(r.humedad_pct) || 0;
+    sh.getRange(rn, 1, 1, 12).setValues([[
+      isRec ? fmtFechaLatam(r.fecha_recepcion || r.fecha) : '',
+      isRec ? hVal : '',
+      r.proveedor || d.lote_proveedor || '',
+      car === 'ORG' ? 'X' : '0',
+      car === 'CON' ? 'X' : '0',
+      car === 'FT' ? 'X' : '0',
+      r.no_deposito || '2',
+      !isRec ? fmtFechaLatam(r.fecha_control || r.fecha) : '',
+      !isRec && r.fecha_salida ? fmtFechaLatam(r.fecha_salida) : '',
+      !isRec ? hVal : '',
+      hVal <= 25 ? 'CONFORME' : 'ALERTA >25%',
+      r.observaciones || ''
+    ]]);
+  });
+
+  const totRow = 5 + rows.length;
+  const endR = Math.max(5, totRow - 1);
+  sh.getRange(totRow, 1).setValue('PROMEDIO %H');
+  sh.getRange(totRow, 2).setFormula('=IFERROR(AVERAGE(B5:B' + endR + '), "")').setNumberFormat('0.00');
+  sh.getRange(totRow, 10).setFormula('=IFERROR(AVERAGE(J5:J' + endR + '), "")').setNumberFormat('0.00');
+  sh.getRange(totRow, 1, 1, 12).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, rows.length + 2, 12).setBorder(true, true, true, true, true, true);
+
+  putSignatureImage(sh, last.firma_control || d.firma_control, 5, 2, 115, 34);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 11, 2, 115, 34);
+  return sh.getName();
+}
+
+// =========================================================================
+// 7) RC.CC.17 — CONTROL DEL SANCOCHADO EN AUTOCLAVE (16 COLUMNAS OFICIALES)
+// =========================================================================
+function syncRcCc17(ss, d) {
+  const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
+  const rows = Array.isArray(d.filas_lote) && d.filas_lote.length
+    ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
+    : [d];
+  const last = rows[rows.length - 1] || d;
+
+  sh.getRange('A1:P1').merge().setValue('BENEFICIADORA INGAMA — CONTROL DEL SANCOCHADO DE ALMENDRA EN CÁSCARA (AUTOCLAVE · RC.CC.17 · Rev. 02)')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('A2:F2').merge().setValue('Resp. Control: ' + (last.responsable_control || d.responsable_control || 'Elmo F. Espinoza Trujillo'));
+  sh.getRange('G2:H2').merge().setValue('Firma Control:');
+  sh.getRange('I2:N2').merge().setValue('Resp. Seguimiento: ' + (last.responsable_seguimiento || d.responsable_seguimiento || ''));
+  sh.getRange('O2:P2').merge().setValue('Firma Seg.:');
+  sh.setRowHeight(2, 40);
+  sh.getRange('A2:P2').setBackground('#EEF3FC').setFontWeight('bold');
+  sh.getRange('A3:P3').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Lote Traz.: ' + (d.lote_trazabilidad || ''))
+    .setBackground('#F8FAFC').setFontWeight('bold');
+
+  const hdrs = [
+    'FECHA', 'Plla', 'Hora', 'Tipo de Almendra', 'Kilos', '% H de Ingreso', '% de Corte',
+    'Manómetro Distribuidor', 'Manómetro Autoclave', 'Número de Purga', 'Tiempo (Min:Seg)',
+    'Kilos por Bolsa', 'Kilos por Carga', 'Bolsas de Ingreso', 'Bolsas de Salida', 'Observaciones'
+  ];
+  sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  rows.forEach(function (r, idx) {
+    const rn = 5 + idx;
+    sh.getRange(rn, 1).setNumberFormat('@');
+    sh.getRange(rn, 3).setNumberFormat('@');
+    sh.getRange(rn, 11).setNumberFormat('@');
+    sh.getRange(rn, 1, 1, 16).setValues([[
+      fmtFechaLatam(r.fecha),
+      r.planilla_num || '',
+      r.hora || '',
+      r.tipo_almendra || '',
+      Number(r.kilos_planilla) || 0,
+      (Number(r.humedad_ingreso) || 0) + '%',
+      (Number(r.corte_pct) || 0) + '%',
+      r.manometro_dist || '7 bar',
+      r.manometro_auto || '4 bar',
+      Number(r.num_purga) || 2,
+      r.tiempo || '',
+      Number(r.kg_por_bolsa) || 50,
+      '=L' + rn + '*N' + rn,
+      Number(r.bolsas_ingreso) || 0,
+      Number(r.bolsas_salida) || 0,
+      r.observaciones || ''
+    ]]);
+  });
+
+  const totRow = 5 + rows.length;
+  const endR = Math.max(5, totRow - 1);
+  sh.getRange(totRow, 1, 1, 4).merge().setValue('TOTAL CARGAS (' + rows.length + ')');
+  sh.getRange(totRow, 13).setFormula('=SUM(M5:M' + endR + ')');
+  sh.getRange(totRow, 14).setFormula('=SUM(N5:N' + endR + ')');
+  sh.getRange(totRow, 15).setFormula('=SUM(O5:O' + endR + ')');
+  sh.getRange(totRow, 1, 1, 16).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, rows.length + 2, 16).setBorder(true, true, true, true, true, true);
+
+  putSignatureImage(sh, last.firma_control || d.firma_control, 7, 2, 115, 34);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 15, 2, 115, 34);
   return sh.getName();
 }
 
