@@ -1,5 +1,21 @@
-const CACHE_NAME = 'ingama-planta-v26';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/logo.png', '/icon-192.png', '/icon-512.png'];
+const CACHE_NAME = 'ingama-planta-v27';
+const ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/logo.png',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/js/core.js?v=27',
+  '/js/rc-pd-01.js?v=27',
+  '/js/rc-pd-02.js?v=27',
+  '/js/rc-pd-03.js?v=27',
+  '/js/rc-pd-04.js?v=27',
+  '/js/rc-pd-05.js?v=27',
+  '/js/rc-pd-07.js?v=27',
+  '/js/traz-excel.js?v=27',
+  '/js/calidad-cc.js?v=27',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
