@@ -230,7 +230,7 @@ function syncRcPd01(ss, cp) {
 }
 
 // =========================================================================
-// 1B) RC.PD.02 — RECEPCIÓN CASTAÑA EN CÁSCARA (ESTRUCTURA OFICIAL 15 COLUMNAS A..O)
+// 1B) RC.PD.02 — RECEPCIÓN CASTAÑA EN CÁSCARA (ESTRUCTURA OFICIAL 12 COLUMNAS A..L)
 // =========================================================================
 function cleanCpNumGs(v) {
   return String(v || '').trim().replace(/^P-/i, '');
@@ -246,23 +246,22 @@ function syncRcPd02(ss, d) {
   const cps = Array.isArray(d.cps) ? d.cps : [];
   const hoyTxt = fmtFechaLatam(Utilities.formatDate(new Date(), 'America/La_Paz', 'yyyy-MM-dd'));
 
-  // Encabezado oficial idéntico al Drive 2026 (Filas 1 a 3)
+  // Encabezado oficial (Filas 1 a 3) ajustado a las 12 columnas útiles A..L
   sh.getRange('A1:B3').merge().setValue('BENEFICIADORA\nINGAMA')
     .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.getRange('C1:L1').merge().setValue('REGISTRO')
+  sh.getRange('C1:I1').merge().setValue('REGISTRO')
     .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.getRange('C2:L3').merge().setValue('RECEPCION CASTAÑA EN CASCARA')
+  sh.getRange('C2:I3').merge().setValue('RECEPCION CASTAÑA EN CASCARA')
     .setFontWeight('bold').setFontSize(12).setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.getRange('M1:O1').merge().setValue('CODIGO: RC.PD.02').setFontWeight('bold').setVerticalAlignment('middle');
-  sh.getRange('M2:O2').merge().setValue('REVISION: 01').setFontWeight('bold').setVerticalAlignment('middle');
-  sh.getRange('M3:O3').merge().setValue('Fecha: ' + hoyTxt).setFontWeight('bold').setVerticalAlignment('middle');
-  sh.getRange('A1:O3').setBackground('#FFFFFF').setFontColor('#0F172A').setBorder(true, true, true, true, true, true);
+  sh.getRange('J1:L1').merge().setValue('CODIGO: RC.PD.02').setFontWeight('bold').setVerticalAlignment('middle');
+  sh.getRange('J2:L2').merge().setValue('REVISION: 01').setFontWeight('bold').setVerticalAlignment('middle');
+  sh.getRange('J3:L3').merge().setValue('Fecha: ' + hoyTxt).setFontWeight('bold').setVerticalAlignment('middle');
+  sh.getRange('A1:L3').setBackground('#FFFFFF').setFontColor('#0F172A').setBorder(true, true, true, true, true, true);
 
-  // Fila 4: 15 columnas oficiales A..O
+  // Fila 4: 12 columnas exactas A..L
   const hdrs = [
     'Fecha Recepcion', 'Nº Guia', 'PROVEEDOR', 'LOTE Proveedor', 'LOTE TRAZABILIDAD',
-    'Municipio de Procedencia', 'CP-', 'Nº SACOS', 'KILOS', 'P/Cja', 'CAJAS',
-    'LOTE IA', 'CFO', 'TC.', 'Kgs. utilizados'
+    'Municipio de Procedencia', 'CP-', 'Nº SACOS', 'KILOS', 'P/Cja', 'CAJAS', 'CFO'
   ];
   sh.getRange(4, 1, 1, hdrs.length).setValues([hdrs])
     .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center').setWrap(true);
@@ -272,7 +271,7 @@ function syncRcPd02(ss, d) {
     sh.getRange(rn, 1).setNumberFormat('@');
     sh.getRange(rn, 2).setNumberFormat('@');
     sh.getRange(rn, 7).setNumberFormat('@');
-    sh.getRange(rn, 1, 1, 15).setValues([[
+    sh.getRange(rn, 1, 1, 12).setValues([[
       fmtFechaLatam(c.fecha),
       cleanGuiaNumGs(c.guia),
       c.proveedor || '',
@@ -284,10 +283,7 @@ function syncRcPd02(ss, d) {
       Number(c.neto) || 0,
       Number(c.peso_caja) || 22.6,
       '=IF(J' + rn + '>0, I' + rn + '/J' + rn + ', 0)',
-      '',
-      c.cfo || '',
-      '',
-      ''
+      c.cfo || ''
     ]]);
     sh.getRange(rn, 8).setNumberFormat('#,##0');
     sh.getRange(rn, 9, 1, 3).setNumberFormat('#,##0.00');
@@ -299,8 +295,8 @@ function syncRcPd02(ss, d) {
   sh.getRange(totRow, 8).setFormula('=SUM(H5:H' + endR + ')').setNumberFormat('#,##0');
   sh.getRange(totRow, 9).setFormula('=SUM(I5:I' + endR + ')').setNumberFormat('#,##0.00');
   sh.getRange(totRow, 11).setFormula('=SUM(K5:K' + endR + ')').setNumberFormat('#,##0.00');
-  sh.getRange(totRow, 1, 1, 15).setBackground('#E8F0FE').setFontWeight('bold');
-  sh.getRange(4, 1, cps.length + 2, 15).setBorder(true, true, true, true, true, true);
+  sh.getRange(totRow, 1, 1, 12).setBackground('#E8F0FE').setFontWeight('bold');
+  sh.getRange(4, 1, cps.length + 2, 12).setBorder(true, true, true, true, true, true);
   return sh.getName();
 }
 
