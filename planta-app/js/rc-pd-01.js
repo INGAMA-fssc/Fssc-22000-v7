@@ -77,6 +77,7 @@ function editSavedCp(idx) {
 }
 function cancelEditCp() {
   STATE.editingCpId = null;
+  STATE.editingPesadaIdx = null;
   document.getElementById('cpEditingBanner').style.display = 'none';
   document.getElementById('btnGuardarCp').textContent = '💾 Guardar CP y Siguiente';
   STATE.pesadas = [];
@@ -113,12 +114,49 @@ function agregarPesada(e) {
   const sacos = parseInt(document.getElementById('inSacos').value, 10) || 0;
   const kg = parseFloat(document.getElementById('inKg').value);
   if (sacos <= 0 || Number.isNaN(kg) || kg <= 0) return;
+  STATE.editingPesadaIdx = null;
   STATE.pesadas.push({ sacos, kg });
   document.getElementById('inKg').value = '';
   document.getElementById('inKg').focus();
   renderOrdersGrid(); recalcCpTotals();
 }
-function removePesada(idx) { STATE.pesadas.splice(idx, 1); renderOrdersGrid(); recalcCpTotals(); }
+function startEditPesada(idx) {
+  if (!STATE.pesadas[idx]) return;
+  STATE.editingPesadaIdx = idx;
+  renderOrdersGrid();
+  const kgEl = document.getElementById('editPesKg');
+  if (kgEl) { kgEl.focus(); kgEl.select(); }
+}
+function saveEditPesada(idx) {
+  const sEl = document.getElementById('editPesSacos');
+  const kEl = document.getElementById('editPesKg');
+  const sacos = parseInt(sEl && sEl.value, 10) || 0;
+  const kg = parseFloat(kEl && kEl.value);
+  if (sacos <= 0 || Number.isNaN(kg) || kg <= 0) {
+    showToast('Ingresa sacos y kg válidos (> 0)', true);
+    return;
+  }
+  STATE.pesadas[idx] = { sacos, kg };
+  STATE.editingPesadaIdx = null;
+  renderOrdersGrid();
+  recalcCpTotals();
+  showToast(`✅ Pesada #${idx + 1} (Orden ${Math.floor(idx / 10) + 1}) actualizada en su lugar`);
+}
+function cancelEditPesada() {
+  STATE.editingPesadaIdx = null;
+  renderOrdersGrid();
+}
+function onEditPesadaKey(ev, idx) {
+  if (ev.key === 'Enter') { ev.preventDefault(); saveEditPesada(idx); }
+  else if (ev.key === 'Escape') { ev.preventDefault(); cancelEditPesada(); }
+}
+function removePesada(idx) {
+  if (STATE.editingPesadaIdx === idx) STATE.editingPesadaIdx = null;
+  else if (typeof STATE.editingPesadaIdx === 'number' && STATE.editingPesadaIdx > idx) STATE.editingPesadaIdx--;
+  STATE.pesadas.splice(idx, 1);
+  renderOrdersGrid();
+  recalcCpTotals();
+}
 function renderOrdersGrid() {
   document.getElementById('pesadasCounter').textContent = `${STATE.pesadas.length} / 40 pesadas`;
   let html = '';
@@ -130,11 +168,30 @@ function renderOrdersGrid() {
       <div class="order-box">
         <div class="order-head"><span>Orden ${o + 1}</span><span>${slice.length}/10</span></div>
         <div class="order-list">
-          ${slice.length ? slice.map((p, i) => `
-            <div class="weigh-row">
-              <span>#${o * 10 + i + 1} · <b>${p.sacos}</b> sc</span>
-              <span><b>${fmtNum(p.kg, 1)}</b> kg <button type="button" class="weigh-del" onclick="removePesada(${o * 10 + i})">×</button></span>
-            </div>`).join('') : '<div style="font-size:11px; color:var(--ink-muted); padding:8px; text-align:center;">Vacío</div>'}
+          ${slice.length ? slice.map((p, i) => {
+            const absIdx = o * 10 + i;
+            if (STATE.editingPesadaIdx === absIdx) {
+              return `
+                <div class="weigh-row" style="background:#EFF6FF; border-radius:6px; padding:4px; gap:4px; flex-wrap:wrap;">
+                  <span style="font-size:11px; font-weight:700; color:var(--primary);">#${absIdx + 1}</span>
+                  <input type="number" id="editPesSacos" value="${p.sacos}" min="1" onkeydown="onEditPesadaKey(event, ${absIdx})" title="Sacos" style="width:44px; padding:3px 4px; font-size:12px; border:1.5px solid var(--primary); border-radius:5px; text-align:center;">
+                  <span style="font-size:10px; color:var(--ink-muted);">sc</span>
+                  <input type="number" id="editPesKg" value="${p.kg}" step="0.1" min="0.1" onkeydown="onEditPesadaKey(event, ${absIdx})" title="Kilos" style="width:64px; padding:3px 4px; font-size:12px; border:1.5px solid var(--primary); border-radius:5px; text-align:right;">
+                  <span style="font-size:10px; color:var(--ink-muted);">kg</span>
+                  <button type="button" onclick="saveEditPesada(${absIdx})" title="Guardar en esta fila" style="background:#059669; color:#fff; border:none; border-radius:5px; padding:2px 7px; font-size:12px; font-weight:700; cursor:pointer;">✓</button>
+                  <button type="button" onclick="cancelEditPesada()" title="Cancelar" style="background:#E2E8F0; color:#334155; border:none; border-radius:5px; padding:2px 6px; font-size:11px; cursor:pointer;">✕</button>
+                </div>`;
+            }
+            return `
+              <div class="weigh-row">
+                <span>#${absIdx + 1} · <b>${p.sacos}</b> sc</span>
+                <span style="display:inline-flex; align-items:center; gap:4px;">
+                  <b>${fmtNum(p.kg, 1)}</b> kg
+                  <button type="button" onclick="startEditPesada(${absIdx})" title="Editar esta fila en su misma posición" style="background:none; border:none; color:#1D4ED8; cursor:pointer; font-size:12px; padding:0 2px; line-height:1;">✏️</button>
+                  <button type="button" class="weigh-del" onclick="removePesada(${absIdx})" title="Eliminar fila">×</button>
+                </span>
+              </div>`;
+          }).join('') : '<div style="font-size:11px; color:var(--ink-muted); padding:8px; text-align:center;">Vacío</div>'}
         </div>
         <div class="order-foot"><span>${sSum} sc</span><span>${fmtNum(kSum, 1)} kg</span></div>
       </div>`;

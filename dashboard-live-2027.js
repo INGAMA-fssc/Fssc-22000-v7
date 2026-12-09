@@ -26,7 +26,9 @@
     lastSyncAt: null,
     loading: false,
     loadedOnce: false,
-    subtab: 'ejecutivo', // 'ejecutivo' | 'mapa' | 'aprobaciones' | 'recepcion' | 'trazabilidad' | 'rrhh'
+    subtab: 'ejecutivo', // 'ejecutivo' | 'operacional' | 'trazabilidad' | 'mapa' | 'rrhh'
+    opSubtab: 'aprobaciones', // 'aprobaciones' | 'recepcion' | 'registros'
+    selectedLot: '',
     filterStatus: 'PENDIENTE',
     searchQuery: '',
     previewRole: 'ADMIN',
@@ -35,6 +37,11 @@
     savedFirma2: null,
     charts: {},
   };
+  function getDashSheetId(codigo) {
+    const cat = (LIVE_STATE.catalogo || []).find(c => c.codigo_registro === codigo);
+    if (cat && cat.drive_spreadsheet_id) return String(cat.drive_spreadsheet_id).trim();
+    return SHEET_IDS_2027[codigo] || null;
+  }
 
   // Mapeo dual ISO/TS 22002-1 (v6) -> ISO 22002-100:2025 + ISO 22002-1:2025 (FSSC 22000 v7)
   const PPR_CLAUSES_V7 = [
@@ -57,10 +64,10 @@
       eyebrow: 'GOBERNANZA DIGITAL SGIA · ACCESO MAESTRO',
       headline: 'Centro de Mando Integral FSSC 22000 v7',
       normRef: 'ISO 22000:2018 + ISO 22002:2025 + FSSC v7 Gobernanza Digital',
-      desc: 'Supervisión total en tiempo real de Producción, Calidad, PPRs ISO 22002:2025, RRHH, integridad de datos digitales y doble firma sincronizada con Google Drive.',
+      desc: 'Supervisión total en tiempo real de Control Operacional, Prerrequisitos ISO 22002:2025, Trazabilidad RC.TR.01–05, RRHH y doble firma sincronizada con Google Drive.',
       canApprove: true,
       defaultSubtab: 'ejecutivo',
-      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'rrhh', 'mapa'],
+      tabs: ['ejecutivo', 'operacional', 'trazabilidad', 'mapa', 'rrhh'],
       pillars: ['produccion', 'calidad', 'ppr', 'rrhh', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
     },
@@ -72,31 +79,43 @@
       desc: 'Vista exclusiva de producción: kilos recepcionados, avance por etapa (RC.PD.01 a RC.PD.13), rendimiento real cáscara→almendra, cajas embaladas y despachos de exportación.',
       canApprove: false,
       defaultSubtab: 'ejecutivo',
-      tabs: ['ejecutivo', 'recepcion', 'trazabilidad'],
+      tabs: ['ejecutivo', 'operacional', 'trazabilidad'],
       pillars: ['produccion'],
       sidebarIds: ['sb-live2027', 'sb-parent-control'],
     },
     GERENTE_ADM: {
       label: '📊 Gerente Adm.',
       eyebrow: 'GERENCIA ADMINISTRATIVA · VISIÓN INTEGRAL + SEGUIMIENTO PRODUCCIÓN',
-      headline: 'Control Integral SGIA y Seguimiento de Producción (Firma 2)',
-      normRef: 'Acceso Total SGIA (Producción · Calidad · PPRs · Mejora) · Responsable Firma 2 Producción',
-      desc: 'Visión completa de toda la planta (igual que 2026 por áreas) más la bandeja oficial de Seguimiento y Autorización (Firma 2) de los registros de Producción (RC.PD.01 a 13).',
+      headline: 'Control Integral SGIA, Trazabilidad y Firma 2 Producción',
+      normRef: 'Esquema SGIA 2026→2027 (Control Operacional · Prerrequisitos · Trazabilidad RC.TR) · Firma 2',
+      desc: 'Visión completa de toda la planta (igual que 2026 por áreas FSSC v7) más Trazabilidad completa por lote (RC.TR.01–05) y bandeja de Autorización (Firma 2) de Producción.',
       canApprove: true,
       defaultSubtab: 'ejecutivo',
-      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'rrhh', 'mapa'],
+      tabs: ['ejecutivo', 'operacional', 'trazabilidad', 'mapa', 'rrhh'],
       pillars: ['produccion', 'calidad', 'ppr', 'rrhh', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
+    },
+    JEFE_PRODUCCION: {
+      label: '👷 Jefe de Producción',
+      eyebrow: 'JEFATURA DE PRODUCCIÓN · CONTROL OPERACIONAL & ARMADO DE LOTES',
+      headline: 'Control Operacional de Planta y Trazabilidad de Lotes (RC.TR)',
+      normRef: 'Flujo RC.PD.01 ➔ RC.PD.15 · Armado de Lotes · Trazabilidad RC.TR.01–05 · PPRs Planta',
+      desc: 'Seguimiento operativo de cada lote desde Recepción (RC.PD.01) hasta Despacho (RC.PD.13/15), control de mermas por etapa, armado documental de trazabilidad y Firma 2 operativa.',
+      canApprove: true,
+      defaultSubtab: 'trazabilidad',
+      tabs: ['ejecutivo', 'operacional', 'trazabilidad', 'mapa'],
+      pillars: ['produccion', 'ppr'],
+      sidebarIds: ['sb-live2027', 'sb-parent-control', 'sb-ppr'],
     },
     JEFE_CALIDAD: {
       label: '🔬 Jefe de Calidad',
       eyebrow: 'JEFATURA DE CALIDAD · SEGUIMIENTO DE INOCUIDAD Y TENDENCIAS',
       headline: 'Seguimiento de Calidad, Tendencias RC.CC y Control PCC/PPRO',
-      normRef: 'ISO 22000 §8.5 · ISO 22002-1:2025 · Tendencias RC.CC.01–14 · HACCP & PPRs',
+      normRef: 'ISO 22000 §8.5 · ISO 22002-1:2025 · Tendencias RC.CC.01–17 · HACCP & PPRs',
       desc: 'Seguimiento integral de Calidad: tendencias de inocuidad (RC.CC), inspección sanitaria en recepción, Plan HACCP/PCCs, PPRs ISO 22002:2025, Salidas No Conformes y Trazabilidad.',
       canApprove: false,
       defaultSubtab: 'ejecutivo',
-      tabs: ['ejecutivo', 'trazabilidad', 'mapa'],
+      tabs: ['ejecutivo', 'operacional', 'trazabilidad', 'mapa'],
       pillars: ['calidad', 'ppr', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
     },
@@ -117,10 +136,10 @@
       eyebrow: 'AUDITORÍA Y TRANSICIÓN · FSSC 22000 v6 → v7',
       headline: 'Evaluación de Conformidad, Evidencia Digital y Brechas v7',
       normRef: 'Esquema FSSC 22000 v7 (Mayo 2026) · GFSI v2024 · Ventana Mayo 2027 – Abril 2028',
-      desc: 'Revisión independiente (solo lectura) de trazabilidad digital inalterable, doble firma electrónica, balance de masa por lote y transición a ISO 22002:2025.',
+      desc: 'Revisión independiente (solo lectura) de trazabilidad digital inalterable (RC.TR.01–05), doble firma electrónica, balance de masa por lote y transición a ISO 22002:2025.',
       canApprove: false,
       defaultSubtab: 'ejecutivo',
-      tabs: ['ejecutivo', 'aprobaciones', 'recepcion', 'trazabilidad', 'rrhh', 'mapa'],
+      tabs: ['ejecutivo', 'operacional', 'trazabilidad', 'mapa', 'rrhh'],
       pillars: ['produccion', 'calidad', 'ppr', 'rrhh', 'fssc'],
       sidebarIds: ['sb-live2027', 'sb-sgia', 'sb-parent-control', 'sb-ppr', 'sb-parent-reqs', 'sb-parent-mejora'],
     },
@@ -964,11 +983,10 @@
 
     const allTabsMeta = [
       { id: 'ejecutivo', label: `🎯 Panel ${roleCfg.label.replace(/^[^\s]+\s/, '')}` },
-      { id: 'aprobaciones', label: `✍️ Autorizaciones Firma 2 (${M.pendCount})` },
-      { id: 'recepcion', label: '📦 Recepción RC.PD.02' },
-      { id: 'trazabilidad', label: '🏭 Balance & Trazabilidad' },
-      { id: 'rrhh', label: '👥 Competencia & RRHH' },
-      { id: 'mapa', label: '🗺️ Arquitectura FSSC v7' },
+      { id: 'operacional', label: `⚙️ Control Operacional${M.pendCount > 0 && roleCfg.canApprove ? ` (${M.pendCount} Firma 2)` : ''}` },
+      { id: 'trazabilidad', label: '🔎 Trazabilidad de Lote (RC.TR)' },
+      { id: 'mapa', label: '🛡️ Prerrequisitos (PPRs v7)' },
+      { id: 'rrhh', label: '👥 RRHH & Cultura v7' },
     ];
     const tabsHtml = allTabsMeta
       .filter(t => roleCfg.tabs.includes(t.id))
@@ -977,9 +995,8 @@
 
     let bodyHtml = '';
     if (LIVE_STATE.subtab === 'ejecutivo') bodyHtml = renderEjecutivoRoleTab(LIVE_STATE.previewRole, roleCfg, M);
-    else if (LIVE_STATE.subtab === 'aprobaciones') bodyHtml = renderAprobacionesTab(M.cps, roleCfg);
-    else if (LIVE_STATE.subtab === 'recepcion') bodyHtml = renderRecepcionTab(M.cps);
-    else if (LIVE_STATE.subtab === 'trazabilidad') bodyHtml = renderTrazabilidadTab();
+    else if (LIVE_STATE.subtab === 'operacional') bodyHtml = renderOperacionalTab(M, roleCfg);
+    else if (LIVE_STATE.subtab === 'trazabilidad') bodyHtml = renderTrazabilidadTab(M);
     else if (LIVE_STATE.subtab === 'rrhh') bodyHtml = renderRrhhTab(M.catPpr);
     else if (LIVE_STATE.subtab === 'mapa') bodyHtml = renderMapaFsscTab(M, roleCfg);
 
@@ -1353,72 +1370,215 @@
       </div>`;
   }
 
+  function renderOperacionalTab(M, roleCfg) {
+    const allowedOp = [];
+    if (roleCfg.canApprove || roleCfg.pillars.includes('produccion')) {
+      allowedOp.push({ id: 'aprobaciones', label: `✍️ Seguimiento & Firma 2 (${M.pendCount})` });
+      allowedOp.push({ id: 'recepcion', label: '📦 Libro Recepción RC.PD.02' });
+    }
+    allowedOp.push({ id: 'registros', label: `📋 Registros Operacionales (${M.catProd.length} Prod · ${M.catCal.length} Cal)` });
+    if (!allowedOp.some(x => x.id === LIVE_STATE.opSubtab)) LIVE_STATE.opSubtab = allowedOp[0].id;
+
+    const subBar = `
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center; justify-content:space-between;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${allowedOp.map(o => `<button type="button" class="lv-role-tab ${LIVE_STATE.opSubtab === o.id ? 'active' : ''}" onclick="window.INGAMA_LIVE.setOpSubtab('${o.id}')">${o.label}</button>`).join('')}
+        </div>
+        <span class="lv-chip gold">ISO 22000 §8 · Control Operacional FSSC v7</span>
+      </div>`;
+
+    if (LIVE_STATE.opSubtab === 'aprobaciones') return subBar + renderAprobacionesTab(M.cps, roleCfg);
+    if (LIVE_STATE.opSubtab === 'recepcion') return subBar + renderRecepcionTab(M.cps);
+
+    const makeCard = (c) => {
+      const cnt = LIVE_STATE.rows.filter(r => r.codigo_registro === c.codigo_registro).length;
+      const sheetUrl = c.drive_spreadsheet_id ? `https://docs.google.com/spreadsheets/d/${c.drive_spreadsheet_id}/edit` : '';
+      return `
+        <div class="lv-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="lv-box-code">${esc(c.codigo_registro)}</span>
+            <span class="lv-chip ${cnt > 0 ? 'ok' : ''}">${cnt > 0 ? `${cnt} reg.` : 'Listo 2027'}</span>
+          </div>
+          <div class="lv-box-title">${esc(c.nombre)}</div>
+          ${sheetUrl ? `<div style="margin-top:auto; padding-top:6px;"><a href="${sheetUrl}" target="_blank" rel="noopener" class="lv-btn lv-btn-outline" style="font-size:11px; padding:4px 8px;">📊 Hoja 2027 ↗</a></div>` : ''}
+        </div>`;
+    };
+
+    return subBar + `
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">🏭 Registros de Producción 2027 (${M.catProd.length} hojas conectadas)</div>
+            <div class="lv-panel-sub">Flujo operacional completo RC.PD.01 ➔ RC.PD.15 vinculado a Google Drive 2027 y Supabase</div>
+          </div>
+        </div>
+        <div class="lv-grid-4">${M.catProd.map(makeCard).join('')}</div>
+      </div>
+      <div class="lv-panel">
+        <div class="lv-panel-hdr">
+          <div>
+            <div class="lv-panel-title">🔬 Registros de Calidad & PPRO/PCC 2027 (${M.catCal.length} hojas conectadas)</div>
+            <div class="lv-panel-sub">Controles en línea, muestreos y verificaciones de inocuidad</div>
+          </div>
+        </div>
+        <div class="lv-grid-4">${M.catCal.map(makeCard).join('')}</div>
+      </div>`;
+  }
+
+  function exportTraceabilityDossier(lp) {
+    const lotRows = LIVE_STATE.rows.filter(r => {
+      const dp = r.datos_payload || {};
+      const rlp = String(dp.lote_proveedor || r.drive_tab_name || 'POR ASIGNAR').trim() || 'POR ASIGNAR';
+      return rlp === lp;
+    });
+    const lt = (lotRows.find(r => r.datos_payload && r.datos_payload.lote_trazabilidad)?.datos_payload?.lote_trazabilidad) || '—';
+    const now = new Date();
+    const fechaTxt = now.toLocaleDateString('es-BO');
+    const horaTxt = now.toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' });
+    const byCode = {};
+    lotRows.forEach(r => {
+      if (!byCode[r.codigo_registro]) byCode[r.codigo_registro] = [];
+      byCode[r.codigo_registro].push(r);
+    });
+    const allCodes = [
+      ...['RC.PD.01','RC.PD.02','RC.PD.03','RC.PD.04','RC.PD.05','RC.PD.06','RC.PD.07','RC.PD.08','RC.PD.09','RC.PD.10','RC.PD.11','RC.PD.11.1','RC.PD.12','RC.PD.13','RC.PD.15'].map(c => ({ area: 'RC.TR.02 PRODUCCIÓN', code: c })),
+      ...['RC.CC.1.1','RC.CC.14','RC.CC.01','RC.CC.17','RC.CC.02','RC.CC.04','RC.CC.05','RC.CC.06','RC.CC.07','RC.CC.08','RC.CC.09','RC.CC.10','RC.CC.11'].map(c => ({ area: 'RC.TR.03 CALIDAD', code: c })),
+    ];
+    const trRows = allCodes.map(x => {
+      const list = byCode[x.code] || [];
+      const kgOut = list.reduce((a, r) => a + (Number(r.kilos_salida) || 0), 0);
+      const cj = list.reduce((a, r) => a + (Number(r.total_cajas) || 0), 0);
+      const cat = (LIVE_STATE.catalogo || []).find(c => c.codigo_registro === x.code);
+      return `<tr>
+        <td>${x.area}</td><td><b>${x.code}</b></td><td>${cat ? cat.nombre : ''}</td>
+        <td style="text-align:center;">${list.length ? '✅ ' + list.length + ' reg.' : '⏳ Pendiente'}</td>
+        <td style="text-align:right;">${kgOut ? fmtNum(kgOut, 2) + ' kg' : '—'}</td>
+        <td style="text-align:right;">${cj ? fmtNum(cj, 0) : '—'}</td>
+      </tr>`;
+    }).join('');
+    const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>RC.TR.01 Test de Trazabilidad - ${lp}</title>
+      <style>body{font-family:Arial,sans-serif;padding:24px;color:#0F172A;} h1{font-size:18px;color:#0A2463;margin:0;} table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px;} th,td{border:1px solid #CBD5E1;padding:6px 8px;} th{background:#0A2463;color:#fff;text-align:left;} .hdr{display:flex;justify-content:space-between;border:2px solid #0A2463;padding:12px;border-radius:8px;}</style>
+      </head><body>
+      <div class="hdr"><div><h1>BENEFICIADORA INGAMA — TEST DE TRAZABILIDAD (RC.TR.01)</h1><div>Procedimiento PR.TR.01 · Esquema FSSC 22000 v7</div></div>
+      <div style="text-align:right;font-size:12px;"><b>Fecha:</b> ${fechaTxt} · <b>Hora:</b> ${horaTxt}<br><b>Lote Prov.:</b> ${lp} · <b>Trazabilidad:</b> ${lt}</div></div>
+      <table><thead><tr><th>Área</th><th>Código</th><th>Registro</th><th>Evidencia</th><th>Kilos Salida</th><th>Cajas</th></tr></thead><tbody>${trRows}</tbody></table>
+      <script>window.print();</script></body></html>`;
+    const w = window.open('', '_blank');
+    if (w) { w.document.write(html); w.document.close(); }
+  }
+
   function renderTrazabilidadTab() {
     const STAGES = [
       { code: 'RC.PD.01', name: 'Recepción MP' },
+      { code: 'RC.PD.02', name: 'Consolidado' },
       { code: 'RC.PD.03', name: 'Pre-Limpieza' },
       { code: 'RC.PD.04', name: 'Digital' },
       { code: 'RC.PD.05', name: 'Cilindros' },
-      { code: 'RC.PD.06', name: 'Pelado Inic.' },
-      { code: 'RC.PD.07', name: 'Kardex MPSC' },
+      { code: 'RC.PD.06', name: 'Sal. Cilindros' },
+      { code: 'RC.PD.07', name: 'Kardex Dep.' },
       { code: 'RC.PD.08', name: 'Quebrado' },
-      { code: 'RC.PD.09', name: 'Deshidratado' },
-      { code: 'RC.PD.10', name: 'Embalado' },
+      { code: 'RC.PD.09', name: 'Horno' },
+      { code: 'RC.PD.10', name: 'Clasif. Final' },
       { code: 'RC.PD.11', name: 'Sellado' },
+      { code: 'RC.PD.11.1', name: 'Verif. Sellado' },
       { code: 'RC.PD.12', name: 'Almacén PT' },
-      { code: 'RC.PD.13', name: 'Exportación' },
+      { code: 'RC.PD.13', name: 'Guía/Export.' },
+      { code: 'RC.PD.15', name: 'El Alto/Ventas' },
     ];
+    const CAL_CODES = ['RC.CC.1.1','RC.CC.14','RC.CC.01','RC.CC.17','RC.CC.02','RC.CC.04','RC.CC.05','RC.CC.06','RC.CC.07','RC.CC.08','RC.CC.09','RC.CC.10','RC.CC.11'];
+    const ALM_CODES = ['RC.PD.07','RC.PD.12','RC.PD.15'];
+    const COM_CODES = ['RC.PD.13','RC.CC.09','RC.CC.10'];
+
     const byLot = new Map();
     LIVE_STATE.rows.forEach(r => {
       const dp = r.datos_payload || {};
       const lp = String(dp.lote_proveedor || r.drive_tab_name || 'POR ASIGNAR').trim() || 'POR ASIGNAR';
       if (!byLot.has(lp)) {
-        const obj = { lp, lt: dp.lote_trazabilidad || '', isTest: Boolean(dp.es_prueba_2026), cps: 0, stages: {}, cajas: {} };
-        STAGES.forEach(s => { obj.stages[s.code] = 0; obj.cajas[s.code] = 0; });
+        const obj = { lp, lt: dp.lote_trazabilidad || '', isTest: Boolean(dp.es_prueba_2026), cps: 0, stages: {}, cajas: {}, counts: {}, loteIA: new Set() };
+        STAGES.forEach(s => { obj.stages[s.code] = 0; obj.cajas[s.code] = 0; obj.counts[s.code] = 0; });
+        CAL_CODES.forEach(c => { obj.counts[c] = 0; });
         byLot.set(lp, obj);
       }
       const g = byLot.get(lp);
       if (!g.lt && dp.lote_trazabilidad) g.lt = dp.lote_trazabilidad;
       if (dp.es_prueba_2026) g.isTest = true;
+      if (dp.lote_ia) g.loteIA.add(dp.lote_ia);
       const c = r.codigo_registro;
       if (c === 'RC.PD.01') g.cps++;
+      g.counts[c] = (g.counts[c] || 0) + 1;
       if (g.stages[c] !== undefined) {
         g.stages[c] += Number(r.kilos_salida) || 0;
         g.cajas[c] += Number(r.total_cajas) || 0;
       }
     });
 
-    // Etapas detalladas del lote más completo (ej. RG 01-CV)
-    const lots = Array.from(byLot.values()).sort((a, b) => (b.stages['RC.PD.10'] || 0) - (a.stages['RC.PD.10'] || 0));
-    const focusLot = lots[0];
-    let stageCardsHtml = '';
+    const lots = Array.from(byLot.values()).sort((a, b) => (b.stages['RC.PD.01'] || 0) - (a.stages['RC.PD.01'] || 0));
+    if (!LIVE_STATE.selectedLot || !byLot.has(LIVE_STATE.selectedLot)) {
+      LIVE_STATE.selectedLot = lots[0] ? lots[0].lp : '';
+    }
+    const focusLot = byLot.get(LIVE_STATE.selectedLot) || lots[0];
+
+    const renderCodeChipBox = (code, fallbackName) => {
+      const cat = (LIVE_STATE.catalogo || []).find(x => x.codigo_registro === code);
+      const cnt = focusLot ? (focusLot.counts[code] || 0) : 0;
+      const kg = focusLot ? (focusLot.stages[code] || 0) : 0;
+      const cj = focusLot ? (focusLot.cajas[code] || 0) : 0;
+      const sid = getDashSheetId(code);
+      const link = sid ? `<a href="https://docs.google.com/spreadsheets/d/${sid}/edit" target="_blank" rel="noopener" style="font-size:11px; color:var(--accent,#0A2463); font-weight:700; text-decoration:none;">Sheet 2027 ↗</a>` : '';
+      return `
+        <div class="lv-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="lv-box-code">${esc(code)}</span>
+            <span class="lv-chip ${cnt > 0 ? 'ok' : ''}">${cnt > 0 ? `✅ ${cnt} reg.` : 'Pend.'}</span>
+          </div>
+          <div class="lv-box-title">${esc(fallbackName || (cat ? cat.nombre : code))}</div>
+          <div style="font-family:var(--mono); font-size:13px; font-weight:800; color:var(--ink);">${kg > 0 ? fmtNum(kg, 2) + ' kg' : (cnt > 0 ? 'Con evidencia' : '—')}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:4px;">
+            <span class="lv-box-desc">${cj > 0 ? `${fmtNum(cj, 0)} cajas` : (cnt > 0 ? 'Registrado' : 'Sin datos')}</span>
+            ${link}
+          </div>
+        </div>`;
+    };
+
+    let dossierHtml = '';
     if (focusLot) {
-      const baseKg = focusLot.stages['RC.PD.01'] || 0;
-      stageCardsHtml = `
+      const prodDone = STAGES.filter(s => (focusLot.counts[s.code] || 0) > 0).length;
+      const calDone = CAL_CODES.filter(c => (focusLot.counts[c] || 0) > 0).length;
+      const covPct = Math.round(((prodDone + calDone) / (STAGES.length + CAL_CODES.length)) * 100);
+      const lotOptions = lots.map(l =>
+        `<option value="${esc(l.lp)}" ${l.lp === focusLot.lp ? 'selected' : ''}>📦 ${esc(l.lp)}${l.lt ? ` (${esc(l.lt)})` : ''} · ${l.cps} CPs · ${fmtNum(l.stages['RC.PD.01'], 2)} kg</option>`
+      ).join('');
+
+      dossierHtml = `
         <div class="lv-panel">
           <div class="lv-panel-hdr">
             <div>
-              <div class="lv-panel-title">🏭 Flujo Completo de Producción RC.PD.01 ➔ RC.PD.13 — Lote ${esc(focusLot.lp)} (${esc(focusLot.lt || '—')})</div>
-              <div class="lv-panel-sub">Trazabilidad punta a punta en vivo desde Supabase · Rendimiento final: <b>${baseKg && focusLot.stages['RC.PD.10'] ? fmtNum((focusLot.stages['RC.PD.10'] / baseKg) * 100, 2) + '%' : 'En proceso'}</b></div>
+              <div class="lv-panel-title">🔎 Sistema de Trazabilidad Completa por Lote — RC.TR.01 (PR.TR.01)</div>
+              <div class="lv-panel-sub">Armado instantáneo de evidencia FSSC 22000 v7 (Producción + Calidad + Almacenes + Exportación) · Cobertura documental: <b>${covPct}%</b> (${prodDone}/${STAGES.length} Prod · ${calDone}/${CAL_CODES.length} Cal)</div>
             </div>
-            ${focusLot.isTest ? '<span class="lv-chip gold">🧪 Lote Completo de Prueba (2026 ➔ 2027)</span>' : '<span class="lv-chip ok">🟢 Lote Real 2027</span>'}
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <select onchange="window.INGAMA_LIVE.setSelectedLot(this.value)" style="padding:8px 12px; border:1.5px solid var(--border,#CBD5E1); border-radius:9px; font-weight:700; font-size:12.5px; background:var(--bg-elevated,#fff); color:var(--ink,#0F172A);">
+                ${lotOptions}
+              </select>
+              <button type="button" class="lv-btn lv-btn-primary" onclick="window.INGAMA_LIVE.exportDossier('${esc(focusLot.lp)}')">📄 Exportar Test RC.TR.01</button>
+            </div>
           </div>
-          <div class="lv-grid-4">
-            ${STAGES.map(st => {
-              const kg = focusLot.stages[st.code] || 0;
-              const cj = focusLot.cajas[st.code] || 0;
-              const pct = baseKg > 0 && kg > 0 ? Math.min(100, (kg / baseKg) * 100) : 0;
-              return `
-                <div class="lv-box">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="lv-box-code">${st.code}</span>
-                    <span class="lv-chip ${kg > 0 ? 'ok' : ''}">${kg > 0 ? fmtNum(pct, 1) + '%' : 'Pend.'}</span>
-                  </div>
-                  <div class="lv-box-title">${st.name}</div>
-                  <div style="font-family:var(--mono); font-size:15px; font-weight:800; color:var(--ink);">${kg > 0 ? fmtNum(kg, 0) + ' kg' : '—'}</div>
-                  <div class="lv-box-desc">${cj > 0 ? `<b>${fmtNum(cj, 0)} cajas</b>` : (kg > 0 ? 'En proceso continuo' : 'Sin registro aún')}</div>
-                </div>`;
-            }).join('')}
+
+          <div style="font-size:12px; font-weight:800; color:var(--ink3); text-transform:uppercase; letter-spacing:.05em; margin:10px 0 8px;">1. RC.TR.02 — Producción (${prodDone}/${STAGES.length} registros con datos)</div>
+          <div class="lv-grid-4">${STAGES.map(s => renderCodeChipBox(s.code, s.name)).join('')}</div>
+
+          <div style="font-size:12px; font-weight:800; color:var(--ink3); text-transform:uppercase; letter-spacing:.05em; margin:18px 0 8px;">2. RC.TR.03 — Calidad & Inocuidad (${calDone}/${CAL_CODES.length} registros con datos)</div>
+          <div class="lv-grid-4">${CAL_CODES.map(c => renderCodeChipBox(c)).join('')}</div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-top:18px;">
+            <div>
+              <div style="font-size:12px; font-weight:800; color:var(--ink3); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px;">3. RC.TR.04 — Almacenes (MP & PT)</div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">${ALM_CODES.map(c => renderCodeChipBox(c)).join('')}</div>
+            </div>
+            <div>
+              <div style="font-size:12px; font-weight:800; color:var(--ink3); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px;">4. RC.TR.05 — Comercialización / Exportación ${focusLot.loteIA.size ? `(Lotes IA: ${Array.from(focusLot.loteIA).join(', ')})` : ''}</div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">${COM_CODES.map(c => renderCodeChipBox(c)).join('')}</div>
+            </div>
           </div>
         </div>`;
     }
@@ -1428,16 +1588,16 @@
       const emb = g.stages['RC.PD.10'] || 0;
       const rend = base > 0 && emb > 0 ? `${fmtNum((emb / base) * 100, 1)}%` : '—';
       return `
-      <tr>
+      <tr style="cursor:pointer;" onclick="window.INGAMA_LIVE.setSelectedLot('${esc(g.lp)}')" title="Clic para abrir el dossier de trazabilidad de este lote">
         <td><b>${esc(g.lp)}</b> ${g.isTest ? '<span class="lv-chip gold" style="margin-left:4px;">Prueba</span>' : ''}</td>
         <td>${esc(g.lt || '—')}</td>
         <td class="lv-num">${g.cps}</td>
-        <td class="lv-num"><b>${fmtNum(g.stages['RC.PD.01'], 0)}</b></td>
-        <td class="lv-num">${g.stages['RC.PD.03'] ? fmtNum(g.stages['RC.PD.03'], 0) : '—'}</td>
-        <td class="lv-num">${g.stages['RC.PD.05'] ? fmtNum(g.stages['RC.PD.05'], 0) : '—'}</td>
-        <td class="lv-num">${g.stages['RC.PD.06'] ? fmtNum(g.stages['RC.PD.06'], 0) : '—'}</td>
-        <td class="lv-num">${g.stages['RC.PD.08'] ? fmtNum(g.stages['RC.PD.08'], 0) : '—'}</td>
-        <td class="lv-num">${g.stages['RC.PD.09'] ? fmtNum(g.stages['RC.PD.09'], 0) : '—'}</td>
+        <td class="lv-num"><b>${fmtNum(g.stages['RC.PD.01'], 2)}</b></td>
+        <td class="lv-num">${g.stages['RC.PD.03'] ? fmtNum(g.stages['RC.PD.03'], 2) : '—'}</td>
+        <td class="lv-num">${g.stages['RC.PD.05'] ? fmtNum(g.stages['RC.PD.05'], 2) : '—'}</td>
+        <td class="lv-num">${g.stages['RC.PD.06'] ? fmtNum(g.stages['RC.PD.06'], 2) : '—'}</td>
+        <td class="lv-num">${g.stages['RC.PD.08'] ? fmtNum(g.stages['RC.PD.08'], 2) : '—'}</td>
+        <td class="lv-num">${g.stages['RC.PD.09'] ? fmtNum(g.stages['RC.PD.09'], 2) : '—'}</td>
         <td class="lv-num"><b>${emb ? `${fmtNum(emb, 0)} (${g.cajas['RC.PD.10']} cj)` : '—'}</b></td>
         <td class="lv-num">${g.cajas['RC.PD.13'] ? `${g.cajas['RC.PD.13']} cj` : '—'}</td>
         <td class="lv-num"><b>${rend}</b></td>
@@ -1445,14 +1605,14 @@
     }).join('');
 
     return `
-      ${stageCardsHtml}
+      ${dossierHtml}
       <div class="lv-panel">
         <div class="lv-panel-hdr">
           <div>
             <div class="lv-panel-title">📊 Balance de Masa Consolidado por Lote (RC.PD.01 ➔ RC.PD.13)</div>
-            <div class="lv-panel-sub">Todos los kilos y cajas reales registrados en Supabase (en kg salvo cajas indicadas)</div>
+            <div class="lv-panel-sub">Haz clic en cualquier lote para armar su Dossier de Trazabilidad RC.TR.01 arriba</div>
           </div>
-          <span class="lv-chip ok">13 Etapas Conectadas</span>
+          <span class="lv-chip ok">15 Etapas Conectadas</span>
         </div>
         <div class="lv-table-wrap">
           <table class="lv-table">
@@ -1460,7 +1620,7 @@
               <tr>
                 <th>Lote Prov.</th><th>Trazab.</th><th class="lv-num">CPs</th>
                 <th class="lv-num">01 Recep.</th><th class="lv-num">03 Pre-Limp.</th><th class="lv-num">05 Cilind.</th>
-                <th class="lv-num">06 Pelado</th><th class="lv-num">08 Quebr.</th><th class="lv-num">09 Deshid.</th>
+                <th class="lv-num">06 Pelado</th><th class="lv-num">08 Quebr.</th><th class="lv-num">09 Horno</th>
                 <th class="lv-num">10 Embal.</th><th class="lv-num">13 Export.</th><th class="lv-num">Rend. %</th>
               </tr>
             </thead>
@@ -1680,7 +1840,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             codigo_registro: r.codigo_registro,
-            spreadsheet_id: SHEET_IDS_2027[r.codigo_registro] || null,
+            spreadsheet_id: getDashSheetId(r.codigo_registro),
             datos: updatedPayload,
           }),
         });
@@ -1711,7 +1871,18 @@
   window.INGAMA_LIVE = {
     load: loadLive2027,
     reload: loadLive2027,
-    setSubtab: (t) => { LIVE_STATE.subtab = t; renderLive2027(); },
+    setSubtab: (t) => {
+      if (t === 'aprobaciones' || t === 'recepcion') {
+        LIVE_STATE.subtab = 'operacional';
+        LIVE_STATE.opSubtab = t;
+      } else {
+        LIVE_STATE.subtab = t;
+      }
+      renderLive2027();
+    },
+    setOpSubtab: (t) => { LIVE_STATE.opSubtab = t; renderLive2027(); },
+    setSelectedLot: (lp) => { LIVE_STATE.selectedLot = lp; renderLive2027(); },
+    exportDossier: exportTraceabilityDossier,
     setFilter: (f) => { LIVE_STATE.filterStatus = f; renderLive2027(); },
     setSearch: (q) => { LIVE_STATE.searchQuery = q; renderLive2027(); },
     setRole: applyRolePreview,
