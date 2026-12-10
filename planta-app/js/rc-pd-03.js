@@ -1,6 +1,20 @@
 // ═══════════════════════════════════════════════════════════
 // 2) LÓGICA QUIRÚRGICA RC.PD.03 (BOLSAS × 60 = KG + ACUMULADOS + SALDO)
 // ═══════════════════════════════════════════════════════════
+const PD03_TRANS_CHECKS = { fisicos: true, quimicos: true, biologicos: true, estado_transporte: true, camion_apto: true };
+function setPd03Chk(key, val) {
+  PD03_TRANS_CHECKS[key] = Boolean(val);
+  const grp = document.querySelector(`.yn-group[data-pd03-chk="${key}"]`);
+  if (grp) {
+    grp.querySelector('.yes').classList.toggle('active', val === true);
+    grp.querySelector('.no').classList.toggle('active', val === false);
+  }
+  if (key === 'camion_apto') {
+    const sel = document.getElementById('shCamionApto');
+    if (sel) sel.value = val ? 'SI' : 'NO';
+  }
+}
+
 function getPd03FormValues() {
   const bLarge = parseInt(document.getElementById('pd03BolLarge').value, 10) || 0;
   const bMed = parseInt(document.getElementById('pd03BolMedium').value, 10) || 0;
@@ -12,11 +26,16 @@ function getPd03FormValues() {
   const totKg = kLarge + kMed + kMez + kMid + kTin;
   const otrosKg = parseFloat(document.getElementById('pd03OtrosKg').value) || 0;
   const humedadKg = parseFloat(document.getElementById('pd03HumedadKg').value) || 0;
+  const transObsEl = document.getElementById('pd03TransObs');
   return {
     fecha: document.getElementById('pd03Fecha').value || todayISO(),
     zaranda: parseInt(document.getElementById('pd03Zaranda').value, 10) || 2,
     bLarge, kLarge, bMed, kMed, bMez, kMez, bMid, kMid, bTin, kTin,
     otrosKg, humedadKg, totBol, totKg,
+    condiciones_transporte: {
+      ...PD03_TRANS_CHECKS,
+      observaciones: transObsEl ? transObsEl.value.trim() : '',
+    },
   };
 }
 
@@ -59,6 +78,12 @@ function editPd03(idx) {
   document.getElementById('pd03BolTinny').value = dp.bTin || '';
   document.getElementById('pd03OtrosKg').value = dp.otrosKg ?? 0;
   document.getElementById('pd03HumedadKg').value = dp.humedadKg ?? 0;
+  const ct = dp.condiciones_transporte || {};
+  ['fisicos', 'quimicos', 'biologicos', 'estado_transporte', 'camion_apto'].forEach(k => {
+    setPd03Chk(k, ct[k] !== false);
+  });
+  const transObsEl = document.getElementById('pd03TransObs');
+  if (transObsEl) transObsEl.value = ct.observaciones || '';
   document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando Día (${r.fecha_registro}) de RC.PD.03 — Al guardar se actualizará`;
   document.getElementById('sharedEditingBanner').style.display = 'flex';
   document.getElementById('btnSavePd03').textContent = '💾 Actualizar Día';

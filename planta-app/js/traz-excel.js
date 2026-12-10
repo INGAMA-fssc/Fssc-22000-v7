@@ -344,6 +344,20 @@ function buildPd03ExcelHtml() {
         <td></td><td></td>
         <td class="num">${cantLote > 0 ? fmtNum(saldoFinal,2) : '—'}</td>
       </tr>
+      ${(() => {
+        const ct = lastDp03.condiciones_transporte || (typeof PD03_TRANS_CHECKS !== 'undefined' ? PD03_TRANS_CHECKS : {});
+        const yn = (v) => v === false ? 'NO' : 'SÍ';
+        return `
+          <tr><th colspan="14">CONDICIONES DE TRANSPORTE</th><th colspan="5">Observaciones</th></tr>
+          <tr>
+            <td colspan="3"><b>Peligros Físicos (libre):</b> ${yn(ct.fisicos)}</td>
+            <td colspan="4"><b>Peligros Químicos (libre):</b> ${yn(ct.quimicos)}</td>
+            <td colspan="4"><b>Peligros Biológicos (libre):</b> ${yn(ct.biologicos)}</td>
+            <td colspan="3"><b>Estado de Transporte:</b> ${yn(ct.estado_transporte)}</td>
+            <td colspan="5" rowspan="2">${ct.observaciones || '—'}</td>
+          </tr>
+          <tr><td colspan="14"><b>EL CAMIÓN ES APTO PARA TRANSPORTE DE ALIMENTOS:</b> ${yn(ct.camion_apto)}</td></tr>`;
+      })()}
     </table>`;
 }
 

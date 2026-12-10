@@ -1015,6 +1015,51 @@
             <div class="res-line"><span>Saldo MPH Sin Clasificar Restante</span><span class="val" id="pd03SaldoKg">—</span></div>
           </div>
 
+          <div style="margin-top:14px; padding:12px; border:1.5px solid var(--border); border-radius:10px; background:var(--bg-soft);">
+            <div style="font-size:12.5px; font-weight:800; color:var(--primary); margin-bottom:10px; text-transform:uppercase; letter-spacing:.03em;">🚛 Condiciones de Transporte (RC.PD.03)</div>
+            <div class="checks-grid">
+              <div class="chk-row">
+                <div><strong>¿Transporte libre de Peligros Físicos?</strong><br><span style="font-size:11px; color:var(--ink-muted);">Astillas - Piedras - Clavos - Alambres</span></div>
+                <div class="yn-group" data-pd03-chk="fisicos">
+                  <button type="button" class="yn-btn yes active" onclick="setPd03Chk('fisicos', true)">SÍ</button>
+                  <button type="button" class="yn-btn no" onclick="setPd03Chk('fisicos', false)">NO</button>
+                </div>
+              </div>
+              <div class="chk-row">
+                <div><strong>¿Transporte libre de Peligros Químicos?</strong><br><span style="font-size:11px; color:var(--ink-muted);">Combustible - Lubricantes - Pesticidas</span></div>
+                <div class="yn-group" data-pd03-chk="quimicos">
+                  <button type="button" class="yn-btn yes active" onclick="setPd03Chk('quimicos', true)">SÍ</button>
+                  <button type="button" class="yn-btn no" onclick="setPd03Chk('quimicos', false)">NO</button>
+                </div>
+              </div>
+              <div class="chk-row">
+                <div><strong>¿Transporte libre de Peligros Biológicos?</strong><br><span style="font-size:11px; color:var(--ink-muted);">Mohos - Heces de roedores</span></div>
+                <div class="yn-group" data-pd03-chk="biologicos">
+                  <button type="button" class="yn-btn yes active" onclick="setPd03Chk('biologicos', true)">SÍ</button>
+                  <button type="button" class="yn-btn no" onclick="setPd03Chk('biologicos', false)">NO</button>
+                </div>
+              </div>
+              <div class="chk-row">
+                <div><strong>¿Estado de Transporte?</strong><br><span style="font-size:11px; color:var(--ink-muted);">Carpa - Pisos - Paredes - Limpieza y Mantenimiento</span></div>
+                <div class="yn-group" data-pd03-chk="estado_transporte">
+                  <button type="button" class="yn-btn yes active" onclick="setPd03Chk('estado_transporte', true)">SÍ</button>
+                  <button type="button" class="yn-btn no" onclick="setPd03Chk('estado_transporte', false)">NO</button>
+                </div>
+              </div>
+              <div class="chk-row" style="border-top:1px dashed var(--border); padding-top:8px;">
+                <div><strong>EL CAMIÓN ES APTO PARA TRANSPORTE DE ALIMENTOS:</strong></div>
+                <div class="yn-group" data-pd03-chk="camion_apto">
+                  <button type="button" class="yn-btn yes active" onclick="setPd03Chk('camion_apto', true)">SÍ</button>
+                  <button type="button" class="yn-btn no" onclick="setPd03Chk('camion_apto', false)">NO</button>
+                </div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>Observaciones de Transporte</label>
+              <input type="text" id="pd03TransObs" placeholder="Sin novedades / registrar observación si aplica">
+            </div>
+          </div>
+
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
             <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.03')">📊 Ver Hoja Excel</button>
             <button type="button" class="btn btn-primary" id="btnSavePd03" onclick="guardarPd03()">💾 Guardar Día</button>
@@ -1545,11 +1590,11 @@
   <script src="/js/core.js?v=30"></script>
   <script src="/js/rc-pd-01.js?v=28"></script>
   <script src="/js/rc-pd-02.js?v=28"></script>
-  <script src="/js/rc-pd-03.js?v=28"></script>
+  <script src="/js/rc-pd-03.js?v=32"></script>
   <script src="/js/rc-pd-04.js?v=28"></script>
   <script src="/js/rc-pd-05.js?v=28"></script>
   <script src="/js/rc-pd-07.js?v=28"></script>
-  <script src="/js/traz-excel.js?v=31"></script>
+  <script src="/js/traz-excel.js?v=32"></script>
   <script src="/js/calidad-cc.js?v=28"></script>
 </body>
 </html>

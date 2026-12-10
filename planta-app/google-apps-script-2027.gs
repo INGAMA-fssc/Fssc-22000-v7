@@ -397,6 +397,29 @@ function syncRcPd03(ss, d) {
   sh.getRange(totRow, 1, 1, 19).setBackground('#E8F0FE').setFontWeight('bold');
   sh.getRange(5, 1, rows.length + 2, 19).setBorder(true, true, true, true, true, true);
 
+  // Bloque oficial: CONDICIONES DE TRANSPORTE (igual a RC.PD.03 2026)
+  const ct = last.condiciones_transporte || d.condiciones_transporte || {};
+  const trRow = totRow + 2;
+  sh.getRange(trRow, 1, 1, 14).merge().setValue('CONDICIONES DE TRANSPORTE')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange(trRow, 15, 1, 5).merge().setValue('Observaciones')
+    .setBackground('#0A2463').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+
+  sh.getRange(trRow + 1, 1, 1, 4).merge().setValue('¿Transporte libre de Peligros Físicos?\nAstillas - Piedras - Clavos - Alambres').setWrap(true);
+  sh.getRange(trRow + 1, 5, 1, 3).merge().setValue('¿Transporte libre de Peligros Químicos?\nCombustible - Lubricantes - Pesticidas').setWrap(true);
+  sh.getRange(trRow + 1, 8, 1, 4).merge().setValue('¿Transporte libre de Peligros Biológicos?\nMohos - Heces de roedores').setWrap(true);
+  sh.getRange(trRow + 1, 12, 1, 3).merge().setValue('¿Estado de Transporte?\nCarpa - Pisos - Paredes - Limpieza').setWrap(true);
+  sh.getRange(trRow + 1, 15, 3, 5).merge().setValue(ct.observaciones || '').setVerticalAlignment('top').setWrap(true);
+
+  sh.getRange(trRow + 2, 1, 1, 4).merge().setValue(ct.fisicos === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
+  sh.getRange(trRow + 2, 5, 1, 3).merge().setValue(ct.quimicos === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
+  sh.getRange(trRow + 2, 8, 1, 4).merge().setValue(ct.biologicos === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
+  sh.getRange(trRow + 2, 12, 1, 3).merge().setValue(ct.estado_transporte === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
+
+  sh.getRange(trRow + 3, 1, 1, 10).merge().setValue('EL CAMIÓN ES APTO PARA TRANSPORTE DE ALIMENTOS:').setFontWeight('bold');
+  sh.getRange(trRow + 3, 11, 1, 4).merge().setValue(ct.camion_apto === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
+  sh.getRange(trRow, 1, 4, 19).setBorder(true, true, true, true, true, true);
+
   putSignatureImage(sh, last.firma_control || d.firma_control, 8, 2, 115, 34);
   putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 17, 2, 115, 34);
   return sh.getName();
