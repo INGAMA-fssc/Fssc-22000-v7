@@ -245,15 +245,33 @@ function buildPd02ExcelHtml() {
     </tr>`;
   }).join('');
   return `
-    <table class="cp-sheet">
-      <tr><th colspan="3">BENEFICIADORA INGAMA</th><th colspan="6">REGISTRO — RECEPCIÓN CASTAÑA EN CÁSCARA</th><th colspan="3">RC.PD.02 · Rev. 01</th></tr>
-      <tr class="subhead">
-        <th>Fecha Recepción</th><th>Nº Guía</th><th>PROVEEDOR</th><th>LOTE Proveedor</th><th>LOTE TRAZABILIDAD</th><th>Municipio de Procedencia</th>
-        <th>CP-</th><th>Nº SACOS</th><th>KILOS</th><th>P/Cja</th><th>CAJAS</th><th>CFO</th>
+    <table class="cp-sheet" style="font-family:'Times New Roman',Georgia,serif; border-color:#000;">
+      <tr>
+        <th colspan="3" style="background:#fff; color:#000; border:1px solid #000; font-size:12px;">BENEFICIADORA</th>
+        <th colspan="9" style="background:#fff; color:#000; border:1px solid #000; font-size:12px;">REGISTRO</th>
+      </tr>
+      <tr>
+        <td colspan="3" style="background:#fff; text-align:center; border:1px solid #000; padding:6px;"><img src="/logo.png" alt="INGAMA" style="height:38px; object-fit:contain;"></td>
+        <td colspan="8" style="background:#fff; color:#000; text-align:center; font-weight:700; font-size:13px; border:1px solid #000;">RECEPCION CASTAÑA EN CASCARA</td>
+        <td style="background:#fff; text-align:center; border:1px solid #000; padding:6px;"><span style="display:inline-block; background:#0EA5E9; color:#0F172A; font-family:Arial,sans-serif; font-weight:700; font-size:10px; padding:5px 10px;">DIGITAL</span></td>
+      </tr>
+      <tr>
+        <th style="background:#fff; color:#000; border:1px solid #000;">Fecha Recepcion</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">N° Guia</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">PROVEEDOR</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">LOTE Proveedor</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">LOTE TRAZABILIDAD</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">Municipio de Procedencia</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">CP-</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">N° SACOS</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">KILOS</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">P/Cja</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">CAJAS</th>
+        <th style="background:#fff; color:#000; border:1px solid #000;">CFO</th>
       </tr>
       ${bodyRows || '<tr><td colspan="12" style="text-align:center; padding:18px;">Sin CPs para este lote</td></tr>'}
-      <tr class="tot">
-        <td colspan="7">TOTAL (${g.cps.length} CPs)</td>
+      <tr style="background:#FEF9C3; font-weight:700;">
+        <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
         <td class="num">${sSc}</td>
         <td class="num">${fmtNum(sNt, 2)}</td>
         <td></td>
