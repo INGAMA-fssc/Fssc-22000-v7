@@ -314,7 +314,7 @@ function buildPd03ExcelHtml() {
     </tr>`;
   }).join('');
 
-  const saldoFinal = cantLote > 0 ? (cantLote - acumKg) : 0;
+  const saldoFinal = cantLote > 0 ? ((cantLote - acumKg) - sOt - sHu) : 0;
   const lastDp03 = (STATE.loteRows[STATE.loteRows.length - 1] || {}).datos_payload || {};
   const fCtrl03 = STATE.currentFirma || lastDp03.firma_control || null;
   const fSeg03 = lastDp03.firma_seguimiento || null;

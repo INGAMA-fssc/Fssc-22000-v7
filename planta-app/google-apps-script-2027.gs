@@ -472,7 +472,7 @@ function syncRcPd03(ss, d) {
     sh.getRange(totRow, c).setFormula('=SUM(' + colLet + startRow + ':' + colLet + endR + ')');
   }
   sh.getRange(totRow, 16).setNumberFormat('#,##0.00');
-  sh.getRange(totRow, 19).setFormula('=IF($Q$7>0, $Q$7-P' + totRow + ', 0)').setNumberFormat('#,##0.00');
+  sh.getRange(totRow, 19).setFormula('=S' + endR + '-M' + totRow + '-N' + totRow).setNumberFormat('#,##0.00');
   sh.getRange(totRow, 1, 1, 19).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial')
     .setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange(10, 1, rows.length + 4, 19).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
