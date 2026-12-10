@@ -737,6 +737,7 @@ function selectRegistro(codigo) {
   } else if (LOTE_BASED_REGS.includes(codigo)) {
     document.getElementById('sharedLoteHeaderCard').style.display = 'block';
     document.getElementById('shExtraPd03').style.display = (codigo === 'RC.PD.03' || codigo === 'RC.PD.04') ? 'grid' : 'none';
+    loadSharedHeaderLocal(codigo);
     updateSharedHeaderSummaryUI();
 
     if (codigo === 'RC.PD.03') document.getElementById('viewRcPd03').style.display = 'block';
@@ -872,8 +873,13 @@ async function guardarGenericRc() {
   }
 }
 
-// ── ENCABEZADO COMPARTIDO DE LOTE (03, 05, 07) ──
-function saveSharedHeaderLocal() {
+// ── ENCABEZADO DE LOTE INDEPENDIENTE POR REGISTRO (03, 04, 05, 07, CC) ──
+function getHeaderKeyForReg(codigo) {
+  const c = codigo || (STATE.selectedReg && STATE.selectedReg.codigo_registro) || '';
+  return c ? `${SHARED_HEADER_KEY}_${c}` : SHARED_HEADER_KEY;
+}
+
+function saveSharedHeaderLocal(codigo) {
   const obj = {
     loteProv: document.getElementById('shLoteProv').value.trim(),
     loteTraz: document.getElementById('shLoteTraz').value.trim(),
@@ -883,21 +889,24 @@ function saveSharedHeaderLocal() {
     transportista: document.getElementById('shTransportista').value.trim(),
     camionApto: document.getElementById('shCamionApto').value,
   };
-  localStorage.setItem(SHARED_HEADER_KEY, JSON.stringify(obj));
+  try {
+    localStorage.setItem(getHeaderKeyForReg(codigo), JSON.stringify(obj));
+    localStorage.setItem(SHARED_HEADER_KEY, JSON.stringify(obj));
+  } catch (_) {}
   updateSharedHeaderSummaryUI();
 }
 
-function loadSharedHeaderLocal() {
+function loadSharedHeaderLocal(codigo) {
   try {
-    const raw = localStorage.getItem(SHARED_HEADER_KEY);
+    const raw = localStorage.getItem(getHeaderKeyForReg(codigo)) || localStorage.getItem(SHARED_HEADER_KEY);
     if (!raw) return;
     const o = JSON.parse(raw);
-    if (o.loteProv) document.getElementById('shLoteProv').value = o.loteProv;
-    if (o.loteTraz) document.getElementById('shLoteTraz').value = o.loteTraz;
+    document.getElementById('shLoteProv').value = o.loteProv || '';
+    document.getElementById('shLoteTraz').value = o.loteTraz || '';
     if (o.caract) document.getElementById('shCaract').value = o.caract;
     if (o.respControl) document.getElementById('shRespControl').value = o.respControl;
-    if (o.cantKgLote) document.getElementById('shCantKgLote').value = o.cantKgLote;
-    if (o.transportista) document.getElementById('shTransportista').value = o.transportista;
+    document.getElementById('shCantKgLote').value = o.cantKgLote || '';
+    document.getElementById('shTransportista').value = o.transportista || '';
     if (o.camionApto) document.getElementById('shCamionApto').value = o.camionApto;
   } catch (_) {}
 }
