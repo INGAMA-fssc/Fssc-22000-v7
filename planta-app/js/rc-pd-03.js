@@ -51,15 +51,28 @@ function recalcPd03() {
 
   const otherRows = STATE.loteRows.filter(r => r.id !== STATE.editingRowId);
   const prevKg = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).totKg ?? r.kilos_salida) || 0), 0);
+  const prevOtros = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).otrosKg) || 0), 0);
+  const prevHum = otherRows.reduce((a, r) => a + (Number((r.datos_payload || {}).humedadKg) || 0), 0);
   const acumConHoy = prevKg + v.totKg;
+  const acumOtros = prevOtros + v.otrosKg;
+  const acumHum = prevHum + v.humedadKg;
+  const acumMermas = acumOtros + acumHum;
   document.getElementById('pd03AcumKg').textContent = `${fmtNum(acumConHoy, 2)} kg`;
+  const mermasEl = document.getElementById('pd03AcumMermas');
+  if (mermasEl) mermasEl.textContent = `${fmtNum(acumMermas, 2)} kg (${fmtNum(acumOtros, 1)} otros + ${fmtNum(acumHum, 1)} hum.)`;
 
   const cantLote = getSharedHdr().cantidad_kg_lote;
+  const cierreEl = document.getElementById('pd03SaldoCierre');
   if (cantLote > 0) {
     const saldo = cantLote - acumConHoy;
+    const saldoCierre = Number((saldo - acumMermas).toFixed(2));
     document.getElementById('pd03SaldoKg').textContent = `${fmtNum(saldo, 2)} kg`;
+    if (cierreEl) {
+      cierreEl.textContent = Math.abs(saldoCierre) < 0.01 ? '0,00 kg ✅ Cuadrado' : `${fmtNum(saldoCierre, 2)} kg`;
+    }
   } else {
     document.getElementById('pd03SaldoKg').textContent = 'Selecciona un lote arriba';
+    if (cierreEl) cierreEl.textContent = '—';
   }
 }
 

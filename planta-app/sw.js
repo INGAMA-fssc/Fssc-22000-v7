@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ingama-planta-v34';
+const CACHE_NAME = 'ingama-planta-v35';
 const ASSETS = [
   '/',
   '/index.html',
@@ -9,7 +9,7 @@ const ASSETS = [
   '/js/core.js?v=30',
   '/js/rc-pd-01.js?v=28',
   '/js/rc-pd-02.js?v=28',
-  '/js/rc-pd-03.js?v=32',
+  '/js/rc-pd-03.js?v=35',
   '/js/rc-pd-04.js?v=28',
   '/js/rc-pd-05.js?v=28',
   '/js/rc-pd-07.js?v=28',
