@@ -24,6 +24,7 @@ const SHARED_HEADER_KEY = 'ingama_shared_lote_hdr_v1';
 const CP_HEADER_DRAFT_KEY = 'ingama_cp_hdr_draft_v1';
 const SAVED_FIRMA_KEY = 'ingama_saved_firma_v1';
 const OFFLINE_QUEUE_KEY = 'ingama_offline_queue_v1';
+const LAST_REG_KEY = 'ingama_last_reg_v1';
 
 async function sbFetch(path, options = {}) {
   const headers = {
@@ -251,7 +252,17 @@ async function enterApp() {
     const isAll = allowed.includes('*');
     STATE.catalogo = (allCat || []).filter(c => isAll || allowed.includes(c.codigo_registro));
     renderDrawerList();
-    if (STATE.catalogo.length) selectRegistro(STATE.catalogo[0].codigo_registro);
+    if (STATE.catalogo.length) {
+      let lastReg = '';
+      try { lastReg = localStorage.getItem(LAST_REG_KEY) || ''; } catch (_) {}
+      if (lastReg === '__TRAZ__') {
+        openTrazabilidadView();
+      } else if (lastReg && STATE.catalogo.some(c => c.codigo_registro === lastReg)) {
+        selectRegistro(lastReg);
+      } else {
+        selectRegistro(STATE.catalogo[0].codigo_registro);
+      }
+    }
   } catch (err) {
     showToast('Error cargando catálogo: ' + err.message, true);
   }
@@ -686,11 +697,12 @@ document.addEventListener('DOMContentLoaded', () => { applyTheme(document.docume
 
 function openTrazabilidadView() {
   STATE.activeView = 'TRAZ';
+  try { localStorage.setItem(LAST_REG_KEY, '__TRAZ__'); } catch (_) {}
   cancelEditRow(true);
   renderDrawerList();
   document.getElementById('hdrCodeBadge').textContent = 'TRZ';
   document.getElementById('hdrRegTitle').textContent = '🔀 Trazabilidad de Lotes (01 → 03 → 05 → 07)';
-  ['viewRcPd01', 'viewRcPd03', 'viewRcPd05', 'viewRcPd07', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
+  ['viewRcPd01', 'viewRcPd02', 'viewRcPd03', 'viewRcPd04', 'viewRcPd05', 'viewRcPd07', 'viewRcCc1_1', 'viewRcCc14', 'viewRcCc17', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -702,6 +714,7 @@ function selectRegistro(codigo) {
   STATE.activeView = 'REG';
   STATE.selectedReg = STATE.catalogo.find(c => c.codigo_registro === codigo) || null;
   if (!STATE.selectedReg) return;
+  try { localStorage.setItem(LAST_REG_KEY, codigo); } catch (_) {}
   cancelEditRow(true);
   clearCurrentFirma();
   renderDrawerList();
