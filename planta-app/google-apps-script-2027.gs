@@ -258,8 +258,13 @@ function syncRcPd02(ss, d) {
   sh.getRange('A1:C1').merge().setValue('BENEFICIADORA')
     .setFontFamily('Times New Roman').setFontSize(11).setFontWeight('bold')
     .setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.getRange('A2:C3').merge().setFormula('=IMAGE("https://ingama-planta.vercel.app/logo.png", 1)')
+  sh.getRange('A2:C2').merge().setFormula('=IMAGE("https://ingama-planta.vercel.app/logo.png", 1)')
     .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange('A3:C3').merge().setValue('INGAMA')
+    .setFontFamily('Arial').setFontSize(12).setFontWeight('bold').setFontColor('#4B5563')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.setRowHeight(2, 34);
+  sh.setRowHeight(3, 20);
 
   sh.getRange('D1:L1').merge().setValue('REGISTRO')
     .setFontFamily('Times New Roman').setFontSize(11).setFontWeight('bold')
@@ -271,8 +276,10 @@ function syncRcPd02(ss, d) {
     .setBackground('#0EA5E9').setFontColor('#0F172A').setFontFamily('Arial').setFontSize(10).setFontWeight('bold')
     .setHorizontalAlignment('center').setVerticalAlignment('middle');
 
-  sh.getRange('A1:K3').setBackground('#FFFFFF').setFontColor('#000000');
-  sh.getRange('L1').setBackground('#FFFFFF').setFontColor('#000000');
+  sh.getRange('A1:K3').setBackground('#FFFFFF');
+  sh.getRange('A1:C1').setFontColor('#000000');
+  sh.getRange('D1:L1').setBackground('#FFFFFF').setFontColor('#000000');
+  sh.getRange('D2:K3').setFontColor('#000000');
   sh.getRange('A1:L3').setBorder(true, true, true, true, false, false, '#000000', SpreadsheetApp.BorderStyle.SOLID);
   sh.getRange('A1:C1').setBorder(true, true, true, true, false, false, '#000000', SpreadsheetApp.BorderStyle.SOLID);
   sh.getRange('D1:L1').setBorder(true, true, true, true, false, false, '#000000', SpreadsheetApp.BorderStyle.SOLID);
@@ -344,27 +351,37 @@ function syncRcPd03(ss, d) {
   const widths = [82, 56, 52, 62, 52, 62, 52, 62, 52, 62, 52, 62, 82, 74, 58, 72, 74, 82, 92];
   widths.forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
 
-  // Encabezado oficial blanco con logo INGAMA (Filas 1 a 3)
-  sh.setRowHeight(1, 22); sh.setRowHeight(2, 22); sh.setRowHeight(3, 22);
+  // Encabezado oficial blanco con logo IG + INGAMA (Filas 1 a 3)
+  sh.setRowHeight(1, 22); sh.setRowHeight(2, 34); sh.setRowHeight(3, 20);
   sh.getRange('A1:D1').merge().setValue('BENEFICIADORA')
-    .setFontFamily('Times New Roman').setFontSize(11).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.getRange('A2:D3').merge().setFormula('=IMAGE("https://ingama-planta.vercel.app/logo.png", 1)')
+    .setFontFamily('Arial').setFontSize(11).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange('A2:D2').merge().setFormula('=IMAGE("https://ingama-planta.vercel.app/logo.png", 1)')
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange('A3:D3').merge().setValue('INGAMA')
+    .setFontFamily('Arial').setFontSize(12).setFontWeight('bold').setFontColor('#4B5563')
     .setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange('E1:N1').merge().setValue('REGISTRO')
-    .setFontFamily('Times New Roman').setFontSize(11).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+    .setFontFamily('Arial').setFontSize(11).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange('E2:N3').merge().setValue('PRE - LIMPIEZA Y CLASIFICADO')
-    .setFontFamily('Times New Roman').setFontSize(13).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+    .setFontFamily('Arial').setFontSize(13).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange('O1:S1').merge().setValue('RC.PD.03')
-    .setFontFamily('Times New Roman').setFontSize(11).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+    .setFontFamily('Arial').setFontSize(11).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange('O2:S2').merge().setValue('No. Revisión: 01')
-    .setFontFamily('Times New Roman').setFontSize(10).setHorizontalAlignment('center').setVerticalAlignment('middle');
+    .setFontFamily('Arial').setFontSize(10).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange('O3:S3').merge().setValue('Vigente a partir de 15-05-24')
-    .setFontFamily('Times New Roman').setFontSize(9).setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.getRange('A1:S3').setBackground('#FFFFFF').setFontColor('#000000')
-    .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+    .setFontFamily('Arial').setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange('A1:S3').setBackground('#FFFFFF');
+  sh.getRange('A1:D1').setFontColor('#000000');
+  sh.getRange('E1:S3').setFontColor('#000000');
+  sh.getRange('A1:S3').setBorder(true, true, true, true, false, false, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange('A1:D1').setBorder(true, true, true, true, false, false, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange('A2:D3').setBorder(true, true, true, true, false, false, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange('E1:N1').setBorder(true, true, true, true, false, false, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange('E2:N3').setBorder(true, true, true, true, false, false, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange('O1:S3').setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
   // Filas 5 a 9: Datos de control, firmas y lote (idéntico al 2026)
-  sh.setRowHeight(5, 34); sh.setRowHeight(6, 20); sh.setRowHeight(7, 34); sh.setRowHeight(8, 22); sh.setRowHeight(9, 22);
+  sh.setRowHeight(5, 32); sh.setRowHeight(6, 20); sh.setRowHeight(7, 32); sh.setRowHeight(8, 22); sh.setRowHeight(9, 22);
   sh.getRange('A5:I5').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || ''));
   sh.getRange('J5:M5').merge().setValue('Firma:');
   sh.getRange('N5:P5').merge().setValue('Lote Proveedor:').setFontWeight('bold');
@@ -375,27 +392,28 @@ function syncRcPd03(ss, d) {
 
   sh.getRange('A7:I7').merge().setValue('Responsable de Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
   sh.getRange('J7:M7').merge().setValue('Firma:');
-  sh.getRange('N7:P7').merge().setValue('Cantidad Kg:').setFontWeight('bold');
+  sh.getRange('N7:P7').merge().setValue('Cantidad Kg').setFontWeight('bold');
   sh.getRange('Q7:S7').merge().setValue(cantLote).setNumberFormat('#,##0.00').setFontWeight('bold').setHorizontalAlignment('center');
 
   sh.getRange('A8:M8').merge().setValue('Nombre Transportista: ' + (d.transportista || last.transportista || ''));
   sh.getRange('N8:S8').merge().setValue('Características').setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange('N9').setValue('ORG').setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange('O9').setValue(caract === 'ORG').insertCheckboxes();
-  sh.getRange('P9').setValue('FT').setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange('Q9').setValue(caract === 'FT').insertCheckboxes();
-  sh.getRange('R9').setValue('CON').setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange('S9').setValue(caract !== 'ORG' && caract !== 'FT').insertCheckboxes();
-  sh.getRange('A5:S9').setFontFamily('Times New Roman').setFontSize(10).setVerticalAlignment('middle');
+  sh.getRange('N9').setValue('ORG').setBackground('#548235').setFontColor('#000000').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('O9').setValue(caract === 'ORG').insertCheckboxes().setHorizontalAlignment('center');
+  sh.getRange('P9').setValue('FT').setBackground('#C5E0B4').setFontColor('#000000').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('Q9').setValue(caract === 'FT').insertCheckboxes().setHorizontalAlignment('center');
+  sh.getRange('R9').setValue('CON').setBackground('#FFE699').setFontColor('#000000').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('S9').setValue(caract !== 'ORG' && caract !== 'FT').insertCheckboxes().setHorizontalAlignment('center');
+  sh.getRange('A5:S9').setFontFamily('Arial').setFontSize(9).setVerticalAlignment('middle');
+  sh.getRange('A5:M7').setBorder(false, false, true, false, false, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
   sh.getRange('N5:S9').setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
-  // Fila 10: Título de tabla
+  // Fila 10: Título de tabla (blanco con borde negro, igual a la imagen)
   sh.getRange('A10:S10').merge().setValue('PRE-LIMPIEZA Y CLASIFICADO')
-    .setBackground('#F1F5F9').setFontColor('#000000').setFontFamily('Times New Roman').setFontSize(11)
+    .setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial').setFontSize(11)
     .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
 
-  // Filas 11 y 12: Encabezados agrupados de 2 niveles (idéntico al 2026)
-  sh.setRowHeight(11, 26); sh.setRowHeight(12, 22);
+  // Filas 11 y 12: Encabezados agrupados de 2 niveles (gris claro #EDEDED, negrita, bordes negros)
+  sh.setRowHeight(11, 24); sh.setRowHeight(12, 26);
   sh.getRange('A11:A12').merge().setValue('FECHA');
   sh.getRange('B11:B12').merge().setValue('No.\nZaranda');
   sh.getRange('C11:D11').merge().setValue('LARGE');    sh.getRange('C12:D12').setValues([['Bolsas', 'Kg']]);
@@ -403,14 +421,14 @@ function syncRcPd03(ss, d) {
   sh.getRange('G11:H11').merge().setValue('MEZCLADA'); sh.getRange('G12:H12').setValues([['Bolsas', 'Kg']]);
   sh.getRange('I11:J11').merge().setValue('MIDGET');   sh.getRange('I12:J12').setValues([['Bolsas', 'Kg']]);
   sh.getRange('K11:L11').merge().setValue('TINNY');    sh.getRange('K12:L12').setValues([['Bolsas', 'Kg']]);
-  sh.getRange('M11:M12').merge().setValue('OTROS\n(Ombligos-Tierra-Cocos)');
-  sh.getRange('N11:N12').merge().setValue('Pérdida Por\nHumedad');
+  sh.getRange('M11:M12').merge().setValue('OTROS\n(Ombligos -\nTierra-Cocos)');
+  sh.getRange('N11:N12').merge().setValue('Perdida\nPor\nHumedad');
   sh.getRange('O11:O12').merge().setValue('BOLSAS');
   sh.getRange('P11:P12').merge().setValue('KILOS');
-  sh.getRange('Q11:Q12').merge().setValue('Producción Acum.\nMPHC Bolsas');
-  sh.getRange('R11:R12').merge().setValue('Producción Acum.\nMPHC Kg');
-  sh.getRange('S11:S12').merge().setValue('Saldo MPH -\nSin Clasificar');
-  sh.getRange('A11:S12').setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Times New Roman')
+  sh.getRange('Q11:Q12').merge().setValue('Producción\nAcumulada\nMPHC Bolsas');
+  sh.getRange('R11:R12').merge().setValue('Producción\nAcumulada\nMPHC Kg');
+  sh.getRange('S11:S12').merge().setValue('Saldo MPH -\nSin\nClasificar');
+  sh.getRange('A11:S12').setBackground('#EDEDED').setFontColor('#000000').setFontFamily('Arial')
     .setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true);
 
   // Filas de datos desde Fila 13 (cada día guardado se añade en la siguiente fila automáticamente)
@@ -433,52 +451,74 @@ function syncRcPd03(ss, d) {
     sh.getRange(rn, 17).setFormula(idx === 0 ? '=O' + rn : '=Q' + (rn - 1) + '+O' + rn);
     sh.getRange(rn, 18).setFormula(idx === 0 ? '=P' + rn : '=R' + (rn - 1) + '+P' + rn);
     sh.getRange(rn, 19).setFormula('=IF($Q$7>0, $Q$7-R' + rn + ', 0)');
-    sh.getRange(rn, 1, 1, 19).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Times New Roman')
-      .setFontSize(10).setHorizontalAlignment('center').setVerticalAlignment('middle');
+    sh.getRange(rn, 1, 1, 19).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial')
+      .setFontSize(9).setHorizontalAlignment('center').setVerticalAlignment('middle');
+    sh.getRange(rn, 4).setNumberFormat('#,##0');
+    sh.getRange(rn, 6).setNumberFormat('#,##0');
+    sh.getRange(rn, 8).setNumberFormat('#,##0');
+    sh.getRange(rn, 10).setNumberFormat('#,##0');
+    sh.getRange(rn, 12).setNumberFormat('#,##0');
     sh.getRange(rn, 16).setNumberFormat('#,##0.00');
     sh.getRange(rn, 18, 1, 2).setNumberFormat('#,##0.00');
   });
 
-  // Fila TOTAL (amarillo suave)
+  // Fila TOTAL (fondo blanco en negrita, igual a la imagen)
   const totRow = startRow + rows.length;
   const endR = Math.max(startRow, totRow - 1);
   sh.setRowHeight(totRow, 22);
-  sh.getRange(totRow, 1, 1, 2).merge().setValue('TOTAL');
+  sh.getRange(totRow, 1, 1, 2).clearContent();
   for (var c = 3; c <= 16; c++) {
     var colLet = columnToLetter(c);
     sh.getRange(totRow, c).setFormula('=SUM(' + colLet + startRow + ':' + colLet + endR + ')');
   }
   sh.getRange(totRow, 16).setNumberFormat('#,##0.00');
   sh.getRange(totRow, 19).setFormula('=IF($Q$7>0, $Q$7-P' + totRow + ', 0)').setNumberFormat('#,##0.00');
-  sh.getRange(totRow, 1, 1, 19).setBackground('#FEF9C3').setFontColor('#000000').setFontFamily('Times New Roman')
-    .setFontSize(10).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange(totRow, 1, 1, 19).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial')
+    .setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange(10, 1, rows.length + 4, 19).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
-  // Bloque oficial: CONDICIONES DE TRANSPORTE (igual a RC.PD.03 2026)
+  // Bloque oficial: CONDICIONES DE TRANSPORTE con checkboxes reales SI [✓] NO [ ] (idéntico a la imagen)
   const ct = last.condiciones_transporte || d.condiciones_transporte || {};
   const trRow = totRow + 2;
-  sh.getRange(trRow, 1, 1, 14).merge().setValue('CONDICIONES DE TRANSPORTE')
-    .setBackground('#F1F5F9').setFontColor('#000000').setFontFamily('Times New Roman').setFontSize(10)
-    .setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange(trRow, 15, 1, 5).merge().setValue('Observaciones')
-    .setBackground('#F1F5F9').setFontColor('#000000').setFontFamily('Times New Roman').setFontSize(10)
-    .setFontWeight('bold').setHorizontalAlignment('center');
+  sh.setRowHeight(trRow, 20);
+  sh.setRowHeight(trRow + 1, 26);
+  sh.setRowHeight(trRow + 2, 22);
+  sh.setRowHeight(trRow + 3, 24);
 
-  sh.setRowHeight(trRow + 1, 34);
-  sh.getRange(trRow + 1, 1, 1, 4).merge().setValue('¿Transporte libre de Peligros Físicos?\nAstillas - Piedras - Clavos - Alambres').setWrap(true);
-  sh.getRange(trRow + 1, 5, 1, 3).merge().setValue('¿Transporte libre de Peligros Químicos?\nCombustible - Lubricantes - Pesticidas').setWrap(true);
-  sh.getRange(trRow + 1, 8, 1, 4).merge().setValue('¿Transporte libre de Peligros Biológicos?\nMohos - Heces de roedores').setWrap(true);
-  sh.getRange(trRow + 1, 12, 1, 3).merge().setValue('¿Estado de Transporte?\nCarpa - Pisos - Paredes - Limpieza').setWrap(true);
-  sh.getRange(trRow + 1, 15, 3, 5).merge().setValue(ct.observaciones || '').setVerticalAlignment('top').setWrap(true);
+  sh.getRange(trRow, 1, 1, 16).merge().setValue('CONDICIONES DE TRANSPORTE')
+    .setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial').setFontSize(9)
+    .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange(trRow, 17, 2, 3).merge().setValue('Observaciones')
+    .setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial').setFontSize(9)
+    .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange(trRow + 2, 17, 2, 3).merge().setValue(ct.observaciones || '')
+    .setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial').setFontSize(9)
+    .setVerticalAlignment('top').setWrap(true);
 
-  sh.getRange(trRow + 2, 1, 1, 4).merge().setValue(ct.fisicos === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
-  sh.getRange(trRow + 2, 5, 1, 3).merge().setValue(ct.quimicos === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
-  sh.getRange(trRow + 2, 8, 1, 4).merge().setValue(ct.biologicos === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
-  sh.getRange(trRow + 2, 12, 1, 3).merge().setValue(ct.estado_transporte === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
+  sh.getRange(trRow + 1, 1, 1, 4).merge().setValue('¿Transporte libre de Peligros Físicos?').setWrap(true).setHorizontalAlignment('center');
+  sh.getRange(trRow + 1, 5, 1, 4).merge().setValue('¿Transporte libre de Peligros Químicos?').setWrap(true).setHorizontalAlignment('center');
+  sh.getRange(trRow + 1, 9, 1, 4).merge().setValue('¿Transporte libre de Peligros Biológicos?').setWrap(true).setHorizontalAlignment('center');
+  sh.getRange(trRow + 1, 13, 1, 4).merge().setValue('¿Estado de Transporte?').setWrap(true).setHorizontalAlignment('center');
 
-  sh.getRange(trRow + 3, 1, 1, 10).merge().setValue('EL CAMIÓN ES APTO PARA TRANSPORTE DE ALIMENTOS:').setFontWeight('bold');
-  sh.getRange(trRow + 3, 11, 1, 4).merge().setValue(ct.camion_apto === false ? 'NO' : 'SÍ').setHorizontalAlignment('center').setFontWeight('bold');
-  sh.getRange(trRow, 1, 4, 19).setFontFamily('Times New Roman').setFontSize(9)
+  const chkVals = [ct.fisicos !== false, ct.quimicos !== false, ct.biologicos !== false, ct.estado_transporte !== false];
+  chkVals.forEach(function (v, idx) {
+    const colStart = 1 + idx * 4;
+    sh.getRange(trRow + 2, colStart).setValue('SI').setHorizontalAlignment('center');
+    sh.getRange(trRow + 2, colStart + 1).setValue(v).insertCheckboxes().setHorizontalAlignment('center');
+    sh.getRange(trRow + 2, colStart + 2).setValue('NO').setHorizontalAlignment('center');
+    sh.getRange(trRow + 2, colStart + 3).setValue(!v).insertCheckboxes().setHorizontalAlignment('center');
+  });
+
+  const apto = ct.camion_apto !== false;
+  sh.getRange(trRow + 3, 1, 1, 8).merge().setValue('EL CAMIÓN ES APTO PARA TRANSPORTE DE ALIMENTOS:').setFontWeight('bold').setVerticalAlignment('middle');
+  sh.getRange(trRow + 3, 9).setValue('SI').setHorizontalAlignment('center');
+  sh.getRange(trRow + 3, 10).setValue(apto).insertCheckboxes().setHorizontalAlignment('center');
+  sh.getRange(trRow + 3, 11, 1, 2).merge().setValue('NO').setHorizontalAlignment('center');
+  sh.getRange(trRow + 3, 13).setValue(!apto).insertCheckboxes().setHorizontalAlignment('center');
+  sh.getRange(trRow + 3, 14, 1, 3).merge().setValue('');
+  sh.getRange(trRow + 3, 1, 1, 16).setBackground('#EDEDED');
+
+  sh.getRange(trRow, 1, 4, 19).setFontFamily('Arial').setFontSize(9)
     .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
   // Firmas en J5 (Control) y J7 (Seguimiento)

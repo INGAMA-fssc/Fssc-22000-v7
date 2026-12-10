@@ -251,7 +251,7 @@ function buildPd02ExcelHtml() {
         <th colspan="9" style="background:#fff; color:#000; border:1px solid #000; font-size:12px;">REGISTRO</th>
       </tr>
       <tr>
-        <td colspan="3" style="background:#fff; text-align:center; border:1px solid #000; padding:6px;"><img src="/logo.png" alt="INGAMA" style="height:38px; object-fit:contain;"></td>
+        <td colspan="3" style="background:#fff; text-align:center; border:1px solid #000; padding:6px;"><img src="/logo.png" alt="INGAMA" style="height:34px; object-fit:contain; display:block; margin:0 auto;"><div style="font-family:Arial,sans-serif; font-weight:800; font-size:13px; letter-spacing:2px; color:#4B5563; margin-top:2px;">INGAMA</div></td>
         <td colspan="8" style="background:#fff; color:#000; text-align:center; font-weight:700; font-size:13px; border:1px solid #000;">RECEPCION CASTAÑA EN CASCARA</td>
         <td style="background:#fff; text-align:center; border:1px solid #000; padding:6px;"><span style="display:inline-block; background:#0EA5E9; color:#0F172A; font-family:Arial,sans-serif; font-weight:700; font-size:10px; padding:5px 10px;">DIGITAL</span></td>
       </tr>
