@@ -649,7 +649,7 @@ function syncRcPd04(ss, d) {
 }
 
 // =========================================================================
-// 3) RC.PD.05 — CONTROL DE INGRESO A CILINDROS PPRO-03 (FORMATO OFICIAL)
+// 3) RC.PD.05 — CONTROL DE INGRESO DE ALMENDRA A CILINDROS (DISEÑO EXACTO OFICIAL)
 // =========================================================================
 function syncRcPd05(ss, d) {
   const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
@@ -658,33 +658,70 @@ function syncRcPd05(ss, d) {
     : [d];
   const last = rows[rows.length - 1] || d;
 
-  applyOfficialHeader(sh, 28, 'CONTROL DE INGRESO DE ALMENDRA A CILINDROS (PPRO-03)', 'RC.PD.05', 'No. Revisión: 01', 'Vigente a partir del 15-05-24');
+  // Anchos proporcionados para 28 columnas A..AB
+  const w05 = [42, 40, 74, 74, 48, 56, 44, 44, 56, 44, 44, 56, 44, 44, 56, 44, 44, 56, 44, 44, 64, 66, 56, 58, 58, 66, 58, 48];
+  w05.forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
 
-  sh.setRowHeight(5, 34);
-  sh.getRange('A5:G5').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Lote Ingama: ' + (d.lote_trazabilidad || ''));
-  sh.getRange('H5:N5').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || ''));
-  sh.getRange('O5:R5').merge().setValue('Firma:');
-  sh.getRange('S5:X5').merge().setValue('Responsable de Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
-  sh.getRange('Y5:AB5').merge().setValue('Firma:');
-  sh.getRange('A5:AB5').setFontFamily('Arial').setFontSize(9).setFontWeight('bold').setBackground('#FFFFFF')
+  applyOfficialHeader(sh, 28, 'CONTROL DE INGRESO DE ALMENDRA A CILINDROS', 'RC.PD.05', 'No. Revisión: 01', 'Vigente a partir del: 15-05-2024');
+
+  // Filas 4 y 5: Responsables y Firmas (centrado y alineado igual a los demás registros)
+  sh.setRowHeight(4, 28); sh.setRowHeight(5, 28);
+  sh.getRange('A4:O4').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || '') + '   |   Lote Prov.: ' + (d.lote_proveedor || '') + '   |   Lote Traz.: ' + (d.lote_trazabilidad || ''));
+  sh.getRange('P4:AB4').merge().setValue('FIRMA:');
+  sh.getRange('A5:O5').merge().setValue('Responsable de Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
+  sh.getRange('P5:AB5').merge().setValue('FIRMA:');
+  sh.getRange('A4:AB5').setFontFamily('Arial').setFontSize(9).setBackground('#FFFFFF').setVerticalAlignment('middle')
     .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
-  const hdrs = [
-    'Proc.', 'Cil.', 'F. Ingreso', 'F. Salida', 'P° Cald.',
-    'LARGE Kg', '%Hi', '%Hs', 'MEDIUM Kg', '%Hi', '%Hs', 'MEZCLADA Kg', '%Hi', '%Hs',
-    'MIDGET Kg', '%Hi', '%Hs', 'TINY Kg', '%Hi', '%Hs',
-    'TOTAL ING.', 'Peso Bueno', 'Alm. Negra', 'Otras Imp.', 'Humedad Kg', 'TOTAL SAL.', 'MERMA Kg', 'MERMA %'
-  ];
-  sh.setRowHeight(7, 26);
-  sh.getRange(7, 1, 1, hdrs.length).setValues([hdrs])
-    .setBackground('#EDEDED').setFontColor('#000000').setFontFamily('Arial').setFontSize(9)
+  // Encabezados agrupados de 3 niveles (Filas 6, 7, 8) con los colores oficiales exactos
+  sh.setRowHeight(6, 22); sh.setRowHeight(7, 26); sh.setRowHeight(8, 28);
+  sh.getRange('A6:A8').merge().setValue('Proc.');
+  sh.getRange('B6:B8').merge().setValue('Cil.\nUtilizados');
+  sh.getRange('C6:C8').merge().setValue('Fecha\nIngreso de\nCilindro');
+  sh.getRange('D6:D8').merge().setValue('Fecha y Hora\nsalida de\nCilindro');
+  sh.getRange('E6:E8').merge().setValue('P°\nCALDERO');
+  sh.getRange('A6:E8').setBackground('#EDEDED');
+
+  sh.getRange('F6:U6').merge().setValue('INGRESO Kg');
+  sh.getRange('F7:H7').merge().setValue('LARGE');
+  sh.getRange('I7:K7').merge().setValue('MEDIUM');
+  sh.getRange('L7:N7').merge().setValue('MEZCLADA');
+  sh.getRange('O7:Q7').merge().setValue('MIDGET');
+  sh.getRange('R7:T7').merge().setValue('TINY');
+  sh.getRange('U7:U8').merge().setValue('TOTAL');
+  sh.getRange('F8:T8').setValues([[
+    'Peso', '% H\nIngreso', '% H\nSalida',
+    'Peso', '% H\nIngreso', '% H\nSalida',
+    'Peso', '% H\nIngreso', '% H\nSalida',
+    'Peso', '% H\nIngreso', '% H\nSalida',
+    'Peso', '% H\nIngreso', '% H\nSalida'
+  ]]);
+  sh.getRange('F6:U8').setBackground('#FFF2CC');
+
+  sh.getRange('V6:Z6').merge().setValue('SALIDA DE CILINDRO');
+  sh.getRange('V7').setValue('LAR -\nMED -\nMID - TINY'); sh.getRange('V8').setValue('Peso');
+  sh.getRange('W7').setValue('ALMENDRA\nNEGRA'); sh.getRange('W8').setValue('Kg');
+  sh.getRange('X7').setValue('OTRAS\nIMPUREZAS\n- Ombligos'); sh.getRange('X8').setValue('Kg');
+  sh.getRange('Y7').setValue('Humedad'); sh.getRange('Y8').setValue('Kg');
+  sh.getRange('Z7:Z8').merge().setValue('TOTAL');
+  sh.getRange('V6:Z8').setBackground('#E2EFDA');
+
+  sh.getRange('AA6:AB6').merge().setValue('MERMA Kg');
+  sh.getRange('AA7:AB7').merge().setValue('MERMA');
+  sh.getRange('AA8:AB8').setValues([['Kg', '%']]);
+  sh.getRange('AA6:AB8').setBackground('#DDEBF7');
+
+  sh.getRange('A6:AB8').setFontColor('#000000').setFontFamily('Arial').setFontSize(8.5)
     .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true);
 
   const cals = ['large', 'medium', 'mezclada', 'midget', 'tiny'];
-  let curRow = 8;
+  const bandColors = ['#FCE4D6', '#FFFFFF', '#E8F1FA', '#F2F2F2'];
+  let curRow = 9;
   rows.forEach(function (r, idx) {
     const cils = r.cilindros || {};
     const m = r.metricas || {};
+    const bg = bandColors[idx % bandColors.length];
+    const rStart = curRow;
     for (var c = 1; c <= 3; c++) {
       var co = cils[c] || {};
       var line = [
@@ -696,44 +733,52 @@ function syncRcPd05(ss, d) {
       ];
       cals.forEach(function (k) {
         var cell = co[k] || {};
-        line.push(Number(cell.peso) || 0, cell.h_in || '', cell.h_out || '');
+        var p = Number(cell.peso) || 0;
+        line.push(p > 0 ? p : '', cell.h_in !== '' && cell.h_in != null ? (String(cell.h_in).indexOf('%') >= 0 ? cell.h_in : cell.h_in + '%') : '', cell.h_out !== '' && cell.h_out != null ? (String(cell.h_out).indexOf('%') >= 0 ? cell.h_out : cell.h_out + '%') : '');
       });
       sh.setRowHeight(curRow, 20);
+      sh.getRange(curRow, 3, 1, 2).setNumberFormat('@');
       sh.getRange(curRow, 1, 1, 20).setValues([line]);
-      sh.getRange(curRow, 21).setFormula('=F' + curRow + '+I' + curRow + '+L' + curRow + '+O' + curRow + '+R' + curRow);
-      if (c === 1) {
-        sh.getRange(curRow, 22, 1, 4).setValues([[
-          Number(m.pesoBueno) || 0, Number(m.negra) || 0, Number(m.impurezas) || 0, Number(m.humedadKg) || 0
-        ]]);
-        sh.getRange(curRow, 26).setFormula('=SUM(V' + curRow + ':Y' + curRow + ')');
-        sh.getRange(curRow, 27).setFormula('=SUM(W' + curRow + ':Y' + curRow + ')');
-        sh.getRange(curRow, 28).setFormula('=IF(SUM(U' + curRow + ':U' + (curRow + 2) + ')>0, AA' + curRow + '*100/SUM(U' + curRow + ':U' + (curRow + 2) + '), 0)');
-      }
-      sh.getRange(curRow, 1, 1, 28).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial')
-        .setFontSize(9).setHorizontalAlignment('center').setVerticalAlignment('middle');
+      sh.getRange(curRow, 21).setFormula('=N(F' + curRow + ')+N(I' + curRow + ')+N(L' + curRow + ')+N(O' + curRow + ')+N(R' + curRow + ')').setNumberFormat('#,##0');
+      [6, 9, 12, 15, 18].forEach(function (ci) { sh.getRange(curRow, ci).setNumberFormat('#,##0'); });
       curRow++;
     }
+    // Combinar verticalmente las 3 filas en SALIDA DE CILINDRO y MERMA (igual a tu imagen!)
+    sh.getRange(rStart, 1, 3, 1).merge();
+    sh.getRange(rStart, 22, 3, 1).merge().setValue(Number(m.pesoBueno) || 0).setNumberFormat('#,##0.0');
+    sh.getRange(rStart, 23, 3, 1).merge().setValue(Number(m.negra) || 0).setNumberFormat('#,##0.0');
+    sh.getRange(rStart, 24, 3, 1).merge().setValue(Number(m.impurezas) || 0).setNumberFormat('#,##0.0');
+    sh.getRange(rStart, 25, 3, 1).merge().setValue(Number(m.humedadKg) || 0).setNumberFormat('#,##0.0');
+    sh.getRange(rStart, 26, 3, 1).merge().setFormula('=SUM(V' + rStart + ':Y' + rStart + ')').setNumberFormat('#,##0.0');
+    sh.getRange(rStart, 27, 3, 1).merge().setFormula('=SUM(W' + rStart + ':Y' + rStart + ')').setNumberFormat('#,##0.0');
+    sh.getRange(rStart, 28, 3, 1).merge().setFormula('=IF(SUM(U' + rStart + ':U' + (rStart + 2) + ')>0, AA' + rStart + '*100/SUM(U' + rStart + ':U' + (rStart + 2) + '), 0)').setNumberFormat('0.0');
+    sh.getRange(rStart, 1, 3, 28).setBackground(bg).setFontColor('#000000').setFontFamily('Arial')
+      .setFontSize(9).setHorizontalAlignment('center').setVerticalAlignment('middle');
   });
 
-  const endR = curRow - 1;
+  const endR = Math.max(9, curRow - 1);
   sh.setRowHeight(curRow, 22);
-  sh.getRange(curRow, 1, 1, 5).merge().setValue('TOTAL LOTE');
-  [6, 9, 12, 15, 18, 21, 22, 23, 24, 25, 26, 27].forEach(function (colIdx) {
+  sh.getRange(curRow, 1, 1, 5).merge().setValue('TOTAL');
+  [6, 9, 12, 15, 18, 21].forEach(function (colIdx) {
     var L = columnToLetter(colIdx);
-    sh.getRange(curRow, colIdx).setFormula('=SUM(' + L + '8:' + L + endR + ')').setNumberFormat('#,##0.00');
+    sh.getRange(curRow, colIdx).setFormula('=SUM(' + L + '9:' + L + endR + ')').setNumberFormat('#,##0');
   });
-  sh.getRange(curRow, 28).setFormula('=IF(U' + curRow + '>0, AA' + curRow + '*100/U' + curRow + ', 0)').setNumberFormat('0.00');
-  sh.getRange(curRow, 1, 1, 28).setBackground('#FEF9C3').setFontColor('#000000').setFontFamily('Arial')
+  [22, 23, 24, 25, 26, 27].forEach(function (colIdx) {
+    var L = columnToLetter(colIdx);
+    sh.getRange(curRow, colIdx).setFormula('=SUM(' + L + '9:' + L + endR + ')').setNumberFormat('#,##0.0');
+  });
+  sh.getRange(curRow, 28).setFormula('=IF(U' + curRow + '>0, AA' + curRow + '*100/U' + curRow + ', 0)').setNumberFormat('0.0');
+  sh.getRange(curRow, 1, 1, 28).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial')
     .setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.getRange(7, 1, (curRow - 6), 28).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange(6, 1, (curRow - 5), 28).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
-  putSignatureImage(sh, last.firma_control || d.firma_control, 16, 5, 115, 30);
-  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 26, 5, 115, 30);
+  putSignatureImage(sh, last.firma_control || d.firma_control, 18, 4, 115, 26);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 18, 5, 115, 26);
   return sh.getName();
 }
 
 // =========================================================================
-// 3B) RC.PD.06 — SALIDA DE CILINDROS (INGRESO A DEPÓSITOS D-01..D-09)
+// 3B) RC.PD.06 — SALIDA DE CILINDROS - INGRESO A DEPOSITOS DE MPS (23 COLS A..W)
 // =========================================================================
 function syncRcPd06(ss, d) {
   const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
@@ -743,63 +788,123 @@ function syncRcPd06(ss, d) {
   const last = rows[rows.length - 1] || d;
   const caract = String(d.caracteristica || last.caracteristica || 'CON').toUpperCase();
 
-  applyOfficialHeader(sh, 10, 'SALIDA DE CILINDROS — INGRESO A DEPÓSITO MPSC', 'RC.PD.06', 'No. Revisión: 01', 'Vigente a partir del 15-05-24');
+  // 23 columnas A..W: A=Concepto, B..S=D-01..D-09 (Kg,%H), T=D-Po, U=D-TO, V=Merma Humedad, W=TOTAL
+  const w06 = [110, 52, 38, 52, 38, 52, 38, 52, 38, 44, 34, 44, 34, 44, 34, 44, 34, 44, 34, 54, 54, 72, 64];
+  w06.forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
 
-  sh.setRowHeight(5, 32); sh.setRowHeight(6, 22);
-  sh.getRange('A5:E5').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || ''));
-  sh.getRange('F5:J5').merge().setValue('Firma:');
-  sh.getRange('A6:C6').merge().setValue('Lote Trazabilidad: ' + (d.lote_trazabilidad || '')).setFontWeight('bold');
-  sh.getRange('D6:F6').merge().setValue('Lote Proveedor: ' + (d.lote_proveedor || '')).setFontWeight('bold');
-  sh.getRange('G6').setValue('ORG').setBackground('#548235').setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange('H6').setValue(caract === 'ORG').insertCheckboxes().setHorizontalAlignment('center');
-  sh.getRange('I6').setValue('CON').setBackground('#FFE699').setFontWeight('bold').setHorizontalAlignment('center');
-  sh.getRange('J6').setValue(caract !== 'ORG').insertCheckboxes().setHorizontalAlignment('center');
-  sh.getRange('A5:J6').setFontFamily('Arial').setFontSize(9).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  applyOfficialHeader(sh, 23, 'SALIDA DE CILINDROS - INGRESO A DEPOSITOS DE MPS', 'RC.PD.06', 'No. Revisión: 01', 'Vigente a partir del: 15-05-2024');
 
-  var curR = 8;
-  rows.forEach(function (r, idx) {
-    var L = r.large || {}, M = r.medium || {}, D = r.midget || {}, T = r.tiny || {};
-    sh.getRange(curR, 1, 1, 10).merge()
-      .setValue('SALIDA #' + (idx + 1) + '  |  F. Ingreso: ' + fmtFechaLatam(r.fecha_ingreso) + '  |  F. Salida: ' + fmtFechaLatam(r.fecha_salida) + (r.hora_salida ? '  |  Hora: ' + r.hora_salida : ''))
-      .setBackground('#EDEDED').setFontColor('#000000').setFontFamily('Arial').setFontSize(9).setFontWeight('bold');
+  sh.setRowHeight(4, 26); sh.setRowHeight(5, 26);
+  sh.getRange('A4:N4').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || ''));
+  sh.getRange('O4:W4').merge().setValue('Firma:');
+  sh.getRange('A5:N5').merge().setValue('Responsable de Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
+  sh.getRange('O5:W5').merge().setValue('Firma:');
+  sh.getRange('A4:W5').setFontFamily('Arial').setFontSize(9).setBackground('#FFFFFF').setVerticalAlignment('middle')
+    .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+
+  var depColMap = { 'D-01': 2, 'D-02': 4, 'D-03': 6, 'D-04': 8, 'D-05': 10, 'D-06': 12, 'D-07': 14, 'D-08': 16, 'D-09': 18 };
+  var curR = 7;
+
+  rows.forEach(function (r) {
+    // Barra de lote + fecha salida + checkboxes ORG/FT/CON + hora salida (igual a tu imagen!)
+    sh.setRowHeight(curR, 22);
+    sh.getRange(curR, 1, 1, 3).merge().setValue('No. Lote trazabilidad').setFontWeight('bold');
+    sh.getRange(curR, 4, 1, 2).merge().setValue(d.lote_trazabilidad || '').setFontColor('#1D4ED8').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.getRange(curR, 6, 1, 3).merge().setValue('No. Lote Proveedor').setFontWeight('bold');
+    sh.getRange(curR, 9, 1, 2).merge().setValue(d.lote_proveedor || '').setFontColor('#1D4ED8').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.getRange(curR, 11, 1, 2).merge().setValue('FECHA SALIDA:').setFontWeight('bold');
+    sh.getRange(curR, 13, 1, 2).merge().setValue(fmtFechaLatam(r.fecha_salida)).setNumberFormat('@').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.getRange(curR, 15).setValue('ORG').setBackground('#C5E0B4').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.getRange(curR, 16).setValue(caract === 'ORG').insertCheckboxes().setHorizontalAlignment('center');
+    sh.getRange(curR, 17).setValue('FT').setBackground('#E2EFDA').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.getRange(curR, 18).setValue(caract === 'FT').insertCheckboxes().setHorizontalAlignment('center');
+    sh.getRange(curR, 19).setValue('CON.').setBackground('#FCE4D6').setFontWeight('bold').setHorizontalAlignment('center');
+    sh.getRange(curR, 20).setValue(caract !== 'ORG' && caract !== 'FT').insertCheckboxes().setHorizontalAlignment('center');
+    sh.getRange(curR, 21, 1, 3).merge().setValue('HORA SALIDA: ' + (r.hora_salida || '')).setFontWeight('bold');
+    sh.getRange(curR, 1, 1, 23).setFontFamily('Arial').setFontSize(8.5).setVerticalAlignment('middle')
+      .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
     curR++;
-    sh.getRange(curR, 1, 1, 10).setValues([[
-      'CONCEPTO / CALIBRE', 'DEPÓSITO', 'KILOS', '% H', 'D-Po (Podrida)', 'D-TO (Tierra/Ombl.)', 'D-TO (Tierra/Cil.)', 'Merma Humedad', 'TOTAL', 'OBSERV.'
-    ]]).setBackground('#EDEDED').setFontColor('#000000').setFontFamily('Arial').setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center');
-    curR++;
+
+    // Encabezado de depósitos (2 filas en verde suave #E2EFDA)
+    var hRow = curR;
+    sh.setRowHeight(hRow, 22); sh.setRowHeight(hRow + 1, 22);
+    sh.getRange(hRow, 1).setValue('FECHA INGRESO:');
+    sh.getRange(hRow + 1, 1).setValue(fmtFechaLatam(r.fecha_ingreso)).setNumberFormat('@');
+    for (var dIdx = 1; dIdx <= 9; dIdx++) {
+      var dc = 2 + (dIdx - 1) * 2;
+      sh.getRange(hRow, dc, 1, 2).merge().setValue('D - 0' + dIdx);
+      sh.getRange(hRow + 1, dc, 1, 2).setValues([['Kg', '% H']]);
+    }
+    sh.getRange(hRow, 20).setValue('D - Po.'); sh.getRange(hRow + 1, 20).setValue('Kg');
+    sh.getRange(hRow, 21).setValue('D - TO'); sh.getRange(hRow + 1, 21).setValue('Kg');
+    sh.getRange(hRow, 22, 2, 1).merge().setValue('Merma\nHumedad\nKgs.');
+    sh.getRange(hRow, 23, 2, 1).merge().setValue('TOTAL');
+    sh.getRange(hRow, 1, 2, 23).setBackground('#E2EFDA').setFontColor('#000000').setFontFamily('Arial').setFontSize(8.5)
+      .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true);
+    curR += 2;
+
     var blockStart = curR;
-    var data = [
-      ['LARGE', L.dep || 'D-01', Number(L.kg) || 0, (L.h || 0) + '%', 0, 0, 0, 0, '=C' + curR, ''],
-      ['MEDIUM', M.dep || 'D-02', Number(M.kg) || 0, (M.h || 0) + '%', 0, 0, 0, 0, '=C' + (curR + 1), ''],
-      ['MIDGET', D.dep || 'D-03', Number(D.kg) || 0, (D.h || 0) + '%', 0, 0, 0, 0, '=C' + (curR + 2), ''],
-      ['TINY', T.dep || 'D-04', Number(T.kg) || 0, (T.h || 0) + '%', 0, 0, 0, 0, '=C' + (curR + 3), ''],
-      ['Podrida', 'D-Po', 0, '', Number(r.podrida) || 0, 0, 0, 0, '=E' + (curR + 4), ''],
-      ['Tierra/Ombligos', 'D-TO', 0, '', 0, Number(r.tierraOmbl) || 0, 0, 0, '=F' + (curR + 5), ''],
-      ['Tierra/Cilindro', 'D-TO', 0, '', 0, 0, Number(r.tierraCil) || 0, 0, '=G' + (curR + 6), ''],
-      ['Merma Humedad', '-', 0, '', 0, 0, 0, Number(r.mermaHum) || 0, '=H' + (curR + 7), ''],
+    var items = [
+      { name: 'LARGE', obj: r.large || {}, defDep: 'D-01' },
+      { name: 'MEDIUM', obj: r.medium || {}, defDep: 'D-02' },
+      { name: 'MIDGET', obj: r.midget || {}, defDep: 'D-03' },
+      { name: 'TINY', obj: r.tiny || {}, defDep: 'D-04' },
     ];
-    sh.getRange(curR, 1, data.length, 10).setValues(data)
-      .setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial').setFontSize(9).setHorizontalAlignment('center');
-    curR += data.length;
+    items.forEach(function (it) {
+      sh.setRowHeight(curR, 20);
+      var rowArr = new Array(23).fill('');
+      rowArr[0] = it.name;
+      var depKey = String(it.obj.dep || it.defDep).trim();
+      var col1 = depColMap[depKey] || depColMap[it.defDep];
+      var kgVal = Number(it.obj.kg) || 0;
+      if (kgVal > 0) {
+        rowArr[col1 - 1] = kgVal;
+        rowArr[col1] = (it.obj.h != null && it.obj.h !== '' ? it.obj.h + '%' : '');
+      }
+      sh.getRange(curR, 1, 1, 23).setValues([rowArr]).setBackground('#FFFFFF').setFontFamily('Arial').setFontSize(9).setHorizontalAlignment('center');
+      sh.getRange(curR, 1).setBackground('#E2EFDA').setFontWeight('bold').setHorizontalAlignment('left');
+      sh.getRange(curR, 23).setFormula('=SUM(B' + curR + ',D' + curR + ',F' + curR + ',H' + curR + ',J' + curR + ',L' + curR + ',N' + curR + ',P' + curR + ',R' + curR + ')').setNumberFormat('#,##0');
+      if (kgVal > 0) sh.getRange(curR, col1).setNumberFormat('#,##0');
+      curR++;
+    });
+
+    // Filas de mermas: Podrida (col 20), Tierra/Ombligos (col 21), Tierra/cilindro (col 21), Merma Humedad (col 22)
+    var mermas = [
+      { name: 'Podrida', col: 20, val: Number(r.podrida) || 0 },
+      { name: 'Tierra/Ombligos', col: 21, val: Number(r.tierraOmbl) || 0 },
+      { name: 'Tierra/cilindro', col: 21, val: Number(r.tierraCil) || 0 },
+      { name: 'Merma Humedad', col: 22, val: Number(r.mermaHum) || 0 },
+    ];
+    mermas.forEach(function (mm) {
+      sh.setRowHeight(curR, 20);
+      sh.getRange(curR, 1).setValue(mm.name).setBackground('#E2EFDA').setFontWeight('bold').setFontFamily('Arial').setFontSize(9);
+      if (mm.val > 0) sh.getRange(curR, mm.col).setValue(mm.val).setNumberFormat('#,##0.0').setHorizontalAlignment('center');
+      sh.getRange(curR, 23).setFormula('=' + columnToLetter(mm.col) + curR).setNumberFormat('#,##0').setHorizontalAlignment('center');
+      sh.getRange(curR, 2, 1, 22).setFontFamily('Arial').setFontSize(9).setHorizontalAlignment('center');
+      curR++;
+    });
+
+    // Fila TOTAL en verde suave #E2EFDA
     var blockEnd = curR - 1;
-    sh.getRange(curR, 1, 1, 2).merge().setValue('TOTAL SALIDA #' + (idx + 1));
-    sh.getRange(curR, 3).setFormula('=SUM(C' + blockStart + ':C' + (blockStart + 3) + ')').setNumberFormat('#,##0.00');
-    sh.getRange(curR, 5).setFormula('=SUM(E' + blockStart + ':E' + blockEnd + ')').setNumberFormat('#,##0.00');
-    sh.getRange(curR, 6).setFormula('=SUM(F' + blockStart + ':F' + blockEnd + ')').setNumberFormat('#,##0.00');
-    sh.getRange(curR, 7).setFormula('=SUM(G' + blockStart + ':G' + blockEnd + ')').setNumberFormat('#,##0.00');
-    sh.getRange(curR, 8).setFormula('=SUM(H' + blockStart + ':H' + blockEnd + ')').setNumberFormat('#,##0.00');
-    sh.getRange(curR, 9).setFormula('=SUM(I' + blockStart + ':I' + blockEnd + ')').setNumberFormat('#,##0.00');
-    sh.getRange(curR, 1, 1, 10).setBackground('#FEF9C3').setFontColor('#000000').setFontFamily('Arial').setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center');
-    sh.getRange(blockStart - 2, 1, data.length + 3, 10).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+    sh.setRowHeight(curR, 22);
+    sh.getRange(curR, 1).setValue('TOTAL').setHorizontalAlignment('left');
+    [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21, 22, 23].forEach(function (ci) {
+      var L = columnToLetter(ci);
+      sh.getRange(curR, ci).setFormula('=SUM(' + L + blockStart + ':' + L + blockEnd + ')').setNumberFormat('#,##0');
+    });
+    sh.getRange(curR, 1, 1, 23).setBackground('#E2EFDA').setFontColor('#000000').setFontFamily('Arial').setFontSize(9)
+      .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+    sh.getRange(hRow, 1, (curR - hRow + 1), 23).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
     curR += 2;
   });
 
-  putSignatureImage(sh, last.firma_control || d.firma_control, 7, 5, 115, 30);
+  putSignatureImage(sh, last.firma_control || d.firma_control, 17, 4, 115, 24);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 17, 5, 115, 24);
   return sh.getName();
 }
 
 // =========================================================================
-// 4) RC.PD.07 — KARDEX DEPÓSITO Y SANCOCHADO (FORMATO OFICIAL)
+// 4) RC.PD.07 — INGRESO Y SALIDA DE MPSC A SANCOCHADO (DISEÑO EXACTO OFICIAL)
 // =========================================================================
 function syncRcPd07(ss, d) {
   const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
@@ -807,84 +912,112 @@ function syncRcPd07(ss, d) {
     ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
     : [d];
   const last = rows[rows.length - 1] || d;
+  const caract = String(d.caracteristica || last.caracteristica || 'CON').toUpperCase();
 
-  applyOfficialHeader(sh, 30, 'INGRESO Y SALIDA DE MPSC A SANCOCHADO (KARDEX)', 'RC.PD.07', 'No. Revisión: 01', 'Vigente a partir del 01-04-24');
+  applyOfficialHeader(sh, 30, 'INGRESO Y SALIDA DE MPSC A SANCOCHADO', 'RC.PD.07', 'No. Revisión: 01', 'Fecha 20/11/23');
 
-  sh.setRowHeight(5, 34);
-  sh.getRange('A5:H5').merge().setValue('Lote Prov.: ' + (d.lote_proveedor || '') + ' | Traz.: ' + (d.lote_trazabilidad || ''));
-  sh.getRange('I5:O5').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || ''));
-  sh.getRange('P5:S5').merge().setValue('Firma:');
-  sh.getRange('T5:Z5').merge().setValue('Responsable de Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
-  sh.getRange('AA5:AD5').merge().setValue('Firma:');
-  sh.getRange('A5:AD5').setFontFamily('Arial').setFontSize(9).setFontWeight('bold').setBackground('#FFFFFF')
+  // Filas 4 y 5: Responsables y Firmas
+  sh.setRowHeight(4, 26); sh.setRowHeight(5, 26);
+  sh.getRange('A4:W4').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || ''));
+  sh.getRange('X4:AD4').merge().setValue('Firma:');
+  sh.getRange('A5:W5').merge().setValue('Responsable de Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
+  sh.getRange('X5:AD5').merge().setValue('Firma:');
+  sh.getRange('A4:AD5').setFontFamily('Arial').setFontSize(9).setBackground('#FFFFFF').setVerticalAlignment('middle')
     .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
-  const hdrs = [
-    'F. Ing.', 'IN LARGE', 'IN MEDIUM', 'IN MIDGET', 'IN TINY', 'TOTAL IN',
-    'Nº Plla', 'F. Sanc.',
-    'OUT LARGE', '%H', '%C', 'Caja',
-    'OUT MEDIUM', '%H', '%C', 'Caja',
-    'OUT MIDGET', '%H', '%C', 'Caja',
-    'OUT TINY', '%H', '%C', 'Caja',
-    'TOTAL OUT',
-    'SALDO LARGE', 'SALDO MEDIUM', 'SALDO MIDGET', 'SALDO TINY', 'SALDO TOTAL'
-  ];
-  sh.setRowHeight(7, 26);
-  sh.getRange(7, 1, 1, hdrs.length).setValues([hdrs])
-    .setBackground('#EDEDED').setFontColor('#000000').setFontFamily('Arial').setFontSize(9)
+  // Filas 6 y 7: Lote Trazabilidad / Lote Proveedor + CARACTERISTICAS (ORG / FT / CONV checkboxes)
+  sh.setRowHeight(6, 22); sh.setRowHeight(7, 22);
+  sh.getRange('A6:C6').merge().setValue('No. Lote Trazabilidad').setFontWeight('bold');
+  sh.getRange('D6:I6').merge().setValue(d.lote_trazabilidad || '').setFontColor('#1D4ED8').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('A7:C7').merge().setValue('No. Lote Proveedor').setFontWeight('bold');
+  sh.getRange('D7:I7').merge().setValue(d.lote_proveedor || '').setFontColor('#1D4ED8').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('J6:V6').merge().setValue('CARACTERISTICAS').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('J7:L7').merge().setValue('ORG').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('M7').setValue(caract === 'ORG').insertCheckboxes().setHorizontalAlignment('center');
+  sh.getRange('N7:P7').merge().setValue('FT').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('Q7').setValue(caract === 'FT').insertCheckboxes().setHorizontalAlignment('center');
+  sh.getRange('R7:T7').merge().setValue('CONV').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange('U7:V7').merge().setValue(caract !== 'ORG' && caract !== 'FT').insertCheckboxes().setHorizontalAlignment('center');
+  sh.getRange('A6:V7').setFontFamily('Arial').setFontSize(9).setBackground('#FFFFFF').setVerticalAlignment('middle')
+    .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+
+  // Filas 8 y 9: Encabezados agrupados de 2 niveles (fondo blanco, texto negro en negrita, igual a tu imagen!)
+  sh.setRowHeight(8, 22); sh.setRowHeight(9, 32);
+  sh.getRange('A8:A9').merge().setValue('FECHA\nING. A\nDEP.');
+  sh.getRange('B8:F8').merge().setValue('INGRESO A DEPOSITOS [Kg]');
+  sh.getRange('B9:F9').setValues([['LARGE', 'MEDIUM', 'MIDGET', 'TINY', 'TOTAL']]);
+  sh.getRange('G8:G9').merge().setValue('Nº\nPlla.');
+  sh.getRange('H8:H9').merge().setValue('FECHA\nSANCO\nCH.');
+  sh.getRange('I8:Y8').merge().setValue('SALIDA A SANCOCHADO [Kg]');
+  sh.getRange('I9:Y9').setValues([[
+    'LARGE', '% H', '% Corte', 'Peso de\nCaja',
+    'MEDIUM', '% H', '% Corte', 'Peso de\nCaja',
+    'MIDGET', '% H', '% Corte', 'Peso de\nCaja',
+    'TINY', '% H', '% Corte', 'Peso de\nCaja',
+    'TOTAL'
+  ]]);
+  sh.getRange('Z8:AD8').merge().setValue('SALDOS');
+  sh.getRange('Z9:AD9').setValues([['LARGE', 'MEDIUM', 'MIDGET', 'TINY', 'TOTAL']]);
+  sh.getRange('A8:AD9').setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial').setFontSize(8.5)
     .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true);
 
+  const startR = 10;
   rows.forEach(function (r, idx) {
-    const rn = 8 + idx;
+    const rn = startR + idx;
     const isIn = r.tipo_mov === 'INGRESO';
     const ing = r.ingreso || {};
     const sal = r.salida || {};
     const oL = sal.large || {}, oM = sal.medium || {}, oD = sal.midget || {}, oT = sal.tiny || {};
+    const vOrBlank = function (n) { var x = Number(n) || 0; return x > 0 ? x : ''; };
 
     sh.setRowHeight(rn, 20);
+    sh.getRange(rn, 1).setNumberFormat('@');
+    sh.getRange(rn, 8).setNumberFormat('@');
     sh.getRange(rn, 1, 1, 25).setValues([[
       isIn ? fmtFechaLatam(r.fecha) : '',
-      Number(ing.large) || 0, Number(ing.medium) || 0, Number(ing.midget) || 0, Number(ing.tiny) || 0,
-      '=SUM(B' + rn + ':E' + rn + ')',
-      r.n_plla || '', !isIn ? fmtFechaLatam(r.fecha) : '',
-      Number(oL.kg) || 0, oL.h || '', oL.corte || '', oL.kg ? (oL.caja || 22) : '',
-      Number(oM.kg) || 0, oM.h || '', oM.corte || '', oM.kg ? (oM.caja || 22) : '',
-      Number(oD.kg) || 0, oD.h || '', oD.corte || '', oD.kg ? (oD.caja || 22) : '',
-      Number(oT.kg) || 0, oT.h || '', oT.corte || '', oT.kg ? (oT.caja || 22) : '',
-      '=I' + rn + '+M' + rn + '+Q' + rn + '+U' + rn
+      vOrBlank(ing.large), vOrBlank(ing.medium), vOrBlank(ing.midget), vOrBlank(ing.tiny),
+      isIn ? '=SUM(B' + rn + ':E' + rn + ')' : '',
+      !isIn ? (r.n_plla || '') : '', !isIn ? fmtFechaLatam(r.fecha) : '',
+      vOrBlank(oL.kg), oL.kg && oL.h ? oL.h + '%' : '', oL.kg && oL.corte ? oL.corte + '%' : '', oL.kg ? (oL.caja || 22) : '',
+      vOrBlank(oM.kg), oM.kg && oM.h ? oM.h + '%' : '', oM.kg && oM.corte ? oM.corte + '%' : '', oM.kg ? (oM.caja || 22) : '',
+      vOrBlank(oD.kg), oD.kg && oD.h ? oD.h + '%' : '', oD.kg && oD.corte ? oD.corte + '%' : '', oD.kg ? (oD.caja || 22) : '',
+      vOrBlank(oT.kg), oT.kg && oT.h ? oT.h + '%' : '', oT.kg && oT.corte ? oT.corte + '%' : '', oT.kg ? (oT.caja || 22) : '',
+      '=N(I' + rn + ')+N(M' + rn + ')+N(Q' + rn + ')+N(U' + rn + ')'
     ]]);
 
     if (idx === 0) {
-      sh.getRange(rn, 26).setFormula('=B' + rn + '-I' + rn);
-      sh.getRange(rn, 27).setFormula('=C' + rn + '-M' + rn);
-      sh.getRange(rn, 28).setFormula('=D' + rn + '-Q' + rn);
-      sh.getRange(rn, 29).setFormula('=E' + rn + '-U' + rn);
+      sh.getRange(rn, 26).setFormula('=N(B' + rn + ')-N(I' + rn + ')');
+      sh.getRange(rn, 27).setFormula('=N(C' + rn + ')-N(M' + rn + ')');
+      sh.getRange(rn, 28).setFormula('=N(D' + rn + ')-N(Q' + rn + ')');
+      sh.getRange(rn, 29).setFormula('=N(E' + rn + ')-N(U' + rn + ')');
     } else {
-      sh.getRange(rn, 26).setFormula('=Z' + (rn - 1) + '+B' + rn + '-I' + rn);
-      sh.getRange(rn, 27).setFormula('=AA' + (rn - 1) + '+C' + rn + '-M' + rn);
-      sh.getRange(rn, 28).setFormula('=AB' + (rn - 1) + '+D' + rn + '-Q' + rn);
-      sh.getRange(rn, 29).setFormula('=AC' + (rn - 1) + '+E' + rn + '-U' + rn);
+      sh.getRange(rn, 26).setFormula('=Z' + (rn - 1) + '+N(B' + rn + ')-N(I' + rn + ')');
+      sh.getRange(rn, 27).setFormula('=AA' + (rn - 1) + '+N(C' + rn + ')-N(M' + rn + ')');
+      sh.getRange(rn, 28).setFormula('=AB' + (rn - 1) + '+N(D' + rn + ')-N(Q' + rn + ')');
+      sh.getRange(rn, 29).setFormula('=AC' + (rn - 1) + '+N(E' + rn + ')-N(U' + rn + ')');
     }
     sh.getRange(rn, 30).setFormula('=SUM(Z' + rn + ':AC' + rn + ')');
     sh.getRange(rn, 1, 1, 30).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial')
       .setFontSize(9).setHorizontalAlignment('center').setVerticalAlignment('middle');
+    [2, 3, 4, 5, 6, 9, 13, 17, 21, 25, 26, 27, 28, 29, 30].forEach(function (ci) {
+      sh.getRange(rn, ci).setNumberFormat('#,##0');
+    });
   });
 
-  const totRow = 8 + rows.length;
-  const endR = Math.max(8, totRow - 1);
+  const totRow = startR + rows.length;
+  const endR = Math.max(startR, totRow - 1);
   sh.setRowHeight(totRow, 22);
-  sh.getRange(totRow, 1).setValue('TOTAL');
+  sh.getRange(totRow, 1).setValue('');
   [2, 3, 4, 5, 6, 9, 13, 17, 21, 25].forEach(function (colIdx) {
     var L = columnToLetter(colIdx);
-    sh.getRange(totRow, colIdx).setFormula('=SUM(' + L + '8:' + L + endR + ')').setNumberFormat('#,##0.00');
+    sh.getRange(totRow, colIdx).setFormula('=SUM(' + L + startR + ':' + L + endR + ')').setNumberFormat('#,##0');
   });
-  sh.getRange(totRow, 30).setFormula('=F' + totRow + '-Y' + totRow).setNumberFormat('#,##0.00');
-  sh.getRange(totRow, 1, 1, 30).setBackground('#FEF9C3').setFontColor('#000000').setFontFamily('Arial')
+  sh.getRange(totRow, 1, 1, 30).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial')
     .setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
-  sh.getRange(7, 1, rows.length + 2, 30).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sh.getRange(8, 1, rows.length + 3, 30).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
-  putSignatureImage(sh, last.firma_control || d.firma_control, 17, 5, 115, 30);
-  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 28, 5, 115, 30);
+  putSignatureImage(sh, last.firma_control || d.firma_control, 25, 4, 115, 24);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 25, 5, 115, 24);
   return sh.getName();
 }
 

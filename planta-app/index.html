@@ -1136,11 +1136,13 @@
             <div class="field"><label>P° Caldero (BAR)</label><input type="text" id="pd05Caldero" value="8-9"></div>
           </div>
 
-          <div class="field" style="margin-bottom:6px;"><label>Asigna cualquier Cilindro (1, 2 o 3) directo en cada tipo de almendra (o cambia todos con los botones):</label></div>
-          <div class="cil-tabs">
-            <button type="button" class="cil-tab active" id="cilTab1" onclick="selectCilTab(1)"><span>Cilindro 1</span><small id="cilSum1">0 kg</small></button>
-            <button type="button" class="cil-tab" id="cilTab2" onclick="selectCilTab(2)"><span>Cilindro 2</span><small id="cilSum2">0 kg</small></button>
-            <button type="button" class="cil-tab" id="cilTab3" onclick="selectCilTab(3)"><span>Cilindro 3</span><small id="cilSum3">0 kg</small></button>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Asigna cualquier Cilindro (1, 2 o 3) directo en cada tipo de almendra:</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; font-size:11.5px; font-family:'JetBrains Mono',monospace;">
+              <span class="chip">Cil. 1: <b id="cilSum1">0 kg</b></span>
+              <span class="chip">Cil. 2: <b id="cilSum2">0 kg</b></span>
+              <span class="chip">Cil. 3: <b id="cilSum3">0 kg</b></span>
+            </div>
           </div>
 
           <div id="pd05CilBody" class="calibre-grid cols-5"></div>
@@ -1657,7 +1659,7 @@
   <script src="/js/rc-pd-02.js?v=28"></script>
   <script src="/js/rc-pd-03.js?v=35"></script>
   <script src="/js/rc-pd-04.js?v=36"></script>
-  <script src="/js/rc-pd-05.js?v=36"></script>
+  <script src="/js/rc-pd-05.js?v=37"></script>
   <script src="/js/rc-pd-06.js?v=36"></script>
   <script src="/js/rc-pd-07.js?v=36"></script>
   <script src="/js/traz-excel.js?v=36"></script>
