@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ingama-planta-v37';
+const CACHE_NAME = 'ingama-planta-v38';
 const ASSETS = [
   '/',
   '/index.html',
