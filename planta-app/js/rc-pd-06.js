@@ -128,10 +128,10 @@ function editPd06(idx) {
   document.getElementById('pd06TinyKg').value = (dp.tiny && dp.tiny.kg) || '';
   document.getElementById('pd06TinyH').value = (dp.tiny && dp.tiny.h) ?? 12;
   document.getElementById('pd06TinyDep').value = (dp.tiny && dp.tiny.dep) || 'D-04';
-  document.getElementById('pd06Podrida').value = dp.podrida ?? 0;
-  document.getElementById('pd06TierraOmbl').value = dp.tierraOmbl ?? 0;
-  document.getElementById('pd06TierraCil').value = dp.tierraCil ?? 0;
-  document.getElementById('pd06MermaHum').value = dp.mermaHum ?? 0;
+  document.getElementById('pd06Podrida').value = (dp.podrida && Number(dp.podrida) > 0) ? dp.podrida : '';
+  document.getElementById('pd06TierraOmbl').value = (dp.tierraOmbl && Number(dp.tierraOmbl) > 0) ? dp.tierraOmbl : '';
+  document.getElementById('pd06TierraCil').value = (dp.tierraCil && Number(dp.tierraCil) > 0) ? dp.tierraCil : '';
+  document.getElementById('pd06MermaHum').value = (dp.mermaHum && Number(dp.mermaHum) > 0) ? dp.mermaHum : '';
   document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando Salida (${fmtDateLatam(dp.fecha_salida || r.fecha_registro)}) de RC.PD.06`;
   document.getElementById('sharedEditingBanner').style.display = 'flex';
   document.getElementById('btnSavePd06').textContent = '💾 Actualizar Salida';
@@ -287,7 +287,7 @@ async function guardarPd06() {
     const picker = document.getElementById('pd06CorridaPicker');
     if (picker) picker.value = '';
     ['pd06LargeKg', 'pd06MediumKg', 'pd06MidgetKg', 'pd06TinyKg', 'pd06IngresoRef'].forEach(id => document.getElementById(id).value = '');
-    ['pd06Podrida', 'pd06TierraOmbl', 'pd06TierraCil', 'pd06MermaHum'].forEach(id => document.getElementById(id).value = '0');
+    ['pd06Podrida', 'pd06TierraOmbl', 'pd06TierraCil', 'pd06MermaHum'].forEach(id => document.getElementById(id).value = '');
     await loadLoteRowsForCurrentReg();
   } catch (err) {
     showToast('Error guardando RC.PD.06: ' + err.message, true);

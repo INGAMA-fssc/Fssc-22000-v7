@@ -62,8 +62,8 @@ function editSavedCp(idx) {
   });
   STATE.pesadas = Array.isArray(cp.pesadas) ? cp.pesadas.map(p => ({ sacos: Number(p.sacos)||0, kg: Number(p.kg)||0 })) : [];
   const res = cp.resumen || {};
-  document.getElementById('cpImpurezas').value = res.impurezas ?? 0;
-  document.getElementById('cpCorte').value = res.corte ?? 0;
+  document.getElementById('cpImpurezas').value = (res.impurezas && Number(res.impurezas) > 0) ? res.impurezas : '';
+  document.getElementById('cpCorte').value = (res.corte && Number(res.corte) > 0) ? res.corte : '';
   document.getElementById('cpPesoCaja').value = res.pesoCaja ?? 22.6;
   renderOrdersGrid();
   recalcCpTotals();
@@ -81,8 +81,8 @@ function cancelEditCp() {
   document.getElementById('cpEditingBanner').style.display = 'none';
   document.getElementById('btnGuardarCp').textContent = '💾 Guardar CP y Siguiente';
   STATE.pesadas = [];
-  document.getElementById('cpImpurezas').value = '0';
-  document.getElementById('cpCorte').value = '0';
+  document.getElementById('cpImpurezas').value = '';
+  document.getElementById('cpCorte').value = '';
   clearCurrentFirma();
   renderOrdersGrid();
   recalcCpTotals();
@@ -419,8 +419,8 @@ async function guardarCpSupabase() {
     document.getElementById('cpEditingBanner').style.display = 'none';
     document.getElementById('cpNumero').value = nextCpNumber(cp.cp_numero);
     STATE.pesadas = [];
-    document.getElementById('cpImpurezas').value = '0';
-    document.getElementById('cpCorte').value = '0';
+    document.getElementById('cpImpurezas').value = '';
+    document.getElementById('cpCorte').value = '';
     clearCurrentFirma();
     renderOrdersGrid(); recalcCpTotals(); toggleCpHeaderEdit(false); loadRecentCps();
   } catch (err) {
@@ -430,8 +430,8 @@ async function guardarCpSupabase() {
       showToast(`📱 Sin internet: CP ${cp.cp_numero} guardado en el celular. Se enviará solo al reconectar.`);
       document.getElementById('cpNumero').value = nextCpNumber(cp.cp_numero);
       STATE.pesadas = [];
-      document.getElementById('cpImpurezas').value = '0';
-      document.getElementById('cpCorte').value = '0';
+      document.getElementById('cpImpurezas').value = '';
+      document.getElementById('cpCorte').value = '';
       clearCurrentFirma();
       renderOrdersGrid(); recalcCpTotals(); toggleCpHeaderEdit(false);
     } else {
