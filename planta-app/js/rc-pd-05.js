@@ -15,7 +15,20 @@ function selectCilTab(n) {
 }
 
 function setCalibreCilindro(calKey, cilNum) {
-  STATE.pd05CalCil[calKey] = Number(cilNum) || 1;
+  const oldC = STATE.pd05CalCil[calKey] || 1;
+  const newC = Number(cilNum) || 1;
+  if (oldC !== newC) {
+    const oldData = STATE.cilData[oldC][calKey];
+    const newData = STATE.cilData[newC][calKey];
+    const oldHasVal = (parseFloat(oldData.peso) || 0) > 0 || oldData.h_in !== '' || oldData.h_out !== '';
+    const newIsEmpty = !(parseFloat(newData.peso) || 0) && newData.h_in === '' && newData.h_out === '';
+    // Si el usuario primero escribió el peso y luego cambió el cilindro, MOVER el dato al cilindro elegido (no duplicar)
+    if (oldHasVal && newIsEmpty) {
+      STATE.cilData[newC][calKey] = { ...oldData };
+      STATE.cilData[oldC][calKey] = { peso: '', h_in: '', h_out: '' };
+    }
+  }
+  STATE.pd05CalCil[calKey] = newC;
   renderCilInputs();
 }
 
@@ -58,7 +71,7 @@ function renderCilInputs() {
       <div class="cal-box">
         <div class="cal-head">
           <span>${cal.label}</span>
-          <span class="cal-calc" style="color:${dispColor};" title="Saldo restante de RC.PD.03 después de esta carga">Disp: ${fmtNum(disp, 0)} kg</span>
+          <span class="cal-calc" id="pd05Disp_${cal.key}" style="color:${dispColor};" title="Saldo restante de RC.PD.03 después de esta carga">Disp: ${fmtNum(disp, 0)} kg</span>
         </div>
         <div class="field" style="margin-bottom:6px;">
           <label>Cilindro para ${cal.label}</label>
@@ -93,6 +106,13 @@ function renderCilInputs() {
 
 function onCilInput(cil, calKey, field, val) {
   STATE.cilData[cil][calKey][field] = val;
+  const dispEl = document.getElementById(`pd05Disp_${calKey}`);
+  if (dispEl) {
+    const usedNow = [1, 2, 3].reduce((a, c) => a + (parseFloat(STATE.cilData[c][calKey].peso) || 0), 0);
+    const disp = (STATE.pd05AvailBase[calKey] || 0) - usedNow;
+    dispEl.textContent = `Disp: ${fmtNum(disp, 0)} kg`;
+    dispEl.style.color = disp < -0.01 ? '#DC2626' : (disp === 0 ? '#059669' : 'var(--primary)');
+  }
   recalcPd05();
 }
 
@@ -254,6 +274,8 @@ async function guardarPd05() {
     cancelEditRow(true);
     if (!isEditing) document.getElementById('pd05Proceso').value = procNum + 1;
     resetCilData();
+    CALIBRES_5.forEach(cal => { STATE.pd05CalCil[cal.key] = 1; });
+    renderCilInputs();
     ['pd05PesoBueno'].forEach(id => document.getElementById(id).value = '');
     ['pd05Negra', 'pd05Impurezas', 'pd05HumedadKg'].forEach(id => document.getElementById(id).value = '0');
     toggleSharedHeader(false);
