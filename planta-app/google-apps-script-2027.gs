@@ -820,6 +820,7 @@ function syncRcPd06(ss, d) {
 
   var depColMap = { 'D-01': 2, 'D-02': 4, 'D-03': 6, 'D-04': 8, 'D-05': 10, 'D-06': 12, 'D-07': 14, 'D-08': 16, 'D-09': 18 };
   var curR = 7;
+  var totalRowNums = [];
 
   rows.forEach(function (r) {
     // Barra de lote + fecha salida + checkboxes ORG/FT/CON + hora salida (igual a tu imagen!)
@@ -911,8 +912,33 @@ function syncRcPd06(ss, d) {
     sh.getRange(curR, 1, 1, 23).setBackground('#E2EFDA').setFontColor('#000000').setFontFamily('Arial').setFontSize(9)
       .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
     sh.getRange(hRow, 1, (curR - hRow + 1), 23).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+    totalRowNums.push(curR);
     curR += 2;
   });
+
+  // Fila TOTAL ACUMULADO DEL LOTE (justo debajo del último TOTAL, igual a la plantilla oficial)
+  if (totalRowNums.length > 0) {
+    var lotTotR = totalRowNums[totalRowNums.length - 1] + 1;
+    sh.setRowHeight(lotTotR, 24);
+    sh.getRange(lotTotR, 1).setValue('TOTAL LOTE').setHorizontalAlignment('left');
+    [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21, 22, 23].forEach(function (ci) {
+      var L = columnToLetter(ci);
+      var expr = totalRowNums.map(function (rn) { return L + rn; }).join('+');
+      sh.getRange(lotTotR, ci).setFormula('=' + expr).setNumberFormat('#,##0');
+    });
+    sh.getRange(lotTotR, 1, 1, 23).setBackground('#E2EFDA').setFontColor('#000000').setFontFamily('Arial').setFontSize(9.5)
+      .setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle')
+      .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+
+    // Total Bueno (MPS) acumulado del lote debajo de la columna TOTAL
+    var buenoR = lotTotR + 1;
+    sh.setRowHeight(buenoR, 21);
+    sh.getRange(buenoR, 20, 1, 3).merge().setValue('TOTAL BUENO (MPS):')
+      .setFontFamily('Arial').setFontSize(8.5).setFontWeight('bold').setFontColor('#1E3A8A').setHorizontalAlignment('right').setVerticalAlignment('middle');
+    sh.getRange(buenoR, 23).setFormula('=SUM(B' + lotTotR + ',D' + lotTotR + ',F' + lotTotR + ',H' + lotTotR + ',J' + lotTotR + ',L' + lotTotR + ',N' + lotTotR + ',P' + lotTotR + ',R' + lotTotR + ')')
+      .setNumberFormat('#,##0').setFontFamily('Arial').setFontSize(9.5).setFontWeight('bold').setFontColor('#1E3A8A')
+      .setHorizontalAlignment('center').setVerticalAlignment('middle');
+  }
 
   putSignatureImage(sh, last.firma_control || d.firma_control, 17, 4, 115, 24);
   putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 17, 5, 115, 24);

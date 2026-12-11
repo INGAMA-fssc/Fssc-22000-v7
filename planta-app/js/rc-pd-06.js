@@ -300,21 +300,54 @@ function renderPd06List() {
   const cnt = document.getElementById('pd06Count');
   if (cnt) cnt.textContent = STATE.loteRows.length;
   const box = document.getElementById('pd06RowsList');
+  const totCard = document.getElementById('pd06LotTotalCard');
+  const totBody = document.getElementById('pd06LotTotalBody');
+  const totCnt = document.getElementById('pd06LotTotalCount');
   if (!box) return;
-  if (!STATE.loteRows.length) { box.innerHTML = 'Sin salidas de cilindros cargadas para este lote.'; return; }
+  if (!STATE.loteRows.length) {
+    box.innerHTML = 'Sin salidas de cilindros cargadas para este lote.';
+    if (totCard) totCard.style.display = 'none';
+    return;
+  }
+
+  // Calcular totales acumulados de todo el lote
+  const sumCal = { large: 0, medium: 0, midget: 0, tiny: 0 };
+  const sumDep = {};
+  let sumPodrida = 0, sumTO = 0, sumHum = 0, sumBueno = 0, sumTotal = 0;
+
   box.innerHTML = STATE.loteRows.map((r, i) => {
     const dp = r.datos_payload || {};
     const synced = r.estado_drive === 'SINCRONIZADO';
     const linkBadge = dp.proceso_numero
       ? `<span class="chip" style="margin-left:4px; background:#DBEAFE; color:#1E40AF;">🔗 RC.PD.05 #${dp.proceso_numero}</span>`
       : '';
+
+    const kL = Number((dp.large || {}).kg) || 0;
+    const kM = Number((dp.medium || {}).kg) || 0;
+    const kD = Number((dp.midget || {}).kg) || 0;
+    const kT = Number((dp.tiny || {}).kg) || 0;
+    sumCal.large += kL; sumCal.medium += kM; sumCal.midget += kD; sumCal.tiny += kT;
+    [
+      { dep: (dp.large || {}).dep || 'D-01', kg: kL },
+      { dep: (dp.medium || {}).dep || 'D-02', kg: kM },
+      { dep: (dp.midget || {}).dep || 'D-03', kg: kD },
+      { dep: (dp.tiny || {}).dep || 'D-04', kg: kT },
+    ].forEach(it => { if (it.kg > 0) sumDep[it.dep] = (sumDep[it.dep] || 0) + it.kg; });
+
+    const pod = Number(dp.podrida) || 0;
+    const to = (Number(dp.tierraOmbl) || 0) + (Number(dp.tierraCil) || 0);
+    const hum = Number(dp.mermaHum) || 0;
+    const b = Number(dp.subBueno ?? r.kilos_salida) || (kL + kM + kD + kT);
+    const t = Number(dp.totalKg ?? r.kilos_entrada) || (b + pod + to + hum);
+    sumPodrida += pod; sumTO += to; sumHum += hum; sumBueno += b; sumTotal += t;
+
     return `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
         <div>
           <strong>Salida #${i + 1} (${fmtDateLatam(dp.fecha_salida || r.fecha_registro)})</strong>
           <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>${linkBadge}
           <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
-            Bueno: <b>${fmtNum(dp.subBueno ?? r.kilos_salida, 1)} kg</b> · Mermas: <b>${fmtNum(dp.totMermas ?? r.merma_kg, 1)} kg</b> · Total: <b>${fmtNum(dp.totalKg ?? r.kilos_entrada, 1)} kg</b>
+            Bueno: <b>${fmtNum(b, 1)} kg</b> · Mermas: <b>${fmtNum(dp.totMermas ?? r.merma_kg, 1)} kg</b> · Total: <b>${fmtNum(t, 1)} kg</b>
           </div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -324,4 +357,37 @@ function renderPd06List() {
         </div>
       </div>`;
   }).join('');
+
+  if (totCard && totBody) {
+    totCard.style.display = 'block';
+    if (totCnt) totCnt.textContent = `${STATE.loteRows.length} salida${STATE.loteRows.length === 1 ? '' : 's'}`;
+    const depsHtml = Object.keys(sumDep).sort().map(dep =>
+      `<span class="chip" style="background:#DCFCE7; color:#166534; font-family:'JetBrains Mono',monospace;">${dep}: <b>${fmtNum(sumDep[dep], 0)} kg</b></span>`
+    ).join(' ');
+    totBody.innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:8px; text-align:center;">
+        <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:6px;">
+          <div style="font-size:10px; color:var(--ink-muted); font-weight:700;">LARGE</div>
+          <div style="font-size:13.5px; font-weight:800; font-family:'JetBrains Mono',monospace;">${fmtNum(sumCal.large, 0)} kg</div>
+        </div>
+        <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:6px;">
+          <div style="font-size:10px; color:var(--ink-muted); font-weight:700;">MEDIUM</div>
+          <div style="font-size:13.5px; font-weight:800; font-family:'JetBrains Mono',monospace;">${fmtNum(sumCal.medium, 0)} kg</div>
+        </div>
+        <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:6px;">
+          <div style="font-size:10px; color:var(--ink-muted); font-weight:700;">MIDGET</div>
+          <div style="font-size:13.5px; font-weight:800; font-family:'JetBrains Mono',monospace;">${fmtNum(sumCal.midget, 0)} kg</div>
+        </div>
+        <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:8px; padding:6px;">
+          <div style="font-size:10px; color:var(--ink-muted); font-weight:700;">TINY</div>
+          <div style="font-size:13.5px; font-weight:800; font-family:'JetBrains Mono',monospace;">${fmtNum(sumCal.tiny, 0)} kg</div>
+        </div>
+      </div>
+      ${depsHtml ? `<div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;">${depsHtml}</div>` : ''}
+      <div class="resumen-box" style="margin-top:4px;">
+        <div class="res-line"><span>Total Almendra Buena (MPS)</span><span class="val" style="color:#86EFAC;">${fmtNum(sumBueno, 0)} kg</span></div>
+        <div class="res-line"><span>Podrida (D-Po) · Tierra/Omb.+Cil. (D-TO) · Humedad</span><span class="val">${fmtNum(sumPodrida, 1)} · ${fmtNum(sumTO, 1)} · ${fmtNum(sumHum, 1)} kg</span></div>
+        <div class="res-line highlight"><span>TOTAL ACUMULADO DEL LOTE</span><span class="val">${fmtNum(sumTotal, 0)} kg</span></div>
+      </div>`;
+  }
 }

@@ -539,6 +539,100 @@ function buildPd05ExcelHtml() {
     </table>`;
 }
 
+function buildPd06ExcelHtml() {
+  const hdr = getSharedHdr();
+  const rows = STATE.loteRows || [];
+  const lastDp = (rows[rows.length - 1] || {}).datos_payload || {};
+  const fCtrl = STATE.currentFirma || lastDp.firma_control || null;
+  const fSeg = lastDp.firma_seguimiento || null;
+  const deps = ['D-01', 'D-02', 'D-03', 'D-04', 'D-05', 'D-06', 'D-07', 'D-08', 'D-09'];
+
+  const lotDep = {};
+  deps.forEach(d => { lotDep[d] = 0; });
+  let lotPo = 0, lotTO = 0, lotHum = 0, lotTot = 0, lotBueno = 0;
+
+  const blocksHtml = rows.map((r, idx) => {
+    const dp = r.datos_payload || {};
+    const bDep = {};
+    deps.forEach(d => { bDep[d] = 0; });
+    const items = [
+      { name: 'LARGE', obj: dp.large || {}, def: 'D-01' },
+      { name: 'MEDIUM', obj: dp.medium || {}, def: 'D-02' },
+      { name: 'MIDGET', obj: dp.midget || {}, def: 'D-03' },
+      { name: 'TINY', obj: dp.tiny || {}, def: 'D-04' },
+    ];
+    let blockBueno = 0;
+    const calRowsHtml = items.map(it => {
+      const kg = Number(it.obj.kg) || 0;
+      const dep = String(it.obj.dep || it.def).trim();
+      if (kg > 0 && bDep[dep] !== undefined) { bDep[dep] += kg; lotDep[dep] += kg; }
+      blockBueno += kg;
+      const cells = deps.map(d => {
+        if (d === dep && kg > 0) {
+          return `<td class="num">${fmtNum(kg, 0)}</td><td class="num">${it.obj.h != null && it.obj.h !== '' ? it.obj.h + '%' : ''}</td>`;
+        }
+        return '<td></td><td></td>';
+      }).join('');
+      return `<tr><td style="background:#E2EFDA; font-weight:700;">${it.name}</td>${cells}<td></td><td></td><td></td><td class="num"><b>${fmtNum(kg, 0)}</b></td></tr>`;
+    }).join('');
+
+    const pod = Number(dp.podrida) || 0;
+    const to1 = Number(dp.tierraOmbl) || 0;
+    const to2 = Number(dp.tierraCil) || 0;
+    const hum = Number(dp.mermaHum) || 0;
+    const blockTO = to1 + to2;
+    const blockTot = blockBueno + pod + blockTO + hum;
+    lotBueno += blockBueno; lotPo += pod; lotTO += blockTO; lotHum += hum; lotTot += blockTot;
+
+    const emptyDeps = '<td></td>'.repeat(18);
+    const depTotCells = deps.map(d => `<td class="num"><b>${fmtNum(bDep[d], 0)}</b></td><td class="num">0</td>`).join('');
+
+    return `
+      <tr><td colspan="23" style="background:#F8FAFC; font-weight:700; text-align:left;">
+        Salida #${idx + 1} · <b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'} · <b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'} · <b>Fecha Salida:</b> ${fmtDateLatam(dp.fecha_salida || r.fecha_registro)} ${dp.hora_salida ? '· ' + dp.hora_salida : ''} · <b>${hdr.caracteristica}</b>
+      </td></tr>
+      <tr class="subhead" style="background:#E2EFDA;">
+        <th>F. ING: ${fmtDateLatam(dp.fecha_ingreso || r.fecha_registro)}</th>
+        ${deps.map(d => `<th colspan="2">${d}</th>`).join('')}
+        <th>D-Po.</th><th>D-TO</th><th>Merma Hum.</th><th>TOTAL</th>
+      </tr>
+      <tr class="subhead" style="background:#E2EFDA;">
+        <th>Concepto</th>${deps.map(() => '<th>Kg</th><th>%H</th>').join('')}<th>Kg</th><th>Kg</th><th>Kg</th><th>Kg</th>
+      </tr>
+      ${calRowsHtml}
+      <tr><td style="background:#E2EFDA; font-weight:700;">Podrida</td>${emptyDeps}<td class="num">${pod ? fmtNum(pod, 1) : ''}</td><td></td><td></td><td class="num">${fmtNum(pod, 0)}</td></tr>
+      <tr><td style="background:#E2EFDA; font-weight:700;">Tierra/Ombligos</td>${emptyDeps}<td></td><td class="num">${to1 ? fmtNum(to1, 1) : ''}</td><td></td><td class="num">${fmtNum(to1, 0)}</td></tr>
+      <tr><td style="background:#E2EFDA; font-weight:700;">Tierra/cilindro</td>${emptyDeps}<td></td><td class="num">${to2 ? fmtNum(to2, 1) : ''}</td><td></td><td class="num">${fmtNum(to2, 0)}</td></tr>
+      <tr><td style="background:#E2EFDA; font-weight:700;">Merma Humedad</td>${emptyDeps}<td></td><td></td><td class="num">${hum ? fmtNum(hum, 1) : ''}</td><td class="num">${fmtNum(hum, 0)}</td></tr>
+      <tr class="tot" style="background:#E2EFDA;">
+        <td>TOTAL</td>${depTotCells}<td class="num">${fmtNum(pod, 0)}</td><td class="num">${fmtNum(blockTO, 0)}</td><td class="num">${fmtNum(hum, 0)}</td><td class="num"><b>${fmtNum(blockTot, 0)}</b></td>
+      </tr>`;
+  }).join('');
+
+  const lotTotRowHtml = rows.length ? `
+    <tr class="tot" style="background:#C6EFCE; border-top:2px solid #000;">
+      <td><b>TOTAL LOTE</b></td>
+      ${deps.map(d => `<td class="num"><b>${fmtNum(lotDep[d], 0)}</b></td><td></td>`).join('')}
+      <td class="num"><b>${fmtNum(lotPo, 0)}</b></td>
+      <td class="num"><b>${fmtNum(lotTO, 0)}</b></td>
+      <td class="num"><b>${fmtNum(lotHum, 0)}</b></td>
+      <td class="num"><b>${fmtNum(lotTot, 0)}</b></td>
+    </tr>
+    <tr>
+      <td colspan="19"></td>
+      <td colspan="3" style="text-align:right; font-weight:800; color:#1E3A8A;">TOTAL BUENO (MPS):</td>
+      <td class="num" style="font-weight:800; color:#1E3A8A;">${fmtNum(lotBueno, 0)}</td>
+    </tr>` : '';
+
+  return `
+    <table class="cp-sheet">
+      <tr><th colspan="5">BENEFICIADORA INGAMA</th><th colspan="13">SALIDA DE CILINDROS - INGRESO A DEPÓSITOS DE MPS</th><th colspan="5">RC.PD.06 · Rev. 01</th></tr>
+      <tr><td colspan="12"><b>Resp. Control:</b> ${hdr.responsable_control || '—'} · ${renderFirmaImgHtml(fCtrl, 'Sin firmar')}</td><td colspan="11"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'} · ${renderFirmaImgHtml(fSeg, '⏳ Pendiente autorización')}</td></tr>
+      ${blocksHtml || '<tr><td colspan="23" style="text-align:center; padding:18px;">Sin salidas registradas aún</td></tr>'}
+      ${lotTotRowHtml}
+    </table>`;
+}
+
 function buildPd07ExcelHtml() {
   const hdr = getSharedHdr();
   const s = { large: 0, medium: 0, midget: 0, tiny: 0 };
