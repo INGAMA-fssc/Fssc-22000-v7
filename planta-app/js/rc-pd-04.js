@@ -1,101 +1,189 @@
 // ═══════════════════════════════════════════════════════════
-// 2B) LÓGICA QUIRÚRGICA RC.PD.04 (PRE-LIMPIEZA DIGITAL + ACUMULADO POR CALIBRE)
+// 2B) LÓGICA AUTOMÁTICA RC.PD.04 (KARDEX DIGITAL DE SALDOS: RC.PD.03 − RC.PD.05)
 // ═══════════════════════════════════════════════════════════
-function getPd04FormValues() {
-  const bLarge = parseInt(document.getElementById('pd04BolLarge').value, 10) || 0;
-  const bMed = parseInt(document.getElementById('pd04BolMedium').value, 10) || 0;
-  const bMez = parseInt(document.getElementById('pd04BolMezclada').value, 10) || 0;
-  const bMid = parseInt(document.getElementById('pd04BolMidget').value, 10) || 0;
-  const bTin = parseInt(document.getElementById('pd04BolTiny').value, 10) || 0;
-  const kLarge = bLarge * 60, kMed = bMed * 60, kMez = bMez * 60, kMid = bMid * 60, kTin = bTin * 60;
-  const totBol = bLarge + bMed + bMez + bMid + bTin;
-  const totKg = kLarge + kMed + kMez + kMid + kTin;
-  const tierraKg = parseFloat(document.getElementById('pd04TierraKg').value) || 0;
-  const humedadKg = parseFloat(document.getElementById('pd04HumedadKg').value) || 0;
-  return {
-    fecha: document.getElementById('pd04Fecha').value || todayISO(),
-    zaranda: parseInt(document.getElementById('pd04Zaranda').value, 10) || 2,
-    bLarge, kLarge, bMed, kMed, bMez, kMez, bMid, kMid, bTin, kTin,
-    tierraKg, humedadKg, totBol, totKg,
+STATE.pd04Auto = { rows03: [], rows05: [], sum03: null, sum05: null, saldos: null, cilList: [] };
+
+async function computePd04BalancesForLot(lp) {
+  const empty = {
+    rows03: [], rows05: [], cilList: [],
+    sum03: { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, tierra: 0, humedad: 0, totalKg: 0, totalBol: 0 },
+    sum05: { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, totalKg: 0 },
+    saldos: { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, totalKg: 0 },
   };
-}
+  if (!lp) return empty;
+  const [rows03, rows05] = await Promise.all([
+    sbFetch(`registros_produccion?select=*&codigo_registro=eq.RC.PD.03&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`),
+    sbFetch(`registros_produccion?select=*&codigo_registro=eq.RC.PD.05&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`),
+  ]);
 
-function recalcPd04() {
-  const v = getPd04FormValues();
-  document.getElementById('pd04KgLarge').textContent = `${fmtNum(v.kLarge, 0)} kg`;
-  document.getElementById('pd04KgMedium').textContent = `${fmtNum(v.kMed, 0)} kg`;
-  document.getElementById('pd04KgMezclada').textContent = `${fmtNum(v.kMez, 0)} kg`;
-  document.getElementById('pd04KgMidget').textContent = `${fmtNum(v.kMid, 0)} kg`;
-  document.getElementById('pd04KgTiny').textContent = `${fmtNum(v.kTin, 0)} kg`;
-  document.getElementById('pd04TotBol').textContent = `${v.totBol} bolsas`;
-  document.getElementById('pd04TotKg').textContent = `${fmtNum(v.totKg, 0)} kg`;
-
-  const others = STATE.loteRows.filter(r => r.id !== STATE.editingRowId);
-  let acL = v.kLarge, acM = v.kMed, acZ = v.kMez, acD = v.kMid, acT = v.kTin, acTi = v.tierraKg, acH = v.humedadKg;
-  others.forEach(r => {
+  const sum03 = { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, tierra: 0, humedad: 0, totalKg: 0, totalBol: 0 };
+  (rows03 || []).forEach(r => {
     const dp = r.datos_payload || {};
-    acL += Number(dp.kLarge ?? (Number(dp.bLarge)||0)*60) || 0;
-    acM += Number(dp.kMed ?? (Number(dp.bMed)||0)*60) || 0;
-    acZ += Number(dp.kMez ?? (Number(dp.bMez)||0)*60) || 0;
-    acD += Number(dp.kMid ?? (Number(dp.bMid)||0)*60) || 0;
-    acT += Number(dp.kTin ?? (Number(dp.bTin)||0)*60) || 0;
-    acTi += Number(dp.tierraKg ?? dp.otrosKg) || 0;
-    acH += Number(dp.humedadKg) || 0;
+    const kL = Number(dp.kLarge ?? (Number(dp.bLarge) || 0) * 60) || 0;
+    const kM = Number(dp.kMed ?? (Number(dp.bMed) || 0) * 60) || 0;
+    const kZ = Number(dp.kMez ?? (Number(dp.bMez) || 0) * 60) || 0;
+    const kD = Number(dp.kMid ?? (Number(dp.bMid) || 0) * 60) || 0;
+    const kT = Number(dp.kTin ?? (Number(dp.bTin) || 0) * 60) || 0;
+    const ot = Number(dp.otrosKg ?? dp.tierraKg) || 0;
+    const hu = Number(dp.humedadKg) || 0;
+    const tb = Number(dp.totBol) || ((Number(dp.bLarge) || 0) + (Number(dp.bMed) || 0) + (Number(dp.bMez) || 0) + (Number(dp.bMid) || 0) + (Number(dp.bTin) || 0));
+    sum03.large += kL; sum03.medium += kM; sum03.mezclada += kZ; sum03.midget += kD; sum03.tiny += kT;
+    sum03.tierra += ot; sum03.humedad += hu;
+    sum03.totalKg += (kL + kM + kZ + kD + kT);
+    sum03.totalBol += tb;
   });
-  const acTot = acL + acM + acZ + acD + acT + acTi;
-  document.getElementById('pd04AcLarge').textContent = `${fmtNum(acL, 0)} kg`;
-  document.getElementById('pd04AcMedium').textContent = `${fmtNum(acM, 0)} kg`;
-  document.getElementById('pd04AcMezclada').textContent = `${fmtNum(acZ, 0)} kg`;
-  document.getElementById('pd04AcMidget').textContent = `${fmtNum(acD, 0)} kg`;
-  document.getElementById('pd04AcTiny').textContent = `${fmtNum(acT, 0)} kg`;
-  document.getElementById('pd04AcTierra').textContent = `${fmtNum(acTi, 1)} kg`;
-  document.getElementById('pd04AcHum').textContent = `${fmtNum(acH, 1)} kg`;
-  document.getElementById('pd04AcTotal').textContent = `${fmtNum(acTot, 0)} kg`;
-  document.getElementById('pd04TotConTierra').textContent = `${fmtNum(acTot, 1)} kg`;
+
+  const sum05 = { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, totalKg: 0 };
+  const cilList = [];
+  const romanos = { 1: 'I', 2: 'II', 3: 'III' };
+  (rows05 || []).forEach(r => {
+    const dp = r.datos_payload || {};
+    const cils = dp.cilindros || {};
+    const entry = {
+      fecha: dp.fecha_ingreso || r.fecha_registro || '',
+      proceso: dp.proceso_numero || '',
+      large: 0, largeCil: '', largeHi: '', largeHs: '',
+      medium: 0, mediumCil: '', mediumHi: '', mediumHs: '',
+      mezclada: 0, mezcladaCil: '', mezcladaHi: '', mezcladaHs: '',
+      midget: 0, midgetCil: '', midgetHi: '', midgetHs: '',
+      tiny: 0, tinyCil: '', tinyHi: '', tinyHs: '',
+      totalKg: 0,
+    };
+    [1, 2, 3].forEach(cNum => {
+      const cObj = cils[cNum] || cils[String(cNum)] || {};
+      CALIBRES_5.forEach(cal => {
+        const d = cObj[cal.key] || {};
+        const p = Number(d.peso) || 0;
+        if (p > 0) {
+          sum05[cal.key] += p;
+          sum05.totalKg += p;
+          entry[cal.key] += p;
+          entry.totalKg += p;
+          entry[`${cal.key}Cil`] = entry[`${cal.key}Cil`] ? `${entry[`${cal.key}Cil`]}/${romanos[cNum]}` : romanos[cNum];
+          if (d.h_in !== '' && d.h_in !== undefined) entry[`${cal.key}Hi`] = d.h_in;
+          if (d.h_out !== '' && d.h_out !== undefined) entry[`${cal.key}Hs`] = d.h_out;
+        }
+      });
+    });
+    if (entry.totalKg > 0) cilList.push(entry);
+  });
+
+  const saldos = {
+    large: Number((sum03.large - sum05.large).toFixed(2)),
+    medium: Number((sum03.medium - sum05.medium).toFixed(2)),
+    mezclada: Number((sum03.mezclada - sum05.mezclada).toFixed(2)),
+    midget: Number((sum03.midget - sum05.midget).toFixed(2)),
+    tiny: Number((sum03.tiny - sum05.tiny).toFixed(2)),
+    totalKg: Number((sum03.totalKg - sum05.totalKg).toFixed(2)),
+  };
+  return { rows03: rows03 || [], rows05: rows05 || [], sum03, sum05, saldos, cilList };
 }
 
-function editPd04(idx) {
-  const r = STATE.loteRows[idx];
-  if (!r) return;
-  const dp = r.datos_payload || {};
-  STATE.editingRowId = r.id;
-  STATE.editingRowReg = 'RC.PD.04';
-  document.getElementById('pd04Fecha').value = dp.fecha || r.fecha_registro || todayISO();
-  document.getElementById('pd04Zaranda').value = dp.zaranda ?? 2;
-  document.getElementById('pd04BolLarge').value = dp.bLarge || '';
-  document.getElementById('pd04BolMedium').value = dp.bMed || '';
-  document.getElementById('pd04BolMezclada').value = dp.bMez || '';
-  document.getElementById('pd04BolMidget').value = dp.bMid || '';
-  document.getElementById('pd04BolTiny').value = dp.bTin || '';
-  document.getElementById('pd04TierraKg').value = dp.tierraKg ?? dp.otrosKg ?? 0;
-  document.getElementById('pd04HumedadKg').value = dp.humedadKg ?? 0;
-  document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando Día (${r.fecha_registro}) de RC.PD.04`;
-  document.getElementById('sharedEditingBanner').style.display = 'flex';
-  document.getElementById('btnSavePd04').textContent = '💾 Actualizar Día Digital';
-  loadFirmaFromPayload(dp);
-  recalcPd04();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToast(`✏️ Día ${r.fecha_registro} cargado para editar`);
+async function loadPd04AutoData() {
+  const hdr = getSharedHdr();
+  const box = document.getElementById('pd04AutoTable');
+  if (box) box.innerHTML = '<div style="padding:14px; color:#64748B;">Calculando saldos en vivo (RC.PD.03 − RC.PD.05)...</div>';
+  try {
+    STATE.pd04Auto = await computePd04BalancesForLot(hdr.lote_proveedor);
+    renderPd04AutoUI();
+  } catch (err) {
+    if (box) box.innerHTML = `<div style="padding:14px; color:#B91C1C;">Error calculando RC.PD.04: ${err.message}</div>`;
+  }
+}
+
+function renderPd04AutoUI() {
+  const a = STATE.pd04Auto || {};
+  const s3 = a.sum03 || { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, tierra: 0, humedad: 0, totalKg: 0 };
+  const s5 = a.sum05 || { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, totalKg: 0 };
+  const sd = a.saldos || { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, totalKg: 0 };
+
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('pd04SdLarge', `${fmtNum(sd.large, 0)} kg`);
+  setTxt('pd04SdMedium', `${fmtNum(sd.medium, 0)} kg`);
+  setTxt('pd04SdMezclada', `${fmtNum(sd.mezclada, 0)} kg`);
+  setTxt('pd04SdMidget', `${fmtNum(sd.midget, 0)} kg`);
+  setTxt('pd04SdTiny', `${fmtNum(sd.tiny, 0)} kg`);
+  setTxt('pd04Tot03', `${fmtNum(s3.totalKg, 0)} kg`);
+  setTxt('pd04Tot05', `${fmtNum(s5.totalKg, 0)} kg`);
+  setTxt('pd04SdTotal', sd.totalKg === 0 && s3.totalKg > 0 ? '0 kg ✅' : `${fmtNum(sd.totalKg, 0)} kg`);
+
+  const box = document.getElementById('pd04AutoTable');
+  if (box) box.innerHTML = buildPd04ExcelHtml();
+  renderPd04List();
+}
+
+function recalcPd04() { renderPd04AutoUI(); }
+
+function renderPd04List() {
+  const cnt = document.getElementById('pd04Count');
+  if (cnt) cnt.textContent = STATE.loteRows.length;
+  const box = document.getElementById('pd04RowsList');
+  if (!box) return;
+  if (!STATE.loteRows.length) { box.innerHTML = 'Aún no se ha enviado el consolidado RC.PD.04 de este lote a Drive.'; return; }
+  box.innerHTML = STATE.loteRows.map((r, i) => {
+    const dp = r.datos_payload || {};
+    const synced = r.estado_drive === 'SINCRONIZADO';
+    const sd = (dp.saldos && dp.saldos.totalKg !== undefined) ? dp.saldos.totalKg : null;
+    return `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
+        <div>
+          <strong>RC.PD.04 Digital (${fmtDateLatam(r.fecha_registro)})</strong>
+          <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
+          <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
+            Clasif. (03): <b>${fmtNum(r.kilos_entrada, 0)} kg</b> · Cilind. (05): <b>${fmtNum(r.kilos_salida, 0)} kg</b>${sd !== null ? ` · Saldo: <b>${fmtNum(sd, 0)} kg</b>` : ''}
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-outline" onclick="retryRegDrive(${i})">${synced ? '🔄 Drive' : '☁️ Drive'}</button>
+          <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
 }
 
 async function guardarPd04() {
   const hdr = getSharedHdr();
-  if (!hdr.lote_proveedor) { showToast('Ingresa o selecciona el Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
-  const v = getPd04FormValues();
-  if (v.totBol <= 0 && v.tierraKg <= 0) { showToast('Ingresa al menos bolsas de algún calibre', true); return; }
-  if (!requireFirmaBeforeSave()) return;
+  if (!hdr.lote_proveedor) { showToast('Selecciona el Lote Proveedor arriba', true); toggleSharedHeader(true); return; }
+  const a = STATE.pd04Auto || await computePd04BalancesForLot(hdr.lote_proveedor);
+  if (!a.rows03.length && !a.rows05.length) {
+    showToast('Primero registra al menos 1 día en RC.PD.03 para este lote', true);
+    return;
+  }
 
-  const isEditing = Boolean(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.04');
-  const payload = { ...hdr, ...v, otrosKg: v.tierraKg, ...buildFirmaMetadata(), version_quirurgica: 1 };
+  const dias03 = a.rows03.map(r => {
+    const dp = r.datos_payload || {};
+    const bL = Number(dp.bLarge) || 0, bM = Number(dp.bMed) || 0, bZ = Number(dp.bMez) || 0, bD = Number(dp.bMid) || 0, bT = Number(dp.bTin) || 0;
+    return {
+      fecha: dp.fecha || r.fecha_registro,
+      zaranda: dp.zaranda ?? 2,
+      bLarge: bL, kLarge: bL * 60,
+      bMed: bM, kMed: bM * 60,
+      bMez: bZ, kMez: bZ * 60,
+      bMid: bD, kMid: bD * 60,
+      bTin: bT, kTin: bT * 60,
+      tierraKg: Number(dp.otrosKg ?? dp.tierraKg) || 0,
+      humedadKg: Number(dp.humedadKg) || 0,
+    };
+  });
+
+  const payload = {
+    ...hdr,
+    dias_03: dias03,
+    cilindros_05: a.cilList || [],
+    sum03: a.sum03,
+    sum05: a.sum05,
+    saldos: a.saldos,
+    version_quirurgica: 2,
+  };
   const rowBodyBase = {
     codigo_registro: 'RC.PD.04',
-    fecha_registro: v.fecha,
-    planilla: `Z-${v.zaranda}`,
-    responsable_control: hdr.responsable_control || STATE.user.nombre,
-    responsable_seguimiento: STATE.user.nombre,
-    kilos_entrada: v.totKg + v.tierraKg + v.humedadKg,
-    kilos_salida: v.totKg,
-    merma_kg: v.tierraKg + v.humedadKg,
+    fecha_registro: todayISO(),
+    planilla: `SALDOS-${dias03.length}D`,
+    responsable_control: hdr.responsable_control || (STATE.user ? STATE.user.nombre : ''),
+    responsable_seguimiento: STATE.user ? STATE.user.nombre : '',
+    kilos_entrada: a.sum03.totalKg,
+    kilos_salida: a.sum05.totalKg,
+    merma_kg: a.sum03.tierra + a.sum03.humedad,
     datos_payload: payload,
     estado_drive: 'PENDIENTE',
     drive_tab_name: hdr.lote_proveedor,
@@ -103,11 +191,12 @@ async function guardarPd04() {
   };
 
   const btn = document.getElementById('btnSavePd04');
-  btn.disabled = true; btn.textContent = isEditing ? '⏳ Actualizando...' : '⏳ Guardando...';
+  btn.disabled = true; btn.textContent = '⏳ Guardando y enviando a Drive...';
   try {
     const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, hdr.cantidad_kg_lote);
-    let rowId = STATE.editingRowId;
-    if (isEditing) {
+    const existing = await sbFetch(`registros_produccion?select=id&codigo_registro=eq.RC.PD.04&drive_tab_name=eq.${encodeURIComponent(hdr.lote_proveedor)}&limit=1`);
+    let rowId = existing && existing[0] ? existing[0].id : null;
+    if (rowId) {
       await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, {
         method: 'PATCH',
         body: JSON.stringify({ ...rowBodyBase, lote_id: loteId }),
@@ -121,96 +210,11 @@ async function guardarPd04() {
       rowId = inserted && inserted[0] ? inserted[0].id : null;
     }
     const driveRes = await syncRegToDrive('RC.PD.04', payload, rowId);
-    showToast(driveRes.ok ? '✅ Día guardado en RC.PD.04 (Supabase + Drive)!' : '✅ Día guardado en Supabase (Drive pendiente)');
-    cancelEditRow(true);
-    ['pd04BolLarge', 'pd04BolMedium', 'pd04BolMezclada', 'pd04BolMidget', 'pd04BolTiny'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('pd04TierraKg').value = '0';
-    document.getElementById('pd04HumedadKg').value = '0';
-    toggleSharedHeader(false);
+    showToast(driveRes.ok ? `✅ RC.PD.04 (${hdr.lote_proveedor}) sincronizado en Supabase + Drive!` : '✅ Guardado en Supabase (Drive pendiente)');
     await loadLoteRowsForCurrentReg();
   } catch (err) {
-    if (!isEditing && (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message)))) {
-      enqueueOfflineReg('RC.PD.04', hdr, rowBodyBase, payload);
-      showToast('📱 Sin internet: Día RC.PD.04 guardado en el celular. Se enviará al reconectar.');
-      ['pd04BolLarge', 'pd04BolMedium', 'pd04BolMezclada', 'pd04BolMidget', 'pd04BolTiny'].forEach(id => document.getElementById(id).value = '');
-      clearCurrentFirma();
-    } else {
-      showToast('Error: ' + err.message, true);
-    }
+    showToast('Error guardando RC.PD.04: ' + err.message, true);
   } finally {
-    btn.disabled = false; btn.textContent = (STATE.editingRowId && STATE.editingRowReg === 'RC.PD.04') ? '💾 Actualizar Día Digital' : '💾 Guardar Día Digital';
+    btn.disabled = false; btn.textContent = '💾 Guardar y Enviar RC.PD.04 a Drive';
   }
 }
-
-async function importarPd03APd04() {
-  const hdr = getSharedHdr();
-  if (!hdr.lote_proveedor) { showToast('Selecciona primero el Lote Proveedor arriba', true); return; }
-  try {
-    const rows03 = await sbFetch(`registros_produccion?select=*&codigo_registro=eq.RC.PD.03&drive_tab_name=eq.${encodeURIComponent(hdr.lote_proveedor)}&order=fecha_registro.asc,created_at.asc`);
-    if (!rows03 || !rows03.length) { showToast('Este lote aún no tiene días cargados en RC.PD.03', true); return; }
-    const existingFechas = new Set(STATE.loteRows.map(r => `${r.fecha_registro}|${r.kilos_salida}`));
-    const toAdd = rows03.filter(r => !existingFechas.has(`${r.fecha_registro}|${r.kilos_salida}`));
-    if (!toAdd.length) { showToast('Todos los días de RC.PD.03 ya están en RC.PD.04'); return; }
-    const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, hdr.cantidad_kg_lote);
-    let lastRowId = null, lastPayload = null;
-    for (const r of toAdd) {
-      const dp = r.datos_payload || {};
-      const payload = { ...dp, ...hdr, tierraKg: dp.otrosKg ?? 0, version_quirurgica: 1 };
-      const inserted = await sbFetch('registros_produccion', {
-        method: 'POST',
-        headers: { 'Prefer': 'return=representation' },
-        body: JSON.stringify({
-          lote_id: loteId,
-          codigo_registro: 'RC.PD.04',
-          fecha_registro: r.fecha_registro,
-          planilla: r.planilla,
-          responsable_control: r.responsable_control,
-          responsable_seguimiento: r.responsable_seguimiento,
-          kilos_entrada: r.kilos_entrada,
-          kilos_salida: r.kilos_salida,
-          merma_kg: r.merma_kg,
-          datos_payload: payload,
-          estado_drive: 'PENDIENTE',
-          drive_tab_name: hdr.lote_proveedor,
-          origen: 'APP_WEB',
-        }),
-      });
-      lastRowId = inserted && inserted[0] ? inserted[0].id : null;
-      lastPayload = payload;
-    }
-    if (lastPayload) await syncRegToDrive('RC.PD.04', lastPayload, lastRowId);
-    showToast(`✅ ${toAdd.length} día(s) importados desde RC.PD.03 a RC.PD.04!`);
-    await loadLoteRowsForCurrentReg();
-  } catch (err) {
-    showToast('Error importando RC.PD.03: ' + err.message, true);
-  }
-}
-
-function renderPd04List() {
-  document.getElementById('pd04Count').textContent = STATE.loteRows.length;
-  const box = document.getElementById('pd04RowsList');
-  if (!STATE.loteRows.length) { box.innerHTML = 'Sin días cargados en RC.PD.04 (puedes usar ⚡ Traer días de RC.PD.03).'; return; }
-  let acum = 0;
-  box.innerHTML = STATE.loteRows.map((r, i) => {
-    const dp = r.datos_payload || {};
-    const kg = Number(dp.totKg ?? r.kilos_salida) || 0;
-    const synced = r.estado_drive === 'SINCRONIZADO';
-    acum += kg;
-    return `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
-        <div>
-          <strong>Día ${i + 1} (${r.fecha_registro})</strong> · Zaranda ${dp.zaranda ?? 2}
-          <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
-          <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
-            ${dp.totBol ?? '—'} bol = <b>${fmtNum(kg, 0)} kg</b> · Tierra: ${fmtNum(dp.tierraKg ?? dp.otrosKg, 1)} kg · Acum: ${fmtNum(acum, 0)} kg
-          </div>
-        </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-outline" onclick="editPd04(${i})">✏️ Editar</button>
-          <button type="button" class="btn btn-sm btn-outline" onclick="retryRegDrive(${i})">${synced ? '🔄 Drive' : '☁️ Drive'}</button>
-          <button type="button" class="btn-del-inline" onclick="deleteRowById('${r.id}')">🗑️</button>
-        </div>
-      </div>`;
-  }).join('');
-}
-

@@ -1078,63 +1078,44 @@
       </div>
 
       <!-- ═══════════════════════════════════════════════════════════
-           2B) RC.PD.04 — PRE-LIMPIEZA Y CLASIFICADO DIGITAL (ACUM. POR CALIBRE)
+           2B) RC.PD.04 — PRE-LIMPIEZA DIGITAL (AUTOMÁTICO: SALDOS RC.PD.03 − RC.PD.05)
            ═══════════════════════════════════════════════════════════ -->
       <div id="viewRcPd04" style="display:none;">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">2. Clasificado Digital Consolidado (RC.PD.04)</div>
-            <button type="button" class="btn btn-sm btn-outline" onclick="importarPd03APd04()">⚡ Traer días de RC.PD.03</button>
+            <div class="card-title">2. Saldos Automáticos por Calibre (RC.PD.03 − RC.PD.05)</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="loadPd04AutoData()">🔄 Actualizar Saldos</button>
           </div>
+          <p style="font-size:12px; color:var(--ink-muted); margin-bottom:10px;">
+            Registro <b>100% digital y automático</b>: calcula en vivo cuántos kilos quedan disponibles de cada calibre entre <b>RC.PD.03</b> (Pre-Limpieza) y <b>RC.PD.05</b> (Cilindros).
+          </p>
 
-          <!-- Acumulado por Calibre en Vivo -->
+          <!-- Saldos Disponibles por Calibre en Vivo -->
           <div class="saldos-strip" style="grid-template-columns: repeat(4, 1fr);">
-            <div class="saldo-cell"><div class="lbl">ACUM. LARGE</div><div class="num" id="pd04AcLarge">0 kg</div></div>
-            <div class="saldo-cell"><div class="lbl">ACUM. MEDIUM</div><div class="num" id="pd04AcMedium">0 kg</div></div>
-            <div class="saldo-cell"><div class="lbl">ACUM. MEZCLADA</div><div class="num" id="pd04AcMezclada">0 kg</div></div>
-            <div class="saldo-cell"><div class="lbl">ACUM. MIDGET</div><div class="num" id="pd04AcMidget">0 kg</div></div>
-            <div class="saldo-cell"><div class="lbl">ACUM. TINY</div><div class="num" id="pd04AcTiny">0 kg</div></div>
-            <div class="saldo-cell"><div class="lbl">ACUM. TIERRA</div><div class="num" id="pd04AcTierra">0 kg</div></div>
-            <div class="saldo-cell"><div class="lbl">ACUM. HUMEDAD</div><div class="num" id="pd04AcHum">0 kg</div></div>
-            <div class="saldo-cell"><div class="lbl">TOTAL + TIERRA</div><div class="num" style="color:#FDE68A;" id="pd04AcTotal">0 kg</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO LARGE</div><div class="num" id="pd04SdLarge">0 kg</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO MEDIUM</div><div class="num" id="pd04SdMedium">0 kg</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO MEZCLADA</div><div class="num" id="pd04SdMezclada">0 kg</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO MIDGET</div><div class="num" id="pd04SdMidget">0 kg</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO TINY</div><div class="num" id="pd04SdTiny">0 kg</div></div>
+            <div class="saldo-cell"><div class="lbl">CLASIF. (03)</div><div class="num" id="pd04Tot03">0 kg</div></div>
+            <div class="saldo-cell"><div class="lbl">CILIND. (05)</div><div class="num" id="pd04Tot05">0 kg</div></div>
+            <div class="saldo-cell"><div class="lbl">SALDO TOTAL</div><div class="num" style="color:#FDE68A;" id="pd04SdTotal">0 kg</div></div>
           </div>
 
-          <div class="form-grid" style="margin-bottom:12px;">
-            <div class="field"><label>Fecha Clasif. / Secado</label><input type="date" id="pd04Fecha"></div>
-            <div class="field"><label>Nº Zaranda</label><input type="number" id="pd04Zaranda" value="2" step="1"></div>
-          </div>
-
-          <div class="calibre-grid cols-5">
-            <div class="cal-box"><div class="cal-head"><span>LARGE</span><span class="cal-calc" id="pd04KgLarge">0 kg</span></div><div class="field"><label># Bolsas</label><input type="number" id="pd04BolLarge" step="1" min="0" placeholder="0" oninput="recalcPd04()"></div></div>
-            <div class="cal-box"><div class="cal-head"><span>MEDIUM</span><span class="cal-calc" id="pd04KgMedium">0 kg</span></div><div class="field"><label># Bolsas</label><input type="number" id="pd04BolMedium" step="1" min="0" placeholder="0" oninput="recalcPd04()"></div></div>
-            <div class="cal-box"><div class="cal-head"><span>MEZCLADA</span><span class="cal-calc" id="pd04KgMezclada">0 kg</span></div><div class="field"><label># Bolsas</label><input type="number" id="pd04BolMezclada" step="1" min="0" placeholder="0" oninput="recalcPd04()"></div></div>
-            <div class="cal-box"><div class="cal-head"><span>MIDGET</span><span class="cal-calc" id="pd04KgMidget">0 kg</span></div><div class="field"><label># Bolsas</label><input type="number" id="pd04BolMidget" step="1" min="0" placeholder="0" oninput="recalcPd04()"></div></div>
-            <div class="cal-box"><div class="cal-head"><span>TINY</span><span class="cal-calc" id="pd04KgTiny">0 kg</span></div><div class="field"><label># Bolsas</label><input type="number" id="pd04BolTiny" step="1" min="0" placeholder="0" oninput="recalcPd04()"></div></div>
-          </div>
-
-          <div class="form-grid" style="margin-bottom:12px;">
-            <div class="field"><label>TIERRA (Kg)</label><input type="number" id="pd04TierraKg" step="0.1" value="0" oninput="recalcPd04()"></div>
-            <div class="field"><label>HUMEDAD (Kg)</label><input type="number" id="pd04HumedadKg" step="0.1" value="0" oninput="recalcPd04()"></div>
-          </div>
-
-          <div class="resumen-box">
-            <div class="res-line"><span>Total Bolsas del Día</span><span class="val" id="pd04TotBol">0 bolsas</span></div>
-            <div class="res-line highlight"><span>TOTAL KILOS CLASIFICADOS HOY</span><span class="val" id="pd04TotKg">0 kg</span></div>
-            <div class="res-line"><span>Total Acumulado Lote (Clasif. + Tierra)</span><span class="val" id="pd04TotConTierra">0 kg</span></div>
-          </div>
+          <div id="pd04AutoTable" style="overflow-x:auto; margin-top:12px; border:1px solid var(--border); border-radius:10px;"></div>
 
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
             <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.04')">📊 Ver Hoja Excel</button>
-            <button type="button" class="btn btn-primary" id="btnSavePd04" onclick="guardarPd04()">💾 Guardar Día Digital</button>
+            <button type="button" class="btn btn-primary" id="btnSavePd04" onclick="guardarPd04()">💾 Guardar y Enviar RC.PD.04 a Drive</button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📋 Días en RC.PD.04 (<span id="pd04Count">0</span>)</div>
+            <div class="card-title">📋 Envíos a Drive de RC.PD.04 (<span id="pd04Count">0</span>)</div>
             <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.PD.04')">📊 Abrir Planilla Completa</button>
           </div>
-          <div id="pd04RowsList" style="font-size:13px; color:var(--ink-muted);">Sin días cargados para este lote.</div>
+          <div id="pd04RowsList" style="font-size:13px; color:var(--ink-muted);">Aún no se ha enviado el consolidado RC.PD.04 de este lote a Drive.</div>
         </div>
       </div>
 
@@ -1155,7 +1136,7 @@
             <div class="field"><label>P° Caldero (BAR)</label><input type="text" id="pd05Caldero" value="8-9"></div>
           </div>
 
-          <div class="field" style="margin-bottom:6px;"><label>Selecciona Cilindro para cargar su Ingreso (Kg, %H Ingreso, %H Salida)</label></div>
+          <div class="field" style="margin-bottom:6px;"><label>Asigna cualquier Cilindro (1, 2 o 3) directo en cada tipo de almendra (o cambia todos con los botones):</label></div>
           <div class="cil-tabs">
             <button type="button" class="cil-tab active" id="cilTab1" onclick="selectCilTab(1)"><span>Cilindro 1</span><small id="cilSum1">0 kg</small></button>
             <button type="button" class="cil-tab" id="cilTab2" onclick="selectCilTab(2)"><span>Cilindro 2</span><small id="cilSum2">0 kg</small></button>
@@ -1205,6 +1186,84 @@
       </div>
 
       <!-- ═══════════════════════════════════════════════════════════
+           3B) RC.PD.06 — SALIDA DE CILINDROS (INGRESO A DEPÓSITOS D-01..D-09)
+           ═══════════════════════════════════════════════════════════ -->
+      <div id="viewRcPd06" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. Salida de Cilindros — Ingreso a Depósito MPSC (RC.PD.06)</div>
+            <span class="chip green">Depósitos D-01 a D-09</span>
+          </div>
+
+          <div class="field" style="margin-bottom:10px;">
+            <label>Vincular con Corrida de RC.PD.05 (opcional para validar balance)</label>
+            <select id="pd06CorridaPicker" onchange="onPickPd06Corrida(this.value)"></select>
+          </div>
+
+          <div class="form-grid cols-4" style="margin-bottom:12px;">
+            <div class="field"><label>Fecha Ingreso</label><input type="date" id="pd06FechaIn"></div>
+            <div class="field"><label>Fecha Salida</label><input type="date" id="pd06FechaSal"></div>
+            <div class="field"><label>Hora Salida</label><input type="text" id="pd06HoraSal" placeholder="ej. 14:30"></div>
+            <div class="field"><label>Ingreso Cilindro Ref. (Kg)</label><input type="number" step="0.1" id="pd06IngresoRef" placeholder="ej. 12840" oninput="recalcPd06()"></div>
+          </div>
+
+          <div class="calibre-grid cols-4">
+            <div class="cal-box">
+              <div class="cal-head"><span>LARGE</span></div>
+              <div class="field" style="margin-bottom:5px;"><label>Depósito</label><select id="pd06LargeDep"><option>D-01</option><option>D-02</option><option>D-03</option><option>D-04</option><option>D-05</option><option>D-06</option><option>D-07</option><option>D-08</option><option>D-09</option></select></div>
+              <div class="form-grid"><div class="field"><label>Kg</label><input type="number" step="0.1" id="pd06LargeKg" placeholder="0" oninput="recalcPd06()"></div><div class="field"><label>%H</label><input type="number" step="0.1" id="pd06LargeH" value="12"></div></div>
+            </div>
+            <div class="cal-box">
+              <div class="cal-head"><span>MEDIUM</span></div>
+              <div class="field" style="margin-bottom:5px;"><label>Depósito</label><select id="pd06MediumDep"><option>D-01</option><option selected>D-02</option><option>D-03</option><option>D-04</option><option>D-05</option><option>D-06</option><option>D-07</option><option>D-08</option><option>D-09</option></select></div>
+              <div class="form-grid"><div class="field"><label>Kg</label><input type="number" step="0.1" id="pd06MediumKg" placeholder="0" oninput="recalcPd06()"></div><div class="field"><label>%H</label><input type="number" step="0.1" id="pd06MediumH" value="12"></div></div>
+            </div>
+            <div class="cal-box">
+              <div class="cal-head"><span>MIDGET</span></div>
+              <div class="field" style="margin-bottom:5px;"><label>Depósito</label><select id="pd06MidgetDep"><option>D-01</option><option>D-02</option><option selected>D-03</option><option>D-04</option><option>D-05</option><option>D-06</option><option>D-07</option><option>D-08</option><option>D-09</option></select></div>
+              <div class="form-grid"><div class="field"><label>Kg</label><input type="number" step="0.1" id="pd06MidgetKg" placeholder="0" oninput="recalcPd06()"></div><div class="field"><label>%H</label><input type="number" step="0.1" id="pd06MidgetH" value="12"></div></div>
+            </div>
+            <div class="cal-box">
+              <div class="cal-head"><span>TINY</span></div>
+              <div class="field" style="margin-bottom:5px;"><label>Depósito</label><select id="pd06TinyDep"><option>D-01</option><option>D-02</option><option>D-03</option><option selected>D-04</option><option>D-05</option><option>D-06</option><option>D-07</option><option>D-08</option><option>D-09</option></select></div>
+              <div class="form-grid"><div class="field"><label>Kg</label><input type="number" step="0.1" id="pd06TinyKg" placeholder="0" oninput="recalcPd06()"></div><div class="field"><label>%H</label><input type="number" step="0.1" id="pd06TinyH" value="12"></div></div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0 8px; flex-wrap:wrap; gap:6px;">
+            <div class="card-title" style="font-size:13.5px;">3. Mermas de Salida (D-Po / D-TO / Humedad)</div>
+            <button type="button" class="btn btn-sm btn-outline" onclick="autoCalcHumedadPd06()">⚡ Cuadrar Merma Humedad</button>
+          </div>
+          <div class="form-grid cols-4" style="margin-bottom:12px;">
+            <div class="field"><label>Podrida D-Po (Kg)</label><input type="number" step="0.1" id="pd06Podrida" value="0" oninput="recalcPd06()"></div>
+            <div class="field"><label>Tierra/Ombligos D-TO (Kg)</label><input type="number" step="0.1" id="pd06TierraOmbl" value="0" oninput="recalcPd06()"></div>
+            <div class="field"><label>Tierra/Cilindro D-TO (Kg)</label><input type="number" step="0.1" id="pd06TierraCil" value="0" oninput="recalcPd06()"></div>
+            <div class="field"><label>Merma Humedad (Kg)</label><input type="number" step="0.1" id="pd06MermaHum" value="0" oninput="recalcPd06()"></div>
+          </div>
+
+          <div class="resumen-box">
+            <div class="res-line"><span>Subtotal Almendra Buena (L+M+Mid+T)</span><span class="val" id="pd06SubBueno">0,00 kg</span></div>
+            <div class="res-line"><span>Total Mermas (Podrida + Tierra + Hum.)</span><span class="val" id="pd06TotMermas">0,00 kg</span></div>
+            <div class="res-line highlight"><span>TOTAL SALIDA DE CILINDROS</span><span class="val" id="pd06TotalKg">0,00 kg</span></div>
+            <div class="res-line"><span>Diferencia vs Ingreso RC.PD.05</span><span class="val" id="pd06DiffRef">—</span></div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.06')">📊 Ver Hoja Excel</button>
+            <button type="button" class="btn btn-primary" id="btnSavePd06" onclick="guardarPd06()">💾 Guardar Salida de Cilindro</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Salidas Registradas en este Lote (<span id="pd06Count">0</span>)</div>
+            <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.PD.06')">📊 Abrir Planilla Completa</button>
+          </div>
+          <div id="pd06RowsList" style="font-size:13px; color:var(--ink-muted);">Sin salidas de cilindros cargadas para este lote.</div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
            4) RC.PD.07 — INGRESO Y SALIDA DE MPSC A SANCOCHADO (KARDEX)
            ═══════════════════════════════════════════════════════════ -->
       <div id="viewRcPd07" style="display:none;">
@@ -1231,6 +1290,10 @@
 
           <!-- Modo A: INGRESO A DEPÓSITOS -->
           <div id="pd07FormIn">
+            <div class="field" style="margin-bottom:10px;">
+              <label>Traer Ingreso directo desde RC.PD.06 (opcional)</label>
+              <select id="pd07FromPd06Picker" onchange="onPickPd06ToPd07(this.value)"></select>
+            </div>
             <div class="field" style="margin-bottom:10px;"><label>Fecha Ingreso a Depósito</label><input type="date" id="pd07FechaIn"></div>
             <div class="calibre-grid cols-4">
               <div class="cal-box"><div class="cal-head"><span>LARGE</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InLarge" placeholder="0" oninput="recalcPd07()"></div></div>
@@ -1589,14 +1652,15 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="/js/core.js?v=30"></script>
+  <script src="/js/core.js?v=36"></script>
   <script src="/js/rc-pd-01.js?v=28"></script>
   <script src="/js/rc-pd-02.js?v=28"></script>
   <script src="/js/rc-pd-03.js?v=35"></script>
-  <script src="/js/rc-pd-04.js?v=28"></script>
-  <script src="/js/rc-pd-05.js?v=28"></script>
-  <script src="/js/rc-pd-07.js?v=28"></script>
-  <script src="/js/traz-excel.js?v=34"></script>
+  <script src="/js/rc-pd-04.js?v=36"></script>
+  <script src="/js/rc-pd-05.js?v=36"></script>
+  <script src="/js/rc-pd-06.js?v=36"></script>
+  <script src="/js/rc-pd-07.js?v=36"></script>
+  <script src="/js/traz-excel.js?v=36"></script>
   <script src="/js/calidad-cc.js?v=28"></script>
 </body>
 </html>

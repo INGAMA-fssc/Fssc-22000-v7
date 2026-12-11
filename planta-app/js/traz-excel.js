@@ -363,71 +363,96 @@ function buildPd03ExcelHtml() {
 
 function buildPd04ExcelHtml() {
   const hdr = getSharedHdr();
-  const cantLote = hdr.cantidad_kg_lote || 0;
-  let acL = 0, acM = 0, acZ = 0, acD = 0, acT = 0, acTi = 0, acH = 0;
-  let sBL = 0, sBM = 0, sBZ = 0, sBD = 0, sBT = 0, sBol = 0, sKg = 0;
+  const a = STATE.pd04Auto || { rows03: [], cilList: [], sum03: {}, sum05: {}, saldos: {} };
+  const rows03 = a.rows03 || [];
+  const cilList = a.cilList || [];
+  const maxLen = Math.max(rows03.length, cilList.length);
+  const s3 = a.sum03 || { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, tierra: 0, humedad: 0, totalKg: 0 };
+  const s5 = a.sum05 || { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, totalKg: 0 };
+  const sd = a.saldos || { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, totalKg: 0 };
 
-  const bodyRows = STATE.loteRows.map((r, idx) => {
-    const dp = r.datos_payload || {};
-    const bL = Number(dp.bLarge)||0, kL = Number(dp.kLarge ?? bL*60)||0;
-    const bM = Number(dp.bMed)||0,   kM = Number(dp.kMed ?? bM*60)||0;
-    const bZ = Number(dp.bMez)||0,   kZ = Number(dp.kMez ?? bZ*60)||0;
-    const bD = Number(dp.bMid)||0,   kD = Number(dp.kMid ?? bD*60)||0;
-    const bT = Number(dp.bTin)||0,   kT = Number(dp.kTin ?? bT*60)||0;
-    const ti = Number(dp.tierraKg ?? dp.otrosKg)||0, hu = Number(dp.humedadKg)||0;
-    const tB = bL + bM + bZ + bD + bT;
-    const tK = kL + kM + kZ + kD + kT || Number(r.kilos_salida) || 0;
-    acL+=kL; acM+=kM; acZ+=kZ; acD+=kD; acT+=kT; acTi+=ti; acH+=hu;
-    sBL+=bL; sBM+=bM; sBZ+=bZ; sBD+=bD; sBT+=bT; sBol+=tB; sKg+=tK;
-    return `<tr>
-      <td>${idx === 0 ? (hdr.lote_trazabilidad || '') : ''}</td>
-      <td>${idx === 0 ? (hdr.lote_proveedor || '') : ''}</td>
-      <td class="num">${idx === 0 && cantLote ? fmtNum(cantLote,1) : ''}</td>
-      <td class="num">${dp.zaranda ?? 2}</td>
-      <td>${r.fecha_registro}</td>
-      <td class="num">${bL}</td><td class="num">${fmtNum(kL,0)}</td>
-      <td class="num">${bM}</td><td class="num">${fmtNum(kM,0)}</td>
-      <td class="num">${bZ}</td><td class="num">${fmtNum(kZ,0)}</td>
-      <td class="num">${bD}</td><td class="num">${fmtNum(kD,0)}</td>
-      <td class="num">${bT}</td><td class="num">${fmtNum(kT,0)}</td>
-      <td class="num">${fmtNum(ti,1)}</td><td class="num">${fmtNum(hu,1)}</td>
-      <td class="num"><b>${tB}</b></td><td class="num"><b>${fmtNum(tK,0)}</b></td>
-      <td class="num">${fmtNum(acL,0)}</td><td class="num">${fmtNum(acM,0)}</td>
-      <td class="num">${fmtNum(acZ,0)}</td><td class="num">${fmtNum(acD,0)}</td>
-      <td class="num">${fmtNum(acT,0)}</td><td class="num">${fmtNum(acTi,1)}</td><td class="num">${fmtNum(acH,1)}</td>
+  let acL = 0, acM = 0, acZ = 0, acD = 0, acT = 0;
+  let cL = 0, cM = 0, cZ = 0, cD = 0, cT = 0;
+  let bodyRows = '';
+  for (let i = 0; i < maxLen; i++) {
+    const r3 = rows03[i];
+    const dp3 = r3 ? (r3.datos_payload || {}) : {};
+    const kL = Number(dp3.kLarge ?? (Number(dp3.bLarge) || 0) * 60) || 0;
+    const kM = Number(dp3.kMed ?? (Number(dp3.bMed) || 0) * 60) || 0;
+    const kZ = Number(dp3.kMez ?? (Number(dp3.bMez) || 0) * 60) || 0;
+    const kD = Number(dp3.kMid ?? (Number(dp3.bMid) || 0) * 60) || 0;
+    const kT = Number(dp3.kTin ?? (Number(dp3.bTin) || 0) * 60) || 0;
+    acL += kL; acM += kM; acZ += kZ; acD += kD; acT += kT;
+
+    const c5 = cilList[i] || {};
+    cL += Number(c5.large) || 0; cM += Number(c5.medium) || 0; cZ += Number(c5.mezclada) || 0;
+    cD += Number(c5.midget) || 0; cT += Number(c5.tiny) || 0;
+
+    bodyRows += `<tr>
+      <td>${r3 ? fmtDateLatam(dp3.fecha || r3.fecha_registro) : ''}</td>
+      <td class="num">${kL ? fmtNum(kL, 0) : ''}</td>
+      <td class="num">${kM ? fmtNum(kM, 0) : ''}</td>
+      <td class="num">${kZ ? fmtNum(kZ, 0) : ''}</td>
+      <td class="num">${kD ? fmtNum(kD, 0) : ''}</td>
+      <td class="num">${kT ? fmtNum(kT, 0) : ''}</td>
+      <td>${c5.fecha ? fmtDateLatam(c5.fecha) : ''}</td>
+      <td class="num">${c5.large ? `${fmtNum(c5.large, 0)} (${c5.largeCil})` : ''}</td>
+      <td class="num">${c5.medium ? `${fmtNum(c5.medium, 0)} (${c5.mediumCil})` : ''}</td>
+      <td class="num">${c5.mezclada ? `${fmtNum(c5.mezclada, 0)} (${c5.mezcladaCil})` : ''}</td>
+      <td class="num">${c5.midget ? `${fmtNum(c5.midget, 0)} (${c5.midgetCil})` : ''}</td>
+      <td class="num">${c5.tiny ? `${fmtNum(c5.tiny, 0)} (${c5.tinyCil})` : ''}</td>
+      <td class="num"><b>${fmtNum(acL - cL, 0)}</b></td>
+      <td class="num"><b>${fmtNum(acM - cM, 0)}</b></td>
+      <td class="num"><b>${fmtNum(acZ - cZ, 0)}</b></td>
+      <td class="num"><b>${fmtNum(acD - cD, 0)}</b></td>
+      <td class="num"><b>${fmtNum(acT - cT, 0)}</b></td>
     </tr>`;
-  }).join('');
-
-  const lastDp04 = (STATE.loteRows[STATE.loteRows.length - 1] || {}).datos_payload || {};
-  const fCtrl04 = STATE.currentFirma || lastDp04.firma_control || null;
-  const fSeg04 = lastDp04.firma_seguimiento || null;
+  }
   return `
     <table class="cp-sheet">
-      <tr><th colspan="5">BENEFICIADORA INGAMA</th><th colspan="15">PRE-LIMPIEZA Y CLASIFICADO DIGITAL (CONSOLIDADO POR CALIBRE)</th><th colspan="6">RC.PD.04 · Rev. 01</th></tr>
-      <tr><td colspan="13"><b>Resp. Control:</b> ${hdr.responsable_control || '—'} · ${renderFirmaImgHtml(fCtrl04, 'Sin firmar')}</td><td colspan="13"><b>Resp. Seguimiento:</b> ${hdr.responsable_seguimiento || '—'} · ${renderFirmaImgHtml(fSeg04, '⏳ Pendiente autorización')}</td></tr>
+      <tr><th colspan="4">BENEFICIADORA INGAMA</th><th colspan="9">PRE-LIMPIEZA Y CLASIFICADO DIGITAL — KARDEX DE SALDOS POR CALIBRE</th><th colspan="4">RC.PD.04 · Rev. 01</th></tr>
+      <tr><td colspan="6"><b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="5"><b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'}</td><td colspan="6"><b>Cant. Lote:</b> ${fmtNum(hdr.cantidad_kg_lote, 2)} kg</td></tr>
       <tr>
-        <th colspan="5">DATOS DE INGRESO MP</th>
-        <th colspan="14">ALMENDRA PRE-LIMPIEZA Y CLASIFICADA POR DÍA (RC.PD.03)</th>
-        <th colspan="7">ALMENDRA CLASIFICADA ACUMULADA [Kg]</th>
+        <th colspan="6">CLASIFICADO EN RC.PD.03 [Kg]</th>
+        <th colspan="6">INGRESO A CILINDROS RC.PD.05 [Kg (Cil.)]</th>
+        <th colspan="5">SALDO DISPONIBLE MPHC [Kg]</th>
       </tr>
       <tr class="subhead">
-        <th>Lote Traz.</th><th>Lote Prov.</th><th>Cant. MPH</th><th>Zar.</th><th>Fecha</th>
-        <th>L Bol</th><th>L Kg</th><th>M Bol</th><th>M Kg</th><th>Mez Bol</th><th>Mez Kg</th><th>Mid Bol</th><th>Mid Kg</th><th>Tin Bol</th><th>Tin Kg</th>
-        <th>Tierra</th><th>Hum.</th><th>T.Bol</th><th>T.Kg</th>
-        <th>LARGE</th><th>MEDIUM</th><th>MEZCLADA</th><th>MIDGET</th><th>TINY</th><th>TIERRA</th><th>HUM.</th>
+        <th>Fecha</th><th>LARGE</th><th>MEDIUM</th><th>MEZCL.</th><th>MIDGET</th><th>TINY</th>
+        <th>Fecha</th><th>LARGE</th><th>MEDIUM</th><th>MEZCL.</th><th>MIDGET</th><th>TINY</th>
+        <th>LARGE</th><th>MEDIUM</th><th>MEZCL.</th><th>MIDGET</th><th>TINY</th>
       </tr>
-      ${bodyRows || '<tr><td colspan="26" style="text-align:center; padding:18px;">Sin días en RC.PD.04 aún</td></tr>'}
+      ${bodyRows || '<tr><td colspan="17" style="text-align:center; padding:18px;">Sin datos en RC.PD.03 o RC.PD.05 aún</td></tr>'}
       <tr class="tot">
-        <td colspan="5">TOTAL LOTE</td>
-        <td class="num">${sBL}</td><td class="num">${fmtNum(acL,0)}</td>
-        <td class="num">${sBM}</td><td class="num">${fmtNum(acM,0)}</td>
-        <td class="num">${sBZ}</td><td class="num">${fmtNum(acZ,0)}</td>
-        <td class="num">${sBD}</td><td class="num">${fmtNum(acD,0)}</td>
-        <td class="num">${sBT}</td><td class="num">${fmtNum(acT,0)}</td>
-        <td class="num">${fmtNum(acTi,1)}</td><td class="num">${fmtNum(acH,1)}</td>
-        <td class="num">${sBol}</td><td class="num">${fmtNum(sKg,0)}</td>
-        <td colspan="7">TOTAL + TIERRA: ${fmtNum(sKg + acTi, 1)} kg</td>
+        <td>TOTAL</td>
+        <td class="num">${fmtNum(s3.large, 0)}</td><td class="num">${fmtNum(s3.medium, 0)}</td><td class="num">${fmtNum(s3.mezclada, 0)}</td><td class="num">${fmtNum(s3.midget, 0)}</td><td class="num">${fmtNum(s3.tiny, 0)}</td>
+        <td>CILIND.</td>
+        <td class="num">${fmtNum(s5.large, 0)}</td><td class="num">${fmtNum(s5.medium, 0)}</td><td class="num">${fmtNum(s5.mezclada, 0)}</td><td class="num">${fmtNum(s5.midget, 0)}</td><td class="num">${fmtNum(s5.tiny, 0)}</td>
+        <td class="num">${fmtNum(sd.large, 0)}</td><td class="num">${fmtNum(sd.medium, 0)}</td><td class="num">${fmtNum(sd.mezclada, 0)}</td><td class="num">${fmtNum(sd.midget, 0)}</td><td class="num">${fmtNum(sd.tiny, 0)}</td>
       </tr>
+    </table>`;
+}
+
+function buildPd06ExcelHtml() {
+  const hdr = getSharedHdr();
+  const blocks = (STATE.loteRows || []).map((r, idx) => {
+    const dp = r.datos_payload || {};
+    const L = dp.large || {}, M = dp.medium || {}, D = dp.midget || {}, T = dp.tiny || {};
+    return `
+      <tr><th colspan="7" style="background:#EDEDED; color:#000;">Salida #${idx + 1} · Fecha Ingreso: ${fmtDateLatam(dp.fecha_ingreso || r.fecha_registro)} · Fecha Salida: ${fmtDateLatam(dp.fecha_salida || r.fecha_registro)} ${dp.hora_salida ? '· Hora: ' + dp.hora_salida : ''}</th></tr>
+      <tr class="subhead"><th>Calibre / Concepto</th><th>Depósito</th><th>Kg</th><th>% H</th><th>Podrida D-Po</th><th>Tierra D-TO</th><th>Merma Hum.</th></tr>
+      <tr><td><b>LARGE</b></td><td>${L.dep || 'D-01'}</td><td class="num">${fmtNum(L.kg, 1)}</td><td class="num">${L.h ?? ''}%</td><td></td><td></td><td></td></tr>
+      <tr><td><b>MEDIUM</b></td><td>${M.dep || 'D-02'}</td><td class="num">${fmtNum(M.kg, 1)}</td><td class="num">${M.h ?? ''}%</td><td></td><td></td><td></td></tr>
+      <tr><td><b>MIDGET</b></td><td>${D.dep || 'D-03'}</td><td class="num">${fmtNum(D.kg, 1)}</td><td class="num">${D.h ?? ''}%</td><td></td><td></td><td></td></tr>
+      <tr><td><b>TINY</b></td><td>${T.dep || 'D-04'}</td><td class="num">${fmtNum(T.kg, 1)}</td><td class="num">${T.h ?? ''}%</td><td></td><td></td><td></td></tr>
+      <tr><td>Podrida / Tierra / Humedad</td><td>D-Po / D-TO</td><td></td><td></td><td class="num">${fmtNum(dp.podrida, 1)}</td><td class="num">${fmtNum((Number(dp.tierraOmbl)||0)+(Number(dp.tierraCil)||0), 1)}</td><td class="num">${fmtNum(dp.mermaHum, 1)}</td></tr>
+      <tr class="tot"><td colspan="2">TOTAL SALIDA #${idx + 1}</td><td class="num">${fmtNum(dp.subBueno ?? r.kilos_salida, 1)}</td><td>Bueno</td><td colspan="3" class="num">TOTAL GENERAL: ${fmtNum(dp.totalKg ?? r.kilos_entrada, 1)} kg</td></tr>`;
+  }).join('');
+  return `
+    <table class="cp-sheet">
+      <tr><th colspan="2">BENEFICIADORA INGAMA</th><th colspan="3">SALIDA DE CILINDROS — INGRESO A DEPÓSITO MPSC</th><th colspan="2">RC.PD.06 · Rev. 01</th></tr>
+      <tr><td colspan="3"><b>Lote Prov.:</b> ${hdr.lote_proveedor || '—'}</td><td colspan="2"><b>Lote Traz.:</b> ${hdr.lote_trazabilidad || '—'}</td><td colspan="2"><b>Carac.:</b> ${hdr.caracteristica}</td></tr>
+      ${blocks || '<tr><td colspan="7" style="text-align:center; padding:18px;">Sin salidas registradas en RC.PD.06 aún</td></tr>'}
     </table>`;
 }
 
@@ -639,6 +664,7 @@ function openExcelPreview(code) {
     if (code === 'RC.PD.03') html = buildPd03ExcelHtml();
     if (code === 'RC.PD.04') html = buildPd04ExcelHtml();
     if (code === 'RC.PD.05') html = buildPd05ExcelHtml();
+    if (code === 'RC.PD.06') html = buildPd06ExcelHtml();
     if (code === 'RC.PD.07') html = buildPd07ExcelHtml();
     if (code === 'RC.CC.1.1') html = buildCc11ExcelHtml();
     if (code === 'RC.CC.14') html = buildCc14ExcelHtml();

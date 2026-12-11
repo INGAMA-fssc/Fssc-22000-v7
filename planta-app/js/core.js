@@ -18,7 +18,7 @@ function getDriveSheetId(codigo) {
   if (cat && cat.drive_spreadsheet_id) return String(cat.drive_spreadsheet_id).trim();
   return DRIVE_SHEET_IDS_2027[codigo] || null;
 }
-const LOTE_BASED_REGS = ['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.07', 'RC.CC.1.1', 'RC.CC.14', 'RC.CC.17'];
+const LOTE_BASED_REGS = ['RC.PD.03', 'RC.PD.04', 'RC.PD.05', 'RC.PD.06', 'RC.PD.07', 'RC.CC.1.1', 'RC.CC.14', 'RC.CC.17'];
 const SESSION_KEY = 'ingama_planta_user_v1';
 const SHARED_HEADER_KEY = 'ingama_shared_lote_hdr_v1';
 const CP_HEADER_DRAFT_KEY = 'ingama_cp_hdr_draft_v1';
@@ -307,7 +307,7 @@ function renderDrawerList() {
 }
 
 // ── Barra de acciones inferior: Guardar / Hoja Excel / Recientes (solo interfaz) ──
-const SAVE_BTN_BY_REG = { 'RC.PD.01': 'btnGuardarCp', 'RC.PD.02': 'btnSavePd02', 'RC.PD.03': 'btnSavePd03', 'RC.PD.04': 'btnSavePd04', 'RC.PD.05': 'btnSavePd05', 'RC.PD.07': 'btnSavePd07', 'RC.CC.1.1': 'btnSaveCc11', 'RC.CC.14': 'btnSaveCc14', 'RC.CC.17': 'btnSaveCc17', '__GENERIC__': 'btnSaveGeneric' };
+const SAVE_BTN_BY_REG = { 'RC.PD.01': 'btnGuardarCp', 'RC.PD.02': 'btnSavePd02', 'RC.PD.03': 'btnSavePd03', 'RC.PD.04': 'btnSavePd04', 'RC.PD.05': 'btnSavePd05', 'RC.PD.06': 'btnSavePd06', 'RC.PD.07': 'btnSavePd07', 'RC.CC.1.1': 'btnSaveCc11', 'RC.CC.14': 'btnSaveCc14', 'RC.CC.17': 'btnSaveCc17', '__GENERIC__': 'btnSaveGeneric' };
 
 function openRecentSheet() {
   const code = STATE.selectedReg && STATE.selectedReg.codigo_registro;
@@ -359,7 +359,7 @@ function renderBottomNav() {
   const saveLbl = real.textContent.trim() || '💾 Guardar';
   const signed = Boolean(STATE.currentFirma);
   const showRec = (code === 'RC.PD.01' || code === 'RC.PD.02');
-  const showSign = (code !== 'RC.PD.02' && code !== 'RC.CC.1.1');
+  const showSign = (code !== 'RC.PD.02' && code !== 'RC.PD.04' && code !== 'RC.CC.1.1');
   nav.innerHTML =
     (showRec ? `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="openRecentSheet()">📁<span>Recientes</span></button>` : '') +
     `<button type="button" class="btn btn-outline ab-btn ab-small" onclick="actionBarExcel()">📊<span>Hoja</span></button>` +
@@ -702,7 +702,7 @@ function openTrazabilidadView() {
   renderDrawerList();
   document.getElementById('hdrCodeBadge').textContent = 'TRZ';
   document.getElementById('hdrRegTitle').textContent = '🔀 Trazabilidad de Lotes (01 → 03 → 05 → 07)';
-  ['viewRcPd01', 'viewRcPd02', 'viewRcPd03', 'viewRcPd04', 'viewRcPd05', 'viewRcPd07', 'viewRcCc1_1', 'viewRcCc14', 'viewRcCc17', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
+  ['viewRcPd01', 'viewRcPd02', 'viewRcPd03', 'viewRcPd04', 'viewRcPd05', 'viewRcPd06', 'viewRcPd07', 'viewRcCc1_1', 'viewRcCc14', 'viewRcCc17', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -721,7 +721,7 @@ function selectRegistro(codigo) {
   document.getElementById('hdrCodeBadge').textContent = codigo.replace(/^RC\.(PD|CC|PP)\./, '');
   document.getElementById('hdrRegTitle').textContent = `${codigo} — ${STATE.selectedReg.nombre}`;
 
-  ['viewRcPd01', 'viewRcPd02', 'viewRcPd03', 'viewRcPd04', 'viewRcPd05', 'viewRcPd07', 'viewRcCc1_1', 'viewRcCc14', 'viewRcCc17', 'viewTrazabilidad', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
+  ['viewRcPd01', 'viewRcPd02', 'viewRcPd03', 'viewRcPd04', 'viewRcPd05', 'viewRcPd06', 'viewRcPd07', 'viewRcCc1_1', 'viewRcCc14', 'viewRcCc17', 'viewTrazabilidad', 'viewGenericRc', 'sharedLoteHeaderCard', 'sharedEditingBanner'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -743,6 +743,11 @@ function selectRegistro(codigo) {
     if (codigo === 'RC.PD.03') document.getElementById('viewRcPd03').style.display = 'block';
     if (codigo === 'RC.PD.04') document.getElementById('viewRcPd04').style.display = 'block';
     if (codigo === 'RC.PD.05') { document.getElementById('viewRcPd05').style.display = 'block'; renderCilInputs(); }
+    if (codigo === 'RC.PD.06') {
+      document.getElementById('viewRcPd06').style.display = 'block';
+      const fi = document.getElementById('pd06FechaIn'); if (fi && !fi.value) fi.value = todayISO();
+      const fs = document.getElementById('pd06FechaSal'); if (fs && !fs.value) fs.value = todayISO();
+    }
     if (codigo === 'RC.PD.07') document.getElementById('viewRcPd07').style.display = 'block';
     if (codigo === 'RC.CC.1.1') { document.getElementById('viewRcCc1_1').style.display = 'block'; initCc11Defaults(); }
     if (codigo === 'RC.CC.14') { document.getElementById('viewRcCc14').style.display = 'block'; initCc14Defaults(); }
@@ -1114,9 +1119,10 @@ function refreshCurrentRegCalculations() {
   if (!STATE.selectedReg) return;
   const c = STATE.selectedReg.codigo_registro;
   if (c === 'RC.PD.03') { renderPd03List(); recalcPd03(); }
-  if (c === 'RC.PD.04') { renderPd04List(); recalcPd04(); }
-  if (c === 'RC.PD.05') { renderPd05List(); recalcPd05(); }
-  if (c === 'RC.PD.07') { renderPd07List(); recalcPd07(); }
+  if (c === 'RC.PD.04') { loadPd04AutoData(); }
+  if (c === 'RC.PD.05') { renderPd05List(); refreshPd05AvailableSaldos(); recalcPd05(); }
+  if (c === 'RC.PD.06') { loadPd06CorridasPicker(); renderPd06List(); recalcPd06(); }
+  if (c === 'RC.PD.07') { loadPd06PickerForPd07(); renderPd07List(); recalcPd07(); }
   if (c === 'RC.CC.1.1') { loadCc11LotCpsPicker(); renderCc11List(); recalcCc11(); }
   if (c === 'RC.CC.14') { renderCc14List(); recalcCc14(); }
   if (c === 'RC.CC.17') { renderCc17List(); recalcCc17(); }

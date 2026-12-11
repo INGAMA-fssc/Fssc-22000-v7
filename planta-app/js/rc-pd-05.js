@@ -1,36 +1,91 @@
 // ═══════════════════════════════════════════════════════════
-// 3) LÓGICA QUIRÚRGICA RC.PD.05 (CILINDROS 1, 2, 3 — PPRO-03)
+// 3) LÓGICA QUIRÚRGICA RC.PD.05 (CILINDRO LIBRE POR CALIBRE + SALDOS RC.PD.04)
 // ═══════════════════════════════════════════════════════════
+STATE.pd05CalCil = { large: 1, medium: 1, mezclada: 1, midget: 1, tiny: 1 };
+STATE.pd05AvailBase = { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0 };
+
 function selectCilTab(n) {
   STATE.activeCil = n;
-  [1, 2, 3].forEach(c => document.getElementById(`cilTab${c}`).classList.toggle('active', c === n));
+  [1, 2, 3].forEach(c => {
+    const el = document.getElementById(`cilTab${c}`);
+    if (el) el.classList.toggle('active', c === n);
+  });
+  CALIBRES_5.forEach(cal => { STATE.pd05CalCil[cal.key] = n; });
   renderCilInputs();
 }
 
+function setCalibreCilindro(calKey, cilNum) {
+  STATE.pd05CalCil[calKey] = Number(cilNum) || 1;
+  renderCilInputs();
+}
+
+async function refreshPd05AvailableSaldos() {
+  const hdr = getSharedHdr();
+  if (!hdr.lote_proveedor || typeof computePd04BalancesForLot !== 'function') return;
+  try {
+    const b = await computePd04BalancesForLot(hdr.lote_proveedor);
+    // Si estamos editando una corrida, sumamos de vuelta sus pesos para ver el disponible real
+    const base = { ...b.saldos };
+    if (STATE.editingRowId && STATE.editingRowReg === 'RC.PD.05') {
+      const ed = STATE.loteRows.find(r => r.id === STATE.editingRowId);
+      const cils = (ed && ed.datos_payload && ed.datos_payload.cilindros) || {};
+      [1, 2, 3].forEach(c => {
+        CALIBRES_5.forEach(cal => {
+          base[cal.key] += Number((cils[c] && cils[c][cal.key] && cils[c][cal.key].peso) || 0);
+        });
+      });
+    }
+    STATE.pd05AvailBase = base;
+    renderCilInputs();
+  } catch (_) {}
+}
+
 function renderCilInputs() {
-  const c = STATE.activeCil;
-  document.getElementById('pd05CilBody').innerHTML = CALIBRES_5.map(cal => {
-    const d = STATE.cilData[c][cal.key];
+  const body = document.getElementById('pd05CilBody');
+  if (!body) return;
+  const rom = { 1: 'I', 2: 'II', 3: 'III' };
+  body.innerHTML = CALIBRES_5.map(cal => {
+    const activeC = STATE.pd05CalCil[cal.key] || 1;
+    const d = (STATE.cilData[activeC] && STATE.cilData[activeC][cal.key]) || { peso: '', h_in: '', h_out: '' };
+    const otherCils = [1, 2, 3]
+      .filter(c => c !== activeC && (parseFloat(STATE.cilData[c][cal.key].peso) || 0) > 0)
+      .map(c => `Cil.${rom[c]}: ${fmtNum(STATE.cilData[c][cal.key].peso, 0)}kg`)
+      .join(' · ');
+    const usedNow = [1, 2, 3].reduce((a, c) => a + (parseFloat(STATE.cilData[c][cal.key].peso) || 0), 0);
+    const disp = (STATE.pd05AvailBase[cal.key] || 0) - usedNow;
+    const dispColor = disp < -0.01 ? '#DC2626' : (disp === 0 ? '#059669' : 'var(--primary)');
     return `
       <div class="cal-box">
-        <div class="cal-head"><span>${cal.label} (Cil. ${c})</span></div>
+        <div class="cal-head">
+          <span>${cal.label}</span>
+          <span class="cal-calc" style="color:${dispColor};" title="Saldo restante de RC.PD.03 después de esta carga">Disp: ${fmtNum(disp, 0)} kg</span>
+        </div>
         <div class="field" style="margin-bottom:6px;">
-          <label>Peso Ingreso (Kg)</label>
+          <label>Cilindro para ${cal.label}</label>
+          <select onchange="setCalibreCilindro('${cal.key}', this.value)" style="padding:6px 8px; font-weight:700;">
+            <option value="1" ${activeC === 1 ? 'selected' : ''}>Cilindro 1 (I)</option>
+            <option value="2" ${activeC === 2 ? 'selected' : ''}>Cilindro 2 (II)</option>
+            <option value="3" ${activeC === 3 ? 'selected' : ''}>Cilindro 3 (III)</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:6px;">
+          <label>Peso Ingreso Cil.${rom[activeC]} (Kg)</label>
           <input type="number" step="0.1" value="${d.peso}" placeholder="0"
-                 oninput="onCilInput(${c}, '${cal.key}', 'peso', this.value)">
+                 oninput="onCilInput(${activeC}, '${cal.key}', 'peso', this.value)">
         </div>
         <div class="form-grid">
           <div class="field">
             <label>%H Ing.</label>
             <input type="number" step="0.1" value="${d.h_in}" placeholder="22"
-                   oninput="onCilInput(${c}, '${cal.key}', 'h_in', this.value)">
+                   oninput="onCilInput(${activeC}, '${cal.key}', 'h_in', this.value)">
           </div>
           <div class="field">
             <label>%H Sal.</label>
             <input type="number" step="0.1" value="${d.h_out}" placeholder="15"
-                   oninput="onCilInput(${c}, '${cal.key}', 'h_out', this.value)">
+                   oninput="onCilInput(${activeC}, '${cal.key}', 'h_out', this.value)">
           </div>
         </div>
+        ${otherCils ? `<div style="font-size:10.5px; color:#059669; font-weight:700; margin-top:4px;">+ También cargado: ${otherCils}</div>` : ''}
       </div>`;
   }).join('');
   recalcPd05();
@@ -104,10 +159,14 @@ function editPd05(idx) {
   document.getElementById('pd05Caldero').value = dp.presion_caldero || '8-9';
   resetCilData();
   if (dp.cilindros) {
+    CALIBRES_5.forEach(cal => { STATE.pd05CalCil[cal.key] = 1; });
     [1, 2, 3].forEach(c => {
       CALIBRES_5.forEach(cal => {
         if (dp.cilindros[c] && dp.cilindros[c][cal.key]) {
           STATE.cilData[c][cal.key] = { ...dp.cilindros[c][cal.key] };
+          if ((parseFloat(dp.cilindros[c][cal.key].peso) || 0) > 0) {
+            STATE.pd05CalCil[cal.key] = c;
+          }
         }
       });
     });
@@ -120,8 +179,8 @@ function editPd05(idx) {
   document.getElementById('sharedEditingBanner').style.display = 'flex';
   document.getElementById('btnSavePd05').textContent = '💾 Actualizar Corrida';
   loadFirmaFromPayload(dp);
-  selectCilTab(1);
-  recalcPd05();
+  refreshPd05AvailableSaldos();
+  renderCilInputs();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   showToast(`✏️ Corrida #${dp.proceso_numero ?? (idx + 1)} cargada para editar`);
 }
@@ -138,7 +197,6 @@ async function guardarPd05() {
   const fechaIn = document.getElementById('pd05FechaIn').value || todayISO();
   const fechaOut = document.getElementById('pd05FechaOut').value || fechaIn;
   const caldero = document.getElementById('pd05Caldero').value.trim();
-
   const payload = {
     ...hdr,
     proceso_numero: procNum,
@@ -152,17 +210,17 @@ async function guardarPd05() {
   };
   const rowBodyBase = {
     codigo_registro: 'RC.PD.05',
-    fecha_registro: fechaIn,
-    planilla: `CIL-${procNum}`,
+    fecha_registro: fechaOut,
+    planilla: `PROC-${procNum}`,
     responsable_control: hdr.responsable_control || STATE.user.nombre,
     responsable_seguimiento: STATE.user.nombre,
     kilos_entrada: m.totIngreso,
     kilos_salida: m.pesoBueno,
     merma_kg: m.mermaKg,
     merma_pct: m.mermaPct,
-    datos_payload: payload,
     cumple_norma: !m.outOfRange,
-    alertas_desvios: m.outOfRange ? ['%H Salida fuera de 12%-18% (PPRO-03)'] : [],
+    alertas_desvios: m.outOfRange ? ['PPRO-03: % Humedad de Salida fuera de 12-18%'] : [],
+    datos_payload: payload,
     estado_drive: 'PENDIENTE',
     drive_tab_name: hdr.lote_proveedor,
     origen: 'APP_WEB',
@@ -171,7 +229,7 @@ async function guardarPd05() {
   const btn = document.getElementById('btnSavePd05');
   btn.disabled = true; btn.textContent = isEditing ? '⏳ Actualizando...' : '⏳ Guardando...';
   try {
-    const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, null);
+    const loteId = await ensureLoteId(hdr.lote_proveedor, hdr.lote_trazabilidad, hdr.caracteristica, hdr.cantidad_kg_lote);
     let rowId = STATE.editingRowId;
     if (isEditing) {
       await sbFetch(`registros_produccion?id=eq.${encodeURIComponent(rowId)}`, {
@@ -194,27 +252,23 @@ async function guardarPd05() {
       showToast(isEditing ? `✅ Corrida #${procNum} actualizada en Supabase (Drive pendiente)` : `✅ Corrida #${procNum} guardada en Supabase (Drive pendiente)`);
     }
     cancelEditRow(true);
-    document.getElementById('pd05Proceso').value = procNum + 1;
+    if (!isEditing) document.getElementById('pd05Proceso').value = procNum + 1;
     resetCilData();
-    document.getElementById('pd05PesoBueno').value = '';
-    document.getElementById('pd05Negra').value = '0';
-    document.getElementById('pd05Impurezas').value = '0';
-    document.getElementById('pd05HumedadKg').value = '0';
-    selectCilTab(1);
+    ['pd05PesoBueno'].forEach(id => document.getElementById(id).value = '');
+    ['pd05Negra', 'pd05Impurezas', 'pd05HumedadKg'].forEach(id => document.getElementById(id).value = '0');
     toggleSharedHeader(false);
     await loadLoteRowsForCurrentReg();
+    await refreshPd05AvailableSaldos();
   } catch (err) {
     if (!isEditing && (!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message)))) {
       enqueueOfflineReg('RC.PD.05', hdr, rowBodyBase, payload);
-      showToast(`📱 Sin internet: Corrida #${procNum} guardada en el celular. Se enviará al reconectar.`);
+      showToast(`📱 Sin internet: Corrida #${procNum} RC.PD.05 guardada en el celular.`);
       document.getElementById('pd05Proceso').value = procNum + 1;
       resetCilData();
-      document.getElementById('pd05PesoBueno').value = '';
-      document.getElementById('pd05Negra').value = '0';
-      document.getElementById('pd05Impurezas').value = '0';
-      document.getElementById('pd05HumedadKg').value = '0';
+      ['pd05PesoBueno'].forEach(id => document.getElementById(id).value = '');
+      ['pd05Negra', 'pd05Impurezas', 'pd05HumedadKg'].forEach(id => document.getElementById(id).value = '0');
       clearCurrentFirma();
-      selectCilTab(1);
+      renderCilInputs();
     } else {
       showToast('Error: ' + err.message, true);
     }
@@ -226,21 +280,24 @@ async function guardarPd05() {
 function renderPd05List() {
   document.getElementById('pd05Count').textContent = STATE.loteRows.length;
   const box = document.getElementById('pd05RowsList');
-  if (!STATE.loteRows.length) { box.innerHTML = 'Sin corridas cargadas para este lote.'; return; }
-  if (!(STATE.editingRowId && STATE.editingRowReg === 'RC.PD.05')) {
-    document.getElementById('pd05Proceso').value = STATE.loteRows.length + 1;
+  if (!STATE.loteRows.length) {
+    box.innerHTML = 'Sin corridas cargadas para este lote.';
+    document.getElementById('pd05Proceso').value = 1;
+    return;
   }
+  const maxProc = Math.max(...STATE.loteRows.map(r => Number((r.datos_payload || {}).proceso_numero) || 0), STATE.loteRows.length);
+  document.getElementById('pd05Proceso').value = maxProc + 1;
   box.innerHTML = STATE.loteRows.map((r, i) => {
     const dp = r.datos_payload || {};
+    const m = dp.metricas || {};
     const synced = r.estado_drive === 'SINCRONIZADO';
     return `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;">
         <div>
-          <strong>Corrida #${dp.proceso_numero ?? (i + 1)}</strong> (${r.fecha_registro})
+          <strong>Corrida #${dp.proceso_numero ?? (i + 1)}</strong> (${fmtDateLatam(dp.fecha_ingreso || r.fecha_registro)} → ${fmtDateLatam(dp.fecha_salida || r.fecha_registro)})
           <span class="chip ${synced ? 'green' : 'warn'}" style="margin-left:4px;">${synced ? '✅ Drive' : '⏳ Pendiente'}</span>
-          ${r.cumple_norma === false ? '<span class="chip danger">DESVÍO PPRO-03</span>' : ''}
           <div style="font-size:11.5px; color:var(--ink-muted); font-family:'JetBrains Mono',monospace;">
-            Ing: ${fmtNum(r.kilos_entrada, 0)} kg → Bueno: <b>${fmtNum(r.kilos_salida, 0)} kg</b> · Merma: ${fmtNum(r.merma_kg, 0)} kg (${fmtNum(r.merma_pct, 1)}%)
+            Ing: <b>${fmtNum(r.kilos_entrada, 1)} kg</b> · Bueno: <b>${fmtNum(r.kilos_salida, 1)} kg</b> · Merma: <b>${fmtNum(m.mermaPct ?? r.merma_pct, 2)}%</b>
           </div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -251,4 +308,3 @@ function renderPd05List() {
       </div>`;
   }).join('');
 }
-

@@ -1,6 +1,37 @@
 // ═══════════════════════════════════════════════════════════
 // 4) LÓGICA QUIRÚRGICA RC.PD.07 (KARDEX DEPÓSITO ↔ SANCOCHADO)
 // ═══════════════════════════════════════════════════════════
+STATE.pd07Salidas06 = [];
+async function loadPd06PickerForPd07() {
+  const sel = document.getElementById('pd07FromPd06Picker');
+  if (!sel) return;
+  const lp = (document.getElementById('shLoteProv').value || '').trim();
+  if (!lp) { sel.innerHTML = '<option value="">Selecciona un lote arriba primero</option>'; return; }
+  try {
+    const rows = await sbFetch(`registros_produccion?select=*&codigo_registro=eq.RC.PD.06&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`);
+    STATE.pd07Salidas06 = rows || [];
+    sel.innerHTML = '<option value="">📥 Jalar Ingreso desde RC.PD.06 (opcional)</option>' +
+      STATE.pd07Salidas06.map((r, i) => {
+        const dp = r.datos_payload || {};
+        return `<option value="${i}">Salida #${i + 1} (${fmtDateLatam(dp.fecha_salida || r.fecha_registro)}) · Bueno: ${fmtNum(dp.subBueno ?? r.kilos_salida, 1)} kg</option>`;
+      }).join('');
+  } catch (_) {}
+}
+function onPickPd06ToPd07(idxStr) {
+  if (idxStr === '') return;
+  const r = STATE.pd07Salidas06[Number(idxStr)];
+  if (!r) return;
+  const dp = r.datos_payload || {};
+  setPd07Mode('INGRESO');
+  document.getElementById('pd07FechaIn').value = dp.fecha_salida || r.fecha_registro || todayISO();
+  document.getElementById('pd07InLarge').value = (dp.large && dp.large.kg) || '';
+  document.getElementById('pd07InMedium').value = (dp.medium && dp.medium.kg) || '';
+  document.getElementById('pd07InMidget').value = (dp.midget && dp.midget.kg) || '';
+  document.getElementById('pd07InTiny').value = (dp.tiny && dp.tiny.kg) || '';
+  recalcPd07();
+  showToast('✅ Calibres jalados desde RC.PD.06 listos para ingresar a depósito');
+}
+
 function buildPd07OutCalibresInputs() {
   document.getElementById('pd07OutCalibres').innerHTML = CALIBRES_4.map(cal => `
     <div class="cal-box">
