@@ -1,34 +1,31 @@
 // ═══════════════════════════════════════════════════════════
-// 3) LÓGICA QUIRÚRGICA RC.PD.05 (CILINDRO LIBRE POR CALIBRE + SALDOS RC.PD.04)
+// 3) LÓGICA QUIRÚRGICA RC.PD.05 (MULTI-CILINDRO POR CALIBRE + SALDOS RC.PD.04)
 // ═══════════════════════════════════════════════════════════
-STATE.pd05CalCil = { large: 1, medium: 1, mezclada: 1, midget: 1, tiny: 1 };
+STATE.pd05CalCils = { large: [1], medium: [1], mezclada: [1], midget: [1], tiny: [1] };
 STATE.pd05AvailBase = { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0 };
+STATE.pd05PreservedOutputs = null;
 
-function selectCilTab(n) {
-  STATE.activeCil = n;
-  [1, 2, 3].forEach(c => {
-    const el = document.getElementById(`cilTab${c}`);
-    if (el) el.classList.toggle('active', c === n);
-  });
-  CALIBRES_5.forEach(cal => { STATE.pd05CalCil[cal.key] = n; });
-  renderCilInputs();
+function resetPd05CalCils() {
+  STATE.pd05CalCils = { large: [1], medium: [1], mezclada: [1], midget: [1], tiny: [1] };
+  STATE.pd05PreservedOutputs = null;
 }
 
-function setCalibreCilindro(calKey, cilNum) {
-  const oldC = STATE.pd05CalCil[calKey] || 1;
-  const newC = Number(cilNum) || 1;
-  if (oldC !== newC) {
-    const oldData = STATE.cilData[oldC][calKey];
-    const newData = STATE.cilData[newC][calKey];
-    const oldHasVal = (parseFloat(oldData.peso) || 0) > 0 || oldData.h_in !== '' || oldData.h_out !== '';
-    const newIsEmpty = !(parseFloat(newData.peso) || 0) && newData.h_in === '' && newData.h_out === '';
-    // Si el usuario primero escribió el peso y luego cambió el cilindro, MOVER el dato al cilindro elegido (no duplicar)
-    if (oldHasVal && newIsEmpty) {
-      STATE.cilData[newC][calKey] = { ...oldData };
-      STATE.cilData[oldC][calKey] = { peso: '', h_in: '', h_out: '' };
+function toggleCalibreCilindro(calKey, cilNum) {
+  const n = Number(cilNum) || 1;
+  const cur = Array.isArray(STATE.pd05CalCils[calKey]) ? [...STATE.pd05CalCils[calKey]] : [1];
+  const idx = cur.indexOf(n);
+  if (idx >= 0) {
+    if (cur.length === 1) {
+      showToast('Activa otro cilindro primero si deseas cambiarlo', false);
+      return;
     }
+    cur.splice(idx, 1);
+    STATE.cilData[n][calKey] = { peso: '', h_in: '', h_out: '' };
+  } else {
+    cur.push(n);
+    cur.sort((a, b) => a - b);
   }
-  STATE.pd05CalCil[calKey] = newC;
+  STATE.pd05CalCils[calKey] = cur;
   renderCilInputs();
 }
 
@@ -58,47 +55,55 @@ function renderCilInputs() {
   if (!body) return;
   const rom = { 1: 'I', 2: 'II', 3: 'III' };
   body.innerHTML = CALIBRES_5.map(cal => {
-    const activeC = STATE.pd05CalCil[cal.key] || 1;
-    const d = (STATE.cilData[activeC] && STATE.cilData[activeC][cal.key]) || { peso: '', h_in: '', h_out: '' };
-    const otherCils = [1, 2, 3]
-      .filter(c => c !== activeC && (parseFloat(STATE.cilData[c][cal.key].peso) || 0) > 0)
-      .map(c => `Cil.${rom[c]}: ${fmtNum(STATE.cilData[c][cal.key].peso, 0)}kg`)
-      .join(' · ');
+    const activeCils = (Array.isArray(STATE.pd05CalCils[cal.key]) && STATE.pd05CalCils[cal.key].length)
+      ? STATE.pd05CalCils[cal.key]
+      : [1];
     const usedNow = [1, 2, 3].reduce((a, c) => a + (parseFloat(STATE.cilData[c][cal.key].peso) || 0), 0);
     const disp = (STATE.pd05AvailBase[cal.key] || 0) - usedNow;
     const dispColor = disp < -0.01 ? '#DC2626' : (disp === 0 ? '#059669' : 'var(--primary)');
+
+    const pillsHtml = [1, 2, 3].map(c => {
+      const on = activeCils.includes(c);
+      return `<button type="button" onclick="toggleCalibreCilindro('${cal.key}', ${c})"
+        style="flex:1; padding:5px 4px; font-size:11px; font-weight:800; border-radius:7px; cursor:pointer; border:1.5px solid ${on ? 'var(--primary)' : 'var(--border-strong)'}; background:${on ? 'var(--primary)' : 'var(--bg-soft)'}; color:${on ? '#FFFFFF' : 'var(--ink-muted)'}; transition:all .15s;">
+        ${on ? '✓ ' : ''}Cil.${rom[c]}
+      </button>`;
+    }).join('');
+
+    const cilBlocksHtml = activeCils.map((c, bIdx) => {
+      const d = (STATE.cilData[c] && STATE.cilData[c][cal.key]) || { peso: '', h_in: '', h_out: '' };
+      const multiHeader = activeCils.length > 1
+        ? `<div style="font-size:10.5px; font-weight:800; color:var(--primary); margin:${bIdx > 0 ? '8px' : '2px'} 0 4px; padding-top:${bIdx > 0 ? '7px' : '0'}; border-top:${bIdx > 0 ? '1px dashed var(--border-strong)' : 'none'};">Cilindro ${c} (${rom[c]})</div>`
+        : '';
+      return `
+        ${multiHeader}
+        <div class="field" style="margin-bottom:5px;">
+          <label>Peso Cil.${rom[c]} (Kg)</label>
+          <input type="number" step="0.1" value="${d.peso}" placeholder="0"
+                 oninput="onCilInput(${c}, '${cal.key}', 'peso', this.value)">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>%H Ing.</label>
+            <input type="number" step="0.1" value="${d.h_in}" placeholder="22"
+                   oninput="onCilInput(${c}, '${cal.key}', 'h_in', this.value)">
+          </div>
+          <div class="field">
+            <label>%H Sal.</label>
+            <input type="number" step="0.1" value="${d.h_out}" placeholder="15"
+                   oninput="onCilInput(${c}, '${cal.key}', 'h_out', this.value)">
+          </div>
+        </div>`;
+    }).join('');
+
     return `
       <div class="cal-box">
         <div class="cal-head">
           <span>${cal.label}</span>
           <span class="cal-calc" id="pd05Disp_${cal.key}" style="color:${dispColor};" title="Saldo restante de RC.PD.03 después de esta carga">Disp: ${fmtNum(disp, 0)} kg</span>
         </div>
-        <div class="field" style="margin-bottom:6px;">
-          <label>Cilindro para ${cal.label}</label>
-          <select onchange="setCalibreCilindro('${cal.key}', this.value)" style="padding:6px 8px; font-weight:700;">
-            <option value="1" ${activeC === 1 ? 'selected' : ''}>Cilindro 1 (I)</option>
-            <option value="2" ${activeC === 2 ? 'selected' : ''}>Cilindro 2 (II)</option>
-            <option value="3" ${activeC === 3 ? 'selected' : ''}>Cilindro 3 (III)</option>
-          </select>
-        </div>
-        <div class="field" style="margin-bottom:6px;">
-          <label>Peso Ingreso Cil.${rom[activeC]} (Kg)</label>
-          <input type="number" step="0.1" value="${d.peso}" placeholder="0"
-                 oninput="onCilInput(${activeC}, '${cal.key}', 'peso', this.value)">
-        </div>
-        <div class="form-grid">
-          <div class="field">
-            <label>%H Ing.</label>
-            <input type="number" step="0.1" value="${d.h_in}" placeholder="22"
-                   oninput="onCilInput(${activeC}, '${cal.key}', 'h_in', this.value)">
-          </div>
-          <div class="field">
-            <label>%H Sal.</label>
-            <input type="number" step="0.1" value="${d.h_out}" placeholder="15"
-                   oninput="onCilInput(${activeC}, '${cal.key}', 'h_out', this.value)">
-          </div>
-        </div>
-        ${otherCils ? `<div style="font-size:10.5px; color:#059669; font-weight:700; margin-top:4px;">+ También cargado: ${otherCils}</div>` : ''}
+        <div style="display:flex; gap:4px; margin-bottom:7px;">${pillsHtml}</div>
+        ${cilBlocksHtml}
       </div>`;
   }).join('');
   recalcPd05();
@@ -131,10 +136,11 @@ function calcPd05Metrics() {
     });
   });
   const totIngreso = cilSums[1] + cilSums[2] + cilSums[3];
-  const pesoBueno = parseFloat(document.getElementById('pd05PesoBueno').value) || 0;
-  const negra = parseFloat(document.getElementById('pd05Negra').value) || 0;
-  const impurezas = parseFloat(document.getElementById('pd05Impurezas').value) || 0;
-  const humedadKg = parseFloat(document.getElementById('pd05HumedadKg').value) || 0;
+  const prev = STATE.pd05PreservedOutputs || { pesoBueno: 0, negra: 0, impurezas: 0, humedadKg: 0 };
+  const pesoBueno = Number(prev.pesoBueno) || 0;
+  const negra = Number(prev.negra) || 0;
+  const impurezas = Number(prev.impurezas) || 0;
+  const humedadKg = Number(prev.humedadKg) || 0;
   const mermaKg = Number((negra + impurezas + humedadKg).toFixed(2));
   const totBalance = Number((pesoBueno + mermaKg).toFixed(2));
   const mermaPct = totIngreso > 0 ? Number(((mermaKg * 100) / totIngreso).toFixed(2)) : 0;
@@ -145,25 +151,26 @@ function calcPd05Metrics() {
   return { cilSums, totIngreso, pesoBueno, negra, impurezas, humedadKg, mermaKg, totBalance, mermaPct, pctNegra, pctImp, pctHum, faltante, outOfRange };
 }
 
-function autoCalcHumedadPd05() {
-  const m = calcPd05Metrics();
-  const hum = Math.max(0, Number((m.totIngreso - m.pesoBueno - m.negra - m.impurezas).toFixed(2)));
-  document.getElementById('pd05HumedadKg').value = hum;
-  recalcPd05();
-}
-
 function recalcPd05() {
   const m = calcPd05Metrics();
   [1, 2, 3].forEach(c => {
     const el = document.getElementById(`cilSum${c}`);
     if (el) el.textContent = `${fmtNum(m.cilSums[c], 0)} kg`;
   });
-  document.getElementById('pd05Alert').classList.toggle('show', m.outOfRange);
-  document.getElementById('pd05TotIn').textContent = `${fmtNum(m.totIngreso, 2)} kg`;
-  document.getElementById('pd05TotBalance').textContent = `${fmtNum(m.totBalance, 2)} kg`;
-  document.getElementById('pd05TotMerma').textContent = `${fmtNum(m.mermaKg, 2)} kg (${fmtNum(m.mermaPct, 2)}%)`;
-  document.getElementById('pd05DesglosePct').textContent = `${m.pctNegra}% / ${m.pctImp}% / ${m.pctHum}%`;
-  document.getElementById('pd05Faltante').textContent = `${fmtNum(m.faltante, 2)} kg`;
+  const al = document.getElementById('pd05Alert');
+  if (al) al.classList.toggle('show', m.outOfRange);
+  const totIn = document.getElementById('pd05TotIn');
+  if (totIn) totIn.textContent = `${fmtNum(m.totIngreso, 2)} kg`;
+  const syncRow = document.getElementById('pd05SyncedOutRow');
+  const mermaEl = document.getElementById('pd05TotMerma');
+  if (syncRow && mermaEl) {
+    if (m.pesoBueno > 0 || m.mermaKg > 0) {
+      syncRow.style.display = 'flex';
+      mermaEl.textContent = `Bueno: ${fmtNum(m.pesoBueno, 0)} kg · Merma: ${fmtNum(m.mermaKg, 1)} kg (${fmtNum(m.mermaPct, 2)}%)`;
+    } else {
+      syncRow.style.display = 'none';
+    }
+  }
 }
 
 function editPd05(idx) {
@@ -178,23 +185,28 @@ function editPd05(idx) {
   document.getElementById('pd05FechaOut').value = dp.fecha_salida || r.fecha_registro || todayISO();
   document.getElementById('pd05Caldero').value = dp.presion_caldero || '8-9';
   resetCilData();
+  resetPd05CalCils();
   if (dp.cilindros) {
-    CALIBRES_5.forEach(cal => { STATE.pd05CalCil[cal.key] = 1; });
-    [1, 2, 3].forEach(c => {
-      CALIBRES_5.forEach(cal => {
+    CALIBRES_5.forEach(cal => {
+      const usedCils = [];
+      [1, 2, 3].forEach(c => {
         if (dp.cilindros[c] && dp.cilindros[c][cal.key]) {
           STATE.cilData[c][cal.key] = { ...dp.cilindros[c][cal.key] };
-          if ((parseFloat(dp.cilindros[c][cal.key].peso) || 0) > 0) {
-            STATE.pd05CalCil[cal.key] = c;
+          const d = dp.cilindros[c][cal.key];
+          if ((parseFloat(d.peso) || 0) > 0 || d.h_in !== '' || d.h_out !== '') {
+            usedCils.push(c);
           }
         }
       });
+      STATE.pd05CalCils[cal.key] = usedCils.length ? usedCils : [1];
     });
   }
-  document.getElementById('pd05PesoBueno').value = m.pesoBueno ?? r.kilos_salida ?? '';
-  document.getElementById('pd05Negra').value = m.negra ?? 0;
-  document.getElementById('pd05Impurezas').value = m.impurezas ?? 0;
-  document.getElementById('pd05HumedadKg').value = m.humedadKg ?? 0;
+  STATE.pd05PreservedOutputs = {
+    pesoBueno: Number(m.pesoBueno ?? r.kilos_salida) || 0,
+    negra: Number(m.negra) || 0,
+    impurezas: Number(m.impurezas) || 0,
+    humedadKg: Number(m.humedadKg) || 0,
+  };
   document.getElementById('sharedEditingBannerText').textContent = `✏️ Editando Corrida #${dp.proceso_numero ?? (idx + 1)} de RC.PD.05 — Al guardar se actualizará`;
   document.getElementById('sharedEditingBanner').style.display = 'flex';
   document.getElementById('btnSavePd05').textContent = '💾 Actualizar Corrida';
@@ -274,10 +286,8 @@ async function guardarPd05() {
     cancelEditRow(true);
     if (!isEditing) document.getElementById('pd05Proceso').value = procNum + 1;
     resetCilData();
-    CALIBRES_5.forEach(cal => { STATE.pd05CalCil[cal.key] = 1; });
+    resetPd05CalCils();
     renderCilInputs();
-    ['pd05PesoBueno'].forEach(id => document.getElementById(id).value = '');
-    ['pd05Negra', 'pd05Impurezas', 'pd05HumedadKg'].forEach(id => document.getElementById(id).value = '0');
     toggleSharedHeader(false);
     await loadLoteRowsForCurrentReg();
     await refreshPd05AvailableSaldos();
@@ -287,8 +297,7 @@ async function guardarPd05() {
       showToast(`📱 Sin internet: Corrida #${procNum} RC.PD.05 guardada en el celular.`);
       document.getElementById('pd05Proceso').value = procNum + 1;
       resetCilData();
-      ['pd05PesoBueno'].forEach(id => document.getElementById(id).value = '');
-      ['pd05Negra', 'pd05Impurezas', 'pd05HumedadKg'].forEach(id => document.getElementById(id).value = '0');
+      resetPd05CalCils();
       clearCurrentFirma();
       renderCilInputs();
     } else {
