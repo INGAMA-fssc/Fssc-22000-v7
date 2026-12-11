@@ -674,12 +674,18 @@ function syncRcPd05(ss, d) {
 
   applyOfficialHeader(sh, 28, 'CONTROL DE INGRESO DE ALMENDRA A CILINDROS', 'RC.PD.05', 'No. Revisión: 01', 'Vigente a partir del: 15-05-2024');
 
-  // Filas 4 y 5: Responsables y Firmas (centrado y alineado igual a los demás registros)
+  // Filas 4 y 5: Responsables + Firmas + Lote Proveedor (arriba) y Lote Trazabilidad (abajo) a la derecha de las firmas
   sh.setRowHeight(4, 28); sh.setRowHeight(5, 28);
-  sh.getRange('A4:O4').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || '') + '   |   Lote Prov.: ' + (d.lote_proveedor || '') + '   |   Lote Traz.: ' + (d.lote_trazabilidad || ''));
-  sh.getRange('P4:AB4').merge().setValue('FIRMA:');
-  sh.getRange('A5:O5').merge().setValue('Responsable de Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
-  sh.getRange('P5:AB5').merge().setValue('FIRMA:');
+  sh.getRange('A4:K4').merge().setValue('Responsable de Control: ' + (d.responsable_control || last.responsable_control || ''));
+  sh.getRange('L4:U4').merge().setValue('FIRMA:');
+  sh.getRange('V4:X4').merge().setValue('Lote Proveedor:').setFontWeight('bold');
+  sh.getRange('Y4:AB4').merge().setValue(d.lote_proveedor || '').setFontWeight('bold').setFontColor('#1D4ED8').setHorizontalAlignment('center');
+
+  sh.getRange('A5:K5').merge().setValue('Responsable de Seguimiento: ' + (d.responsable_seguimiento || last.responsable_seguimiento || ''));
+  sh.getRange('L5:U5').merge().setValue('FIRMA:');
+  sh.getRange('V5:X5').merge().setValue('Lote Trazabilidad:').setFontWeight('bold');
+  sh.getRange('Y5:AB5').merge().setValue(d.lote_trazabilidad || '').setFontWeight('bold').setFontColor('#1D4ED8').setHorizontalAlignment('center');
+
   sh.getRange('A4:AB5').setFontFamily('Arial').setFontSize(9).setBackground('#FFFFFF').setVerticalAlignment('middle')
     .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
@@ -782,8 +788,8 @@ function syncRcPd05(ss, d) {
     .setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange(6, 1, (curRow - 5), 28).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
-  putSignatureImage(sh, last.firma_control || d.firma_control, 18, 4, 115, 26);
-  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 18, 5, 115, 26);
+  putSignatureImage(sh, last.firma_control || d.firma_control, 14, 4, 115, 26);
+  putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 14, 5, 115, 26);
   return sh.getName();
 }
 
