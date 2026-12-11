@@ -255,8 +255,11 @@ async function syncRegToDrive(codigo, datos, rowId) {
     if (LOTE_BASED_REGS.includes(codigo) && enrichedDatos.lote_proveedor) {
       try {
         const lp = enrichedDatos.lote_proveedor;
-        const rows = await sbFetch(`registros_produccion?select=fecha_registro,kilos_entrada,kilos_salida,merma_kg,merma_pct,cumple_norma,datos_payload&codigo_registro=eq.${encodeURIComponent(codigo)}&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`);
+        const rows = await sbFetch(`registros_produccion?select=fecha_registro,kilos_entrada,kilos_salida,merma_kg,merma_pct,cumple_norma,datos_payload&codigo_registro=eq.${encodeURIComponent(codigo)}&drive_tab_name=eq.${encodeURIComponent(lp)}&order=created_at.asc`);
         if (Array.isArray(rows) && rows.length) {
+          if (codigo === 'RC.PD.05') {
+            rows.sort((a, b) => (Number((a.datos_payload || {}).proceso_numero) || 999) - (Number((b.datos_payload || {}).proceso_numero) || 999));
+          }
           enrichedDatos.filas_lote = rows;
         }
       } catch (_) {}

@@ -12,9 +12,12 @@ async function computePd04BalancesForLot(lp) {
   };
   if (!lp) return empty;
   const [rows03, rows05] = await Promise.all([
-    sbFetch(`registros_produccion?select=*&codigo_registro=eq.RC.PD.03&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`),
-    sbFetch(`registros_produccion?select=*&codigo_registro=eq.RC.PD.05&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`),
+    sbFetch(`registros_produccion?select=*&codigo_registro=eq.RC.PD.03&drive_tab_name=eq.${encodeURIComponent(lp)}&order=created_at.asc`),
+    sbFetch(`registros_produccion?select=*&codigo_registro=eq.RC.PD.05&drive_tab_name=eq.${encodeURIComponent(lp)}&order=created_at.asc`),
   ]);
+  if (Array.isArray(rows05)) {
+    rows05.sort((a, b) => (Number((a.datos_payload || {}).proceso_numero) || 999) - (Number((b.datos_payload || {}).proceso_numero) || 999));
+  }
 
   const sum03 = { large: 0, medium: 0, mezclada: 0, midget: 0, tiny: 0, tierra: 0, humedad: 0, totalKg: 0, totalBol: 0 };
   (rows03 || []).forEach(r => {

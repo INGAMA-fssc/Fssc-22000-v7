@@ -1106,9 +1106,11 @@ async function loadLoteRowsForCurrentReg() {
     return;
   }
   try {
-    const rows = await sbFetch(`registros_produccion?select=*&codigo_registro=eq.${encodeURIComponent(code)}&drive_tab_name=eq.${encodeURIComponent(lp)}&order=fecha_registro.asc,created_at.asc`);
-    // Filtrar solo filas quirúrgicas nuevas (que traigan version_quirurgica o estructura esperada)
+    const rows = await sbFetch(`registros_produccion?select=*&codigo_registro=eq.${encodeURIComponent(code)}&drive_tab_name=eq.${encodeURIComponent(lp)}&order=created_at.asc`);
     STATE.loteRows = rows || [];
+    if (code === 'RC.PD.05') {
+      STATE.loteRows.sort((a, b) => (Number((a.datos_payload || {}).proceso_numero) || 999) - (Number((b.datos_payload || {}).proceso_numero) || 999));
+    }
     refreshCurrentRegCalculations();
   } catch (err) {
     showToast('Error cargando filas del lote: ' + err.message, true);
