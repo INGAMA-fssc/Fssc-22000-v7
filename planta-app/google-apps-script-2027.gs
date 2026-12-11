@@ -129,6 +129,13 @@ function putSignatureImage(sheet, dataUrl, col, row, widthPx, heightPx) {
   } catch (_) {}
 }
 
+function ensureSheetCols(sh, minCols) {
+  var maxC = sh.getMaxColumns();
+  if (maxC < minCols) {
+    sh.insertColumnsAfter(maxC, minCols - maxC);
+  }
+}
+
 function getOrCreateLotSheet(ss, rawName) {
   const name = String(rawName || 'SIN_LOTE').trim().slice(0, 30) || 'SIN_LOTE';
   let sh = ss.getSheetByName(name);
@@ -139,9 +146,11 @@ function getOrCreateLotSheet(ss, rawName) {
       try { ss.deleteSheet(inicio); } catch (_) {}
     }
   } else {
+    try { sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).breakApart(); } catch (_) {}
     sh.clear();
     sh.getImages().forEach(function (img) { img.remove(); });
   }
+  ensureSheetCols(sh, 32);
   return sh;
 }
 
@@ -530,6 +539,7 @@ function syncRcPd03(ss, d) {
 
 // Helper compartido: Encabezado oficial INGAMA (BENEFICIADORA + IG + INGAMA | REGISTRO + Título | Código/Rev/Vigencia)
 function applyOfficialHeader(sh, totalCols, titleText, codeText, revText, vigText) {
+  ensureSheetCols(sh, totalCols);
   sh.setRowHeight(1, 22);
   sh.setRowHeight(2, 34);
   sh.setRowHeight(3, 20);
