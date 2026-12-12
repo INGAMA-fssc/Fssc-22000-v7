@@ -748,7 +748,10 @@ function selectRegistro(codigo) {
       const fi = document.getElementById('pd06FechaIn'); if (fi && !fi.value) fi.value = todayISO();
       const fs = document.getElementById('pd06FechaSal'); if (fs && !fs.value) fs.value = todayISO();
     }
-    if (codigo === 'RC.PD.07') document.getElementById('viewRcPd07').style.display = 'block';
+    if (codigo === 'RC.PD.07') {
+      document.getElementById('viewRcPd07').style.display = 'block';
+      const fo = document.getElementById('pd07FechaOut'); if (fo && !fo.value) fo.value = todayISO();
+    }
     if (codigo === 'RC.CC.1.1') { document.getElementById('viewRcCc1_1').style.display = 'block'; initCc11Defaults(); }
     if (codigo === 'RC.CC.14') { document.getElementById('viewRcCc14').style.display = 'block'; initCc14Defaults(); }
     if (codigo === 'RC.CC.17') { document.getElementById('viewRcCc17').style.display = 'block'; initCc17Defaults(); }
@@ -1111,6 +1114,9 @@ async function loadLoteRowsForCurrentReg() {
     if (code === 'RC.PD.05') {
       STATE.loteRows.sort((a, b) => (Number((a.datos_payload || {}).proceso_numero) || 999) - (Number((b.datos_payload || {}).proceso_numero) || 999));
     }
+    if (code === 'RC.PD.07') {
+      STATE.loteRows.sort((a, b) => (Number((a.datos_payload || {}).n_plla) || 999) - (Number((b.datos_payload || {}).n_plla) || 999));
+    }
     refreshCurrentRegCalculations();
   } catch (err) {
     showToast('Error cargando filas del lote: ' + err.message, true);
@@ -1124,7 +1130,7 @@ function refreshCurrentRegCalculations() {
   if (c === 'RC.PD.04') { loadPd04AutoData(); }
   if (c === 'RC.PD.05') { renderPd05List(); refreshPd05AvailableSaldos(); recalcPd05(); }
   if (c === 'RC.PD.06') { loadPd06CorridasPicker(); renderPd06List(); recalcPd06(); }
-  if (c === 'RC.PD.07') { loadPd06PickerForPd07(); renderPd07List(); recalcPd07(); }
+  if (c === 'RC.PD.07') { loadPd07IngresosFrom06(); renderPd07List(); recalcPd07(); }
   if (c === 'RC.CC.1.1') { loadCc11LotCpsPicker(); renderCc11List(); recalcCc11(); }
   if (c === 'RC.CC.14') { renderCc14List(); recalcCc14(); }
   if (c === 'RC.CC.17') { renderCc17List(); recalcCc17(); }

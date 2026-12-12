@@ -950,10 +950,28 @@ function syncRcPd06(ss, d) {
 // =========================================================================
 function syncRcPd07(ss, d) {
   const sh = getOrCreateLotSheet(ss, d.lote_proveedor);
-  const rows = Array.isArray(d.filas_lote) && d.filas_lote.length
+  // Combinar Parte 1 (Ingresos automáticos desde RC.PD.06) + Parte 2 (Salidas a Sancochado)
+  var rawSalidas = Array.isArray(d.filas_lote) && d.filas_lote.length
     ? d.filas_lote.map(function (r) { return r.datos_payload || {}; })
-    : [d];
-  const last = rows[rows.length - 1] || d;
+    : (d.tipo_mov === 'SALIDA' ? [d] : []);
+  var ing06 = Array.isArray(d.ingresos_06) ? d.ingresos_06 : [];
+  var rows = [];
+  if (ing06.length) {
+    ing06.forEach(function (x) {
+      rows.push({
+        tipo_mov: 'INGRESO',
+        fecha: x.fecha || '',
+        ingreso: { large: Number(x.large) || 0, medium: Number(x.medium) || 0, midget: Number(x.midget) || 0, tiny: Number(x.tiny) || 0 },
+        salida: {},
+      });
+    });
+    rawSalidas.forEach(function (r) {
+      if (r.tipo_mov !== 'INGRESO') rows.push(r);
+    });
+  } else {
+    rows = rawSalidas.length ? rawSalidas : [d];
+  }
+  const last = rawSalidas[rawSalidas.length - 1] || d;
   const caract = String(d.caracteristica || last.caracteristica || 'CON').toUpperCase();
 
   applyOfficialHeader(sh, 30, 'INGRESO Y SALIDA DE MPSC A SANCOCHADO', 'RC.PD.07', 'No. Revisión: 01', 'Fecha 20/11/23');
@@ -1057,6 +1075,16 @@ function syncRcPd07(ss, d) {
   sh.getRange(totRow, 1, 1, 30).setBackground('#FFFFFF').setFontColor('#000000').setFontFamily('Arial')
     .setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
   sh.getRange(8, 1, rows.length + 3, 30).setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+
+  // Fila oficial final: Kilos y % Merma en Depósito (justo debajo de TOTAL, igual a la plantilla 2026)
+  var mermaR = totRow + 1;
+  sh.setRowHeight(mermaR, 21);
+  sh.getRange(mermaR, 1, 1, 4).merge().setValue('Kilos y % Merma en Depósito')
+    .setFontFamily('Arial').setFontSize(8.5).setFontWeight('bold').setHorizontalAlignment('left').setVerticalAlignment('middle');
+  sh.getRange(mermaR, 5).setFormula('=F' + totRow + '-Y' + totRow).setNumberFormat('#,##0')
+    .setFontFamily('Arial').setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange(mermaR, 6).setFormula('=IF(F' + totRow + '>0, (F' + totRow + '-Y' + totRow + ')/F' + totRow + ', 0)').setNumberFormat('0.00%')
+    .setFontFamily('Arial').setFontSize(9).setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle');
 
   putSignatureImage(sh, last.firma_control || d.firma_control, 25, 4, 115, 24);
   putSignatureImage(sh, last.firma_seguimiento || d.firma_seguimiento, 25, 5, 115, 24);

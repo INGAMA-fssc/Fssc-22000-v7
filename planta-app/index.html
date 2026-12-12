@@ -1263,71 +1263,63 @@
       </div>
 
       <!-- ═══════════════════════════════════════════════════════════
-           4) RC.PD.07 — INGRESO Y SALIDA DE MPSC A SANCOCHADO (KARDEX)
+           4) RC.PD.07 — INGRESO Y SALIDA DE MPSC A SANCOCHADO (3 PARTES)
            ═══════════════════════════════════════════════════════════ -->
       <div id="viewRcPd07" style="display:none;">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">2. Kardex de Depósito y Sancochado</div>
-            <span class="chip green">Saldos en Vivo</span>
+        <!-- PARTE 3 (ARRIBA): SALDOS DISPONIBLES EN DEPÓSITO EN VIVO -->
+        <div class="card" style="padding-bottom:12px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title">📦 Parte 3 · Saldos Disponibles en Depósito (En Vivo)</div>
+            <span class="chip green">06 − Sancochado</span>
           </div>
-
-          <!-- Saldos actuales en Depósito por Calibre -->
-          <div class="saldos-strip">
+          <div class="saldos-strip" style="margin-bottom:0;">
             <div class="saldo-cell"><div class="lbl">SALDO LARGE</div><div class="num" id="sdLarge">0</div></div>
             <div class="saldo-cell"><div class="lbl">SALDO MEDIUM</div><div class="num" id="sdMedium">0</div></div>
             <div class="saldo-cell"><div class="lbl">SALDO MIDGET</div><div class="num" id="sdMidget">0</div></div>
             <div class="saldo-cell"><div class="lbl">SALDO TINY</div><div class="num" id="sdTiny">0</div></div>
             <div class="saldo-cell"><div class="lbl">SALDO TOTAL</div><div class="num" style="color:#FDE68A;" id="sdTotal">0 kg</div></div>
           </div>
+        </div>
 
-          <!-- Selector de Movimiento -->
-          <div class="mov-toggle">
-            <button type="button" class="mov-btn in active" id="btnMovIn" onclick="setPd07Mode('INGRESO')">📥 Ingreso a Depósito</button>
-            <button type="button" class="mov-btn out" id="btnMovOut" onclick="setPd07Mode('SALIDA')">📤 Salida a Sancochado</button>
+        <!-- PARTE 1: INGRESOS A DEPÓSITOS (AUTOMÁTICO DESDE RC.PD.06) -->
+        <div class="card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title">📥 Parte 1 · Ingresos a Depósitos (Automático de RC.PD.06)</div>
+            <span class="chip green" id="pd07IngCount">0 ingresos</span>
+          </div>
+          <div id="pd07IngresosTableBox"></div>
+        </div>
+
+        <!-- PARTE 2: SALIDA A SANCOCHADO (CAPTURA POR PLANILLA) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📤 Parte 2 · Registrar Salida a Sancochado (Planilla)</div>
+            <span class="chip">Fila por Fila</span>
           </div>
 
-          <!-- Modo A: INGRESO A DEPÓSITOS -->
-          <div id="pd07FormIn">
-            <div class="field" style="margin-bottom:10px;">
-              <label>Traer Ingreso directo desde RC.PD.06 (opcional)</label>
-              <select id="pd07FromPd06Picker" onchange="onPickPd06ToPd07(this.value)"></select>
-            </div>
-            <div class="field" style="margin-bottom:10px;"><label>Fecha Ingreso a Depósito</label><input type="date" id="pd07FechaIn"></div>
-            <div class="calibre-grid cols-4">
-              <div class="cal-box"><div class="cal-head"><span>LARGE</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InLarge" placeholder="0" oninput="recalcPd07()"></div></div>
-              <div class="cal-box"><div class="cal-head"><span>MEDIUM</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InMedium" placeholder="0" oninput="recalcPd07()"></div></div>
-              <div class="cal-box"><div class="cal-head"><span>MIDGET</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InMidget" placeholder="0" oninput="recalcPd07()"></div></div>
-              <div class="cal-box"><div class="cal-head"><span>TINY</span></div><div class="field"><label>Ingreso (Kg)</label><input type="number" step="0.1" id="pd07InTiny" placeholder="0" oninput="recalcPd07()"></div></div>
-            </div>
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="field"><label>Nº Planilla Sancochado</label><input type="number" step="1" id="pd07Plla" value="1" style="font-weight:800; color:var(--primary);"></div>
+            <div class="field"><label>Fecha Sancochado</label><input type="date" id="pd07FechaOut"></div>
           </div>
+          <div class="calibre-grid cols-4" id="pd07OutCalibres"></div>
 
-          <!-- Modo B: SALIDA A SANCOCHADO -->
-          <div id="pd07FormOut" style="display:none;">
-            <div class="form-grid" style="margin-bottom:10px;">
-              <div class="field"><label>Nº Planilla Sancochado</label><input type="number" step="1" id="pd07Plla" value="1" style="font-weight:800; color:#0369A1;"></div>
-              <div class="field"><label>Fecha Sancochado</label><input type="date" id="pd07FechaOut"></div>
-            </div>
-            <div class="calibre-grid cols-4" id="pd07OutCalibres"></div>
-          </div>
-
-          <div class="resumen-box">
-            <div class="res-line highlight"><span id="pd07TotalLbl">TOTAL INGRESO A DEPÓSITO</span><span class="val" id="pd07TotalVal">0.00 kg</span></div>
-            <div class="res-line"><span>Saldo Proyectado en Depósito tras guardar</span><span class="val" id="pd07SaldoProy">0.00 kg</span></div>
+          <div class="resumen-box" style="margin-top:12px;">
+            <div class="res-line highlight"><span id="pd07TotalLbl">TOTAL SALIDA A SANCOCHADO (ESTA PLANILLA)</span><span class="val" id="pd07TotalVal">0.0 kg</span></div>
+            <div class="res-line"><span>Saldo / Merma en Depósito tras guardar</span><span class="val" id="pd07SaldoProy">0.0 kg</span></div>
           </div>
 
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:14px;">
             <button type="button" class="btn btn-outline" onclick="openExcelPreview('RC.PD.07')">📊 Ver Hoja Excel</button>
-            <button type="button" class="btn btn-primary" id="btnSavePd07" onclick="guardarPd07()">💾 Guardar Movimiento</button>
+            <button type="button" class="btn btn-primary" id="btnSavePd07" onclick="guardarPd07()">💾 Guardar Planilla a Sancochado</button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📋 Movimientos del Lote (<span id="pd07Count">0</span>)</div>
+            <div class="card-title">📋 Planillas a Sancochado Registradas (<span id="pd07Count">0</span>)</div>
             <button type="button" class="btn btn-sm btn-excel" onclick="openExcelPreview('RC.PD.07')">📊 Abrir Kardex Excel</button>
           </div>
-          <div id="pd07RowsList" style="font-size:13px; color:var(--ink-muted);">Sin movimientos para este lote.</div>
+          <div id="pd07RowsList" style="font-size:13px; color:var(--ink-muted);">Sin planillas de sancochado registradas para este lote.</div>
         </div>
       </div>
 
@@ -1651,15 +1643,15 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="/js/core.js?v=40"></script>
-  <script src="/js/rc-pd-01.js?v=44"></script>
+  <script src="/js/core.js?v=45"></script>
+  <script src="/js/rc-pd-01.js?v=45"></script>
   <script src="/js/rc-pd-02.js?v=28"></script>
   <script src="/js/rc-pd-03.js?v=35"></script>
   <script src="/js/rc-pd-04.js?v=40"></script>
   <script src="/js/rc-pd-05.js?v=43"></script>
-  <script src="/js/rc-pd-06.js?v=44"></script>
-  <script src="/js/rc-pd-07.js?v=36"></script>
-  <script src="/js/traz-excel.js?v=42"></script>
+  <script src="/js/rc-pd-06.js?v=45"></script>
+  <script src="/js/rc-pd-07.js?v=45"></script>
+  <script src="/js/traz-excel.js?v=45"></script>
   <script src="/js/calidad-cc.js?v=28"></script>
 </body>
 </html>

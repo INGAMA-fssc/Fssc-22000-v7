@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ingama-planta-v44';
+const CACHE_NAME = 'ingama-planta-v45';
 const ASSETS = [
   '/',
   '/index.html',
@@ -6,15 +6,15 @@ const ASSETS = [
   '/logo.png',
   '/icon-192.png',
   '/icon-512.png',
-  '/js/core.js?v=40',
-  '/js/rc-pd-01.js?v=44',
+  '/js/core.js?v=45',
+  '/js/rc-pd-01.js?v=45',
   '/js/rc-pd-02.js?v=28',
   '/js/rc-pd-03.js?v=35',
   '/js/rc-pd-04.js?v=40',
   '/js/rc-pd-05.js?v=43',
-  '/js/rc-pd-06.js?v=44',
-  '/js/rc-pd-07.js?v=36',
-  '/js/traz-excel.js?v=42',
+  '/js/rc-pd-06.js?v=45',
+  '/js/rc-pd-07.js?v=45',
+  '/js/traz-excel.js?v=45',
   '/js/calidad-cc.js?v=28',
 ];
 

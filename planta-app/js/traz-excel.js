@@ -639,8 +639,29 @@ function buildPd07ExcelHtml() {
   const sumIn = { large: 0, medium: 0, midget: 0, tiny: 0, tot: 0 };
   const sumOut = { large: 0, medium: 0, midget: 0, tiny: 0, tot: 0 };
 
-  const rowsHtml = STATE.loteRows.map(r => {
+  // Combinar Parte 1 (Ingresos automáticos de RC.PD.06) + Parte 2 (Salidas a Sancochado)
+  const combined = [];
+  (STATE.pd07Ingresos06 || []).forEach(r => {
+    combined.push({
+      tipo_mov: 'INGRESO',
+      fecha: r.fecha,
+      ingreso: { large: r.large, medium: r.medium, midget: r.midget, tiny: r.tiny },
+      salida: {},
+    });
+  });
+  (STATE.loteRows || []).forEach(r => {
     const dp = r.datos_payload || {};
+    if (dp.tipo_mov === 'INGRESO') return;
+    combined.push({
+      tipo_mov: 'SALIDA',
+      fecha: dp.fecha || r.fecha_registro,
+      n_plla: dp.n_plla,
+      ingreso: {},
+      salida: dp.salida || {},
+    });
+  });
+
+  const rowsHtml = combined.map(dp => {
     const ing = dp.ingreso || {};
     const sal = dp.salida || {};
     const isIn = dp.tipo_mov === 'INGRESO';
@@ -658,21 +679,22 @@ function buildPd07ExcelHtml() {
     const sTot = s.large + s.medium + s.midget + s.tiny;
 
     return `<tr>
-      <td>${isIn ? r.fecha_registro : ''}</td>
-      <td class="num">${iL || ''}</td><td class="num">${iM || ''}</td><td class="num">${iD || ''}</td><td class="num">${iT || ''}</td>
-      <td class="num"><b>${rowInTot || ''}</b></td>
-      <td class="num">${dp.n_plla || ''}</td><td>${!isIn ? r.fecha_registro : ''}</td>
-      <td class="num">${kL || ''}</td><td class="num">${oL.h ?? ''}</td><td class="num">${oL.corte ?? ''}</td><td class="num">${kL ? (oL.caja ?? '') : ''}</td>
-      <td class="num">${kM || ''}</td><td class="num">${oM.h ?? ''}</td><td class="num">${oM.corte ?? ''}</td><td class="num">${kM ? (oM.caja ?? '') : ''}</td>
-      <td class="num">${kD || ''}</td><td class="num">${oD.h ?? ''}</td><td class="num">${oD.corte ?? ''}</td><td class="num">${kD ? (oD.caja ?? '') : ''}</td>
-      <td class="num">${kT || ''}</td><td class="num">${oT.h ?? ''}</td><td class="num">${oT.corte ?? ''}</td><td class="num">${kT ? (oT.caja ?? '') : ''}</td>
-      <td class="num"><b>${rowOutTot || ''}</b></td>
+      <td>${isIn ? fmtDateLatam(dp.fecha) : ''}</td>
+      <td class="num">${iL ? fmtNum(iL,0) : ''}</td><td class="num">${iM ? fmtNum(iM,0) : ''}</td><td class="num">${iD ? fmtNum(iD,0) : ''}</td><td class="num">${iT ? fmtNum(iT,0) : ''}</td>
+      <td class="num"><b>${rowInTot ? fmtNum(rowInTot,0) : ''}</b></td>
+      <td class="num">${!isIn ? (dp.n_plla || '') : ''}</td><td>${!isIn ? fmtDateLatam(dp.fecha) : ''}</td>
+      <td class="num">${kL ? fmtNum(kL,0) : ''}</td><td class="num">${kL && oL.h ? oL.h + '%' : ''}</td><td class="num">${kL && oL.corte ? oL.corte + '%' : ''}</td><td class="num">${kL ? (oL.caja ?? 22) : ''}</td>
+      <td class="num">${kM ? fmtNum(kM,0) : ''}</td><td class="num">${kM && oM.h ? oM.h + '%' : ''}</td><td class="num">${kM && oM.corte ? oM.corte + '%' : ''}</td><td class="num">${kM ? (oM.caja ?? 22) : ''}</td>
+      <td class="num">${kD ? fmtNum(kD,0) : ''}</td><td class="num">${kD && oD.h ? oD.h + '%' : ''}</td><td class="num">${kD && oD.corte ? oD.corte + '%' : ''}</td><td class="num">${kD ? (oD.caja ?? 22) : ''}</td>
+      <td class="num">${kT ? fmtNum(kT,0) : ''}</td><td class="num">${kT && oT.h ? oT.h + '%' : ''}</td><td class="num">${kT && oT.corte ? oT.corte + '%' : ''}</td><td class="num">${kT ? (oT.caja ?? 22) : ''}</td>
+      <td class="num"><b>${fmtNum(rowOutTot,0)}</b></td>
       <td class="num">${fmtNum(s.large,0)}</td><td class="num">${fmtNum(s.medium,0)}</td><td class="num">${fmtNum(s.midget,0)}</td><td class="num">${fmtNum(s.tiny,0)}</td>
       <td class="num"><b>${fmtNum(sTot,0)}</b></td>
     </tr>`;
   }).join('');
 
   const mermaDep = sumIn.tot - sumOut.tot;
+  const mermaDepPct = sumIn.tot > 0 ? (mermaDep * 100) / sumIn.tot : 0;
   const lastDp07 = (STATE.loteRows[STATE.loteRows.length - 1] || {}).datos_payload || {};
   const fCtrl07 = STATE.currentFirma || lastDp07.firma_control || null;
   const fSeg07 = lastDp07.firma_seguimiento || null;
@@ -699,13 +721,17 @@ function buildPd07ExcelHtml() {
       <tr class="tot">
         <td>TOTAL</td>
         <td class="num">${fmtNum(sumIn.large,0)}</td><td class="num">${fmtNum(sumIn.medium,0)}</td><td class="num">${fmtNum(sumIn.midget,0)}</td><td class="num">${fmtNum(sumIn.tiny,0)}</td><td class="num">${fmtNum(sumIn.tot,0)}</td>
-        <td colspan="2">TOTAL SALIDA</td>
+        <td colspan="2"></td>
         <td class="num">${fmtNum(sumOut.large,0)}</td><td colspan="3"></td>
         <td class="num">${fmtNum(sumOut.medium,0)}</td><td colspan="3"></td>
         <td class="num">${fmtNum(sumOut.midget,0)}</td><td colspan="3"></td>
         <td class="num">${fmtNum(sumOut.tiny,0)}</td><td colspan="3"></td>
         <td class="num">${fmtNum(sumOut.tot,0)}</td>
-        <td colspan="4">Dif. / Saldo Final Depósito:</td><td class="num">${fmtNum(mermaDep,0)} kg</td>
+        <td colspan="5"></td>
+      </tr>
+      <tr>
+        <td colspan="6" style="font-weight:800; text-align:left;">Kilos y % Merma en Depósito: <b>${fmtNum(mermaDep, 0)} kg</b> (${fmtNum(mermaDepPct, 2)}%)</td>
+        <td colspan="24"></td>
       </tr>
     </table>`;
 }

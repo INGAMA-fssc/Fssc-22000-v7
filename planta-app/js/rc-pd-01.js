@@ -260,7 +260,23 @@ async function syncRegToDrive(codigo, datos, rowId) {
           if (codigo === 'RC.PD.05') {
             rows.sort((a, b) => (Number((a.datos_payload || {}).proceso_numero) || 999) - (Number((b.datos_payload || {}).proceso_numero) || 999));
           }
+          if (codigo === 'RC.PD.07') {
+            rows.sort((a, b) => (Number((a.datos_payload || {}).n_plla) || 999) - (Number((b.datos_payload || {}).n_plla) || 999));
+          }
           enrichedDatos.filas_lote = rows;
+        }
+        if (codigo === 'RC.PD.07') {
+          const rows06 = await sbFetch(`registros_produccion?select=fecha_registro,datos_payload&codigo_registro=eq.RC.PD.06&drive_tab_name=eq.${encodeURIComponent(lp)}&order=created_at.asc`);
+          enrichedDatos.ingresos_06 = (rows06 || []).map(r => {
+            const dp = r.datos_payload || {};
+            return {
+              fecha: dp.fecha_salida || r.fecha_registro || '',
+              large: Number((dp.large || {}).kg) || 0,
+              medium: Number((dp.medium || {}).kg) || 0,
+              midget: Number((dp.midget || {}).kg) || 0,
+              tiny: Number((dp.tiny || {}).kg) || 0,
+            };
+          });
         }
       } catch (_) {}
     }

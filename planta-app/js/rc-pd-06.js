@@ -272,13 +272,19 @@ async function guardarPd06() {
         const res05 = await syncPd06OutputsBackToPd05(targetPd05, v);
         if (res05.ok) {
           pd05SyncMsg = res05.driveOk
-            ? ` y reflejado en RC.PD.05 Corrida #${res05.procNum}`
-            : ` y reflejado en RC.PD.05 (Drive 05 pendiente)`;
+            ? ` + RC.PD.05 #${res05.procNum}`
+            : ` + RC.PD.05 (Drive 05 pend.)`;
         }
       } catch (_) {
         pd05SyncMsg = ' (aviso: no se pudo actualizar RC.PD.05)';
       }
     }
+
+    // Reflejar automáticamente el ingreso en la Parte 1 de RC.PD.07 en Google Drive
+    try {
+      const res07 = await syncRegToDrive('RC.PD.07', { ...hdr, ...buildFirmaMetadata() }, null);
+      if (res07 && res07.ok) pd05SyncMsg += ' + RC.PD.07';
+    } catch (_) {}
 
     showToast(driveRes.ok ? `✅ RC.PD.06 guardado en Supabase + Drive${pd05SyncMsg}!` : `✅ Guardado en Supabase${pd05SyncMsg} (Drive 06 pendiente)`);
     cancelEditRow(true);
