@@ -98,7 +98,7 @@ function buildPd07OutCalibresInputs() {
       <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr; gap:5px;">
         <div class="field"><label>%H</label><input type="number" step="0.1" id="pd07Out_${cal.key}_h" placeholder="5.8"></div>
         <div class="field"><label>%Corte</label><input type="number" step="0.1" id="pd07Out_${cal.key}_c" placeholder="4.0"></div>
-        <div class="field"><label>Caja</label><input type="number" step="0.1" id="pd07Out_${cal.key}_p" placeholder="22"></div>
+        <div class="field"><label>Peso de Caja</label><input type="number" step="0.1" id="pd07Out_${cal.key}_p" placeholder="22"></div>
       </div>
     </div>`).join('');
 }
